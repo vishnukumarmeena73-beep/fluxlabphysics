@@ -1,0 +1,3362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060913" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FluxLab" />
+  <title>FluxLab — Interactive 3D Physics Studio &amp; CBSE / JEE-NEET Compendium</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230B1120'/%3E%3Cpolygon points='18,7 28,18 18,29 8,18' fill='none' stroke='%23818cf8' stroke-width='1.8'/%3E%3Cpath d='M5,11 Q18,16 31,11 M5,18 Q18,23 31,18 M5,25 Q18,30 31,25' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://fluxlabphysics.com/" />
+  <meta name="description" content="Explore Physics visually with 360° 3D Magnetism &amp; Optics labs, publication-grade formula &amp; graph sheets, NCERT derivations, and high-yield CBQs for Classes IX–XII." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FluxLab" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="FluxLab — Interactive 3D Physics Studio &amp; CBSE / JEE-NEET Compendium" />
+  <meta property="og:description" content="Explore Physics visually with 360° 3D Magnetism &amp; Optics labs, publication-grade formula &amp; graph sheets, NCERT derivations, and high-yield CBQs for Classes IX–XII." />
+  <meta property="og:url" content="https://fluxlabphysics.com/" />
+  <meta property="og:image" content="https://fluxlabphysics.com/og-fluxlab.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FluxLab Interactive Physics Studio preview card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FluxLab — Interactive 3D Physics Studio &amp; CBSE / JEE-NEET Compendium" />
+  <meta name="twitter:description" content="Explore Physics visually with 360° 3D Magnetism &amp; Optics labs, publication-grade formula &amp; graph sheets, NCERT derivations, and high-yield CBQs for Classes IX–XII." />
+  <meta name="twitter:image" content="https://fluxlabphysics.com/og-fluxlab.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "FluxLab",
+          "url": "https://fluxlabphysics.com/",
+          "description": "Interactive 3D Physics Studio, CBSE NCERT Derivations, Formula & Graph Compendiums, and JEE/NEET Foundation CBQs.",
+          "inLanguage": "en-IN"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "FluxLab — Interactive 3D Physics Studio",
+          "url": "https://fluxlabphysics.com/",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser",
+          "isAccessibleForFree": true,
+          "inLanguage": "en-IN",
+          "image": "https://fluxlabphysics.com/og-fluxlab.png",
+          "educationalUse": [
+            "Interactive 3D Simulations",
+            "NCERT Derivations",
+            "Formula & Graph Sheets",
+            "Competency-Based Questions"
+          ],
+          "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "student",
+            "audienceType": "CBSE Class 9, Class 10, Class 11, Class 12 & JEE/NEET Foundation Students"
+          }
+        }
+      ]
+    }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Crimson Pro, Newsreader, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Early Theme Init to Prevent Flash of Unstyled Theme (FOUC) -->
+  <script>
+    (function () {
+      try {
+        const theme = localStorage.getItem('physicsCoreTheme');
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Marked.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+  <style>
+    .katex-mathml {
+      position: absolute !important;
+      clip: rect(1px, 1px, 1px, 1px) !important;
+      padding: 0 !important;
+      border: 0 !important;
+      height: 1px !important;
+      width: 1px !important;
+      overflow: hidden !important;
+    }
+
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-card: #ffffff;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --border-subtle: #e2e8f0;
+    }
+    .dark {
+      --bg-canvas: #030712;
+      --bg-card: #0f172a;
+      --ink-primary: #f8fafc;
+      --ink-secondary: #94a3b8;
+      --border-subtle: #1e293b;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Hide scrollbars for neat pill rows */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Block PDF printing */
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+
+    /* Strict Read-Only Protection on Student Portal Content */
+    .student-protected,
+    .student-protected * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    /* Academic Typography inside rendered physics cards */
+    .physics-prose {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: #1e293b;
+    }
+
+    .physics-prose h3,
+    .physics-prose h4 {
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .physics-prose p {
+      margin-bottom: 0.75rem;
+    }
+
+    .physics-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .physics-prose ul,
+    .physics-prose ol {
+      margin: 0.5rem 0 0.85rem 1.35rem;
+    }
+
+    .physics-prose ul {
+      list-style-type: disc;
+    }
+
+    .physics-prose ol {
+      list-style-type: decimal;
+    }
+
+    .physics-prose li {
+      margin-bottom: 0.35rem;
+    }
+
+    .physics-prose strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .physics-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.88rem;
+      background-color: #ffffff;
+    }
+
+    .physics-prose th,
+    .physics-prose td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+
+    .physics-prose th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .physics-prose tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Custom tcolorbox-style Academic Callout Containers (all-around hairline borders, no thick left stripe) */
+    .tcb-box {
+      border-radius: 0.65rem;
+      margin: 1.15rem 0;
+      overflow: hidden;
+      border: 1px solid;
+    }
+
+    .tcb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid;
+    }
+
+    .tcb-body {
+      padding: 0.95rem 1.15rem;
+    }
+
+    /* [STATEMENT] - Slate/Blue Theorem Box */
+    .tcb-statement {
+      background-color: #f8fafc;
+      border-color: #bfdbfe;
+    }
+    .tcb-statement .tcb-header {
+      background-color: #eff6ff;
+      color: #1e40af;
+      border-bottom-color: #dbeafe;
+    }
+    .tcb-statement .tcb-body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.14rem;
+      line-height: 1.65;
+      color: #0f172a;
+    }
+
+    /* [DERIVATION] - Clean Mathematical Proof Container with Crimson Pro */
+    .tcb-derivation {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+    }
+    .tcb-derivation .tcb-header {
+      background-color: #f1f5f9;
+      color: #334155;
+      border-bottom-color: #e2e8f0;
+    }
+    .tcb-derivation .tcb-body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.72;
+      color: #1e293b;
+    }
+
+    /* [RESULT] - Emerald/Amber Highlighted Formula Box */
+    .tcb-result {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border-color: #6ee7b7;
+    }
+    .tcb-result .tcb-header {
+      background-color: rgba(16, 185, 129, 0.12);
+      color: #065f46;
+      border-bottom-color: #a7f3d0;
+    }
+    .tcb-result .tcb-body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #064e3b;
+    }
+
+    /* [TIP] - Conceptual Note / Exam Edge Callout */
+    .tcb-tip {
+      background-color: #fffbeb;
+      border-color: #fde68a;
+    }
+    .tcb-tip .tcb-header {
+      background-color: #fef3c7;
+      color: #92400e;
+      border-bottom-color: #fde68a;
+    }
+    .tcb-tip .tcb-body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.91rem;
+      line-height: 1.65;
+      color: #78350f;
+    }
+
+    /* KaTeX overflow handling */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.45rem 0.25rem;
+      margin: 0.6rem 0 !important;
+    }
+
+    /* Diagram Figure Styling */
+    .physics-figure {
+      margin: 1.25rem auto;
+      padding: 1rem;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      max-width: 620px;
+      text-align: center;
+    }
+
+    .physics-figure svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .physics-figcaption {
+      margin-top: 0.65rem;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: #475569;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 0.45rem;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .dark-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    .dark-scroll::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-150">
+
+  <!-- TOP READING PROGRESS BAR (Subtle 2.5px Gradient Track) -->
+  <div id="reading-progress-bar" class="fixed top-0 left-0 h-[2.5px] z-50 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-400 transition-all duration-75 pointer-events-none" style="width: 0%;"></div>
+
+  <!-- TOP NAVIGATION BAR (Quiet Google Arts & Culture Gallery Chrome) -->
+  <header id="top-navbar" class="sticky top-0 z-40 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/90 transition-colors">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6">
+      <!-- Zone 1: Unified Chapters Slide-Over Drawer Toggle + Brand Logo -->
+      <div class="flex items-center gap-2 sm:gap-4 min-w-0 shrink-0">
+        <button id="sidebar-toggle-btn" type="button" class="px-2.5 py-1.5 -ml-1 sm:-ml-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer" aria-label="Open Chapters Drawer" aria-expanded="false" aria-controls="student-sidebar" title="Browse Classes & Chapters">
+          <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span class="hidden sm:inline text-xs font-semibold">Chapters</span>
+        </button>
+
+        <div id="brand-logo" class="flex items-center gap-2 select-none whitespace-nowrap shrink-0"></div>
+
+        <div id="navbar-route-pill-slot" class="hidden sm:flex items-center shrink-0"></div>
+      </div>
+
+      <!-- Zone 2: Quick Search Trigger Button + Top 25 Mount + Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3.5 shrink-0">
+        <!-- Quick Search Trigger Button -->
+        <button id="quick-search-trigger" type="button" aria-label="Search notes, formulas, CBQs" title="Search notes, formulas, CBQs (Ctrl K)" class="flex items-center gap-2.5 p-2 sm:px-3.5 sm:py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] hover:bg-slate-100 dark:hover:bg-slate-800/90 text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-medium transition-all hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer">
+          <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span class="hidden md:inline">Search notes, formulas, CBQs…</span>
+          <span class="hidden sm:inline md:hidden">Search…</span>
+          <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-500 dark:text-slate-400 shadow-2xs">Ctrl K</kbd>
+        </button>
+
+        <!-- Clean Container for Top 25 Board Derivations button (Class XII only) -->
+        <nav id="public-header-nav" class="flex items-center"></nav>
+
+        <!-- Compact PWA Install App Trigger Slot -->
+        <div id="pwa-install-slot" class="flex items-center"></div>
+
+        <!-- Light / Dark Mode Toggle Button -->
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark Mode" title="Toggle Light / Dark Mode" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Zone 3: Studio Controls (100% Hidden until unlocked) -->
+        <div id="studio-header-bar" class="hidden items-center gap-2 flex-wrap">
+          <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="switch-student-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm whitespace-nowrap shrink-0">
+              Student Portal
+            </button>
+            <button id="switch-studio-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+              Authoring Studio
+            </button>
+          </div>
+
+          <button id="export-db-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+            Export JSON DB
+          </button>
+
+          <button id="import-db-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12"/></svg>
+            Import JSON DB
+          </button>
+          <input id="import-db-file" type="file" accept=".json,application/json" class="hidden" />
+
+          <button id="lock-studio-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Lock &amp; Hide Studio
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 0: FLUXLAB EXPLORE HUB (/) ==================== -->
+  <div id="explore-hub-slot" class="hidden flex-1 w-full"></div>
+  <div id="graphs-atlas-slot" class="hidden flex-1 w-full"></div>
+  <div id="what-if-slot" class="hidden flex-1 w-full"></div>
+  <div id="diagrams-atlas-slot" class="hidden flex-1 w-full"></div>
+
+  <!-- ==================== VIEW 1: PUBLIC STUDENT READ-ONLY PORTAL ==================== -->
+  <div id="student-portal-view" class="flex-1 w-full relative">
+
+    <!-- Unified Slide-Over Drawer Backdrop (All Viewports) -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 top-16 bg-slate-950/45 dark:bg-slate-950/70 backdrop-blur-xs z-30 transition-opacity cursor-pointer" aria-hidden="true"></div>
+
+    <!-- LEFT CURRICULUM & CHAPTERS DRAWER (Hidden by Default on All Viewports) -->
+    <aside id="student-sidebar" role="dialog" aria-label="Curriculum and Chapters Navigation" class="fixed top-16 left-0 z-40 w-80 max-w-[88vw] h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col transform -translate-x-full transition-transform duration-200 shrink-0">
+      <!-- Class Switcher -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Select Curriculum</p>
+          <button id="sidebar-close-btn" type="button" aria-label="Close Chapters Drawer" title="Close Drawer (Esc)" class="p-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+          <button type="button" data-class="XII" class="class-switch-btn py-2 px-3 rounded-lg text-xs font-bold transition-colors bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-sm whitespace-nowrap text-center">
+            Class XII
+          </button>
+          <button type="button" data-class="XI" class="class-switch-btn py-2 px-3 rounded-lg text-xs font-bold transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap text-center">
+            Class XI
+          </button>
+          <button type="button" data-class="X" class="class-switch-btn py-2 px-3 rounded-lg text-xs font-bold transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap text-center">
+            Class X
+          </button>
+          <button type="button" data-class="IX" class="class-switch-btn py-2 px-3 rounded-lg text-xs font-bold transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap text-center">
+            Class IX
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Chapter List -->
+      <div class="flex-1 overflow-y-auto p-3 space-y-1 tabular-nums" id="chapter-list-container">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Discreet Footer with Hidden Padlock Trigger -->
+      <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400 dark:text-slate-500">
+        <span>NCERT Rationalised Syllabus</span>
+        <button id="footer-padlock-btn" type="button" title="Author Access" class="p-1.5 text-slate-400 dark:text-slate-500 opacity-30 hover:opacity-75 transition-opacity rounded cursor-pointer" aria-label="Author Studio Lock">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT READER (Full-Width Viewport Shell) -->
+    <main id="student-main-reader" class="w-full py-6 sm:py-8 transition-all">
+      <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <!-- Top Chapter Hero Header -->
+        <section id="chapter-hero-section" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 mb-6 shadow-xs relative overflow-hidden transition-colors">
+          <!-- Dynamic Topic Accent Gradient Bar -->
+          <div id="chapter-accent-bar" class="absolute top-0 left-0 right-0 h-[3.5px] bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 transition-all duration-300"></div>
+
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <!-- Clean metadata line with clickable Breadcrumb Drawer Trigger -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 tabular-nums">
+                <button id="hero-chapter-drawer-pill" type="button" title="Open Curriculum &amp; Chapters Drawer" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 hover:border-indigo-300 dark:hover:border-sky-600 hover:bg-indigo-50/70 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 transition-colors cursor-pointer">
+                  <span id="header-class-badge" class="font-bold">Class XII</span>
+                  <span aria-hidden="true" class="text-slate-400">&middot;</span>
+                  <span id="header-chapter-num" class="text-slate-700 dark:text-slate-200">Chapter 1 of 14</span>
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <span aria-hidden="true">&middot;</span>
+                <span>CBSE High-Yield Digital Compendium</span>
+              </div>
+              <h1 id="header-chapter-title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight font-serif">
+                Electric Charges and Fields
+              </h1>
+              <div id="header-counters" class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                <!-- Counters injected by JS as clean items without awkward dangling dots -->
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button id="formula-sheet-btn" type="button" title="Open Quick Formula &amp; Mandatory CBSE Board Graph Sheet" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/80 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-900 dark:text-indigo-200 text-xs sm:text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-xs whitespace-nowrap shrink-0 cursor-pointer">
+                <svg class="w-4 h-4 text-indigo-700 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span>Formula &amp; Graph Sheet</span>
+              </button>
+
+              <button id="fullscreen-reader-btn" type="button" aria-pressed="false" title="Toggle Full-Screen Reader (Esc to exit)" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-xs whitespace-nowrap shrink-0 cursor-pointer">
+                <svg id="fullscreen-icon-expand" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4m12-4v4h-4"/>
+                </svg>
+                <svg id="fullscreen-icon-collapse" class="w-4 h-4 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 9H4V4m11 5h5V4M9 15H4v5m11-5h5v5"/>
+                </svg>
+                <span id="fullscreen-reader-label">Full-Screen Reader</span>
+              </button>
+
+              <a id="drive-notes-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-sm whitespace-nowrap shrink-0 cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm8.58 0H9.43l6.56 11.5h6.86L16.29 3.5zm-1.15 12.5H3.86L.43 22h11.29l3.42-6z" opacity="0.9"/>
+                </svg>
+                Open Supplementary Notes (Google Drive)
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Frosted-Glass Filter Bar (Full Viewport Width, Aligned Inner Container) -->
+      <nav id="sticky-filter-bar" class="sticky top-16 z-20 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 mb-6 transition-colors shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 md:px-8 py-2.5">
+          <div class="flex items-center justify-between gap-2.5 sm:gap-3">
+            <div class="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar tabular-nums" id="category-tabs-container">
+              <button type="button" data-cat="derivations" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-xs whitespace-nowrap shrink-0 dark:bg-white dark:text-slate-900 dark:border-white">
+                Core Derivations <span class="ml-1 opacity-90 text-slate-200 dark:text-slate-700" id="tab-count-derivations">(0)</span>
+              </button>
+              <button type="button" data-cat="examples" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+                Selected NCERT Examples <span class="ml-1 opacity-75" id="tab-count-examples">(0)</span>
+              </button>
+              <button type="button" data-cat="exercises" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+                Selected NCERT Exercises <span class="ml-1 opacity-75" id="tab-count-exercises">(0)</span>
+              </button>
+              <button type="button" data-cat="competitive" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+                ★ Reference &amp; Competitive Edge <span class="ml-1 opacity-75" id="tab-count-competitive">(0)</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div id="note-font-size-slot" class="shrink-0"></div>
+              <button id="fullscreen-exit-pill-btn" type="button" title="Exit Full-Screen Reader (Esc)" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-900 dark:border-cyan-400 bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 9H4V4m11 5h5V4M9 15H4v5m11-5h5v5"/>
+                </svg>
+                <span>Exit Full Screen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <!-- Compact Jump-to-Topic Strip (Class IX, X & XI Chapter Notes) -->
+        <div id="topic-jump-strip-slot"></div>
+
+        <!-- Student Content Cards Feed (Strictly Protected) -->
+        <div id="student-cards-feed" class="space-y-8 student-protected">
+          <!-- Cards injected dynamically -->
+        </div>
+
+        <!-- Bottom Chapter Navigation (Previous / Next Chapter) -->
+        <nav id="bottom-chapter-nav" aria-label="Chapter Navigation" class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="prev-chapter-btn" type="button" class="group text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-sky-700 hover:shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer">
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">&larr; Previous Chapter</span>
+              <span id="prev-chapter-title" class="block text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 truncate"></span>
+            </div>
+          </button>
+          <button id="next-chapter-btn" type="button" class="group text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-sky-700 hover:shadow-sm transition-all flex items-center justify-end gap-3 cursor-pointer sm:col-start-2">
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Next Chapter &rarr;</span>
+              <span id="next-chapter-title" class="block text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 truncate"></span>
+            </div>
+          </button>
+        </nav>
+
+        <!-- Subtle bottom notice -->
+        <footer class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 dark:text-slate-500">
+          <span>FluxLab &mdash; Read-Only Study Edition</span>
+          <span>Use the Google Drive button above for downloadable printable handouts.</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 2: PRIVATE SPLIT-SCREEN AUTHORING STUDIO ==================== -->
+  <div id="authoring-studio-view" class="hidden flex-1 flex-col lg:flex-row h-[calc(100vh-4rem)] overflow-hidden">
+
+    <!-- LEFT PANE: DARK-MODE CODE EDITOR -->
+    <section class="w-full lg:w-1/2 bg-slate-950 text-slate-100 flex flex-col h-1/2 lg:h-full border-b lg:border-b-0 lg:border-r border-slate-800">
+      <!-- Studio Controls Bar -->
+      <div class="p-4 bg-slate-900 border-b border-slate-800 space-y-3 shrink-0">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-xs font-bold tracking-wide text-slate-200">LaTeX &amp; TikZ Authoring Studio</h2>
+            <span class="text-slate-600" aria-hidden="true">&middot;</span>
+            <span id="studio-editing-badge" class="text-xs font-mono text-indigo-300">New Entry Mode</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="studio-new-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors whitespace-nowrap shrink-0">
+              + New Blank
+            </button>
+            <button id="studio-load-btn" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition-colors whitespace-nowrap shrink-0">
+              Load Existing Entry for Editing
+            </button>
+          </div>
+        </div>
+
+        <!-- Metadata Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-3">
+            <label for="ed-class" class="block text-[11px] font-medium text-slate-400 mb-1">Class</label>
+            <select id="ed-class" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
+              <option value="XII">Class XII</option>
+              <option value="XI">Class XI</option>
+              <option value="X">Class X</option>
+              <option value="IX">Class IX</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-5">
+            <label for="ed-chapter" class="block text-[11px] font-medium text-slate-400 mb-1">Chapter</label>
+            <select id="ed-chapter" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"></select>
+          </div>
+
+          <div class="sm:col-span-4">
+            <label for="ed-category" class="block text-[11px] font-medium text-slate-400 mb-1">Category</label>
+            <select id="ed-category" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
+              <option value="derivations">Core Derivations</option>
+              <option value="examples">Selected NCERT Examples</option>
+              <option value="exercises">Selected NCERT Exercises</option>
+              <option value="competitive">★ Reference &amp; Competitive Edge</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-5">
+            <label for="ed-title" class="block text-[11px] font-medium text-slate-400 mb-1">Entry Title</label>
+            <input id="ed-title" type="text" placeholder="e.g., Electric Field on the Axial Line of a Dipole" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="sm:col-span-4">
+            <label for="ed-pyq-tag" class="block text-[11px] font-medium text-slate-400 mb-1">CBSE PYQ &amp; Marks Tag (Optional)</label>
+            <input id="ed-pyq-tag" type="text" placeholder="e.g., CBSE 5M • Repeated 5× (2024, 2023)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="sm:col-span-3">
+            <label for="ed-source-badge" class="block text-[11px] font-medium text-slate-400 mb-1">Source Badge</label>
+            <select id="ed-source-badge" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
+              <option value="">None (Standard NCERT)</option>
+              <option value="Halliday, Resnick &amp; Walker">Halliday, Resnick &amp; Walker</option>
+              <option value="Serway &amp; Jewett">Serway &amp; Jewett</option>
+              <option value="Young &amp; Freedman">Young &amp; Freedman</option>
+              <option value="JEE Main / NEET Archive">JEE Main / NEET Archive</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-12 flex items-end gap-2">
+            <div class="flex-1">
+              <label for="ed-drive-url" class="block text-[11px] font-medium text-slate-400 mb-1">Chapter Google Drive Notes URL</label>
+              <input id="ed-drive-url" type="url" placeholder="https://drive.google.com/..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 font-mono placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+            </div>
+            <button id="save-drive-url-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-blue-300 whitespace-nowrap shrink-0">
+              Save URL
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-Insert Toolbar -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800">
+          <span class="text-[11px] font-medium text-slate-400 mr-1">Insert:</span>
+          <button type="button" class="qi-btn px-2 py-1 rounded bg-blue-950/70 hover:bg-blue-900 text-blue-200 border border-blue-800/60 text-[11px] font-mono whitespace-nowrap shrink-0" data-snippet="[STATEMENT]\nState the law or problem here...\n[/STATEMENT]\n">[STATEMENT]</button>
+          <button type="button" class="qi-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-mono whitespace-nowrap shrink-0" data-snippet="[DERIVATION]\nStep-by-step mathematical proof...\n[/DERIVATION]\n">[DERIVATION]</button>
+          <button type="button" class="qi-btn px-2 py-1 rounded bg-emerald-950/70 hover:bg-emerald-900 text-emerald-200 border border-emerald-800/60 text-[11px] font-mono whitespace-nowrap shrink-0" data-snippet="[RESULT]\n$$\n\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2} \\hat{r}\n$$\n[/RESULT]\n">[RESULT]</button>
+          <button type="button" class="qi-btn px-2 py-1 rounded bg-amber-950/70 hover:bg-amber-900 text-amber-200 border border-amber-800/60 text-[11px] font-mono whitespace-nowrap shrink-0" data-snippet="[TIP]\n**Exam Tip:** Always specify the direction of the vector.\n[/TIP]\n">[TIP]</button>
+          <button type="button" class="qi-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-mono whitespace-nowrap shrink-0" data-snippet="\\frac{1}{4\\pi\\varepsilon_0}">\frac{1}{4\pi\varepsilon_0}</button>
+          <button type="button" class="qi-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-mono whitespace-nowrap shrink-0" data-snippet="\\oint \\vec{E}\\cdot d\\vec{S}">\oint \vec{E}\cdot d\vec{S}</button>
+          <button type="button" class="qi-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-mono whitespace-nowrap shrink-0" data-snippet="$$\n\\begin{aligned}\nE &= \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2} \\\\\n  &= k \\frac{q}{r^2}\n\\end{aligned}\n$$\n">\begin{aligned}</button>
+          <button type="button" id="qi-tikz-btn" class="px-2 py-1 rounded bg-purple-950/70 hover:bg-purple-900 text-purple-200 border border-purple-800/60 text-[11px] font-mono whitespace-nowrap shrink-0">+ \begin{tikzpicture}</button>
+        </div>
+      </div>
+
+      <!-- Code Editor Textarea -->
+      <div class="flex-1 p-3 overflow-hidden flex flex-col">
+        <textarea id="ed-content" spellcheck="false" placeholder="Write Markdown, LaTeX ($...$, $$...$$), [STATEMENT]...[/STATEMENT], [DIAGRAM:...], or \begin{figure}...\begin{tikzpicture}...\end{tikzpicture}...\end{figure}..." class="w-full h-full bg-slate-950 text-slate-100 font-mono text-xs sm:text-[13px] leading-relaxed p-3 rounded-lg border border-slate-800 focus:outline-none focus:border-blue-500 resize-none dark-scroll"></textarea>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="p-3 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <button id="studio-delete-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-800/60 transition-colors disabled:opacity-40 whitespace-nowrap shrink-0" disabled>
+          Delete Entry
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span id="studio-status-msg" class="text-xs text-slate-400"></span>
+          <button id="studio-publish-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition-colors whitespace-nowrap shrink-0">
+            Publish / Update Entry
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: LIVE ACADEMIC PREVIEW -->
+    <section class="w-full lg:w-1/2 bg-slate-100 h-1/2 lg:h-full overflow-y-auto p-4 sm:p-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between mb-3 text-xs text-slate-500">
+          <span class="font-semibold text-slate-700">Live Academic Preview</span>
+          <span>Markdown &middot; KaTeX &middot; tcolorbox &middot; TikZ-to-SVG</span>
+        </div>
+
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2">
+            <span id="prev-cat-badge" class="font-semibold text-slate-700">Core Derivations</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="prev-pyq-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200">CBSE 5M &bull; Repeated 5&times;</span>
+            <span id="prev-source-sep" class="hidden" aria-hidden="true">&middot;</span>
+            <span id="prev-source-badge" class="hidden font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md"></span>
+          </div>
+          <h3 id="prev-title" class="text-xl sm:text-2xl font-bold text-slate-900 font-serif mb-4 pb-3 border-b border-slate-100">
+            Untitled Entry Preview
+          </h3>
+          <div id="prev-rendered-body" class="physics-prose"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- PASSCODE UNLOCK MODAL -->
+  <div id="passcode-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full p-6">
+      <div class="flex items-center gap-2.5 mb-2">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">Authoring Studio Access</h3>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">Enter the private studio passcode to unlock LaTeX &amp; TikZ authoring tools.</p>
+      <input id="passcode-input" type="password" placeholder="Enter passcode..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 mb-2" />
+      <p id="passcode-error" class="hidden text-xs text-rose-600 font-medium mb-3">Incorrect passcode. Please try again.</p>
+      <div class="flex justify-end gap-2 mt-3">
+        <button id="passcode-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button id="passcode-submit-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">Unlock Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOAD EXISTING ENTRY MODAL -->
+  <div id="load-entry-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[80vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Load Existing Entry for Editing</h3>
+          <p class="text-xs text-slate-500">Select an entry from the database to inspect or modify.</p>
+        </div>
+        <button id="close-load-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-3 border-b border-slate-100 bg-slate-50">
+        <input id="load-entry-search" type="text" placeholder="Search by title, chapter, or category..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white focus:outline-none focus:border-slate-400" />
+      </div>
+      <div id="load-entry-list" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK FORMULA & MANDATORY CBSE GRAPH SHEET MODAL (READ-ONLY) -->
+  <div id="formula-sheet-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 student-protected">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-6xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Top Header -->
+      <div class="px-5 sm:px-7 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-800/90 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shrink-0">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
+            <span id="fs-unit-label" class="font-semibold text-slate-800 dark:text-slate-200">Unit I: Electrostatics</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="fs-unit-weightage" class="font-semibold text-indigo-700 dark:text-indigo-400">16 Marks</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>CBSE Board Quick Revision Compendium</span>
+          </div>
+          <h2 id="fs-modal-title" class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-slate-100 font-serif tracking-tight">
+            Chapter 1: Electric Charges and Fields &mdash; Formula &amp; Graph Sheet
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+          <label for="fs-chapter-select" class="sr-only">Switch Chapter Formula Sheet</label>
+          <select id="fs-chapter-select" class="max-w-[260px] sm:max-w-[310px] truncate px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus:border-slate-900 dark:focus:border-slate-100"></select>
+          <button id="close-formula-sheet-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            <span>Close (Esc)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="formula-sheet-body" class="flex-1 overflow-y-auto p-5 sm:p-8 space-y-8 bg-white dark:bg-slate-900">
+        <!-- Populated dynamically with Master Formula Table + Mandatory CBSE Graphs -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-start gap-3 transition-all duration-200 opacity-0 pointer-events-none translate-y-2">
+    <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.4 14.54A2 2 0 003.62 21h16.76a2 2 0 001.73-2.6L13.71 3.86a2 2 0 00-3.42 0z"/>
+    </svg>
+    <p id="toast-message" class="text-xs leading-relaxed font-medium text-slate-100"></p>
+  </div>
+
+  <!-- React Mount Point -->
+  <div id="root"></div>
+
+  <!-- Vite CSS & Entry Hook -->
+  <script type="module" src="/src/main.tsx"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==========================================================================
+         1. MODULAR DATABASE BINDINGS (Populated via /src/data/index.ts)
+         ========================================================================== */
+      let SYLLABUS = { XII: [], XI: [], X: [], IX: [], 'Class XII': [], 'Class XI': [], 'Class X': [], 'Class IX': [] };
+      let CATEGORY_META = {
+        derivations: { label: 'Core Derivations' },
+        examples: { label: 'Selected NCERT Examples' },
+        exercises: { label: 'Selected NCERT Exercises' },
+        competitive: { label: '★ Reference & Competitive Edge' },
+      };
+      let PREBUILT_DIAGRAMS = {};
+      let DEFAULT_ENTRIES = [];
+      let DEFAULT_DRIVE_LINKS = {};
+      let CLASS12_FORMULA_SHEETS = {};
+      let CLASS11_FORMULA_SHEETS = {};
+      let CLASS10_FORMULA_SHEETS = {};
+      let CLASS9_FORMULA_SHEETS = {};
+      let FORMULA_SHEET_CHAPTERS = { IX: [1, 2, 3, 4], XI: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], XII: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], X: [1, 2, 3, 4] };
+      let CBSE_CLASS12_UNIT_WEIGHTAGE = [];
+      let CBSE_CLASS11_UNIT_WEIGHTAGE = [];
+      let getEntryPyqTag = function () { return 'CBSE Board / NCERT Select'; };
+      const loadingClassKeys = new Set();
+      function normLoaderClassKey(raw) {
+        const s = String(raw || '').replace(/^Class\s+/i, '').trim().toUpperCase();
+        if (s === 'X' || s === '10') return 'X';
+        if (s === 'XI' || s === '11') return 'XI';
+        if (s === 'IX' || s === '9') return 'IX';
+        return 'XII';
+      }
+
+      const DB_KEY = 'physics_core_db_v34';
+      const PASSCODE = 'physics2026';
+
+      /* ==========================================================================
+         3. CLIENT-SIDE TIKZ-TO-SVG PARSER & COMPILER
+         ========================================================================== */
+      const TIKZ_COLOR_MAP = {
+        red: '#dc2626',
+        blue: '#2563eb',
+        green: '#16a34a',
+        emerald: '#059669',
+        amber: '#d97706',
+        orange: '#ea580c',
+        purple: '#7c3aed',
+        slate: '#334155',
+        gray: '#64748b',
+        grey: '#64748b',
+        black: '#0f172a',
+        white: '#ffffff',
+      };
+
+      function resolveTikzColor(name, defaultColor = '#0f172a') {
+        if (!name) return defaultColor;
+        const clean = name.trim().toLowerCase();
+        if (TIKZ_COLOR_MAP[clean]) return TIKZ_COLOR_MAP[clean];
+        if (clean.startsWith('#')) return clean;
+        return defaultColor;
+      }
+
+      function formatSvgMathLabel(rawText) {
+        if (!rawText) return '';
+        let txt = rawText.trim().replace(/\$/g, '');
+        txt = txt
+          .replace(/\\vec\s*\{([^}]+)\}/g, '$1\u20D7')
+          .replace(/\\hat\s*\{([^}]+)\}/g, '$1\u0302')
+          .replace(/\\overline\s*\{([^}]+)\}/g, '$1')
+          .replace(/\\bar\s*\{([^}]+)\}/g, '$1\u0304')
+          .replace(/\\varepsilon_0/g, 'ε₀')
+          .replace(/\\varepsilon/g, 'ε')
+          .replace(/\\epsilon_0/g, 'ε₀')
+          .replace(/\\epsilon/g, 'ε')
+          .replace(/\\mu_0/g, 'μ₀')
+          .replace(/\\partial/g, '∂')
+          .replace(/\\nabla/g, '∇')
+          .replace(/\\theta/g, 'θ')
+          .replace(/\\Theta/g, 'Θ')
+          .replace(/\\alpha/g, 'α')
+          .replace(/\\beta/g, 'β')
+          .replace(/\\gamma/g, 'γ')
+          .replace(/\\Gamma/g, 'Γ')
+          .replace(/\\lambda/g, 'λ')
+          .replace(/\\Lambda/g, 'Λ')
+          .replace(/\\sigma/g, 'σ')
+          .replace(/\\Sigma/g, 'Σ')
+          .replace(/\\Phi/g, 'Φ')
+          .replace(/\\phi/g, 'φ')
+          .replace(/\\varphi/g, 'φ')
+          .replace(/\\Delta/g, 'Δ')
+          .replace(/\\delta/g, 'δ')
+          .replace(/\\omega/g, 'ω')
+          .replace(/\\Omega/g, 'Ω')
+          .replace(/\\tau/g, 'τ')
+          .replace(/\\rho/g, 'ρ')
+          .replace(/\\nu/g, 'ν')
+          .replace(/\\eta/g, 'η')
+          .replace(/\\pi/g, 'π')
+          .replace(/\\mu/g, 'μ')
+          .replace(/\\infty/g, '∞')
+          .replace(/\\propto/g, '∝')
+          .replace(/\\approx/g, '≈')
+          .replace(/\\neq|\\ne\b/g, '≠')
+          .replace(/\\leq|\\le\b/g, '≤')
+          .replace(/\\geq|\\ge\b/g, '≥')
+          .replace(/\\pm/g, '±')
+          .replace(/\\mp/g, '∓')
+          .replace(/\\times/g, '×')
+          .replace(/\\cdot/g, '·')
+          .replace(/\\perp/g, '⊥')
+          .replace(/\\parallel/g, '∥')
+          .replace(/\\to\b|\\rightarrow/g, '→')
+          .replace(/\\leftarrow/g, '←')
+          .replace(/\\Rightarrow/g, '⇒')
+          .replace(/\\circ/g, '°')
+          .replace(/\\sqrt\s*\{([^}]+)\}/g, '√($1)')
+          .replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '$1/$2')
+          .replace(/\\(?:text|mathrm|mathbf|mathcal)\s*\{([^}]+)\}/g, '$1')
+          .replace(/\\[,;!]/g, ' ')
+          .replace(/\\\s+/g, ' ')
+          .replace(/\^\{\s*°\s*\}|\^°/g, '°')
+          .replace(/_\{([^{}]+)\}/g, '@@SUB_OPEN@@$1@@BRACE_CLOSE@@')
+          .replace(/\^\{([^{}]+)\}/g, '@@SUP_OPEN@@$1@@BRACE_CLOSE@@')
+          .replace(/\{|\}/g, '')
+          .replace(/@@SUB_OPEN@@/g, '_{')
+          .replace(/@@SUP_OPEN@@/g, '^{')
+          .replace(/@@BRACE_CLOSE@@/g, '}');
+        return txt;
+      }
+
+      function compileTikzToSvg(tikzCode, captionText) {
+        try {
+          const coords = {};
+          const commands = [];
+
+          const lines = tikzCode
+            .split('\n')
+            .map((l) => l.replace(/%.*$/, '').trim())
+            .filter(Boolean)
+            .join(' ');
+
+          const stmts = lines.split(';').map((s) => s.trim()).filter(Boolean);
+
+          function parseCoord(token) {
+            const inner = token.trim().replace(/^\(|\)$/g, '').trim();
+            if (coords[inner]) return coords[inner];
+            if (inner.includes(':')) {
+              const [angStr, radStr] = inner.split(':');
+              const ang = (parseFloat(angStr) * Math.PI) / 180;
+              const rad = parseFloat(radStr);
+              if (!isNaN(ang) && !isNaN(rad)) {
+                return { x: rad * Math.cos(ang), y: rad * Math.sin(ang) };
+              }
+            }
+            const parts = inner.split(',').map((v) => parseFloat(v.trim()));
+            if (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+              return { x: parts[0], y: parts[1] };
+            }
+            return null;
+          }
+
+          function parseOptions(optStr) {
+            const opts = {
+              stroke: '#0f172a',
+              fill: 'none',
+              strokeWidth: 1.8,
+              dasharray: '',
+              arrowStart: false,
+              arrowEnd: false,
+              opacity: 1,
+              pos: '',
+            };
+            if (!optStr) return opts;
+            const tokens = optStr.split(',').map((t) => t.trim()).filter(Boolean);
+            for (const tok of tokens) {
+              if (tok === 'thick') opts.strokeWidth = 2.3;
+              else if (tok === 'ultra thick') opts.strokeWidth = 3.2;
+              else if (tok === 'thin') opts.strokeWidth = 1.1;
+              else if (tok === 'dashed') opts.dasharray = '6,4';
+              else if (tok === 'dotted') opts.dasharray = '2,3';
+              else if (tok === '->') opts.arrowEnd = true;
+              else if (tok === '<-') opts.arrowStart = true;
+              else if (tok === '<->') { opts.arrowStart = true; opts.arrowEnd = true; }
+              else if (tok.startsWith('fill=')) opts.fill = resolveTikzColor(tok.slice(5), '#cbd5e1');
+              else if (tok.startsWith('draw=')) opts.stroke = resolveTikzColor(tok.slice(5), '#0f172a');
+              else if (tok.startsWith('color=')) opts.stroke = resolveTikzColor(tok.slice(6), '#0f172a');
+              else if (tok.startsWith('opacity=') || tok.startsWith('fill opacity=')) {
+                const v = parseFloat(tok.split('=')[1]);
+                if (!isNaN(v)) opts.opacity = v;
+              } else if (['above', 'below', 'left', 'right', 'above right', 'above left', 'below right', 'below left', 'midway'].includes(tok)) {
+                opts.pos = tok;
+              } else if (TIKZ_COLOR_MAP[tok.toLowerCase()]) {
+                opts.stroke = TIKZ_COLOR_MAP[tok.toLowerCase()];
+              }
+            }
+            return opts;
+          }
+
+          const allPts = [];
+          function registerPt(p) {
+            if (p) allPts.push(p);
+          }
+
+          for (const stmt of stmts) {
+            const coordMatch = stmt.match(/^\\coordinate\s*\(([^)]+)\)\s*at\s*\(([^)]+)\)/);
+            if (coordMatch) {
+              const p = parseCoord(coordMatch[2]);
+              if (p) {
+                coords[coordMatch[1].trim()] = p;
+                registerPt(p);
+              }
+              continue;
+            }
+
+            const nodeMatch = stmt.match(/^\\node(?:\s*\[([^\]]*)\])?\s*(?:\(([^)]*)\)\s*)?at\s*\(([^)]+)\)\s*\{([\s\S]*)\}$/);
+            if (nodeMatch) {
+              const opts = parseOptions(nodeMatch[1]);
+              const p = parseCoord(nodeMatch[3]);
+              if (p) {
+                if (nodeMatch[2]) coords[nodeMatch[2].trim()] = p;
+                registerPt(p);
+                commands.push({ type: 'node', p, opts, text: nodeMatch[4] });
+              }
+              continue;
+            }
+
+            const drawMatch = stmt.match(/^\\(draw|filldraw|fill)\s*(?:\[([^\]]*)\])?\s*([\s\S]+)$/);
+            if (drawMatch) {
+              const kind = drawMatch[1];
+              const opts = parseOptions(drawMatch[2]);
+              if (kind === 'filldraw' && opts.fill === 'none') opts.fill = opts.stroke;
+              if (kind === 'fill') {
+                if (opts.fill === 'none') opts.fill = opts.stroke;
+                opts.stroke = 'none';
+              }
+              const body = drawMatch[3].trim();
+
+              const circleMatch = body.match(/^\(([^)]+)\)\s*circle\s*\(([^)]+)\)/);
+              if (circleMatch) {
+                const c = parseCoord(circleMatch[1]);
+                const r = parseFloat(circleMatch[2]);
+                if (c && !isNaN(r)) {
+                  registerPt({ x: c.x - r, y: c.y - r });
+                  registerPt({ x: c.x + r, y: c.y + r });
+                  commands.push({ type: 'circle', c, r, opts });
+                }
+                continue;
+              }
+
+              const rectMatch = body.match(/^\(([^)]+)\)\s*rectangle\s*\(([^)]+)\)/);
+              if (rectMatch) {
+                const p1 = parseCoord(rectMatch[1]);
+                const p2 = parseCoord(rectMatch[2]);
+                if (p1 && p2) {
+                  registerPt(p1);
+                  registerPt(p2);
+                  commands.push({ type: 'rect', p1, p2, opts });
+                }
+                continue;
+              }
+
+              const arcMatch = body.match(/^\(([^)]+)\)\s*arc\s*\(([^:]+):([^:]+):([^)]+)\)/);
+              if (arcMatch) {
+                const startPt = parseCoord(arcMatch[1]);
+                const a1 = parseFloat(arcMatch[2]);
+                const a2 = parseFloat(arcMatch[3]);
+                const r = parseFloat(arcMatch[4]);
+                if (startPt && !isNaN(a1) && !isNaN(a2) && !isNaN(r)) {
+                  const rad1 = (a1 * Math.PI) / 180;
+                  const rad2 = (a2 * Math.PI) / 180;
+                  const cx = startPt.x - r * Math.cos(rad1);
+                  const cy = startPt.y - r * Math.sin(rad1);
+                  const endPt = { x: cx + r * Math.cos(rad2), y: cy + r * Math.sin(rad2) };
+                  registerPt(startPt);
+                  registerPt(endPt);
+                  commands.push({ type: 'arc', startPt, endPt, a1, a2, r, opts });
+                }
+                continue;
+              }
+
+              let inlineNode = null;
+              let cleanBody = body;
+              const inlineNodeMatch = cleanBody.match(/node(?:\s*\[([^\]]*)\])?\s*\{([\s\S]*)\}$/);
+              if (inlineNodeMatch) {
+                inlineNode = { opts: parseOptions(inlineNodeMatch[1] || ''), text: inlineNodeMatch[2] };
+                cleanBody = cleanBody.slice(0, inlineNodeMatch.index).trim();
+              }
+
+              const closed = /\bcycle\b/.test(cleanBody);
+              cleanBody = cleanBody.replace(/--\s*cycle/g, '');
+              const segments = cleanBody.split('--').map((s) => s.trim()).filter(Boolean);
+              const pts = segments.map(parseCoord).filter(Boolean);
+
+              if (pts.length >= 2) {
+                pts.forEach(registerPt);
+                commands.push({ type: 'path', pts, closed, opts });
+                if (inlineNode) {
+                  const mid = {
+                    x: (pts[0].x + pts[pts.length - 1].x) / 2,
+                    y: (pts[0].y + pts[pts.length - 1].y) / 2,
+                  };
+                  commands.push({ type: 'node', p: mid, opts: inlineNode.opts, text: inlineNode.text });
+                }
+              }
+            }
+          }
+
+          if (allPts.length === 0) {
+            return `<div class="p-4 text-xs text-slate-500 italic">Empty TikZ picture</div>`;
+          }
+
+          let minX = Math.min(...allPts.map((p) => p.x));
+          let maxX = Math.max(...allPts.map((p) => p.x));
+          let minY = Math.min(...allPts.map((p) => p.y));
+          let maxY = Math.max(...allPts.map((p) => p.y));
+
+          const spanX = Math.max(maxX - minX, 1);
+          const spanY = Math.max(maxY - minY, 1);
+          const padX = Math.max(spanX * 0.18, 0.8);
+          const padY = Math.max(spanY * 0.2, 0.8);
+
+          minX -= padX; maxX += padX;
+          minY -= padY; maxY += padY;
+
+          const width = 520;
+          const scale = (width - 40) / (maxX - minX);
+          const height = Math.max(180, Math.min(380, Math.round((maxY - minY) * scale + 40)));
+          const effScale = Math.min((width - 40) / (maxX - minX), (height - 40) / (maxY - minY));
+          const offsetX = (width - (maxX - minX) * effScale) / 2;
+          const offsetY = (height - (maxY - minY) * effScale) / 2;
+
+          const mapX = (x) => (offsetX + (x - minX) * effScale).toFixed(1);
+          const mapY = (y) => (height - offsetY - (y - minY) * effScale).toFixed(1);
+
+          const usedColors = new Set(['#0f172a', '#2563eb', '#dc2626', '#059669', '#334155']);
+          commands.forEach((c) => {
+            if (c.opts && c.opts.stroke && c.opts.stroke !== 'none') usedColors.add(c.opts.stroke);
+          });
+
+          const uid = 'tkz' + Math.random().toString(36).slice(2, 8);
+          let defs = '<defs>';
+          for (const col of usedColors) {
+            const cid = col.replace('#', '');
+            defs += `<marker id="${uid}-end-${cid}" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="${col}"/></marker>`;
+            defs += `<marker id="${uid}-start-${cid}" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="${col}"/></marker>`;
+          }
+          defs += '</defs>';
+
+          let bodySvg = '';
+          for (const cmd of commands) {
+            const o = cmd.opts;
+            const cid = (o.stroke || '#0f172a').replace('#', '');
+            const markerEnd = o.arrowEnd ? ` marker-end="url(#${uid}-end-${cid})"` : '';
+            const markerStart = o.arrowStart ? ` marker-start="url(#${uid}-start-${cid})"` : '';
+            const dash = o.dasharray ? ` stroke-dasharray="${o.dasharray}"` : '';
+            const op = o.opacity !== 1 ? ` opacity="${o.opacity}"` : '';
+
+            if (cmd.type === 'path') {
+              const d = cmd.pts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${mapX(pt.x)} ${mapY(pt.y)}`).join(' ') + (cmd.closed ? ' Z' : '');
+              bodySvg += `<path d="${d}" fill="${o.fill}" stroke="${o.stroke}" stroke-width="${o.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"${dash}${markerEnd}${markerStart}${op}/>`;
+            } else if (cmd.type === 'circle') {
+              const rPx = Math.max(3, cmd.r * effScale).toFixed(1);
+              bodySvg += `<circle cx="${mapX(cmd.c.x)}" cy="${mapY(cmd.c.y)}" r="${rPx}" fill="${o.fill}" stroke="${o.stroke}" stroke-width="${o.strokeWidth}"${dash}${op}/>`;
+            } else if (cmd.type === 'rect') {
+              const x1 = parseFloat(mapX(cmd.p1.x));
+              const y1 = parseFloat(mapY(cmd.p1.y));
+              const x2 = parseFloat(mapX(cmd.p2.x));
+              const y2 = parseFloat(mapY(cmd.p2.y));
+              const rx = Math.min(x1, x2).toFixed(1);
+              const ry = Math.min(y1, y2).toFixed(1);
+              const rw = Math.abs(x2 - x1).toFixed(1);
+              const rh = Math.abs(y2 - y1).toFixed(1);
+              bodySvg += `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${o.fill}" stroke="${o.stroke}" stroke-width="${o.strokeWidth}"${dash}${op}/>`;
+            } else if (cmd.type === 'arc') {
+              const rPx = (cmd.r * effScale).toFixed(1);
+              const largeArc = Math.abs(cmd.a2 - cmd.a1) > 180 ? 1 : 0;
+              const sweep = cmd.a2 > cmd.a1 ? 0 : 1;
+              const d = `M ${mapX(cmd.startPt.x)} ${mapY(cmd.startPt.y)} A ${rPx} ${rPx} 0 ${largeArc} ${sweep} ${mapX(cmd.endPt.x)} ${mapY(cmd.endPt.y)}`;
+              bodySvg += `<path d="${d}" fill="none" stroke="${o.stroke}" stroke-width="${o.strokeWidth}"${dash}${markerEnd}/>`;
+            } else if (cmd.type === 'node') {
+              let dx = 0, dy = 0, anchor = 'middle';
+              if (o.pos.includes('above')) dy = -12;
+              if (o.pos.includes('below')) dy = 17;
+              if (o.pos.includes('left')) { dx = -10; anchor = 'end'; }
+              if (o.pos.includes('right')) { dx = 10; anchor = 'start'; }
+              if (!o.pos) dy = 5;
+              const tx = (parseFloat(mapX(cmd.p.x)) + dx).toFixed(1);
+              const ty = (parseFloat(mapY(cmd.p.y)) + dy).toFixed(1);
+              const txt = formatSvgMathLabel(cmd.text);
+              const col = o.stroke === '#0f172a' ? '#0f172a' : o.stroke;
+              bodySvg += `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-family="Crimson Pro, Georgia, serif" font-size="15.5" font-weight="600" fill="${col}">${escapeHtml(txt)}</text>`;
+            }
+          }
+
+          const svgHtml = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${defs}${bodySvg}</svg>`;
+          const isSeniorFallback = typeof state !== 'undefined' && state.activeClass !== 'X' && state.activeClass !== 'IX' && state.activeClass !== 'Class X' && state.activeClass !== 'Class IX';
+          if (isSeniorFallback) {
+            const capHtml = captionText ? `<figcaption class="physics-figcaption c12-figcaption text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 text-center mt-3">Figure: ${captionText}</figcaption>` : '';
+            const normSvg = svgHtml.replace(/<svg\b/i, '<svg class="w-full h-auto max-w-[640px] mx-auto block select-none"');
+            return `<figure class="c12-figure-card rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 p-4 sm:p-5 my-5 shadow-sm"><div class="bg-white text-slate-900 rounded-xl border border-slate-200/90 p-3 sm:p-4 overflow-hidden">${normSvg}</div>${capHtml}</figure>`;
+          }
+          const capHtml = captionText ? `<figcaption class="physics-figcaption">Figure: ${captionText}</figcaption>` : '';
+          return `<figure class="physics-figure">${svgHtml}${capHtml}</figure>`;
+        } catch (err) {
+          return `<div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">TikZ Render Warning: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      /* ==========================================================================
+         3B. SVG VECTOR ARROW & UNIT HAT GEOMETRIC RENDERER
+         ========================================================================== */
+      function enhanceSvgVectorLabels(containerEl) {
+        if (!containerEl) return;
+        if (typeof window.__enhanceSvgVectorLabels__ === 'function') {
+          window.__enhanceSvgVectorLabels__(containerEl);
+          return;
+        }
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const textNodes = containerEl.querySelectorAll('svg text');
+
+        textNodes.forEach((textEl) => {
+          const raw = textEl.textContent || '';
+          if (!raw.includes('\u20D7') && !raw.includes('\u0302')) return;
+
+          const cleanChars = [];
+          const accents = [];
+          for (let i = 0; i < raw.length; i++) {
+            const ch = raw[i];
+            if (ch === '\u20D7' || ch === '\u0302') {
+              if (cleanChars.length > 0) {
+                accents.push({
+                  charIdx: cleanChars.length - 1,
+                  kind: ch === '\u20D7' ? 'vec' : 'hat',
+                  ch: cleanChars[cleanChars.length - 1],
+                });
+              }
+            } else {
+              cleanChars.push(ch);
+            }
+          }
+
+          textEl.textContent = cleanChars.join('');
+
+          const color = textEl.getAttribute('fill') || '#0f172a';
+          const fs = parseFloat(textEl.getAttribute('font-size') || '16');
+          const baseX = parseFloat(textEl.getAttribute('x') || '0');
+          const baseY = parseFloat(textEl.getAttribute('y') || '0');
+          const anchor = textEl.getAttribute('text-anchor') || 'start';
+
+          const accentGroup = document.createElementNS(svgNS, 'g');
+          accentGroup.setAttribute('class', 'svg-math-accents');
+          accentGroup.setAttribute('pointer-events', 'none');
+
+          accents.forEach((acc) => {
+            const isLower = /^[a-zα-ω]$/.test(acc.ch);
+            let cx = 0;
+            let w = 0;
+            let ay = 0;
+            let measured = false;
+
+            try {
+              if (typeof textEl.getExtentOfChar === 'function') {
+                const ext = textEl.getExtentOfChar(acc.charIdx);
+                if (ext && ext.width > 0 && ext.height > 0) {
+                  cx = ext.x + ext.width / 2;
+                  w = Math.max(8.5, Math.min(ext.width * 1.15, 13.5));
+                  ay = isLower ? ext.y + ext.height * 0.21 : ext.y + ext.height * 0.06;
+                  measured = true;
+                }
+              }
+            } catch (_) {
+              measured = false;
+            }
+
+            if (!measured) {
+              const cw = fs * 0.52;
+              const totalW = cleanChars.length * cw;
+              const startX = anchor === 'middle' ? baseX - totalW / 2 : anchor === 'end' ? baseX - totalW : baseX;
+              cx = startX + (acc.charIdx + 0.5) * cw;
+              w = Math.max(8.5, cw * 1.15);
+              ay = isLower ? baseY - fs * 0.56 : baseY - fs * 0.78;
+            }
+
+            const path = document.createElementNS(svgNS, 'path');
+            if (acc.kind === 'vec') {
+              const x1 = (cx - w / 2).toFixed(1);
+              const x2 = (cx + w / 2 + 1).toFixed(1);
+              const y = ay.toFixed(1);
+              const bx = (parseFloat(x2) - 2.8).toFixed(1);
+              const byTop = (ay - 2.1).toFixed(1);
+              const byBot = (ay + 2.1).toFixed(1);
+              path.setAttribute('d', `M ${x1} ${y} L ${x2} ${y} M ${bx} ${byTop} L ${x2} ${y} L ${bx} ${byBot}`);
+            } else {
+              const hw = Math.max(3.2, w * 0.38);
+              path.setAttribute(
+                'd',
+                `M ${(cx - hw).toFixed(1)} ${(ay + 1.7).toFixed(1)} L ${cx.toFixed(1)} ${(ay - 1.5).toFixed(1)} L ${(cx + hw).toFixed(1)} ${(ay + 1.7).toFixed(1)}`
+              );
+            }
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', '1.45');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            path.setAttribute('fill', 'none');
+            accentGroup.appendChild(path);
+          });
+
+          if (textEl.parentNode) {
+            textEl.parentNode.insertBefore(accentGroup, textEl.nextSibling);
+          }
+        });
+      }
+
+      /* ==========================================================================
+         4. MARKDOWN + KATEX + CALLOUT + TIKZ RENDERING PIPELINE
+         ========================================================================== */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderPhysicsContent(rawContent, targetElement, entry) {
+        if (typeof window.__renderPhysicsContentIntoNode__ === 'function') {
+          targetElement.setAttribute('data-healed-rendered', 'true');
+          window.__renderPhysicsContentIntoNode__(rawContent, targetElement, entry);
+          return;
+        }
+        if (!rawContent) {
+          targetElement.innerHTML = '<p class="text-slate-400 italic text-sm">No content provided.</p>';
+          return;
+        }
+
+        const blockTokens = [];
+        const mathTokens = [];
+
+        function pushBlockToken(html) {
+          const id = `@@PHYS_BLK_${blockTokens.length}@@`;
+          blockTokens.push(html);
+          return `\n\n${id}\n\n`;
+        }
+
+        function pushMathToken(tex) {
+          const id = `@@MATH_TKN_${mathTokens.length}@@`;
+          mathTokens.push(tex);
+          return id;
+        }
+
+        let text = String(rawContent);
+
+        // Protect inline <svg> blocks
+        text = text.replace(/<svg[\s\S]*?<\/svg>/gi, (svgHtml) => pushBlockToken(svgHtml));
+
+        // Step A: Parse [DIAGRAM:KEY] shortcodes
+        text = text.replace(/\[DIAGRAM:([A-Z0-9_]+)\]/g, (_, key) => {
+          const diag = PREBUILT_DIAGRAMS[key];
+          if (!diag) return `<div class="text-xs text-amber-700 bg-amber-50 p-2 rounded">Unknown diagram key: ${escapeHtml(key)}</div>`;
+          const cls = entry && entry.classLevel ? entry.classLevel : (typeof state !== 'undefined' ? state.activeClass : 'XII');
+          const isSeniorFallback = cls !== 'X' && cls !== 'IX' && cls !== 'Class X' && cls !== 'Class IX';
+          if (isSeniorFallback) {
+            const styledSvg = diag.svg.replace(/<svg\b([^>]*)>/i, (__, attrs) =>
+              /\bclass\s*=/i.test(attrs)
+                ? `<svg${attrs.replace(/\bclass\s*=\s*(["'])[^"']*\1/i, 'class="w-full h-auto max-w-[640px] mx-auto block select-none"')}>`
+                : `<svg${attrs} class="w-full h-auto max-w-[640px] mx-auto block select-none">`
+            );
+            const html = `<figure class="c12-figure-card rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 p-4 sm:p-5 my-5 shadow-sm"><div class="bg-white text-slate-900 rounded-xl border border-slate-200/90 p-3 sm:p-4 overflow-hidden">${styledSvg}</div><figcaption class="physics-figcaption c12-figcaption text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 text-center mt-3">Figure: ${diag.caption}</figcaption></figure>`;
+            return pushBlockToken(html);
+          }
+          const html = `<figure class="physics-figure">${diag.svg}<figcaption class="physics-figcaption">Figure: ${diag.caption}</figcaption></figure>`;
+          return pushBlockToken(html);
+        });
+
+        function extractBalancedCaption(inner) {
+          const cmdMatch = /\\caption\s*\{/.exec(inner);
+          if (!cmdMatch) return '';
+          const startIdx = cmdMatch.index + cmdMatch[0].length;
+          let depth = 1;
+          let i = startIdx;
+          while (i < inner.length && depth > 0) {
+            const ch = inner[i];
+            if (ch === '\\') {
+              i += 2;
+              continue;
+            }
+            if (ch === '{') depth++;
+            else if (ch === '}') depth--;
+            i++;
+          }
+          return depth === 0 ? inner.slice(startIdx, i - 1).trim() : inner.slice(startIdx).trim();
+        }
+
+        // Step B: Parse \begin{figure}...\begin{tikzpicture}...\end{tikzpicture}...\caption{...}\end{figure}
+        text = text.replace(/\\begin\{figure\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{figure\}/g, (_, inner) => {
+          const caption = extractBalancedCaption(inner);
+          const tikzMatch = inner.match(/\\begin\{tikzpicture\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{tikzpicture\}/);
+          if (tikzMatch) {
+            return pushBlockToken(compileTikzToSvg(tikzMatch[1], caption));
+          }
+          return inner;
+        });
+
+        // Step C: Parse standalone \begin{tikzpicture}...\end{tikzpicture}
+        text = text.replace(/\\begin\{tikzpicture\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{tikzpicture\}/g, (_, tikzBody) => {
+          return pushBlockToken(compileTikzToSvg(tikzBody, ''));
+        });
+
+        // Step D: Protect LaTeX math expressions BEFORE Marked.js runs
+        text = text.replace(/\$\$([\s\S]*?)\$\$/g, (m) => pushMathToken(m));
+        text = text.replace(/\\\[([\s\S]*?)\\\]/g, (m) => pushMathToken(m));
+        text = text.replace(/\$([^\n$]+?)\$/g, (m) => pushMathToken(m));
+        text = text.replace(/\\\(([\s\S]*?)\\\)/g, (m) => pushMathToken(m));
+
+        // Step E: Parse custom academic callouts with context-aware titles
+        const cardArticle = targetElement && targetElement.closest ? targetElement.closest('article') : null;
+        const classLevel = (entry && entry.classLevel) || (cardArticle && cardArticle.dataset.classLevel) || state.activeClass || 'XII';
+        const category = (entry && entry.category) || (cardArticle && cardArticle.dataset.category) || state.activeCategory || 'derivations';
+        const isJunior =
+          classLevel === 'X' ||
+          classLevel === 'IX' ||
+          classLevel === 'XI' ||
+          classLevel === 'Class X' ||
+          classLevel === 'Class IX' ||
+          classLevel === 'Class XI';
+        const isDeriv = category === 'derivations' || category === 'Core Derivations';
+
+        let stmtTitle = 'Theorem / Problem Statement';
+        let proofTitle = 'Step-by-Step Mathematical Proof';
+        let resTitle = 'Key Result & Final Formula';
+        const tipTitle = 'Conceptual Note & Exam Edge';
+
+        if (isJunior) {
+          if (isDeriv) {
+            stmtTitle = 'Concept Overview & Key Terms';
+            proofTitle = 'Detailed Explanation & Rules';
+            resTitle = 'Key Takeaways & Formulas';
+          } else {
+            stmtTitle = 'Question / Scenario';
+            proofTitle = 'Step-by-Step Solution';
+            resTitle = 'Final Answer';
+          }
+        }
+
+        const calloutDefs = [
+          { tag: 'STATEMENT', cls: 'tcb-statement', title: stmtTitle },
+          { tag: 'DERIVATION', cls: 'tcb-derivation', title: proofTitle },
+          { tag: 'RESULT', cls: 'tcb-result', title: resTitle },
+          { tag: 'TIP', cls: 'tcb-tip', title: tipTitle },
+        ];
+
+        for (const def of calloutDefs) {
+          const regex = new RegExp(`\\[${def.tag}\\]([\\s\\S]*?)\\[\\/${def.tag}\\]`, 'g');
+          text = text.replace(regex, (_, innerBody) => {
+            const innerHtml = marked.parse(innerBody.trim(), { breaks: false, gfm: true });
+            const boxHtml = `
+              <div class="tcb-box ${def.cls}">
+                <div class="tcb-header"><span>${def.title}</span></div>
+                <div class="tcb-body">${innerHtml}</div>
+              </div>
+            `;
+            return pushBlockToken(boxHtml);
+          });
+        }
+
+        // Step F: Parse outer Markdown
+        let finalHtml = marked.parse(text, { breaks: false, gfm: true });
+
+        // Step G: Restore block tokens and math tokens
+        for (let pass = 0; pass < 2; pass++) {
+          finalHtml = finalHtml.replace(/@@PHYS_BLK_(\d+)@@/g, (_, idx) => blockTokens[Number(idx)] || '');
+          finalHtml = finalHtml.replace(/@@MATH_TKN_(\d+)@@/g, (_, idx) => mathTokens[Number(idx)] || '');
+        }
+
+        targetElement.innerHTML = finalHtml;
+
+        // Step H: Render crisp geometric SVG vector arrows & hats above all vector symbols
+        enhanceSvgVectorLabels(targetElement);
+
+        // Step I: Render KaTeX across the DOM node (including figure captions) with output: 'html'
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(targetElement, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+            ],
+            throwOnError: false,
+            output: 'html',
+            strict: false,
+          });
+        }
+      }
+
+      /* ==========================================================================
+         5. MODULAR CHAPTER DATA ARCHITECTURE
+         Chapter entries, SVG diagrams, and Drive links live in separate chapter
+         files (/src/data/class12_ch1.ts, /src/data/class12_ch2.ts) aggregated by
+         the master database index (/src/data/index.ts).
+         ========================================================================== */
+
+      /* ==========================================================================
+         6. DATABASE & AUTO-MERGE ENGINE (localStorage)
+         ========================================================================== */
+      let db = null;
+
+      function loadDatabase() {
+        let stored = null;
+        try {
+          const raw = localStorage.getItem(DB_KEY);
+          if (raw) stored = JSON.parse(raw);
+        } catch (e) {
+          stored = null;
+        }
+
+        if (!stored || !Array.isArray(stored.entries)) {
+          db = {
+            version: 15,
+            driveLinks: { ...DEFAULT_DRIVE_LINKS },
+            entries: JSON.parse(JSON.stringify(DEFAULT_ENTRIES)),
+            deletedDefaultIds: [],
+          };
+          saveDatabase();
+          return;
+        }
+
+        // Update any unmodified default entries and merge missing ones
+        const deletedSet = new Set(stored.deletedDefaultIds || []);
+        const existingMap = new Map(stored.entries.map((e, i) => [e.id, i]));
+        let mutated = false;
+
+        for (const defEntry of DEFAULT_ENTRIES) {
+          if (deletedSet.has(defEntry.id)) continue;
+          if (!existingMap.has(defEntry.id)) {
+            stored.entries.push(JSON.parse(JSON.stringify(defEntry)));
+            mutated = true;
+          } else {
+            const idx = existingMap.get(defEntry.id);
+            if (!stored.entries[idx].updatedAt && stored.entries[idx].content !== defEntry.content) {
+              stored.entries[idx] = JSON.parse(JSON.stringify(defEntry));
+              mutated = true;
+            }
+          }
+        }
+
+        if (!stored.driveLinks) {
+          stored.driveLinks = {};
+          mutated = true;
+        }
+        for (const [k, v] of Object.entries(DEFAULT_DRIVE_LINKS)) {
+          if (!stored.driveLinks[k]) {
+            stored.driveLinks[k] = v;
+            mutated = true;
+          }
+        }
+
+        db = stored;
+        if (mutated) saveDatabase();
+      }
+
+      function saveDatabase() {
+        try {
+          localStorage.setItem(DB_KEY, JSON.stringify(db));
+        } catch (e) {
+          showToast('Warning: Could not persist changes to localStorage (storage quota exceeded).');
+        }
+      }
+
+      /* ==========================================================================
+         7. APPLICATION STATE & DOM REFERENCES
+         ========================================================================== */
+      const state = {
+        activeClass: 'XII',
+        activeChapter: 1,
+        activeCategory: 'derivations',
+        isStudioUnlocked: false,
+        activeView: 'student',
+        editingEntryId: null,
+        pendingDeleteConfirm: false,
+        isFullScreenReader: false,
+        focusedEntryId: null,
+      };
+
+      const el = {
+        studentView: document.getElementById('student-portal-view'),
+        studentMainReader: document.getElementById('student-main-reader'),
+        studioView: document.getElementById('authoring-studio-view'),
+        publicHeaderNav: document.getElementById('public-header-nav'),
+        studioHeaderBar: document.getElementById('studio-header-bar'),
+        switchStudentBtn: document.getElementById('switch-student-btn'),
+        switchStudioBtn: document.getElementById('switch-studio-btn'),
+        exportDbBtn: document.getElementById('export-db-btn'),
+        importDbBtn: document.getElementById('import-db-btn'),
+        importDbFile: document.getElementById('import-db-file'),
+        lockStudioBtn: document.getElementById('lock-studio-btn'),
+
+        topNavbar: document.getElementById('top-navbar'),
+        chapterHeroSection: document.getElementById('chapter-hero-section'),
+        stickyFilterBar: document.getElementById('sticky-filter-bar'),
+        sidebar: document.getElementById('student-sidebar'),
+        sidebarBackdrop: document.getElementById('sidebar-backdrop'),
+        mobileSidebarBtn: document.getElementById('sidebar-toggle-btn') || document.getElementById('mobile-sidebar-btn'),
+        sidebarCloseBtn: document.getElementById('sidebar-close-btn'),
+        heroChapterDrawerPill: document.getElementById('hero-chapter-drawer-pill'),
+        chapterList: document.getElementById('chapter-list-container'),
+        classSwitchBtns: document.querySelectorAll('.class-switch-btn'),
+
+        headerClassBadge: document.getElementById('header-class-badge'),
+        headerChapterNum: document.getElementById('header-chapter-num'),
+        headerChapterTitle: document.getElementById('header-chapter-title'),
+        headerCounters: document.getElementById('header-counters'),
+        fullscreenReaderBtn: document.getElementById('fullscreen-reader-btn'),
+        fullscreenExitPillBtn: document.getElementById('fullscreen-exit-pill-btn'),
+        fullscreenIconExpand: document.getElementById('fullscreen-icon-expand'),
+        fullscreenIconCollapse: document.getElementById('fullscreen-icon-collapse'),
+        fullscreenReaderLabel: document.getElementById('fullscreen-reader-label'),
+        prevChapterBtn: document.getElementById('prev-chapter-btn'),
+        prevChapterTitle: document.getElementById('prev-chapter-title'),
+        nextChapterBtn: document.getElementById('next-chapter-btn'),
+        nextChapterTitle: document.getElementById('next-chapter-title'),
+        bottomChapterNav: document.getElementById('bottom-chapter-nav'),
+        driveNotesBtn: document.getElementById('drive-notes-btn'),
+        catTabBtns: document.querySelectorAll('.cat-tab-btn'),
+        headerCatLinks: document.querySelectorAll('.header-cat-link'),
+        studentFeed: document.getElementById('student-cards-feed'),
+
+        brandLogo: document.getElementById('brand-logo'),
+        footerPadlockBtn: document.getElementById('footer-padlock-btn'),
+        passcodeModal: document.getElementById('passcode-modal'),
+        passcodeInput: document.getElementById('passcode-input'),
+        passcodeError: document.getElementById('passcode-error'),
+        passcodeSubmitBtn: document.getElementById('passcode-submit-btn'),
+        passcodeCancelBtn: document.getElementById('passcode-cancel-btn'),
+
+        edClass: document.getElementById('ed-class'),
+        edChapter: document.getElementById('ed-chapter'),
+        edCategory: document.getElementById('ed-category'),
+        edTitle: document.getElementById('ed-title'),
+        edPyqTag: document.getElementById('ed-pyq-tag'),
+        edSourceBadge: document.getElementById('ed-source-badge'),
+        edDriveUrl: document.getElementById('ed-drive-url'),
+        saveDriveUrlBtn: document.getElementById('save-drive-url-btn'),
+        edContent: document.getElementById('ed-content'),
+        studioEditingBadge: document.getElementById('studio-editing-badge'),
+        studioNewBtn: document.getElementById('studio-new-btn'),
+        studioLoadBtn: document.getElementById('studio-load-btn'),
+        studioDeleteBtn: document.getElementById('studio-delete-btn'),
+        studioPublishBtn: document.getElementById('studio-publish-btn'),
+        studioStatusMsg: document.getElementById('studio-status-msg'),
+        qiTikzBtn: document.getElementById('qi-tikz-btn'),
+
+        prevCatBadge: document.getElementById('prev-cat-badge'),
+        prevPyqBadge: document.getElementById('prev-pyq-badge'),
+        prevSourceSep: document.getElementById('prev-source-sep'),
+        prevSourceBadge: document.getElementById('prev-source-badge'),
+        prevTitle: document.getElementById('prev-title'),
+        prevRenderedBody: document.getElementById('prev-rendered-body'),
+
+        formulaSheetBtn: document.getElementById('formula-sheet-btn'),
+        formulaSheetModal: document.getElementById('formula-sheet-modal'),
+        closeFormulaSheetBtn: document.getElementById('close-formula-sheet-btn'),
+        fsChapterSelect: document.getElementById('fs-chapter-select'),
+        fsUnitLabel: document.getElementById('fs-unit-label'),
+        fsUnitWeightage: document.getElementById('fs-unit-weightage'),
+        fsModalTitle: document.getElementById('fs-modal-title'),
+        fsBody: document.getElementById('formula-sheet-body'),
+
+        loadEntryModal: document.getElementById('load-entry-modal'),
+        closeLoadModalBtn: document.getElementById('close-load-modal-btn'),
+        loadEntrySearch: document.getElementById('load-entry-search'),
+        loadEntryList: document.getElementById('load-entry-list'),
+
+        toastBanner: document.getElementById('toast-banner'),
+        toastMessage: document.getElementById('toast-message'),
+      };
+
+      /* ==========================================================================
+         8. TOAST & STRICT READ-ONLY SECURITY LISTENERS
+         ========================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastMessage.textContent = msg;
+        el.toastBanner.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+        el.toastBanner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toastBanner.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+          el.toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        }, 3600);
+      }
+
+      const READONLY_MSG = 'Read-Only Mode: Content copying & printing are disabled. Use the Google Drive button for downloadable notes.';
+
+      function isReadOnlyActiveForTarget(target) {
+        if (state.activeView === 'studio') return false;
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) return false;
+        return true;
+      }
+
+      document.addEventListener('contextmenu', (e) => {
+        if (isReadOnlyActiveForTarget(e.target)) {
+          e.preventDefault();
+          showToast(READONLY_MSG);
+        }
+      });
+
+      document.addEventListener('copy', (e) => {
+        if (isReadOnlyActiveForTarget(e.target)) {
+          e.preventDefault();
+          showToast(READONLY_MSG);
+        }
+      });
+
+      document.addEventListener('cut', (e) => {
+        if (isReadOnlyActiveForTarget(e.target)) {
+          e.preventDefault();
+          showToast(READONLY_MSG);
+        }
+      });
+
+      document.addEventListener('dragstart', (e) => {
+        if (isReadOnlyActiveForTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') || (e.altKey && !e.ctrlKey && e.key.toLowerCase() === 'a')) {
+          e.preventDefault();
+          triggerStudioUnlock();
+          return;
+        }
+
+        if (e.key === 'Escape' && el.passcodeModal.classList.contains('hidden')) {
+          if (el.formulaSheetModal && !el.formulaSheetModal.classList.contains('hidden')) {
+            el.formulaSheetModal.classList.add('hidden');
+            fsModalClassOverride = null;
+            return;
+          }
+          if (isSidebarDrawerOpen()) {
+            closeSidebarDrawer();
+            return;
+          }
+          if (state.activeView === 'student' && state.focusedEntryId) {
+            state.focusedEntryId = null;
+            applyFullScreenReaderState();
+            renderStudentPortal();
+            return;
+          }
+          if (state.activeView === 'student' && state.isFullScreenReader) {
+            toggleFullScreenReader(false);
+            return;
+          }
+        }
+
+        if (!isReadOnlyActiveForTarget(e.target)) return;
+
+        const mod = e.ctrlKey || e.metaKey;
+        const key = e.key.toLowerCase();
+        if (mod && (key === 'c' || key === 'p' || key === 's' || key === 'u')) {
+          e.preventDefault();
+          showToast(READONLY_MSG);
+        }
+      });
+
+      /* ==========================================================================
+         9. STUDENT PORTAL RENDERING
+         ========================================================================== */
+      function getChapterEntries(classLevel, chapterNum) {
+        return db.entries.filter((e) => e.classLevel === classLevel && Number(e.chapterNum) === Number(chapterNum));
+      }
+
+      function renderSidebar() {
+        el.classSwitchBtns.forEach((btn) => {
+          const isActive = btn.dataset.class === state.activeClass;
+          if (isActive) {
+            btn.className = 'class-switch-btn py-2 px-3 rounded-lg text-xs font-bold transition-colors bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-sm whitespace-nowrap text-center';
+          } else {
+            btn.className = 'class-switch-btn py-2 px-3 rounded-lg text-xs font-bold transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap text-center';
+          }
+        });
+
+        const chapters = SYLLABUS[state.activeClass] || [];
+        const isClass12 = state.activeClass === 'XII' || state.activeClass === 'Class XII';
+        const isClass11Sidebar = state.activeClass === 'XI' || state.activeClass === 'Class XI';
+        const unitGroups = isClass12
+          ? CBSE_CLASS12_UNIT_WEIGHTAGE
+          : isClass11Sidebar
+          ? CBSE_CLASS11_UNIT_WEIGHTAGE
+          : [];
+
+        function renderChapterButton(ch) {
+          const count = getChapterEntries(state.activeClass, ch.num).length;
+          const isActive = ch.num === state.activeChapter;
+          return `
+            <button type="button" data-ch="${ch.num}" class="chapter-item-btn w-full text-left px-3 py-2 rounded-xl transition-colors flex items-start justify-between gap-2 ${
+              isActive
+                ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="text-xs font-mono font-semibold ${
+                  isActive ? 'text-slate-300 dark:text-slate-600' : 'text-slate-400'
+                } shrink-0">${String(ch.num).padStart(2, '0')}.</span>
+                <span class="text-xs font-medium leading-snug">${escapeHtml(ch.title)}</span>
+              </div>
+              ${
+                count > 0
+                  ? `<span class="text-xs font-mono font-semibold shrink-0 ${
+                      isActive ? 'text-blue-300 dark:text-indigo-600' : 'text-slate-400'
+                    }">${count}</span>`
+                  : ''
+              }
+            </button>
+          `;
+        }
+
+        if (Array.isArray(unitGroups) && unitGroups.length > 0) {
+          const blueprintHeader = `
+            <div class="px-2.5 py-2 mb-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-slate-700 dark:text-slate-300">CBSE Theory Blueprint</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-slate-100">Total: 70 Marks</span>
+            </div>
+          `;
+          const groupsHtml = unitGroups
+            .map((grp) => {
+              const grpChapters = grp.chapters
+                .map((num) => chapters.find((c) => c.num === num))
+                .filter(Boolean);
+              return `
+                <div class="mb-3 last:mb-0">
+                  <div class="px-2.5 py-1.5 mb-1 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800">
+                    <div class="min-w-0">
+                      <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">${escapeHtml(grp.unitCode)}</span>
+                      <span class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate">${escapeHtml(grp.unitTitle)}</span>
+                    </div>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 shrink-0">
+                      ${escapeHtml(grp.marksLabel)}
+                    </span>
+                  </div>
+                  <div class="space-y-0.5">
+                    ${grpChapters.map(renderChapterButton).join('')}
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+          el.chapterList.innerHTML = blueprintHeader + groupsHtml;
+        } else {
+          el.chapterList.innerHTML = chapters.map(renderChapterButton).join('');
+        }
+
+        el.chapterList.querySelectorAll('.chapter-item-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeChapter = Number(btn.dataset.ch);
+            state.focusedEntryId = null;
+            closeSidebarDrawer();
+            renderStudentPortal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      function getActiveNoteTopics() {
+        const isJuniorNoteClass =
+          state.activeClass === 'X' ||
+          state.activeClass === 'Class X' ||
+          state.activeClass === 'XI' ||
+          state.activeClass === 'Class XI' ||
+          state.activeClass === 'IX' ||
+          state.activeClass === 'Class IX';
+        if (!isJuniorNoteClass || state.activeCategory !== 'derivations' || state.focusedEntryId) {
+          return [];
+        }
+        return getChapterEntries(state.activeClass, state.activeChapter)
+          .filter((e) => e.category === 'derivations' || e.category === 'Core Derivations')
+          .map((e) => ({ id: e.id, title: e.title }));
+      }
+      window.__getActiveNoteTopics__ = getActiveNoteTopics;
+
+      let isRenderingPortal = false;
+      function renderStudentPortal() {
+        if (isRenderingPortal) return;
+        isRenderingPortal = true;
+        try {
+          renderStudentPortalInner();
+        } finally {
+          isRenderingPortal = false;
+          window.dispatchEvent(
+            new CustomEvent('physics-core:portal-state-change', {
+              detail: {
+                activeClass: state.activeClass,
+                activeChapter: state.activeChapter,
+                activeCategory: state.activeCategory,
+                focusedEntryId: state.focusedEntryId,
+                noteTopics: getActiveNoteTopics(),
+              },
+            })
+          );
+        }
+      }
+
+      function renderStudentPortalInner() {
+        renderSidebar();
+
+        const chapters = SYLLABUS[state.activeClass] || [];
+        const chapterObj = chapters.find((c) => c.num === state.activeChapter) || chapters[0] || { num: 1, title: 'Introduction' };
+        const chEntries = getChapterEntries(state.activeClass, state.activeChapter);
+
+        const counts = {
+          derivations: chEntries.filter((e) => e.category === 'derivations').length,
+          examples: chEntries.filter((e) => e.category === 'examples').length,
+          exercises: chEntries.filter((e) => e.category === 'exercises').length,
+          competitive: chEntries.filter((e) => e.category === 'competitive').length,
+        };
+
+        const isJuniorClass =
+          state.activeClass === 'X' ||
+          state.activeClass === 'IX' ||
+          state.activeClass === 'XI' ||
+          state.activeClass === 'Class X' ||
+          state.activeClass === 'Class IX' ||
+          state.activeClass === 'Class XI';
+        const derivationsNavLabel = isJuniorClass ? 'Chapter Notes' : 'Core Derivations';
+        const derivationsTabLabel = isJuniorClass ? 'Chapter Notes' : 'Core Derivations';
+        const derivationsCounterLabel = isJuniorClass ? 'Chapter Notes' : 'Derivations';
+
+        const competitiveNavLabel = isJuniorClass ? 'CBQ' : 'Competitive Edge';
+        const competitiveTabLabel = isJuniorClass ? '★ CBQ' : '★ Reference &amp; Competitive Edge';
+        const competitiveCounterLabel = isJuniorClass ? 'CBQ' : 'Competitive Edge';
+
+        const displayClass = state.activeClass.startsWith('Class ') ? state.activeClass : `Class ${state.activeClass}`;
+        el.headerClassBadge.textContent = displayClass;
+        el.headerChapterNum.textContent = `Chapter ${chapterObj.num} of ${chapters.length || 14}`;
+        el.headerChapterTitle.textContent = chapterObj.title;
+
+        // Update bottom Previous / Next chapter navigation links
+        if (el.bottomChapterNav && el.prevChapterBtn && el.nextChapterBtn) {
+          const currIdx = chapters.findIndex((c) => Number(c.num) === Number(chapterObj.num));
+          const prevCh = currIdx > 0 ? chapters[currIdx - 1] : null;
+          const nextCh = currIdx >= 0 && currIdx < chapters.length - 1 ? chapters[currIdx + 1] : null;
+
+          if (!prevCh && !nextCh) {
+            el.bottomChapterNav.classList.add('hidden');
+          } else {
+            el.bottomChapterNav.classList.remove('hidden');
+            if (prevCh) {
+              el.prevChapterBtn.classList.remove('hidden');
+              el.prevChapterBtn.dataset.targetCh = String(prevCh.num);
+              if (el.prevChapterTitle) {
+                el.prevChapterTitle.textContent = `${String(prevCh.num).padStart(2, '0')}. ${prevCh.title}`;
+              }
+            } else {
+              el.prevChapterBtn.classList.add('hidden');
+              el.prevChapterBtn.dataset.targetCh = '';
+            }
+            if (nextCh) {
+              el.nextChapterBtn.classList.remove('hidden');
+              el.nextChapterBtn.dataset.targetCh = String(nextCh.num);
+              if (el.nextChapterTitle) {
+                el.nextChapterTitle.textContent = `${String(nextCh.num).padStart(2, '0')}. ${nextCh.title}`;
+              }
+            } else {
+              el.nextChapterBtn.classList.add('hidden');
+              el.nextChapterBtn.dataset.targetCh = '';
+            }
+          }
+        }
+
+        // Clean unboxed metadata counts using robust layout
+        el.headerCounters.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+            Total Items: <strong class="text-slate-900 dark:text-white font-bold">${chEntries.length}</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+            ${derivationsCounterLabel}: <strong class="text-slate-900 dark:text-white font-bold">${counts.derivations}</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+            NCERT Examples: <strong class="text-slate-900 dark:text-white font-bold">${counts.examples}</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+            NCERT Exercises: <strong class="text-slate-900 dark:text-white font-bold">${counts.exercises}</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+            ${competitiveCounterLabel}: <strong class="text-slate-900 dark:text-white font-bold">${counts.competitive}</strong>
+          </span>
+        `;
+
+        const driveKey = `${state.activeClass}-${state.activeChapter}`;
+        const driveUrl = db.driveLinks[driveKey] || `https://drive.google.com/drive/search?q=${encodeURIComponent(`Class ${state.activeClass} Physics Chapter ${chapterObj.num} ${chapterObj.title}`)}`;
+        el.driveNotesBtn.href = driveUrl;
+
+        const isClass9 = state.activeClass === 'IX' || state.activeClass === 'Class IX';
+        const isClass10 = state.activeClass === 'X' || state.activeClass === 'Class X';
+        const isClass11 = state.activeClass === 'XI' || state.activeClass === 'Class XI';
+        const isClass12 = state.activeClass === 'XII' || state.activeClass === 'Class XII';
+        const hasFormulaSheet = isClass9
+          ? Boolean(CLASS9_FORMULA_SHEETS[state.activeChapter] || (FORMULA_SHEET_CHAPTERS.IX || []).includes(Number(state.activeChapter)))
+          : isClass10
+          ? Boolean(CLASS10_FORMULA_SHEETS[state.activeChapter] || (FORMULA_SHEET_CHAPTERS.X || []).includes(Number(state.activeChapter)))
+          : isClass11
+          ? Boolean(CLASS11_FORMULA_SHEETS[state.activeChapter] || (FORMULA_SHEET_CHAPTERS.XI || []).includes(Number(state.activeChapter)))
+          : (isClass12 ? Boolean(CLASS12_FORMULA_SHEETS[state.activeChapter] || (FORMULA_SHEET_CHAPTERS.XII || []).includes(Number(state.activeChapter))) : false);
+
+        if (el.formulaSheetBtn) {
+          if (hasFormulaSheet) {
+            el.formulaSheetBtn.classList.remove('hidden');
+            el.formulaSheetBtn.style.display = '';
+          } else {
+            el.formulaSheetBtn.classList.add('hidden');
+            el.formulaSheetBtn.style.display = 'none';
+          }
+        }
+
+        // Dynamic 3px Top Accent Gradient Bar tuned by topic
+        const accentBar = document.getElementById('chapter-accent-bar');
+        if (accentBar) {
+          const ch = Number(state.activeChapter || 1);
+          let gradient = 'from-blue-600 via-indigo-500 to-cyan-500';
+          if (isClass10) {
+            if (ch === 1 || ch === 2) {
+              gradient = 'from-amber-500 via-orange-500 to-violet-600';
+            } else if (ch === 3) {
+              gradient = 'from-cyan-500 via-blue-600 to-indigo-600';
+            } else if (ch === 4) {
+              gradient = 'from-emerald-500 via-teal-600 to-indigo-600';
+            }
+          } else if (isClass11) {
+            gradient =
+              ch === 2
+                ? 'from-cyan-500 via-blue-600 to-indigo-600'
+                : ch === 3
+                ? 'from-emerald-500 via-cyan-500 to-indigo-600'
+                : ch === 4
+                ? 'from-rose-500 via-amber-500 to-indigo-600'
+                : ch === 5
+                ? 'from-amber-500 via-cyan-500 to-indigo-600'
+                : 'from-indigo-500 via-cyan-500 to-violet-600';
+          } else if (isClass9) {
+            gradient =
+              ch === 2
+                ? 'from-rose-500 via-pink-600 to-amber-500'
+                : ch === 3
+                ? 'from-amber-500 via-emerald-500 to-cyan-500'
+                : ch === 4
+                ? 'from-violet-500 via-fuchsia-500 to-cyan-500'
+                : 'from-emerald-500 via-cyan-500 to-indigo-600';
+          } else {
+            if (ch === 9 || ch === 10) {
+              gradient = 'from-amber-500 via-orange-500 to-violet-600';
+            } else if (ch === 1 || ch === 2 || ch === 3) {
+              gradient = 'from-cyan-500 via-blue-600 to-indigo-600';
+            } else if (ch === 4 || ch === 5 || ch === 6 || ch === 7) {
+              gradient = 'from-emerald-500 via-teal-600 to-indigo-600';
+            } else {
+              gradient = 'from-rose-500 via-pink-600 to-amber-500';
+            }
+          }
+          accentBar.className = `absolute top-0 left-0 right-0 h-[3.5px] bg-gradient-to-r ${gradient} transition-all duration-300`;
+        }
+
+        // Update 1st category nav button and tab pill labels dynamically
+        const derivNavBtn = document.querySelector('.header-cat-link[data-nav-cat="derivations"]');
+        if (derivNavBtn) {
+          derivNavBtn.textContent = derivationsNavLabel;
+        }
+
+        const derivTabBtn = document.querySelector('.cat-tab-btn[data-cat="derivations"]');
+        if (derivTabBtn) {
+          const isDerivActive = state.activeCategory === 'derivations';
+          derivTabBtn.innerHTML = `${derivationsTabLabel} <span class="ml-1 ${isDerivActive ? 'text-slate-200 dark:text-slate-700 opacity-90' : 'opacity-75'}" id="tab-count-derivations">(${counts.derivations})</span>`;
+        } else {
+          const countDerivEl = document.getElementById('tab-count-derivations');
+          if (countDerivEl) countDerivEl.textContent = `(${counts.derivations})`;
+        }
+
+        const countExamplesEl = document.getElementById('tab-count-examples');
+        if (countExamplesEl) countExamplesEl.textContent = `(${counts.examples})`;
+
+        const countExercisesEl = document.getElementById('tab-count-exercises');
+        if (countExercisesEl) countExercisesEl.textContent = `(${counts.exercises})`;
+
+        // Update 4th category nav button and tab pill labels dynamically
+        const compNavBtn = document.querySelector('.header-cat-link[data-nav-cat="competitive"]');
+        if (compNavBtn) {
+          compNavBtn.textContent = competitiveNavLabel;
+        }
+
+        const compTabBtn = document.querySelector('.cat-tab-btn[data-cat="competitive"]');
+        if (compTabBtn) {
+          const isCompActive = state.activeCategory === 'competitive';
+          compTabBtn.innerHTML = `${competitiveTabLabel} <span class="ml-1 ${isCompActive ? 'text-slate-200 dark:text-slate-700 opacity-90' : 'opacity-75'}" id="tab-count-competitive">(${counts.competitive})</span>`;
+        } else {
+          const countCompEl = document.getElementById('tab-count-competitive');
+          if (countCompEl) countCompEl.textContent = `(${counts.competitive})`;
+        }
+
+        el.catTabBtns.forEach((btn) => {
+          const cat = btn.dataset.cat;
+          const active = cat === state.activeCategory;
+          if (active) {
+            btn.className = 'cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-xs whitespace-nowrap shrink-0';
+          } else {
+            btn.className = 'cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0';
+          }
+        });
+
+        el.headerCatLinks.forEach((lnk) => {
+          const active = lnk.dataset.navCat === state.activeCategory;
+          lnk.className = active
+            ? 'header-cat-link text-slate-900 dark:text-white font-semibold underline underline-offset-4 whitespace-nowrap shrink-0'
+            : 'header-cat-link hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0';
+        });
+
+        const filtered = chEntries.filter((e) => e.category === state.activeCategory);
+
+        if (filtered.length === 0) {
+          if (loadingClassKeys.has(normLoaderClassKey(state.activeClass))) {
+            el.studentFeed.innerHTML = `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center flex flex-col items-center justify-center gap-3">
+                <div class="w-8 h-8 rounded-full border-2 border-indigo-500/30 border-t-indigo-600 dark:border-cyan-400/30 dark:border-t-cyan-400 animate-spin"></div>
+                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100">Loading Class ${escapeHtml(state.activeClass.replace('Class ', ''))} Chapters&hellip;</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Streaming notes, NCERT examples, and interactive visual diagrams</p>
+              </div>
+            `;
+            return;
+          }
+          const currentCatLabel = (isJuniorClass && state.activeCategory === 'derivations')
+            ? 'Chapter Notes'
+            : (isJuniorClass && state.activeCategory === 'competitive')
+            ? 'CBQ (Competency-Based Questions)'
+            : (CATEGORY_META[state.activeCategory]?.label || 'Entries');
+
+          el.studentFeed.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-1">Content coming soon &mdash; aligned to latest NCERT/CBSE syllabus.</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                ${escapeHtml(currentCatLabel)} for <strong>Class ${escapeHtml(state.activeClass.replace('Class ', ''))} Chapter ${chapterObj ? chapterObj.num : state.activeChapter}</strong> are scheduled for upcoming updates. Check the Google Drive Supplementary Notes button above for handouts.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        el.studentFeed.innerHTML = '';
+        const visibleEntries = state.focusedEntryId
+          ? filtered.filter((e) => e.id === state.focusedEntryId)
+          : filtered;
+
+        visibleEntries.forEach((entry) => {
+          const catMeta = (isJuniorClass && entry.category === 'derivations')
+            ? { label: 'Chapter Notes' }
+            : (isJuniorClass && entry.category === 'competitive')
+            ? { label: 'CBQ' }
+            : (CATEGORY_META[entry.category] || CATEGORY_META.derivations);
+          const isCardFocused = state.focusedEntryId === entry.id;
+          const isDeriv = entry.category === 'derivations' || entry.category === 'Core Derivations';
+          const isClass10Note =
+            (entry.classLevel === 'X' ||
+              entry.classLevel === 'Class X' ||
+              entry.classLevel === 'XI' ||
+              entry.classLevel === 'Class XI' ||
+              entry.classLevel === 'IX' ||
+              entry.classLevel === 'Class IX' ||
+              isClass10 ||
+              isClass11 ||
+              isClass9) &&
+            isDeriv;
+          const card = document.createElement('article');
+          card.className = isCardFocused
+            ? 'scroll-mt-28 sm:scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-600 dark:border-indigo-400 p-6 sm:p-10 shadow-lg transition-all duration-200'
+            : 'scroll-mt-28 sm:scroll-mt-32 bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all duration-200';
+
+          const pyqTagText = getEntryPyqTag(entry);
+          const pyqBadgeHtml = pyqTagText
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+                 ${escapeHtml(pyqTagText)}
+               </span>`
+            : '';
+
+          const sourceBadgeHtml = entry.sourceBadge
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
+                 ★ ${escapeHtml(entry.sourceBadge)}
+               </span>`
+            : '';
+
+          const focusBtnLabel = isCardFocused
+            ? 'Exit Focus'
+            : (isJuniorClass ? (isDeriv ? 'Focus Note' : 'Focus Problem') : 'Focus Derivation');
+
+          card.dataset.classLevel = entry.classLevel;
+          card.dataset.category = entry.category;
+          card.dataset.entryId = entry.id;
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-slate-700 dark:text-slate-300">${escapeHtml(catMeta.label)}</span>
+                ${pyqBadgeHtml}
+                ${sourceBadgeHtml}
+                <span class="text-slate-400 dark:text-slate-500">&middot;</span>
+                <span class="font-mono text-slate-500 dark:text-slate-400 tabular-nums">Class ${entry.classLevel} &bull; Ch ${entry.chapterNum}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-focus-id="${escapeHtml(entry.id)}" class="card-focus-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                  isCardFocused
+                    ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 shadow-xs'
+                    : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 cursor-pointer'
+                }">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    ${
+                      isCardFocused
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M9 9H4V4m11 5h5V4M9 15H4v5m11-5h5v5"/>'
+                        : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4m12-4v4h-4"/>'
+                    }
+                  </svg>
+                  <span>${focusBtnLabel}</span>
+                </button>
+              </div>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 ${isClass10Note ? "font-['Plus_Jakarta_Sans',sans-serif]" : 'font-serif'} tracking-tight pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+              ${typeof window.__renderMathInText__ === 'function' ? window.__renderMathInText__(entry.title) : escapeHtml(entry.title)}
+            </h2>
+            <div class="physics-prose${isClass10Note ? ' class10-editorial-note' : ''} card-body-slot"></div>
+          `;
+
+          el.studentFeed.appendChild(card);
+          const bodySlot = card.querySelector('.card-body-slot');
+          renderPhysicsContent(entry.content, bodySlot, entry);
+
+          const focusBtn = card.querySelector('.card-focus-btn');
+          focusBtn.addEventListener('click', () => {
+            if (state.focusedEntryId === entry.id) {
+              state.focusedEntryId = null;
+              toggleFullScreenReader(false);
+            } else {
+              state.focusedEntryId = entry.id;
+              toggleFullScreenReader(true);
+              card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            renderStudentPortal();
+          });
+        });
+      }
+
+      /* ==========================================================================
+         10. FULL-SCREEN READER & MOBILE SIDEBAR LISTENERS
+         ========================================================================== */
+      function applyFullScreenReaderState() {
+        const active = state.isFullScreenReader;
+        if (el.fullscreenReaderBtn) {
+          el.fullscreenReaderBtn.setAttribute('aria-pressed', String(active));
+        }
+
+        if (active) {
+          closeSidebarDrawer();
+          if (el.topNavbar) el.topNavbar.classList.add('hidden');
+          if (el.chapterHeroSection) el.chapterHeroSection.classList.add('hidden');
+          if (el.stickyFilterBar) {
+            el.stickyFilterBar.classList.remove('top-16');
+            el.stickyFilterBar.classList.add('top-0');
+          }
+          if (el.fullscreenExitPillBtn) {
+            el.fullscreenExitPillBtn.classList.remove('hidden');
+            el.fullscreenExitPillBtn.classList.add('inline-flex');
+          }
+          el.fullscreenIconExpand?.classList.add('hidden');
+          el.fullscreenIconCollapse?.classList.remove('hidden');
+          if (el.fullscreenReaderLabel) el.fullscreenReaderLabel.textContent = 'Exit Full Screen';
+          if (el.fullscreenReaderBtn) {
+            el.fullscreenReaderBtn.className = 'inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-900 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+          }
+        } else {
+          if (el.topNavbar) el.topNavbar.classList.remove('hidden');
+          if (el.chapterHeroSection) el.chapterHeroSection.classList.remove('hidden');
+          if (el.stickyFilterBar) {
+            el.stickyFilterBar.classList.remove('top-0');
+            el.stickyFilterBar.classList.add('top-16');
+          }
+          if (el.fullscreenExitPillBtn) {
+            el.fullscreenExitPillBtn.classList.add('hidden');
+            el.fullscreenExitPillBtn.classList.remove('inline-flex');
+          }
+          el.fullscreenIconExpand?.classList.remove('hidden');
+          el.fullscreenIconCollapse?.classList.add('hidden');
+          if (el.fullscreenReaderLabel) el.fullscreenReaderLabel.textContent = 'Full-Screen Reader';
+          if (el.fullscreenReaderBtn) {
+            el.fullscreenReaderBtn.className = 'inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+          }
+        }
+      }
+
+      window.__exitFullScreenReader__ = function () {
+        if (state.isFullScreenReader || state.focusedEntryId) {
+          state.focusedEntryId = null;
+          if (state.isFullScreenReader) {
+            toggleFullScreenReader(false);
+          } else {
+            applyFullScreenReaderState();
+          }
+        }
+      };
+
+      function toggleFullScreenReader(forceState) {
+        const nextState = typeof forceState === 'boolean' ? forceState : !state.isFullScreenReader;
+        state.isFullScreenReader = nextState;
+        if (!nextState) {
+          state.focusedEntryId = null;
+        }
+        applyFullScreenReaderState();
+
+        // Sync with native browser Fullscreen API when permitted by environment
+        try {
+          if (nextState && !document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else if (!nextState && document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (_) {
+          // Ignore iframe fullscreen restrictions; layout full-screen remains active
+        }
+
+        renderStudentPortal();
+      }
+
+      el.fullscreenReaderBtn.addEventListener('click', () => {
+        toggleFullScreenReader();
+      });
+
+      if (el.fullscreenExitPillBtn) {
+        el.fullscreenExitPillBtn.addEventListener('click', () => {
+          toggleFullScreenReader(false);
+        });
+      }
+
+      [el.prevChapterBtn, el.nextChapterBtn].forEach((navBtn) => {
+        if (!navBtn) return;
+        navBtn.addEventListener('click', () => {
+          const targetCh = Number(navBtn.dataset.targetCh || 0);
+          if (!targetCh) return;
+          state.activeChapter = targetCh;
+          state.focusedEntryId = null;
+          closeSidebarDrawer();
+          renderStudentPortal();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* ==========================================================================
+         10B. QUICK FORMULA & MANDATORY CBSE BOARD GRAPH SHEET MODAL
+         ========================================================================== */
+      let fsModalClassOverride = null;
+
+      function openFormulaSheetModal(chapterNum, overrideClass) {
+        if (overrideClass !== undefined) {
+          fsModalClassOverride = overrideClass;
+        }
+        const effectiveClass = fsModalClassOverride || state.activeClass;
+        const isClass9 = effectiveClass === 'IX' || effectiveClass === 'Class IX';
+        const isClass10 = effectiveClass === 'X' || effectiveClass === 'Class X';
+        const isClass11 = effectiveClass === 'XI' || effectiveClass === 'Class XI';
+        const isClass12 = effectiveClass === 'XII' || effectiveClass === 'Class XII';
+        const loadedSheets = isClass9
+          ? CLASS9_FORMULA_SHEETS
+          : isClass10
+          ? CLASS10_FORMULA_SHEETS
+          : isClass11
+          ? CLASS11_FORMULA_SHEETS
+          : (isClass12 ? CLASS12_FORMULA_SHEETS : null);
+        const chNum = Number(chapterNum || (fsModalClassOverride ? 1 : state.activeChapter) || 1);
+
+        if ((isClass9 || isClass10 || isClass11 || isClass12) && (!loadedSheets || Object.keys(loadedSheets).length === 0)) {
+          if (typeof window.__requestFormulaSheetModal__ === 'function') {
+            window.__requestFormulaSheetModal__(chNum, overrideClass !== undefined ? overrideClass : effectiveClass);
+            return;
+          }
+        }
+
+        const showDimensions = isClass11 || isClass12;
+        const chapters =
+          (isClass9
+            ? (SYLLABUS.IX || SYLLABUS['Class IX'] || []).filter((c) =>
+                (FORMULA_SHEET_CHAPTERS.IX || [1]).includes(c.num),
+              )
+            : isClass10
+            ? (SYLLABUS.X || SYLLABUS['Class X'])
+            : isClass11
+            ? (SYLLABUS.XI || SYLLABUS['Class XI'] || []).filter((c) =>
+                (FORMULA_SHEET_CHAPTERS.XI || [1]).includes(c.num),
+              )
+            : isClass12
+            ? (SYLLABUS.XII || SYLLABUS['Class XII'])
+            : []) || [];
+        el.fsChapterSelect.innerHTML = chapters
+          .map((c) => `<option value="${c.num}">Ch ${c.num}: ${escapeHtml(c.title)}</option>`)
+          .join('');
+        el.fsChapterSelect.value = String(chNum);
+
+        const sheet = loadedSheets ? loadedSheets[chNum] : null;
+
+        if (!sheet) {
+          el.fsModalTitle.textContent = `Chapter ${chNum} — Formula & Graph Sheet`;
+          el.fsUnitLabel.textContent = 'Formula Sheet';
+          el.fsUnitWeightage.textContent = 'CBSE Weightage: N/A';
+          el.fsBody.innerHTML = `<div class="p-8 text-center"><p class="text-sm font-semibold text-slate-500">Formula &amp; Graph sheet not available for this selection.</p></div>`;
+          el.formulaSheetModal.classList.remove('hidden');
+          return;
+        }
+
+        const classLabel = isClass9 ? 'Class IX' : isClass10 ? 'Class X' : isClass11 ? 'Class XI' : 'Class XII';
+        el.fsUnitLabel.textContent = sheet.unitLabel;
+        el.fsUnitWeightage.textContent = `CBSE Weightage: ${sheet.unitWeightage}`;
+        el.fsModalTitle.textContent = `${classLabel} Ch ${sheet.chapterNum}: ${sheet.chapterTitle}`;
+
+        const renderMathText = (str, forceMath) => {
+          if (str === null || str === undefined) return '';
+          const s = String(str).trim();
+          if (!s) return '';
+          if (s.includes('class="katex') || s.includes('katex-html')) return s;
+
+          const renderWithKatex = (expr, displayMode) => {
+            let clean = String(expr || '').trim().replace(/^\$+|\$+$/g, '').trim();
+            if (!clean) return '';
+            clean = clean.replace(/\\text\{([^{}]*?)&([^{}]*?)\}/g, '\\text{$1\\&$2}');
+            if (typeof window !== 'undefined' && window.katex && typeof window.katex.renderToString === 'function') {
+              try {
+                return window.katex.renderToString(clean, {
+                  throwOnError: false,
+                  displayMode: Boolean(displayMode),
+                  output: 'html',
+                  strict: false,
+                });
+              } catch (_) {}
+            }
+            if (typeof window.__renderMathInText__ === 'function') {
+              try {
+                return window.__renderMathInText__(clean, Boolean(displayMode));
+              } catch (_) {}
+            }
+            return `<span class="${displayMode ? 'block my-2 text-center font-serif italic' : 'font-serif italic'}">${escapeHtml(clean)}</span>`;
+          };
+
+          // 1. If text contains $...$, $$...$$, \[...\], or \(...\), split and render math segments
+          if (/\$|\\\[|\\\(/.test(s)) {
+            let working = s;
+            const mathTokens = [];
+            const storeToken = (tex, display) => {
+              const html = renderWithKatex(tex, display);
+              const ph = `@@FS_MATH_${mathTokens.length}@@`;
+              mathTokens.push(html);
+              return ph;
+            };
+
+            working = working.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => storeToken(m, true));
+            working = working.replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => storeToken(m, true));
+            working = working.replace(/\$([^$\n]+?)\$/g, (_, m) => storeToken(m, false));
+            working = working.replace(/\\\(([\s\S]+?)\\\)/g, (_, m) => storeToken(m, false));
+
+            if (mathTokens.length > 0) {
+              const parts = working.split(/(@@FS_MATH_\d+@@)/g);
+              return parts
+                .map((part) => {
+                  const m = part.match(/^@@FS_MATH_(\d+)@@$/);
+                  if (m) return mathTokens[Number(m[1])] || '';
+                  return escapeHtml(part);
+                })
+                .join('');
+            }
+          }
+
+          // 2. Pure LaTeX or forceMath check (formulas, SI units with LaTeX, or bracketed dimensions)
+          const isPureLatex =
+            Boolean(forceMath) ||
+            /\\(?:text|frac|cdot|times|Omega|mu|varepsilon|propto|sqrt|vec|hat|bar|theta|lambda|pi|alpha|beta|sigma|tau|rho|pm|mp|le|leq|ge|geq|neq)\b/.test(s) ||
+            /^\[\s*\\text\{[MLTA]/.test(s) ||
+            (s.startsWith('[') && s.endsWith(']') && /\\text|[MLTA]\^/.test(s));
+
+          if (isPureLatex) {
+            return renderWithKatex(s, false);
+          }
+
+          if (typeof window.__renderMathInText__ === 'function') {
+            return window.__renderMathInText__(s, Boolean(forceMath));
+          }
+
+          return escapeHtml(s);
+        };
+
+        const rowsHtml = sheet.formulas
+          .map(
+            (row, idx) => `
+            <tr class="${idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/70 dark:bg-slate-800/50'} border-b border-slate-200 dark:border-slate-800">
+              <td class="py-3 px-4 font-semibold text-slate-900 dark:text-slate-100 align-top text-xs sm:text-sm" data-math-rendered="true">${renderMathText(row.quantity, false)}</td>
+              <td class="py-3 px-4 font-serif text-slate-900 dark:text-slate-100 align-top text-sm sm:text-base" data-math-rendered="true">${renderMathText(row.formula, true)}</td>
+              <td class="py-3 px-4 text-slate-700 dark:text-slate-300 align-top text-xs sm:text-sm break-words" data-math-rendered="true">${renderMathText(row.siUnit, false)}</td>
+              ${showDimensions ? `<td class="py-3 px-4 font-mono text-indigo-900 dark:text-indigo-300 align-top text-xs sm:text-sm whitespace-nowrap" data-math-rendered="true">${renderMathText(row.dimensions, true)}</td>` : ''}
+            </tr>
+          `
+          )
+          .join('');
+
+        const graphsHtml = sheet.graphs
+          .map(
+            (g) => `
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">Mandatory CBSE Board Graph</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">${escapeHtml(g.examFrequency)}</span>
+                </div>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] tracking-tight mb-3" data-math-rendered="true">${renderMathText(g.title, false)}</h4>
+                <div class="bg-slate-50/70 dark:bg-slate-950/80 rounded-xl border border-slate-200/70 dark:border-slate-800 p-2.5 sm:p-3 mb-3">
+                  <div class="bg-white text-slate-900 rounded-xl p-2 sm:p-3 border border-slate-200 flex items-center justify-center">
+                    ${g.svgOrTikz}
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 rounded-xl p-3" data-math-rendered="true">
+                <strong class="text-amber-950 dark:text-amber-300">Board Exam Key Takeaway:</strong> ${renderMathText(g.keyTakeaway, false)}
+              </p>
+            </div>
+          `
+          )
+          .join('');
+
+        el.fsBody.innerHTML = `
+          <section>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
+                ${showDimensions ? '1. Master Formula, SI Unit &amp; Dimensional Formula Table' : '1. Master Formula &amp; SI Unit Table'}
+              </h3>
+              <span class="text-xs text-slate-500 dark:text-slate-400">
+                ${showDimensions ? 'All equations &amp; dimensional formulas ([M L T A]) aligned with NCERT' : 'All equations &amp; SI units aligned with rationalised NCERT'}
+              </span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="bg-slate-900 dark:bg-slate-950 text-white text-xs uppercase tracking-wider">
+                    ${showDimensions ? `
+                    <th class="py-3 px-4 font-semibold w-1/4">Physical Quantity / Law</th>
+                    <th class="py-3 px-4 font-semibold w-2/5">Master Formula</th>
+                    <th class="py-3 px-4 font-semibold w-1/6">SI Unit</th>
+                    <th class="py-3 px-4 font-semibold w-1/6">Dimensions</th>
+                    ` : `
+                    <th class="py-3 px-4 font-semibold w-[28%]">Physical Quantity / Law</th>
+                    <th class="py-3 px-4 font-semibold w-[48%]">Master Formula</th>
+                    <th class="py-3 px-4 font-semibold w-[24%]">SI Unit</th>
+                    `}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
+                2. Mandatory CBSE 1-Mark / 2-Mark / 3-Mark Board Exam Graphs
+              </h3>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Direct graphical questions frequently asked in CBSE ${escapeHtml(classLabel)} Science / Physics</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              ${graphsHtml}
+            </div>
+          </section>
+        `;
+
+        el.fsBody.querySelectorAll('svg').forEach((svg) => {
+          svg.setAttribute('class', 'w-full h-auto max-w-[600px] mx-auto block select-none');
+          if (!svg.getAttribute('overflow')) {
+            svg.setAttribute('overflow', 'visible');
+          }
+        });
+
+        enhanceSvgVectorLabels(el.fsBody);
+
+        if (typeof window.__enhanceDomMathEverywhere__ === 'function') {
+          window.__enhanceDomMathEverywhere__();
+        } else if (typeof renderMathInElement === 'function') {
+          renderMathInElement(el.fsBody, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+            ],
+            throwOnError: false,
+            output: 'html',
+            strict: false,
+          });
+        }
+
+        el.formulaSheetModal.classList.remove('hidden');
+      }
+
+      window.__openFormulaSheetModal__ = openFormulaSheetModal;
+      window.__renderFormulaSheetWithLoadedData__ = function (chapterNum, overrideClass, loadedClassKey, sheetsMap) {
+        if (loadedClassKey === 'IX') {
+          CLASS9_FORMULA_SHEETS = sheetsMap || {};
+        } else if (loadedClassKey === 'X') {
+          CLASS10_FORMULA_SHEETS = sheetsMap || {};
+        } else if (loadedClassKey === 'XI') {
+          CLASS11_FORMULA_SHEETS = sheetsMap || {};
+        } else if (loadedClassKey === 'XII') {
+          CLASS12_FORMULA_SHEETS = sheetsMap || {};
+        }
+        openFormulaSheetModal(chapterNum, overrideClass);
+      };
+
+      el.formulaSheetBtn.addEventListener('click', () => {
+        openFormulaSheetModal(state.activeChapter, null);
+      });
+
+      el.fsChapterSelect.addEventListener('change', () => {
+        openFormulaSheetModal(Number(el.fsChapterSelect.value));
+      });
+
+      el.closeFormulaSheetBtn.addEventListener('click', () => {
+        el.formulaSheetModal.classList.add('hidden');
+        fsModalClassOverride = null;
+      });
+
+      el.formulaSheetModal.addEventListener('click', (e) => {
+        if (e.target === el.formulaSheetModal) {
+          el.formulaSheetModal.classList.add('hidden');
+          fsModalClassOverride = null;
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && state.isFullScreenReader) {
+          state.isFullScreenReader = false;
+          state.focusedEntryId = null;
+          applyFullScreenReaderState();
+          renderStudentPortal();
+        }
+      });
+      function isSidebarDrawerOpen() {
+        return Boolean(el.sidebar && !el.sidebar.classList.contains('-translate-x-full'));
+      }
+
+      function openSidebarDrawer() {
+        if (!el.sidebar || !el.sidebarBackdrop) return;
+        el.sidebar.classList.remove('-translate-x-full');
+        el.sidebar.classList.add('translate-x-0');
+        el.sidebarBackdrop.classList.remove('hidden');
+        if (el.mobileSidebarBtn) {
+          el.mobileSidebarBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      function closeSidebarDrawer() {
+        if (!el.sidebar || !el.sidebarBackdrop) return;
+        el.sidebar.classList.add('-translate-x-full');
+        el.sidebar.classList.remove('translate-x-0');
+        el.sidebarBackdrop.classList.add('hidden');
+        if (el.mobileSidebarBtn) {
+          el.mobileSidebarBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      function toggleSidebarDrawer() {
+        if (isSidebarDrawerOpen()) {
+          closeSidebarDrawer();
+        } else {
+          openSidebarDrawer();
+        }
+      }
+
+      window.__openStudySidebarDrawer__ = openSidebarDrawer;
+      window.__closeStudySidebarDrawer__ = closeSidebarDrawer;
+
+      if (el.mobileSidebarBtn) {
+        el.mobileSidebarBtn.addEventListener('click', toggleSidebarDrawer);
+      }
+      if (el.heroChapterDrawerPill) {
+        el.heroChapterDrawerPill.addEventListener('click', openSidebarDrawer);
+      }
+      if (el.sidebarCloseBtn) {
+        el.sidebarCloseBtn.addEventListener('click', closeSidebarDrawer);
+      }
+      el.sidebarBackdrop.addEventListener('click', closeSidebarDrawer);
+
+      el.classSwitchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeClass = btn.dataset.class;
+          state.activeChapter = 1;
+          state.focusedEntryId = null;
+          const nextKey = normLoaderClassKey(state.activeClass);
+          if (
+            (nextKey === 'IX' || nextKey === 'X' || nextKey === 'XI' || nextKey === 'XII') &&
+            typeof window.__isClassDataLoaded__ === 'function' &&
+            !window.__isClassDataLoaded__(nextKey)
+          ) {
+            loadingClassKeys.add(nextKey);
+          }
+          renderStudentPortal();
+        });
+      });
+
+      el.catTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.cat;
+          state.focusedEntryId = null;
+          renderStudentPortal();
+        });
+      });
+
+      el.headerCatLinks.forEach((lnk) => {
+        lnk.addEventListener('click', () => {
+          state.activeCategory = lnk.dataset.navCat;
+          state.focusedEntryId = null;
+          if (state.activeView !== 'student') switchView('student');
+          else renderStudentPortal();
+        });
+      });
+
+      /* ==========================================================================
+         11. HIDDEN STUDIO UNLOCK MECHANISMS & VIEW SWITCHING
+         ========================================================================== */
+      el.footerPadlockBtn.addEventListener('click', triggerStudioUnlock);
+
+      function triggerStudioUnlock() {
+        if (state.isStudioUnlocked) {
+          switchView(state.activeView === 'student' ? 'studio' : 'student');
+          return;
+        }
+        el.passcodeInput.value = '';
+        el.passcodeError.classList.add('hidden');
+        el.passcodeModal.classList.remove('hidden');
+        setTimeout(() => el.passcodeInput.focus(), 50);
+      }
+
+      function submitPasscode() {
+        if (el.passcodeInput.value === PASSCODE) {
+          el.passcodeModal.classList.add('hidden');
+          state.isStudioUnlocked = true;
+          el.studioHeaderBar.classList.remove('hidden');
+          el.studioHeaderBar.classList.add('flex');
+          syncStudioSelectorsFromPortal();
+          switchView('studio');
+          showToast('Authoring Studio unlocked.');
+        } else {
+          el.passcodeError.classList.remove('hidden');
+          el.passcodeInput.select();
+        }
+      }
+
+      el.passcodeSubmitBtn.addEventListener('click', submitPasscode);
+      el.passcodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitPasscode();
+        if (e.key === 'Escape') el.passcodeModal.classList.add('hidden');
+      });
+      el.passcodeCancelBtn.addEventListener('click', () => {
+        el.passcodeModal.classList.add('hidden');
+      });
+
+      function switchView(viewName) {
+        state.activeView = viewName;
+        if (viewName === 'studio') {
+          el.studentView.classList.add('hidden');
+          el.studioView.classList.remove('hidden');
+          el.studioView.classList.add('flex');
+          el.switchStudioBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors bg-white text-slate-900 shadow-sm whitespace-nowrap shrink-0';
+          el.switchStudentBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0';
+          updateLivePreview();
+        } else {
+          el.studioView.classList.add('hidden');
+          el.studioView.classList.remove('flex');
+          el.studentView.classList.remove('hidden');
+          el.switchStudentBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors bg-white text-slate-900 shadow-sm whitespace-nowrap shrink-0';
+          el.switchStudioBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0';
+          renderStudentPortal();
+        }
+      }
+
+      el.switchStudentBtn.addEventListener('click', () => switchView('student'));
+      el.switchStudioBtn.addEventListener('click', () => switchView('studio'));
+
+      el.lockStudioBtn.addEventListener('click', () => {
+        state.isStudioUnlocked = false;
+        switchView('student');
+        el.studioHeaderBar.classList.add('hidden');
+        el.studioHeaderBar.classList.remove('flex');
+        showToast('Authoring Studio locked and hidden.');
+      });
+
+      /* ==========================================================================
+         12. AUTHORING STUDIO LOGIC (EDITOR, LIVE PREVIEW, CRUD, JSON IMPORT/EXPORT)
+         ========================================================================== */
+      function populateStudioChapters(classVal, selectedCh = 1) {
+        const chapters = SYLLABUS[classVal] || SYLLABUS.XII;
+        el.edChapter.innerHTML = chapters
+          .map((c) => `<option value="${c.num}">Ch ${c.num}: ${escapeHtml(c.title)}</option>`)
+          .join('');
+        el.edChapter.value = String(selectedCh);
+        loadDriveUrlIntoEditor();
+      }
+
+      function loadDriveUrlIntoEditor() {
+        const key = `${el.edClass.value}-${el.edChapter.value}`;
+        el.edDriveUrl.value = db.driveLinks[key] || '';
+      }
+
+      function syncStudioSelectorsFromPortal() {
+        el.edClass.value = state.activeClass;
+        populateStudioChapters(state.activeClass, state.activeChapter);
+        el.edCategory.value = state.activeCategory;
+      }
+
+      el.edClass.addEventListener('change', () => {
+        populateStudioChapters(el.edClass.value, 1);
+      });
+
+      el.edChapter.addEventListener('change', loadDriveUrlIntoEditor);
+
+      el.saveDriveUrlBtn.addEventListener('click', () => {
+        const key = `${el.edClass.value}-${el.edChapter.value}`;
+        const url = el.edDriveUrl.value.trim();
+        if (url) {
+          db.driveLinks[key] = url;
+        } else {
+          delete db.driveLinks[key];
+        }
+        saveDatabase();
+        el.studioStatusMsg.textContent = `Saved Drive URL for ${key}`;
+        showToast(`Updated Google Drive URL for Class ${el.edClass.value} Ch ${el.edChapter.value}.`);
+      });
+
+      function updateLivePreview() {
+        const title = el.edTitle.value.trim() || 'Untitled Entry Preview';
+        const cat = el.edCategory.value;
+        const catMeta = CATEGORY_META[cat] || CATEGORY_META.derivations;
+        const badge = el.edSourceBadge.value;
+        const pyqVal = el.edPyqTag ? el.edPyqTag.value.trim() : '';
+
+        el.prevTitle.textContent = title;
+        el.prevCatBadge.textContent = catMeta.label;
+        if (el.prevPyqBadge) {
+          el.prevPyqBadge.textContent = getEntryPyqTag({
+            id: state.editingEntryId,
+            title,
+            category: cat,
+            pyqTag: pyqVal,
+          });
+        }
+
+        if (badge) {
+          el.prevSourceBadge.textContent = `★ ${badge}`;
+          el.prevSourceBadge.classList.remove('hidden');
+          el.prevSourceSep.classList.remove('hidden');
+        } else {
+          el.prevSourceBadge.classList.add('hidden');
+          el.prevSourceSep.classList.add('hidden');
+        }
+
+        renderPhysicsContent(el.edContent.value, el.prevRenderedBody);
+      }
+
+      el.edTitle.addEventListener('input', updateLivePreview);
+      if (el.edPyqTag) el.edPyqTag.addEventListener('input', updateLivePreview);
+      el.edCategory.addEventListener('change', updateLivePreview);
+      el.edSourceBadge.addEventListener('change', updateLivePreview);
+      el.edContent.addEventListener('input', updateLivePreview);
+
+      function insertAtCursor(textarea, snippet) {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const val = textarea.value;
+        textarea.value = val.slice(0, start) + snippet + val.slice(end);
+        textarea.focus();
+        textarea.selectionStart = textarea.selectionEnd = start + snippet.length;
+        updateLivePreview();
+      }
+
+      document.querySelectorAll('.qi-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const decoded = btn.dataset.snippet.replace(/\\n/g, '\n');
+          insertAtCursor(el.edContent, decoded);
+        });
+      });
+
+      el.qiTikzBtn.addEventListener('click', () => {
+        const sampleTikz = `\\begin{figure}
+\\begin{tikzpicture}
+\\coordinate (O) at (0, 0);
+\\coordinate (A) at (3, 0);
+\\coordinate (B) at (1.5, 2.2);
+\\draw[thick, slate] (O) -- (A) -- (B) -- cycle;
+\\draw[ultra thick, red, ->] (B) -- (2.5, 2.8) node[above right] {$\\vec{E}$};
+\\filldraw[blue] (O) circle (0.1);
+\\filldraw[red] (A) circle (0.1);
+\\node[below] at (O) {$+q$};
+\\node[below] at (A) {$-q$};
+\\end{tikzpicture}
+\\caption{Sample TikZ electrostatic vector diagram.}
+\\end{figure}\n`;
+        insertAtCursor(el.edContent, sampleTikz);
+      });
+
+      function resetDeleteConfirmState() {
+        state.pendingDeleteConfirm = false;
+        el.studioDeleteBtn.textContent = 'Delete Entry';
+      }
+
+      function resetEditorToNew() {
+        state.editingEntryId = null;
+        resetDeleteConfirmState();
+        el.studioEditingBadge.textContent = 'New Entry Mode';
+        el.studioEditingBadge.className = 'text-xs font-mono text-indigo-300';
+        el.edTitle.value = '';
+        if (el.edPyqTag) el.edPyqTag.value = '';
+        el.edSourceBadge.value = '';
+        el.edContent.value = '';
+        el.studioDeleteBtn.disabled = true;
+        el.studioStatusMsg.textContent = '';
+        updateLivePreview();
+      }
+
+      el.studioNewBtn.addEventListener('click', resetEditorToNew);
+
+      el.studioPublishBtn.addEventListener('click', () => {
+        resetDeleteConfirmState();
+        const title = el.edTitle.value.trim();
+        const content = el.edContent.value.trim();
+        if (!title) {
+          showToast('Please enter an Entry Title before publishing.');
+          el.edTitle.focus();
+          return;
+        }
+        if (!content) {
+          showToast('Please write some content before publishing.');
+          el.edContent.focus();
+          return;
+        }
+
+        const classLevel = el.edClass.value;
+        const chapterNum = Number(el.edChapter.value);
+        const category = el.edCategory.value;
+        const sourceBadge = el.edSourceBadge.value;
+        const pyqTag = el.edPyqTag ? el.edPyqTag.value.trim() : '';
+
+        const driveKey = `${classLevel}-${chapterNum}`;
+        if (el.edDriveUrl.value.trim()) {
+          db.driveLinks[driveKey] = el.edDriveUrl.value.trim();
+        }
+
+        if (state.editingEntryId) {
+          const idx = db.entries.findIndex((e) => e.id === state.editingEntryId);
+          if (idx !== -1) {
+            db.entries[idx] = {
+              ...db.entries[idx],
+              classLevel,
+              chapterNum,
+              category,
+              title,
+              sourceBadge,
+              pyqTag: pyqTag || undefined,
+              content,
+              updatedAt: new Date().toISOString(),
+            };
+          }
+          el.studioStatusMsg.textContent = 'Entry updated.';
+          showToast('Entry updated in database.');
+        } else {
+          const newId = `entry-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+          db.entries.push({
+            id: newId,
+            classLevel,
+            chapterNum,
+            category,
+            title,
+            sourceBadge,
+            pyqTag: pyqTag || undefined,
+            content,
+            updatedAt: new Date().toISOString(),
+          });
+          state.editingEntryId = newId;
+          el.studioEditingBadge.textContent = 'Editing Existing Entry';
+          el.studioEditingBadge.className = 'text-xs font-mono text-emerald-300';
+          el.studioDeleteBtn.disabled = false;
+          el.studioStatusMsg.textContent = 'Published new entry.';
+          showToast('New entry published to database.');
+        }
+
+        saveDatabase();
+        state.activeClass = classLevel;
+        state.activeChapter = chapterNum;
+        state.activeCategory = category;
+      });
+
+      // Delete Entry (Iframe-safe two-click confirmation without window.confirm)
+      el.studioDeleteBtn.addEventListener('click', () => {
+        if (!state.editingEntryId) return;
+        const target = db.entries.find((e) => e.id === state.editingEntryId);
+        if (!target) return;
+
+        if (!state.pendingDeleteConfirm) {
+          state.pendingDeleteConfirm = true;
+          el.studioDeleteBtn.textContent = 'Click Again to Confirm Delete';
+          showToast(`Click "Click Again to Confirm Delete" to permanently remove "${target.title}".`);
+          return;
+        }
+
+        db.entries = db.entries.filter((e) => e.id !== state.editingEntryId);
+        if (DEFAULT_ENTRIES.some((d) => d.id === state.editingEntryId)) {
+          db.deletedDefaultIds = db.deletedDefaultIds || [];
+          if (!db.deletedDefaultIds.includes(state.editingEntryId)) {
+            db.deletedDefaultIds.push(state.editingEntryId);
+          }
+        }
+        saveDatabase();
+        resetEditorToNew();
+        showToast('Entry deleted from database.');
+      });
+
+      // Load Existing Entry Modal
+      function renderLoadEntryList(query = '') {
+        const q = query.trim().toLowerCase();
+        const items = db.entries.filter((e) => {
+          if (!q) return true;
+          return (
+            e.title.toLowerCase().includes(q) ||
+            e.classLevel.toLowerCase().includes(q) ||
+            String(e.chapterNum).includes(q) ||
+            (CATEGORY_META[e.category]?.label || '').toLowerCase().includes(q)
+          );
+        });
+
+        if (items.length === 0) {
+          el.loadEntryList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No matching entries found.</p>`;
+          return;
+        }
+
+        el.loadEntryList.innerHTML = items
+          .map((item) => {
+            const catLabel = CATEGORY_META[item.category]?.label || item.category;
+            return `
+              <button type="button" data-id="${escapeHtml(item.id)}" class="load-item-row w-full text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition-colors flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 mb-1">
+                    <span class="font-semibold text-slate-800">Class ${escapeHtml(item.classLevel)} &middot; Ch ${item.chapterNum}</span>
+                    <span>&middot;</span>
+                    <span>${escapeHtml(catLabel)}</span>
+                    ${item.sourceBadge ? `<span>&middot;</span><span class="font-semibold text-amber-800">★ ${escapeHtml(item.sourceBadge)}</span>` : ''}
+                  </div>
+                  <p class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHtml(item.title)}</p>
+                </div>
+                <span class="text-xs font-semibold text-blue-600 shrink-0 mt-1">Load &rarr;</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        el.loadEntryList.querySelectorAll('.load-item-row').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const found = db.entries.find((e) => e.id === btn.dataset.id);
+            if (!found) return;
+            resetDeleteConfirmState();
+            state.editingEntryId = found.id;
+            el.edClass.value = found.classLevel;
+            populateStudioChapters(found.classLevel, found.chapterNum);
+            el.edCategory.value = found.category;
+            el.edTitle.value = found.title;
+            if (el.edPyqTag) el.edPyqTag.value = found.pyqTag || '';
+            el.edSourceBadge.value = found.sourceBadge || '';
+            el.edContent.value = found.content;
+            el.studioEditingBadge.textContent = 'Editing Existing Entry';
+            el.studioEditingBadge.className = 'text-xs font-mono text-emerald-300';
+            el.studioDeleteBtn.disabled = false;
+            el.studioStatusMsg.textContent = `Loaded "${found.id}"`;
+            el.loadEntryModal.classList.add('hidden');
+            updateLivePreview();
+          });
+        });
+      }
+
+      el.studioLoadBtn.addEventListener('click', () => {
+        el.loadEntrySearch.value = '';
+        renderLoadEntryList('');
+        el.loadEntryModal.classList.remove('hidden');
+        setTimeout(() => el.loadEntrySearch.focus(), 50);
+        if (typeof window.__ensureAllClassesLoaded__ === 'function') {
+          window.__ensureAllClassesLoaded__().then(() => {
+            renderLoadEntryList(el.loadEntrySearch.value || '');
+          }).catch(() => {});
+        }
+      });
+
+      el.closeLoadModalBtn.addEventListener('click', () => el.loadEntryModal.classList.add('hidden'));
+      el.loadEntrySearch.addEventListener('input', (e) => renderLoadEntryList(e.target.value));
+
+      // Export & Import JSON DB
+      el.exportDbBtn.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `physics-core-db-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported JSON database.');
+      });
+
+      el.importDbBtn.addEventListener('click', () => el.importDbFile.click());
+      el.importDbFile.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.entries)) {
+              throw new Error('Invalid FluxLab database schema.');
+            }
+            db = {
+              version: parsed.version || 1,
+              driveLinks: parsed.driveLinks || {},
+              entries: parsed.entries,
+              deletedDefaultIds: parsed.deletedDefaultIds || [],
+            };
+            saveDatabase();
+            renderStudentPortal();
+            syncStudioSelectorsFromPortal();
+            resetEditorToNew();
+            showToast(`Imported ${db.entries.length} entries successfully.`);
+          } catch (err) {
+            showToast(`Import failed: ${err.message}`);
+          }
+          el.importDbFile.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      /* ==========================================================================
+         13. BOOTSTRAP APPLICATION WITH MODULAR MASTER DATABASE
+         ========================================================================== */
+      let isInitialized = false;
+
+      function initWithMasterDB(masterDb) {
+        if (!masterDb) return;
+        SYLLABUS = masterDb.SYLLABUS || SYLLABUS;
+        CATEGORY_META = masterDb.CATEGORY_META || CATEGORY_META;
+        PREBUILT_DIAGRAMS = masterDb.PREBUILT_DIAGRAMS || PREBUILT_DIAGRAMS;
+        DEFAULT_ENTRIES = masterDb.DEFAULT_ENTRIES || DEFAULT_ENTRIES;
+        DEFAULT_DRIVE_LINKS = masterDb.DEFAULT_DRIVE_LINKS || DEFAULT_DRIVE_LINKS;
+        CLASS12_FORMULA_SHEETS = masterDb.CLASS12_FORMULA_SHEETS || CLASS12_FORMULA_SHEETS;
+        CLASS11_FORMULA_SHEETS = masterDb.CLASS11_FORMULA_SHEETS || CLASS11_FORMULA_SHEETS;
+        CLASS10_FORMULA_SHEETS = masterDb.CLASS10_FORMULA_SHEETS || CLASS10_FORMULA_SHEETS;
+        CLASS9_FORMULA_SHEETS = masterDb.CLASS9_FORMULA_SHEETS || CLASS9_FORMULA_SHEETS;
+        FORMULA_SHEET_CHAPTERS = masterDb.FORMULA_SHEET_CHAPTERS || FORMULA_SHEET_CHAPTERS;
+        CBSE_CLASS12_UNIT_WEIGHTAGE = masterDb.CBSE_CLASS12_UNIT_WEIGHTAGE || CBSE_CLASS12_UNIT_WEIGHTAGE;
+        CBSE_CLASS11_UNIT_WEIGHTAGE = masterDb.CBSE_CLASS11_UNIT_WEIGHTAGE || CBSE_CLASS11_UNIT_WEIGHTAGE;
+        if (typeof masterDb.getEntryPyqTag === 'function') {
+          getEntryPyqTag = masterDb.getEntryPyqTag;
+        }
+
+        loadDatabase();
+        populateStudioChapters(state.activeClass, state.activeChapter);
+        renderStudentPortal();
+        isInitialized = true;
+      }
+
+      window.__setClassLoadingState__ = function (clsKey, isLoading) {
+        const key = normLoaderClassKey(clsKey);
+        if (isLoading) loadingClassKeys.add(key);
+        else loadingClassKeys.delete(key);
+        if (normLoaderClassKey(state.activeClass) === key && state.activeView === 'student') {
+          renderStudentPortal();
+        }
+      };
+
+      window.__mergeLoadedClassBundle__ = function (bundle) {
+        if (!bundle) return;
+        if (bundle.classKey) {
+          loadingClassKeys.delete(normLoaderClassKey(bundle.classKey));
+        }
+        if (bundle.diagrams) {
+          Object.assign(PREBUILT_DIAGRAMS, bundle.diagrams);
+        }
+        if (bundle.driveLinks) {
+          Object.assign(DEFAULT_DRIVE_LINKS, bundle.driveLinks);
+        }
+        if (Array.isArray(bundle.entries) && bundle.entries.length > 0) {
+          const defMap = new Map(DEFAULT_ENTRIES.map((e, i) => [e.id, i]));
+          for (const entry of bundle.entries) {
+            if (!entry || !entry.id) continue;
+            if (defMap.has(entry.id)) {
+              DEFAULT_ENTRIES[defMap.get(entry.id)] = entry;
+            } else {
+              defMap.set(entry.id, DEFAULT_ENTRIES.length);
+              DEFAULT_ENTRIES.push(entry);
+            }
+          }
+          if (db && Array.isArray(db.entries)) {
+            const deletedSet = new Set(db.deletedDefaultIds || []);
+            const dbMap = new Map(db.entries.map((e, i) => [e.id, i]));
+            let mutated = false;
+            for (const entry of bundle.entries) {
+              if (!entry || !entry.id || deletedSet.has(entry.id)) continue;
+              if (!dbMap.has(entry.id)) {
+                db.entries.push(JSON.parse(JSON.stringify(entry)));
+                mutated = true;
+              } else {
+                const idx = dbMap.get(entry.id);
+                if (!db.entries[idx].updatedAt && db.entries[idx].content !== entry.content) {
+                  db.entries[idx] = JSON.parse(JSON.stringify(entry));
+                  mutated = true;
+                }
+              }
+            }
+            if (!db.driveLinks) db.driveLinks = {};
+            for (const [k, v] of Object.entries(bundle.driveLinks || {})) {
+              if (!db.driveLinks[k]) {
+                db.driveLinks[k] = v;
+                mutated = true;
+              }
+            }
+            if (mutated) saveDatabase();
+          }
+        }
+        if (isInitialized && state.activeView === 'student') {
+          renderStudentPortal();
+        }
+      };
+
+      window.__initPhysicsCoreWithMasterDB__ = initWithMasterDB;
+      window.__getPortalState__ = function () {
+        return state;
+      };
+      window.__renderStudentPortal__ = renderStudentPortal;
+      window.__setPortalChapter__ = function (classLevel, chapterNum, category, targetEntryId) {
+        if (typeof window.__exitTop25Mode__ === 'function') {
+          window.__exitTop25Mode__();
+        }
+        state.activeClass = classLevel || state.activeClass;
+        state.activeChapter = Number(chapterNum || state.activeChapter || 1);
+        if (category) {
+          state.activeCategory = category;
+        }
+        state.focusedEntryId = null;
+        if (state.activeView !== 'student') {
+          switchView('student');
+        } else {
+          renderStudentPortal();
+        }
+        if (targetEntryId) {
+          setTimeout(() => {
+            const card = document.querySelector(`article[data-entry-id="${targetEntryId}"]`);
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.classList.add('ring-4', 'ring-indigo-500/80', 'ring-offset-2', 'dark:ring-offset-slate-900', 'transition-all');
+              setTimeout(() => {
+                card.classList.remove('ring-4', 'ring-indigo-500/80', 'ring-offset-2', 'dark:ring-offset-slate-900');
+              }, 1500);
+            }
+          }, 80);
+        }
+      };
+
+      if (window.__PHYSICS_CORE_MASTER_DB__ && !isInitialized) {
+        initWithMasterDB(window.__PHYSICS_CORE_MASTER_DB__);
+      }
+    })();
+  </script>
+</body>
+</html>

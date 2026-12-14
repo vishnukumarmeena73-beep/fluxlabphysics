@@ -1,0 +1,69 @@
+export type CurriculumClass = 'Class XII' | 'Class XI' | 'Class X' | 'Class IX';
+export type Curriculum = CurriculumClass;
+export type ClassLevel = 'XII' | 'XI' | 'X' | 'IX' | CurriculumClass;
+
+export type ContentCategory =
+  | 'derivations'
+  | 'examples'
+  | 'exercises'
+  | 'competitive'
+  | 'Selected NCERT Exercises'
+  | 'Reference & Competitive Edge'
+  | 'Core Derivations'
+  | 'Selected NCERT Examples';
+
+export interface PhysicsEntry {
+  id: string;
+  classLevel: ClassLevel;
+  chapterNum: number;
+  category: ContentCategory;
+  title: string;
+  sourceBadge: string;
+  pyqTag?: string;
+  content: string;
+  updatedAt?: string;
+}
+
+export interface PrebuiltDiagram {
+  caption: string;
+  svg: string;
+}
+
+export interface SyllabusChapter {
+  num: number;
+  title: string;
+}
+
+export interface FormulaRow {
+  quantity: string;
+  formula: string;
+  siUnit: string;
+  dimensions?: string;
+  note?: string;
+}
+
+export interface BoardGraphItem {
+  id: string;
+  title: string;
+  examFrequency: string;
+  keyTakeaway: string;
+  svgOrTikz: string;
+}
+
+export interface ChapterFormulaSheet {
+  classLevel: ClassLevel;
+  chapterNum: number;
+  chapterTitle: string;
+  unitLabel: string;
+  unitWeightage: string;
+  formulas: FormulaRow[];
+  graphs: BoardGraphItem[];
+}
+
+export interface UnitWeightageGroup {
+  unitCode: string;
+  unitTitle: string;
+  marksLabel: string;
+  chapters: number[];
+}
+

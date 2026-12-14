@@ -1,0 +1,1292 @@
+# MASTER DEVELOPMENT PROMPT
+# CLASS XII PHYSICS – INTERACTIVE SIMULATION LABORATORY
+## Phase 1: Chapters 1, 2 and 3
+
+### REFERENCE WEBSITE
+
+https://physics.bu.edu/~duffy/classroom.html
+
+Study this collection of Physics simulations as a reference for the educational approach, interactive controls, visualisation techniques, numerical experiments and graph-based learning.
+
+I want to develop a similarly interactive Physics learning experience, but with a more modern interface, better student accessibility, mobile responsiveness and strict CBSE/NCERT Class XII syllabus alignment.
+
+This is an implementation task, not merely a design proposal.
+
+Your responsibility is to inspect my existing Physics Core App and actually implement the new functionality in the existing project.
+
+---
+
+# PART A — UNDERSTAND THE EXISTING PROJECT FIRST
+
+Before writing or modifying code, inspect the complete existing project structure.
+
+Identify:
+
+1. The framework and technology currently used.
+2. Existing Class XI and Class XII navigation.
+3. Existing Class XII chapters and their identifiers.
+4. Existing dashboard and navigation components.
+5. Existing Formula and Graph Sheet section.
+6. Existing mathematical equation renderer.
+7. Existing chart and graph libraries.
+8. Existing CSS, design system and reusable components.
+9. Existing routing and content-management architecture.
+
+### IMPORTANT
+
+My application already contains:
+
+- Class XI Physics
+- Class XII Physics
+- Chapter-wise organisation
+- Formula and Graph Sheet
+- Notes
+- Derivations
+- Questions and answers
+- Other educational resources
+
+Do not create another Class XII category.
+
+Do not duplicate chapter navigation.
+
+Integrate the new simulation functionality into the existing Class XII Physics section.
+
+If a Simulations button or some simulation functionality has already been developed, extend and improve the existing implementation instead of creating a duplicate.
+
+Add a clearly visible button named:
+
+**INTERACTIVE SIMULATIONS**
+
+Place it alongside the existing learning resources, particularly the Formula and Graph Sheet.
+
+When students open Class XII Physics, they should be able to select their existing chapter and access the relevant simulations.
+
+---
+
+# PART B — MAIN OBJECTIVE
+
+Transform the existing Physics Core App into an interactive virtual Physics laboratory.
+
+The student must be able to:
+
+1. Change physical variables through sliders.
+2. Enter numerical values manually.
+3. Drag objects and observation points wherever appropriate.
+4. Observe changes in physical quantities immediately.
+5. View mathematical calculations in real time.
+6. Observe animated physical phenomena.
+7. View graphs that change automatically.
+8. Compare different experimental conditions.
+9. Understand the relationship between independent and dependent variables.
+
+The experience should be similar to conducting a virtual Physics experiment.
+
+Do not create static diagrams labelled as simulations.
+
+Every simulation must have genuine interactive functionality.
+
+---
+
+# PART C — REUSABLE SIMULATION ENGINE
+
+Develop a common, reusable simulation framework before implementing individual chapter simulations.
+
+The same framework should be reusable for all future Class XII chapters (1–14).
+
+### 1. Common simulation interface
+
+Every simulation should have the following layout, wherever applicable:
+
+**Left or upper control panel**
+- Physical variable name.
+- Slider.
+- Manual numerical input.
+- SI unit.
+- Minimum and maximum values.
+- Reset value.
+
+**Central visualisation area**
+- Interactive diagram.
+- Animated physical system.
+- Vectors and arrows.
+- Labels.
+- Movement of objects or particles.
+- Clearly identified physical quantities.
+
+**Results panel**
+- Calculated quantities.
+- Relevant mathematical formula.
+- SI units.
+- Numerical values with suitable precision.
+
+**Graph panel**
+- Interactive graph.
+- Properly labelled X-axis and Y-axis.
+- Correct units.
+- Automatic updating.
+- Legends where multiple curves are shown.
+
+**Learning panel**
+- What is happening?
+- What happens when a variable changes?
+- Why does it happen?
+- Relevant Physics principle.
+- A short observation or experiment task.
+
+### 2. Sliders and manual inputs
+
+Every relevant variable should support BOTH:
+
+- Interactive sliders.
+- Manual numerical insertion.
+
+Both controls must remain synchronised.
+
+For example, when a student changes the voltage from 5 V to 10 V in the input box, the slider, circuit diagram, calculations and graph must immediately reflect the new value.
+
+The same should happen when the student moves the slider.
+
+### 3. Animation controls
+
+Where animation is meaningful, provide:
+
+- Play
+- Pause
+- Reset
+- Step forward
+- Step backward, where appropriate
+- Animation speed control
+
+### 4. Mathematical display
+
+Use the mathematical rendering system already present in the app.
+
+Display equations professionally using properly rendered subscripts, superscripts, Greek symbols, fractions and vectors.
+
+Never display raw LaTeX or programming syntax to students.
+
+### 5. Technical architecture
+
+Use modern technologies already supported by the application.
+
+Prefer:
+- React components if the project uses React.
+- SVG for diagrams and vectors.
+- Canvas for particle movement and complex visualisations.
+- The existing graphing library, wherever available.
+- The existing mathematical rendering library.
+
+Do not unnecessarily introduce additional dependencies.
+
+Create reusable components so future simulations can be developed without rewriting the entire system.
+
+---
+
+# PART D — CHAPTER 1
+# ELECTRIC CHARGES AND FIELDS
+
+Develop the following interactive simulations.
+
+## SIMULATION 1: COULOMB'S LAW
+
+Create an interactive experimental setup involving two charged particles.
+
+### Controls
+
+- Charge q₁
+- Charge q₂
+- Separation r
+- Sign of each charge
+
+Allow students to drag either charge to change the separation.
+
+### Visualisation
+
+Display:
+- Two charged particles.
+- Positive and negative charge symbols.
+- Separation between charges.
+- Force vectors acting on both charges.
+- Direction of attraction or repulsion.
+
+### Calculations
+
+Use:
+
+F = (1/4πε₀) × |q₁q₂|/r²
+
+Display force magnitude and direction.
+
+### Graphs
+
+Provide:
+- Force versus separation.
+- Force versus q₁.
+- Force versus q₂.
+
+Allow the student to select which variable is changed while keeping other variables constant.
+
+### Expected learning
+
+Students should observe that:
+- Force varies directly with the product of charge magnitudes.
+- Force varies inversely with the square of separation.
+- Like charges repel.
+- Unlike charges attract.
+
+---
+
+## SIMULATION 2: PRINCIPLE OF SUPERPOSITION
+
+Create an interactive two-dimensional arrangement of multiple charges.
+
+### Controls
+
+- Add charge.
+- Remove charge.
+- Change charge sign.
+- Change charge magnitude.
+- Drag charge position.
+- Select observation point.
+
+Allow students to work with at least 2–4 point charges.
+
+### Visualisation
+
+Display:
+- All charges.
+- Individual electric field vectors.
+- Individual field components.
+- Resultant electric field vector.
+
+Display the vector addition graphically.
+
+### Calculations
+
+Calculate individual electric field contributions and their vector sum.
+
+Show:
+
+E_net = E₁ + E₂ + E₃ + ...
+
+Display horizontal and vertical components.
+
+### Additional feature
+
+Provide a numerical table showing individual field contributions and the resultant field at the selected observation point.
+
+---
+
+## SIMULATION 3: ELECTRIC FIELD LINES AND FIELD VECTORS
+
+Create an interactive field-line laboratory.
+
+Provide different charge configurations:
+
+1. Single positive charge.
+2. Single negative charge.
+3. Two positive charges.
+4. Two negative charges.
+5. Positive and negative charges.
+6. Electric dipole.
+
+### Controls
+
+- Charge magnitude.
+- Charge sign.
+- Separation.
+- Position of observation point.
+
+### Visualisation
+
+Show:
+- Electric field lines.
+- Direction arrows.
+- Field vectors.
+- Resultant field.
+
+Allow students to drag charges.
+
+### Important scientific conditions
+
+- Field lines must originate from positive charges and terminate on negative charges or extend to/from infinity.
+- Field lines must never intersect.
+- The direction of the electric field must be represented correctly.
+- Field-line density should qualitatively indicate field strength.
+- Do not use arbitrary patterns that misrepresent the actual field.
+
+---
+
+## SIMULATION 4: ELECTRIC DIPOLE
+
+Create a dynamic electric dipole model consisting of +q and -q separated by distance 2a.
+
+### Controls
+
+- Charge magnitude q.
+- Dipole separation 2a.
+- Observation point.
+- Dipole orientation.
+
+### Visualisation
+
+Provide selectable views:
+
+- Axial position.
+- Equatorial position.
+- General observation position.
+
+Display:
+- Electric field vectors.
+- Dipole axis.
+- Dipole moment direction.
+- Charge separation.
+
+Calculate the resultant electric field through vector superposition.
+
+Where the standard dipole approximation is displayed, clearly mention its validity condition r much greater than a.
+
+---
+
+## SIMULATION 5: TORQUE ON AN ELECTRIC DIPOLE IN A UNIFORM ELECTRIC FIELD
+
+Create an animated dipole placed in a uniform electric field.
+
+### Controls
+
+- Dipole moment p.
+- Electric field E.
+- Angle θ.
+
+### Visualisation
+
+Allow the dipole to rotate.
+
+Show forces on both charges and the resulting torque.
+
+### Calculation
+
+τ = pE sin θ
+
+### Graph
+
+Torque versus angle.
+
+Show the maximum and zero-torque orientations.
+
+Use correct vector directions and the convention that θ is the angle between the dipole moment and electric field.
+
+---
+
+## SIMULATION 6: ELECTRIC FLUX
+
+Create a three-dimensional or suitable perspective representation of a surface placed in a uniform electric field.
+
+### Controls
+
+- Electric field E.
+- Surface area A.
+- Angle θ.
+
+### Visualisation
+
+Allow the surface to rotate.
+
+Show electric field vectors and the area vector normal to the surface.
+
+### Calculation
+
+Φ = EA cos θ
+
+Clearly define θ as the angle between the electric field and the area vector, not the plane itself.
+
+### Graph
+
+Electric flux versus angle.
+
+Display the positive, zero and negative flux conditions.
+
+---
+
+## SIMULATION 7: GAUSS'S LAW LABORATORY
+
+This should be one of the most educationally important simulations in Chapter 1.
+
+Create an interactive Gaussian surface laboratory.
+
+Provide three separate experiments:
+
+### Experiment A: Infinitely long straight charged wire
+
+Controls:
+- Linear charge density λ.
+- Radial distance r.
+- Gaussian cylinder radius and length.
+
+Show the cylindrical Gaussian surface, electric field direction and flux.
+
+Calculate the electric field using:
+
+E = λ/(2πε₀r)
+
+### Experiment B: Uniformly charged infinite plane sheet
+
+Controls:
+- Surface charge density σ.
+- Position of Gaussian surface.
+
+Show a pillbox Gaussian surface.
+
+Calculate:
+
+E = σ/(2ε₀)
+
+Explain that the field magnitude is independent of distance from an ideal infinite sheet.
+
+### Experiment C: Uniformly charged thin spherical shell
+
+Controls:
+- Total charge Q.
+- Shell radius R.
+- Observation distance r.
+
+Allow the observation point to move:
+
+- Inside the shell.
+- On the surface.
+- Outside the shell.
+
+Calculate:
+
+For r < R:
+
+E = 0
+
+For r > R:
+
+E = Q/(4πε₀r²)
+
+### Graph
+
+Show electric field E versus radial distance r.
+
+Clearly distinguish the inside and outside regions.
+
+### Important
+
+Display Gauss's law:
+
+∮E·dA = Q_enclosed/ε₀
+
+Show the Gaussian surface, enclosed charge and flux conceptually.
+
+Do not create scientifically incorrect field patterns.
+
+---
+
+# PART E — CHAPTER 2
+# ELECTROSTATIC POTENTIAL AND CAPACITANCE
+
+## SIMULATION 1: ELECTRIC POTENTIAL DUE TO POINT CHARGES
+
+Create an interactive potential laboratory.
+
+### Controls
+
+- Charge magnitude.
+- Charge sign.
+- Distance.
+- Position of observation point.
+- Number of charges.
+
+### Visualisation
+
+Allow the student to move an observation point along a straight line.
+
+### Calculation
+
+For a point charge:
+
+V = (1/4πε₀) × Q/r
+
+For multiple charges, calculate the algebraic sum of potentials.
+
+### Graphs
+
+- Potential V versus distance r.
+- Electric field E versus position x.
+- Potential V versus position x.
+
+Where both E and V are plotted along one dimension, demonstrate:
+
+Eₓ = -dV/dx
+
+Provide a numerical table for selected observation positions.
+
+The aim is to help students understand the difference between electric field (vector) and electric potential (scalar).
+
+---
+
+## SIMULATION 2: EQUIPOTENTIAL SURFACES
+
+Create an interactive two-dimensional equipotential mapping laboratory.
+
+Provide:
+- Single positive charge.
+- Single negative charge.
+- Electric dipole.
+- Two like charges.
+
+Show:
+- Electric field lines.
+- Equipotential contours.
+- Observation point.
+- Potential value.
+
+Allow students to move the observation point.
+
+### Important observations
+
+Students should be able to understand:
+
+- Equipotential surfaces represent equal potential.
+- Electric field lines are perpendicular to equipotential surfaces.
+- No work is done in moving a charge along an equipotential surface.
+
+---
+
+## SIMULATION 3: ELECTROSTATIC POTENTIAL ENERGY
+
+Provide separate experiments for:
+
+### A. Two-point charge system
+
+Controls:
+- q₁
+- q₂
+- Separation r
+
+Calculate:
+
+U = (1/4πε₀) × q₁q₂/r
+
+Show how potential energy changes with distance and charge signs.
+
+### B. Electric dipole in a uniform field
+
+Controls:
+- Dipole moment p.
+- Electric field E.
+- Angle θ.
+
+Calculate:
+
+U = -pE cos θ
+
+Show the relationship between dipole orientation and potential energy.
+
+Provide relevant graphs.
+
+---
+
+## SIMULATION 4: CONDUCTORS, DIELECTRICS AND POLARISATION
+
+Create a conceptual interactive visualisation.
+
+Show:
+- Conductors.
+- Insulators.
+- Free charges.
+- Bound charges.
+- Dielectric polarisation.
+- Charge distribution.
+
+Allow students to select a dielectric material and observe its qualitative response to an external electric field.
+
+Maintain scientific accuracy and distinguish bound charges from freely moving conduction charges.
+
+---
+
+## SIMULATION 5: PARALLEL PLATE CAPACITOR
+
+This should be a major interactive experiment.
+
+Create a dynamic parallel-plate capacitor laboratory.
+
+### Controls
+
+- Plate area A.
+- Plate separation d.
+- Dielectric constant K.
+- Battery voltage V.
+
+Allow students to:
+- Move the plates.
+- Change plate area.
+- Change the separation.
+- Insert or remove dielectric.
+- Connect or disconnect the battery.
+
+### Visualisation
+
+Display:
+- Positive and negative plates.
+- Stored charges.
+- Electric field between the plates.
+- Dielectric material.
+- Battery connection.
+
+### Calculations
+
+For a completely filled dielectric:
+
+C = Kε₀A/d
+
+Q = CV
+
+E = V/d
+
+U = ½CV² = Q²/(2C) = ½QV
+
+### CRITICAL: TWO EXPERIMENTAL CONDITIONS
+
+**Condition 1: Battery connected**
+
+Maintain constant battery voltage.
+
+Show how capacitance, charge and stored energy change when dielectric is inserted.
+
+**Condition 2: Battery disconnected**
+
+Maintain constant charge.
+
+Show how potential difference, electric field and stored energy change when dielectric is inserted.
+
+Make these two conditions visually distinct.
+
+Clearly mention ideal parallel-plate capacitor assumptions and ignore edge effects in the standard model.
+
+### Graphs
+
+- Capacitance versus plate area.
+- Capacitance versus plate separation.
+- Capacitance versus dielectric constant.
+- Charge versus voltage.
+
+---
+
+## SIMULATION 6: CAPACITORS IN SERIES AND PARALLEL
+
+Create a visual capacitor circuit simulator.
+
+### Controls
+
+Allow students to:
+- Add capacitors.
+- Remove capacitors.
+- Change capacitance values.
+- Select series or parallel combinations.
+- Change supply voltage.
+
+Allow at least three or four capacitors.
+
+### Calculations
+
+For series:
+
+1/C_eq = 1/C₁ + 1/C₂ + ...
+
+For parallel:
+
+C_eq = C₁ + C₂ + ...
+
+Display:
+- Equivalent capacitance.
+- Charge on each capacitor.
+- Voltage across each capacitor.
+- Total energy stored.
+
+### Visualisation
+
+Display the actual circuit arrangement and charge distribution.
+
+Make sure the calculations obey the correct series and parallel rules.
+
+### Important restriction
+
+Follow the current CBSE syllabus. The energy stored in a capacitor is included as formula-based content; do not introduce an unnecessary advanced derivation.
+
+---
+
+# PART F — CHAPTER 3
+# CURRENT ELECTRICITY
+
+## SIMULATION 1: ELECTRIC CURRENT AND DRIFT VELOCITY
+
+Create an animated conductor model.
+
+### Controls
+
+- Number density n.
+- Cross-sectional area A.
+- Drift velocity v_d.
+- Electric field E.
+
+### Visualisation
+
+Show:
+- Conductor.
+- Free electrons.
+- Random motion.
+- Net drift motion.
+- Conventional current direction.
+
+Students should clearly understand that electron drift direction and conventional current direction are opposite in a metallic conductor.
+
+### Calculation
+
+I = neAv_d
+
+Also show the relationship:
+
+μ = v_d/E
+
+Where applicable, allow the student to vary the electric field and observe changes in drift velocity.
+
+---
+
+## SIMULATION 2: OHM'S LAW
+
+Create an interactive experimental circuit.
+
+### Components
+
+- Battery or variable power supply.
+- Resistor.
+- Ammeter.
+- Voltmeter.
+- Connecting wires.
+- Switch.
+
+### Controls
+
+- Voltage V.
+- Resistance R.
+
+### Results
+
+I = V/R
+
+Show current and potential difference in real time.
+
+### Graphs
+
+Provide both:
+- I versus V.
+- V versus I.
+
+Clearly indicate the graph slope and how it relates to resistance.
+
+Allow students to change the resistance and observe changes in the graph.
+
+---
+
+## SIMULATION 3: LINEAR AND NON-LINEAR V-I CHARACTERISTICS
+
+Create two selectable experiments.
+
+### Experiment A: Ohmic conductor
+
+Show a straight-line V-I relationship.
+
+### Experiment B: Non-ohmic conductor
+
+Show a scientifically reasonable non-linear V-I characteristic, such as a filament lamp, with a suitable temperature-dependent model.
+
+### Graph
+
+Display both curves for comparison.
+
+Explain why a non-ohmic device does not obey a constant-resistance Ohm's law relationship over the entire operating range.
+
+---
+
+## SIMULATION 4: RESISTANCE, RESISTIVITY AND CONDUCTIVITY
+
+Create an interactive conductor model.
+
+### Controls
+
+- Length L.
+- Cross-sectional area A.
+- Resistivity ρ.
+- Temperature T.
+
+### Calculation
+
+R = ρL/A
+
+σ = 1/ρ
+
+Also include the approximate temperature relationship for a metallic conductor:
+
+R_T = R₀[1 + α(T - T₀)]
+
+Clearly identify the reference temperature and applicable approximation.
+
+### Visualisation
+
+Allow students to change conductor length and thickness.
+
+Show the corresponding changes in resistance.
+
+### Graphs
+
+- Resistance versus length.
+- Resistance versus area.
+- Resistance versus resistivity.
+- Resistance versus temperature.
+
+---
+
+## SIMULATION 5: RESISTORS IN SERIES
+
+Create a dynamically configurable circuit.
+
+Allow students to:
+- Add resistors.
+- Remove resistors.
+- Change their resistance values.
+- Change supply voltage.
+
+Show:
+- Equivalent resistance.
+- Total current.
+- Voltage across each resistor.
+- Current through each resistor.
+
+Display the circuit diagram and use colour or animated arrows to represent current.
+
+---
+
+## SIMULATION 6: RESISTORS IN PARALLEL
+
+Create a similar interactive circuit.
+
+Show:
+- Branch currents.
+- Total current.
+- Voltage across each branch.
+- Equivalent resistance.
+
+Allow students to change individual resistance values.
+
+Provide clear graphical comparison with series combination.
+
+---
+
+## SIMULATION 7: EMF AND INTERNAL RESISTANCE OF A CELL
+
+Create an interactive cell and external-resistance experiment.
+
+### Components
+
+- Cell.
+- Internal resistance.
+- External resistance.
+- Ammeter.
+- Voltmeter.
+- Switch.
+
+### Controls
+
+- EMF ε.
+- Internal resistance r.
+- External resistance R.
+
+### Calculations
+
+I = ε/(R + r)
+
+Terminal voltage:
+
+V = ε - Ir
+
+### Visualisation
+
+Show the internal resistance and external circuit separately.
+
+Allow students to open and close the switch.
+
+### Graphs
+
+- Terminal voltage versus current.
+- Current versus external resistance.
+- Terminal voltage versus external resistance.
+
+Explain the difference between EMF and terminal potential difference.
+
+---
+
+## SIMULATION 8: COMBINATION OF CELLS
+
+Provide two separate experiments.
+
+### Series combination
+
+Allow the number of identical cells to be changed.
+
+### Parallel combination
+
+Allow identical cells to be connected in parallel.
+
+Show:
+- Equivalent EMF.
+- Equivalent internal resistance.
+- Current in the external circuit.
+- Terminal voltage.
+
+State clearly when the assumption of identical cells is used.
+
+---
+
+## SIMULATION 9: KIRCHHOFF'S LAWS
+
+Create an interactive circuit laboratory.
+
+Provide:
+
+### Experiment A: Kirchhoff's Junction Rule
+
+Show a junction with different incoming and outgoing branch currents.
+
+Allow students to change branch-current values and observe current conservation.
+
+### Experiment B: Kirchhoff's Loop Rule
+
+Show a simple loop containing batteries and resistors.
+
+### Experiment C: Two-loop circuit
+
+Provide a two-loop circuit with batteries and resistors.
+
+Allow students to change EMF and resistance values.
+
+Calculate branch currents by solving Kirchhoff's equations.
+
+Display:
+- Current directions.
+- Voltage rises.
+- Voltage drops.
+- Current in each branch.
+- Algebraic sum around each closed loop.
+
+Ensure that assumed current directions and negative calculated currents are handled correctly.
+
+---
+
+## SIMULATION 10: WHEATSTONE BRIDGE
+
+Create an interactive Wheatstone bridge circuit.
+
+### Controls
+
+- Resistance P.
+- Resistance Q.
+- Resistance R.
+- Unknown resistance S.
+
+Provide a variable resistor and galvanometer.
+
+### Visualisation
+
+Display:
+- Four bridge arms.
+- Battery.
+- Galvanometer.
+- Junctions.
+- Current directions.
+
+### Calculation
+
+At balance:
+
+P/Q = R/S
+
+### Student interaction
+
+Allow students to vary the bridge resistance and observe the galvanometer deflection.
+
+Show:
+- Balanced condition.
+- Unbalanced condition.
+- Galvanometer current.
+- Unknown resistance.
+
+The current and bridge balance must be calculated correctly.
+
+---
+
+## SIMULATION 11: ELECTRICAL POWER AND ENERGY
+
+Create a visual electrical circuit.
+
+### Controls
+
+- Voltage V.
+- Current I or resistance R.
+- Operating time t.
+
+### Calculations
+
+P = VI
+
+P = I²R
+
+P = V²/R
+
+W = Pt
+
+Show electrical power and electrical energy consumption with appropriate SI units.
+
+---
+
+# PART G — GRAPHING AND EXPERIMENTAL FACILITIES
+
+Every graph must represent the actual mathematical relationship being simulated.
+
+Provide the following features wherever applicable:
+
+1. Automatically updating curves.
+2. Axis labels and units.
+3. Graph legends.
+4. Adjustable scales.
+5. Display of selected coordinate values.
+6. Grid lines.
+7. Ability to compare two curves.
+8. Reset graph option.
+9. A short explanation of the graph's physical meaning.
+
+Allow students to select which independent variable they want to vary.
+
+Where appropriate, provide a fixed-variable mode so that the student can investigate the effect of changing one quantity while other quantities remain constant.
+
+---
+
+# PART H — STUDENT EXPERIMENT MODE
+
+Add an optional **"Experiment Yourself"** feature to each simulation.
+
+It should contain:
+
+1. Experiment objective.
+2. Initial conditions.
+3. Variables to change.
+4. Observable physical quantities.
+5. A small observations table.
+6. Relevant graph.
+7. Conclusion based on the observed relationship.
+
+Example:
+
+Experiment: Investigate the effect of separation on electrostatic force.
+
+The student should be able to:
+- Select a charge configuration.
+- Change the separation.
+- Record calculated force values.
+- Observe the graph.
+- Identify the inverse-square relationship.
+
+Do not force students to follow a fixed sequence. Allow free exploration as well.
+
+---
+
+# PART I — DESIGN REQUIREMENTS
+
+Create a modern virtual laboratory interface.
+
+Use the Boston University simulation collection as an educational reference, but improve the design substantially.
+
+The visual style should be:
+- Professional.
+- Clean.
+- Modern.
+- Scientifically meaningful.
+- Easy for students to operate.
+- Consistent with the existing Physics Core App.
+
+The central physical experiment should receive the most visual space.
+
+Avoid overcrowding the workspace with too many controls.
+
+Use responsive layouts for:
+- Desktop computers.
+- Tablets.
+- Mobile phones.
+
+Use appropriate colours to distinguish:
+- Positive and negative charges.
+- Current direction.
+- Electric field.
+- Force vectors.
+- Input quantities.
+- Calculated quantities.
+
+Ensure sufficient contrast and readable labels.
+
+---
+
+# PART J — SCIENTIFIC ACCURACY AND CBSE ALIGNMENT
+
+Use the official CBSE Class XII Physics syllabus for academic session 2026–27.
+
+Follow the exact chapters:
+
+1. Electric Charges and Fields.
+2. Electrostatic Potential and Capacitance.
+3. Current Electricity.
+
+Maintain NCERT-level mathematical treatment.
+
+Important conditions:
+
+1. Use SI units.
+2. Maintain correct sign conventions.
+3. Ensure dimensional consistency.
+4. Distinguish scalar quantities from vector quantities.
+5. Use correct vector directions.
+6. Use physically valid graph relationships.
+7. Clearly explain ideal assumptions.
+8. Do not introduce unnecessary calculus or advanced electromagnetic theory.
+9. Do not include unrelated out-of-syllabus topics.
+10. Verify all numerical results.
+11. Ensure every graph is mathematically consistent with the displayed formula.
+12. Clearly distinguish conventional current from electron drift.
+
+---
+
+# PART K — QUALITY CONTROL AND TESTING
+
+After implementation, independently test every simulation.
+
+### Functional tests
+
+- Slider movement.
+- Manual value insertion.
+- Synchronisation between inputs.
+- Real-time numerical updates.
+- Dynamic diagrams.
+- Animation controls.
+- Graph updates.
+- Reset buttons.
+- Chapter navigation.
+
+### Scientific tests
+
+Test known numerical cases and compare results with independent calculations.
+
+Check:
+- Formula implementation.
+- Sign conventions.
+- Units.
+- Extreme values.
+- Zero values.
+- Division-by-zero conditions.
+- Numerical precision.
+
+Prevent undefined values, NaN and infinite results from appearing in the student interface.
+
+Use sensible input ranges and prevent overlapping point charges from causing singular numerical calculations.
+
+### Responsive tests
+
+Check:
+- Desktop layout.
+- Tablet layout.
+- Mobile layout.
+- Touch-friendly sliders.
+- Readable equations.
+- Graph resizing.
+
+---
+
+# PART L — CRITICAL INSTRUCTIONS: PRESERVE THE EXISTING APPLICATION
+
+This is an existing, functioning Physics Core App.
+
+The requested work is an ADDITIONAL MODULE.
+
+Do not:
+
+- Delete existing content.
+- Delete or rewrite notes.
+- Delete derivations.
+- Remove Formula and Graph Sheet.
+- Remove existing questions or answers.
+- Change existing chapter names unnecessarily.
+- Duplicate Class XI or Class XII categories.
+- Replace the existing dashboard.
+- Break existing routes.
+- Change unrelated components.
+- Remove existing features to simplify implementation.
+
+Preserve existing data and application functionality.
+
+Do not embed external websites as a substitute for actual simulations.
+
+Do not copy proprietary graphics or source code from the reference website.
+
+Build original, integrated implementations using modern browser-compatible technologies.
+
+If a particular simulation is incomplete, do not mark it as completed. Complete and test its functionality before considering it finished.
+
+---
+
+# PART M — IMPLEMENTATION ORDER
+
+Follow this implementation sequence:
+
+**STEP 1:** Inspect the existing application.
+
+**STEP 2:** Establish the reusable simulation engine and common interface.
+
+**STEP 3:** Integrate the Interactive Simulations navigation into the existing Class XII structure.
+
+**STEP 4:** Implement Chapter 1 simulations.
+
+**STEP 5:** Test Chapter 1 calculations and visualisations.
+
+**STEP 6:** Implement Chapter 2 simulations.
+
+**STEP 7:** Test Chapter 2 calculations and visualisations.
+
+**STEP 8:** Implement Chapter 3 simulations.
+
+**STEP 9:** Test Chapter 3 calculations and visualisations.
+
+**STEP 10:** Perform a final integration and regression test.
+
+Complete only Chapters 1–3 in this phase.
+
+Do not start Chapters 4–14.
+
+If the implementation becomes too large for one development pass, complete the work in logical stages while preserving the reusable architecture. Do not leave non-functional placeholder buttons and claim completion.
+
+---
+
+# FINAL EXPECTATION
+
+I want students to experience Physics rather than simply read about Physics.
+
+For example:
+
+When a student moves two electric charges closer together, the force vectors, numerical force and graph should change immediately.
+
+When a student inserts a dielectric inside a capacitor, the stored charge, capacitance, electric field and energy should respond correctly according to whether the battery remains connected or disconnected.
+
+When a student changes resistance in a circuit, the current, voltage distribution, circuit representation and V-I graph should update immediately.
+
+The application should behave like a real interactive Physics laboratory.
+
+**Build the actual working feature in my existing Physics Core App. Do not merely provide a description, mock-up, roadmap or sample code.**

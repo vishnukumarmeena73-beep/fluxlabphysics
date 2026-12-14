@@ -1,0 +1,1402 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+.katex-mathml {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  height: 1px !important;
+  width: 1px !important;
+  overflow: hidden !important;
+}
+
+/* Ensure math colors adapt cleanly to dark mode */
+.dark .katex {
+  color: #f1f5f9;
+}
+.dark .katex .mord,
+.dark .katex .mbin,
+.dark .katex .mrel,
+.dark .katex .mopen,
+.dark .katex .mclose,
+.dark .katex .mpunct,
+.dark .katex .minner {
+  color: inherit;
+}
+
+/* Dark mode overrides for custom tcolorbox callout containers */
+.dark .tcb-statement {
+  background-color: #0f172a !important;
+  border-color: #1e3a8a !important;
+}
+.dark .tcb-statement .tcb-header {
+  background-color: #1e293b !important;
+  color: #93c5fd !important;
+  border-bottom-color: #1e3a8a !important;
+}
+.dark .tcb-statement .tcb-body {
+  color: #f8fafc !important;
+}
+
+.dark .tcb-derivation {
+  background-color: #0b1120 !important;
+  border-color: #334155 !important;
+}
+.dark .tcb-derivation .tcb-header {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-bottom-color: #334155 !important;
+}
+.dark .tcb-derivation .tcb-body {
+  color: #f1f5f9 !important;
+}
+
+.dark .tcb-result {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
+  border-color: #059669 !important;
+}
+.dark .tcb-result .tcb-header {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  color: #34d399 !important;
+  border-bottom-color: #047857 !important;
+}
+.dark .tcb-result .tcb-body {
+  color: #ecfdf5 !important;
+}
+
+.dark .tcb-tip {
+  background-color: #2e1065 !important;
+  background-color: rgba(69, 26, 3, 0.4) !important;
+  border-color: #92400e !important;
+}
+.dark .tcb-tip .tcb-header {
+  background-color: rgba(120, 53, 15, 0.5) !important;
+  color: #fde68a !important;
+  border-bottom-color: #92400e !important;
+}
+.dark .tcb-tip .tcb-body {
+  color: #fef3c7 !important;
+}
+
+/* Dark mode for physics figures & tables */
+.dark .physics-figure {
+  background-color: #0b1120 !important;
+  border-color: #1e293b !important;
+}
+.dark .physics-figcaption {
+  color: #94a3b8 !important;
+  border-top-color: #1e293b !important;
+}
+.c12-figure-card .c12-figcaption,
+.dark .c12-figure-card .c12-figcaption {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-style: normal !important;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0.75rem;
+}
+.dark .physics-prose {
+  color: #cbd5e1 !important;
+}
+.dark .physics-prose h3,
+.dark .physics-prose h4,
+.dark .physics-prose strong {
+  color: #f1f5f9 !important;
+}
+.dark .physics-prose table {
+  background-color: #0f172a !important;
+}
+.dark .physics-prose th,
+.dark .physics-prose td {
+  border-color: #334155 !important;
+}
+.dark .physics-prose th {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+.dark .physics-prose tr:nth-child(even) td {
+  background-color: #111827 !important;
+}
+
+/* ==========================================================================
+   Class X Chapter Notes — Modern Editorial Study-Guide Typography Scope
+   ========================================================================== */
+:root {
+  --c10-note-size: 0.98rem;
+  --c10-note-lh: 1.78;
+}
+
+html[data-note-font-size='compact'] {
+  --c10-note-size: 0.9rem;
+  --c10-note-lh: 1.66;
+}
+
+html[data-note-font-size='default'] {
+  --c10-note-size: 0.98rem;
+  --c10-note-lh: 1.78;
+}
+
+html[data-note-font-size='large'] {
+  --c10-note-size: 1.1rem;
+  --c10-note-lh: 1.85;
+}
+
+.physics-prose.class10-editorial-note {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--c10-note-size, 0.98rem);
+  line-height: var(--c10-note-lh, 1.78);
+  color: #334155;
+}
+
+.dark .physics-prose.class10-editorial-note {
+  color: #e2e8f0 !important;
+}
+
+.physics-prose.class10-editorial-note p:not(.not-prose *) {
+  margin-bottom: 0.95rem;
+}
+
+.physics-prose.class10-editorial-note p:not(.not-prose *):last-child {
+  margin-bottom: 0;
+}
+
+.physics-prose.class10-editorial-note h3:not(.not-prose *),
+.physics-prose.class10-editorial-note h4:not(.not-prose *) {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+  border-left: 3px solid #6366f1;
+  padding-left: 0.75rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.35;
+}
+
+.dark .physics-prose.class10-editorial-note h3:not(.not-prose *),
+.dark .physics-prose.class10-editorial-note h4:not(.not-prose *) {
+  color: #ffffff !important;
+  border-left-color: #38bdf8;
+}
+
+.physics-prose.class10-editorial-note strong:not(.not-prose *) {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.dark .physics-prose.class10-editorial-note strong:not(.not-prose *) {
+  color: #ffffff !important;
+}
+
+/* Formula Spotlight Cards for Display Math */
+.physics-prose.class10-editorial-note .katex-display:not(.not-prose *) {
+  background: linear-gradient(to right, #f8fafc, #f1f5f9);
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #3b82f6;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  margin: 1.1rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.dark .physics-prose.class10-editorial-note .katex-display:not(.not-prose *) {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  border-left: 3px solid #38bdf8;
+}
+
+.physics-prose.class10-editorial-note .katex:not(.katex-display > .katex):not(.not-prose *) {
+  font-size: 1.04em;
+}
+
+/* Elevated Lists & Circular Numbered Concept Steps */
+.physics-prose.class10-editorial-note ol:not(.not-prose *) {
+  list-style: none !important;
+  counter-reset: note-step;
+  margin: 0.75rem 0 1.15rem 0 !important;
+  padding-left: 0 !important;
+}
+
+.physics-prose.class10-editorial-note ol:not(.not-prose *) > li {
+  counter-increment: note-step;
+  position: relative;
+  padding-left: 2.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.physics-prose.class10-editorial-note ol:not(.not-prose *) > li:last-child {
+  margin-bottom: 0;
+}
+
+.physics-prose.class10-editorial-note ol:not(.not-prose *) > li::before {
+  content: counter(note-step);
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  background-color: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.dark .physics-prose.class10-editorial-note ol:not(.not-prose *) > li::before {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.physics-prose.class10-editorial-note ul:not(.not-prose *) {
+  list-style: none !important;
+  margin: 0.55rem 0 0.95rem 0 !important;
+  padding-left: 0.25rem !important;
+}
+
+.physics-prose.class10-editorial-note ul:not(.not-prose *) > li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.physics-prose.class10-editorial-note ul:not(.not-prose *) > li:last-child {
+  margin-bottom: 0;
+}
+
+.physics-prose.class10-editorial-note ul:not(.not-prose *) > li::before {
+  content: '';
+  position: absolute;
+  left: 0.22rem;
+  top: 0.68em;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background-color: #3b82f6;
+}
+
+.dark .physics-prose.class10-editorial-note ul:not(.not-prose *) > li::before {
+  background-color: #38bdf8;
+}
+
+/* Premium Comparison Tables */
+.physics-prose.class10-editorial-note .c10-table-wrap {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  margin: 1.15rem 0;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark .physics-prose.class10-editorial-note .c10-table-wrap {
+  border-color: rgba(51, 65, 85, 0.8);
+  background-color: #0f172a;
+}
+
+.physics-prose.class10-editorial-note .c10-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 !important;
+  font-size: 0.88rem;
+  background-color: transparent !important;
+}
+
+.physics-prose.class10-editorial-note .c10-table-wrap th {
+  background-color: rgba(241, 245, 249, 0.9) !important;
+  color: #334155 !important;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.65rem 1rem !important;
+  border: none !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  text-align: left;
+}
+
+.dark .physics-prose.class10-editorial-note .c10-table-wrap th {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+  color: #e2e8f0 !important;
+  border-bottom-color: #334155 !important;
+}
+
+.physics-prose.class10-editorial-note .c10-table-wrap td {
+  padding: 0.65rem 1rem !important;
+  border: none !important;
+  border-top: 1px solid #f1f5f9 !important;
+  vertical-align: top;
+  color: #334155;
+}
+
+.dark .physics-prose.class10-editorial-note .c10-table-wrap td {
+  border-top-color: rgba(51, 65, 85, 0.55) !important;
+  color: #e2e8f0;
+}
+
+.physics-prose.class10-editorial-note .c10-table-wrap tbody tr:first-child td {
+  border-top: none !important;
+}
+
+.physics-prose.class10-editorial-note .c10-table-wrap tbody tr:nth-child(even) td {
+  background-color: rgba(248, 250, 252, 0.7) !important;
+}
+
+.dark .physics-prose.class10-editorial-note .c10-table-wrap tbody tr:nth-child(even) td {
+  background-color: rgba(30, 41, 59, 0.35) !important;
+}
+
+.physics-prose.class10-editorial-note .c10-table-wrap tbody tr:hover td {
+  background-color: rgba(238, 242, 255, 0.55) !important;
+}
+
+.dark .physics-prose.class10-editorial-note .c10-table-wrap tbody tr:hover td {
+  background-color: rgba(56, 189, 248, 0.08) !important;
+}
+
+/* Refined Blockquotes */
+.physics-prose.class10-editorial-note blockquote:not(.not-prose *) {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-left: 4px solid #f59e0b;
+  background-color: rgba(255, 251, 235, 0.7);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  color: #1e293b;
+}
+
+.dark .physics-prose.class10-editorial-note blockquote:not(.not-prose *) {
+  border-color: rgba(245, 158, 11, 0.25);
+  border-left-color: #f59e0b;
+  background-color: rgba(69, 26, 3, 0.3);
+  color: #fef3c7;
+}
+
+.physics-prose.class10-editorial-note blockquote:not(.not-prose *) p:last-child {
+  margin-bottom: 0;
+}
+
+/* Editorial Lead Panel (Concept Overview & Key Terms) */
+.physics-prose.class10-editorial-note .tcb-editorial-lead {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(226, 232, 240, 0.7) !important;
+  border-left: 4px solid #6366f1 !important;
+  background: rgba(248, 250, 252, 0.9) !important;
+  padding: 1.25rem 1.5rem;
+  margin: 1.1rem 0 1.35rem 0;
+}
+
+@media (min-width: 640px) {
+  .physics-prose.class10-editorial-note .tcb-editorial-lead {
+    padding: 1.5rem;
+  }
+}
+
+.dark .physics-prose.class10-editorial-note .tcb-editorial-lead {
+  border-color: rgba(51, 65, 85, 0.6) !important;
+  border-left: 4px solid #22d3ee !important;
+  background: rgba(30, 41, 59, 0.45) !important;
+}
+
+.c10-lead-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  margin-bottom: 0.9rem;
+}
+
+.dark .c10-lead-badge {
+  background-color: rgba(34, 211, 238, 0.14);
+  color: #67e8f9;
+  border-color: rgba(34, 211, 238, 0.32);
+}
+
+.physics-prose.class10-editorial-note .tcb-editorial-lead .tcb-body {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: var(--c10-note-size, 0.98rem) !important;
+  line-height: var(--c10-note-lh, 1.78) !important;
+  color: #334155 !important;
+  padding: 0 !important;
+}
+
+.dark .physics-prose.class10-editorial-note .tcb-editorial-lead .tcb-body {
+  color: #e2e8f0 !important;
+}
+
+.physics-prose.class10-editorial-note .tcb-derivation .tcb-body,
+.physics-prose.class10-editorial-note .tcb-result .tcb-body,
+.physics-prose.class10-editorial-note .tcb-tip .tcb-body {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: var(--c10-note-size, 0.98rem) !important;
+  line-height: var(--c10-note-lh, 1.78) !important;
+}
+
+/* Smart Semantic Callout Strips (Post-Processed Bold Lead-Ins) */
+.physics-prose.class10-editorial-note p.c10-callout {
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+
+.physics-prose.class10-editorial-note p.c10-callout-amber {
+  background-color: rgba(255, 251, 235, 0.8);
+  border-left: 4px solid #f59e0b;
+}
+
+.dark .physics-prose.class10-editorial-note p.c10-callout-amber {
+  background-color: rgba(69, 26, 3, 0.25);
+  border-left-color: #fbbf24;
+}
+
+.physics-prose.class10-editorial-note p.c10-callout-indigo {
+  background-color: rgba(238, 242, 255, 0.7);
+  border-left: 4px solid #6366f1;
+}
+
+.dark .physics-prose.class10-editorial-note p.c10-callout-indigo {
+  background-color: rgba(30, 27, 75, 0.3);
+  border-left-color: #818cf8;
+}
+
+.physics-prose.class10-editorial-note p.c10-callout-emerald {
+  background-color: rgba(236, 253, 245, 0.7);
+  border-left: 4px solid #10b981;
+}
+
+.dark .physics-prose.class10-editorial-note p.c10-callout-emerald {
+  background-color: rgba(2, 44, 34, 0.25);
+  border-left-color: #34d399;
+}
+
+/* ==================== CAROUSEL SCROLLBAR & LIVING LAB KEYFRAMES ==================== */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fluxDashFlow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fluxPulseGlow {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes compassDeflect {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes opticsRayBreath {
+  0%,
+  100% {
+    transform: scaleY(0.72);
+  }
+  50% {
+    transform: scaleY(1.05);
+  }
+}
+
+@keyframes ohmDotMove {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(100px, -50px);
+  }
+}
+
+@keyframes ohmDropX {
+  0%,
+  100% {
+    transform: translateX(0px) scaleY(1);
+  }
+  50% {
+    transform: translateX(100px) scaleY(3.5);
+  }
+}
+
+@keyframes ohmDropY {
+  0%,
+  100% {
+    transform: translateY(0px) scaleX(1);
+  }
+  50% {
+    transform: translateY(-50px) scaleX(3.5);
+  }
+}
+
+@keyframes curveTracerSweep {
+  0%,
+  100% {
+    offset-distance: 6%;
+  }
+  50% {
+    offset-distance: 94%;
+  }
+}
+
+@keyframes storySlideEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fluxTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.flux-anim-flow {
+  animation: fluxDashFlow 2.1s linear infinite;
+}
+
+.flux-anim-flow-slow {
+  animation: fluxDashFlow 3s linear infinite;
+}
+
+.flux-anim-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fluxPulseGlow 2.4s ease-in-out infinite;
+}
+
+.flux-anim-compass {
+  transform-origin: 0px 0px;
+  animation: compassDeflect 3.2s ease-in-out infinite;
+}
+
+.flux-anim-optics {
+  transform-origin: 0px 76px;
+  animation: opticsRayBreath 3.6s ease-in-out infinite;
+}
+
+.flux-anim-ohm-dot {
+  animation: ohmDotMove 3.8s ease-in-out infinite;
+}
+
+.flux-anim-ohm-x {
+  transform-origin: 94px 124px;
+  animation: ohmDropX 3.8s ease-in-out infinite;
+}
+
+.flux-anim-ohm-y {
+  transform-origin: 54px 104px;
+  animation: ohmDropY 3.8s ease-in-out infinite;
+}
+
+.flux-anim-tracer {
+  animation: curveTracerSweep 4.2s ease-in-out infinite;
+}
+
+.flux-story-enter {
+  animation: storySlideEnter 0.28s ease-out both;
+}
+
+.flux-anim-twinkle {
+  animation: fluxTwinkle 3.8s ease-in-out infinite;
+}
+
+/* Subtle hover speed-up across Explore Hub preview cards */
+.group:hover .flux-anim-flow {
+  animation-duration: 1.05s;
+}
+
+.group:hover .flux-anim-flow-slow {
+  animation-duration: 1.5s;
+}
+
+.group:hover .flux-anim-pulse {
+  animation-duration: 1.3s;
+}
+
+.group:hover .flux-anim-compass {
+  animation-duration: 1.7s;
+}
+
+.group:hover .flux-anim-optics {
+  animation-duration: 1.9s;
+}
+
+.group:hover .flux-anim-ohm-dot,
+.group:hover .flux-anim-ohm-x,
+.group:hover .flux-anim-ohm-y {
+  animation-duration: 2.1s;
+}
+
+.group:hover .flux-anim-tracer {
+  animation-duration: 2.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flux-anim-flow,
+  .flux-anim-flow-slow,
+  .flux-anim-pulse,
+  .flux-anim-compass,
+  .flux-anim-optics,
+  .flux-anim-ohm-dot,
+  .flux-anim-ohm-x,
+  .flux-anim-ohm-y,
+  .flux-anim-tracer,
+  .flux-anim-twinkle,
+  .flux-story-enter {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Class XI Collapsible Step-by-Step Derivations & Theme-Aware Diagram SVGs
+   ========================================================================== */
+.physics-prose details.flux-derivation-box {
+  margin: 0.95rem 0 1.25rem 0;
+  scroll-margin-top: 9rem;
+  border-radius: 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #4f46e5;
+  background-color: #f8fafc;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@keyframes fluxDerivSpotlightPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45), 0 8px 24px -6px rgba(6, 182, 212, 0.35);
+    border-color: #06b6d4;
+  }
+  30% {
+    box-shadow: 0 0 0 5px rgba(6, 182, 212, 0.32), 0 10px 28px -6px rgba(79, 70, 229, 0.28);
+    border-color: #4f46e5;
+  }
+  65% {
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2), 0 6px 20px -6px rgba(79, 70, 229, 0.18);
+    border-color: #06b6d4;
+  }
+  100% {
+    box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.14);
+  }
+}
+
+@keyframes fluxDerivSpotlightPulseDark {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.52), 0 8px 26px -6px rgba(56, 189, 248, 0.36);
+    border-color: #38bdf8;
+  }
+  30% {
+    box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.34), 0 10px 30px -6px rgba(129, 140, 248, 0.32);
+    border-color: #818cf8;
+  }
+  65% {
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2), 0 6px 20px -6px rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+  }
+  100% {
+    box-shadow: 0 2px 6px rgba(2, 6, 23, 0.35);
+  }
+}
+
+.physics-prose details.flux-derivation-box.flux-derivation-spotlight,
+article.flux-derivation-spotlight {
+  animation: fluxDerivSpotlightPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.dark .physics-prose details.flux-derivation-box.flux-derivation-spotlight,
+.dark article.flux-derivation-spotlight {
+  animation: fluxDerivSpotlightPulseDark 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .physics-prose details.flux-derivation-box.flux-derivation-spotlight,
+  article.flux-derivation-spotlight {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+  }
+  .dark .physics-prose details.flux-derivation-box.flux-derivation-spotlight,
+  .dark article.flux-derivation-spotlight {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45);
+  }
+}
+
+.physics-prose details.flux-derivation-box:hover {
+  border-color: #818cf8;
+  border-left-color: #4f46e5;
+}
+
+.physics-prose details.flux-derivation-box[open] {
+  border-color: #a5b4fc;
+  border-left-color: #4f46e5;
+  box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.14);
+}
+
+.dark .physics-prose details.flux-derivation-box {
+  border-color: #334155;
+  border-left: 3.5px solid #38bdf8;
+  background-color: rgba(15, 23, 42, 0.72);
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.35);
+}
+
+.dark .physics-prose details.flux-derivation-box:hover,
+.dark .physics-prose details.flux-derivation-box[open] {
+  border-color: #38bdf8;
+  border-left-color: #38bdf8;
+}
+
+.physics-prose details.flux-derivation-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #312e81;
+  background: linear-gradient(90deg, rgba(238, 242, 255, 0.9), rgba(248, 250, 252, 0.95));
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.physics-prose details.flux-derivation-box > summary::-webkit-details-marker {
+  display: none;
+}
+
+.physics-prose details.flux-derivation-box[open] > summary {
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(90deg, #eef2ff, #f8fafc);
+}
+
+.dark .physics-prose details.flux-derivation-box > summary {
+  color: #7dd3fc;
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.92));
+}
+
+.dark .physics-prose details.flux-derivation-box[open] > summary {
+  border-bottom: 1px solid #334155;
+  background: linear-gradient(90deg, rgba(14, 116, 144, 0.25), rgba(15, 23, 42, 0.95));
+}
+
+.physics-prose details.flux-derivation-box > summary:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: -2px;
+}
+
+.dark .physics-prose details.flux-derivation-box > summary:focus-visible {
+  outline-color: #38bdf8;
+}
+
+.physics-prose .flux-deriv-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.physics-prose .flux-deriv-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.48rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+  flex-shrink: 0;
+}
+
+.dark .physics-prose .flux-deriv-pill {
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #67e8f9;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.physics-prose .flux-deriv-chevron {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.physics-prose details.flux-derivation-box[open] > summary .flux-deriv-chevron {
+  transform: rotate(180deg);
+}
+
+.physics-prose .flux-derivation-body {
+  padding: 0.78rem 0.72rem 0.95rem 0.72rem;
+  background-color: #ffffff;
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+@media (max-width: 539px) {
+  .physics-prose details.flux-derivation-box > summary {
+    padding: 0.65rem 0.78rem;
+  }
+  .physics-prose .flux-deriv-summary-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.32rem;
+  }
+  .physics-prose .flux-derivation-body ol.flux-deriv-steps > li {
+    padding-left: 1.82rem;
+  }
+  .physics-prose .flux-derivation-body ol.flux-deriv-steps > li::before {
+    width: 1.32rem;
+    height: 1.32rem;
+    font-size: 0.68rem;
+  }
+  .physics-prose .flux-deriv-diagram-frame {
+    padding: 0.25rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .physics-prose .flux-derivation-body {
+    padding: 1.15rem 1.35rem 1.25rem 1.35rem;
+  }
+}
+
+.dark .physics-prose .flux-derivation-body {
+  background-color: #0b1222;
+  color: #e2e8f0;
+}
+
+.physics-prose .flux-derivation-body .flux-deriv-subhead {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #3730a3;
+  background-color: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-left: 3px solid #4f46e5 !important;
+  border-radius: 0.5rem;
+  padding: 0.38rem 0.7rem !important;
+  margin: 0.95rem 0 0.6rem 0 !important;
+  line-height: 1.35;
+}
+
+.physics-prose .flux-derivation-body .flux-deriv-subhead:first-child {
+  margin-top: 0 !important;
+}
+
+.dark .physics-prose .flux-derivation-body .flux-deriv-subhead {
+  color: #7dd3fc !important;
+  background-color: rgba(30, 41, 59, 0.7);
+  border-color: rgba(56, 189, 248, 0.35);
+  border-left-color: #38bdf8 !important;
+}
+
+.physics-prose .flux-derivation-body ol.flux-deriv-steps {
+  list-style: none !important;
+  counter-reset: deriv-step;
+  margin: 0.5rem 0 0.9rem 0 !important;
+  padding-left: 0 !important;
+}
+
+.physics-prose .flux-derivation-body ol.flux-deriv-steps:last-child {
+  margin-bottom: 0 !important;
+}
+
+.physics-prose .flux-derivation-body ol.flux-deriv-steps > li {
+  counter-increment: deriv-step;
+  position: relative;
+  padding-left: 2.15rem;
+  margin-bottom: 0.7rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.physics-prose .flux-derivation-body ol.flux-deriv-steps > li:last-child {
+  margin-bottom: 0;
+}
+
+.physics-prose .flux-derivation-body ol.flux-deriv-steps > li::before {
+  content: counter(deriv-step);
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  width: 1.48rem;
+  height: 1.48rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  background-color: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.dark .physics-prose .flux-derivation-body ol.flux-deriv-steps > li::before {
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.36);
+}
+
+.physics-prose .flux-derivation-body .katex-display {
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 0.55rem 0.85rem !important;
+  margin: 0.45rem 0 0.25rem 0 !important;
+  border-radius: 0.6rem !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 3px solid #6366f1 !important;
+  background: #f8fafc !important;
+}
+
+.dark .physics-prose .flux-derivation-body .katex-display {
+  border-color: #334155 !important;
+  border-left: 3px solid #38bdf8 !important;
+  background: rgba(15, 23, 42, 0.85) !important;
+}
+
+.physics-prose .flux-deriv-final {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid #a7f3d0;
+  border-left: 3.5px solid #059669;
+  background-color: #ecfdf5;
+  color: #065f46;
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+.dark .physics-prose .flux-deriv-final {
+  border-color: rgba(16, 185, 129, 0.4);
+  border-left-color: #34d399;
+  background-color: rgba(6, 78, 59, 0.28);
+  color: #a7f3d0;
+}
+
+.physics-prose .flux-deriv-note {
+  font-size: 0.82em;
+  color: #475569;
+  font-style: italic;
+}
+
+.dark .physics-prose .flux-deriv-note {
+  color: #94a3b8;
+}
+
+/* Diagram frame & adaptive Light / Observatory Dark SVG palette */
+.physics-prose .flux-deriv-diagram-frame {
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  padding: 0.45rem;
+  margin-bottom: 0.95rem;
+  overflow: hidden;
+}
+
+.dark .physics-prose .flux-deriv-diagram-frame {
+  border-color: #334155;
+  background-color: #0f172a;
+}
+
+.physics-prose .flux-deriv-diagram-frame p {
+  margin: 0 !important;
+}
+
+.physics-prose svg.flux-deriv-svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin: 0 auto;
+  user-select: none;
+}
+
+/* Light Palette */
+svg.flux-deriv-svg .ds-bg { fill: #ffffff; stroke: #e2e8f0; }
+svg.flux-deriv-svg .ds-panel { fill: #f1f5f9; stroke: #cbd5e1; }
+svg.flux-deriv-svg .ds-wedge { fill: #e2e8f0; stroke: #64748b; }
+svg.flux-deriv-svg .ds-block { fill: #e0f2fe; stroke: #0284c7; }
+svg.flux-deriv-svg .ds-ink { fill: #0f172a; }
+svg.flux-deriv-svg .ds-ink-s { stroke: #0f172a; }
+svg.flux-deriv-svg .ds-muted { fill: #475569; }
+svg.flux-deriv-svg .ds-axis { stroke: #475569; }
+svg.flux-deriv-svg .ds-axis-f { fill: #475569; }
+svg.flux-deriv-svg .ds-grid { stroke: #cbd5e1; }
+svg.flux-deriv-svg .ds-sky-s { stroke: #0284c7; }
+svg.flux-deriv-svg .ds-sky-f { fill: #0284c7; }
+svg.flux-deriv-svg .ds-indigo-s { stroke: #4f46e5; }
+svg.flux-deriv-svg .ds-indigo-f { fill: #4f46e5; }
+svg.flux-deriv-svg .ds-rose-s { stroke: #e11d48; }
+svg.flux-deriv-svg .ds-rose-f { fill: #e11d48; }
+svg.flux-deriv-svg .ds-emerald-s { stroke: #059669; }
+svg.flux-deriv-svg .ds-emerald-f { fill: #059669; }
+svg.flux-deriv-svg .ds-amber-s { stroke: #d97706; }
+svg.flux-deriv-svg .ds-amber-f { fill: #d97706; }
+svg.flux-deriv-svg .ds-label {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* Observatory Dark Palette */
+.dark svg.flux-deriv-svg .ds-bg { fill: #0b1222; stroke: #1e293b; }
+.dark svg.flux-deriv-svg .ds-panel { fill: #111c33; stroke: #334155; }
+.dark svg.flux-deriv-svg .ds-wedge { fill: #1e293b; stroke: #64748b; }
+.dark svg.flux-deriv-svg .ds-block { fill: #0c4a6e; stroke: #38bdf8; }
+.dark svg.flux-deriv-svg .ds-ink { fill: #f8fafc; }
+.dark svg.flux-deriv-svg .ds-ink-s { stroke: #f1f5f9; }
+.dark svg.flux-deriv-svg .ds-muted { fill: #cbd5e1; }
+.dark svg.flux-deriv-svg .ds-axis { stroke: #94a3b8; }
+.dark svg.flux-deriv-svg .ds-axis-f { fill: #94a3b8; }
+.dark svg.flux-deriv-svg .ds-grid { stroke: #334155; }
+.dark svg.flux-deriv-svg .ds-sky-s { stroke: #38bdf8; }
+.dark svg.flux-deriv-svg .ds-sky-f { fill: #38bdf8; }
+.dark svg.flux-deriv-svg .ds-indigo-s { stroke: #818cf8; }
+.dark svg.flux-deriv-svg .ds-indigo-f { fill: #818cf8; }
+.dark svg.flux-deriv-svg .ds-rose-s { stroke: #fb7185; }
+.dark svg.flux-deriv-svg .ds-rose-f { fill: #fb7185; }
+.dark svg.flux-deriv-svg .ds-emerald-s { stroke: #34d399; }
+.dark svg.flux-deriv-svg .ds-emerald-f { fill: #34d399; }
+.dark svg.flux-deriv-svg .ds-amber-s { stroke: #fbbf24; }
+.dark svg.flux-deriv-svg .ds-amber-f { fill: #fbbf24; }
+.dark svg.flux-deriv-svg .ds-label {
+  stroke: #0b1222;
+}
+
+/* ==========================================================================
+   Google Arts & Culture Editorial Typography & Horizontal Rail Utilities
+   ========================================================================== */
+.font-editorial {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   CBSE Physics Graphs Atlas — Theme-Aware Vector Plate Palette
+   ========================================================================== */
+svg.ga-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+svg.ga-svg .ga-panel { fill: #f8fafc; stroke: #e2e8f0; }
+svg.ga-svg .ga-card { fill: #ffffff; stroke: #cbd5e1; }
+svg.ga-svg .ga-grid { stroke: #e2e8f0; }
+svg.ga-svg .ga-axis { stroke: #334155; }
+svg.ga-svg .ga-axis-f { fill: #334155; }
+svg.ga-svg .ga-guide { stroke: #94a3b8; }
+svg.ga-svg .ga-ink { fill: #0f172a; }
+svg.ga-svg .ga-muted { fill: #475569; }
+svg.ga-svg .ga-cyan-s { stroke: #0891b2; }
+svg.ga-svg .ga-cyan-f { fill: #0891b2; }
+svg.ga-svg .ga-indigo-s { stroke: #4f46e5; }
+svg.ga-svg .ga-indigo-f { fill: #4f46e5; }
+svg.ga-svg .ga-amber-s { stroke: #d97706; }
+svg.ga-svg .ga-amber-f { fill: #d97706; }
+svg.ga-svg .ga-rose-s { stroke: #e11d48; }
+svg.ga-svg .ga-rose-f { fill: #e11d48; }
+svg.ga-svg .ga-emerald-s { stroke: #059669; }
+svg.ga-svg .ga-emerald-f { fill: #059669; }
+svg.ga-svg .ga-halo {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.dark svg.ga-svg .ga-panel { fill: #0b1220; stroke: #1e293b; }
+.dark svg.ga-svg .ga-card { fill: #090d16; stroke: #334155; }
+.dark svg.ga-svg .ga-grid { stroke: #1e293b; }
+.dark svg.ga-svg .ga-axis { stroke: #cbd5e1; }
+.dark svg.ga-svg .ga-axis-f { fill: #cbd5e1; }
+.dark svg.ga-svg .ga-guide { stroke: #64748b; }
+.dark svg.ga-svg .ga-ink { fill: #f8fafc; }
+.dark svg.ga-svg .ga-muted { fill: #94a3b8; }
+.dark svg.ga-svg .ga-cyan-s { stroke: #22d3ee; }
+.dark svg.ga-svg .ga-cyan-f { fill: #22d3ee; }
+.dark svg.ga-svg .ga-indigo-s { stroke: #818cf8; }
+.dark svg.ga-svg .ga-indigo-f { fill: #818cf8; }
+.dark svg.ga-svg .ga-amber-s { stroke: #fbbf24; }
+.dark svg.ga-svg .ga-amber-f { fill: #fbbf24; }
+.dark svg.ga-svg .ga-rose-s { stroke: #fb7185; }
+.dark svg.ga-svg .ga-rose-f { fill: #fb7185; }
+.dark svg.ga-svg .ga-emerald-s { stroke: #34d399; }
+.dark svg.ga-svg .ga-emerald-f { fill: #34d399; }
+.dark svg.ga-svg .ga-halo {
+  stroke: #090d16;
+}
+
+svg.ga-svg .ga-grad-cyan { stop-color: #0891b2; }
+svg.ga-svg .ga-grad-indigo { stop-color: #4f46e5; }
+svg.ga-svg .ga-grad-amber { stop-color: #d97706; }
+svg.ga-svg .ga-grad-emerald { stop-color: #059669; }
+svg.ga-svg .ga-grad-rose { stop-color: #e11d48; }
+
+.dark svg.ga-svg .ga-grad-cyan { stop-color: #22d3ee; }
+.dark svg.ga-svg .ga-grad-indigo { stop-color: #818cf8; }
+.dark svg.ga-svg .ga-grad-amber { stop-color: #fbbf24; }
+.dark svg.ga-svg .ga-grad-emerald { stop-color: #34d399; }
+.dark svg.ga-svg .ga-grad-rose { stop-color: #fb7185; }
+
+.dark svg.ga-svg .ga-cyan-s.ga-glow { filter: drop-shadow(0 0 3.5px rgba(34, 211, 238, 0.35)); }
+.dark svg.ga-svg .ga-indigo-s.ga-glow { filter: drop-shadow(0 0 3.5px rgba(129, 140, 248, 0.35)); }
+.dark svg.ga-svg .ga-amber-s.ga-glow { filter: drop-shadow(0 0 3.5px rgba(251, 191, 36, 0.32)); }
+.dark svg.ga-svg .ga-rose-s.ga-glow { filter: drop-shadow(0 0 3.5px rgba(251, 113, 133, 0.35)); }
+.dark svg.ga-svg .ga-emerald-s.ga-glow { filter: drop-shadow(0 0 3.5px rgba(52, 211, 153, 0.32)); }
+
+@keyframes gaFadeIn {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+svg.ga-svg.ga-fade-in {
+  animation: gaFadeIn 180ms ease-out;
+}
+
+/* ==========================================================================
+   What Happens If Studio — Theme-Aware Schematic Palette
+   ========================================================================== */
+svg.wi-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+svg.wi-svg .wi-ink { fill: #0f172a; }
+svg.wi-svg .wi-ink-s { stroke: #334155; }
+svg.wi-svg .wi-muted { fill: #475569; }
+svg.wi-svg .wi-guide { stroke: #94a3b8; }
+svg.wi-svg .wi-surface { fill: #f1f5f9; stroke: #cbd5e1; }
+svg.wi-svg .wi-panel { fill: #ffffff; stroke: #e2e8f0; }
+svg.wi-svg .wi-slab { fill: rgba(14, 165, 233, 0.14); stroke: #0284c7; }
+svg.wi-svg .wi-core { fill: #cbd5e1; stroke: #64748b; }
+svg.wi-svg .wi-plate { fill: #e2e8f0; stroke: #475569; }
+svg.wi-svg .wi-cyan-s { stroke: #0891b2; }
+svg.wi-svg .wi-cyan-f { fill: #0891b2; }
+svg.wi-svg .wi-indigo-s { stroke: #4f46e5; }
+svg.wi-svg .wi-indigo-f { fill: #4f46e5; }
+svg.wi-svg .wi-amber-s { stroke: #d97706; }
+svg.wi-svg .wi-amber-f { fill: #d97706; }
+svg.wi-svg .wi-rose-s { stroke: #e11d48; }
+svg.wi-svg .wi-rose-f { fill: #e11d48; }
+svg.wi-svg .wi-emerald-s { stroke: #059669; }
+svg.wi-svg .wi-emerald-f { fill: #059669; }
+svg.wi-svg .wi-fill-cyan { fill: rgba(8, 145, 178, 0.10); }
+svg.wi-svg .wi-fill-amber { fill: rgba(217, 119, 6, 0.12); }
+svg.wi-svg .wi-fill-rose { fill: rgba(225, 29, 72, 0.11); }
+svg.wi-svg .wi-fill-emerald { fill: rgba(5, 150, 105, 0.11); }
+svg.wi-svg .wi-fill-indigo { fill: rgba(79, 70, 229, 0.10); }
+svg.wi-svg .wi-halo {
+  paint-order: stroke;
+  stroke: #f8fafc;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.dark svg.wi-svg .wi-ink { fill: #f8fafc; }
+.dark svg.wi-svg .wi-ink-s { stroke: #cbd5e1; }
+.dark svg.wi-svg .wi-muted { fill: #94a3b8; }
+.dark svg.wi-svg .wi-guide { stroke: #64748b; }
+.dark svg.wi-svg .wi-surface { fill: #1e293b; stroke: #475569; }
+.dark svg.wi-svg .wi-panel { fill: #0f172a; stroke: #334155; }
+.dark svg.wi-svg .wi-slab { fill: rgba(56, 189, 248, 0.18); stroke: #38bdf8; }
+.dark svg.wi-svg .wi-core { fill: #334155; stroke: #94a3b8; }
+.dark svg.wi-svg .wi-plate { fill: #334155; stroke: #94a3b8; }
+.dark svg.wi-svg .wi-cyan-s { stroke: #22d3ee; }
+.dark svg.wi-svg .wi-cyan-f { fill: #22d3ee; }
+.dark svg.wi-svg .wi-indigo-s { stroke: #818cf8; }
+.dark svg.wi-svg .wi-indigo-f { fill: #818cf8; }
+.dark svg.wi-svg .wi-amber-s { stroke: #fbbf24; }
+.dark svg.wi-svg .wi-amber-f { fill: #fbbf24; }
+.dark svg.wi-svg .wi-rose-s { stroke: #fb7185; }
+.dark svg.wi-svg .wi-rose-f { fill: #fb7185; }
+.dark svg.wi-svg .wi-emerald-s { stroke: #34d399; }
+.dark svg.wi-svg .wi-emerald-f { fill: #34d399; }
+.dark svg.wi-svg .wi-fill-cyan { fill: rgba(34, 211, 238, 0.12); }
+.dark svg.wi-svg .wi-fill-amber { fill: rgba(251, 191, 36, 0.13); }
+.dark svg.wi-svg .wi-fill-rose { fill: rgba(251, 113, 133, 0.12); }
+.dark svg.wi-svg .wi-fill-emerald { fill: rgba(52, 211, 153, 0.13); }
+.dark svg.wi-svg .wi-fill-indigo { fill: rgba(129, 140, 248, 0.13); }
+.dark svg.wi-svg .wi-halo {
+  stroke: #0b111e;
+}
+
+.dark svg.wi-svg .wi-glow {
+  filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.3));
+}
+svg.wi-svg.wi-fade-in {
+  animation: gaFadeIn 180ms ease-out;
+}
+
+/* ==========================================================================
+   Step-by-Step Diagrams Atlas — Theme-Aware Layered Blueprint Palette
+   ========================================================================== */
+svg.diag-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+svg.diag-svg .diag-ink { fill: #0f172a; }
+svg.diag-svg .diag-ink-s { stroke: #334155; }
+svg.diag-svg .diag-muted { fill: #475569; }
+svg.diag-svg .diag-guide { stroke: #94a3b8; }
+svg.diag-svg .diag-surface { fill: #f1f5f9; stroke: #cbd5e1; }
+svg.diag-svg .diag-panel { fill: #ffffff; stroke: #e2e8f0; }
+svg.diag-svg .diag-slab { fill: rgba(14, 165, 233, 0.14); stroke: #0284c7; }
+svg.diag-svg .diag-core { fill: #e2e8f0; stroke: #64748b; }
+svg.diag-svg .diag-cyan-s { stroke: #0891b2; }
+svg.diag-svg .diag-cyan-f { fill: #0891b2; }
+svg.diag-svg .diag-teal-s { stroke: #0d9488; }
+svg.diag-svg .diag-teal-f { fill: #0d9488; }
+svg.diag-svg .diag-indigo-s { stroke: #4f46e5; }
+svg.diag-svg .diag-indigo-f { fill: #4f46e5; }
+svg.diag-svg .diag-amber-s { stroke: #d97706; }
+svg.diag-svg .diag-amber-f { fill: #d97706; }
+svg.diag-svg .diag-rose-s { stroke: #e11d48; }
+svg.diag-svg .diag-rose-f { fill: #e11d48; }
+svg.diag-svg .diag-emerald-s { stroke: #059669; }
+svg.diag-svg .diag-emerald-f { fill: #059669; }
+svg.diag-svg .diag-fill-cyan { fill: rgba(8, 145, 178, 0.10); }
+svg.diag-svg .diag-fill-teal { fill: rgba(13, 148, 136, 0.11); }
+svg.diag-svg .diag-fill-amber { fill: rgba(217, 119, 6, 0.12); }
+svg.diag-svg .diag-fill-rose { fill: rgba(225, 29, 72, 0.11); }
+svg.diag-svg .diag-fill-emerald { fill: rgba(5, 150, 105, 0.11); }
+svg.diag-svg .diag-fill-indigo { fill: rgba(79, 70, 229, 0.10); }
+svg.diag-svg .diag-dim { opacity: 0.34; }
+svg.diag-svg .diag-halo {
+  paint-order: stroke;
+  stroke: #f8fafc;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.dark svg.diag-svg .diag-ink { fill: #f8fafc; }
+.dark svg.diag-svg .diag-ink-s { stroke: #cbd5e1; }
+.dark svg.diag-svg .diag-muted { fill: #94a3b8; }
+.dark svg.diag-svg .diag-guide { stroke: #64748b; }
+.dark svg.diag-svg .diag-surface { fill: #1e293b; stroke: #475569; }
+.dark svg.diag-svg .diag-panel { fill: #0f172a; stroke: #334155; }
+.dark svg.diag-svg .diag-slab { fill: rgba(56, 189, 248, 0.18); stroke: #38bdf8; }
+.dark svg.diag-svg .diag-core { fill: #1e293b; stroke: #94a3b8; }
+.dark svg.diag-svg .diag-cyan-s { stroke: #22d3ee; }
+.dark svg.diag-svg .diag-cyan-f { fill: #22d3ee; }
+.dark svg.diag-svg .diag-teal-s { stroke: #2dd4bf; }
+.dark svg.diag-svg .diag-teal-f { fill: #2dd4bf; }
+.dark svg.diag-svg .diag-indigo-s { stroke: #818cf8; }
+.dark svg.diag-svg .diag-indigo-f { fill: #818cf8; }
+.dark svg.diag-svg .diag-amber-s { stroke: #fbbf24; }
+.dark svg.diag-svg .diag-amber-f { fill: #fbbf24; }
+.dark svg.diag-svg .diag-rose-s { stroke: #fb7185; }
+.dark svg.diag-svg .diag-rose-f { fill: #fb7185; }
+.dark svg.diag-svg .diag-emerald-s { stroke: #34d399; }
+.dark svg.diag-svg .diag-emerald-f { fill: #34d399; }
+.dark svg.diag-svg .diag-fill-cyan { fill: rgba(34, 211, 238, 0.12); }
+.dark svg.diag-svg .diag-fill-teal { fill: rgba(45, 212, 191, 0.12); }
+.dark svg.diag-svg .diag-fill-amber { fill: rgba(251, 191, 36, 0.13); }
+.dark svg.diag-svg .diag-fill-rose { fill: rgba(251, 113, 133, 0.12); }
+.dark svg.diag-svg .diag-fill-emerald { fill: rgba(52, 211, 153, 0.13); }
+.dark svg.diag-svg .diag-fill-indigo { fill: rgba(129, 140, 248, 0.13); }
+.dark svg.diag-svg .diag-halo {
+  stroke: #0b111e;
+}
+.dark svg.diag-svg .diag-glow {
+  filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.28));
+}
+
+svg.diag-svg .diag-layer {
+  transition: opacity 280ms ease;
+}
+svg.diag-svg .diag-layer-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+svg.diag-svg.diag-hide-labels text,
+svg.diag-svg.diag-hide-labels .diag-label-box {
+  opacity: 0 !important;
+  transition: opacity 200ms ease;
+}
+svg.diag-svg text {
+  transition: opacity 200ms ease;
+}
