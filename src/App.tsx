@@ -513,6 +513,7 @@ declare global {
     __getActiveNoteTopics__?: () => Array<{ id: string; title: string }>;
     __openStudySidebarDrawer__?: () => void;
     __closeStudySidebarDrawer__?: () => void;
+    __toggleStudySidebarDrawer__?: () => void;
     __exitFullScreenReader__?: () => void;
     __getPortalState__?: () => {
       activeClass: string;
@@ -3734,7 +3735,7 @@ export default function App() {
   const isGraphsAtlasRoute = parsedRoute.kind === 'graphs-atlas';
   const isWhatIfRoute = parsedRoute.kind === 'what-if';
   const isDiagramsAtlasRoute = parsedRoute.kind === 'diagrams-atlas';
-  const isStudyRoute = parsedRoute.kind === 'study';
+  const isStudyRoute = parsedRoute.kind === 'study' || parsedRoute.kind === 'bare-study';
   const graphsAtlasInitialPlate =
     isGraphsAtlasRoute && location.search
       ? new URLSearchParams(location.search).get('plate')
@@ -3767,6 +3768,7 @@ export default function App() {
   } | null>(null);
   const [publicHeaderNavEl, setPublicHeaderNavEl] = useState<HTMLElement | null>(null);
   const [pwaInstallSlotEl, setPwaInstallSlotEl] = useState<HTMLElement | null>(null);
+  const [sidebarToggleSlotEl, setSidebarToggleSlotEl] = useState<HTMLElement | null>(null);
   const [brandLogoEl, setBrandLogoEl] = useState<HTMLElement | null>(null);
   const [routePillSlotEl, setRoutePillSlotEl] = useState<HTMLElement | null>(null);
   const [exploreHubSlotEl, setExploreHubSlotEl] = useState<HTMLElement | null>(null);
@@ -4070,7 +4072,6 @@ export default function App() {
     const whatIfSlot = document.getElementById('what-if-slot');
     const diagramsAtlasSlot = document.getElementById('diagrams-atlas-slot');
     const portalView = document.getElementById('student-portal-view');
-    const sidebarToggle = document.getElementById('sidebar-toggle-btn');
     const progressBar = document.getElementById('reading-progress-bar');
     const sidebarEl = document.getElementById('student-sidebar');
     const sidebarBackdrop = document.getElementById('sidebar-backdrop');
@@ -4093,7 +4094,6 @@ export default function App() {
       whatIfSlot?.classList.add('hidden');
       diagramsAtlasSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
-      sidebarToggle?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
       setFormulaSheetRequest(null);
@@ -4105,7 +4105,6 @@ export default function App() {
         sidebarEl.classList.remove('translate-x-0');
       }
       sidebarBackdrop?.classList.add('hidden');
-      sidebarToggle?.setAttribute('aria-expanded', 'false');
 
       setIsTop25Mode(false);
       if (typeof window.__exitTop25Mode__ === 'function') {
@@ -4126,7 +4125,6 @@ export default function App() {
       whatIfSlot?.classList.add('hidden');
       diagramsAtlasSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
-      sidebarToggle?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
       setFormulaSheetRequest(null);
@@ -4139,7 +4137,6 @@ export default function App() {
         sidebarEl.classList.remove('translate-x-0');
       }
       sidebarBackdrop?.classList.add('hidden');
-      sidebarToggle?.setAttribute('aria-expanded', 'false');
 
       setIsTop25Mode(false);
       if (typeof window.__exitTop25Mode__ === 'function') {
@@ -4161,7 +4158,6 @@ export default function App() {
       whatIfSlot?.classList.remove('hidden');
       diagramsAtlasSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
-      sidebarToggle?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
       setFormulaSheetRequest(null);
@@ -4174,7 +4170,6 @@ export default function App() {
         sidebarEl.classList.remove('translate-x-0');
       }
       sidebarBackdrop?.classList.add('hidden');
-      sidebarToggle?.setAttribute('aria-expanded', 'false');
 
       setIsTop25Mode(false);
       if (typeof window.__exitTop25Mode__ === 'function') {
@@ -4196,7 +4191,6 @@ export default function App() {
       whatIfSlot?.classList.add('hidden');
       diagramsAtlasSlot?.classList.remove('hidden');
       portalView?.classList.add('hidden');
-      sidebarToggle?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
       setFormulaSheetRequest(null);
@@ -4209,7 +4203,6 @@ export default function App() {
         sidebarEl.classList.remove('translate-x-0');
       }
       sidebarBackdrop?.classList.add('hidden');
-      sidebarToggle?.setAttribute('aria-expanded', 'false');
 
       setIsTop25Mode(false);
       if (typeof window.__exitTop25Mode__ === 'function') {
@@ -4231,7 +4224,6 @@ export default function App() {
     whatIfSlot?.classList.add('hidden');
     diagramsAtlasSlot?.classList.add('hidden');
     portalView?.classList.remove('hidden');
-    sidebarToggle?.classList.remove('hidden');
     progressBar?.classList.remove('hidden');
 
     const canonicalPath = toStudyPath(parsedRoute.classLevel, parsedRoute.chapterNum);
@@ -4408,6 +4400,7 @@ export default function App() {
       setIsTop25Mode(inStudy && isClass12Curriculum(currentClass) ? active : false);
     };
 
+    setSidebarToggleSlotEl(document.getElementById('sidebar-toggle-slot'));
     setBrandLogoEl(document.getElementById('brand-logo'));
     setRoutePillSlotEl(document.getElementById('navbar-route-pill-slot'));
     setExploreHubSlotEl(document.getElementById('explore-hub-slot'));
@@ -4711,6 +4704,27 @@ export default function App() {
 
   return (
     <>
+      {isStudyRoute &&
+        sidebarToggleSlotEl &&
+        createPortal(
+          <button
+            id="sidebar-toggle-btn"
+            type="button"
+            onClick={() => window.__toggleStudySidebarDrawer__?.()}
+            aria-label="Open Chapters Drawer"
+            aria-expanded="false"
+            aria-controls="student-sidebar"
+            title="Browse Classes & Chapters"
+            className="px-2.5 py-1.5 -ml-1 sm:-ml-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+          >
+            <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span className="hidden sm:inline text-xs font-semibold">Chapters</span>
+          </button>,
+          sidebarToggleSlotEl,
+        )}
+
       {brandLogoEl &&
         createPortal(
           <button

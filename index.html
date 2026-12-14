@@ -391,14 +391,9 @@
   <!-- TOP NAVIGATION BAR (Quiet Google Arts & Culture Gallery Chrome) -->
   <header id="top-navbar" class="sticky top-0 z-40 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/90 transition-colors">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6">
-      <!-- Zone 1: Unified Chapters Slide-Over Drawer Toggle + Brand Logo -->
+      <!-- Zone 1: Unified Chapters Slide-Over Drawer Toggle (mounted strictly on /study routes) + Brand Logo -->
       <div class="flex items-center gap-2 sm:gap-4 min-w-0 shrink-0">
-        <button id="sidebar-toggle-btn" type="button" class="px-2.5 py-1.5 -ml-1 sm:-ml-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer" aria-label="Open Chapters Drawer" aria-expanded="false" aria-controls="student-sidebar" title="Browse Classes & Chapters">
-          <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <span class="hidden sm:inline text-xs font-semibold">Chapters</span>
-        </button>
+        <span id="sidebar-toggle-slot" class="contents"></span>
 
         <div id="brand-logo" class="flex items-center gap-2 select-none whitespace-nowrap shrink-0"></div>
 
@@ -2737,9 +2732,7 @@
         el.sidebar.classList.remove('-translate-x-full');
         el.sidebar.classList.add('translate-x-0');
         el.sidebarBackdrop.classList.remove('hidden');
-        if (el.mobileSidebarBtn) {
-          el.mobileSidebarBtn.setAttribute('aria-expanded', 'true');
-        }
+        document.getElementById('sidebar-toggle-btn')?.setAttribute('aria-expanded', 'true');
       }
 
       function closeSidebarDrawer() {
@@ -2747,9 +2740,7 @@
         el.sidebar.classList.add('-translate-x-full');
         el.sidebar.classList.remove('translate-x-0');
         el.sidebarBackdrop.classList.add('hidden');
-        if (el.mobileSidebarBtn) {
-          el.mobileSidebarBtn.setAttribute('aria-expanded', 'false');
-        }
+        document.getElementById('sidebar-toggle-btn')?.setAttribute('aria-expanded', 'false');
       }
 
       function toggleSidebarDrawer() {
@@ -2762,10 +2753,8 @@
 
       window.__openStudySidebarDrawer__ = openSidebarDrawer;
       window.__closeStudySidebarDrawer__ = closeSidebarDrawer;
+      window.__toggleStudySidebarDrawer__ = toggleSidebarDrawer;
 
-      if (el.mobileSidebarBtn) {
-        el.mobileSidebarBtn.addEventListener('click', toggleSidebarDrawer);
-      }
       if (el.heroChapterDrawerPill) {
         el.heroChapterDrawerPill.addEventListener('click', openSidebarDrawer);
       }
