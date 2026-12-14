@@ -3672,6 +3672,50 @@ async function ensureClassLoadedAndMerged(classId: string): Promise<void> {
   }
 }
 
+/** Plain full-page anchor pill linking FluxLab Physics to ChemAtelier (/chemistry/). */
+const ChemistrySwitchLink: React.FC<{
+  id: string;
+  compact?: boolean;
+  abbreviate?: boolean;
+}> = ({ id, compact = false, abbreviate = false }) => (
+  <a
+    id={id}
+    href="/chemistry/"
+    aria-label="Chemistry — Switch to ChemAtelier"
+    title="Switch to ChemAtelier — Interactive Chemistry Studio"
+    className={`inline-flex items-center rounded-full border border-teal-200/90 dark:border-teal-800/80 bg-teal-50/85 dark:bg-teal-950/55 hover:bg-teal-100/90 dark:hover:bg-teal-900/60 hover:border-teal-300 dark:hover:border-teal-700 text-teal-800 dark:text-teal-300 font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs ${
+      compact
+        ? abbreviate
+          ? 'gap-1 px-1.5 py-1 text-[11px]'
+          : 'gap-1 px-2 py-1 text-[11px]'
+        : 'gap-1.5 px-2.5 py-1 text-xs'
+    }`}
+  >
+    <svg
+      className={`${compact ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-teal-600 dark:text-teal-400 shrink-0`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M8.5 2h7" />
+      <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+      <path d="M7.2 16h9.6" />
+    </svg>
+    {abbreviate ? (
+      <>
+        <span className="hidden min-[440px]:inline">Chemistry</span>
+        <span className="min-[440px]:hidden">Chem</span>
+      </>
+    ) : (
+      <span>Chemistry</span>
+    )}
+  </a>
+);
+
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
@@ -3771,6 +3815,7 @@ export default function App() {
   const [sidebarToggleSlotEl, setSidebarToggleSlotEl] = useState<HTMLElement | null>(null);
   const [brandLogoEl, setBrandLogoEl] = useState<HTMLElement | null>(null);
   const [routePillSlotEl, setRoutePillSlotEl] = useState<HTMLElement | null>(null);
+  const [mobileChemistrySlotEl, setMobileChemistrySlotEl] = useState<HTMLElement | null>(null);
   const [exploreHubSlotEl, setExploreHubSlotEl] = useState<HTMLElement | null>(null);
   const [graphsAtlasSlotEl, setGraphsAtlasSlotEl] = useState<HTMLElement | null>(null);
   const [whatIfSlotEl, setWhatIfSlotEl] = useState<HTMLElement | null>(null);
@@ -4403,6 +4448,7 @@ export default function App() {
     setSidebarToggleSlotEl(document.getElementById('sidebar-toggle-slot'));
     setBrandLogoEl(document.getElementById('brand-logo'));
     setRoutePillSlotEl(document.getElementById('navbar-route-pill-slot'));
+    setMobileChemistrySlotEl(document.getElementById('mobile-chemistry-slot'));
     setExploreHubSlotEl(document.getElementById('explore-hub-slot'));
     setGraphsAtlasSlotEl(document.getElementById('graphs-atlas-slot'));
     setWhatIfSlotEl(document.getElementById('what-if-slot'));
@@ -4715,12 +4761,12 @@ export default function App() {
             aria-expanded="false"
             aria-controls="student-sidebar"
             title="Browse Classes & Chapters"
-            className="px-2.5 py-1.5 -ml-1 sm:-ml-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="p-2 lg:px-2.5 lg:py-1.5 lg:-ml-1 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
-            <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            <span className="hidden sm:inline text-xs font-semibold">Chapters</span>
+            <span className="hidden lg:inline text-xs font-semibold">Chapters</span>
           </button>,
           sidebarToggleSlotEl,
         )}
@@ -4744,7 +4790,7 @@ export default function App() {
         createPortal(
           <nav
             aria-label="Workspace Switcher"
-            className="inline-flex items-center gap-3 sm:gap-5 lg:gap-6 ml-1.5 sm:ml-3 lg:ml-4 text-[12px] sm:text-[13px] font-semibold"
+            className="inline-flex items-center gap-2 lg:gap-3.5 xl:gap-5 ml-1 sm:ml-2 xl:ml-4 text-[12px] xl:text-[13px] font-semibold"
           >
             <button
               type="button"
@@ -4783,8 +4829,8 @@ export default function App() {
                   : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <span className="lg:hidden">Graphs</span>
-              <span className="hidden lg:inline">Graphs Atlas</span>
+              <span className="xl:hidden">Graphs</span>
+              <span className="hidden xl:inline">Graphs Atlas</span>
             </button>
             <button
               type="button"
@@ -4797,8 +4843,8 @@ export default function App() {
                   : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <span className="lg:hidden">What-If</span>
-              <span className="hidden lg:inline">What Happens If</span>
+              <span className="xl:hidden">What-If</span>
+              <span className="hidden xl:inline">What Happens If</span>
             </button>
             <button
               type="button"
@@ -4813,8 +4859,19 @@ export default function App() {
             >
               Diagrams
             </button>
+            <ChemistrySwitchLink id="nav-chemistry-pill-link" />
           </nav>,
           routePillSlotEl,
+        )}
+
+      {mobileChemistrySlotEl &&
+        createPortal(
+          <ChemistrySwitchLink
+            id="mobile-nav-chemistry-link"
+            compact
+            abbreviate={isStudyRoute}
+          />,
+          mobileChemistrySlotEl,
         )}
 
       {isExploreRoute &&
@@ -4925,14 +4982,14 @@ export default function App() {
             type="button"
             id="top25-header-nav-btn"
             onClick={() => window.__activateTop25Mode__?.()}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               isTop25Mode
                 ? 'bg-slate-900 dark:bg-amber-400 text-amber-300 dark:text-slate-950 border-slate-900 dark:border-amber-400 shadow-xs'
                 : 'bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700 hover:bg-amber-100 dark:hover:bg-amber-900/60'
             }`}
           >
-            <span className="hidden sm:inline">⚡ Top 25 Board Derivations</span>
-            <span className="sm:hidden">⚡ Top 25</span>
+            <span className="hidden xl:inline">⚡ Top 25 Board Derivations</span>
+            <span className="xl:hidden">⚡ Top 25</span>
           </button>,
           publicHeaderNavEl
         )}
@@ -4946,13 +5003,13 @@ export default function App() {
             onClick={handleOpenClass11DerivDrawer}
             aria-haspopup="dialog"
             aria-expanded={isClass11DerivDrawerOpen}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:bg-[#FAFAFA] dark:hover:bg-slate-800/80 text-slate-800 dark:text-slate-100"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:bg-[#FAFAFA] dark:hover:bg-slate-800/80 text-slate-800 dark:text-slate-100"
           >
             <svg className="w-3.5 h-3.5 text-indigo-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h10M4 18h14" />
             </svg>
-            <span className="hidden sm:inline">Derivations Index</span>
-            <span className="sm:hidden">Proofs</span>
+            <span className="hidden xl:inline">Derivations Index</span>
+            <span className="xl:hidden">Proofs</span>
           </button>,
           publicHeaderNavEl
         )}

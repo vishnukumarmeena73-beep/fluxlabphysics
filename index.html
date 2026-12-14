@@ -381,6 +381,26 @@
     .dark-scroll::-webkit-scrollbar-thumb:hover {
       background: #475569;
     }
+
+    /* Deterministic responsive search bar labels across tablet, laptop, and desktop */
+    #quick-search-trigger .search-label-short,
+    #quick-search-trigger .search-label-full,
+    #quick-search-trigger .search-kbd-hint {
+      display: none;
+    }
+    @media (min-width: 1024px) and (max-width: 1359px) {
+      #quick-search-trigger .search-label-short {
+        display: inline;
+      }
+    }
+    @media (min-width: 1360px) {
+      #quick-search-trigger .search-label-full {
+        display: inline;
+      }
+      #quick-search-trigger .search-kbd-hint {
+        display: inline-flex;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-150">
@@ -390,9 +410,9 @@
 
   <!-- TOP NAVIGATION BAR (Quiet Google Arts & Culture Gallery Chrome) -->
   <header id="top-navbar" class="sticky top-0 z-40 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/90 transition-colors">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 xl:px-8 h-16 flex items-center justify-between gap-1.5 sm:gap-2.5 lg:gap-4 xl:gap-6">
       <!-- Zone 1: Unified Chapters Slide-Over Drawer Toggle (mounted strictly on /study routes) + Brand Logo -->
-      <div class="flex items-center gap-2 sm:gap-4 min-w-0 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3.5 xl:gap-4 min-w-0 shrink-0">
         <span id="sidebar-toggle-slot" class="contents"></span>
 
         <div id="brand-logo" class="flex items-center gap-2 select-none whitespace-nowrap shrink-0"></div>
@@ -400,23 +420,26 @@
         <div id="navbar-route-pill-slot" class="hidden sm:flex items-center shrink-0"></div>
       </div>
 
-      <!-- Zone 2: Quick Search Trigger Button + Top 25 Mount + Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3.5 shrink-0">
+      <!-- Zone 2: Mobile Chemistry Link + Quick Search Trigger + Top 25 Mount + Theme Toggle -->
+      <div class="flex items-center gap-1 sm:gap-2 lg:gap-3 shrink-0">
+        <!-- Mobile-only ChemAtelier subject switcher (< 640px) -->
+        <div id="mobile-chemistry-slot" class="flex sm:hidden items-center"></div>
+
         <!-- Quick Search Trigger Button -->
-        <button id="quick-search-trigger" type="button" aria-label="Search notes, formulas, CBQs" title="Search notes, formulas, CBQs (Ctrl K)" class="flex items-center gap-2.5 p-2 sm:px-3.5 sm:py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] hover:bg-slate-100 dark:hover:bg-slate-800/90 text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-medium transition-all hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer">
+        <button id="quick-search-trigger" type="button" aria-label="Search notes, formulas, CBQs" title="Search notes, formulas, CBQs (Ctrl K)" class="flex items-center gap-2 p-2 lg:px-3 lg:py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] hover:bg-slate-100 dark:hover:bg-slate-800/90 text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-medium transition-all hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer">
           <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
-          <span class="hidden md:inline">Search notes, formulas, CBQs…</span>
-          <span class="hidden sm:inline md:hidden">Search…</span>
-          <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-500 dark:text-slate-400 shadow-2xs">Ctrl K</kbd>
+          <span class="search-label-full">Search notes, formulas, CBQs…</span>
+          <span class="search-label-short">Search…</span>
+          <kbd class="search-kbd-hint items-center px-1.5 py-0.5 text-[10px] font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-500 dark:text-slate-400 shadow-2xs">Ctrl K</kbd>
         </button>
 
-        <!-- Clean Container for Top 25 Board Derivations button (Class XII only) -->
-        <nav id="public-header-nav" class="flex items-center"></nav>
+        <!-- Clean Container for Top 25 Board Derivations button (Class XII) / Derivations Index (Class XI) -->
+        <nav id="public-header-nav" class="contents"></nav>
 
         <!-- Compact PWA Install App Trigger Slot -->
-        <div id="pwa-install-slot" class="flex items-center"></div>
+        <div id="pwa-install-slot" class="contents"></div>
 
         <!-- Light / Dark Mode Toggle Button -->
         <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark Mode" title="Toggle Light / Dark Mode" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer">
