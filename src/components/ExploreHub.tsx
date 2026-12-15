@@ -1179,34 +1179,39 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-5">
             {/* 1. Class XII — Board Mastery */}
             <button
               type="button"
               onClick={() => onNavigateStudy('XII', 1)}
-              className="overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/40 hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 group text-left flex flex-col cursor-pointer"
+              className="h-full overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-indigo-900/15 dark:hover:shadow-indigo-950/50 hover:-translate-y-1 hover:border-indigo-300/90 dark:hover:border-indigo-500/60 transition-all duration-300 group text-left flex flex-col cursor-pointer"
             >
               <div className="h-48 relative overflow-hidden w-full bg-gradient-to-br from-[#1e1b4b] via-[#172554] to-[#080c1c]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(226,232,240,0.14) 1px, transparent 1px)',
+                    backgroundSize: '24px 24px',
+                  }}
+                />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_22%,rgba(99,102,241,0.42),transparent_60%)]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none select-none absolute -bottom-3 right-3 font-editorial font-semibold text-[82px] leading-none tracking-tighter text-white opacity-[0.08]"
+                  className="pointer-events-none select-none absolute -bottom-2.5 right-3 font-editorial font-semibold text-[82px] leading-none tracking-tighter text-white opacity-[0.08]"
                 >
                   XII
                 </span>
                 <svg
                   viewBox="0 0 360 192"
-                  preserveAspectRatio="xMidYMid slice"
+                  preserveAspectRatio="xMidYMid meet"
                   className="relative z-0 w-full h-full"
                   aria-hidden="true"
                 >
                   <defs>
-                    <pattern id={`${uid}-c12-grid`} width="24" height="24" patternUnits="userSpaceOnUse">
-                      <circle cx="2" cy="2" r="1" fill="#e2e8f0" opacity="0.15" />
-                    </pattern>
                     <radialGradient id={`${uid}-c12-core`} cx="50%" cy="50%" r="50%">
                       <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.95" />
                       <stop offset="45%" stopColor="#38bdf8" stopOpacity="0.35" />
@@ -1218,30 +1223,59 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                       <stop offset="100%" stopColor="#c084fc" />
                     </linearGradient>
                   </defs>
-                  <rect width="360" height="192" fill={`url(#${uid}-c12-grid)`} />
                   <g
                     className="transition-transform duration-500 ease-out group-hover:scale-105"
                     style={{ transformOrigin: '180px 104px' }}
                   >
-                    <circle cx="180" cy="104" r="82" fill="none" stroke="#6366f1" strokeWidth="1" strokeDasharray="3 5" opacity="0.45" />
-                    <circle cx="180" cy="104" r="64" fill="none" stroke="#38bdf8" strokeWidth="1.2" opacity="0.35" />
-                    <circle cx="180" cy="104" r="46" fill="none" stroke="#a5b4fc" strokeWidth="1" strokeDasharray="2 4" opacity="0.55" />
-                    <ellipse cx="180" cy="104" rx="112" ry="34" transform="rotate(-26 180 104)" fill="none" stroke={`url(#${uid}-c12-shell)`} strokeWidth="1.8" opacity="0.88" />
-                    <ellipse cx="180" cy="104" rx="112" ry="34" transform="rotate(26 180 104)" fill="none" stroke={`url(#${uid}-c12-shell)`} strokeWidth="1.8" opacity="0.88" />
-                    <ellipse cx="180" cy="104" rx="98" ry="28" transform="rotate(90 180 104)" fill="none" stroke="#38bdf8" strokeWidth="1.35" strokeDasharray="6 4" opacity="0.6" />
-                    <circle cx="180" cy="104" r="32" fill={`url(#${uid}-c12-core)`} />
+                    {/* Faint Electric Dipole Field Loops + Subtle Directional Arrows */}
+                    <path d="M 138 104 C 138 56, 222 56, 222 104" fill="none" stroke="#818cf8" strokeWidth="1" strokeDasharray="3 4" opacity="0.45" />
+                    <path d="M 138 104 C 138 152, 222 152, 222 104" fill="none" stroke="#818cf8" strokeWidth="1" strokeDasharray="3 4" opacity="0.45" />
+                    <polygon points={rayArrowPoints(168, 68, 192, 68, 0.5, 5.5, 2.5)} fill="#a5b4fc" opacity="0.7" />
+                    <polygon points={rayArrowPoints(168, 140, 192, 140, 0.5, 5.5, 2.5)} fill="#a5b4fc" opacity="0.7" />
+
+                    {/* Concentric Shell Reference Rings */}
+                    <circle cx="180" cy="104" r="64" fill="none" stroke="#38bdf8" strokeWidth="1.1" opacity="0.32" />
+                    <circle cx="180" cy="104" r="44" fill="none" stroke="#a5b4fc" strokeWidth="1" strokeDasharray="2 4" opacity="0.52" />
+
+                    {/* 3 Orbital Ellipses + Electron Beads + Orbital Direction Arrowheads */}
+                    <g transform="rotate(-26 180 104)">
+                      <ellipse cx="180" cy="104" rx="110" ry="33" fill="none" stroke={`url(#${uid}-c12-shell)`} strokeWidth="1.8" opacity="0.88" />
+                      <polygon points={rayArrowPoints(172, 71, 196, 71, 0.55, 6.5, 2.8)} fill="#67e8f9" />
+                      <circle cx="94" cy="83" r="3.6" fill="#e0f2fe" stroke="#38bdf8" strokeWidth="1.4" />
+                    </g>
+
+                    <g transform="rotate(26 180 104)">
+                      <ellipse cx="180" cy="104" rx="110" ry="33" fill="none" stroke={`url(#${uid}-c12-shell)`} strokeWidth="1.8" opacity="0.88" />
+                      <polygon points={rayArrowPoints(190, 137, 166, 137, 0.55, 6.5, 2.8)} fill="#c4b5fd" />
+                      <circle cx="266" cy="125" r="3.6" fill="#c4b5fd" stroke="#818cf8" strokeWidth="1.4" />
+                    </g>
+
+                    <g transform="rotate(90 180 104)">
+                      <ellipse cx="180" cy="104" rx="76" ry="26" fill="none" stroke="#38bdf8" strokeWidth="1.35" strokeDasharray="6 4" opacity="0.65" />
+                      <polygon points={rayArrowPoints(212, 81, 224, 86, 0.55, 6, 2.6)} fill="#7dd3fc" />
+                      <circle cx="204" cy="80" r="3.2" fill="#7dd3fc" stroke="#0284c7" strokeWidth="1" />
+                    </g>
+
+                    {/* Emitted Photon Transition Arrow (hν) */}
+                    <g transform="translate(202 88) rotate(-25)">
+                      <path d="M 0 0 Q 6 -6, 12 0 T 24 0 T 36 0 T 48 0 T 60 0 L 70 0" fill="none" stroke="#fde047" strokeWidth="1.75" strokeLinecap="round" />
+                      <polygon points="75,0 67.5,-3.3 67.5,3.3" fill="#fde047" />
+                    </g>
+                    <text x="279" y="54" fill="#fef08a" fontSize="10.5" fontWeight="700">
+                      h&nu;
+                    </text>
+
+                    {/* Nucleus Glow & Core */}
+                    <circle cx="180" cy="104" r="30" fill={`url(#${uid}-c12-core)`} />
                     <circle cx="180" cy="104" r="8" fill="#38bdf8" stroke="#e0f2fe" strokeWidth="1.5" />
-                    <circle cx="102" cy="70" r="3.6" fill="#e0f2fe" stroke="#38bdf8" strokeWidth="1.5" />
-                    <circle cx="258" cy="138" r="3.6" fill="#c4b5fd" stroke="#818cf8" strokeWidth="1.5" />
-                    <circle cx="242" cy="64" r="3.2" fill="#7dd3fc" />
-                    <circle cx="122" cy="144" r="3.2" fill="#f472b6" />
                   </g>
                 </svg>
-                <span className="absolute top-3.5 left-3.5 z-10 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide backdrop-blur-md bg-white/10 border border-white/15 text-white">
+                <span className="absolute top-3.5 left-3 xl:left-3.5 z-10 inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1 rounded-full text-[9.5px] xl:text-[11px] font-bold uppercase tracking-wide whitespace-nowrap backdrop-blur-md bg-white/10 border border-white/15 text-slate-100">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
                   14 Chapters &bull; 3 Live Labs
                 </span>
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-2.5">
+              <div className="p-5 flex-1 flex flex-col space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-editorial font-medium text-xl text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-cyan-300 transition-colors">
                     Class XII — Board Mastery
@@ -1254,68 +1288,158 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               </div>
             </button>
 
-            {/* 2. Class XI — Complete Physics */}
+            {/* 2. Class XI — Complete Physics (True Kepler's Second Law) */}
             <button
               type="button"
               onClick={() => onNavigateStudy('XI', 1)}
-              className="overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/40 hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 group text-left flex flex-col cursor-pointer"
+              className="h-full overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-amber-900/15 dark:hover:shadow-indigo-950/50 hover:-translate-y-1 hover:border-amber-300/90 dark:hover:border-amber-500/50 transition-all duration-300 group text-left flex flex-col cursor-pointer"
             >
-              <div className="h-48 relative overflow-hidden w-full bg-gradient-to-br from-[#1e293b] via-[#1e1b4b] to-[#090d1b]">
+              <div className="h-48 relative overflow-hidden w-full bg-gradient-to-br from-[#0b1120] via-[#13193b] to-[#1e1b4b]">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_32%,rgba(245,158,11,0.28),transparent_62%)]"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(226,232,240,0.2) 0.9px, transparent 0.9px)',
+                    backgroundSize: '36px 28px',
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_58%,rgba(245,158,11,0.28),transparent_56%)]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none select-none absolute -bottom-3 right-3 font-editorial font-semibold text-[82px] leading-none tracking-tighter text-white opacity-[0.08]"
+                  className="pointer-events-none select-none absolute -bottom-2.5 right-3 font-editorial font-semibold text-[82px] leading-none tracking-tighter text-white opacity-[0.08]"
                 >
                   XI
                 </span>
                 <svg
                   viewBox="0 0 360 192"
-                  preserveAspectRatio="xMidYMid slice"
+                  preserveAspectRatio="xMidYMid meet"
                   className="relative z-0 w-full h-full"
                   aria-hidden="true"
                 >
                   <defs>
-                    <pattern id={`${uid}-c11-grid`} width="24" height="24" patternUnits="userSpaceOnUse">
-                      <circle cx="2" cy="2" r="1" fill="#e2e8f0" opacity="0.15" />
-                    </pattern>
                     <radialGradient id={`${uid}-c11-sun`} cx="50%" cy="50%" r="50%">
                       <stop offset="0%" stopColor="#fef08a" stopOpacity="1" />
-                      <stop offset="45%" stopColor="#f59e0b" stopOpacity="0.6" />
+                      <stop offset="45%" stopColor="#f59e0b" stopOpacity="0.65" />
                       <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
                     </radialGradient>
-                    <linearGradient id={`${uid}-c11-wedge`} x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.34" />
-                      <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.06" />
+                    <linearGradient id={`${uid}-c11-a1`} x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.42" />
+                      <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.12" />
+                    </linearGradient>
+                    <linearGradient id={`${uid}-c11-a2`} x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#fbbf24" stopOpacity="0.28" />
                     </linearGradient>
                   </defs>
-                  <rect width="360" height="192" fill={`url(#${uid}-c11-grid)`} />
+                  {/* Subtle extra deep-space stars */}
+                  <circle cx="52" cy="46" r="0.8" fill="#bae6fd" opacity="0.45" />
+                  <circle cx="294" cy="44" r="0.9" fill="#fef08a" opacity="0.4" />
+                  <circle cx="326" cy="64" r="0.7" fill="#e2e8f0" opacity="0.35" />
+                  <circle cx="42" cy="158" r="0.7" fill="#e2e8f0" opacity="0.32" />
                   <g
                     className="transition-transform duration-500 ease-out group-hover:scale-105"
-                    style={{ transformOrigin: '180px 104px' }}
+                    style={{ transformOrigin: '184px 112px' }}
                   >
-                    <path d="M 128 114 L 254 58 A 118 50 -14 0 1 286 94 Z" fill={`url(#${uid}-c11-wedge)`} stroke="#fbbf24" strokeOpacity="0.45" strokeWidth="1" />
-                    <ellipse cx="180" cy="104" rx="118" ry="50" transform="rotate(-14 180 104)" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="5 4" opacity="0.7" />
-                    <path d="M 222 58 Q 244 55 256 60" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" />
-                    <circle cx="128" cy="114" r="32" fill={`url(#${uid}-c11-sun)`} />
-                    <circle cx="128" cy="114" r="12" fill="#fde047" stroke="#fef9c3" strokeWidth="1.5" />
-                    <line x1="128" y1="114" x2="256" y2="60" stroke="#cbd5e1" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.65" />
-                    <line x1="256" y1="60" x2="294" y2="78" stroke="#67e8f9" strokeWidth="1.8" strokeLinecap="round" />
-                    <polygon points="298,80 289,79.5 292.5,72.5" fill="#67e8f9" />
-                    <circle cx="256" cy="60" r="11" fill="#38bdf8" fillOpacity="0.22" />
-                    <circle cx="256" cy="60" r="6.5" fill="#0ea5e9" stroke="#e0f2fe" strokeWidth="1.4" />
+                    {/* Faint Horizontal Dashed Major Axis */}
+                    <line x1="42" y1="112" x2="328" y2="112" stroke="#94a3b8" strokeWidth="1" strokeDasharray="4 4" opacity="0.45" />
+
+                    {/* Sector A1 (Perihelion left: short radius, wide angular sweep, counter-clockwise) */}
+                    <path
+                      d="M 107 112 L 150 56.3 A 124 58 0 0 0 60 112 Z"
+                      fill={`url(#${uid}-c11-a1)`}
+                      stroke="#fbbf24"
+                      strokeOpacity="0.55"
+                      strokeWidth="1.1"
+                    />
+                    <text x="103" y="83" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontWeight="700">
+                      A<tspan dy="2" fontSize="7">1</tspan>
+                    </text>
+
+                    {/* Sector A2 (Aphelion right: long radius, narrow angular sweep, equal area A2 = A1) */}
+                    <path
+                      d="M 107 112 L 299 133.7 A 124 58 0 0 0 308 112 Z"
+                      fill={`url(#${uid}-c11-a2)`}
+                      stroke="#7dd3fc"
+                      strokeOpacity="0.55"
+                      strokeWidth="1.1"
+                    />
+                    <text x="242" y="124" textAnchor="middle" fill="#bae6fd" fontSize="9.5" fontWeight="700">
+                      A<tspan dy="2" fontSize="7">2</tspan>
+                    </text>
+
+                    {/* Dashed Elliptical Orbit */}
+                    <ellipse
+                      cx="184"
+                      cy="112"
+                      rx="124"
+                      ry="58"
+                      fill="none"
+                      stroke="#cbd5e1"
+                      strokeWidth="1.5"
+                      strokeDasharray="5 4"
+                      opacity="0.72"
+                    />
+
+                    {/* Subtle Equal-Area Caption & Focus Labels */}
+                    <text x="184" y="182" textAnchor="middle" fill="#cbd5e1" fontSize="9.5" fontWeight="600" opacity="0.88">
+                      A<tspan dy="2" fontSize="7">1</tspan>
+                      <tspan dy="-2"> = A</tspan>
+                      <tspan dy="2" fontSize="7">2</tspan>
+                    </text>
+
+                    {/* Glowing Sun at Left Focus F1 */}
+                    <circle cx="107" cy="112" r="28" fill={`url(#${uid}-c11-sun)`} />
+                    <circle cx="107" cy="112" r="10.5" fill="#fde047" stroke="#fef9c3" strokeWidth="1.4" />
+                    <text x="107" y="135" textAnchor="middle" fill="#fde047" fontSize="9" fontWeight="700">
+                      F<tspan dy="2" fontSize="7">1</tspan>
+                    </text>
+
+                    {/* Empty Focus F2 on Right */}
+                    <circle cx="261" cy="112" r="2.6" fill="#64748b" stroke="#94a3b8" strokeWidth="1" />
+                    <text x="261" y="103" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontWeight="600">
+                      F<tspan dy="2" fontSize="6.5">2</tspan>
+                    </text>
+
+                    {/* Inward Radial Gravitational Force Arrows (F_g pointing straight toward Sun) */}
+                    <line x1="65" y1="112" x2="88" y2="112" stroke="#fb7185" strokeWidth="1.5" />
+                    <polygon points={rayArrowPoints(65, 112, 91, 112, 0.88, 6, 2.7)} fill="#fb7185" />
+                    <text x="80" y="123" textAnchor="middle" fill="#fda4af" fontSize="8.5" fontWeight="700">
+                      F<tspan dy="2" fontSize="6.5">g</tspan>
+                    </text>
+
+                    <line x1="302" y1="112" x2="278" y2="112" stroke="#fb7185" strokeWidth="1.4" opacity="0.9" />
+                    <polygon points={rayArrowPoints(302, 112, 275, 112, 0.88, 6, 2.7)} fill="#fb7185" />
+
+                    {/* Perihelion Planet + Longer Tangential Velocity Vector (v_max, counter-clockwise downward) */}
+                    <line x1="60" y1="112" x2="60" y2="152" stroke="#38bdf8" strokeWidth="2.1" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(60, 112, 60, 155, 0.92, 7, 3.2)} fill="#38bdf8" />
+                    <text x="49" y="148" textAnchor="end" fill="#7dd3fc" fontSize="9.5" fontWeight="700">
+                      v<tspan dy="2" fontSize="7">max</tspan>
+                    </text>
+                    <circle cx="60" cy="112" r="9.5" fill="#38bdf8" fillOpacity="0.24" />
+                    <circle cx="60" cy="112" r="5.6" fill="#0ea5e9" stroke="#e0f2fe" strokeWidth="1.4" />
+
+                    {/* Aphelion Planet + Shorter Tangential Velocity Vector (v_min, counter-clockwise upward) */}
+                    <line x1="308" y1="112" x2="308" y2="90" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(308, 112, 308, 87, 0.9, 6.5, 3)} fill="#38bdf8" />
+                    <text x="319" y="92" textAnchor="start" fill="#7dd3fc" fontSize="9" fontWeight="700">
+                      v<tspan dy="2" fontSize="6.5">min</tspan>
+                    </text>
+                    <circle cx="308" cy="112" r="8.5" fill="#38bdf8" fillOpacity="0.22" />
+                    <circle cx="308" cy="112" r="5" fill="#0ea5e9" stroke="#e0f2fe" strokeWidth="1.3" />
                   </g>
                 </svg>
-                <span className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide backdrop-blur-md bg-white/10 border border-white/15 text-emerald-200">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span className="absolute top-3.5 left-3 xl:left-3.5 z-10 inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1 rounded-full text-[9.5px] xl:text-[11px] font-bold uppercase tracking-wide whitespace-nowrap backdrop-blur-md bg-white/10 border border-white/15 text-slate-100">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
                   14 Chapters &bull; 14 Live Labs
                 </span>
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-2.5">
+              <div className="p-5 flex-1 flex flex-col space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-editorial font-medium text-xl text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-cyan-300 transition-colors">
+                  <h3 className="font-editorial font-medium text-xl text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-cyan-300 transition-colors">
                     Class XI — Complete Physics
                   </h3>
                   <span className="text-slate-400 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
@@ -1326,67 +1450,86 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               </div>
             </button>
 
-            {/* 3. Class X — Core Physics */}
+            {/* 3. Class X — Core Physics (CBSE Prism Refraction & Dispersion Toward Base) */}
             <button
               type="button"
               onClick={() => onNavigateStudy('X', 1)}
-              className="overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/40 hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 group text-left flex flex-col cursor-pointer"
+              className="h-full overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-teal-900/15 dark:hover:shadow-teal-950/50 hover:-translate-y-1 hover:border-teal-300/90 dark:hover:border-teal-500/50 transition-all duration-300 group text-left flex flex-col cursor-pointer"
             >
               <div className="h-48 relative overflow-hidden w-full bg-gradient-to-br from-[#042f2e] via-[#0c3547] to-[#08121f]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(204,251,241,0.14) 1px, transparent 1px)',
+                    backgroundSize: '24px 24px',
+                  }}
+                />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(45,212,191,0.34),transparent_60%)]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none select-none absolute -bottom-3 right-4 font-editorial font-semibold text-[84px] leading-none tracking-tighter text-white opacity-[0.08]"
+                  className="pointer-events-none select-none absolute -bottom-2.5 right-3 font-editorial font-semibold text-[82px] leading-none tracking-tighter text-white opacity-[0.08]"
                 >
                   X
                 </span>
                 <svg
                   viewBox="0 0 360 192"
-                  preserveAspectRatio="xMidYMid slice"
+                  preserveAspectRatio="xMidYMid meet"
                   className="relative z-0 w-full h-full"
                   aria-hidden="true"
                 >
                   <defs>
-                    <pattern id={`${uid}-c10-grid`} width="24" height="24" patternUnits="userSpaceOnUse">
-                      <circle cx="2" cy="2" r="1" fill="#ccfbf1" opacity="0.15" />
-                    </pattern>
                     <linearGradient id={`${uid}-c10-glass`} x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#99f6e4" stopOpacity="0.24" />
+                      <stop offset="0%" stopColor="#99f6e4" stopOpacity="0.26" />
                       <stop offset="50%" stopColor="#0f172a" stopOpacity="0.58" />
-                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.18" />
+                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
                     </linearGradient>
                     <linearGradient id={`${uid}-c10-fan`} x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.45" />
-                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.08" />
+                      <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.46" />
+                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.12" />
                     </linearGradient>
                   </defs>
-                  <rect width="360" height="192" fill={`url(#${uid}-c10-grid)`} />
                   <g
                     className="transition-transform duration-500 ease-out group-hover:scale-105"
-                    style={{ transformOrigin: '180px 104px' }}
+                    style={{ transformOrigin: '176px 104px' }}
                   >
-                    <line x1="20" y1="126" x2="136" y2="98" stroke="#f8fafc" strokeWidth="7" strokeOpacity="0.16" strokeLinecap="round" />
-                    <line x1="20" y1="126" x2="136" y2="98" stroke="#f8fafc" strokeWidth="3" strokeLinecap="round" />
-                    <polygon points="136,98 206,86 226,126" fill={`url(#${uid}-c10-fan)`} />
-                    <line x1="206" y1="86" x2="346" y2="62" stroke="#ef4444" strokeWidth="2.8" strokeOpacity="0.95" />
-                    <line x1="209" y1="94" x2="346" y2="80" stroke="#f97316" strokeWidth="2.6" strokeOpacity="0.95" />
-                    <line x1="213" y1="102" x2="346" y2="98" stroke="#facc15" strokeWidth="2.6" strokeOpacity="0.95" />
-                    <line x1="217" y1="110" x2="346" y2="116" stroke="#22c55e" strokeWidth="2.6" strokeOpacity="0.95" />
-                    <line x1="221" y1="118" x2="346" y2="134" stroke="#38bdf8" strokeWidth="2.6" strokeOpacity="0.95" />
-                    <line x1="226" y1="126" x2="346" y2="154" stroke="#8b5cf6" strokeWidth="2.8" strokeOpacity="0.95" />
-                    <polygon points="174,36 106,158 242,158" fill={`url(#${uid}-c10-glass)`} stroke="#5eead4" strokeWidth="2" strokeLinejoin="round" />
-                    <line x1="174" y1="42" x2="146" y2="152" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="1.4" />
-                    <line x1="174" y1="42" x2="228" y2="148" stroke="#99f6e4" strokeOpacity="0.35" strokeWidth="1" />
+                    {/* Incident White Ray from Bottom-Left Angled Upward + Mid-Segment Arrowhead */}
+                    <line x1="18" y1="134" x2="134" y2="100.5" stroke="#f8fafc" strokeWidth="7" strokeOpacity="0.16" strokeLinecap="round" />
+                    <line x1="18" y1="134" x2="134" y2="100.5" stroke="#f8fafc" strokeWidth="3" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(18, 134, 134, 100.5, 0.56, 8.5, 3.8)} fill="#ffffff" />
+
+                    {/* Internal Refracted Dispersion Fan Between Left & Right Glass Faces */}
+                    <polygon points="134,100.5 205.5,99.6 215.5,117" fill={`url(#${uid}-c10-fan)`} />
+                    <line x1="134" y1="100.5" x2="205.5" y2="99.6" stroke="#fca5a5" strokeWidth="1.5" strokeOpacity="0.82" />
+                    <line x1="134" y1="100.5" x2="215.5" y2="117" stroke="#c4b5fd" strokeWidth="1.5" strokeOpacity="0.82" />
+
+                    {/* Emergent ROYGBIV Spectrum (All Bending Cleanly Downward Toward Base: Red Top, Violet Bottom) */}
+                    <line x1="205.5" y1="99.6" x2="346" y2="122" stroke="#ef4444" strokeWidth="2.8" strokeOpacity="0.96" />
+                    <line x1="207.5" y1="103.1" x2="346" y2="131" stroke="#f97316" strokeWidth="2.6" strokeOpacity="0.95" />
+                    <line x1="209.5" y1="106.5" x2="346" y2="140" stroke="#facc15" strokeWidth="2.6" strokeOpacity="0.95" />
+                    <line x1="211.5" y1="110" x2="346" y2="149" stroke="#22c55e" strokeWidth="2.6" strokeOpacity="0.95" />
+                    <line x1="213.5" y1="113.5" x2="346" y2="158" stroke="#38bdf8" strokeWidth="2.6" strokeOpacity="0.95" />
+                    <line x1="215.5" y1="117" x2="346" y2="168" stroke="#8b5cf6" strokeWidth="2.8" strokeOpacity="0.96" />
+
+                    {/* Directional Arrowheads on Boundary Emergent Rays (Red & Violet) */}
+                    <polygon points={rayArrowPoints(205.5, 99.6, 346, 122, 0.72, 8, 3.6)} fill="#ef4444" />
+                    <polygon points={rayArrowPoints(215.5, 117, 346, 168, 0.72, 8, 3.6)} fill="#a78bfa" />
+
+                    {/* Equilateral Glass Prism + Rim Specular Highlights */}
+                    <polygon points="170,38 102,156 238,156" fill={`url(#${uid}-c10-glass)`} stroke="#5eead4" strokeWidth="2" strokeLinejoin="round" />
+                    <line x1="168" y1="45" x2="110" y2="150" stroke="#ffffff" strokeOpacity="0.28" strokeWidth="1.4" strokeLinecap="round" />
+                    <line x1="170" y1="46" x2="226" y2="148" stroke="#99f6e4" strokeOpacity="0.32" strokeWidth="1" />
                   </g>
                 </svg>
-                <span className="absolute top-3.5 left-3.5 z-10 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide backdrop-blur-md bg-white/10 border border-white/15 text-cyan-200">
+                <span className="absolute top-3.5 left-3 xl:left-3.5 z-10 inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1 rounded-full text-[9.5px] xl:text-[11px] font-bold uppercase tracking-wide whitespace-nowrap backdrop-blur-md bg-white/10 border border-white/15 text-slate-100">
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" aria-hidden="true" />
                   4 Chapters &bull; Interactive Labs
                 </span>
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-2.5">
+              <div className="p-5 flex-1 flex flex-col space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-editorial font-medium text-xl text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-cyan-300 transition-colors">
                     Class X — Core Physics
@@ -1399,63 +1542,116 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               </div>
             </button>
 
-            {/* 4. Class IX — Exploration */}
+            {/* 4. Class IX — Exploration (Pendulum + Wave Mechanics & Gravitation Copy) */}
             <button
               type="button"
               onClick={() => onNavigateStudy('IX', 1)}
-              className="overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/40 hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 group text-left flex flex-col cursor-pointer"
+              className="h-full overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-rose-900/15 dark:hover:shadow-rose-950/50 hover:-translate-y-1 hover:border-rose-300/90 dark:hover:border-rose-500/50 transition-all duration-300 group text-left flex flex-col cursor-pointer"
             >
               <div className="h-48 relative overflow-hidden w-full bg-gradient-to-br from-[#3b0724] via-[#271033] to-[#0b0d19]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(255,228,230,0.14) 1px, transparent 1px)',
+                    backgroundSize: '24px 24px',
+                  }}
+                />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_25%,rgba(244,63,94,0.32),transparent_62%)]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none select-none absolute -bottom-3 right-3 font-editorial font-semibold text-[82px] leading-none tracking-tighter text-white opacity-[0.08]"
+                  className="pointer-events-none select-none absolute -bottom-2.5 right-3 font-editorial font-semibold text-[82px] leading-none tracking-tighter text-white opacity-[0.08]"
                 >
                   IX
                 </span>
                 <svg
                   viewBox="0 0 360 192"
-                  preserveAspectRatio="xMidYMid slice"
+                  preserveAspectRatio="xMidYMid meet"
                   className="relative z-0 w-full h-full"
                   aria-hidden="true"
                 >
                   <defs>
-                    <pattern id={`${uid}-c9-grid`} width="24" height="24" patternUnits="userSpaceOnUse">
-                      <circle cx="2" cy="2" r="1" fill="#ffe4e6" opacity="0.15" />
-                    </pattern>
                     <linearGradient id={`${uid}-c9-ribbon`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#fb7185" stopOpacity="0.34" />
+                      <stop offset="0%" stopColor="#fb7185" stopOpacity="0.32" />
                       <stop offset="100%" stopColor="#fb7185" stopOpacity="0.02" />
                     </linearGradient>
                   </defs>
-                  <rect width="360" height="192" fill={`url(#${uid}-c9-grid)`} />
                   <g
                     className="transition-transform duration-500 ease-out group-hover:scale-105"
                     style={{ transformOrigin: '180px 104px' }}
                   >
-                    <line x1="20" y1="112" x2="340" y2="112" stroke="#fda4af" strokeWidth="1" strokeOpacity="0.25" />
-                    <path d="M 20 112 Q 62 46 104 112 T 188 112 T 272 112 T 340 112 L 340 112 L 20 112 Z" fill={`url(#${uid}-c9-ribbon)`} />
-                    <path d="M 20 112 Q 62 46 104 112 T 188 112 T 272 112 T 340 112" fill="none" stroke="#fb7185" strokeWidth="2.4" />
-                    <path d="M 20 112 Q 62 178 104 112 T 188 112 T 272 112 T 340 112" fill="none" stroke="#f472b6" strokeWidth="1.8" strokeDasharray="5 4" opacity="0.75" />
-                    <circle cx="104" cy="112" r="3" fill="#ffe4e6" />
-                    <circle cx="188" cy="112" r="3" fill="#ffe4e6" />
-                    <circle cx="272" cy="112" r="3" fill="#ffe4e6" />
-                    <path d="M 192 38 L 154 146 A 112 112 0 0 0 242 138 Z" fill="#f43f5e" fillOpacity="0.1" />
-                    <path d="M 150 144 A 112 112 0 0 0 246 136" fill="none" stroke="#fda4af" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.75" />
-                    <circle cx="192" cy="38" r="3.5" fill="#f8fafc" />
-                    <line x1="192" y1="38" x2="232" y2="142" stroke="#e2e8f0" strokeWidth="1.6" />
-                    <circle cx="232" cy="142" r="14" fill="#f43f5e" fillOpacity="0.28" />
-                    <circle cx="232" cy="142" r="8.5" fill="#fb7185" stroke="#fff1f2" strokeWidth="1.5" />
+                    {/* Transverse Wave + Mean Line + Amplitude (A) & Wavelength (λ) Guide Ticks */}
+                    <line x1="20" y1="112" x2="340" y2="112" stroke="#fda4af" strokeWidth="1" strokeOpacity="0.28" />
+                    <path
+                      d="M 20 112 Q 50 48 80 112 T 140 112 T 200 112 T 260 112 T 320 112"
+                      fill={`url(#${uid}-c9-ribbon)`}
+                    />
+                    <path
+                      d="M 20 112 Q 50 48 80 112 T 140 112 T 200 112 T 260 112 T 320 112"
+                      fill="none"
+                      stroke="#fb7185"
+                      strokeWidth="2.3"
+                    />
+                    <path
+                      d="M 20 112 Q 50 176 80 112 T 140 112 T 200 112 T 260 112 T 320 112"
+                      fill="none"
+                      stroke="#f472b6"
+                      strokeWidth="1.6"
+                      strokeDasharray="5 4"
+                      opacity="0.68"
+                    />
+
+                    {/* Amplitude (A) Guide Tick at Crest 1 (x = 50) */}
+                    <line x1="50" y1="80" x2="50" y2="112" stroke="#fecdd3" strokeWidth="1.2" strokeDasharray="2 2" />
+                    <polygon points={rayArrowPoints(50, 110, 50, 80, 0.9, 5, 2.2)} fill="#fecdd3" />
+                    <text x="43" y="99" textAnchor="end" fill="#ffe4e6" fontSize="9" fontWeight="700">
+                      A
+                    </text>
+
+                    {/* Wavelength (λ) Guide Tick Between Crest 1 (x = 50) and Crest 2 (x = 170) */}
+                    <line x1="50" y1="62" x2="50" y2="75" stroke="#fda4af" strokeWidth="1" opacity="0.7" />
+                    <line x1="170" y1="62" x2="170" y2="75" stroke="#fda4af" strokeWidth="1" opacity="0.7" />
+                    <line x1="50" y1="65" x2="170" y2="65" stroke="#fecdd3" strokeWidth="1.2" />
+                    <polygon points={rayArrowPoints(170, 65, 50, 65, 0.95, 5.5, 2.4)} fill="#fecdd3" />
+                    <polygon points={rayArrowPoints(50, 65, 170, 65, 0.95, 5.5, 2.4)} fill="#fecdd3" />
+                    <rect x="102" y="57" width="16" height="14" rx="3" fill="#2a0d2e" opacity="0.85" />
+                    <text x="110" y="67.5" textAnchor="middle" fill="#ffe4e6" fontSize="9.5" fontWeight="700">
+                      &lambda;
+                    </text>
+
+                    {/* Wave Propagation Arrow along Equilibrium Axis */}
+                    <line x1="22" y1="126" x2="72" y2="126" stroke="#fde047" strokeWidth="1.5" opacity="0.88" />
+                    <polygon points={rayArrowPoints(22, 126, 72, 126, 0.9, 6.5, 2.9)} fill="#fde047" />
+
+                    {/* Top Pivot Bracket & Equilibrium Vertical Dashed Line */}
+                    <line x1="196" y1="36" x2="232" y2="36" stroke="#e2e8f0" strokeWidth="2.2" strokeLinecap="round" />
+                    <line x1="202" y1="36" x2="206" y2="30" stroke="#94a3b8" strokeWidth="1.2" />
+                    <line x1="210" y1="36" x2="214" y2="30" stroke="#94a3b8" strokeWidth="1.2" />
+                    <line x1="218" y1="36" x2="222" y2="30" stroke="#94a3b8" strokeWidth="1.2" />
+                    <line x1="226" y1="36" x2="230" y2="30" stroke="#94a3b8" strokeWidth="1.2" />
+                    <line x1="214" y1="38" x2="214" y2="162" stroke="#cbd5e1" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.62" />
+
+                    {/* Curved Dashed Oscillation Arc with Bidirectional Arrows (↔) */}
+                    <path d="M 176 140 A 108 108 0 0 0 252 140" fill="none" stroke="#fda4af" strokeWidth="1.35" strokeDasharray="3 3" opacity="0.82" />
+                    <polygon points={rayArrowPoints(190, 145, 173, 138, 0.9, 5.5, 2.5)} fill="#fda4af" />
+                    <polygon points={rayArrowPoints(238, 145, 255, 138, 0.9, 5.5, 2.5)} fill="#fda4af" />
+
+                    {/* Pendulum Pivot Pin, String & Glowing Bob */}
+                    <circle cx="214" cy="37" r="3" fill="#f8fafc" />
+                    <line x1="214" y1="37" x2="250" y2="140" stroke="#e2e8f0" strokeWidth="1.6" />
+                    <circle cx="250" cy="140" r="14" fill="#f43f5e" fillOpacity="0.28" />
+                    <circle cx="250" cy="140" r="8.2" fill="#fb7185" stroke="#fff1f2" strokeWidth="1.5" />
                   </g>
                 </svg>
-                <span className="absolute top-3.5 left-3.5 z-10 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide backdrop-blur-md bg-white/10 border border-white/15 text-emerald-200">
+                <span className="absolute top-3.5 left-3 xl:left-3.5 z-10 inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1 rounded-full text-[9.5px] xl:text-[11px] font-bold uppercase tracking-wide whitespace-nowrap backdrop-blur-md bg-white/10 border border-white/15 text-slate-100">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" aria-hidden="true" />
                   4 Chapters &bull; 4 Live Labs
                 </span>
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-2.5">
+              <div className="p-5 flex-1 flex flex-col space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-editorial font-medium text-xl text-slate-900 dark:text-white group-hover:text-rose-700 dark:group-hover:text-cyan-300 transition-colors">
                     Class IX — Exploration
@@ -1463,7 +1659,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   <span className="text-slate-400 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
                 </div>
                 <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Motion, Forces, Work-Energy &amp; Simple Machines, and Sound Waves with 4 interactive labs.
+                  Motion, Forces, Gravitation, Work-Energy, and Sound Waves with 4 interactive labs.
                 </p>
               </div>
             </button>
