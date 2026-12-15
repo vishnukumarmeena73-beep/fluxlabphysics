@@ -89,6 +89,30 @@ const SPOTLIGHT_SLIDES: SpotlightSlide[] = [
   },
 ];
 
+/** Builds colinear SVG triangle points for an arrowhead placed along segment (x1,y1)->(x2,y2). */
+function rayArrowPoints(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  t = 0.5,
+  len = 9.5,
+  halfWidth = 4.2,
+): string {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const mag = Math.hypot(dx, dy) || 1;
+  const ux = dx / mag;
+  const uy = dy / mag;
+  const tipX = x1 + dx * t + ux * (len * 0.5);
+  const tipY = y1 + dy * t + uy * (len * 0.5);
+  const baseX = tipX - ux * len;
+  const baseY = tipY - uy * len;
+  const px = -uy * halfWidth;
+  const py = ux * halfWidth;
+  return `${tipX.toFixed(1)},${tipY.toFixed(1)} ${(baseX + px).toFixed(1)},${(baseY + py).toFixed(1)} ${(baseX - px).toFixed(1)},${(baseY - py).toFixed(1)}`;
+}
+
 export const ExploreHub: React.FC<ExploreHubProps> = ({
   theme,
   onNavigateStudy,
@@ -104,6 +128,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
   const [activeStoryId, setActiveStoryId] = useState<StoryId | null>(null);
   const [activeLabId, setActiveLabId] = useState<QuickLabId | null>(null);
   const [activeSpotlightId, setActiveSpotlightId] = useState<SpotlightSlide['id']>('class12-lensmaker');
+  const [opticsMedium, setOpticsMedium] = useState<'air' | 'water'>('air');
   const [studioFilter, setStudioFilter] = useState<StudioGradeFilter>('all');
   const [domainFilter, setDomainFilter] = useState<StudioDomain>('all');
   const [studioViewMode, setStudioViewMode] = useState<'rail' | 'grid'>('rail');
@@ -1464,17 +1489,30 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-5">
             {/* Left Hero Plate: Cycling Interactive Featured Studio Spotlight */}
-            <div className="group lg:col-span-7 relative min-h-[450px] sm:min-h-[410px] rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-[#070B19] flex flex-col justify-between">
+            <div className="group lg:col-span-7 relative min-h-[450px] sm:min-h-[430px] h-full rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-[#070B19] flex flex-col justify-between">
               {/* Full-Bleed Atmospheric Gradient + Subtle Dot Backdrop (No Boxes) */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
               >
                 <div
-                  className="absolute inset-0"
-                  style={{ backgroundImage: activeSpotlight.accentGradient }}
+                  className="absolute inset-0 transition-all duration-500"
+                  style={{
+                    backgroundImage:
+                      activeSpotlight.id === 'class12-lensmaker' && opticsMedium === 'water'
+                        ? 'radial-gradient(circle_at_66%_40%,rgba(14,165,233,0.36),transparent_64%)'
+                        : activeSpotlight.accentGradient,
+                  }}
+                />
+                {/* Aquatic Immersion Tint Overlay when Water (n = 1.33) is selected */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br from-sky-500/10 via-cyan-500/12 to-blue-900/20 transition-opacity duration-500 ${
+                    activeSpotlight.id === 'class12-lensmaker' && opticsMedium === 'water'
+                      ? 'opacity-100'
+                      : 'opacity-0'
+                  }`}
                 />
                 <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="w-full h-full opacity-95">
                   <defs>
@@ -1495,15 +1533,22 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     </pattern>
                     {activeSpotlight.id === 'class12-lensmaker' && (
                       <linearGradient id={`${uid}-sp-fluid`} x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0" />
-                        <stop offset="35%" stopColor="#0ea5e9" stopOpacity="0.09" />
-                        <stop offset="100%" stopColor="#0284c7" stopOpacity="0.14" />
+                        <stop offset="0%" stopColor="#0ea5e9" stopOpacity={opticsMedium === 'water' ? 0.08 : 0} />
+                        <stop offset="35%" stopColor="#0ea5e9" stopOpacity={opticsMedium === 'water' ? 0.16 : 0.06} />
+                        <stop offset="100%" stopColor="#0284c7" stopOpacity={opticsMedium === 'water' ? 0.22 : 0.1} />
                       </linearGradient>
                     )}
                   </defs>
                   <rect width="640" height="400" fill={`url(#${uid}-sp-bg-dots)`} />
                   {activeSpotlight.id === 'class12-lensmaker' && (
-                    <rect x="300" y="0" width="340" height="400" fill={`url(#${uid}-sp-fluid)`} />
+                    <rect
+                      x="180"
+                      y="0"
+                      width="460"
+                      height="400"
+                      fill={`url(#${uid}-sp-fluid)`}
+                      className="transition-all duration-500"
+                    />
                   )}
                 </svg>
               </div>
@@ -1511,27 +1556,227 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               {/* Upper-Canvas Physics Focal Illustration (Responsive Meet Framing Above Scrim on Desktop & Mobile) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-12 sm:top-3 h-[38%] sm:h-[58%] px-3 sm:px-6 transition-transform duration-700 ease-out group-hover:scale-105"
+                className="pointer-events-none absolute inset-x-0 top-16 sm:top-6 h-[37%] sm:h-[54%] px-3 sm:px-6 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               >
                 {activeSpotlight.id === 'class12-lensmaker' && (
                   <svg viewBox="0 0 640 230" preserveAspectRatio="xMidYMid meet" className="w-full h-full opacity-95">
                     <defs>
                       <linearGradient id={`${uid}-sp-lens`} x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.48" />
+                        <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.5" />
                         <stop offset="50%" stopColor="#0284c7" stopOpacity="0.22" />
                         <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.52" />
                       </linearGradient>
+                      <linearGradient id={`${uid}-sp-chamber`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.16" />
+                        <stop offset="100%" stopColor="#0369a1" stopOpacity="0.06" />
+                      </linearGradient>
                     </defs>
-                    <line x1="20" y1="115" x2="620" y2="115" stroke="#475569" strokeWidth="1.5" strokeDasharray="6 6" />
-                    <path d="M 300 37 Q 330 115 300 193 Q 270 115 300 37 Z" fill={`url(#${uid}-sp-lens)`} stroke="#67e8f9" strokeWidth="2.4" />
-                    <line x1="24" y1="67" x2="300" y2="67" stroke="#fbbf24" strokeWidth="2.6" />
-                    <line x1="24" y1="163" x2="300" y2="163" stroke="#fbbf24" strokeWidth="2.6" />
-                    <line x1="300" y1="67" x2="462" y2="124" stroke="#22d3ee" strokeWidth="2.6" />
-                    <line x1="300" y1="163" x2="462" y2="106" stroke="#22d3ee" strokeWidth="2.6" />
-                    <line x1="300" y1="67" x2="554" y2="115" stroke="#fbbf24" strokeWidth="1.8" strokeDasharray="6 5" opacity="0.72" />
-                    <line x1="300" y1="163" x2="554" y2="115" stroke="#fbbf24" strokeWidth="1.8" strokeDasharray="6 5" opacity="0.72" />
-                    <circle cx="436" cy="115" r="7" fill="#22d3ee" stroke="#ffffff" strokeWidth="1.8" />
-                    <circle cx="554" cy="115" r="5.5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5" />
+
+                    {/* Optional Water Immersion Chamber */}
+                    <rect
+                      x="148"
+                      y="24"
+                      width="468"
+                      height="182"
+                      rx="14"
+                      fill={`url(#${uid}-sp-chamber)`}
+                      stroke="#38bdf8"
+                      strokeWidth="1.1"
+                      style={{
+                        opacity: opticsMedium === 'water' ? 0.9 : 0.16,
+                        transition: prefersReducedMotion ? 'none' : 'opacity 450ms ease',
+                      }}
+                    />
+
+                    {/* Dashed Principal Axis */}
+                    <line x1="24" y1="115" x2="616" y2="115" stroke="#64748b" strokeWidth="1.5" strokeDasharray="6 5" />
+
+                    {/* Vertical Dashed Principal Plane through Optical Center O */}
+                    <line x1="200" y1="28" x2="200" y2="202" stroke="#94a3b8" strokeWidth="1.3" strokeDasharray="4 4" opacity="0.72" />
+
+                    {/* Crisp Biconvex Glass Lens with Specular Rim Highlight */}
+                    <path
+                      d="M 200 38 Q 228 115 200 192 Q 172 115 200 38 Z"
+                      fill={`url(#${uid}-sp-lens)`}
+                      stroke="#67e8f9"
+                      strokeWidth="2.2"
+                    />
+                    <path
+                      d="M 195 47 Q 177 115 195 183"
+                      fill="none"
+                      stroke="#e0f2fe"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      opacity="0.75"
+                    />
+
+                    {/* Optical Center Dot & Label O */}
+                    <circle cx="200" cy="115" r="3.4" fill="#e0f2fe" stroke="#0f172a" strokeWidth="1.1" />
+                    <text x="187" y="131" textAnchor="end" fill="#cbd5e1" fontSize="11.5" fontWeight="700">
+                      O
+                    </text>
+
+                    {/* Incoming Parallel Paraxial Rays (Gold #facc15) + Mid-Segment Directional Arrowheads */}
+                    <line x1="34" y1="69" x2="200" y2="69" stroke="#facc15" strokeWidth="2.6" strokeLinecap="round" />
+                    <line x1="34" y1="161" x2="200" y2="161" stroke="#facc15" strokeWidth="2.6" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(34, 69, 200, 69, 0.52, 9.5, 4.3)} fill="#facc15" />
+                    <polygon points={rayArrowPoints(34, 161, 200, 161, 0.52, 9.5, 4.3)} fill="#facc15" />
+
+                    {/* Air Focus Path: Converges cleanly at F_air (f) = (292, 115) */}
+                    <g
+                      style={{
+                        opacity: opticsMedium === 'air' ? 1 : 0.34,
+                        transition: prefersReducedMotion ? 'none' : 'opacity 450ms ease',
+                      }}
+                    >
+                      <line
+                        x1="200"
+                        y1="69"
+                        x2="292"
+                        y2="115"
+                        stroke="#38bdf8"
+                        strokeWidth={opticsMedium === 'air' ? 2.7 : 1.8}
+                        strokeDasharray={opticsMedium === 'air' ? undefined : '5 4'}
+                        strokeLinecap="round"
+                      />
+                      <line
+                        x1="200"
+                        y1="161"
+                        x2="292"
+                        y2="115"
+                        stroke="#38bdf8"
+                        strokeWidth={opticsMedium === 'air' ? 2.7 : 1.8}
+                        strokeDasharray={opticsMedium === 'air' ? undefined : '5 4'}
+                        strokeLinecap="round"
+                      />
+                      <polygon points={rayArrowPoints(200, 69, 292, 115, 0.52, 9, 4.1)} fill="#38bdf8" />
+                      <polygon points={rayArrowPoints(200, 161, 292, 115, 0.52, 9, 4.1)} fill="#38bdf8" />
+                      <circle
+                        cx="292"
+                        cy="115"
+                        r={opticsMedium === 'air' ? 6 : 4.5}
+                        fill="#38bdf8"
+                        stroke="#ffffff"
+                        strokeWidth={opticsMedium === 'air' ? 1.8 : 1.2}
+                      />
+                    </g>
+
+                    {/* Water Focus Reference (Dashed Amber #f59e0b) -> Animated Active Water Rays to F'_water (4f) = (568, 115) */}
+                    <g
+                      style={{
+                        opacity: opticsMedium === 'air' ? 0.72 : 1,
+                        transition: prefersReducedMotion ? 'none' : 'opacity 450ms ease',
+                      }}
+                    >
+                      <line
+                        x1="200"
+                        y1="69"
+                        x2="568"
+                        y2="115"
+                        stroke="#f59e0b"
+                        strokeWidth="1.9"
+                        strokeDasharray="6 5"
+                        strokeLinecap="round"
+                      />
+                      <line
+                        x1="200"
+                        y1="161"
+                        x2="568"
+                        y2="115"
+                        stroke="#f59e0b"
+                        strokeWidth="1.9"
+                        strokeDasharray="6 5"
+                        strokeLinecap="round"
+                      />
+                      <polygon points={rayArrowPoints(200, 69, 568, 115, 0.54, 8.8, 3.9)} fill="#f59e0b" />
+                      <polygon points={rayArrowPoints(200, 161, 568, 115, 0.54, 8.8, 3.9)} fill="#f59e0b" />
+                    </g>
+
+                    {/* Animated Solid Cyan-Amber Active Beam when Water (n = 1.33) Mode is Selected */}
+                    <g
+                      style={{
+                        opacity: opticsMedium === 'water' ? 1 : 0,
+                        transition: prefersReducedMotion ? 'none' : 'opacity 320ms ease',
+                      }}
+                    >
+                      <line
+                        x1="200"
+                        y1="69"
+                        x2="568"
+                        y2="115"
+                        stroke="#38bdf8"
+                        strokeWidth="2.8"
+                        strokeLinecap="round"
+                        strokeDasharray="375"
+                        strokeDashoffset={opticsMedium === 'water' ? 0 : 375}
+                        style={{
+                          transition: prefersReducedMotion ? 'none' : 'stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+                        }}
+                      />
+                      <line
+                        x1="200"
+                        y1="161"
+                        x2="568"
+                        y2="115"
+                        stroke="#38bdf8"
+                        strokeWidth="2.8"
+                        strokeLinecap="round"
+                        strokeDasharray="375"
+                        strokeDashoffset={opticsMedium === 'water' ? 0 : 375}
+                        style={{
+                          transition: prefersReducedMotion ? 'none' : 'stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+                        }}
+                      />
+                      <polygon points={rayArrowPoints(200, 69, 568, 115, 0.54, 9.5, 4.3)} fill="#38bdf8" />
+                      <polygon points={rayArrowPoints(200, 161, 568, 115, 0.54, 9.5, 4.3)} fill="#38bdf8" />
+                    </g>
+
+                    {/* Water Focal Dot */}
+                    <circle
+                      cx="568"
+                      cy="115"
+                      r={opticsMedium === 'water' ? 6.5 : 5}
+                      fill="#f59e0b"
+                      stroke={opticsMedium === 'water' ? '#ffffff' : '#0f172a'}
+                      strokeWidth={opticsMedium === 'water' ? 1.8 : 1.4}
+                      style={{ transition: prefersReducedMotion ? 'none' : 'all 350ms ease' }}
+                    />
+
+                    {/* Crisp Focal Labels (SVG tspan subscripts, zero underscores, positioned clear of rays) */}
+                    <line
+                      x1="292"
+                      y1="122"
+                      x2="292"
+                      y2="152"
+                      stroke="#38bdf8"
+                      strokeWidth="1"
+                      strokeDasharray="2 2"
+                      style={{ opacity: opticsMedium === 'air' ? 0.65 : 0.4, transition: 'opacity 350ms ease' }}
+                    />
+                    <text
+                      x="292"
+                      y="167"
+                      textAnchor="middle"
+                      fill="#38bdf8"
+                      fontSize="12"
+                      fontWeight="700"
+                      style={{ opacity: opticsMedium === 'air' ? 1 : 0.72, transition: 'opacity 350ms ease' }}
+                    >
+                      F<tspan dy="3" fontSize="9.5">air</tspan>
+                      <tspan dy="-3"> (f)</tspan>
+                    </text>
+                    <text
+                      x="558"
+                      y="145"
+                      textAnchor="middle"
+                      fill="#fbbf24"
+                      fontSize="12"
+                      fontWeight="700"
+                      style={{ opacity: opticsMedium === 'water' ? 1 : 0.85, transition: 'opacity 350ms ease' }}
+                    >
+                      F&prime;<tspan dy="3" fontSize="9.5">water</tspan>
+                      <tspan dy="-3"> (4f)</tspan>
+                    </text>
                   </svg>
                 )}
 
@@ -1539,7 +1784,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   <svg viewBox="0 0 640 230" preserveAspectRatio="xMidYMid meet" className="w-full h-full opacity-95">
                     <defs>
                       <clipPath id={`${uid}-sp-ydse-clip`}>
-                        <rect x="176" y="6" width="340" height="218" />
+                        <rect x="176" y="8" width="338" height="190" />
                       </clipPath>
                       <linearGradient id={`${uid}-sp-ydse-vfade`} x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="white" stopOpacity="0" />
@@ -1548,29 +1793,74 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                         <stop offset="100%" stopColor="white" stopOpacity="0" />
                       </linearGradient>
                       <mask id={`${uid}-sp-ydse-mask`}>
-                        <rect x="176" y="6" width="340" height="218" fill={`url(#${uid}-sp-ydse-vfade)`} />
+                        <rect x="176" y="8" width="338" height="190" fill={`url(#${uid}-sp-ydse-vfade)`} />
                       </mask>
                     </defs>
-                    {[72, 104, 136].map((wx) => (
-                      <line key={wx} x1={wx} y1="48" x2={wx} y2="184" stroke="#34d399" strokeWidth="2" opacity="0.45" />
+
+                    {/* Incident Plane Wavefronts + Directional Propagation Arrow */}
+                    {[62, 92, 122].map((wx) => (
+                      <line key={wx} x1={wx} y1="48" x2={wx} y2="178" stroke="#34d399" strokeWidth="2.1" opacity="0.52" />
                     ))}
+                    <line x1="36" y1="113" x2="146" y2="113" stroke="#facc15" strokeWidth="2" opacity="0.9" />
+                    <polygon points={rayArrowPoints(36, 113, 146, 113, 0.78, 9, 4)} fill="#facc15" />
+
+                    {/* Slit Separation Marker (d) */}
+                    <line x1="154" y1="80" x2="154" y2="146" stroke="#bae6fd" strokeWidth="1.5" />
+                    <polygon points={rayArrowPoints(154, 146, 154, 80, 0.92, 6.5, 3.1)} fill="#bae6fd" />
+                    <polygon points={rayArrowPoints(154, 80, 154, 146, 0.92, 6.5, 3.1)} fill="#bae6fd" />
+                    <text x="142" y="102" textAnchor="end" fill="#e0f2fe" fontSize="11.5" fontWeight="700">
+                      d
+                    </text>
+
+                    {/* Interference Wavelets + Ray Path Arrows */}
                     <g clipPath={`url(#${uid}-sp-ydse-clip)`} mask={`url(#${uid}-sp-ydse-mask)`}>
                       {[42, 84, 126, 168, 210, 252, 294].map((r, i) => (
-                        <g key={r} opacity={0.65 - i * 0.06}>
-                          <circle cx="176" cy="82" r={r} fill="none" stroke="#34d399" strokeWidth="1.8" />
-                          <circle cx="176" cy="150" r={r} fill="none" stroke="#22d3ee" strokeWidth="1.8" />
+                        <g key={r} opacity={0.62 - i * 0.06}>
+                          <circle cx="176" cy="80" r={r} fill="none" stroke="#34d399" strokeWidth="1.7" />
+                          <circle cx="176" cy="146" r={r} fill="none" stroke="#22d3ee" strokeWidth="1.7" />
                         </g>
                       ))}
-                      <line x1="176" y1="82" x2="516" y2="80" stroke="#fde047" strokeWidth="2" strokeDasharray="6 5" />
-                      <line x1="176" y1="150" x2="516" y2="80" stroke="#fde047" strokeWidth="2" strokeDasharray="6 5" />
+                      <line x1="176" y1="80" x2="514" y2="78" stroke="#fde047" strokeWidth="2" strokeDasharray="6 5" />
+                      <line x1="176" y1="146" x2="514" y2="78" stroke="#fde047" strokeWidth="2" strokeDasharray="6 5" />
+                      <polygon points={rayArrowPoints(176, 80, 514, 78, 0.56, 8.5, 3.8)} fill="#fde047" />
+                      <polygon points={rayArrowPoints(176, 146, 514, 78, 0.56, 8.5, 3.8)} fill="#fde047" />
                     </g>
-                    <rect x="170" y="18" width="9" height="52" rx="3" fill="#475569" />
-                    <rect x="170" y="90" width="9" height="52" rx="3" fill="#475569" />
-                    <rect x="170" y="160" width="9" height="56" rx="3" fill="#475569" />
-                    {[38, 80, 118, 156, 198].map((fy) => (
-                      <rect key={fy} x="516" y={fy - 10} width="12" height="20" rx="3" fill="#34d399" fillOpacity={fy === 118 ? 0.95 : 0.72} />
+
+                    {/* Double-Slit Screen Wall (S1 & S2) */}
+                    <rect x="170" y="16" width="9" height="54" rx="3" fill="#475569" />
+                    <rect x="170" y="90" width="9" height="46" rx="3" fill="#475569" />
+                    <rect x="170" y="156" width="9" height="42" rx="3" fill="#475569" />
+                    <text x="190" y="75" fill="#6ee7b7" fontSize="10.5" fontWeight="700">
+                      S<tspan dy="2.5" fontSize="8">1</tspan>
+                    </text>
+                    <text x="190" y="160" fill="#67e8f9" fontSize="10.5" fontWeight="700">
+                      S<tspan dy="2.5" fontSize="8">2</tspan>
+                    </text>
+
+                    {/* Fringes & Intensity Distribution Curve */}
+                    {[38, 78, 114, 150, 190].map((fy) => (
+                      <rect key={fy} x="514" y={fy - 10} width="12" height="20" rx="3" fill="#34d399" fillOpacity={fy === 114 ? 0.98 : 0.72} />
                     ))}
-                    <path d="M 544 24 Q 598 38 544 59 Q 602 80 544 100 Q 606 118 544 137 Q 602 156 544 178 Q 598 196 544 212" fill="none" stroke="#6ee7b7" strokeWidth="2.4" />
+                    <path d="M 540 22 Q 590 38 540 58 Q 594 78 540 96 Q 598 114 540 132 Q 594 150 540 170 Q 590 186 540 202" fill="none" stroke="#6ee7b7" strokeWidth="2.3" />
+
+                    {/* Fringe Width Indicator (β) */}
+                    <line x1="598" y1="78" x2="612" y2="78" stroke="#bae6fd" strokeWidth="1.2" opacity="0.85" />
+                    <line x1="598" y1="114" x2="612" y2="114" stroke="#bae6fd" strokeWidth="1.2" opacity="0.85" />
+                    <line x1="607" y1="78" x2="607" y2="114" stroke="#bae6fd" strokeWidth="1.5" />
+                    <polygon points={rayArrowPoints(607, 114, 607, 78, 0.88, 6, 2.8)} fill="#bae6fd" />
+                    <polygon points={rayArrowPoints(607, 78, 607, 114, 0.88, 6, 2.8)} fill="#bae6fd" />
+                    <text x="617" y="100" fill="#6ee7b7" fontSize="12" fontWeight="700">
+                      &beta;
+                    </text>
+
+                    {/* Screen Distance Marker (D) */}
+                    <line x1="176" y1="214" x2="514" y2="214" stroke="#94a3b8" strokeWidth="1.4" />
+                    <polygon points={rayArrowPoints(514, 214, 176, 214, 0.97, 7, 3.2)} fill="#94a3b8" />
+                    <polygon points={rayArrowPoints(176, 214, 514, 214, 0.97, 7, 3.2)} fill="#94a3b8" />
+                    <rect x="334" y="205" width="22" height="16" rx="4" fill="#070B19" />
+                    <text x="345" y="217" textAnchor="middle" fill="#cbd5e1" fontSize="11.5" fontWeight="700">
+                      D
+                    </text>
                   </svg>
                 )}
 
@@ -1578,26 +1868,82 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   <svg viewBox="0 0 640 246" preserveAspectRatio="xMidYMid meet" className="w-full h-full opacity-95">
                     <defs>
                       <linearGradient id={`${uid}-sp-cu`} x1="0" y1="1" x2="0" y2="0">
-                        <stop offset="0%" stopColor="#f59e0b" />
+                        <stop offset="0%" stopColor="#d97706" />
                         <stop offset="50%" stopColor="#fde047" />
                         <stop offset="100%" stopColor="#f59e0b" />
                       </linearGradient>
                     </defs>
-                    <path d="M 450 105 L 210 105 C 70 105, 80 12, 330 12 C 580 12, 590 105, 450 105 Z" fill="none" stroke="#38bdf8" strokeWidth="2.2" opacity="0.6" strokeDasharray="10 12" />
-                    <path d="M 450 105 L 210 105 C 120 105, 130 40, 330 40 C 530 40, 540 105, 450 105 Z" fill="none" stroke="#67e8f9" strokeWidth="2.4" opacity="0.78" />
-                    <path d="M 450 141 L 210 141 C 120 141, 130 206, 330 206 C 530 206, 540 141, 450 141 Z" fill="none" stroke="#67e8f9" strokeWidth="2.4" opacity="0.78" />
-                    <path d="M 450 141 L 210 141 C 70 141, 80 234, 330 234 C 580 234, 590 141, 450 141 Z" fill="none" stroke="#38bdf8" strokeWidth="2.2" opacity="0.6" strokeDasharray="10 12" />
-                    <line x1="60" y1="123" x2="600" y2="123" stroke="#7dd3fc" strokeWidth="2.4" strokeDasharray="10 14" />
+
+                    {/* Closed Magnetic Field Loops (Outside N->S left-to-right, Core S->N right-to-left via Right-Hand Rule) */}
+                    <path d="M 450 105 L 210 105 C 70 105, 80 14, 330 14 C 580 14, 590 105, 450 105 Z" fill="none" stroke="#38bdf8" strokeWidth="2.1" opacity="0.62" strokeDasharray="10 10" />
+                    <path d="M 450 105 L 210 105 C 120 105, 130 42, 330 42 C 530 42, 540 105, 450 105 Z" fill="none" stroke="#67e8f9" strokeWidth="2.3" opacity="0.82" />
+                    <path d="M 450 141 L 210 141 C 120 141, 130 204, 330 204 C 530 204, 540 141, 450 141 Z" fill="none" stroke="#67e8f9" strokeWidth="2.3" opacity="0.82" />
+                    <path d="M 450 141 L 210 141 C 70 141, 80 232, 330 232 C 580 232, 590 141, 450 141 Z" fill="none" stroke="#38bdf8" strokeWidth="2.1" opacity="0.62" strokeDasharray="10 10" />
+
+                    {/* External Field B Directional Arrows (N -> S rightward along outer loops) */}
+                    <polygon points={rayArrowPoints(312, 14, 348, 14, 0.5, 9, 4.1)} fill="#38bdf8" />
+                    <polygon points={rayArrowPoints(312, 42, 348, 42, 0.5, 9, 4.1)} fill="#67e8f9" />
+                    <polygon points={rayArrowPoints(312, 204, 348, 204, 0.5, 9, 4.1)} fill="#67e8f9" />
+                    <polygon points={rayArrowPoints(312, 232, 348, 232, 0.5, 9, 4.1)} fill="#38bdf8" />
+                    <text x="358" y="34" fill="#67e8f9" fontSize="11.5" fontWeight="800">
+                      B
+                    </text>
+
+                    {/* Axial Field Line (S -> N leftward inside core & emerging from N) */}
+                    <line x1="56" y1="123" x2="594" y2="123" stroke="#7dd3fc" strokeWidth="2.3" strokeDasharray="10 10" />
+                    <polygon points={rayArrowPoints(130, 123, 86, 123, 0.5, 9.5, 4.2)} fill="#7dd3fc" />
+                    <polygon points={rayArrowPoints(572, 123, 524, 123, 0.5, 9.5, 4.2)} fill="#7dd3fc" />
+
+                    {/* Back Copper Turns (Subtle depth) */}
                     {[0, 1, 2, 3, 4, 5].map((i) => {
                       const x0 = 212 + i * 39;
                       return (
-                        <path key={i} d={`M ${x0} 162 C ${x0 - 2} 135, ${x0 + 8} 95, ${x0 + 18} 82`} fill="none" stroke={`url(#${uid}-sp-cu)`} strokeWidth="5.2" strokeLinecap="round" />
+                        <path
+                          key={`back-${i}`}
+                          d={`M ${x0 + 18} 82 C ${x0 + 28} 96, ${x0 + 34} 135, ${x0 + 39} 162`}
+                          fill="none"
+                          stroke="#92400e"
+                          strokeWidth="4.2"
+                          strokeLinecap="round"
+                          opacity="0.65"
+                        />
                       );
                     })}
+
+                    {/* Front Copper Turns + Upward Current-Direction Arrows (I) */}
+                    {[0, 1, 2, 3, 4, 5].map((i) => {
+                      const x0 = 212 + i * 39;
+                      return (
+                        <g key={i}>
+                          <path
+                            d={`M ${x0} 162 C ${x0 - 2} 135, ${x0 + 8} 95, ${x0 + 18} 82`}
+                            fill="none"
+                            stroke={`url(#${uid}-sp-cu)`}
+                            strokeWidth="5.2"
+                            strokeLinecap="round"
+                          />
+                          {(i === 1 || i === 3 || i === 5) && (
+                            <polygon
+                              points={rayArrowPoints(x0 - 1, 140, x0 + 9, 102, 0.52, 8.5, 4)}
+                              fill="#fef08a"
+                            />
+                          )}
+                        </g>
+                      );
+                    })}
+                    <text x="275" y="176" fill="#fde047" fontSize="11" fontWeight="700">
+                      I (front &uarr;)
+                    </text>
+
+                    {/* North (N) and South (S) Pole Markers */}
                     <circle cx="192" cy="123" r="15" fill="#e11d48" stroke="#fecdd3" strokeWidth="2" />
-                    <text x="192" y="128" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="800">N</text>
+                    <text x="192" y="128" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="800">
+                      N
+                    </text>
                     <circle cx="466" cy="123" r="15" fill="#0284c7" stroke="#bae6fd" strokeWidth="2" />
-                    <text x="466" y="128" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="800">S</text>
+                    <text x="466" y="128" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="800">
+                      S
+                    </text>
                   </svg>
                 )}
               </div>
@@ -1608,11 +1954,53 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[76%] bg-gradient-to-t from-[#070B14] via-[#070B14]/75 to-transparent"
               />
 
-              {/* Top Frosted Pill */}
-              <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between gap-2">
+              {/* Top Frosted Pill Row + Medium Toggle (for Lens Maker Exhibit) */}
+              <div className="relative z-20 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.14em] uppercase backdrop-blur-md bg-white/10 border border-white/20 text-cyan-200">
                   {activeSpotlight.kicker}
                 </span>
+
+                {activeSpotlight.id === 'class12-lensmaker' && (
+                  <div
+                    role="group"
+                    aria-label="Lens immersion medium toggle"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-0.5 p-0.5 rounded-full backdrop-blur-md bg-slate-900/75 border border-white/15 shadow-sm pointer-events-auto"
+                  >
+                    <button
+                      type="button"
+                      id="spotlight-medium-air-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setOpticsMedium('air');
+                      }}
+                      aria-pressed={opticsMedium === 'air'}
+                      className={`px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold transition-all cursor-pointer ${
+                        opticsMedium === 'air'
+                          ? 'bg-cyan-400 text-slate-950 shadow-2xs'
+                          : 'text-slate-200 hover:text-white hover:bg-white/10'
+                      }`}
+                    >
+                      Air &middot; n = 1.00
+                    </button>
+                    <button
+                      type="button"
+                      id="spotlight-medium-water-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setOpticsMedium('water');
+                      }}
+                      aria-pressed={opticsMedium === 'water'}
+                      className={`px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold transition-all cursor-pointer ${
+                        opticsMedium === 'water'
+                          ? 'bg-sky-300 text-slate-950 shadow-2xs'
+                          : 'text-slate-200 hover:text-white hover:bg-white/10'
+                      }`}
+                    >
+                      Water &middot; n = 1.33
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Bottom Hero Editorial Copy + Primary CTA + Flagship Slide Selector */}
@@ -1664,51 +2052,83 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               </div>
             </div>
 
-            {/* Right Curated Stack: All 3 Existing Visual Physics Stories */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+            {/* Right Curated Stack: All 3 Visual Physics Stories (Equal-Height Alignment) */}
+            <div className="lg:col-span-5 h-full flex flex-col justify-between gap-4">
               {/* Story 1: From Oersted to Electromagnets */}
               <button
                 type="button"
                 onClick={() => setActiveStoryId('oersted')}
-                className="group flex-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg hover:shadow-slate-900/5 hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex items-center gap-4 text-left cursor-pointer"
+                className="group flex-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-amber-300/90 dark:hover:border-amber-700/70 hover:shadow-lg hover:shadow-amber-900/10 hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex items-center gap-4 text-left cursor-pointer"
               >
-                <div className="w-28 h-24 rounded-xl overflow-hidden shrink-0 bg-[#050814] border border-slate-800/40 relative">
-                  <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden="true">
+                <div className="w-[76px] h-[76px] rounded-xl overflow-hidden shrink-0 bg-[#050814] border border-slate-800/50 relative">
+                  <svg viewBox="0 0 152 152" preserveAspectRatio="xMidYMid meet" className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden="true">
                     <defs>
                       <linearGradient id={`${uid}-poster1-bg`} x1="0" y1="0" x2="0.4" y2="1">
                         <stop offset="0%" stopColor="#082f49" />
                         <stop offset="100%" stopColor="#050814" />
                       </linearGradient>
-                      <linearGradient id={`${uid}-poster1-copper`} x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#92400e" />
-                        <stop offset="50%" stopColor="#fbbf24" />
+                      <linearGradient id={`${uid}-poster1-copper`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#f59e0b" />
+                        <stop offset="50%" stopColor="#fde047" />
                         <stop offset="100%" stopColor="#b45309" />
                       </linearGradient>
                     </defs>
-                    <rect width="400" height="340" fill={`url(#${uid}-poster1-bg)`} />
-                    <ellipse cx="200" cy="118" rx="140" ry="52" fill="none" stroke="#38bdf8" strokeWidth="3" strokeDasharray="10 14" />
-                    <ellipse cx="200" cy="118" rx="92" ry="34" fill="none" stroke="#a5b4fc" strokeWidth="2.5" strokeDasharray="8 12" />
-                    <rect x="74" y="110" width="252" height="18" rx="9" fill="#1e293b" stroke="#64748b" />
-                    {[118, 146, 174, 202, 230, 258, 286].map((cxTurn) => (
-                      <ellipse key={cxTurn} cx={cxTurn} cy="119" rx="7" ry="22" fill="none" stroke={`url(#${uid}-poster1-copper)`} strokeWidth="5" />
+                    <rect width="152" height="152" fill={`url(#${uid}-poster1-bg)`} />
+
+                    {/* Dashed External Magnetic Field Loop (N -> S) */}
+                    <path d="M 118 48 C 118 14, 34 14, 34 48" fill="none" stroke="#38bdf8" strokeWidth="1.8" strokeDasharray="4 4" />
+                    <polygon points={rayArrowPoints(64, 22, 92, 22, 0.5, 7, 3.3)} fill="#38bdf8" />
+                    <line x1="16" y1="48" x2="136" y2="48" stroke="#38bdf8" strokeWidth="1.4" strokeDasharray="3 3" opacity="0.6" />
+                    <polygon points={rayArrowPoints(134, 48, 120, 48, 0.5, 6.5, 3)} fill="#38bdf8" />
+                    <polygon points={rayArrowPoints(32, 48, 16, 48, 0.5, 6.5, 3)} fill="#38bdf8" />
+
+                    {/* Soft-Iron Core */}
+                    <rect x="30" y="40" width="92" height="16" rx="5" fill="#1e293b" stroke="#64748b" strokeWidth="1.2" />
+
+                    {/* Copper Solenoid Coils + Upward Current Arrows (↑ on Front Turns -> Left = N) */}
+                    {[46, 59, 72, 85, 98, 111].map((cxTurn, idx) => (
+                      <g key={cxTurn}>
+                        <path d={`M ${cxTurn} 59 C ${cxTurn - 2} 50, ${cxTurn + 2} 41, ${cxTurn + 4} 37`} fill="none" stroke={`url(#${uid}-poster1-copper)`} strokeWidth="3.2" strokeLinecap="round" />
+                        {idx % 2 === 1 && (
+                          <polygon points={rayArrowPoints(cxTurn, 56, cxTurn + 4, 38, 0.55, 5.8, 2.8)} fill="#fef08a" />
+                        )}
+                      </g>
                     ))}
-                    <circle cx="200" cy="224" r="46" fill="#070d1f" stroke="#38bdf8" strokeWidth="2.5" />
-                    <polygon points="200,192 208,224 192,224" fill="#f43f5e" />
-                    <polygon points="200,256 208,224 192,224" fill="#38bdf8" />
+
+                    {/* N & S Pole Labels */}
+                    <text x="20" y="40" textAnchor="middle" fill="#fda4af" fontSize="10" fontWeight="800">
+                      N
+                    </text>
+                    <text x="132" y="40" textAnchor="middle" fill="#7dd3fc" fontSize="10" fontWeight="800">
+                      S
+                    </text>
+
+                    {/* Deflected Compass Below + Curved Deflection Arrow */}
+                    <circle cx="76" cy="108" r="24" fill="#070d1f" stroke="#38bdf8" strokeWidth="1.6" />
+                    <g transform="translate(76 108) rotate(32)">
+                      <polygon points="0,-17 5,0 -5,0" fill="#f43f5e" />
+                      <polygon points="0,17 5,0 -5,0" fill="#38bdf8" />
+                      <circle cx="0" cy="0" r="2.2" fill="#ffffff" />
+                    </g>
+                    <path d="M 96 86 Q 112 96 106 116" fill="none" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(108, 108, 105, 118, 0.7, 6, 2.8)} fill="#fbbf24" />
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border border-cyan-200/70 dark:border-cyan-800/60">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">
                     Class X &bull; Magnetism &bull; 3 Slides
                   </span>
-                  <h3 className="font-editorial font-medium text-lg text-slate-900 dark:text-white leading-snug group-hover:text-indigo-700 dark:group-hover:text-cyan-300 transition-colors">
+                  <h3 className="font-editorial font-medium text-lg text-slate-900 dark:text-white leading-snug group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
                     From Oersted to Electromagnets
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
                     Watch a wire deflection evolve into a tightly wound soft-iron electromagnet.
                   </p>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 dark:text-cyan-400">
-                    Read Story <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                    Read Story{' '}
+                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-[3px]" aria-hidden="true">
+                      →
+                    </span>
                   </span>
                 </div>
               </button>
@@ -1717,38 +2137,71 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveStoryId('sky')}
-                className="group flex-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg hover:shadow-slate-900/5 hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex items-center gap-4 text-left cursor-pointer"
+                className="group flex-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-sky-300/90 dark:hover:border-sky-700/70 hover:shadow-lg hover:shadow-sky-900/10 hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex items-center gap-4 text-left cursor-pointer"
               >
-                <div className="w-28 h-24 rounded-xl overflow-hidden shrink-0 bg-[#050814] border border-slate-800/40 relative">
-                  <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden="true">
+                <div className="w-[76px] h-[76px] rounded-xl overflow-hidden shrink-0 bg-[#050814] border border-slate-800/50 relative">
+                  <svg viewBox="0 0 152 152" preserveAspectRatio="xMidYMid meet" className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden="true">
                     <defs>
                       <linearGradient id={`${uid}-poster2-bg`} x1="0" y1="0" x2="0.2" y2="1">
-                        <stop offset="0%" stopColor="#1e1b4b" />
-                        <stop offset="50%" stopColor="#0369a1" />
-                        <stop offset="100%" stopColor="#b45309" />
+                        <stop offset="0%" stopColor="#0f172a" />
+                        <stop offset="55%" stopColor="#075985" />
+                        <stop offset="100%" stopColor="#7c2d12" />
                       </linearGradient>
+                      <radialGradient id={`${uid}-poster2-sun`} cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#fef08a" />
+                        <stop offset="70%" stopColor="#fde047" />
+                        <stop offset="100%" stopColor="#f59e0b" />
+                      </radialGradient>
                     </defs>
-                    <rect width="400" height="340" fill={`url(#${uid}-poster2-bg)`} />
-                    <circle cx="84" cy="170" r="34" fill="#fde047" />
-                    <line x1="118" y1="170" x2="210" y2="170" stroke="#ffffff" strokeWidth="4.5" strokeDasharray="10 10" />
-                    <circle cx="218" cy="170" r="14" fill="#0f172a" stroke="#38bdf8" strokeWidth="3.5" />
-                    <path d="M 226 154 L 304 68" stroke="#38bdf8" strokeWidth="3.5" strokeDasharray="8 8" />
-                    <path d="M 226 186 L 310 264" stroke="#38bdf8" strokeWidth="3.5" strokeDasharray="8 8" />
-                    <line x1="234" y1="170" x2="380" y2="170" stroke="#fca5a5" strokeWidth="4.5" strokeDasharray="12 12" />
+                    <rect width="152" height="152" fill={`url(#${uid}-poster2-bg)`} />
+
+                    {/* Glowing Yellow Sun on Left */}
+                    <circle cx="22" cy="76" r="18" fill="#fde047" opacity="0.2" />
+                    <circle cx="22" cy="76" r="13" fill={`url(#${uid}-poster2-sun)`} />
+
+                    {/* Incoming Parallel Sunlight Rays + Arrowheads */}
+                    <line x1="36" y1="68" x2="64" y2="68" stroke="#fef9c3" strokeWidth="2.1" strokeLinecap="round" />
+                    <line x1="36" y1="84" x2="64" y2="84" stroke="#fef9c3" strokeWidth="2.1" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(36, 68, 64, 68, 0.56, 6.2, 2.8)} fill="#fef9c3" />
+                    <polygon points={rayArrowPoints(36, 84, 64, 84, 0.56, 6.2, 2.8)} fill="#fef9c3" />
+
+                    {/* Central Air Molecule */}
+                    <circle cx="74" cy="76" r="7.5" fill="#0f172a" stroke="#7dd3fc" strokeWidth="2" />
+
+                    {/* Short Scattered Blue Rays Radiating Up & Down (I ∝ 1/λ⁴) */}
+                    <line x1="74" y1="67" x2="94" y2="28" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(74, 67, 94, 28, 0.78, 6.5, 3)} fill="#38bdf8" />
+                    <line x1="69" y1="67" x2="54" y2="34" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(69, 67, 54, 34, 0.78, 6, 2.8)} fill="#38bdf8" />
+                    <line x1="74" y1="85" x2="94" y2="124" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(74, 85, 94, 124, 0.78, 6.5, 3)} fill="#38bdf8" />
+                    <line x1="69" y1="85" x2="54" y2="118" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(69, 85, 54, 118, 0.78, 6, 2.8)} fill="#38bdf8" />
+
+                    <text x="122" y="24" textAnchor="middle" fill="#bae6fd" fontSize="9.5" fontWeight="700">
+                      I&prop;1/&lambda;<tspan dy="-3" fontSize="7.5">4</tspan>
+                    </text>
+
+                    {/* Longer Transmitted Orange-Red Ray Straight Ahead */}
+                    <line x1="83" y1="76" x2="142" y2="76" stroke="#fb923c" strokeWidth="2.6" strokeLinecap="round" />
+                    <polygon points={rayArrowPoints(83, 76, 142, 76, 0.82, 7.5, 3.5)} fill="#fb923c" />
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60">
                     Class X &bull; Optics &amp; Sky &bull; 3 Slides
                   </span>
-                  <h3 className="font-editorial font-medium text-lg text-slate-900 dark:text-white leading-snug group-hover:text-indigo-700 dark:group-hover:text-cyan-300 transition-colors">
+                  <h3 className="font-editorial font-medium text-lg text-slate-900 dark:text-white leading-snug group-hover:text-sky-700 dark:group-hover:text-sky-300 transition-colors">
                     Why the Sky Burns Blue
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
                     Rayleigh 1/λ⁴ scattering, Tyndall cones &amp; red sunset beacons.
                   </p>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 dark:text-cyan-400">
-                    Read Story <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+                    Read Story{' '}
+                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-[3px]" aria-hidden="true">
+                      →
+                    </span>
                   </span>
                 </div>
               </button>
@@ -1757,37 +2210,70 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveStoryId('telescope')}
-                className="group flex-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg hover:shadow-slate-900/5 hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex items-center gap-4 text-left cursor-pointer"
+                className="group flex-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-300/90 dark:hover:border-indigo-700/70 hover:shadow-lg hover:shadow-indigo-900/10 hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex items-center gap-4 text-left cursor-pointer"
               >
-                <div className="w-28 h-24 rounded-xl overflow-hidden shrink-0 bg-[#050814] border border-slate-800/40 relative">
-                  <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden="true">
+                <div className="w-[76px] h-[76px] rounded-xl overflow-hidden shrink-0 bg-[#050814] border border-slate-800/50 relative">
+                  <svg viewBox="0 0 152 152" preserveAspectRatio="xMidYMid meet" className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden="true">
                     <defs>
                       <linearGradient id={`${uid}-poster3-bg`} x1="0" y1="0" x2="0.3" y2="1">
                         <stop offset="0%" stopColor="#1e1038" />
                         <stop offset="100%" stopColor="#050814" />
                       </linearGradient>
                     </defs>
-                    <rect width="400" height="340" fill={`url(#${uid}-poster3-bg)`} />
-                    <line x1="20" y1="170" x2="380" y2="170" stroke="#64748b" strokeWidth="2" strokeDasharray="6 6" />
-                    <path d="M 102 82 Q 126 170 102 258 Q 78 170 102 82 Z" fill="#38bdf8" fillOpacity="0.28" stroke="#38bdf8" strokeWidth="3.2" />
-                    <path d="M 300 110 Q 316 170 300 230 Q 284 170 300 110 Z" fill="#a78bfa" fillOpacity="0.3" stroke="#a78bfa" strokeWidth="3.2" />
-                    <path d="M 24 106 L 102 122 L 236 206 L 300 206 L 372 134" fill="none" stroke="#fbbf24" strokeWidth="3.2" />
-                    <path d="M 24 156 L 102 170 L 236 206 L 300 170 L 372 96" fill="none" stroke="#c4b5fd" strokeWidth="3.2" />
-                    <circle cx="236" cy="206" r="5" fill="#fda4af" />
+                    <rect width="152" height="152" fill={`url(#${uid}-poster3-bg)`} />
+
+                    {/* Shared Optical Axis & Common Focal Plane Marker (F_o / F_e) */}
+                    <line x1="6" y1="76" x2="148" y2="76" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+                    <line x1="98" y1="62" x2="98" y2="94" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="2 2" />
+                    <text x="98" y="55" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="700">
+                      F<tspan dy="1.8" fontSize="6.5">o</tspan>
+                      <tspan dy="-1.8">/F</tspan>
+                      <tspan dy="1.8" fontSize="6.5">e</tspan>
+                    </text>
+
+                    {/* Large-Aperture Objective (left, f_o) & Smaller-Aperture Eyepiece (right, f_e) */}
+                    <path d="M 30 22 Q 40 76 30 130 Q 20 76 30 22 Z" fill="#38bdf8" fillOpacity="0.28" stroke="#38bdf8" strokeWidth="1.8" />
+                    <path d="M 122 44 Q 129 76 122 108 Q 115 76 122 44 Z" fill="#a78bfa" fillOpacity="0.3" stroke="#a78bfa" strokeWidth="1.8" />
+
+                    {/* 3 Parallel Starlight Rays -> Converge at Focal Plane B'(98,88) -> Emerge Parallel */}
+                    <polyline points="8,41 30,45 98,88 122,103.2 146,91.2" fill="none" stroke="#fbbf24" strokeWidth="1.7" strokeLinejoin="round" />
+                    <polyline points="8,72.1 30,76 98,88 122,92.2 146,80.2" fill="none" stroke="#fde047" strokeWidth="1.7" strokeLinejoin="round" />
+                    <polyline points="8,96.1 30,100 98,88 122,83.8 146,71.8" fill="none" stroke="#c4b5fd" strokeWidth="1.7" strokeLinejoin="round" />
+
+                    {/* Directional Arrowheads on Incoming & Emerging Parallel Beams */}
+                    <polygon points={rayArrowPoints(8, 41, 30, 45, 0.52, 5.2, 2.3)} fill="#fbbf24" />
+                    <polygon points={rayArrowPoints(8, 72.1, 30, 76, 0.52, 5.2, 2.3)} fill="#fde047" />
+                    <polygon points={rayArrowPoints(8, 96.1, 30, 100, 0.52, 5.2, 2.3)} fill="#c4b5fd" />
+                    <polygon points={rayArrowPoints(122, 103.2, 146, 91.2, 0.62, 5.2, 2.3)} fill="#fbbf24" />
+                    <polygon points={rayArrowPoints(122, 92.2, 146, 80.2, 0.62, 5.2, 2.3)} fill="#fde047" />
+                    <polygon points={rayArrowPoints(122, 83.8, 146, 71.8, 0.62, 5.2, 2.3)} fill="#c4b5fd" />
+
+                    {/* Intermediate Inverted Image & Lens Labels */}
+                    <line x1="98" y1="76" x2="98" y2="88" stroke="#fda4af" strokeWidth="1.8" />
+                    <circle cx="98" cy="88" r="2.2" fill="#fda4af" />
+                    <text x="30" y="143" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontWeight="700">
+                      f<tspan dy="2" fontSize="7">o</tspan>
+                    </text>
+                    <text x="122" y="122" textAnchor="middle" fill="#c4b5fd" fontSize="9.5" fontWeight="700">
+                      f<tspan dy="2" fontSize="7">e</tspan>
+                    </text>
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-violet-50 dark:bg-violet-950/60 text-violet-800 dark:text-violet-300 border border-violet-200/70 dark:border-violet-800/60">
                     Class XII &bull; Ray Optics &bull; 3 Slides
                   </span>
-                  <h3 className="font-editorial font-medium text-lg text-slate-900 dark:text-white leading-snug group-hover:text-indigo-700 dark:group-hover:text-cyan-300 transition-colors">
+                  <h3 className="font-editorial font-medium text-lg text-slate-900 dark:text-white leading-snug group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors">
                     Anatomy of a Refracting Telescope
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
                     Trace starlight through large-aperture optics to normal adjustment.
                   </p>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 dark:text-cyan-400">
-                    Read Story <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
+                    Read Story{' '}
+                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-[3px]" aria-hidden="true">
+                      →
+                    </span>
                   </span>
                 </div>
               </button>
