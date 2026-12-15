@@ -1,14 +1,32 @@
 import React, { useEffect, useId, useState } from 'react';
+import {
+  OerstedStep1WireCanvas,
+  OerstedStep2SolenoidCanvas,
+  OerstedStep3ElectromagnetCanvas,
+  TelescopeStep1ObjectiveCanvas,
+  TelescopeStep2AdjustmentCanvas,
+  TelescopeStep3BuilderCanvas,
+} from './VisualStoryInteractivePlates';
 
 export type StoryId = 'oersted' | 'sky' | 'telescope';
+
+interface StoryInteractiveContext {
+  telescopeMode: 'normal' | 'near';
+  setTelescopeMode: (m: 'normal' | 'near') => void;
+  builderF0: number;
+  setBuilderF0: (v: number) => void;
+  builderFe: number;
+  setBuilderFe: (v: number) => void;
+}
 
 interface StorySlide {
   badge: React.ReactNode;
   headline: React.ReactNode;
   summary: React.ReactNode;
   keyTakeaway: React.ReactNode;
-  renderFormula: () => React.ReactNode;
-  renderSvg: (uid: string) => React.ReactNode;
+  isInteractive?: boolean;
+  renderFormula: (ctx?: StoryInteractiveContext) => React.ReactNode;
+  renderSvg: (uid: string, ctx?: StoryInteractiveContext) => React.ReactNode;
 }
 
 export interface PhysicsStory {
@@ -42,7 +60,7 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
         keyTakeaway:
           'Wrap your right thumb along current I; your curled fingers trace concentric magnetic field circles (B).',
         renderFormula: () => (
-          <span className="inline-flex items-center gap-2 font-mono text-sm">
+          <span className="inline-flex items-center gap-2 font-sans text-sm">
             <span className="italic font-serif">B</span>
             <span>∝</span>
             <span className="inline-flex flex-col items-center leading-none align-middle text-[13px]">
@@ -51,75 +69,8 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
             </span>
           </span>
         ),
-        renderSvg: (uid) => (
-          <svg viewBox="0 0 640 300" className="w-full h-full select-none" role="img" aria-label="Oersted experiment straight wire above magnetic compass">
-            <defs>
-              <linearGradient id={`${uid}-wire`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#f59e0b" />
-                <stop offset="50%" stopColor="#fbbf24" />
-                <stop offset="100%" stopColor="#d97706" />
-              </linearGradient>
-              <marker id={`${uid}-arr-cyan`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 1 2 L 8 5 L 1 8 z" fill="#38bdf8" />
-              </marker>
-              <marker id={`${uid}-arr-amber`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 1 2 L 8 5 L 1 8 z" fill="#fbbf24" />
-              </marker>
-            </defs>
-
-            <rect x="0" y="0" width="640" height="300" rx="16" fill="#0B1120" />
-            <g stroke="#1e293b" strokeWidth="1" opacity="0.6">
-              <line x1="0" y1="75" x2="640" y2="75" />
-              <line x1="0" y1="150" x2="640" y2="150" />
-              <line x1="0" y1="225" x2="640" y2="225" />
-              <line x1="160" y1="0" x2="160" y2="300" />
-              <line x1="320" y1="0" x2="320" y2="300" />
-              <line x1="480" y1="0" x2="480" y2="300" />
-            </g>
-
-            {/* Concentric B-field ellipses around wire */}
-            <ellipse cx="320" cy="96" rx="34" ry="70" fill="none" stroke="#38bdf8" strokeWidth="1.6" strokeDasharray="6 6" opacity="0.65" className="flux-anim-flow-slow" />
-            <ellipse cx="320" cy="96" rx="58" ry="102" fill="none" stroke="#38bdf8" strokeWidth="2" markerMid={`url(#${uid}-arr-cyan)`} opacity="0.9" />
-            <path d="M 262 96 A 58 102 0 0 1 320 -6" fill="none" />
-            {/* Directional arrows on outer B loop */}
-            <path d="M 265 72 L 261 95" stroke="#38bdf8" strokeWidth="2.2" markerEnd={`url(#${uid}-arr-cyan)`} />
-            <path d="M 375 120 L 379 97" stroke="#38bdf8" strokeWidth="2.2" markerEnd={`url(#${uid}-arr-cyan)`} />
-
-            {/* Straight conductor */}
-            <rect x="92" y="90" width="456" height="12" rx="6" fill={`url(#${uid}-wire)`} />
-            <line x1="150" y1="96" x2="230" y2="96" stroke="#fffbeb" strokeWidth="2.5" markerEnd={`url(#${uid}-arr-amber)`} />
-            <line x1="410" y1="96" x2="495" y2="96" stroke="#fffbeb" strokeWidth="2.5" markerEnd={`url(#${uid}-arr-amber)`} />
-
-            {/* Compass assembly underneath */}
-            <circle cx="320" cy="212" r="56" fill="#0f172a" stroke="#64748b" strokeWidth="2.5" />
-            <circle cx="320" cy="212" r="46" fill="none" stroke="#334155" strokeWidth="1" strokeDasharray="3 3" />
-            <text x="320" y="177" textAnchor="middle" fill="#94a3b8" fontSize="11" fontWeight="700">N</text>
-            <text x="320" y="255" textAnchor="middle" fill="#94a3b8" fontSize="11" fontWeight="700">S</text>
-
-            {/* Deflected compass needle (32 deg) */}
-            <g transform="translate(320, 212) rotate(32)">
-              <polygon points="0,-38 8,0 0,0" fill="#f43f5e" />
-              <polygon points="0,-38 -8,0 0,0" fill="#e11d48" />
-              <polygon points="0,38 8,0 0,0" fill="#38bdf8" />
-              <polygon points="0,38 -8,0 0,0" fill="#0284c7" />
-              <circle cx="0" cy="0" r="4.5" fill="#f8fafc" />
-            </g>
-
-            {/* Pill labels */}
-            <g transform="translate(104, 48)">
-              <rect x="0" y="0" width="128" height="24" rx="12" fill="#1e293b" stroke="#f59e0b" strokeWidth="1" />
-              <text x="64" y="16" textAnchor="middle" fill="#fde68a" fontSize="11.5" fontWeight="700">Current (I) →</text>
-            </g>
-            <g transform="translate(402, 42)">
-              <rect x="0" y="0" width="166" height="24" rx="12" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
-              <text x="83" y="16" textAnchor="middle" fill="#7dd3fc" fontSize="11.5" fontWeight="700">Circular B-Field Rings</text>
-            </g>
-            <g transform="translate(406, 200)">
-              <rect x="0" y="0" width="174" height="26" rx="13" fill="#1e293b" stroke="#f43f5e" strokeWidth="1" />
-              <text x="87" y="17" textAnchor="middle" fill="#fda4af" fontSize="11.5" fontWeight="700">Needle Deflects East</text>
-            </g>
-          </svg>
-        ),
+        isInteractive: true,
+        renderSvg: (uid) => <OerstedStep1WireCanvas uid={uid} />,
       },
       {
         badge: 'Step 2 of 3 • Coil Superposition',
@@ -129,7 +80,7 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
         keyTakeaway:
           'Outside the long solenoid the fields nearly cancel, while inside field lines stay parallel and dense.',
         renderFormula: () => (
-          <span className="inline-flex items-center gap-1.5 font-mono text-sm">
+          <span className="inline-flex items-center gap-1.5 font-sans text-sm">
             <span className="italic font-serif">B</span>
             <span>=</span>
             <span>
@@ -138,80 +89,8 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
             <span className="italic font-serif">n I</span>
           </span>
         ),
-        renderSvg: (uid) => (
-          <svg viewBox="0 0 640 300" className="w-full h-full select-none" role="img" aria-label="Solenoid magnetic field superposition">
-            <defs>
-              <marker id={`${uid}-arr-sol`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 1 2 L 8 5 L 1 8 z" fill="#38bdf8" />
-              </marker>
-              <linearGradient id={`${uid}-coil`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#fbbf24" />
-                <stop offset="50%" stopColor="#f59e0b" />
-                <stop offset="100%" stopColor="#b45309" />
-              </linearGradient>
-            </defs>
-
-            <rect x="0" y="0" width="640" height="300" rx="16" fill="#0B1120" />
-
-            {/* External returning field loops */}
-            <path d="M 468 130 C 565 130 570 46 320 46 C 70 46 75 130 172 130" fill="none" stroke="#38bdf8" strokeWidth="1.8" opacity="0.7" markerEnd={`url(#${uid}-arr-sol)`} />
-            <path d="M 468 170 C 565 170 570 254 320 254 C 70 254 75 170 172 170" fill="none" stroke="#38bdf8" strokeWidth="1.8" opacity="0.7" markerEnd={`url(#${uid}-arr-sol)`} />
-
-            {/* Uniform internal parallel field lines */}
-            {[128, 150, 172].map((y) => (
-              <line
-                key={y}
-                x1="120"
-                y1={y}
-                x2="520"
-                y2={y}
-                stroke="#38bdf8"
-                strokeWidth="2.4"
-                markerEnd={`url(#${uid}-arr-sol)`}
-              />
-            ))}
-
-            {/* Back arches of solenoid turns */}
-            {[185, 225, 265, 305, 345, 385, 425, 465].map((cx) => (
-              <path
-                key={`b-${cx}`}
-                d={`M ${cx - 14} 102 C ${cx - 14} 84, ${cx + 6} 84, ${cx + 6} 102 L ${cx + 6} 198 C ${cx + 6} 216, ${cx - 14} 216, ${cx - 14} 198`}
-                fill="none"
-                stroke="#92400e"
-                strokeWidth="5"
-                opacity="0.75"
-              />
-            ))}
-
-            {/* Front arches of solenoid turns */}
-            {[185, 225, 265, 305, 345, 385, 425, 465].map((cx) => (
-              <path
-                key={`f-${cx}`}
-                d={`M ${cx - 14} 102 C ${cx - 14} 82, ${cx + 12} 82, ${cx + 12} 102 L ${cx + 12} 198 C ${cx + 12} 218, ${cx - 14} 218, ${cx - 14} 198`}
-                fill="none"
-                stroke={`url(#${uid}-coil)`}
-                strokeWidth="5.5"
-                strokeLinecap="round"
-              />
-            ))}
-
-            {/* Pole Badges */}
-            <g transform="translate(52, 134)">
-              <rect x="0" y="0" width="52" height="32" rx="10" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
-              <text x="26" y="21" textAnchor="middle" fill="#7dd3fc" fontSize="14" fontWeight="800">S</text>
-            </g>
-            <g transform="translate(536, 134)">
-              <rect x="0" y="0" width="52" height="32" rx="10" fill="#1e293b" stroke="#f43f5e" strokeWidth="1.5" />
-              <text x="26" y="21" textAnchor="middle" fill="#fda4af" fontSize="14" fontWeight="800">N</text>
-            </g>
-
-            {/* Caption Pill */}
-            <g transform="translate(185, 16)">
-              <rect x="0" y="0" width="270" height="24" rx="12" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
-              <text x="135" y="16" textAnchor="middle" fill="#bae6fd" fontSize="11.5" fontWeight="700">Uniform Parallel B-Field Inside Core</text>
-            </g>
-          </svg>
-        ),
+        isInteractive: true,
+        renderSvg: (uid) => <OerstedStep2SolenoidCanvas uid={uid} />,
       },
       {
         badge: 'Step 3 of 3 • Practical Electromagnet',
@@ -221,75 +100,18 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
         keyTakeaway:
           'Soft iron magnetizes rapidly when current flows and loses magnetism the instant the switch opens.',
         renderFormula: () => (
-          <span className="inline-flex items-center gap-1.5 font-mono text-sm">
+          <span className="inline-flex items-center gap-1.5 font-sans text-sm">
             <span className="italic font-serif">B</span>
             <span>=</span>
             <span>
               μ<sub className="text-[10px]">r</sub> μ<sub className="text-[10px]">0</sub>
             </span>
             <span className="italic font-serif">n I</span>
-            <span className="text-emerald-400 text-xs font-sans font-semibold ml-1">(μr ≫ 1)</span>
+            <span className="text-emerald-400 text-xs font-sans font-semibold ml-1">(μ<sub className="text-[9px]">r</sub> ≫ 1)</span>
           </span>
         ),
-        renderSvg: (uid) => (
-          <svg viewBox="0 0 640 300" className="w-full h-full select-none" role="img" aria-label="Soft iron core electromagnet">
-            <defs>
-              <linearGradient id={`${uid}-iron`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#475569" />
-                <stop offset="50%" stopColor="#94a3b8" />
-                <stop offset="100%" stopColor="#334155" />
-              </linearGradient>
-              <marker id={`${uid}-arr-em`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 1 2 L 8 5 L 1 8 z" fill="#34d399" />
-              </marker>
-            </defs>
-
-            <rect x="0" y="0" width="640" height="300" rx="16" fill="#0B1120" />
-
-            {/* DC Battery & Switch bottom circuit */}
-            <path d="M 178 190 L 178 248 L 285 248" fill="none" stroke="#94a3b8" strokeWidth="2.5" />
-            <path d="M 355 248 L 462 248 L 462 190" fill="none" stroke="#94a3b8" strokeWidth="2.5" />
-            {/* Battery symbol */}
-            <line x1="296" y1="234" x2="296" y2="262" stroke="#fbbf24" strokeWidth="3.5" />
-            <line x1="308" y1="241" x2="308" y2="255" stroke="#94a3b8" strokeWidth="2.5" />
-            <line x1="320" y1="234" x2="320" y2="262" stroke="#fbbf24" strokeWidth="3.5" />
-            <line x1="332" y1="241" x2="332" y2="255" stroke="#94a3b8" strokeWidth="2.5" />
-            <text x="314" y="278" textAnchor="middle" fill="#cbd5e1" fontSize="11" fontWeight="600">DC Source + Switch</text>
-
-            {/* Soft Iron Cylinder */}
-            <rect x="132" y="108" width="376" height="68" rx="10" fill={`url(#${uid}-iron)`} stroke="#cbd5e1" strokeWidth="1.5" />
-
-            {/* Aligned Magnetic Domains inside Iron */}
-            {[170, 225, 280, 335, 390, 445].map((x) => (
-              <line key={x} x1={x} y1="142" x2={x + 28} y2="142" stroke="#34d399" strokeWidth="2.4" markerEnd={`url(#${uid}-arr-em)`} />
-            ))}
-
-            {/* Copper Windings around soft iron */}
-            {[185, 220, 255, 290, 325, 360, 395, 430, 465].map((cx) => (
-              <path
-                key={cx}
-                d={`M ${cx - 10} 98 L ${cx + 6} 186`}
-                stroke="#f59e0b"
-                strokeWidth="7"
-                strokeLinecap="round"
-              />
-            ))}
-
-            {/* Pill Labels */}
-            <g transform="translate(198, 22)">
-              <rect x="0" y="0" width="244" height="26" rx="13" fill="#0f172a" stroke="#34d399" strokeWidth="1" />
-              <text x="122" y="17" textAnchor="middle" fill="#6ee7b7" fontSize="11.5" fontWeight="700">Aligned Soft Iron Domains</text>
-            </g>
-            <g transform="translate(46, 129)">
-              <rect x="0" y="0" width="68" height="26" rx="8" fill="#1e293b" stroke="#38bdf8" strokeWidth="1" />
-              <text x="34" y="17" textAnchor="middle" fill="#7dd3fc" fontSize="12" fontWeight="800">South</text>
-            </g>
-            <g transform="translate(526, 129)">
-              <rect x="0" y="0" width="68" height="26" rx="8" fill="#1e293b" stroke="#f43f5e" strokeWidth="1" />
-              <text x="34" y="17" textAnchor="middle" fill="#fda4af" fontSize="12" fontWeight="800">North</text>
-            </g>
-          </svg>
-        ),
+        isInteractive: true,
+        renderSvg: (uid) => <OerstedStep3ElectromagnetCanvas uid={uid} />,
       },
     ],
   },
@@ -509,7 +331,7 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
           </>
         ),
         renderFormula: () => (
-          <span className="inline-flex items-center gap-1.5 font-mono text-sm">
+          <span className="inline-flex items-center gap-1.5 font-sans text-sm">
             <span className="italic font-serif">u</span>
             <span>→ ∞</span>
             <span className="text-slate-400 mx-1">⇒</span>
@@ -521,53 +343,8 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
             </span>
           </span>
         ),
-        renderSvg: (uid) => (
-          <svg viewBox="0 0 640 300" className="w-full h-full select-none" role="img" aria-label="Telescope objective lens focusing parallel rays">
-            <defs>
-              <linearGradient id={`${uid}-glass`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#818cf8" stopOpacity="0.22" />
-              </linearGradient>
-            </defs>
-
-            <rect x="0" y="0" width="640" height="300" rx="16" fill="#0B1120" />
-
-            {/* Principal Axis */}
-            <line x1="36" y1="150" x2="604" y2="150" stroke="#475569" strokeWidth="1.5" strokeDasharray="5 4" />
-
-            {/* Objective Lens (wide aperture) */}
-            <path d="M 190 52 Q 218 150 190 248 Q 162 150 190 52 Z" fill={`url(#${uid}-glass)`} stroke="#38bdf8" strokeWidth="2.5" />
-
-            {/* Oblique parallel starlight rays */}
-            <line x1="48" y1="68" x2="190" y2="88" stroke="#fbbf24" strokeWidth="2.2" />
-            <line x1="48" y1="130" x2="190" y2="150" stroke="#fbbf24" strokeWidth="2.2" />
-            <line x1="48" y1="192" x2="190" y2="212" stroke="#fbbf24" strokeWidth="2.2" />
-
-            {/* Refracted converging to focal plane A'B' at x=475, y=190 */}
-            <line x1="190" y1="88" x2="475" y2="190" stroke="#38bdf8" strokeWidth="2.2" />
-            <line x1="190" y1="150" x2="475" y2="190" stroke="#38bdf8" strokeWidth="2.2" />
-            <line x1="190" y1="212" x2="475" y2="190" stroke="#38bdf8" strokeWidth="2.2" />
-
-            {/* Real inverted image at Fo */}
-            <line x1="475" y1="150" x2="475" y2="190" stroke="#f43f5e" strokeWidth="3.5" />
-            <circle cx="475" cy="150" r="4" fill="#f8fafc" />
-            <text x="475" y="138" textAnchor="middle" fill="#cbd5e1" fontSize="12" fontWeight="700">
-              F<tspan dy="3" fontSize="9">o</tspan>
-            </text>
-
-            {/* Labels */}
-            <g transform="translate(106, 20)">
-              <rect x="0" y="0" width="168" height="24" rx="12" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
-              <text x="84" y="16" textAnchor="middle" fill="#7dd3fc" fontSize="11.5" fontWeight="700">
-                Wide Objective (f<tspan dy="2.5" fontSize="9">o</tspan><tspan dy="-2.5">)</tspan>
-              </text>
-            </g>
-            <g transform="translate(384, 212)">
-              <rect x="0" y="0" width="188" height="24" rx="12" fill="#1e293b" stroke="#f43f5e" strokeWidth="1" />
-              <text x="94" y="16" textAnchor="middle" fill="#fda4af" fontSize="11.5" fontWeight="700">Real Inverted Image A′B′</text>
-            </g>
-          </svg>
-        ),
+        isInteractive: true,
+        renderSvg: (uid) => <TelescopeStep1ObjectiveCanvas uid={uid} />,
       },
       {
         badge: 'Step 2 of 3 • Normal Adjustment',
@@ -583,90 +360,58 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
         ),
         keyTakeaway: (
           <>
-            In normal adjustment (final image at ∞), telescope tube length is exact: <i>L</i> = <i>f</i><sub>o</sub> + <i>f</i><sub>e</sub>.
+            In normal adjustment (final image at ∞), telescope tube length is exact: <i>L</i> = <i>f</i><sub>o</sub> + <i>f</i><sub>e</sub>; focusing at Near Point <i>D</i> increases |<i>M</i>|.
           </>
         ),
-        renderFormula: () => (
-          <span className="inline-flex items-center gap-3 font-mono text-sm">
-            <span>
-              <span className="italic font-serif">M</span> ={' '}
-              <span className="inline-flex flex-col items-center leading-none align-middle text-[13px]">
-                <span className="border-b border-current px-1 pb-0.5">
-                  <span className="italic font-serif">f</span>
-                  <sub className="text-[9px]">o</sub>
-                </span>
-                <span className="pt-0.5">
-                  <span className="italic font-serif">f</span>
-                  <sub className="text-[9px]">e</sub>
-                </span>
+        renderFormula: (ctx) => {
+          const isNear = ctx?.telescopeMode === 'near';
+          return isNear ? (
+            <span className="inline-flex items-center gap-2.5 font-sans text-xs sm:text-sm">
+              <span>
+                |<span className="italic font-serif">M</span>| = (<span className="italic font-serif">f</span>
+                <sub className="text-[9px]">o</sub>/<span className="italic font-serif">f</span>
+                <sub className="text-[9px]">e</sub>)(1 + <span className="italic font-serif">f</span>
+                <sub className="text-[9px]">e</sub>/<span className="italic font-serif">D</span>)
+              </span>
+              <span className="text-slate-500">•</span>
+              <span>
+                <span className="italic font-serif">L</span> = <span className="italic font-serif">f</span>
+                <sub className="text-[9px]">o</sub> + <span className="italic font-serif">u</span>
+                <sub className="text-[9px]">e</sub>
               </span>
             </span>
-            <span className="text-slate-500">•</span>
-            <span>
-              <span className="italic font-serif">L</span> ={' '}
-              <span className="italic font-serif">f</span>
-              <sub className="text-[10px]">o</sub> + <span className="italic font-serif">f</span>
-              <sub className="text-[10px]">e</sub>
+          ) : (
+            <span className="inline-flex items-center gap-3 font-sans text-sm">
+              <span>
+                |<span className="italic font-serif">M</span>| ={' '}
+                <span className="inline-flex flex-col items-center leading-none align-middle text-[13px]">
+                  <span className="border-b border-current px-1 pb-0.5">
+                    <span className="italic font-serif">f</span>
+                    <sub className="text-[9px]">o</sub>
+                  </span>
+                  <span className="pt-0.5">
+                    <span className="italic font-serif">f</span>
+                    <sub className="text-[9px]">e</sub>
+                  </span>
+                </span>
+              </span>
+              <span className="text-slate-500">•</span>
+              <span>
+                <span className="italic font-serif">L</span> ={' '}
+                <span className="italic font-serif">f</span>
+                <sub className="text-[10px]">o</sub> + <span className="italic font-serif">f</span>
+                <sub className="text-[10px]">e</sub>
+              </span>
             </span>
-          </span>
-        ),
-        renderSvg: (uid) => (
-          <svg viewBox="0 0 640 300" className="w-full h-full select-none" role="img" aria-label="Refracting telescope normal adjustment ray diagram">
-            <defs>
-              <linearGradient id={`${uid}-lens2`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.25" />
-              </linearGradient>
-            </defs>
-
-            <rect x="0" y="0" width="640" height="300" rx="16" fill="#0B1120" />
-            <line x1="30" y1="150" x2="610" y2="150" stroke="#475569" strokeWidth="1.5" strokeDasharray="5 4" />
-
-            {/* Objective Lens */}
-            <path d="M 118 58 Q 138 150 118 242 Q 98 150 118 58 Z" fill={`url(#${uid}-lens2)`} stroke="#38bdf8" strokeWidth="2.5" />
-            {/* Eyepiece Lens */}
-            <path d="M 488 94 Q 504 150 488 206 Q 472 150 488 94 Z" fill={`url(#${uid}-lens2)`} stroke="#a78bfa" strokeWidth="2.5" />
-
-            {/* Coincident focal plane at x = 385 */}
-            <line x1="385" y1="150" x2="385" y2="188" stroke="#f43f5e" strokeWidth="3" />
-            <circle cx="385" cy="150" r="4" fill="#f8fafc" />
-            <text x="385" y="136" textAnchor="middle" fill="#cbd5e1" fontSize="12" fontWeight="700">
-              F<tspan dy="3" fontSize="9">o</tspan><tspan dy="-3"> ≡ F</tspan><tspan dy="3" fontSize="9">e</tspan>
-            </text>
-
-            {/* Rays from infinity -> Objective -> Intermediate Image -> Eyepiece -> Parallel to infinity */}
-            <line x1="38" y1="74" x2="118" y2="86" stroke="#fbbf24" strokeWidth="2" />
-            <line x1="38" y1="138" x2="118" y2="150" stroke="#fbbf24" strokeWidth="2" />
-            <line x1="118" y1="86" x2="385" y2="188" stroke="#38bdf8" strokeWidth="2" />
-            <line x1="118" y1="150" x2="385" y2="188" stroke="#38bdf8" strokeWidth="2" />
-            <line x1="385" y1="188" x2="488" y2="188" stroke="#a78bfa" strokeWidth="2" />
-            <line x1="385" y1="188" x2="488" y2="150" stroke="#a78bfa" strokeWidth="2" />
-            {/* Parallel emergent rays angled upward/steeply to Eye */}
-            <line x1="488" y1="188" x2="592" y2="128" stroke="#c4b5fd" strokeWidth="2.4" />
-            <line x1="488" y1="150" x2="592" y2="90" stroke="#c4b5fd" strokeWidth="2.4" />
-
-            {/* Tube Length Dimension Bracket */}
-            <line x1="118" y1="264" x2="488" y2="264" stroke="#34d399" strokeWidth="2" />
-            <line x1="118" y1="256" x2="118" y2="272" stroke="#34d399" strokeWidth="2" />
-            <line x1="488" y1="256" x2="488" y2="272" stroke="#34d399" strokeWidth="2" />
-            <text x="303" y="256" textAnchor="middle" fill="#6ee7b7" fontSize="11.5" fontWeight="700">
-              L = f<tspan dy="2.5" fontSize="9">o</tspan><tspan dy="-2.5"> + f</tspan><tspan dy="2.5" fontSize="9">e</tspan>
-            </text>
-
-            {/* Top Pills */}
-            <g transform="translate(52, 20)">
-              <rect x="0" y="0" width="132" height="24" rx="12" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
-              <text x="66" y="16" textAnchor="middle" fill="#7dd3fc" fontSize="11" fontWeight="700">
-                Objective (f<tspan dy="2.5" fontSize="8.5">o</tspan><tspan dy="-2.5">)</tspan>
-              </text>
-            </g>
-            <g transform="translate(422, 20)">
-              <rect x="0" y="0" width="132" height="24" rx="12" fill="#0f172a" stroke="#a78bfa" strokeWidth="1" />
-              <text x="66" y="16" textAnchor="middle" fill="#ddd6fe" fontSize="11" fontWeight="700">
-                Eyepiece (f<tspan dy="2.5" fontSize="8.5">e</tspan><tspan dy="-2.5">)</tspan>
-              </text>
-            </g>
-          </svg>
+          );
+        },
+        isInteractive: true,
+        renderSvg: (uid, ctx) => (
+          <TelescopeStep2AdjustmentCanvas
+            uid={uid}
+            mode={ctx?.telescopeMode ?? 'normal'}
+            onModeChange={(m) => ctx?.setTelescopeMode(m)}
+          />
         ),
       },
       {
@@ -680,46 +425,30 @@ export const PHYSICS_STORIES: PhysicsStory[] = [
           'Unlike a microscope (where both lenses have tiny focal lengths), a high-power telescope pairs a very long-focus, wide objective with a tiny, high-power eyepiece so angular separation β dwarfs α.',
         keyTakeaway:
           'Wide aperture A collects photon area ∝ D² — making faint galaxies crisp and bright without dimming.',
-        renderFormula: () => (
-          <span className="inline-flex items-center gap-2 font-mono text-sm">
-            <span>
-              <span className="italic font-serif">f</span>
-              <sub className="text-[10px]">o</sub> ≫ <span className="italic font-serif">f</span>
-              <sub className="text-[10px]">e</sub>
+        renderFormula: (ctx) => {
+          const f0 = ctx?.builderF0 ?? 100;
+          const fe = ctx?.builderFe ?? 2;
+          const mag = Math.round((f0 / fe) * 10) / 10;
+          return (
+            <span className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm">
+              <span>
+                <span className="italic font-serif">M</span> = {mag}×
+              </span>
+              <span className="text-slate-500">•</span>
+              <span>
+                <span className="italic font-serif">L</span> = {f0 + fe} cm
+              </span>
             </span>
-            <span className="text-slate-500">&amp;</span>
-            <span>
-              <span className="italic font-serif">D</span>
-              <sub className="text-[10px]">o</sub> ≫ <span className="italic font-serif">D</span>
-              <sub className="text-[10px]">e</sub>
-            </span>
-          </span>
-        ),
-        renderSvg: () => (
-          <svg viewBox="0 0 640 300" className="w-full h-full select-none" role="img" aria-label="Comparing incoming star angle alpha vs magnified angle beta">
-            <rect x="0" y="0" width="640" height="300" rx="16" fill="#0B1120" />
-
-            {/* Left card: Distant star angle alpha */}
-            <rect x="44" y="42" width="248" height="216" rx="14" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
-            <text x="168" y="72" textAnchor="middle" fill="#94a3b8" fontSize="12" fontWeight="700">Naked-Eye Angle (α)</text>
-            <line x1="80" y1="168" x2="256" y2="168" stroke="#475569" strokeWidth="1.5" />
-            <line x1="80" y1="150" x2="256" y2="168" stroke="#fbbf24" strokeWidth="2.5" />
-            <path d="M 185 160 A 70 70 0 0 1 185 168" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
-            <text x="162" y="154" fill="#7dd3fc" fontSize="14" fontWeight="700">α = 0.5°</text>
-            <text x="168" y="230" textAnchor="middle" fill="#cbd5e1" fontSize="11">Faint, tiny angular span</text>
-
-            {/* Arrow between cards */}
-            <text x="320" y="156" textAnchor="middle" fill="#a78bfa" fontSize="22" fontWeight="800">→</text>
-
-            {/* Right card: Magnified exit angle beta */}
-            <rect x="348" y="42" width="248" height="216" rx="14" fill="#0f172a" stroke="#8b5cf6" strokeWidth="1.5" />
-            <text x="472" y="72" textAnchor="middle" fill="#ddd6fe" fontSize="12" fontWeight="700">Eyepiece Angle (β = M α)</text>
-            <line x1="384" y1="204" x2="560" y2="204" stroke="#475569" strokeWidth="1.5" />
-            <line x1="384" y1="110" x2="560" y2="204" stroke="#c4b5fd" strokeWidth="3" />
-            <path d="M 466 154 A 95 95 0 0 1 466 204" fill="none" stroke="#34d399" strokeWidth="2.5" />
-            <text x="438" y="176" fill="#6ee7b7" fontSize="14" fontWeight="700">β = 25°</text>
-            <text x="472" y="230" textAnchor="middle" fill="#e2e8f0" fontSize="11">50× magnified &amp; bright!</text>
-          </svg>
+          );
+        },
+        isInteractive: true,
+        renderSvg: (_uid, ctx) => (
+          <TelescopeStep3BuilderCanvas
+            f0={ctx?.builderF0 ?? 100}
+            fe={ctx?.builderFe ?? 2}
+            onChangeF0={(v) => ctx?.setBuilderF0(v)}
+            onChangeFe={(v) => ctx?.setBuilderFe(v)}
+          />
         ),
       },
     ],
@@ -742,13 +471,28 @@ export const VisualStoriesModal: React.FC<VisualStoriesModalProps> = ({
   const uid = useId().replace(/:/g, '');
   const [activeStoryId, setActiveStoryId] = useState<StoryId>('oersted');
   const [slideIndex, setSlideIndex] = useState(0);
+  const [telescopeMode, setTelescopeMode] = useState<'normal' | 'near'>('normal');
+  const [builderF0, setBuilderF0] = useState(100);
+  const [builderFe, setBuilderFe] = useState(2);
 
   useEffect(() => {
     if (isOpen) {
       setActiveStoryId(initialStoryId ?? 'oersted');
       setSlideIndex(0);
+      setTelescopeMode('normal');
+      setBuilderF0(100);
+      setBuilderFe(2);
     }
   }, [isOpen, initialStoryId]);
+
+  const interactiveCtx: StoryInteractiveContext = {
+    telescopeMode,
+    setTelescopeMode,
+    builderF0,
+    setBuilderF0,
+    builderFe,
+    setBuilderFe,
+  };
 
   const story =
     PHYSICS_STORIES.find((s) => s.id === activeStoryId) ?? PHYSICS_STORIES[0];
@@ -853,8 +597,12 @@ export const VisualStoriesModal: React.FC<VisualStoriesModalProps> = ({
         {/* Slide Content */}
         <div key={`${story.id}-${slideIndex}`} className="px-5 sm:px-7 py-5 space-y-5 flux-story-enter">
           {/* Scientific SVG Figure */}
-          <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#0B1120] aspect-[640/300] shadow-inner">
-            {slide.renderSvg(`${uid}-${story.id}-${slideIndex}`)}
+          <div
+            className={`overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#0B1120] shadow-inner ${
+              slide.isInteractive ? '' : 'aspect-[640/300]'
+            }`}
+          >
+            {slide.renderSvg(`${uid}-${story.id}-${slideIndex}`, interactiveCtx)}
           </div>
 
           {/* Copy + Key Equation */}
@@ -872,7 +620,7 @@ export const VisualStoriesModal: React.FC<VisualStoriesModalProps> = ({
                 {slide.keyTakeaway}
               </p>
               <div className="shrink-0 inline-flex items-center px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-950 text-slate-100 border border-slate-700">
-                {slide.renderFormula()}
+                {slide.renderFormula(interactiveCtx)}
               </div>
             </div>
           </div>
