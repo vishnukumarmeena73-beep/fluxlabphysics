@@ -3629,9 +3629,10 @@ function parseAppRoute(pathname: string): ParsedRoute {
 }
 
 const SITE_ORIGIN = 'https://fluxlabphysics.com';
-const DEFAULT_SEO_TITLE = 'FluxLab — Interactive 3D Physics Studio & CBSE / JEE-NEET Compendium';
+const DEFAULT_SEO_TITLE =
+  'FluxLab — CBSE Class IX–XII Physics Notes, Derivations, Graphs & Diagrams';
 const DEFAULT_SEO_DESC =
-  'Explore Physics visually with 360° 3D Magnetism & Optics labs, publication-grade formula & graph sheets, NCERT derivations, and high-yield CBQs for Classes IX–XII.';
+  'Master CBSE Class IX–XII Physics with NCERT chapter notes, step-by-step derivations, Physics Graphs Atlas, What Happens If twists, and Must-Draw Diagrams.';
 
 function updateSeoHeadTags({
   title,
@@ -4188,9 +4189,9 @@ export default function App() {
         window.__exitTop25Mode__();
       }
       updateSeoHeadTags({
-        title: 'CBSE Physics Graphs Atlas (Classes X, XI & XII) — FluxLab',
+        title: 'Physics Graphs Atlas | FluxLab',
         description:
-          '25 high-yield, syllabus-locked CBSE board physics graphs across Classes X, XI & XII with Slope, Area, Intercepts, Examiner Traps, and interactive Self-Test mode.',
+          '25+ syllabus-locked CBSE Physics graphs for Classes X, XI & XII with Slope, Area, Intercepts, Examiner Traps, and interactive Self-Test mode.',
         canonicalPath: '/graphs-atlas',
       });
       window.scrollTo({ top: 0 });
@@ -4221,9 +4222,9 @@ export default function App() {
         window.__exitTop25Mode__();
       }
       updateSeoHeadTags({
-        title: '"What Happens If..." Conceptual Twist Studio (Classes X & XII) — FluxLab',
+        title: 'What Happens If Conceptual Physics | FluxLab',
         description:
-          '64 high-yield CBSE Classes X & XII conceptual perturbation twists with live schematics, ↑/↓ quantity badges, board answers, and Predict-First mode.',
+          '64 high-yield CBSE Classes X & XII Physics conceptual perturbation twists with live schematics, quantity impact badges, board answers, and Predict-First mode.',
         canonicalPath: '/what-if',
       });
       window.scrollTo({ top: 0 });
@@ -4254,7 +4255,7 @@ export default function App() {
         window.__exitTop25Mode__();
       }
       updateSeoHeadTags({
-        title: 'Step-by-Step Must-Draw Diagrams Atlas (Classes X & XII) — FluxLab',
+        title: 'Must-Draw Physics Diagrams | FluxLab',
         description:
           '16 essential CBSE Classes X & XII Physics ray, optics, magnetism & circuit blueprints with interactive 4-step construction order, key formulas, and label-recall mode.',
         canonicalPath: '/diagrams-atlas',
@@ -4301,12 +4302,10 @@ export default function App() {
     saveStudyState(target.classLevel, target.chapterNum);
     const chMeta = SYLLABUS[target.classLevel]?.find((c) => c.num === target.chapterNum);
     const dynamicTitle = chMeta
-      ? target.classLevel === 'IX' || target.classLevel === 'XI'
-        ? `${chMeta.title} (Class ${target.classLevel} Ch ${target.chapterNum}) — FluxLab`
-        : `Class ${target.classLevel} Ch ${target.chapterNum}: ${chMeta.title} | FluxLab`
-      : `FluxLab Study — Class ${target.classLevel} • Chapter ${target.chapterNum}`;
+      ? `Class ${target.classLevel} Physics: ${chMeta.title} Notes | FluxLab`
+      : `Class ${target.classLevel} Physics: Chapter ${target.chapterNum} Notes | FluxLab`;
     const dynamicDesc = chMeta
-      ? `Study Class ${target.classLevel} Physics Chapter ${target.chapterNum} (${chMeta.title}) with visual NCERT notes, step-by-step derivations, formula sheets, and interactive FluxLab simulations.`
+      ? `Study CBSE Class ${target.classLevel} Physics Chapter ${target.chapterNum} (${chMeta.title}): visual NCERT notes, step-by-step derivations, formula sheets, and interactive labs.`
       : DEFAULT_SEO_DESC;
     updateSeoHeadTags({
       title: dynamicTitle,
