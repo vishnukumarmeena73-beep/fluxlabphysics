@@ -1400,3 +1400,59 @@ svg.diag-svg.diag-hide-labels .diag-label-box {
 svg.diag-svg text {
   transition: opacity 200ms ease;
 }
+
+/* ==========================================================================
+   Chapter 9 Ray Optics Interactive Practice Set — Crisp Math & Fractions
+   ========================================================================== */
+.ray-practice .math {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  white-space: nowrap;
+}
+.ray-practice .math-rm {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+  font-style: normal;
+  white-space: nowrap;
+}
+.ray-practice .frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  line-height: 1.08;
+  font-size: 0.92em;
+}
+.ray-practice .frac > span:first-child {
+  border-bottom: 1.25px solid currentColor;
+  padding: 0 0.22em 0.08em;
+}
+.ray-practice .frac > span:last-child {
+  padding: 0.08em 0.22em 0;
+}
+.ray-practice .eq-block {
+  background: #f8fafc;
+  color: #0f172a;
+  border-left: 3px solid #2563eb;
+  padding: 0.6rem 0.9rem;
+  margin: 0.5rem 0;
+  border-radius: 0 0.375rem 0.375rem 0;
+  overflow-x: auto;
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.dark .ray-practice .eq-block {
+  background: #0b1220;
+  color: #e2e8f0;
+  border-left-color: #38bdf8;
+}
+.ray-practice .svg-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  user-select: none;
+}
+.ray-practice .svg-math {
+  font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  user-select: none;
+}

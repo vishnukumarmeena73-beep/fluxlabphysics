@@ -60,6 +60,7 @@ interface ExploreHubProps {
   onOpenGraphsAtlas: () => void;
   onOpenWhatIfStudio: () => void;
   onOpenDiagramsAtlas: () => void;
+  onOpenRayOpticsPractice: () => void;
 }
 
 const SPOTLIGHT_SLIDES: SpotlightSlide[] = [
@@ -121,6 +122,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
   onOpenGraphsAtlas,
   onOpenWhatIfStudio,
   onOpenDiagramsAtlas,
+  onOpenRayOpticsPractice,
 }) => {
   const uid = useId().replace(/:/g, '');
   const railRef = useRef<HTMLDivElement>(null);
@@ -1181,9 +1183,16 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-5">
             {/* 1. Class XII — Board Mastery */}
-            <button
-              type="button"
+            <div
+              role="button"
+              tabIndex={0}
               onClick={() => onNavigateStudy('XII', 1)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onNavigateStudy('XII', 1);
+                }
+              }}
               className="h-full overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] hover:shadow-xl hover:shadow-indigo-900/15 dark:hover:shadow-indigo-950/50 hover:-translate-y-1 hover:border-indigo-300/90 dark:hover:border-indigo-500/60 transition-all duration-300 group text-left flex flex-col cursor-pointer"
             >
               <div className="h-48 relative overflow-hidden w-full bg-gradient-to-br from-[#1e1b4b] via-[#172554] to-[#080c1c]">
@@ -1285,8 +1294,22 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
                   Electrostatics to Semiconductors with 3 Optics &amp; Quantum studios, Top 25 Derivations &amp; formula sheets.
                 </p>
+                <div className="pt-2 mt-auto">
+                  <button
+                    type="button"
+                    id="explore-class12-ray-optics-pill"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenRayOpticsPractice();
+                    }}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50/90 dark:bg-cyan-950/55 text-indigo-700 dark:text-cyan-300 border border-indigo-200/80 dark:border-cyan-800/70 hover:bg-indigo-100 dark:hover:bg-cyan-900/60 transition-colors cursor-pointer"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 dark:bg-cyan-400 shrink-0" aria-hidden="true" />
+                    <span>10 Interactive Numericals &bull; Ch 9</span>
+                  </button>
+                </div>
               </div>
-            </button>
+            </div>
 
             {/* 2. Class XI — Complete Physics (True Kepler's Second Law) */}
             <button
@@ -2472,6 +2495,53 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     </span>
                   </span>
                 </div>
+              </button>
+            </div>
+          </div>
+
+          {/* Interactive Numericals Practice Callout Strip directly beneath Featured Exhibits */}
+          <div
+            id="explore-interactive-practice-strip"
+            aria-label="Interactive Numericals Practice"
+            className="rounded-2xl border border-slate-200/90 dark:border-slate-800 border-l-[3px] border-l-blue-600 dark:border-l-cyan-400 bg-white dark:bg-[#111827] px-5 py-4 sm:px-6 sm:py-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+          >
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 dark:bg-cyan-950/65 text-blue-700 dark:text-cyan-300 border border-blue-200/80 dark:border-cyan-800/70">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-cyan-400 animate-pulse" aria-hidden="true" />
+                  Interactive Numericals Practice
+                </span>
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  Class XII &bull; CBSE Code 042 &bull; NCERT Sign Convention
+                </span>
+              </div>
+              <h3 className="font-editorial font-medium text-xl sm:text-2xl text-slate-900 dark:text-white leading-snug">
+                Chapter 9: Ray Optics &mdash; 10 Live Ray-Tracing Problems
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
+                Solve board numericals alongside live SVG simulators for Lens Maker immersion, liquid-lens combinations, separated lens systems, doublets, prism minimum deviation, and TIR.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="hidden xl:flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700">
+                  Lens Maker
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700">
+                  3-Lens Combos
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700">
+                  Prism &amp; TIR
+                </span>
+              </div>
+              <button
+                type="button"
+                id="explore-practice-ray-optics-btn"
+                onClick={onOpenRayOpticsPractice}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-700 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Practice Now</span>
+                <span aria-hidden="true">→</span>
               </button>
             </div>
           </div>

@@ -62,6 +62,11 @@ const LazyDiagramsAtlasPage = lazy(() =>
     default: m.DiagramsAtlasPage,
   })),
 );
+const LazyRayOpticsPracticePage = lazy(() =>
+  import('./pages/RayOpticsPracticePage').then((m) => ({
+    default: m.RayOpticsPracticePage,
+  })),
+);
 const LazyMirrorRayBenchSim = lazy(() =>
   import('./components/simulations/Class10LightSim').then((m) => ({
     default: m.MirrorRayBenchSim,
@@ -3606,6 +3611,7 @@ type ParsedRoute =
   | { kind: 'graphs-atlas' }
   | { kind: 'what-if' }
   | { kind: 'diagrams-atlas' }
+  | { kind: 'practice'; classSlug: string; chapterSlug: string }
   | { kind: 'bare-study' }
   | { kind: 'study'; classLevel: HubCurriculumClass; chapterNum: number }
   | { kind: 'unknown' };
@@ -3616,6 +3622,14 @@ function parseAppRoute(pathname: string): ParsedRoute {
   if (clean === '/graphs-atlas') return { kind: 'graphs-atlas' };
   if (clean === '/what-if') return { kind: 'what-if' };
   if (clean === '/diagrams-atlas') return { kind: 'diagrams-atlas' };
+  const practiceMatch = clean.match(/^\/practice\/(class-12|class-11|class-10|class-9)\/([^/]+)$/i);
+  if (practiceMatch) {
+    const classSlug = practiceMatch[1].toLowerCase();
+    const chapterSlug = practiceMatch[2].toLowerCase();
+    if (classSlug === 'class-12' && chapterSlug === 'ray-optics') {
+      return { kind: 'practice', classSlug, chapterSlug };
+    }
+  }
   if (clean === '/study') return { kind: 'bare-study' };
   const match = clean.match(/^\/study\/(class-12|class-11|class-10|class-9)(?:\/([^/]+))?$/i);
   if (match) {
@@ -3780,6 +3794,9 @@ export default function App() {
   const isGraphsAtlasRoute = parsedRoute.kind === 'graphs-atlas';
   const isWhatIfRoute = parsedRoute.kind === 'what-if';
   const isDiagramsAtlasRoute = parsedRoute.kind === 'diagrams-atlas';
+  const isPracticeRoute = parsedRoute.kind === 'practice';
+  const practiceClassSlug = parsedRoute.kind === 'practice' ? parsedRoute.classSlug : null;
+  const practiceChapterSlug = parsedRoute.kind === 'practice' ? parsedRoute.chapterSlug : null;
   const isStudyRoute = parsedRoute.kind === 'study' || parsedRoute.kind === 'bare-study';
   const graphsAtlasInitialPlate =
     isGraphsAtlasRoute && location.search
@@ -3793,6 +3810,12 @@ export default function App() {
     isDiagramsAtlasRoute && location.search
       ? new URLSearchParams(location.search).get('plate')
       : null;
+  const practiceInitialQuestion = (() => {
+    if (!isPracticeRoute || !location.search) return null;
+    const rawQ = Number(new URLSearchParams(location.search).get('q'));
+    if (Number.isInteger(rawQ) && rawQ >= 1 && rawQ <= 10) return rawQ;
+    return null;
+  })();
 
   const pendingStudyTargetRef = useRef<{
     classLevel: HubCurriculumClass;
@@ -3821,6 +3844,9 @@ export default function App() {
   const [graphsAtlasSlotEl, setGraphsAtlasSlotEl] = useState<HTMLElement | null>(null);
   const [whatIfSlotEl, setWhatIfSlotEl] = useState<HTMLElement | null>(null);
   const [diagramsAtlasSlotEl, setDiagramsAtlasSlotEl] = useState<HTMLElement | null>(null);
+  const [practiceSlotEl, setPracticeSlotEl] = useState<HTMLElement | null>(null);
+  const [chapterPracticeBannerSlotEl, setChapterPracticeBannerSlotEl] = useState<HTMLElement | null>(null);
+  const [class12PracticeSidebarSlotEl, setClass12PracticeSidebarSlotEl] = useState<HTMLElement | null>(null);
   const [noteFontSizeSlotEl, setNoteFontSizeSlotEl] = useState<HTMLElement | null>(null);
   const [topicJumpStripSlotEl, setTopicJumpStripSlotEl] = useState<HTMLElement | null>(null);
   const [class11SidebarSlotEl, setClass11SidebarSlotEl] = useState<HTMLElement | null>(null);
@@ -4117,6 +4143,7 @@ export default function App() {
     const graphsAtlasSlot = document.getElementById('graphs-atlas-slot');
     const whatIfSlot = document.getElementById('what-if-slot');
     const diagramsAtlasSlot = document.getElementById('diagrams-atlas-slot');
+    const practiceSlot = document.getElementById('practice-slot');
     const portalView = document.getElementById('student-portal-view');
     const progressBar = document.getElementById('reading-progress-bar');
     const sidebarEl = document.getElementById('student-sidebar');
@@ -4139,6 +4166,7 @@ export default function App() {
       graphsAtlasSlot?.classList.add('hidden');
       whatIfSlot?.classList.add('hidden');
       diagramsAtlasSlot?.classList.add('hidden');
+      practiceSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
@@ -4170,6 +4198,7 @@ export default function App() {
       graphsAtlasSlot?.classList.remove('hidden');
       whatIfSlot?.classList.add('hidden');
       diagramsAtlasSlot?.classList.add('hidden');
+      practiceSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
@@ -4203,6 +4232,7 @@ export default function App() {
       graphsAtlasSlot?.classList.add('hidden');
       whatIfSlot?.classList.remove('hidden');
       diagramsAtlasSlot?.classList.add('hidden');
+      practiceSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
@@ -4236,6 +4266,7 @@ export default function App() {
       graphsAtlasSlot?.classList.add('hidden');
       whatIfSlot?.classList.add('hidden');
       diagramsAtlasSlot?.classList.remove('hidden');
+      practiceSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
@@ -4264,11 +4295,46 @@ export default function App() {
       return;
     }
 
+    if (parsedRoute.kind === 'practice') {
+      exploreSlot?.classList.add('hidden');
+      graphsAtlasSlot?.classList.add('hidden');
+      whatIfSlot?.classList.add('hidden');
+      diagramsAtlasSlot?.classList.add('hidden');
+      practiceSlot?.classList.remove('hidden');
+      portalView?.classList.add('hidden');
+      progressBar?.classList.add('hidden');
+      formulaSheetModal?.classList.add('hidden');
+      setFormulaSheetRequest(null);
+      setIsClass11DerivDrawerOpen(false);
+
+      window.__exitFullScreenReader__?.();
+      window.__closeStudySidebarDrawer__?.();
+      if (sidebarEl) {
+        sidebarEl.classList.add('-translate-x-full');
+        sidebarEl.classList.remove('translate-x-0');
+      }
+      sidebarBackdrop?.classList.add('hidden');
+
+      setIsTop25Mode(false);
+      if (typeof window.__exitTop25Mode__ === 'function') {
+        window.__exitTop25Mode__();
+      }
+      updateSeoHeadTags({
+        title: 'Chapter 9: Ray Optics Interactive Practice Set (10 Live Numericals) | FluxLab',
+        description:
+          "Master 10 CBSE Class XII Chapter 9 Ray Optics board numericals with live interactive SVG ray tracing for Lens Maker's Formula, liquid-lens combinations, separated lenses, and prism minimum deviation & TIR.",
+        canonicalPath: `/practice/${parsedRoute.classSlug}/${parsedRoute.chapterSlug}`,
+      });
+      window.scrollTo({ top: 0 });
+      return;
+    }
+
     // Study route: /study/:classSlug/:chapterNum
     exploreSlot?.classList.add('hidden');
     graphsAtlasSlot?.classList.add('hidden');
     whatIfSlot?.classList.add('hidden');
     diagramsAtlasSlot?.classList.add('hidden');
+    practiceSlot?.classList.add('hidden');
     portalView?.classList.remove('hidden');
     progressBar?.classList.remove('hidden');
 
@@ -4452,15 +4518,24 @@ export default function App() {
     setGraphsAtlasSlotEl(document.getElementById('graphs-atlas-slot'));
     setWhatIfSlotEl(document.getElementById('what-if-slot'));
     setDiagramsAtlasSlotEl(document.getElementById('diagrams-atlas-slot'));
+    setPracticeSlotEl(document.getElementById('practice-slot'));
+    setChapterPracticeBannerSlotEl(document.getElementById('chapter-practice-banner-slot'));
     setPublicHeaderNavEl(document.getElementById('public-header-nav'));
     setPwaInstallSlotEl(document.getElementById('pwa-install-slot'));
     setNoteFontSizeSlotEl(document.getElementById('note-font-size-slot'));
     setTopicJumpStripSlotEl(document.getElementById('topic-jump-strip-slot'));
     mountTop25BoardController();
 
+    let c12PracticeSidebarSlot = document.getElementById('class12-practice-sidebar-slot');
     let c11SidebarSlot = document.getElementById('class11-derivations-sidebar-slot');
     const sidebarHost = document.getElementById('student-sidebar');
     const chapterListHost = document.getElementById('chapter-list-container');
+    if (!c12PracticeSidebarSlot && sidebarHost && chapterListHost) {
+      c12PracticeSidebarSlot = document.createElement('div');
+      c12PracticeSidebarSlot.id = 'class12-practice-sidebar-slot';
+      sidebarHost.insertBefore(c12PracticeSidebarSlot, chapterListHost);
+    }
+    setClass12PracticeSidebarSlotEl(c12PracticeSidebarSlot);
     if (!c11SidebarSlot && sidebarHost && chapterListHost) {
       c11SidebarSlot = document.createElement('div');
       c11SidebarSlot.id = 'class11-derivations-sidebar-slot';
@@ -4884,8 +4959,42 @@ export default function App() {
             onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
             onOpenWhatIfStudio={() => navigate('/what-if')}
             onOpenDiagramsAtlas={() => navigate('/diagrams-atlas')}
+            onOpenRayOpticsPractice={() => navigate('/practice/class-12/ray-optics')}
           />,
           exploreHubSlotEl,
+        )}
+
+      {isPracticeRoute &&
+        practiceClassSlug === 'class-12' &&
+        practiceChapterSlug === 'ray-optics' &&
+        practiceSlotEl &&
+        createPortal(
+          <Suspense
+            fallback={
+              <div
+                className="min-h-[60vh] flex items-center justify-center p-8"
+                role="status"
+                aria-label="Loading Ray Optics Interactive Practice Set"
+              >
+                <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm px-6 py-4 flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full border-2 border-blue-600/30 border-t-blue-600 dark:border-cyan-400/30 dark:border-t-cyan-400 animate-spin" />
+                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    Loading Ray Optics Interactive Practice Set…
+                  </span>
+                </div>
+              </div>
+            }
+          >
+            <LazyRayOpticsPracticePage
+              initialQuestionNumber={practiceInitialQuestion}
+              onNavigateExplore={() => navigate('/')}
+              onNavigateStudy={navigateToStudy}
+              onQuestionChange={(qNum) =>
+                navigate(`/practice/class-12/ray-optics?q=${qNum}`, { replace: true })
+              }
+            />
+          </Suspense>,
+          practiceSlotEl,
         )}
 
       {isGraphsAtlasRoute &&
@@ -5011,6 +5120,64 @@ export default function App() {
             <span className="xl:hidden">Proofs</span>
           </button>,
           publicHeaderNavEl
+        )}
+      {isStudyRoute &&
+        isClass12 &&
+        class12PracticeSidebarSlotEl &&
+        createPortal(
+          <div className="px-3 pb-2.5 pt-1 border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 shrink-0">
+            <button
+              type="button"
+              id="class12-ray-optics-sidebar-pill"
+              onClick={() => {
+                window.__closeStudySidebarDrawer__?.();
+                navigate('/practice/class-12/ray-optics');
+              }}
+              className="w-full text-left px-3 py-2 rounded-xl border border-blue-200/90 dark:border-cyan-800/70 bg-white dark:bg-[#090D16] hover:border-blue-300 dark:hover:border-cyan-600 hover:bg-blue-50/70 dark:hover:bg-cyan-950/40 transition-colors flex items-center justify-between gap-2 cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-800 dark:text-cyan-300 truncate">
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-cyan-400 shrink-0" aria-hidden="true" />
+                <span>Ch 9: 10 Interactive Numericals</span>
+              </span>
+              <span className="text-[11px] font-bold text-blue-600 dark:text-cyan-400 shrink-0" aria-hidden="true">
+                →
+              </span>
+            </button>
+          </div>,
+          class12PracticeSidebarSlotEl,
+        )}
+      {isStudyRoute &&
+        isClass12 &&
+        !isTop25Mode &&
+        !isFocusedNote &&
+        Number(portalChapter) === 9 &&
+        chapterPracticeBannerSlotEl &&
+        createPortal(
+          <section
+            id="class12-ch9-practice-banner"
+            aria-label="Interactive Ray Optics Practice Set"
+            className="mb-6 rounded-2xl border border-blue-200 dark:border-cyan-800/80 border-l-4 border-l-blue-600 dark:border-l-cyan-400 bg-gradient-to-r from-blue-50/90 via-white to-indigo-50/70 dark:from-[#0E172A] dark:via-[#111827] dark:to-[#0B1324] px-5 py-4 sm:px-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="min-w-0 space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-cyan-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-cyan-400 animate-pulse" aria-hidden="true" />
+                CBSE Class XII &bull; Interactive Simulation + Numerical Check
+              </span>
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
+                Interactive Ray Optics Practice Set &middot; 10 Live Ray-Tracing Numericals (Lens Maker, Combinations &amp; Prism)
+              </h2>
+            </div>
+            <button
+              type="button"
+              id="ch9-open-interactive-practice-btn"
+              onClick={() => navigate('/practice/class-12/ray-optics')}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Open Interactive Practice</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </section>,
+          chapterPracticeBannerSlotEl,
         )}
       {isStudyRoute &&
         isClass11 &&
@@ -5165,6 +5332,14 @@ export default function App() {
                 plateId
                   ? `/diagrams-atlas?plate=${encodeURIComponent(plateId)}`
                   : '/diagrams-atlas'
+              );
+            }}
+            onSelectRayOpticsPractice={(questionNumber) => {
+              setIsSearchOpen(false);
+              navigate(
+                questionNumber
+                  ? `/practice/class-12/ray-optics?q=${questionNumber}`
+                  : '/practice/class-12/ray-optics'
               );
             }}
           />

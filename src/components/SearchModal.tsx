@@ -12,6 +12,11 @@ import { PhysicsEntry, SyllabusChapter } from '../data/types';
 import { PHYSICS_GRAPHS_ATLAS, PhysicsGraphPlate } from '../data/graphsAtlasData';
 import { WHAT_IF_CARDS, WhatIfCard } from '../data/whatIfData';
 import { DIAGRAMS_ATLAS_PLATES, DiagramPlate } from '../data/diagramsAtlasData';
+import {
+  RAY_OPTICS_HUB_SEARCH_META,
+  RAY_OPTICS_QUESTIONS,
+  RayOpticsQuestion,
+} from '../data/rayOpticsPracticeData';
 import { renderMathInText } from '../App';
 
 interface SearchModalProps {
@@ -23,6 +28,7 @@ interface SearchModalProps {
   onSelectGraphsAtlas?: (plateId?: string) => void;
   onSelectWhatIfStudio?: (cardId?: string) => void;
   onSelectDiagramsAtlas?: (plateId?: string) => void;
+  onSelectRayOpticsPractice?: (questionNumber?: number) => void;
 }
 
 type UnifiedSearchItem =
@@ -32,6 +38,8 @@ type UnifiedSearchItem =
   | { kind: 'what-if-card'; card: WhatIfCard }
   | { kind: 'diagrams-atlas-home' }
   | { kind: 'diagram-plate'; plate: DiagramPlate }
+  | { kind: 'practice-home' }
+  | { kind: 'practice-question'; question: RayOpticsQuestion }
   | { kind: 'entry'; entry: PhysicsEntry };
 
 export const SearchModal: React.FC<SearchModalProps> = ({
@@ -43,6 +51,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   onSelectGraphsAtlas,
   onSelectWhatIfStudio,
   onSelectDiagramsAtlas,
+  onSelectRayOpticsPractice,
 }) => {
   const [query, setQuery] = useState('');
   const [scope, setScope] = useState<'current' | 'all'>('all');
@@ -191,6 +200,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       }
       if (onSelectDiagramsAtlas) {
         defaults.push({ kind: 'diagrams-atlas-home' });
+      }
+      if (onSelectRayOpticsPractice) {
+        defaults.push({ kind: 'practice-home' });
       }
       for (const entry of pool.slice(0, 8)) {
         defaults.push({ kind: 'entry', entry });
@@ -368,6 +380,62 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       }
     }
 
+    if (onSelectRayOpticsPractice) {
+      const stripHtml = (v: string) =>
+        v
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/&nbsp;|&amp;|&lt;|&gt;/g, ' ')
+          .replace(/\s+/g, ' ')
+          .toLowerCase();
+
+      if (scope !== 'current' || activeClassClean === 'XII') {
+        const practiceHubHaystack = `${RAY_OPTICS_HUB_SEARCH_META.title} ${RAY_OPTICS_HUB_SEARCH_META.subtitle} ${RAY_OPTICS_HUB_SEARCH_META.keywords.join(' ')}`.toLowerCase();
+        const terms = trimmed.split(/\s+/).filter(Boolean);
+        if (
+          practiceHubHaystack.includes(trimmed) ||
+          (terms.length > 1 && terms.every((t) => practiceHubHaystack.includes(t)))
+        ) {
+          scored.push({
+            item: { kind: 'practice-home' },
+            score:
+              trimmed.includes('practice') ||
+              trimmed.includes('ray optics') ||
+              trimmed.includes('numerical')
+                ? 116
+                : 46,
+          });
+        }
+
+        for (const qItem of RAY_OPTICS_QUESTIONS) {
+          const qTitle = qItem.title.toLowerCase();
+          const qShort = qItem.shortTab.toLowerCase();
+          const qTopic = qItem.topic.toLowerCase();
+          const qKeys = qItem.keywords.join(' ').toLowerCase();
+          const qBody = stripHtml(qItem.bodyHtml);
+          let pScore = 0;
+
+          if (qTitle === trimmed || qKeys.includes(trimmed)) pScore += 92;
+          else if (qTitle.includes(trimmed) || qShort.includes(trimmed)) pScore += 74;
+          else if (qTopic.includes(trimmed)) pScore += 52;
+          else if (qBody.includes(trimmed)) pScore += 36;
+
+          if (terms.length > 1) {
+            const combined = `${qTitle} ${qShort} ${qTopic} ${qKeys} ${qBody} ray optics practice`;
+            if (terms.every((t) => combined.includes(t))) {
+              pScore += 62;
+            }
+          }
+
+          if (pScore > 0) {
+            scored.push({
+              item: { kind: 'practice-question', question: qItem },
+              score: pScore,
+            });
+          }
+        }
+      }
+    }
+
     for (const entry of pool) {
       const chTitle =
         chapterTitleMap.get(`${entry.classLevel}-${entry.chapterNum}`) ||
@@ -412,7 +480,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 12).map((m) => m.item);
-  }, [query, scope, currentClass, chapterTitleMap, cacheVersion, onSelectGraphsAtlas, onSelectWhatIfStudio, onSelectDiagramsAtlas]);
+  }, [query, scope, currentClass, chapterTitleMap, cacheVersion, onSelectGraphsAtlas, onSelectWhatIfStudio, onSelectDiagramsAtlas, onSelectRayOpticsPractice]);
 
   // Keep selectedIndex in bounds
   useEffect(() => {
@@ -456,6 +524,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     }
     if (item.kind === 'diagram-plate') {
       onSelectDiagramsAtlas?.(item.plate.id);
+      return;
+    }
+    if (item.kind === 'practice-home') {
+      onSelectRayOpticsPractice?.();
+      return;
+    }
+    if (item.kind === 'practice-question') {
+      onSelectRayOpticsPractice?.(item.question.questionNumber);
       return;
     }
     const { entry } = item;
@@ -817,6 +893,80 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       </div>
                       <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
                         {plate.title}
+                      </h4>
+                    </div>
+                    <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </div>
+                );
+              }
+
+              if (item.kind === 'practice-home') {
+                return (
+                  <div
+                    key="ray-optics-practice-home"
+                    data-search-idx={idx}
+                    onClick={() => handleSelect(item)}
+                    onMouseEnter={() => setSelectedIndex(idx)}
+                    className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
+                      isSelected
+                        ? 'bg-blue-50/90 dark:bg-cyan-950/40 border border-blue-200 dark:border-cyan-800/70'
+                        : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 dark:bg-cyan-950/70 text-blue-800 dark:text-cyan-300 border border-blue-200/80 dark:border-cyan-800/60">
+                          Practice
+                        </span>
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                          Class XII &bull; Ch 9: Ray Optics &bull; {RAY_OPTICS_QUESTIONS.length} Live Simulators
+                        </span>
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                        {RAY_OPTICS_HUB_SEARCH_META.title}
+                      </h4>
+                    </div>
+                    <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </div>
+                );
+              }
+
+              if (item.kind === 'practice-question') {
+                const { question } = item;
+                return (
+                  <div
+                    key={`practice-q-${question.questionNumber}`}
+                    data-search-idx={idx}
+                    onClick={() => handleSelect(item)}
+                    onMouseEnter={() => setSelectedIndex(idx)}
+                    className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
+                      isSelected
+                        ? 'bg-blue-50/85 dark:bg-cyan-950/40 border border-blue-200 dark:border-cyan-800/70'
+                        : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 dark:bg-cyan-950/70 text-blue-800 dark:text-cyan-300 border border-blue-200/80 dark:border-cyan-800/60">
+                          Practice
+                        </span>
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                          Class XII
+                        </span>
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                          {question.shortTab} &bull; {question.topic}
+                        </span>
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                        {question.title}
                       </h4>
                     </div>
                     <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
