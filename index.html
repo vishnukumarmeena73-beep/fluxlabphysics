@@ -3383,7 +3383,14 @@
           if (db && Array.isArray(db.entries)) {
             const deletedSet = new Set(db.deletedDefaultIds || []);
             const dbMap = new Map(db.entries.map((e, i) => [e.id, i]));
+            const bundleRank = new Map();
+            const affectedChapterKeys = new Set();
             let mutated = false;
+            bundle.entries.forEach((entry, bIdx) => {
+              if (!entry || !entry.id) return;
+              bundleRank.set(entry.id, bIdx);
+              affectedChapterKeys.add(`${entry.classLevel}::${Number(entry.chapterNum)}`);
+            });
             for (const entry of bundle.entries) {
               if (!entry || !entry.id || deletedSet.has(entry.id)) continue;
               if (!dbMap.has(entry.id)) {
@@ -3394,6 +3401,32 @@
                 if (!db.entries[idx].updatedAt && db.entries[idx].content !== entry.content) {
                   db.entries[idx] = JSON.parse(JSON.stringify(entry));
                   mutated = true;
+                }
+              }
+            }
+            for (const chKey of affectedChapterKeys) {
+              const slotIndices = [];
+              const slice = [];
+              for (let i = 0; i < db.entries.length; i++) {
+                const e = db.entries[i];
+                if (e && `${e.classLevel}::${Number(e.chapterNum)}` === chKey) {
+                  slotIndices.push(i);
+                  slice.push(e);
+                }
+              }
+              if (slice.length > 1) {
+                const sortedSlice = slice
+                  .slice()
+                  .sort(
+                    (a, b) =>
+                      (bundleRank.has(a.id) ? bundleRank.get(a.id) : Infinity) -
+                      (bundleRank.has(b.id) ? bundleRank.get(b.id) : Infinity)
+                  );
+                for (let k = 0; k < slotIndices.length; k++) {
+                  if (db.entries[slotIndices[k]].id !== sortedSlice[k].id) {
+                    db.entries[slotIndices[k]] = sortedSlice[k];
+                    mutated = true;
+                  }
                 }
               }
             }

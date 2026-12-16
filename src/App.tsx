@@ -3610,12 +3610,14 @@ const CLASS11_DERIV_ANCHOR_ALIASES: Record<string, DerivAnchorAliasTarget> = {
   'deriv-ch9-pascals-law': { boxId: 'deriv-pascals-law' },
   'deriv-ch9-depth-pressure': { boxId: 'deriv-pressure-depth' },
   'deriv-ch9-hydraulic-lift': { boxId: 'deriv-hydraulic-lift' },
-  'deriv-ch9-equation-of-continuity': { entryId: 'xi-9-not-1' },
-  'deriv-ch9-bernoullis-theorem': { entryId: 'xi-9-not-1' },
-  'deriv-ch9-bernoulli': { entryId: 'xi-9-not-1' },
-  'deriv-ch9-torricellis-law': { entryId: 'xi-9-not-1' },
-  'deriv-ch9-torricelli': { entryId: 'xi-9-not-1' },
-  'deriv-ch9-terminal-velocity': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-equation-of-continuity': { boxId: 'deriv-equation-of-continuity' },
+  'deriv-ch9-continuity': { boxId: 'deriv-equation-of-continuity' },
+  'deriv-ch9-bernoullis-theorem': { boxId: 'deriv-bernoullis-principle' },
+  'deriv-ch9-bernoulli': { boxId: 'deriv-bernoullis-principle' },
+  'deriv-ch9-torricellis-law': { boxId: 'deriv-torricelli-law' },
+  'deriv-ch9-torricelli': { boxId: 'deriv-torricelli-law' },
+  'deriv-ch9-terminal-velocity': { boxId: 'deriv-terminal-velocity' },
+  'deriv-ch9-stokes-law': { boxId: 'deriv-terminal-velocity' },
   'deriv-ch9-excess-pressure': { entryId: 'xi-9-not-1' },
   'deriv-ch9-capillary-rise': { entryId: 'xi-9-not-1' },
   'deriv-ch9-surface-tension-energy': { entryId: 'xi-9-not-1' },
@@ -5518,18 +5520,19 @@ export default function App() {
               <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500 mr-1">
                 NCERT Ch 9 Split:
               </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70 font-semibold">
+                <span aria-hidden="true">✓</span>
+                Part 1 (9.1–9.2.4): Statics &amp; Pressure
+              </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-sky-950/60 text-blue-800 dark:text-sky-200 border border-blue-200 dark:border-sky-700/70 font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-sky-400" aria-hidden="true" />
-                Part 1 of 3: Fluid Statics &amp; Pressure (9.1–9.2.4)
+                Part 2 (9.3–9.5.1): Streamline, Bernoulli &amp; Viscosity
                 <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-blue-600 dark:bg-sky-400 text-white dark:text-slate-950">
-                  Active
+                  ✓ Loaded
                 </span>
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100/80 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 font-medium">
-                Part 2 of 3: Streamline Flow, Bernoulli &amp; Viscosity (9.3–9.5)
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100/80 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 font-medium">
-                Part 3 of 3: Surface Tension &amp; Capillarity (9.6)
+                Part 3 (9.6): Surface Tension &amp; Capillarity
               </span>
             </div>
           </div>,

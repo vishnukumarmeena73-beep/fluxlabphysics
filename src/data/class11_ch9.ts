@@ -1,4 +1,9 @@
 import { CLASS11_CH9_PART1_NOTES } from './class11_ch9_part1';
+import {
+  CLASS11_CH9_PART2_EXAMPLES_HTML,
+  CLASS11_CH9_PART2_NOTES,
+  CLASS11_CH9_PART2_SELFCHECK_HTML,
+} from './class11_ch9_part2';
 import type { PhysicsEntry, PrebuiltDiagram } from './types';
 
 export const CLASS11_CH9_DRIVE_LINK =
@@ -221,8 +226,25 @@ export const CLASS11_CH9_DIAGRAMS: Record<string, PrebuiltDiagram> = {
   },
 };
 
+const CLASS11_CH9_PART1_SECTIONS = CLASS11_CH9_PART1_NOTES.slice(0, 6);
+const CLASS11_CH9_PART1_PRACTICE = CLASS11_CH9_PART1_NOTES[6];
+
+const CLASS11_CH9_COMBINED_PRACTICE: PhysicsEntry = {
+  ...CLASS11_CH9_PART1_PRACTICE,
+  title: 'Practice: NCERT Worked Examples & CBSE Self-Check Corner',
+  sourceBadge: 'NCERT §9.1–9.5.1 · Practice',
+  pyqTag: '6 Worked Examples & 6 Self-Checks',
+  content:
+    CLASS11_CH9_PART1_PRACTICE.content.replace(
+      '<h3>CBSE Self-Check Corner</h3>',
+      `${CLASS11_CH9_PART2_EXAMPLES_HTML}\n\n<h3>CBSE Self-Check Corner</h3>`,
+    ) + `\n\n${CLASS11_CH9_PART2_SELFCHECK_HTML}`,
+};
+
 export const CLASS11_CH9_ENTRIES: PhysicsEntry[] = [
-  ...CLASS11_CH9_PART1_NOTES,
+  ...CLASS11_CH9_PART1_SECTIONS,
+  ...CLASS11_CH9_PART2_NOTES,
+  CLASS11_CH9_COMBINED_PRACTICE,
 
   /* ==========================================================================
      2. WORKED NCERT EXAMPLES & EXERCISES (6 Step-by-Step Solved Problems)
