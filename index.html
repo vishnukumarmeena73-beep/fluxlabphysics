@@ -544,7 +544,7 @@
 
     <!-- MAIN CONTENT READER (Full-Width Viewport Shell) -->
     <main id="student-main-reader" class="w-full py-6 sm:py-8 transition-all">
-      <div class="max-w-6xl mx-auto px-4 md:px-8">
+      <div id="hero-reader-wrapper" class="max-w-6xl mx-auto px-4 md:px-8">
         <!-- Top Chapter Hero Header -->
         <section id="chapter-hero-section" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 mb-6 shadow-xs relative overflow-hidden transition-colors">
           <!-- Dynamic Topic Accent Gradient Bar -->
@@ -604,7 +604,7 @@
 
       <!-- Sticky Frosted-Glass Filter Bar (Full Viewport Width, Aligned Inner Container) -->
       <nav id="sticky-filter-bar" class="sticky top-16 z-20 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 mb-6 transition-colors shadow-2xs">
-        <div class="max-w-6xl mx-auto px-4 md:px-8 py-2.5">
+        <div id="sticky-filter-inner" class="max-w-6xl mx-auto px-4 md:px-8 py-2.5">
           <div class="flex items-center justify-between gap-2.5 sm:gap-3">
             <div class="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar tabular-nums" id="category-tabs-container">
               <button type="button" data-cat="derivations" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-xs whitespace-nowrap shrink-0 dark:bg-white dark:text-slate-900 dark:border-white">
@@ -633,39 +633,49 @@
         </div>
       </nav>
 
-      <div class="max-w-6xl mx-auto px-4 md:px-8">
+      <div id="student-reader-container" class="max-w-6xl mx-auto px-4 md:px-8">
         <!-- Chapter-Specific Interactive Practice Banner (mounted conditionally on active chapters) -->
         <div id="chapter-practice-banner-slot"></div>
 
-        <!-- Compact Jump-to-Topic Strip (Class IX, X & XI Chapter Notes) -->
+        <!-- Class XI Chapter Multi-Part Progress Banner Slot -->
+        <div id="class11-chapter-banner-slot"></div>
+
+        <!-- Compact Jump-to-Topic Strip (Class IX, X) / Mobile Class XI Outline Bar -->
         <div id="topic-jump-strip-slot"></div>
 
-        <!-- Student Content Cards Feed (Strictly Protected) -->
-        <div id="student-cards-feed" class="space-y-8 student-protected">
-          <!-- Cards injected dynamically -->
+        <div id="student-reader-layout-grid">
+          <!-- Sticky Desktop NCERT Outline Sidebar (Class XI only) -->
+          <aside id="class11-outline-sidebar-slot" aria-label="NCERT Chapter Outline" class="hidden"></aside>
+
+          <div id="student-reader-main-col" class="min-w-0">
+            <!-- Student Content Cards Feed (Strictly Protected) -->
+            <div id="student-cards-feed" class="space-y-8 student-protected">
+              <!-- Cards injected dynamically -->
+            </div>
+
+            <!-- Bottom Chapter Navigation (Previous / Next Chapter) -->
+            <nav id="bottom-chapter-nav" aria-label="Chapter Navigation" class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="prev-chapter-btn" type="button" class="group text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-sky-700 hover:shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer">
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">&larr; Previous Chapter</span>
+                  <span id="prev-chapter-title" class="block text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 truncate"></span>
+                </div>
+              </button>
+              <button id="next-chapter-btn" type="button" class="group text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-sky-700 hover:shadow-sm transition-all flex items-center justify-end gap-3 cursor-pointer sm:col-start-2">
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Next Chapter &rarr;</span>
+                  <span id="next-chapter-title" class="block text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 truncate"></span>
+                </div>
+              </button>
+            </nav>
+
+            <!-- Subtle bottom notice -->
+            <footer class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 dark:text-slate-500">
+              <span>FluxLab &mdash; Read-Only Study Edition</span>
+              <span>Use the Google Drive button above for downloadable printable handouts.</span>
+            </footer>
+          </div>
         </div>
-
-        <!-- Bottom Chapter Navigation (Previous / Next Chapter) -->
-        <nav id="bottom-chapter-nav" aria-label="Chapter Navigation" class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button id="prev-chapter-btn" type="button" class="group text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-sky-700 hover:shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer">
-            <div class="min-w-0">
-              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">&larr; Previous Chapter</span>
-              <span id="prev-chapter-title" class="block text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 truncate"></span>
-            </div>
-          </button>
-          <button id="next-chapter-btn" type="button" class="group text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-sky-700 hover:shadow-sm transition-all flex items-center justify-end gap-3 cursor-pointer sm:col-start-2">
-            <div class="min-w-0">
-              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Next Chapter &rarr;</span>
-              <span id="next-chapter-title" class="block text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 truncate"></span>
-            </div>
-          </button>
-        </nav>
-
-        <!-- Subtle bottom notice -->
-        <footer class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 dark:text-slate-500">
-          <span>FluxLab &mdash; Read-Only Study Edition</span>
-          <span>Use the Google Drive button above for downloadable printable handouts.</span>
-        </footer>
       </div>
     </main>
   </div>
@@ -1984,6 +1994,31 @@
       }
       window.__getActiveNoteTopics__ = getActiveNoteTopics;
 
+      window.__getClass11OutlineSections__ = function () {
+        if (state.activeClass !== 'XI' && state.activeClass !== 'Class XI') {
+          return [];
+        }
+        if (state.focusedEntryId) {
+          return [];
+        }
+        return getChapterEntries(state.activeClass, state.activeChapter)
+          .filter((e) => e.category === 'derivations' || e.category === 'Core Derivations')
+          .map((e) => ({ id: e.id, title: e.title }));
+      };
+
+      window.__selectClass11OutlineSection__ = function (entryId) {
+        if (state.activeCategory !== 'derivations') {
+          state.activeCategory = 'derivations';
+          renderStudentPortal();
+        }
+        requestAnimationFrame(() => {
+          const targetCard = document.querySelector(`article[data-entry-id="${CSS.escape(entryId)}"]`);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      };
+
       let isRenderingPortal = false;
       function renderStudentPortal() {
         if (isRenderingPortal) return;
@@ -2218,6 +2253,42 @@
             : 'header-cat-link hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0';
         });
 
+        const heroReaderWrap = document.getElementById('hero-reader-wrapper');
+        const stickyFilterInner = document.getElementById('sticky-filter-inner');
+        const readerContainer = document.getElementById('student-reader-container');
+        const readerGrid = document.getElementById('student-reader-layout-grid');
+        const outlineSidebarSlot = document.getElementById('class11-outline-sidebar-slot');
+        const readerMainCol = document.getElementById('student-reader-main-col');
+        const useClass11OutlineLayout = isClass11 && !state.focusedEntryId;
+
+        if (heroReaderWrap) {
+          heroReaderWrap.className = `${useClass11OutlineLayout ? 'max-w-7xl' : 'max-w-6xl'} mx-auto px-4 md:px-8`;
+        }
+        if (stickyFilterInner) {
+          stickyFilterInner.className = `${useClass11OutlineLayout ? 'max-w-7xl' : 'max-w-6xl'} mx-auto px-4 md:px-8 py-2.5`;
+        }
+        if (readerContainer) {
+          readerContainer.className = `${useClass11OutlineLayout ? 'max-w-7xl' : 'max-w-6xl'} mx-auto px-4 md:px-8`;
+        }
+        if (readerGrid) {
+          readerGrid.className = useClass11OutlineLayout
+            ? 'lg:grid lg:grid-cols-12 lg:gap-7 items-start'
+            : '';
+        }
+        if (outlineSidebarSlot) {
+          outlineSidebarSlot.className = useClass11OutlineLayout
+            ? 'hidden lg:block lg:col-span-3 lg:sticky lg:top-32'
+            : 'hidden';
+        }
+        if (readerMainCol) {
+          readerMainCol.className = useClass11OutlineLayout ? 'lg:col-span-9 min-w-0' : 'min-w-0';
+        }
+        if (el.studentFeed) {
+          el.studentFeed.className = isClass11
+            ? 'space-y-6 student-protected'
+            : 'space-y-8 student-protected';
+        }
+
         const filtered = chEntries.filter((e) => e.category === state.activeCategory);
 
         if (filtered.length === 0) {
@@ -2277,6 +2348,8 @@
               isClass11 ||
               isClass9) &&
             isDeriv;
+          const isClass11Editorial =
+            (entry.classLevel === 'XI' || entry.classLevel === 'Class XI' || isClass11) && isDeriv;
           const card = document.createElement('article');
           card.className = isCardFocused
             ? 'scroll-mt-28 sm:scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-600 dark:border-indigo-400 p-6 sm:p-10 shadow-lg transition-all duration-200'
@@ -2332,7 +2405,7 @@
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 ${isClass10Note ? "font-['Plus_Jakarta_Sans',sans-serif]" : 'font-serif'} tracking-tight pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
               ${typeof window.__renderMathInText__ === 'function' ? window.__renderMathInText__(entry.title) : escapeHtml(entry.title)}
             </h2>
-            <div class="physics-prose${isClass10Note ? ' class10-editorial-note' : ''} card-body-slot"></div>
+            <div class="physics-prose${isClass10Note ? ' class10-editorial-note' : ''}${isClass11Editorial ? ' c11-editorial-note' : ''} card-body-slot"></div>
           `;
 
           el.studentFeed.appendChild(card);
@@ -2359,6 +2432,10 @@
          ========================================================================== */
       function applyFullScreenReaderState() {
         const active = state.isFullScreenReader;
+        const mainReader = document.getElementById('student-main-reader');
+        if (mainReader) {
+          mainReader.classList.toggle('flux-fullscreen-reader', active);
+        }
         if (el.fullscreenReaderBtn) {
           el.fullscreenReaderBtn.setAttribute('aria-pressed', String(active));
         }

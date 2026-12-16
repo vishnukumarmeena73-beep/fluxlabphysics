@@ -1456,3 +1456,332 @@ svg.diag-svg text {
   font-style: italic;
   user-select: none;
 }
+
+/* ==========================================================================
+   Class XI Editorial NCERT Reader Shell, Callouts & Fluid Statics SVGs
+   ========================================================================== */
+#student-main-reader.flux-fullscreen-reader #class11-outline-sidebar-slot {
+  top: 4.5rem;
+}
+
+.physics-prose.c11-editorial-note {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* generous space-y-6 vertical rhythm */
+}
+
+.physics-prose.c11-editorial-note > h3,
+.physics-prose.c11-editorial-note > h4 {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.015em;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.physics-prose.c11-editorial-note > p,
+.physics-prose.c11-editorial-note > ul,
+.physics-prose.c11-editorial-note > ol {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.physics-prose.c11-editorial-note .c11-section-lead {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.07rem;
+  line-height: 1.72;
+  color: #334155;
+}
+.dark .physics-prose.c11-editorial-note .c11-section-lead {
+  color: #cbd5e1;
+}
+
+/* Boxed final/core display equations */
+.physics-prose.c11-editorial-note .katex-display,
+.physics-prose.c11-editorial-note .c11-eq-box {
+  margin: 0.4rem 0;
+  padding: 0.72rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: rgba(248, 250, 252, 0.9);
+  font-family: 'Newsreader', Georgia, 'Cambria Math', serif;
+  overflow-x: auto;
+}
+.dark .physics-prose.c11-editorial-note .katex-display,
+.dark .physics-prose.c11-editorial-note .c11-eq-box {
+  border-color: rgba(51, 65, 85, 0.8);
+  background: rgba(11, 18, 34, 0.85);
+}
+
+/* 1. NCERT Core Principle / Law Callout (Cool Blue Accent) */
+.physics-prose .c11-law-box {
+  border-radius: 0.85rem;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #2563eb;
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(248, 250, 252, 0.95));
+  padding: 1rem 1.2rem;
+  color: #1e293b;
+}
+.dark .physics-prose .c11-law-box {
+  border-color: rgba(56, 189, 248, 0.28);
+  border-left-color: #38bdf8;
+  background: linear-gradient(135deg, rgba(12, 74, 110, 0.26), rgba(15, 23, 42, 0.88));
+  color: #e2e8f0;
+}
+
+/* 2. Exam Trap & Sign Convention Callout (Warm Amber Accent) */
+.physics-prose .c11-trap-box {
+  border-radius: 0.85rem;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+  background: linear-gradient(135deg, rgba(255, 251, 235, 0.92), rgba(254, 243, 199, 0.35));
+  padding: 1rem 1.2rem;
+  color: #1e293b;
+}
+.dark .physics-prose .c11-trap-box {
+  border-color: rgba(251, 191, 36, 0.28);
+  border-left-color: #fbbf24;
+  background: linear-gradient(135deg, rgba(69, 26, 3, 0.34), rgba(15, 23, 42, 0.88));
+  color: #fef3c7;
+}
+
+/* 3. NCERT Worked Example Callout (Emerald Accent) */
+.physics-prose .c11-example-box {
+  border-radius: 0.9rem;
+  border: 1px solid #a7f3d0;
+  border-left: 4px solid #059669;
+  background: linear-gradient(135deg, rgba(236, 253, 245, 0.88), rgba(248, 250, 252, 0.96));
+  padding: 1.05rem 1.25rem;
+  color: #1e293b;
+}
+.dark .physics-prose .c11-example-box {
+  border-color: rgba(52, 211, 153, 0.3);
+  border-left-color: #34d399;
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.26), rgba(15, 23, 42, 0.9));
+  color: #e2e8f0;
+}
+
+.physics-prose .c11-callout-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+.physics-prose .c11-law-box .c11-callout-kicker { color: #1d4ed8; }
+.dark .physics-prose .c11-law-box .c11-callout-kicker { color: #7dd3fc; }
+.physics-prose .c11-trap-box .c11-callout-kicker { color: #b45309; }
+.dark .physics-prose .c11-trap-box .c11-callout-kicker { color: #fcd34d; }
+.physics-prose .c11-example-box .c11-callout-kicker { color: #047857; }
+.dark .physics-prose .c11-example-box .c11-callout-kicker { color: #6ee7b7; }
+
+.physics-prose .c11-callout-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+}
+.dark .physics-prose .c11-callout-title {
+  color: #f8fafc;
+}
+
+.physics-prose .c11-law-box p:last-child,
+.physics-prose .c11-trap-box p:last-child,
+.physics-prose .c11-example-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* 4. CBSE Board Derivation Box (Indigo/Slate Framed Box + Flowchart Prose) */
+.physics-prose details.flux-derivation-box.c11-board-deriv {
+  border: 1px solid #c7d2fe;
+  border-left: 4px solid #4338ca;
+  border-radius: 0.95rem;
+  background-color: #ffffff;
+  margin: 0.25rem 0;
+}
+.dark .physics-prose details.flux-derivation-box.c11-board-deriv {
+  border-color: rgba(129, 140, 248, 0.35);
+  border-left-color: #38bdf8;
+  background-color: #0b1222;
+}
+.physics-prose details.flux-derivation-box.c11-board-deriv .c11-board-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.78;
+}
+.physics-prose details.flux-derivation-box.c11-board-deriv .c11-board-prose > p {
+  margin: 0;
+}
+.physics-prose .c11-final-formula {
+  margin-top: 0.35rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #a5b4fc;
+  border-left: 4px solid #4f46e5;
+  background: linear-gradient(90deg, rgba(238, 242, 255, 0.85), rgba(248, 250, 252, 0.95));
+  color: #1e1b4b;
+}
+.dark .physics-prose .c11-final-formula {
+  border-color: rgba(56, 189, 248, 0.35);
+  border-left-color: #38bdf8;
+  background: linear-gradient(90deg, rgba(14, 116, 144, 0.24), rgba(15, 23, 42, 0.92));
+  color: #e0f2fe;
+}
+
+/* NCERT Textbook Figure Frame & Light/Dark Theme-Aware SVG Palette */
+.physics-prose figure.c11-figure-card {
+  margin: 0.25rem 0;
+  border-radius: 0.9rem;
+  border: 1px solid #e2e8f0;
+  background: #fafafa;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+.dark .physics-prose figure.c11-figure-card {
+  border-color: #1e293b;
+  background: #090d16;
+}
+.physics-prose figure.c11-figure-card figcaption {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #475569;
+  text-align: center;
+}
+.dark .physics-prose figure.c11-figure-card figcaption {
+  border-top-color: #1e293b;
+  color: #94a3b8;
+}
+
+svg.c11-ncert-svg {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 0 auto;
+  user-select: none;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+svg.c11-ncert-svg .nc-card-bg { fill: #ffffff; stroke: #e2e8f0; }
+svg.c11-ncert-svg .nc-fluid { fill: #e0f2fe; }
+svg.c11-ncert-svg .nc-fluid-deep { fill: #bae6fd; }
+svg.c11-ncert-svg .nc-fluid-edge { stroke: #0284c7; }
+svg.c11-ncert-svg .nc-wave { stroke: #7dd3fc; }
+svg.c11-ncert-svg .nc-prism { fill: #fed7aa; stroke: #ea580c; }
+svg.c11-ncert-svg .nc-piston { fill: #fed7aa; stroke: #ea580c; }
+svg.c11-ncert-svg .nc-glass { stroke: #334155; fill: rgba(255, 255, 255, 0.7); }
+svg.c11-ncert-svg .nc-hg { fill: #94a3b8; stroke: #475569; }
+svg.c11-ncert-svg .nc-hg-light { fill: #cbd5e1; }
+svg.c11-ncert-svg .nc-spirit { fill: #fde68a; stroke: #d97706; }
+svg.c11-ncert-svg .nc-force { stroke: #dc2626; }
+svg.c11-ncert-svg .nc-force-f { fill: #dc2626; }
+svg.c11-ncert-svg .nc-emerald { stroke: #059669; }
+svg.c11-ncert-svg .nc-emerald-f { fill: #059669; }
+svg.c11-ncert-svg .nc-amber { stroke: #d97706; }
+svg.c11-ncert-svg .nc-amber-f { fill: #d97706; }
+svg.c11-ncert-svg .nc-indigo { stroke: #4f46e5; }
+svg.c11-ncert-svg .nc-indigo-f { fill: #4f46e5; }
+svg.c11-ncert-svg .nc-ink { fill: #0f172a; }
+svg.c11-ncert-svg .nc-ink-s { stroke: #0f172a; }
+svg.c11-ncert-svg .nc-muted { fill: #475569; }
+svg.c11-ncert-svg .nc-dim { stroke: #475569; }
+svg.c11-ncert-svg .nc-halo {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+svg.c11-ncert-svg .nc-halo-fluid {
+  paint-order: stroke;
+  stroke: #e0f2fe;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.dark svg.c11-ncert-svg .nc-card-bg { fill: #0d1424; stroke: #1e293b; }
+.dark svg.c11-ncert-svg .nc-fluid { fill: rgba(14, 116, 144, 0.28); }
+.dark svg.c11-ncert-svg .nc-fluid-deep { fill: rgba(2, 132, 199, 0.34); }
+.dark svg.c11-ncert-svg .nc-fluid-edge { stroke: #38bdf8; }
+.dark svg.c11-ncert-svg .nc-wave { stroke: rgba(56, 189, 248, 0.45); }
+.dark svg.c11-ncert-svg .nc-prism { fill: rgba(234, 88, 12, 0.34); stroke: #fb923c; }
+.dark svg.c11-ncert-svg .nc-piston { fill: rgba(234, 88, 12, 0.42); stroke: #fb923c; }
+.dark svg.c11-ncert-svg .nc-glass { stroke: #94a3b8; fill: rgba(15, 23, 42, 0.55); }
+.dark svg.c11-ncert-svg .nc-hg { fill: #64748b; stroke: #cbd5e1; }
+.dark svg.c11-ncert-svg .nc-hg-light { fill: #94a3b8; }
+.dark svg.c11-ncert-svg .nc-spirit { fill: rgba(251, 191, 36, 0.3); stroke: #fbbf24; }
+.dark svg.c11-ncert-svg .nc-force { stroke: #f87171; }
+.dark svg.c11-ncert-svg .nc-force-f { fill: #f87171; }
+.dark svg.c11-ncert-svg .nc-emerald { stroke: #34d399; }
+.dark svg.c11-ncert-svg .nc-emerald-f { fill: #34d399; }
+.dark svg.c11-ncert-svg .nc-amber { stroke: #fbbf24; }
+.dark svg.c11-ncert-svg .nc-amber-f { fill: #fbbf24; }
+.dark svg.c11-ncert-svg .nc-indigo { stroke: #818cf8; }
+.dark svg.c11-ncert-svg .nc-indigo-f { fill: #818cf8; }
+.dark svg.c11-ncert-svg .nc-ink { fill: #f8fafc; }
+.dark svg.c11-ncert-svg .nc-ink-s { stroke: #e2e8f0; }
+.dark svg.c11-ncert-svg .nc-muted { fill: #cbd5e1; }
+.dark svg.c11-ncert-svg .nc-dim { stroke: #94a3b8; }
+.dark svg.c11-ncert-svg .nc-halo { stroke: #0d1424; }
+.dark svg.c11-ncert-svg .nc-halo-fluid { stroke: #0f2942; }
+
+/* Self-Check Expandable Questions in Class XI Notes */
+.physics-prose details.c11-selfcheck-item {
+  border-radius: 0.85rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dark .physics-prose details.c11-selfcheck-item {
+  border-color: #1e293b;
+  background: #0b1222;
+}
+.physics-prose details.c11-selfcheck-item[open] {
+  border-color: #93c5fd;
+  box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.12);
+}
+.dark .physics-prose details.c11-selfcheck-item[open] {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+.physics-prose details.c11-selfcheck-item > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.05rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: #0f172a;
+}
+.dark .physics-prose details.c11-selfcheck-item > summary {
+  color: #f1f5f9;
+}
+.physics-prose details.c11-selfcheck-item > summary::-webkit-details-marker {
+  display: none;
+}
+.physics-prose details.c11-selfcheck-item[open] > summary {
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.dark .physics-prose details.c11-selfcheck-item[open] > summary {
+  border-bottom-color: #1e293b;
+  background: rgba(15, 23, 42, 0.7);
+}
+.physics-prose details.c11-selfcheck-item .c11-selfcheck-ans {
+  padding: 0.9rem 1.05rem;
+  font-size: 0.93rem;
+  line-height: 1.72;
+  color: #334155;
+}
+.dark .physics-prose details.c11-selfcheck-item .c11-selfcheck-ans {
+  color: #cbd5e1;
+}

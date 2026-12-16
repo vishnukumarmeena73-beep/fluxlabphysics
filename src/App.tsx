@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import { createRoot, Root } from 'react-dom/client';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ExploreHub, CurriculumClass as HubCurriculumClass } from './components/ExploreHub';
+import { Class11OutlineSidebar, type Class11OutlineLabMeta } from './components/Class11OutlineSidebar';
 import { FluxLabLogo } from './components/FluxLabLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { trackEvent, trackPageView } from './utils/analytics';
@@ -204,6 +205,97 @@ const LazyClass12PhotoelectricSim = lazy(() =>
 );
 
 export type { ClassLevel, Curriculum, CurriculumClass };
+
+interface Class11ChapterLabSpec extends Class11OutlineLabMeta {
+  renderSim: () => React.ReactNode;
+}
+
+const CLASS11_CHAPTER_LABS: Record<number, Class11ChapterLabSpec> = {
+  1: {
+    badge: 'Class XI Dimensional Studio',
+    title: 'Dimensional Analysis & Significant Figures Studio',
+    subtitle: 'Build [M L T] formulas interactively, verify equation homogeneity & classify significant digits',
+    renderSim: () => <LazyClass11DimensionsSim />,
+  },
+  2: {
+    badge: 'Class XI Kinematics Lab',
+    title: 'Calculus Secant-to-Tangent & Kinematics Studio',
+    subtitle: 'Watch secants lock onto tangents as Δt → 0, explore x–v–a sync, vertical toss & stopping distance',
+    renderSim: () => <LazyClass11KinematicsSim />,
+  },
+  3: {
+    badge: 'Class XI Projectile Studio',
+    title: 'Projectile Motion & Vector Parallelogram Studio',
+    subtitle: '60 FPS trajectory canvas with live vx/vy/v/g vectors, 90°−θ comparison, strobe & ghost trails',
+    renderSim: () => <LazyClass11ProjectileSim />,
+  },
+  4: {
+    badge: 'Class XI Dynamics Lab',
+    title: 'FBD, Friction & Banked Road Dynamics Studio',
+    subtitle: 'Tilt ramps past angle of repose, inspect live FBD force vectors & test banked curve skid limits',
+    renderSim: () => <LazyClass11LawsMotionSim />,
+  },
+  5: {
+    badge: 'Class XI Work & Energy Lab',
+    title: 'Variable Spring-Force, Potential Energy Well & 1D Collisions Studio',
+    subtitle: 'Explore F_s = -kx shaded work, parabolic U(x) energy well, damping & live 1D elastic/inelastic impacts',
+    renderSim: () => <LazyClass11WorkEnergySim />,
+  },
+  6: {
+    badge: 'Class XI Rotational Lab',
+    title: 'Torque, Moment of Inertia & Angular Momentum Studio',
+    subtitle: 'Explore Principle of Moments, COM crosshair, r⊥ lever arm, L = Iω spin-up & τ = Iα rim race',
+    renderSim: () => <LazyClass11RotationalSim />,
+  },
+  7: {
+    badge: 'Class XI Gravitation Lab',
+    title: 'Kepler Orbits, Escape Speed & Earth Gravity Profile Studio',
+    subtitle: 'Launch circular/elliptical/parabolic/hyperbolic orbits with equal-area Δt wedges & explore g(r) from core to space',
+    renderSim: () => <LazyClass11GravitationSim />,
+  },
+  8: {
+    badge: 'Class XI Solids Lab',
+    title: 'Tensile Stress–Strain Curve & Elastic Moduli Studio',
+    subtitle: 'Pull Mild Steel, Copper, Cast Iron & Rubber through Hooke’s region to fracture, check elastic recovery & compare Steel vs. Rubber',
+    renderSim: () => <LazyClass11SolidsSim />,
+  },
+  9: {
+    badge: 'Class XI Fluids Lab',
+    title: 'Fluid Dynamics, Efflux, Viscosity & Capillarity Studio',
+    subtitle: 'Interactive simulator for Continuity & Bernoulli pressure drop, Torricelli efflux jets, Stokes terminal speed & Capillary meniscus curvature',
+    renderSim: () => <LazyClass11FluidsSim />,
+  },
+  10: {
+    badge: 'Class XI Thermal Lab',
+    title: 'Phase-Change Heating Curve, Composite Slab Conduction & Blackbody Radiation Studio',
+    subtitle: 'Heat ice (−20°C) through melting & boiling plateaus to steam (130°C), map series conduction T(x) & track Wien–Stefan peaks',
+    renderSim: () => <LazyClass11ThermalSim />,
+  },
+  11: {
+    badge: 'Class XI Thermodynamics Lab',
+    title: 'P–V Indicator Diagram, Piston-Cylinder & First Law Energy Studio',
+    subtitle: 'Explore Isobaric, Isochoric, Isothermal & Adiabatic processes with shaded work ΔW, cyclic loop area & ΔU path independence',
+    renderSim: () => <LazyClass11ThermodynamicsSim />,
+  },
+  12: {
+    badge: 'Class XI Kinetic Theory Lab',
+    title: '2D Kinetic Gas Chamber, Speed Distribution & Mean Free Path Studio',
+    subtitle: 'Simulate P–V–T wall impacts, He vs. Ar equipartition speeds, live mean free path zig-zag trails & molecular degrees of freedom f',
+    renderSim: () => <LazyClass11KineticTheorySim />,
+  },
+  13: {
+    badge: 'Class XI Oscillations Lab',
+    title: 'SHM Reference-Circle Phasor, Energy Well & Pendulum/Springs Studio',
+    subtitle: 'Explore UCM projection onto horizontal SHM, π/2 & π x–v–a phase offsets, double-frequency 2ν energy well, g_eff pendulum & series/parallel springs',
+    renderSim: () => <LazyClass11OscillationsSim />,
+  },
+  14: {
+    badge: 'Class XI Waves Lab',
+    title: 'Standing Waves, Organ Pipes & Live Acoustic Beats Studio',
+    subtitle: 'Explore Stretched String, Open/Closed Pipe normal modes, travelling wave decomposition, live Web Audio beats & rigid vs. free reflection',
+    renderSim: () => <LazyClass11WavesSim />,
+  },
+};
 
 export const DB_STORAGE_KEY = 'physics_core_db_v34';
 export const TOP25_STORAGE_KEY = 'physics_core_top25_revised';
@@ -516,6 +608,8 @@ declare global {
     __updateTop25Visibility__?: () => void;
     __onTop25ModeChange__?: (active: boolean) => void;
     __getActiveNoteTopics__?: () => Array<{ id: string; title: string }>;
+    __getClass11OutlineSections__?: () => Array<{ id: string; title: string }>;
+    __selectClass11OutlineSection__?: (entryId: string) => void;
     __openStudySidebarDrawer__?: () => void;
     __closeStudySidebarDrawer__?: () => void;
     __toggleStudySidebarDrawer__?: () => void;
@@ -2312,7 +2406,7 @@ function mountInteractiveLabIfNeeded(entryId: string, targetElement: HTMLElement
         renderSim={() => <LazyClass11SolidsSim />}
       />
     );
-  } else if (entryId === 'xi-9-not-3') {
+  } else if (entryId === 'xi-9-fluids-sim-slot') {
     contentToRender = (
       <LazyCollapsedLabDrawer
         title="Bernoulli Flow, Torricelli Efflux, Terminal Velocity & Capillary Rise Studio"
@@ -3511,11 +3605,19 @@ const CLASS11_DERIV_ANCHOR_ALIASES: Record<string, DerivAnchorAliasTarget> = {
   'deriv-ch7-orbital-speed-energy': { boxId: 'deriv-ch7-escape-orbital-energy' },
   'deriv-ch8-elastic-moduli': { entryId: 'xi-8-not-3' },
   'deriv-ch8-elastic-energy-density': { boxId: 'deriv-ch8-elastic-pe' },
-  'deriv-ch9-pressure-depth-pascal': { entryId: 'xi-9-not-1' },
-  'deriv-ch9-equation-of-continuity': { entryId: 'xi-9-not-2', expandBoxId: 'deriv-ch9-bernoulli' },
-  'deriv-ch9-bernoullis-theorem': { boxId: 'deriv-ch9-bernoulli' },
-  'deriv-ch9-torricellis-law': { boxId: 'deriv-ch9-torricelli' },
-  'deriv-ch9-surface-tension-energy': { entryId: 'xi-9-not-4', expandBoxId: 'deriv-ch9-excess-pressure' },
+  'deriv-ch9-pressure-depth-pascal': { boxId: 'deriv-pascals-law' },
+  'deriv-ch9-pascal': { boxId: 'deriv-pascals-law' },
+  'deriv-ch9-pascals-law': { boxId: 'deriv-pascals-law' },
+  'deriv-ch9-depth-pressure': { boxId: 'deriv-pressure-depth' },
+  'deriv-ch9-equation-of-continuity': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-bernoullis-theorem': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-bernoulli': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-torricellis-law': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-torricelli': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-terminal-velocity': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-excess-pressure': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-capillary-rise': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-surface-tension-energy': { entryId: 'xi-9-not-1' },
   'deriv-ch10-thermal-expansion': { boxId: 'deriv-ch10-expansion-ratio' },
   'deriv-ch10-density-temperature': { entryId: 'xi-10-not-2' },
   'deriv-ch10-thermal-conductivity': { boxId: 'deriv-ch10-composite-slabs' },
@@ -3828,6 +3930,16 @@ export default function App() {
   const derivJumpSeqRef = useRef(0);
 
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
+  const [class11OutlineSections, setClass11OutlineSections] = useState<
+    Array<{ id: string; title: string }>
+  >(() => {
+    if (typeof window !== 'undefined' && typeof window.__getClass11OutlineSections__ === 'function') {
+      return window.__getClass11OutlineSections__() || [];
+    }
+    return [];
+  });
+  const [activeClass11SectionId, setActiveClass11SectionId] = useState<string | null>(null);
+  const [isClass11LabModalOpen, setIsClass11LabModalOpen] = useState(false);
   const [isTop25Mode, setIsTop25Mode] = useState(false);
   const [isClass11DerivDrawerOpen, setIsClass11DerivDrawerOpen] = useState(false);
   const [derivJumpRequest, setDerivJumpRequest] = useState<{
@@ -3850,6 +3962,8 @@ export default function App() {
   const [noteFontSizeSlotEl, setNoteFontSizeSlotEl] = useState<HTMLElement | null>(null);
   const [topicJumpStripSlotEl, setTopicJumpStripSlotEl] = useState<HTMLElement | null>(null);
   const [class11SidebarSlotEl, setClass11SidebarSlotEl] = useState<HTMLElement | null>(null);
+  const [class11OutlineSlotEl, setClass11OutlineSlotEl] = useState<HTMLElement | null>(null);
+  const [class11BannerSlotEl, setClass11BannerSlotEl] = useState<HTMLElement | null>(null);
 
   const selectedClass = portalClass;
   const isClass12 = isClass12Curriculum(selectedClass);
@@ -3892,12 +4006,96 @@ export default function App() {
     }
   }, [selectedClass, isClass12, isStudyRoute]);
 
-  // Auto-close Class XI Derivations Index Drawer outside Class XI study routes
+  // Auto-close Class XI Derivations Index Drawer & Lab Modal outside Class XI study routes
   useEffect(() => {
     if (!isClass11 || !isStudyRoute) {
       setIsClass11DerivDrawerOpen(false);
+      setIsClass11LabModalOpen(false);
     }
   }, [isClass11, isStudyRoute]);
+
+  useEffect(() => {
+    setIsClass11LabModalOpen(false);
+  }, [portalChapter, portalClass]);
+
+  // Close Class XI Lab Modal on Esc
+  useEffect(() => {
+    if (!isClass11LabModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsClass11LabModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isClass11LabModalOpen]);
+
+  // Scroll-spy for Class XI NCERT Chapter Outline
+  useEffect(() => {
+    if (
+      !isStudyRoute ||
+      !isClass11 ||
+      portalCategory !== 'derivations' ||
+      isFocusedNote ||
+      class11OutlineSections.length === 0
+    ) {
+      return;
+    }
+
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>('#student-cards-feed article[data-entry-id]')
+    );
+    if (cards.length === 0) return;
+
+    const visibleMap = new Map<string, number>();
+    const pickActiveByViewport = () => {
+      const targetLine = 155;
+      let bestId = cards[0]?.dataset.entryId || null;
+      let bestScore = Infinity;
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        const id = card.dataset.entryId || '';
+        if (!id) continue;
+        if (rect.top <= targetLine && rect.bottom >= targetLine) {
+          bestId = id;
+          break;
+        }
+        const dist = Math.abs(rect.top - targetLine);
+        if (dist < bestScore) {
+          bestScore = dist;
+          bestId = id;
+        }
+      }
+      if (bestId) setActiveClass11SectionId(bestId);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = (entry.target as HTMLElement).dataset.entryId;
+          if (!id) continue;
+          if (entry.isIntersecting) {
+            visibleMap.set(id, entry.intersectionRatio);
+          } else {
+            visibleMap.delete(id);
+          }
+        }
+        if (visibleMap.size > 0) {
+          pickActiveByViewport();
+        }
+      },
+      { rootMargin: '-125px 0px -50% 0px', threshold: [0, 0.15, 0.4] }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+    window.addEventListener('scroll', pickActiveByViewport, { passive: true });
+    pickActiveByViewport();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', pickActiveByViewport);
+    };
+  }, [isStudyRoute, isClass11, portalChapter, portalCategory, isFocusedNote, class11OutlineSections]);
 
   const queueDerivJump = (targetId: string) => {
     const nextToken = ++derivJumpSeqRef.current;
@@ -4524,6 +4722,8 @@ export default function App() {
     setPwaInstallSlotEl(document.getElementById('pwa-install-slot'));
     setNoteFontSizeSlotEl(document.getElementById('note-font-size-slot'));
     setTopicJumpStripSlotEl(document.getElementById('topic-jump-strip-slot'));
+    setClass11OutlineSlotEl(document.getElementById('class11-outline-sidebar-slot'));
+    setClass11BannerSlotEl(document.getElementById('class11-chapter-banner-slot'));
     mountTop25BoardController();
 
     let c12PracticeSidebarSlot = document.getElementById('class12-practice-sidebar-slot');
@@ -4552,6 +4752,10 @@ export default function App() {
         const nextCategory = portalState.activeCategory || 'derivations';
         const nextTopics =
           typeof window.__getActiveNoteTopics__ === 'function' ? window.__getActiveNoteTopics__() || [] : [];
+        const nextC11Outline =
+          typeof window.__getClass11OutlineSections__ === 'function'
+            ? window.__getClass11OutlineSections__() || []
+            : [];
         setPortalClass(nextClass);
         setPortalChapter(nextChapter);
         setPortalCategory(nextCategory);
@@ -4559,6 +4763,10 @@ export default function App() {
         setNoteTopics(nextTopics);
         setActiveTopicId((prev) =>
           prev && nextTopics.some((t) => t.id === prev) ? prev : nextTopics[0]?.id || null
+        );
+        setClass11OutlineSections(nextC11Outline);
+        setActiveClass11SectionId((prev) =>
+          prev && nextC11Outline.some((s) => s.id === prev) ? prev : nextC11Outline[0]?.id || null
         );
         if (!isClass12Curriculum(nextClass)) {
           setIsTop25Mode(false);
@@ -4592,6 +4800,10 @@ export default function App() {
       const nextTopics =
         detail?.noteTopics ||
         (typeof window.__getActiveNoteTopics__ === 'function' ? window.__getActiveNoteTopics__() || [] : []);
+      const nextC11Outline =
+        typeof window.__getClass11OutlineSections__ === 'function'
+          ? window.__getClass11OutlineSections__() || []
+          : [];
 
       setPortalClass(nextClass);
       setPortalChapter(nextChapter);
@@ -4600,6 +4812,10 @@ export default function App() {
       setNoteTopics(nextTopics);
       setActiveTopicId((prev) =>
         prev && nextTopics.some((t) => t.id === prev) ? prev : nextTopics[0]?.id || null
+      );
+      setClass11OutlineSections(nextC11Outline);
+      setActiveClass11SectionId((prev) =>
+        prev && nextC11Outline.some((s) => s.id === prev) ? prev : nextC11Outline[0]?.id || null
       );
 
       const normClass = normalizeHubClass(nextClass);
@@ -5241,6 +5457,7 @@ export default function App() {
           noteFontSizeSlotEl
         )}
       {isStudyRoute &&
+        !isClass11 &&
         isClass10NotesActive &&
         !isFocusedNote &&
         noteTopics.length > 1 &&
@@ -5283,6 +5500,132 @@ export default function App() {
             })}
           </div>,
           topicJumpStripSlotEl
+        )}
+      {isStudyRoute &&
+        isClass11 &&
+        !isFocusedNote &&
+        Number(portalChapter) === 9 &&
+        class11BannerSlotEl &&
+        createPortal(
+          <div
+            id="class11-ch9-progress-banner"
+            className="mb-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090D16] px-4 py-3 sm:px-5 shadow-2xs"
+            role="region"
+            aria-label="Chapter 9 Three-Part Syllabus Progress"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500 mr-1">
+                NCERT Ch 9 Split:
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-sky-950/60 text-blue-800 dark:text-sky-200 border border-blue-200 dark:border-sky-700/70 font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-sky-400" aria-hidden="true" />
+                Part 1 of 3: Fluid Statics &amp; Pressure (9.1–9.2.4)
+                <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-blue-600 dark:bg-sky-400 text-white dark:text-slate-950">
+                  Active
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100/80 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 font-medium">
+                Part 2 of 3: Streamline Flow, Bernoulli &amp; Viscosity (9.3–9.5)
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100/80 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 font-medium">
+                Part 3 of 3: Surface Tension &amp; Capillarity (9.6)
+              </span>
+            </div>
+          </div>,
+          class11BannerSlotEl,
+        )}
+      {isStudyRoute &&
+        isClass11 &&
+        !isFocusedNote &&
+        class11OutlineSlotEl &&
+        createPortal(
+          <Class11OutlineSidebar
+            variant="desktop"
+            chapterNum={Number(portalChapter)}
+            chapterTitle={
+              SYLLABUS.XI.find((c) => Number(c.num) === Number(portalChapter))?.title ||
+              'NCERT Physics'
+            }
+            sections={class11OutlineSections}
+            activeSectionId={activeClass11SectionId}
+            activeCategory={portalCategory}
+            onSelectSection={(secId) => {
+              setActiveClass11SectionId(secId);
+              window.__selectClass11OutlineSection__?.(secId);
+            }}
+            labMeta={CLASS11_CHAPTER_LABS[Number(portalChapter)] || null}
+            onLaunchLab={() => setIsClass11LabModalOpen(true)}
+          />,
+          class11OutlineSlotEl,
+        )}
+      {isStudyRoute &&
+        isClass11 &&
+        !isFocusedNote &&
+        topicJumpStripSlotEl &&
+        createPortal(
+          <Class11OutlineSidebar
+            variant="mobile"
+            chapterNum={Number(portalChapter)}
+            chapterTitle={
+              SYLLABUS.XI.find((c) => Number(c.num) === Number(portalChapter))?.title ||
+              'NCERT Physics'
+            }
+            sections={class11OutlineSections}
+            activeSectionId={activeClass11SectionId}
+            activeCategory={portalCategory}
+            onSelectSection={(secId) => {
+              setActiveClass11SectionId(secId);
+              window.__selectClass11OutlineSection__?.(secId);
+            }}
+            labMeta={CLASS11_CHAPTER_LABS[Number(portalChapter)] || null}
+            onLaunchLab={() => setIsClass11LabModalOpen(true)}
+          />,
+          topicJumpStripSlotEl,
+        )}
+      {isStudyRoute &&
+        isClass11 &&
+        isClass11LabModalOpen &&
+        CLASS11_CHAPTER_LABS[Number(portalChapter)] && (
+          <div
+            id="class11-interactive-lab-modal"
+            className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={CLASS11_CHAPTER_LABS[Number(portalChapter)].title}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsClass11LabModalOpen(false);
+            }}
+          >
+            <div className="w-full max-w-6xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-700/80 bg-[#0b1120] text-slate-100 shadow-2xl overflow-hidden">
+              <header className="shrink-0 px-4 sm:px-6 py-3.5 border-b border-slate-800 bg-slate-950/90 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" aria-hidden="true" />
+                    {CLASS11_CHAPTER_LABS[Number(portalChapter)].badge} &bull; Ch {portalChapter}
+                  </span>
+                  <h2 className="text-sm sm:text-base font-bold text-white truncate">
+                    {CLASS11_CHAPTER_LABS[Number(portalChapter)].title}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  id="close-class11-lab-modal-btn"
+                  onClick={() => setIsClass11LabModalOpen(false)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-200 cursor-pointer shrink-0"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  Close
+                </button>
+              </header>
+              <div className="flex-1 overflow-y-auto p-3 sm:p-5 bg-[#0b1120]">
+                <Suspense fallback={<LazyLabLoadingFallback label="Loading Class XI Interactive Lab…" />}>
+                  {CLASS11_CHAPTER_LABS[Number(portalChapter)].renderSim()}
+                </Suspense>
+              </div>
+            </div>
+          </div>
         )}
       {isSearchOpen && (
         <Suspense

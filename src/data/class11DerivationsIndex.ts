@@ -201,7 +201,21 @@ export const CLASS11_DERIVATIONS_INDEX: Class11DerivationEntry[] = [
     keywords: ['self weight', 'hanging rod', 'linear tension', 'max breaking length'],
   },
 
-  // Chapter 9: Mechanical Properties of Fluids (5)
+  // Chapter 9: Mechanical Properties of Fluids (7)
+  {
+    id: 'deriv-pascals-law',
+    chapter: 9,
+    chapterTitle: CLASS11_CHAPTER_TITLES[9],
+    title: 'Pascal’s Law — Isotropic Pressure Proof via Prismatic Fluid Element (Pa = Pb = Pc)',
+    keywords: ['pascal law', 'fluid statics', 'isotropic pressure', 'prismatic element'],
+  },
+  {
+    id: 'deriv-pressure-depth',
+    chapter: 9,
+    chapterTitle: CLASS11_CHAPTER_TITLES[9],
+    title: 'Variation of Fluid Pressure with Depth (P = Pa + ρgh) & Gauge Pressure',
+    keywords: ['hydrostatic pressure', 'depth', 'gauge pressure', 'barometer'],
+  },
   {
     id: 'deriv-ch9-bernoulli',
     chapter: 9,
