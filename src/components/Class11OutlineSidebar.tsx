@@ -29,6 +29,10 @@ function splitSectionHeading(rawTitle: string): { numBadge: string | null; label
   if (numMatch) {
     return { numBadge: numMatch[1], label: numMatch[2].trim() };
   }
+  const formulaMatch = cleaned.match(/^Formula\s*Sheet\s*[:.—–-]\s*(.+)$/i);
+  if (formulaMatch) {
+    return { numBadge: 'Formula Sheet', label: formulaMatch[1].trim() };
+  }
   const partMatch = cleaned.match(/^(?:Part\s*\d+(?:\s*Practice)?|Practice)\s*[:.—–-]\s*(.+)$/i);
   if (partMatch) {
     return { numBadge: 'Practice', label: partMatch[1].trim() };

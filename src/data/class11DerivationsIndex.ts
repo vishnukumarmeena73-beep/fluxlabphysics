@@ -201,7 +201,7 @@ export const CLASS11_DERIVATIONS_INDEX: Class11DerivationEntry[] = [
     keywords: ['self weight', 'hanging rod', 'linear tension', 'max breaking length'],
   },
 
-  // Chapter 9: Mechanical Properties of Fluids (7)
+  // Chapter 9: Mechanical Properties of Fluids (10)
   {
     id: 'deriv-pascals-law',
     chapter: 9,
@@ -252,18 +252,25 @@ export const CLASS11_DERIVATIONS_INDEX: Class11DerivationEntry[] = [
     keywords: ['viscosity', 'viscous drag', 'buoyancy', 'falling sphere', 'terminal speed'],
   },
   {
-    id: 'deriv-ch9-excess-pressure',
+    id: 'deriv-surface-energy',
+    chapter: 9,
+    chapterTitle: CLASS11_CHAPTER_TITLES[9],
+    title: 'Surface Energy & Surface Tension Relation (S = F/2l = ΔU/ΔA)',
+    keywords: ['surface energy', 'wire frame', 'slider', 'surface tension', 'two surfaces'],
+  },
+  {
+    id: 'deriv-excess-pressure',
     chapter: 9,
     chapterTitle: CLASS11_CHAPTER_TITLES[9],
     title: 'Excess Pressure Inside a Liquid Drop (2S/R) & Soap Bubble (4S/R)',
-    keywords: ['surface tension', 'surface energy', 'bubble pressure', 'virtual work'],
+    keywords: ['surface tension', 'drop', 'soap bubble', 'excess pressure', 'virtual work'],
   },
   {
-    id: 'deriv-ch9-capillary-rise',
+    id: 'deriv-capillary-rise',
     chapter: 9,
     chapterTitle: CLASS11_CHAPTER_TITLES[9],
-    title: 'Capillary Rise Formula (h = 2S cos θ / ρga) via Pressure & Force Balance',
-    keywords: ['meniscus', 'contact angle', 'capillarity', 'ascent formula', 'tube radius'],
+    title: 'Capillary Rise Formula (h = 2S cos θ / rρg) via Meniscus Pressure Balance',
+    keywords: ['meniscus', 'contact angle', 'capillarity', 'ascent formula', 'jurin law'],
   },
 
   // Chapter 10: Thermal Properties of Matter (3)

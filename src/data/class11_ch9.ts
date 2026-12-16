@@ -4,6 +4,11 @@ import {
   CLASS11_CH9_PART2_NOTES,
   CLASS11_CH9_PART2_SELFCHECK_HTML,
 } from './class11_ch9_part2';
+import {
+  CLASS11_CH9_PART3_EXAMPLES_HTML,
+  CLASS11_CH9_PART3_NOTES,
+  CLASS11_CH9_PART3_SELFCHECK_HTML,
+} from './class11_ch9_part3';
 import type { PhysicsEntry, PrebuiltDiagram } from './types';
 
 export const CLASS11_CH9_DRIVE_LINK =
@@ -232,18 +237,19 @@ const CLASS11_CH9_PART1_PRACTICE = CLASS11_CH9_PART1_NOTES[6];
 const CLASS11_CH9_COMBINED_PRACTICE: PhysicsEntry = {
   ...CLASS11_CH9_PART1_PRACTICE,
   title: 'Practice: NCERT Worked Examples & CBSE Self-Check Corner',
-  sourceBadge: 'NCERT §9.1–9.5.1 · Practice',
-  pyqTag: '6 Worked Examples & 6 Self-Checks',
+  sourceBadge: 'NCERT §9.1–9.6.5 · Practice',
+  pyqTag: '9 Worked Examples & 9 Self-Checks',
   content:
     CLASS11_CH9_PART1_PRACTICE.content.replace(
       '<h3>CBSE Self-Check Corner</h3>',
-      `${CLASS11_CH9_PART2_EXAMPLES_HTML}\n\n<h3>CBSE Self-Check Corner</h3>`,
-    ) + `\n\n${CLASS11_CH9_PART2_SELFCHECK_HTML}`,
+      `${CLASS11_CH9_PART2_EXAMPLES_HTML}\n\n${CLASS11_CH9_PART3_EXAMPLES_HTML}\n\n<h3>CBSE Self-Check Corner</h3>`,
+    ) + `\n\n${CLASS11_CH9_PART2_SELFCHECK_HTML}\n\n${CLASS11_CH9_PART3_SELFCHECK_HTML}`,
 };
 
 export const CLASS11_CH9_ENTRIES: PhysicsEntry[] = [
   ...CLASS11_CH9_PART1_SECTIONS,
   ...CLASS11_CH9_PART2_NOTES,
+  ...CLASS11_CH9_PART3_NOTES,
   CLASS11_CH9_COMBINED_PRACTICE,
 
   /* ==========================================================================

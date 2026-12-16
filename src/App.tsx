@@ -3618,9 +3618,10 @@ const CLASS11_DERIV_ANCHOR_ALIASES: Record<string, DerivAnchorAliasTarget> = {
   'deriv-ch9-torricelli': { boxId: 'deriv-torricelli-law' },
   'deriv-ch9-terminal-velocity': { boxId: 'deriv-terminal-velocity' },
   'deriv-ch9-stokes-law': { boxId: 'deriv-terminal-velocity' },
-  'deriv-ch9-excess-pressure': { entryId: 'xi-9-not-1' },
-  'deriv-ch9-capillary-rise': { entryId: 'xi-9-not-1' },
-  'deriv-ch9-surface-tension-energy': { entryId: 'xi-9-not-1' },
+  'deriv-ch9-surface-tension-energy': { boxId: 'deriv-surface-energy' },
+  'deriv-ch9-surface-energy': { boxId: 'deriv-surface-energy' },
+  'deriv-ch9-excess-pressure': { boxId: 'deriv-excess-pressure' },
+  'deriv-ch9-capillary-rise': { boxId: 'deriv-capillary-rise' },
   'deriv-ch10-thermal-expansion': { boxId: 'deriv-ch10-expansion-ratio' },
   'deriv-ch10-density-temperature': { entryId: 'xi-10-not-2' },
   'deriv-ch10-thermal-conductivity': { boxId: 'deriv-ch10-composite-slabs' },
@@ -5522,17 +5523,18 @@ export default function App() {
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70 font-semibold">
                 <span aria-hidden="true">✓</span>
-                Part 1 (9.1–9.2.4): Statics &amp; Pressure
+                Part 1: Statics &amp; Pressure (9.1–9.2.4)
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-sky-950/60 text-blue-800 dark:text-sky-200 border border-blue-200 dark:border-sky-700/70 font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-sky-400" aria-hidden="true" />
-                Part 2 (9.3–9.5.1): Streamline, Bernoulli &amp; Viscosity
-                <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-blue-600 dark:bg-sky-400 text-white dark:text-slate-950">
-                  ✓ Loaded
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70 font-semibold">
+                <span aria-hidden="true">✓</span>
+                Part 2: Bernoulli &amp; Viscosity (9.3–9.5.1)
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70 font-semibold">
+                <span aria-hidden="true">✓</span>
+                Part 3: Surface Tension &amp; Capillarity (9.6–9.6.5)
+                <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-600 dark:bg-emerald-400 text-white dark:text-slate-950">
+                  Chapter Complete
                 </span>
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100/80 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 font-medium">
-                Part 3 (9.6): Surface Tension &amp; Capillarity
               </span>
             </div>
           </div>,
