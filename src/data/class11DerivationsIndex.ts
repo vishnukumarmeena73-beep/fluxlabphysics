@@ -217,6 +217,13 @@ export const CLASS11_DERIVATIONS_INDEX: Class11DerivationEntry[] = [
     keywords: ['hydrostatic pressure', 'depth', 'gauge pressure', 'barometer'],
   },
   {
+    id: 'deriv-hydraulic-lift',
+    chapter: 9,
+    chapterTitle: CLASS11_CHAPTER_TITLES[9],
+    title: 'Hydraulic Lift Force Multiplication (F₂ = (A₂/A₁)F₁) & Energy Check',
+    keywords: ['hydraulic lift', 'pascal transmission', 'mechanical advantage', 'brakes'],
+  },
+  {
     id: 'deriv-ch9-bernoulli',
     chapter: 9,
     chapterTitle: CLASS11_CHAPTER_TITLES[9],

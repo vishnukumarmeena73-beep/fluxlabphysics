@@ -758,22 +758,26 @@ html[data-note-font-size='large'] {
 }
 
 .physics-prose details.flux-derivation-box.flux-derivation-spotlight,
+.physics-prose .c11-inline-deriv.flux-derivation-spotlight,
 article.flux-derivation-spotlight {
   animation: fluxDerivSpotlightPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 .dark .physics-prose details.flux-derivation-box.flux-derivation-spotlight,
+.dark .physics-prose .c11-inline-deriv.flux-derivation-spotlight,
 .dark article.flux-derivation-spotlight {
   animation: fluxDerivSpotlightPulseDark 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .physics-prose details.flux-derivation-box.flux-derivation-spotlight,
+  .physics-prose .c11-inline-deriv.flux-derivation-spotlight,
   article.flux-derivation-spotlight {
     animation: none;
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
   }
   .dark .physics-prose details.flux-derivation-box.flux-derivation-spotlight,
+  .dark .physics-prose .c11-inline-deriv.flux-derivation-spotlight,
   .dark article.flux-derivation-spotlight {
     animation: none;
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45);
@@ -1467,15 +1471,27 @@ svg.diag-svg text {
 .physics-prose.c11-editorial-note {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem; /* generous space-y-6 vertical rhythm */
+  gap: 1.15rem;
 }
 
-.physics-prose.c11-editorial-note > h3,
-.physics-prose.c11-editorial-note > h4 {
-  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+.physics-prose.class10-editorial-note.c11-editorial-note h3:not(.not-prose *),
+.physics-prose.class10-editorial-note.c11-editorial-note h4:not(.not-prose *),
+.physics-prose.c11-editorial-note h3:not(.not-prose *),
+.physics-prose.c11-editorial-note h4:not(.not-prose *) {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   letter-spacing: -0.015em;
-  margin-top: 0.25rem;
+  border-left: none !important;
+  padding-left: 0 !important;
+  margin-top: 0.35rem;
   margin-bottom: 0;
+}
+
+.physics-prose.c11-editorial-note > h3:not(.not-prose *) {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+.dark .physics-prose.c11-editorial-note > h3:not(.not-prose *) {
+  border-bottom-color: rgba(30, 41, 59, 0.9);
 }
 
 .physics-prose.c11-editorial-note > p,
@@ -1485,105 +1501,154 @@ svg.diag-svg text {
   margin-bottom: 0;
 }
 
-.physics-prose.c11-editorial-note .c11-section-lead {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.07rem;
-  line-height: 1.72;
-  color: #334155;
-}
-.dark .physics-prose.c11-editorial-note .c11-section-lead {
-  color: #cbd5e1;
-}
-
-/* Boxed final/core display equations */
-.physics-prose.c11-editorial-note .katex-display,
-.physics-prose.c11-editorial-note .c11-eq-box {
-  margin: 0.4rem 0;
-  padding: 0.72rem 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(203, 213, 225, 0.85);
-  background: rgba(248, 250, 252, 0.9);
-  font-family: 'Newsreader', Georgia, 'Cambria Math', serif;
+/* Crisp LaTeX Math Stacking: ZERO side-bar boxes on intermediate equations; 1.5px solid box ONLY on \boxed{...} */
+.physics-prose.class10-editorial-note.c11-editorial-note .katex-display:not(.not-prose *),
+.physics-prose.c11-editorial-note .katex-display:not(.not-prose *) {
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-radius: 0 !important;
+  padding: 0.25rem 0 !important;
+  margin: 0.45rem 0 !important;
+  text-align: center !important;
   overflow-x: auto;
-}
-.dark .physics-prose.c11-editorial-note .katex-display,
-.dark .physics-prose.c11-editorial-note .c11-eq-box {
-  border-color: rgba(51, 65, 85, 0.8);
-  background: rgba(11, 18, 34, 0.85);
+  overflow-y: hidden;
 }
 
-/* 1. NCERT Core Principle / Law Callout (Cool Blue Accent) */
-.physics-prose .c11-law-box {
+.physics-prose.c11-editorial-note .katex .enclosing {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  border-color: currentColor !important;
+  border-radius: 0.2rem;
+}
+
+.physics-prose.c11-editorial-note .katex .boxpad {
+  padding: 0.26em 0.52em !important;
+}
+
+@media (max-width: 539px) {
+  .physics-prose.c11-editorial-note .katex-display:not(.not-prose *) {
+    font-size: 0.9em;
+  }
+}
+
+/* Always-Open Inline LaTeX Derivation Section (No Accordion / No Collapse) */
+.physics-prose .c11-inline-deriv {
+  scroll-margin-top: 8.5rem;
   border-radius: 0.85rem;
-  border: 1px solid #bfdbfe;
-  border-left: 4px solid #2563eb;
-  background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(248, 250, 252, 0.95));
-  padding: 1rem 1.2rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 1.05rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.dark .physics-prose .c11-inline-deriv {
+  border-color: #1e293b;
+  background-color: #0b1222;
+}
+.physics-prose .c11-inline-deriv-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.dark .physics-prose .c11-inline-deriv-header {
+  border-bottom-color: #1e293b;
+}
+.physics-prose .c11-deriv-kicker {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0369a1;
+  background-color: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 0.16rem 0.5rem;
+  border-radius: 9999px;
+}
+.dark .physics-prose .c11-deriv-kicker {
+  color: #7dd3fc;
+  background-color: rgba(14, 165, 233, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* Short-Notes Law / Trap / Example Callouts (Clean Compact Layout) */
+.physics-prose .c11-law-box {
+  border-radius: 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #0284c7;
+  background-color: #f8fafc;
+  padding: 0.85rem 1.05rem;
   color: #1e293b;
 }
 .dark .physics-prose .c11-law-box {
-  border-color: rgba(56, 189, 248, 0.28);
+  border-color: #1e293b;
   border-left-color: #38bdf8;
-  background: linear-gradient(135deg, rgba(12, 74, 110, 0.26), rgba(15, 23, 42, 0.88));
+  background-color: rgba(15, 23, 42, 0.72);
   color: #e2e8f0;
 }
 
-/* 2. Exam Trap & Sign Convention Callout (Warm Amber Accent) */
 .physics-prose .c11-trap-box {
-  border-radius: 0.85rem;
+  border-radius: 0.8rem;
   border: 1px solid #fde68a;
-  border-left: 4px solid #d97706;
-  background: linear-gradient(135deg, rgba(255, 251, 235, 0.92), rgba(254, 243, 199, 0.35));
-  padding: 1rem 1.2rem;
+  border-left: 3.5px solid #d97706;
+  background-color: rgba(255, 251, 235, 0.75);
+  padding: 0.8rem 1.05rem;
   color: #1e293b;
 }
 .dark .physics-prose .c11-trap-box {
-  border-color: rgba(251, 191, 36, 0.28);
+  border-color: rgba(251, 191, 36, 0.25);
   border-left-color: #fbbf24;
-  background: linear-gradient(135deg, rgba(69, 26, 3, 0.34), rgba(15, 23, 42, 0.88));
+  background-color: rgba(69, 26, 3, 0.28);
   color: #fef3c7;
 }
 
-/* 3. NCERT Worked Example Callout (Emerald Accent) */
 .physics-prose .c11-example-box {
-  border-radius: 0.9rem;
-  border: 1px solid #a7f3d0;
-  border-left: 4px solid #059669;
-  background: linear-gradient(135deg, rgba(236, 253, 245, 0.88), rgba(248, 250, 252, 0.96));
-  padding: 1.05rem 1.25rem;
+  border-radius: 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #059669;
+  background-color: #ffffff;
+  padding: 0.95rem 1.15rem;
   color: #1e293b;
 }
 .dark .physics-prose .c11-example-box {
-  border-color: rgba(52, 211, 153, 0.3);
+  border-color: #1e293b;
   border-left-color: #34d399;
-  background: linear-gradient(135deg, rgba(6, 78, 59, 0.26), rgba(15, 23, 42, 0.9));
+  background-color: #0b1222;
   color: #e2e8f0;
 }
 
 .physics-prose .c11-callout-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.38rem;
 }
-.physics-prose .c11-law-box .c11-callout-kicker { color: #1d4ed8; }
-.dark .physics-prose .c11-law-box .c11-callout-kicker { color: #7dd3fc; }
+.physics-prose .c11-law-box .c11-callout-kicker { color: #0369a1; }
+.dark .physics-prose .c11-law-box .c11-callout-kicker { color: #38bdf8; }
 .physics-prose .c11-trap-box .c11-callout-kicker { color: #b45309; }
 .dark .physics-prose .c11-trap-box .c11-callout-kicker { color: #fcd34d; }
 .physics-prose .c11-example-box .c11-callout-kicker { color: #047857; }
-.dark .physics-prose .c11-example-box .c11-callout-kicker { color: #6ee7b7; }
+.dark .physics-prose .c11-example-box .c11-callout-kicker { color: #34d399; }
 
 .physics-prose .c11-callout-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.06rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #0f172a;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.45rem 0;
 }
 .dark .physics-prose .c11-callout-title {
   color: #f8fafc;
@@ -1591,150 +1656,82 @@ svg.diag-svg text {
 
 .physics-prose .c11-law-box p:last-child,
 .physics-prose .c11-trap-box p:last-child,
-.physics-prose .c11-example-box p:last-child {
+.physics-prose .c11-example-box p:last-child,
+.physics-prose .c11-inline-deriv p:last-child {
   margin-bottom: 0;
 }
 
-/* 4. CBSE Board Derivation Box (Indigo/Slate Framed Box + Flowchart Prose) */
-.physics-prose details.flux-derivation-box.c11-board-deriv {
-  border: 1px solid #c7d2fe;
-  border-left: 4px solid #4338ca;
-  border-radius: 0.95rem;
-  background-color: #ffffff;
-  margin: 0.25rem 0;
-}
-.dark .physics-prose details.flux-derivation-box.c11-board-deriv {
-  border-color: rgba(129, 140, 248, 0.35);
-  border-left-color: #38bdf8;
-  background-color: #0b1222;
-}
-.physics-prose details.flux-derivation-box.c11-board-deriv .c11-board-prose {
-  display: flex;
-  flex-direction: column;
-  gap: 0.95rem;
-  font-family: 'Inter', system-ui, sans-serif;
-  line-height: 1.78;
-}
-.physics-prose details.flux-derivation-box.c11-board-deriv .c11-board-prose > p {
-  margin: 0;
-}
-.physics-prose .c11-final-formula {
-  margin-top: 0.35rem;
-  padding: 0.7rem 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid #a5b4fc;
-  border-left: 4px solid #4f46e5;
-  background: linear-gradient(90deg, rgba(238, 242, 255, 0.85), rgba(248, 250, 252, 0.95));
-  color: #1e1b4b;
-}
-.dark .physics-prose .c11-final-formula {
-  border-color: rgba(56, 189, 248, 0.35);
-  border-left-color: #38bdf8;
-  background: linear-gradient(90deg, rgba(14, 116, 144, 0.24), rgba(15, 23, 42, 0.92));
-  color: #e0f2fe;
-}
-
-/* NCERT Textbook Figure Frame & Light/Dark Theme-Aware SVG Palette */
-.physics-prose figure.c11-figure-card {
-  margin: 0.25rem 0;
-  border-radius: 0.9rem;
+/* Clean TikZ-in-LaTeX Diagram Card & Crisp Light / Slate-Dark Palette */
+.physics-prose figure.c11-tikz-card {
+  margin: 0.35rem auto;
+  max-width: 34rem;
+  width: 100%;
+  border-radius: 0.8rem;
   border: 1px solid #e2e8f0;
-  background: #fafafa;
-  padding: 0.75rem;
+  background-color: #ffffff;
+  padding: 0.65rem 0.75rem;
   overflow: hidden;
 }
-.dark .physics-prose figure.c11-figure-card {
+.dark .physics-prose figure.c11-tikz-card {
   border-color: #1e293b;
-  background: #090d16;
+  background-color: #0f172a;
 }
-.physics-prose figure.c11-figure-card figcaption {
-  margin-top: 0.55rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid #e2e8f0;
-  font-size: 0.78rem;
+.physics-prose figure.c11-tikz-card figcaption {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.77rem;
   line-height: 1.45;
   color: #475569;
   text-align: center;
 }
-.dark .physics-prose figure.c11-figure-card figcaption {
+.dark .physics-prose figure.c11-tikz-card figcaption {
   border-top-color: #1e293b;
   color: #94a3b8;
 }
 
-svg.c11-ncert-svg {
+svg.c11-tikz-svg {
   display: block;
   width: 100%;
-  max-width: 34rem;
   height: auto;
   margin: 0 auto;
   user-select: none;
   font-family: 'Inter', system-ui, sans-serif;
 }
-svg.c11-ncert-svg .nc-card-bg { fill: #ffffff; stroke: #e2e8f0; }
-svg.c11-ncert-svg .nc-fluid { fill: #e0f2fe; }
-svg.c11-ncert-svg .nc-fluid-deep { fill: #bae6fd; }
-svg.c11-ncert-svg .nc-fluid-edge { stroke: #0284c7; }
-svg.c11-ncert-svg .nc-wave { stroke: #7dd3fc; }
-svg.c11-ncert-svg .nc-prism { fill: #fed7aa; stroke: #ea580c; }
-svg.c11-ncert-svg .nc-piston { fill: #fed7aa; stroke: #ea580c; }
-svg.c11-ncert-svg .nc-glass { stroke: #334155; fill: rgba(255, 255, 255, 0.7); }
-svg.c11-ncert-svg .nc-hg { fill: #94a3b8; stroke: #475569; }
-svg.c11-ncert-svg .nc-hg-light { fill: #cbd5e1; }
-svg.c11-ncert-svg .nc-spirit { fill: #fde68a; stroke: #d97706; }
-svg.c11-ncert-svg .nc-force { stroke: #dc2626; }
-svg.c11-ncert-svg .nc-force-f { fill: #dc2626; }
-svg.c11-ncert-svg .nc-emerald { stroke: #059669; }
-svg.c11-ncert-svg .nc-emerald-f { fill: #059669; }
-svg.c11-ncert-svg .nc-amber { stroke: #d97706; }
-svg.c11-ncert-svg .nc-amber-f { fill: #d97706; }
-svg.c11-ncert-svg .nc-indigo { stroke: #4f46e5; }
-svg.c11-ncert-svg .nc-indigo-f { fill: #4f46e5; }
-svg.c11-ncert-svg .nc-ink { fill: #0f172a; }
-svg.c11-ncert-svg .nc-ink-s { stroke: #0f172a; }
-svg.c11-ncert-svg .nc-muted { fill: #475569; }
-svg.c11-ncert-svg .nc-dim { stroke: #475569; }
-svg.c11-ncert-svg .nc-halo {
+svg.c11-tikz-svg .tk-geom { stroke: #1e293b; fill: none; }
+svg.c11-tikz-svg .tk-geom-dashed { stroke: #475569; fill: none; stroke-dasharray: 4,3; }
+svg.c11-tikz-svg .tk-prism-face { fill: rgba(255, 247, 237, 0.75); stroke: #1e293b; }
+svg.c11-tikz-svg .tk-prism-side { fill: rgba(248, 250, 252, 0.9); stroke: #1e293b; }
+svg.c11-tikz-svg .tk-piston { fill: #e2e8f0; stroke: #1e293b; }
+svg.c11-tikz-svg .tk-liq { stroke: #cbd5e1; stroke-dasharray: 6,5; fill: none; }
+svg.c11-tikz-svg .tk-hg { fill: #94a3b8; stroke: #475569; }
+svg.c11-tikz-svg .tk-cyan { stroke: #0284c7; fill: none; }
+svg.c11-tikz-svg .tk-cyan-f { fill: #0284c7; }
+svg.c11-tikz-svg .tk-ink { fill: #0f172a; }
+svg.c11-tikz-svg .tk-muted { fill: #475569; }
+svg.c11-tikz-svg .tk-halo {
   paint-order: stroke;
   stroke: #ffffff;
   stroke-width: 3px;
   stroke-linejoin: round;
 }
-svg.c11-ncert-svg .nc-halo-fluid {
-  paint-order: stroke;
-  stroke: #e0f2fe;
-  stroke-width: 3.5px;
-  stroke-linejoin: round;
-}
 
-.dark svg.c11-ncert-svg .nc-card-bg { fill: #0d1424; stroke: #1e293b; }
-.dark svg.c11-ncert-svg .nc-fluid { fill: rgba(14, 116, 144, 0.28); }
-.dark svg.c11-ncert-svg .nc-fluid-deep { fill: rgba(2, 132, 199, 0.34); }
-.dark svg.c11-ncert-svg .nc-fluid-edge { stroke: #38bdf8; }
-.dark svg.c11-ncert-svg .nc-wave { stroke: rgba(56, 189, 248, 0.45); }
-.dark svg.c11-ncert-svg .nc-prism { fill: rgba(234, 88, 12, 0.34); stroke: #fb923c; }
-.dark svg.c11-ncert-svg .nc-piston { fill: rgba(234, 88, 12, 0.42); stroke: #fb923c; }
-.dark svg.c11-ncert-svg .nc-glass { stroke: #94a3b8; fill: rgba(15, 23, 42, 0.55); }
-.dark svg.c11-ncert-svg .nc-hg { fill: #64748b; stroke: #cbd5e1; }
-.dark svg.c11-ncert-svg .nc-hg-light { fill: #94a3b8; }
-.dark svg.c11-ncert-svg .nc-spirit { fill: rgba(251, 191, 36, 0.3); stroke: #fbbf24; }
-.dark svg.c11-ncert-svg .nc-force { stroke: #f87171; }
-.dark svg.c11-ncert-svg .nc-force-f { fill: #f87171; }
-.dark svg.c11-ncert-svg .nc-emerald { stroke: #34d399; }
-.dark svg.c11-ncert-svg .nc-emerald-f { fill: #34d399; }
-.dark svg.c11-ncert-svg .nc-amber { stroke: #fbbf24; }
-.dark svg.c11-ncert-svg .nc-amber-f { fill: #fbbf24; }
-.dark svg.c11-ncert-svg .nc-indigo { stroke: #818cf8; }
-.dark svg.c11-ncert-svg .nc-indigo-f { fill: #818cf8; }
-.dark svg.c11-ncert-svg .nc-ink { fill: #f8fafc; }
-.dark svg.c11-ncert-svg .nc-ink-s { stroke: #e2e8f0; }
-.dark svg.c11-ncert-svg .nc-muted { fill: #cbd5e1; }
-.dark svg.c11-ncert-svg .nc-dim { stroke: #94a3b8; }
-.dark svg.c11-ncert-svg .nc-halo { stroke: #0d1424; }
-.dark svg.c11-ncert-svg .nc-halo-fluid { stroke: #0f2942; }
+.dark svg.c11-tikz-svg .tk-geom { stroke: #e2e8f0; fill: none; }
+.dark svg.c11-tikz-svg .tk-geom-dashed { stroke: #94a3b8; fill: none; stroke-dasharray: 4,3; }
+.dark svg.c11-tikz-svg .tk-prism-face { fill: rgba(51, 65, 85, 0.42); stroke: #e2e8f0; }
+.dark svg.c11-tikz-svg .tk-prism-side { fill: rgba(30, 41, 59, 0.65); stroke: #e2e8f0; }
+.dark svg.c11-tikz-svg .tk-piston { fill: #334155; stroke: #e2e8f0; }
+.dark svg.c11-tikz-svg .tk-liq { stroke: #334155; stroke-dasharray: 6,5; fill: none; }
+.dark svg.c11-tikz-svg .tk-hg { fill: #64748b; stroke: #cbd5e1; }
+.dark svg.c11-tikz-svg .tk-cyan { stroke: #38bdf8; fill: none; }
+.dark svg.c11-tikz-svg .tk-cyan-f { fill: #38bdf8; }
+.dark svg.c11-tikz-svg .tk-ink { fill: #f8fafc; }
+.dark svg.c11-tikz-svg .tk-muted { fill: #94a3b8; }
+.dark svg.c11-tikz-svg .tk-halo { stroke: #0f172a; }
 
 /* Self-Check Expandable Questions in Class XI Notes */
 .physics-prose details.c11-selfcheck-item {
-  border-radius: 0.85rem;
+  border-radius: 0.8rem;
   border: 1px solid #e2e8f0;
   background: #ffffff;
   overflow: hidden;
@@ -1745,8 +1742,8 @@ svg.c11-ncert-svg .nc-halo-fluid {
   background: #0b1222;
 }
 .physics-prose details.c11-selfcheck-item[open] {
-  border-color: #93c5fd;
-  box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.12);
+  border-color: #7dd3fc;
+  box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.12);
 }
 .dark .physics-prose details.c11-selfcheck-item[open] {
   border-color: rgba(56, 189, 248, 0.4);
@@ -1757,7 +1754,7 @@ svg.c11-ncert-svg .nc-halo-fluid {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem 1.05rem;
+  padding: 0.78rem 1rem;
   cursor: pointer;
   font-weight: 600;
   color: #0f172a;
@@ -1777,9 +1774,9 @@ svg.c11-ncert-svg .nc-halo-fluid {
   background: rgba(15, 23, 42, 0.7);
 }
 .physics-prose details.c11-selfcheck-item .c11-selfcheck-ans {
-  padding: 0.9rem 1.05rem;
-  font-size: 0.93rem;
-  line-height: 1.72;
+  padding: 0.82rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
   color: #334155;
 }
 .dark .physics-prose details.c11-selfcheck-item .c11-selfcheck-ans {

@@ -160,7 +160,7 @@ export const Class11OutlineSidebar: React.FC<Class11OutlineSidebarProps> = ({
   return (
     <div
       id="c11-desktop-outline-card"
-      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090D16] shadow-xs overflow-hidden"
+      className="w-full min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090D16] shadow-xs overflow-hidden"
     >
       <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827]">
         <div className="flex items-center justify-between gap-2 mb-1">

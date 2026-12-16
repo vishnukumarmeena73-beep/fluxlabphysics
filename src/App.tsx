@@ -3609,6 +3609,7 @@ const CLASS11_DERIV_ANCHOR_ALIASES: Record<string, DerivAnchorAliasTarget> = {
   'deriv-ch9-pascal': { boxId: 'deriv-pascals-law' },
   'deriv-ch9-pascals-law': { boxId: 'deriv-pascals-law' },
   'deriv-ch9-depth-pressure': { boxId: 'deriv-pressure-depth' },
+  'deriv-ch9-hydraulic-lift': { boxId: 'deriv-hydraulic-lift' },
   'deriv-ch9-equation-of-continuity': { entryId: 'xi-9-not-1' },
   'deriv-ch9-bernoullis-theorem': { entryId: 'xi-9-not-1' },
   'deriv-ch9-bernoulli': { entryId: 'xi-9-not-1' },
@@ -5051,7 +5052,7 @@ export default function App() {
             aria-expanded="false"
             aria-controls="student-sidebar"
             title="Browse Classes & Chapters"
-            className="p-2 lg:px-2.5 lg:py-1.5 lg:-ml-1 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="p-2 lg:px-2.5 lg:py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
