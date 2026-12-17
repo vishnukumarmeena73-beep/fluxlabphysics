@@ -6,7 +6,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot, Root } from 'react-dom/client';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ExploreHub, CurriculumClass as HubCurriculumClass } from './components/ExploreHub';
 import { Class11OutlineSidebar, type Class11OutlineLabMeta } from './components/Class11OutlineSidebar';
 import { FluxLabLogo } from './components/FluxLabLogo';
@@ -51,16 +51,6 @@ const LazyClass11DerivationsDrawer = lazy(() =>
 const LazyGraphsAtlasPage = lazy(() =>
   import('./pages/GraphsAtlasPage').then((m) => ({
     default: m.GraphsAtlasPage,
-  })),
-);
-const LazyWhatIfStudioPage = lazy(() =>
-  import('./pages/WhatIfStudioPage').then((m) => ({
-    default: m.WhatIfStudioPage,
-  })),
-);
-const LazyDiagramsAtlasPage = lazy(() =>
-  import('./pages/DiagramsAtlasPage').then((m) => ({
-    default: m.DiagramsAtlasPage,
   })),
 );
 const LazyRayOpticsPracticePage = lazy(() =>
@@ -3715,8 +3705,7 @@ function saveStudyState(cls: HubCurriculumClass, ch: number) {
 type ParsedRoute =
   | { kind: 'explore' }
   | { kind: 'graphs-atlas' }
-  | { kind: 'what-if' }
-  | { kind: 'diagrams-atlas' }
+  | { kind: 'legacy-redirect' }
   | { kind: 'practice'; classSlug: string; chapterSlug: string }
   | { kind: 'bare-study' }
   | { kind: 'study'; classLevel: HubCurriculumClass; chapterNum: number }
@@ -3726,8 +3715,9 @@ function parseAppRoute(pathname: string): ParsedRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/') return { kind: 'explore' };
   if (clean === '/graphs-atlas') return { kind: 'graphs-atlas' };
-  if (clean === '/what-if') return { kind: 'what-if' };
-  if (clean === '/diagrams-atlas') return { kind: 'diagrams-atlas' };
+  if (clean === '/what-if' || clean === '/diagrams-atlas') {
+    return { kind: 'legacy-redirect' };
+  }
   const practiceMatch = clean.match(/^\/practice\/(class-12|class-11|class-10|class-9)\/([^/]+)$/i);
   if (practiceMatch) {
     const classSlug = practiceMatch[1].toLowerCase();
@@ -3750,9 +3740,9 @@ function parseAppRoute(pathname: string): ParsedRoute {
 
 const SITE_ORIGIN = 'https://fluxlabphysics.com';
 const DEFAULT_SEO_TITLE =
-  'FluxLab — CBSE Class IX–XII Physics Notes, Derivations, Graphs & Diagrams';
+  'FluxLab — CBSE Class IX–XII Physics Notes, Derivations & Graphs Atlas';
 const DEFAULT_SEO_DESC =
-  'Master CBSE Class IX–XII Physics with NCERT chapter notes, step-by-step derivations, Physics Graphs Atlas, What Happens If twists, and Must-Draw Diagrams.';
+  'Master CBSE Class IX–XII Physics with NCERT chapter notes, step-by-step derivations, Physics Graphs Atlas, and interactive simulations.';
 
 function updateSeoHeadTags({
   title,
@@ -3898,22 +3888,12 @@ export default function App() {
   const parsedRoute = parseAppRoute(location.pathname);
   const isExploreRoute = parsedRoute.kind === 'explore';
   const isGraphsAtlasRoute = parsedRoute.kind === 'graphs-atlas';
-  const isWhatIfRoute = parsedRoute.kind === 'what-if';
-  const isDiagramsAtlasRoute = parsedRoute.kind === 'diagrams-atlas';
   const isPracticeRoute = parsedRoute.kind === 'practice';
   const practiceClassSlug = parsedRoute.kind === 'practice' ? parsedRoute.classSlug : null;
   const practiceChapterSlug = parsedRoute.kind === 'practice' ? parsedRoute.chapterSlug : null;
   const isStudyRoute = parsedRoute.kind === 'study' || parsedRoute.kind === 'bare-study';
   const graphsAtlasInitialPlate =
     isGraphsAtlasRoute && location.search
-      ? new URLSearchParams(location.search).get('plate')
-      : null;
-  const whatIfInitialCard =
-    isWhatIfRoute && location.search
-      ? new URLSearchParams(location.search).get('card')
-      : null;
-  const diagramsAtlasInitialPlate =
-    isDiagramsAtlasRoute && location.search
       ? new URLSearchParams(location.search).get('plate')
       : null;
   const practiceInitialQuestion = (() => {
@@ -3958,8 +3938,6 @@ export default function App() {
   const [mobileChemistrySlotEl, setMobileChemistrySlotEl] = useState<HTMLElement | null>(null);
   const [exploreHubSlotEl, setExploreHubSlotEl] = useState<HTMLElement | null>(null);
   const [graphsAtlasSlotEl, setGraphsAtlasSlotEl] = useState<HTMLElement | null>(null);
-  const [whatIfSlotEl, setWhatIfSlotEl] = useState<HTMLElement | null>(null);
-  const [diagramsAtlasSlotEl, setDiagramsAtlasSlotEl] = useState<HTMLElement | null>(null);
   const [practiceSlotEl, setPracticeSlotEl] = useState<HTMLElement | null>(null);
   const [chapterPracticeBannerSlotEl, setChapterPracticeBannerSlotEl] = useState<HTMLElement | null>(null);
   const [class12PracticeSidebarSlotEl, setClass12PracticeSidebarSlotEl] = useState<HTMLElement | null>(null);
@@ -4338,12 +4316,10 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [location.pathname, location.search]);
 
-  // Synchronize React Router URL (/, /graphs-atlas, /what-if, /diagrams-atlas, /study, /study/:classSlug/:chapterNum) with DOM views & student portal
+  // Synchronize React Router URL (/, /graphs-atlas, /study, /study/:classSlug/:chapterNum) with DOM views & student portal
   useEffect(() => {
     const exploreSlot = document.getElementById('explore-hub-slot');
     const graphsAtlasSlot = document.getElementById('graphs-atlas-slot');
-    const whatIfSlot = document.getElementById('what-if-slot');
-    const diagramsAtlasSlot = document.getElementById('diagrams-atlas-slot');
     const practiceSlot = document.getElementById('practice-slot');
     const portalView = document.getElementById('student-portal-view');
     const progressBar = document.getElementById('reading-progress-bar');
@@ -4357,7 +4333,7 @@ export default function App() {
       return;
     }
 
-    if (parsedRoute.kind === 'unknown') {
+    if (parsedRoute.kind === 'unknown' || parsedRoute.kind === 'legacy-redirect') {
       navigate('/', { replace: true });
       return;
     }
@@ -4365,8 +4341,6 @@ export default function App() {
     if (parsedRoute.kind === 'explore') {
       exploreSlot?.classList.remove('hidden');
       graphsAtlasSlot?.classList.add('hidden');
-      whatIfSlot?.classList.add('hidden');
-      diagramsAtlasSlot?.classList.add('hidden');
       practiceSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
@@ -4397,8 +4371,6 @@ export default function App() {
     if (parsedRoute.kind === 'graphs-atlas') {
       exploreSlot?.classList.add('hidden');
       graphsAtlasSlot?.classList.remove('hidden');
-      whatIfSlot?.classList.add('hidden');
-      diagramsAtlasSlot?.classList.add('hidden');
       practiceSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
@@ -4428,79 +4400,9 @@ export default function App() {
       return;
     }
 
-    if (parsedRoute.kind === 'what-if') {
-      exploreSlot?.classList.add('hidden');
-      graphsAtlasSlot?.classList.add('hidden');
-      whatIfSlot?.classList.remove('hidden');
-      diagramsAtlasSlot?.classList.add('hidden');
-      practiceSlot?.classList.add('hidden');
-      portalView?.classList.add('hidden');
-      progressBar?.classList.add('hidden');
-      formulaSheetModal?.classList.add('hidden');
-      setFormulaSheetRequest(null);
-      setIsClass11DerivDrawerOpen(false);
-
-      window.__exitFullScreenReader__?.();
-      window.__closeStudySidebarDrawer__?.();
-      if (sidebarEl) {
-        sidebarEl.classList.add('-translate-x-full');
-        sidebarEl.classList.remove('translate-x-0');
-      }
-      sidebarBackdrop?.classList.add('hidden');
-
-      setIsTop25Mode(false);
-      if (typeof window.__exitTop25Mode__ === 'function') {
-        window.__exitTop25Mode__();
-      }
-      updateSeoHeadTags({
-        title: 'What Happens If Conceptual Physics | FluxLab',
-        description:
-          '64 high-yield CBSE Classes X & XII Physics conceptual perturbation twists with live schematics, quantity impact badges, board answers, and Predict-First mode.',
-        canonicalPath: '/what-if',
-      });
-      window.scrollTo({ top: 0 });
-      return;
-    }
-
-    if (parsedRoute.kind === 'diagrams-atlas') {
-      exploreSlot?.classList.add('hidden');
-      graphsAtlasSlot?.classList.add('hidden');
-      whatIfSlot?.classList.add('hidden');
-      diagramsAtlasSlot?.classList.remove('hidden');
-      practiceSlot?.classList.add('hidden');
-      portalView?.classList.add('hidden');
-      progressBar?.classList.add('hidden');
-      formulaSheetModal?.classList.add('hidden');
-      setFormulaSheetRequest(null);
-      setIsClass11DerivDrawerOpen(false);
-
-      window.__exitFullScreenReader__?.();
-      window.__closeStudySidebarDrawer__?.();
-      if (sidebarEl) {
-        sidebarEl.classList.add('-translate-x-full');
-        sidebarEl.classList.remove('translate-x-0');
-      }
-      sidebarBackdrop?.classList.add('hidden');
-
-      setIsTop25Mode(false);
-      if (typeof window.__exitTop25Mode__ === 'function') {
-        window.__exitTop25Mode__();
-      }
-      updateSeoHeadTags({
-        title: 'Must-Draw Physics Diagrams | FluxLab',
-        description:
-          '16 essential CBSE Classes X & XII Physics ray, optics, magnetism & circuit blueprints with interactive 4-step construction order, key formulas, and label-recall mode.',
-        canonicalPath: '/diagrams-atlas',
-      });
-      window.scrollTo({ top: 0 });
-      return;
-    }
-
     if (parsedRoute.kind === 'practice') {
       exploreSlot?.classList.add('hidden');
       graphsAtlasSlot?.classList.add('hidden');
-      whatIfSlot?.classList.add('hidden');
-      diagramsAtlasSlot?.classList.add('hidden');
       practiceSlot?.classList.remove('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
@@ -4533,8 +4435,6 @@ export default function App() {
     // Study route: /study/:classSlug/:chapterNum
     exploreSlot?.classList.add('hidden');
     graphsAtlasSlot?.classList.add('hidden');
-    whatIfSlot?.classList.add('hidden');
-    diagramsAtlasSlot?.classList.add('hidden');
     practiceSlot?.classList.add('hidden');
     portalView?.classList.remove('hidden');
     progressBar?.classList.remove('hidden');
@@ -4717,8 +4617,6 @@ export default function App() {
     setMobileChemistrySlotEl(document.getElementById('mobile-chemistry-slot'));
     setExploreHubSlotEl(document.getElementById('explore-hub-slot'));
     setGraphsAtlasSlotEl(document.getElementById('graphs-atlas-slot'));
-    setWhatIfSlotEl(document.getElementById('what-if-slot'));
-    setDiagramsAtlasSlotEl(document.getElementById('diagrams-atlas-slot'));
     setPracticeSlotEl(document.getElementById('practice-slot'));
     setChapterPracticeBannerSlotEl(document.getElementById('chapter-practice-banner-slot'));
     setPublicHeaderNavEl(document.getElementById('public-header-nav'));
@@ -5042,6 +4940,9 @@ export default function App() {
 
   return (
     <>
+      {(parsedRoute.kind === 'unknown' || parsedRoute.kind === 'legacy-redirect') && (
+        <Navigate to="/" replace />
+      )}
       {isStudyRoute &&
         sidebarToggleSlotEl &&
         createPortal(
@@ -5124,33 +5025,6 @@ export default function App() {
               <span className="xl:hidden">Graphs</span>
               <span className="hidden xl:inline">Graphs Atlas</span>
             </button>
-            <button
-              type="button"
-              id="nav-what-if-pill-btn"
-              onClick={() => navigate('/what-if')}
-              aria-current={isWhatIfRoute ? 'page' : undefined}
-              className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                isWhatIfRoute
-                  ? 'border-slate-900 dark:border-violet-400 text-slate-900 dark:text-white'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <span className="xl:hidden">What-If</span>
-              <span className="hidden xl:inline">What Happens If</span>
-            </button>
-            <button
-              type="button"
-              id="nav-diagrams-atlas-pill-btn"
-              onClick={() => navigate('/diagrams-atlas')}
-              aria-current={isDiagramsAtlasRoute ? 'page' : undefined}
-              className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                isDiagramsAtlasRoute
-                  ? 'border-slate-900 dark:border-emerald-400 text-slate-900 dark:text-white'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              Diagrams
-            </button>
             <ChemistrySwitchLink id="nav-chemistry-pill-link" />
           </nav>,
           routePillSlotEl,
@@ -5175,8 +5049,6 @@ export default function App() {
             onOpenFormulaSheet={handleOpenFormulaSheetFromHub}
             onOpenTop25={handleOpenTop25FromHub}
             onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
-            onOpenWhatIfStudio={() => navigate('/what-if')}
-            onOpenDiagramsAtlas={() => navigate('/diagrams-atlas')}
             onOpenRayOpticsPractice={() => navigate('/practice/class-12/ray-optics')}
           />,
           exploreHubSlotEl,
@@ -5241,62 +5113,6 @@ export default function App() {
             />
           </Suspense>,
           graphsAtlasSlotEl,
-        )}
-
-      {isWhatIfRoute &&
-        whatIfSlotEl &&
-        createPortal(
-          <Suspense
-            fallback={
-              <div
-                className="min-h-[60vh] flex items-center justify-center p-8"
-                role="status"
-                aria-label="Loading What Happens If Studio"
-              >
-                <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm px-6 py-4 flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full border-2 border-violet-600/30 border-t-violet-600 dark:border-violet-400/30 dark:border-t-violet-400 animate-spin" />
-                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                    Loading What Happens If Studio…
-                  </span>
-                </div>
-              </div>
-            }
-          >
-            <LazyWhatIfStudioPage
-              initialCardId={whatIfInitialCard}
-              onNavigateExplore={() => navigate('/')}
-              onNavigateStudy={navigateToStudy}
-            />
-          </Suspense>,
-          whatIfSlotEl,
-        )}
-
-      {isDiagramsAtlasRoute &&
-        diagramsAtlasSlotEl &&
-        createPortal(
-          <Suspense
-            fallback={
-              <div
-                className="min-h-[60vh] flex items-center justify-center p-8"
-                role="status"
-                aria-label="Loading Step-by-Step Diagrams Atlas"
-              >
-                <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm px-6 py-4 flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full border-2 border-emerald-600/30 border-t-emerald-600 dark:border-emerald-400/30 dark:border-t-emerald-400 animate-spin" />
-                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                    Loading Step-by-Step Diagrams Atlas…
-                  </span>
-                </div>
-              </div>
-            }
-          >
-            <LazyDiagramsAtlasPage
-              initialPlateId={diagramsAtlasInitialPlate}
-              onNavigateExplore={() => navigate('/')}
-              onNavigateStudy={navigateToStudy}
-            />
-          </Suspense>,
-          diagramsAtlasSlotEl,
         )}
 
       {pwaInstallSlotEl && createPortal(<PWAInstallButton />, pwaInstallSlotEl)}
@@ -5628,22 +5444,6 @@ export default function App() {
                 plateId
                   ? `/graphs-atlas?plate=${encodeURIComponent(plateId)}`
                   : '/graphs-atlas'
-              );
-            }}
-            onSelectWhatIfStudio={(cardId) => {
-              setIsSearchOpen(false);
-              navigate(
-                cardId
-                  ? `/what-if?card=${encodeURIComponent(cardId)}`
-                  : '/what-if'
-              );
-            }}
-            onSelectDiagramsAtlas={(plateId) => {
-              setIsSearchOpen(false);
-              navigate(
-                plateId
-                  ? `/diagrams-atlas?plate=${encodeURIComponent(plateId)}`
-                  : '/diagrams-atlas'
               );
             }}
             onSelectRayOpticsPractice={(questionNumber) => {

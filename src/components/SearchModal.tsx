@@ -10,8 +10,6 @@ import {
 } from '../data/dataLoader';
 import { PhysicsEntry, SyllabusChapter } from '../data/types';
 import { PHYSICS_GRAPHS_ATLAS, PhysicsGraphPlate } from '../data/graphsAtlasData';
-import { WHAT_IF_CARDS, WhatIfCard } from '../data/whatIfData';
-import { DIAGRAMS_ATLAS_PLATES, DiagramPlate } from '../data/diagramsAtlasData';
 import {
   RAY_OPTICS_HUB_SEARCH_META,
   RAY_OPTICS_QUESTIONS,
@@ -26,18 +24,12 @@ interface SearchModalProps {
   currentChapter?: number;
   onSelectEntry?: (entry: PhysicsEntry) => void;
   onSelectGraphsAtlas?: (plateId?: string) => void;
-  onSelectWhatIfStudio?: (cardId?: string) => void;
-  onSelectDiagramsAtlas?: (plateId?: string) => void;
   onSelectRayOpticsPractice?: (questionNumber?: number) => void;
 }
 
 type UnifiedSearchItem =
   | { kind: 'atlas-home' }
   | { kind: 'atlas-plate'; plate: PhysicsGraphPlate }
-  | { kind: 'what-if-home' }
-  | { kind: 'what-if-card'; card: WhatIfCard }
-  | { kind: 'diagrams-atlas-home' }
-  | { kind: 'diagram-plate'; plate: DiagramPlate }
   | { kind: 'practice-home' }
   | { kind: 'practice-question'; question: RayOpticsQuestion }
   | { kind: 'entry'; entry: PhysicsEntry };
@@ -49,8 +41,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   currentChapter = 1,
   onSelectEntry,
   onSelectGraphsAtlas,
-  onSelectWhatIfStudio,
-  onSelectDiagramsAtlas,
   onSelectRayOpticsPractice,
 }) => {
   const [query, setQuery] = useState('');
@@ -195,12 +185,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       if (onSelectGraphsAtlas) {
         defaults.push({ kind: 'atlas-home' });
       }
-      if (onSelectWhatIfStudio) {
-        defaults.push({ kind: 'what-if-home' });
-      }
-      if (onSelectDiagramsAtlas) {
-        defaults.push({ kind: 'diagrams-atlas-home' });
-      }
       if (onSelectRayOpticsPractice) {
         defaults.push({ kind: 'practice-home' });
       }
@@ -270,112 +254,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         }
         if (pScore > 0) {
           scored.push({ item: { kind: 'atlas-plate', plate }, score: pScore });
-        }
-      }
-    }
-
-    if (onSelectWhatIfStudio) {
-      const wiHaystack = 'what happens if studio conceptual twist perturbation predict dielectric gauss dipole wheatstone transformer';
-      if (
-        'what happens if'.includes(trimmed) ||
-        trimmed === 'what if' ||
-        trimmed === 'twists' ||
-        wiHaystack.includes(trimmed)
-      ) {
-        scored.push({
-          item: { kind: 'what-if-home' },
-          score: trimmed.includes('what') || trimmed.includes('twist') ? 118 : 42,
-        });
-      }
-
-      const activeClassNum =
-        activeClassClean === 'XII'
-          ? 12
-          : activeClassClean === 'X'
-          ? 10
-          : null;
-
-      for (const card of WHAT_IF_CARDS) {
-        if (scope === 'current' && activeClassNum !== card.classLevel) continue;
-        const cleanWi = (v: string) =>
-          v
-            .toLowerCase()
-            .replace(/\\text\{([^}]*)\}/g, '$1')
-            .replace(/[${}\\_^]/g, '');
-        const cTitle = cleanWi(card.title);
-        const cCh = card.chapterTitle.toLowerCase();
-        const cCaseBlob = cleanWi(
-          card.cases
-            .map((cs) => `${cs.buttonLabel} ${cs.question} ${cs.verdict} ${cs.examinerTrap}`)
-            .join(' '),
-        );
-        const cKeys = `${card.keywords.join(' ')} ${cCaseBlob}`;
-        const normTrimmed = cleanWi(trimmed);
-        let cScore = 0;
-
-        if (cTitle.includes(normTrimmed)) cScore += 70;
-        else if (cKeys.includes(normTrimmed)) cScore += 55;
-        else if (cCh.includes(normTrimmed)) cScore += 30;
-
-        const terms = normTrimmed.split(/\s+/).filter(Boolean);
-        if (terms.length > 1) {
-          const combined = `${cTitle} ${cCh} ${cKeys}`;
-          if (terms.every((t) => combined.includes(t))) cScore += 52;
-        }
-        if (cScore > 0) {
-          scored.push({ item: { kind: 'what-if-card', card }, score: cScore });
-        }
-      }
-    }
-
-    if (onSelectDiagramsAtlas) {
-      const diagHaystack = 'step by step diagrams atlas blueprints ray diagram circuit equipotential wheatstone galvanometer generator transformer prism microscope telescope rectifier hide labels';
-      if (
-        'diagrams atlas'.includes(trimmed) ||
-        'step-by-step diagrams'.includes(trimmed) ||
-        trimmed === 'diagram' ||
-        trimmed === 'diagrams' ||
-        diagHaystack.includes(trimmed)
-      ) {
-        scored.push({
-          item: { kind: 'diagrams-atlas-home' },
-          score: trimmed.includes('diagram') ? 120 : 44,
-        });
-      }
-
-      const activeClassNum =
-        activeClassClean === 'XII' ? 12 : activeClassClean === 'X' ? 10 : null;
-
-      for (const plate of DIAGRAMS_ATLAS_PLATES) {
-        if (scope === 'current' && activeClassNum !== plate.classLevel) continue;
-        const cleanDiag = (v: string) =>
-          v
-            .toLowerCase()
-            .replace(/\\text\{([^}]*)\}/g, '$1')
-            .replace(/[${}\\_^]/g, '');
-        const dTitle = cleanDiag(plate.title);
-        const dCh = plate.chapterTitle.toLowerCase();
-        const dVarBlob = cleanDiag(
-          plate.variants
-            .map((v) => `${v.buttonLabel} ${v.examinerTrap} ${v.steps.map((s) => `${s.shortLabel} ${s.instruction}`).join(' ')}`)
-            .join(' '),
-        );
-        const dKeys = `${plate.keywords.join(' ')} ${dVarBlob}`;
-        const normTrimmed = cleanDiag(trimmed);
-        let dScore = 0;
-
-        if (dTitle === normTrimmed) dScore += 110;
-        else if (dTitle.includes(normTrimmed)) dScore += 68;
-        else if (dKeys.includes(normTrimmed)) dScore += 56;
-        else if (dCh.includes(normTrimmed)) dScore += 32;
-
-        const terms = normTrimmed.split(/\s+/).filter(Boolean);
-        if (terms.length > 1) {
-          const combined = `${dTitle} ${dCh} ${dKeys} diagram`;
-          if (terms.every((t) => combined.includes(t))) dScore += 50;
-        }
-        if (dScore > 0) {
-          scored.push({ item: { kind: 'diagram-plate', plate }, score: dScore });
         }
       }
     }
@@ -480,7 +358,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 12).map((m) => m.item);
-  }, [query, scope, currentClass, chapterTitleMap, cacheVersion, onSelectGraphsAtlas, onSelectWhatIfStudio, onSelectDiagramsAtlas, onSelectRayOpticsPractice]);
+  }, [query, scope, currentClass, chapterTitleMap, cacheVersion, onSelectGraphsAtlas, onSelectRayOpticsPractice]);
 
   // Keep selectedIndex in bounds
   useEffect(() => {
@@ -508,22 +386,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     }
     if (item.kind === 'atlas-plate') {
       onSelectGraphsAtlas?.(item.plate.id);
-      return;
-    }
-    if (item.kind === 'what-if-home') {
-      onSelectWhatIfStudio?.();
-      return;
-    }
-    if (item.kind === 'what-if-card') {
-      onSelectWhatIfStudio?.(item.card.id);
-      return;
-    }
-    if (item.kind === 'diagrams-atlas-home') {
-      onSelectDiagramsAtlas?.();
-      return;
-    }
-    if (item.kind === 'diagram-plate') {
-      onSelectDiagramsAtlas?.(item.plate.id);
       return;
     }
     if (item.kind === 'practice-home') {
@@ -744,156 +606,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate"
                         dangerouslySetInnerHTML={{ __html: renderMathInText(plate.title) }}
                       />
-                    </div>
-                    <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </div>
-                );
-              }
-
-              if (item.kind === 'what-if-home') {
-                return (
-                  <div
-                    key="what-if-home"
-                    data-search-idx={idx}
-                    onClick={() => handleSelect(item)}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
-                      isSelected
-                        ? 'bg-violet-50/90 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/70'
-                        : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent'
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60">
-                          Twist Studio
-                        </span>
-                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                          Classes X &amp; XII &bull; {WHAT_IF_CARDS.length} Studios
-                        </span>
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                        &ldquo;What Happens If...&rdquo; Conceptual Twist Studio (Predict-First &amp; ↑/↓ Badges)
-                      </h4>
-                    </div>
-                    <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </div>
-                );
-              }
-
-              if (item.kind === 'what-if-card') {
-                const { card } = item;
-                return (
-                  <div
-                    key={`what-if-${card.id}`}
-                    data-search-idx={idx}
-                    onClick={() => handleSelect(item)}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
-                      isSelected
-                        ? 'bg-violet-50/80 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800'
-                        : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent'
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                          Class {card.classLevel === 12 ? 'XII' : 'X'}
-                        </span>
-                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                          {card.chapterLabel || `Ch ${card.chapterNumber}`}: {card.chapterTitle}
-                        </span>
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-violet-50 dark:bg-violet-950/60 text-violet-800 dark:text-violet-300 border border-violet-200/70 dark:border-violet-800/60">
-                          What-If Studio &bull; {card.cases.length} Twists
-                        </span>
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                        {card.title}
-                      </h4>
-                    </div>
-                    <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </div>
-                );
-              }
-
-              if (item.kind === 'diagrams-atlas-home') {
-                return (
-                  <div
-                    key="diagrams-atlas-home"
-                    data-search-idx={idx}
-                    onClick={() => handleSelect(item)}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
-                      isSelected
-                        ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70'
-                        : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent'
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                          Diagrams Atlas
-                        </span>
-                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                          Classes X &amp; XII &bull; {DIAGRAMS_ATLAS_PLATES.length} Exam Blueprints
-                        </span>
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                        Step-by-Step Must-Draw Diagrams Atlas (4-Step Drawing &amp; Label-Recall)
-                      </h4>
-                    </div>
-                    <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </div>
-                );
-              }
-
-              if (item.kind === 'diagram-plate') {
-                const { plate } = item;
-                return (
-                  <div
-                    key={`diag-${plate.id}`}
-                    data-search-idx={idx}
-                    onClick={() => handleSelect(item)}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
-                      isSelected
-                        ? 'bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800'
-                        : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent'
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                          Class {plate.classLevel === 12 ? 'XII' : 'X'}
-                        </span>
-                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                          {plate.chapterLabel || `Ch ${plate.chapterNumber}`}: {plate.chapterTitle}
-                        </span>
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
-                          {plate.variants.length > 1
-                            ? `Diagram Blueprint • ${plate.variants.length} Variants`
-                            : 'Diagram Blueprint'}
-                        </span>
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                        {plate.title}
-                      </h4>
                     </div>
                     <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

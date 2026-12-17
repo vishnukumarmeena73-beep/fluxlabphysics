@@ -58,8 +58,6 @@ interface ExploreHubProps {
   onOpenFormulaSheet: () => void;
   onOpenTop25: () => void;
   onOpenGraphsAtlas: () => void;
-  onOpenWhatIfStudio: () => void;
-  onOpenDiagramsAtlas: () => void;
   onOpenRayOpticsPractice: () => void;
 }
 
@@ -120,8 +118,6 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
   onOpenFormulaSheet,
   onOpenTop25,
   onOpenGraphsAtlas,
-  onOpenWhatIfStudio,
-  onOpenDiagramsAtlas,
   onOpenRayOpticsPractice,
 }) => {
   const uid = useId().replace(/:/g, '');
@@ -2838,7 +2834,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               type="button"
               id="explore-graphs-atlas-card"
               onClick={onOpenGraphsAtlas}
-              className="md:col-span-3 lg:col-span-2 group relative overflow-hidden text-left rounded-2xl border border-slate-200 dark:border-slate-800 border-t-[3px] border-t-amber-500 dark:border-t-amber-400 bg-white dark:bg-[#111827] p-6 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg hover:shadow-slate-900/5 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4 cursor-pointer"
+              className="md:col-span-6 lg:col-span-2 group relative overflow-hidden text-left rounded-2xl border border-slate-200 dark:border-slate-800 border-t-[3px] border-t-amber-500 dark:border-t-amber-400 bg-white dark:bg-[#111827] p-6 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg hover:shadow-slate-900/5 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4 cursor-pointer"
             >
               <div className="space-y-2.5">
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">
@@ -2853,52 +2849,6 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
                 Open Graphs Atlas <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-              </span>
-            </button>
-
-            {/* Edition 4: "What Happens If..." Studio */}
-            <button
-              type="button"
-              id="explore-what-if-card"
-              onClick={onOpenWhatIfStudio}
-              className="md:col-span-3 lg:col-span-3 group relative overflow-hidden text-left rounded-2xl border border-slate-200 dark:border-slate-800 border-t-[3px] border-t-violet-600 dark:border-t-violet-400 bg-white dark:bg-[#111827] p-6 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg hover:shadow-slate-900/5 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4 cursor-pointer"
-            >
-              <div className="space-y-2.5">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60">
-                  Conceptual Twists &bull; X &amp; XII
-                </span>
-                <h3 className="font-editorial font-medium text-xl text-slate-900 dark:text-white group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
-                  &ldquo;What Happens If...&rdquo; Studio
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  64 high-yield CBSE perturbation twists with live schematics, ↑/↓ quantity badges, and Predict-First mode.
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 dark:text-violet-400">
-                Explore Twists <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-              </span>
-            </button>
-
-            {/* Edition 5: Step-by-Step Diagrams Atlas */}
-            <button
-              type="button"
-              id="explore-diagrams-atlas-card"
-              onClick={onOpenDiagramsAtlas}
-              className="md:col-span-6 lg:col-span-3 group relative overflow-hidden text-left rounded-2xl border border-slate-200 dark:border-slate-800 border-t-[3px] border-t-emerald-600 dark:border-t-emerald-400 bg-white dark:bg-[#111827] p-6 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg hover:shadow-slate-900/5 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4 cursor-pointer"
-            >
-              <div className="space-y-2.5">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                  Drawing Blueprints &bull; X &amp; XII
-                </span>
-                <h3 className="font-editorial font-medium text-xl text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors">
-                  Step-by-Step Diagrams Atlas
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  16 step-by-step Class XII &amp; X exam diagrams with 4-stage drawing replay, key formulas, and Hide-Labels recall.
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                Open Diagrams Atlas <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
               </span>
             </button>
           </div>
