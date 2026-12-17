@@ -1661,15 +1661,76 @@ svg.diag-svg text {
   margin-bottom: 0;
 }
 
-/* Clean TikZ-in-LaTeX Diagram Card & Crisp Light / Slate-Dark Palette */
+/* Textbook Mathematical Declarations (Unbulleted, Zero Circles/Dots) */
+.physics-prose .c11-decl-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  margin: 0.15rem 0;
+  padding: 0.2rem 0 0.2rem 0.95rem;
+  border-left: 2px solid rgba(2, 132, 199, 0.28);
+}
+.dark .physics-prose .c11-decl-block {
+  border-left-color: rgba(56, 189, 248, 0.32);
+}
+.physics-prose .c11-decl-row {
+  display: grid;
+  grid-template-columns: minmax(15rem, max-content) 1fr;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.12rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+@media (max-width: 639px) {
+  .physics-prose .c11-decl-row {
+    grid-template-columns: 1fr;
+  }
+}
+.physics-prose .c11-decl-label {
+  color: #334155;
+  font-weight: 500;
+}
+.dark .physics-prose .c11-decl-label {
+  color: #cbd5e1;
+}
+.physics-prose .c11-decl-math {
+  color: #0f172a;
+}
+.dark .physics-prose .c11-decl-math {
+  color: #f8fafc;
+}
+
+/* Crisp Unbulleted Textbook Notes Lines */
+.physics-prose .c11-notes-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.physics-prose .c11-notes-lines > p {
+  margin: 0 !important;
+}
+.physics-prose .c11-inline-deriv ul,
+.physics-prose .c11-inline-deriv ol {
+  list-style: none !important;
+  padding-left: 0.75rem !important;
+  margin: 0.15rem 0 !important;
+}
+.physics-prose .c11-inline-deriv ul > li::before,
+.physics-prose .c11-inline-deriv ol > li::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Clean TikZ-in-LaTeX Diagram Card & Authentic NCERT Light / Dark Palette */
 .physics-prose figure.c11-tikz-card {
   margin: 0.35rem auto;
-  max-width: 34rem;
+  max-width: 35rem;
   width: 100%;
-  border-radius: 0.8rem;
-  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+  border: 1px solid #cbd5e1;
   background-color: #ffffff;
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.8rem;
   overflow: hidden;
 }
 .dark .physics-prose figure.c11-tikz-card {
@@ -1698,15 +1759,33 @@ svg.c11-tikz-svg {
   user-select: none;
   font-family: 'Inter', system-ui, sans-serif;
 }
-svg.c11-tikz-svg .tk-geom { stroke: #1e293b; fill: none; }
-svg.c11-tikz-svg .tk-geom-dashed { stroke: #475569; fill: none; stroke-dasharray: 4,3; }
-svg.c11-tikz-svg .tk-prism-face { fill: rgba(255, 247, 237, 0.75); stroke: #1e293b; }
-svg.c11-tikz-svg .tk-prism-side { fill: rgba(248, 250, 252, 0.9); stroke: #1e293b; }
-svg.c11-tikz-svg .tk-piston { fill: #e2e8f0; stroke: #1e293b; }
-svg.c11-tikz-svg .tk-liq { stroke: #cbd5e1; stroke-dasharray: 6,5; fill: none; }
+svg.c11-tikz-svg .tk-geom { stroke: #334155; fill: none; }
+svg.c11-tikz-svg .tk-geom-dashed { stroke: #64748b; fill: none; stroke-dasharray: 4,3; }
+svg.c11-tikz-svg .tk-glass { fill: rgba(203, 213, 225, 0.24); stroke: #334155; }
+svg.c11-tikz-svg .tk-water-solid { fill: #cbeeff; stroke: none; }
+svg.c11-tikz-svg .tk-water-line { stroke: #0284c7; fill: none; }
+svg.c11-tikz-svg .tk-wg-top { stop-color: #daf3ff; }
+svg.c11-tikz-svg .tk-wg-bot { stop-color: #b2e4fc; }
+svg.c11-tikz-svg .tk-peach-front { fill: #ffedd5; stroke: #9a3412; }
+svg.c11-tikz-svg .tk-peach-mid { fill: #fed7aa; stroke: #9a3412; }
+svg.c11-tikz-svg .tk-peach-deep { fill: #fdba74; stroke: #9a3412; }
+svg.c11-tikz-svg .tk-elem-water { fill: rgba(254, 215, 170, 0.68); stroke: #9a3412; }
+svg.c11-tikz-svg .tk-film-tint { fill: rgba(186, 230, 253, 0.58); stroke: none; }
+svg.c11-tikz-svg .tk-film-stretch { fill: rgba(254, 215, 170, 0.6); stroke: none; }
+svg.c11-tikz-svg .tk-prism-face { fill: #ffedd5; stroke: #334155; }
+svg.c11-tikz-svg .tk-prism-side { fill: #bae6fd; stroke: #334155; }
+svg.c11-tikz-svg .tk-piston { fill: #cbd5e1; stroke: #334155; }
+svg.c11-tikz-svg .tk-car { fill: #475569; stroke: #1e293b; }
+svg.c11-tikz-svg .tk-liq { stroke: #0284c7; stroke-opacity: 0.45; fill: none; }
 svg.c11-tikz-svg .tk-hg { fill: #94a3b8; stroke: #475569; }
-svg.c11-tikz-svg .tk-cyan { stroke: #0284c7; fill: none; }
-svg.c11-tikz-svg .tk-cyan-f { fill: #0284c7; }
+svg.c11-tikz-svg .tk-hg-top { stop-color: #cbd5e1; }
+svg.c11-tikz-svg .tk-hg-bot { stop-color: #94a3b8; }
+svg.c11-tikz-svg .tk-force { stroke: #dc2626; fill: none; }
+svg.c11-tikz-svg .tk-force-f { fill: #dc2626; }
+svg.c11-tikz-svg .tk-vel { stroke: #0369a1; fill: none; }
+svg.c11-tikz-svg .tk-vel-f { fill: #0369a1; }
+svg.c11-tikz-svg .tk-cyan { stroke: #0369a1; fill: none; }
+svg.c11-tikz-svg .tk-cyan-f { fill: #0369a1; }
 svg.c11-tikz-svg .tk-ink { fill: #0f172a; }
 svg.c11-tikz-svg .tk-muted { fill: #475569; }
 svg.c11-tikz-svg .tk-halo {
@@ -1718,11 +1797,29 @@ svg.c11-tikz-svg .tk-halo {
 
 .dark svg.c11-tikz-svg .tk-geom { stroke: #e2e8f0; fill: none; }
 .dark svg.c11-tikz-svg .tk-geom-dashed { stroke: #94a3b8; fill: none; stroke-dasharray: 4,3; }
-.dark svg.c11-tikz-svg .tk-prism-face { fill: rgba(51, 65, 85, 0.42); stroke: #e2e8f0; }
-.dark svg.c11-tikz-svg .tk-prism-side { fill: rgba(30, 41, 59, 0.65); stroke: #e2e8f0; }
-.dark svg.c11-tikz-svg .tk-piston { fill: #334155; stroke: #e2e8f0; }
-.dark svg.c11-tikz-svg .tk-liq { stroke: #334155; stroke-dasharray: 6,5; fill: none; }
+.dark svg.c11-tikz-svg .tk-glass { fill: rgba(148, 163, 184, 0.12); stroke: #cbd5e1; }
+.dark svg.c11-tikz-svg .tk-water-solid { fill: rgba(14, 116, 144, 0.36); stroke: none; }
+.dark svg.c11-tikz-svg .tk-water-line { stroke: #38bdf8; fill: none; }
+.dark svg.c11-tikz-svg .tk-wg-top { stop-color: rgba(14, 116, 144, 0.42); }
+.dark svg.c11-tikz-svg .tk-wg-bot { stop-color: rgba(8, 47, 73, 0.72); }
+.dark svg.c11-tikz-svg .tk-peach-front { fill: rgba(251, 146, 60, 0.24); stroke: #fdba74; }
+.dark svg.c11-tikz-svg .tk-peach-mid { fill: rgba(234, 88, 12, 0.34); stroke: #fdba74; }
+.dark svg.c11-tikz-svg .tk-peach-deep { fill: rgba(194, 65, 12, 0.44); stroke: #fdba74; }
+.dark svg.c11-tikz-svg .tk-elem-water { fill: rgba(251, 146, 60, 0.28); stroke: #fdba74; }
+.dark svg.c11-tikz-svg .tk-film-tint { fill: rgba(56, 189, 248, 0.2); stroke: none; }
+.dark svg.c11-tikz-svg .tk-film-stretch { fill: rgba(251, 146, 60, 0.25); stroke: none; }
+.dark svg.c11-tikz-svg .tk-prism-face { fill: rgba(251, 146, 60, 0.26); stroke: #e2e8f0; }
+.dark svg.c11-tikz-svg .tk-prism-side { fill: rgba(56, 189, 248, 0.18); stroke: #e2e8f0; }
+.dark svg.c11-tikz-svg .tk-piston { fill: #334155; stroke: #cbd5e1; }
+.dark svg.c11-tikz-svg .tk-car { fill: #94a3b8; stroke: #e2e8f0; }
+.dark svg.c11-tikz-svg .tk-liq { stroke: #38bdf8; stroke-opacity: 0.45; fill: none; }
 .dark svg.c11-tikz-svg .tk-hg { fill: #64748b; stroke: #cbd5e1; }
+.dark svg.c11-tikz-svg .tk-hg-top { stop-color: #94a3b8; }
+.dark svg.c11-tikz-svg .tk-hg-bot { stop-color: #475569; }
+.dark svg.c11-tikz-svg .tk-force { stroke: #f87171; fill: none; }
+.dark svg.c11-tikz-svg .tk-force-f { fill: #f87171; }
+.dark svg.c11-tikz-svg .tk-vel { stroke: #38bdf8; fill: none; }
+.dark svg.c11-tikz-svg .tk-vel-f { fill: #38bdf8; }
 .dark svg.c11-tikz-svg .tk-cyan { stroke: #38bdf8; fill: none; }
 .dark svg.c11-tikz-svg .tk-cyan-f { fill: #38bdf8; }
 .dark svg.c11-tikz-svg .tk-ink { fill: #f8fafc; }

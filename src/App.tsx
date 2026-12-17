@@ -3967,7 +3967,6 @@ export default function App() {
   const [topicJumpStripSlotEl, setTopicJumpStripSlotEl] = useState<HTMLElement | null>(null);
   const [class11SidebarSlotEl, setClass11SidebarSlotEl] = useState<HTMLElement | null>(null);
   const [class11OutlineSlotEl, setClass11OutlineSlotEl] = useState<HTMLElement | null>(null);
-  const [class11BannerSlotEl, setClass11BannerSlotEl] = useState<HTMLElement | null>(null);
 
   const selectedClass = portalClass;
   const isClass12 = isClass12Curriculum(selectedClass);
@@ -4727,7 +4726,6 @@ export default function App() {
     setNoteFontSizeSlotEl(document.getElementById('note-font-size-slot'));
     setTopicJumpStripSlotEl(document.getElementById('topic-jump-strip-slot'));
     setClass11OutlineSlotEl(document.getElementById('class11-outline-sidebar-slot'));
-    setClass11BannerSlotEl(document.getElementById('class11-chapter-banner-slot'));
     mountTop25BoardController();
 
     let c12PracticeSidebarSlot = document.getElementById('class12-practice-sidebar-slot');
@@ -5504,41 +5502,6 @@ export default function App() {
             })}
           </div>,
           topicJumpStripSlotEl
-        )}
-      {isStudyRoute &&
-        isClass11 &&
-        !isFocusedNote &&
-        Number(portalChapter) === 9 &&
-        class11BannerSlotEl &&
-        createPortal(
-          <div
-            id="class11-ch9-progress-banner"
-            className="mb-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090D16] px-4 py-3 sm:px-5 shadow-2xs"
-            role="region"
-            aria-label="Chapter 9 Three-Part Syllabus Progress"
-          >
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500 mr-1">
-                NCERT Ch 9 Split:
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70 font-semibold">
-                <span aria-hidden="true">✓</span>
-                Part 1: Statics &amp; Pressure (9.1–9.2.4)
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70 font-semibold">
-                <span aria-hidden="true">✓</span>
-                Part 2: Bernoulli &amp; Viscosity (9.3–9.5.1)
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70 font-semibold">
-                <span aria-hidden="true">✓</span>
-                Part 3: Surface Tension &amp; Capillarity (9.6–9.6.5)
-                <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-600 dark:bg-emerald-400 text-white dark:text-slate-950">
-                  Chapter Complete
-                </span>
-              </span>
-            </div>
-          </div>,
-          class11BannerSlotEl,
         )}
       {isStudyRoute &&
         isClass11 &&

@@ -262,14 +262,14 @@ export const CLASS11_DERIVATIONS_INDEX: Class11DerivationEntry[] = [
     id: 'deriv-excess-pressure',
     chapter: 9,
     chapterTitle: CLASS11_CHAPTER_TITLES[9],
-    title: 'Excess Pressure Inside a Liquid Drop (2S/R) & Soap Bubble (4S/R)',
+    title: 'Excess Pressure Inside a Liquid Drop (2S/r) & Soap Bubble (4S/r)',
     keywords: ['surface tension', 'drop', 'soap bubble', 'excess pressure', 'virtual work'],
   },
   {
     id: 'deriv-capillary-rise',
     chapter: 9,
     chapterTitle: CLASS11_CHAPTER_TITLES[9],
-    title: 'Capillary Rise Formula (h = 2S cos θ / rρg) via Meniscus Pressure Balance',
+    title: 'Capillary Rise Formula (h = 2S cos θ / ρga) via Meniscus Pressure Balance',
     keywords: ['meniscus', 'contact angle', 'capillarity', 'ascent formula', 'jurin law'],
   },
 

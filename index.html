@@ -3398,11 +3398,34 @@
                 mutated = true;
               } else {
                 const idx = dbMap.get(entry.id);
-                if (!db.entries[idx].updatedAt && db.entries[idx].content !== entry.content) {
+                if (
+                  !db.entries[idx].updatedAt &&
+                  (db.entries[idx].content !== entry.content ||
+                    db.entries[idx].title !== entry.title ||
+                    db.entries[idx].sourceBadge !== entry.sourceBadge ||
+                    db.entries[idx].pyqTag !== entry.pyqTag)
+                ) {
                   db.entries[idx] = JSON.parse(JSON.stringify(entry));
                   mutated = true;
                 }
               }
+            }
+            const beforeLen = db.entries.length;
+            db.entries = db.entries.filter((e) => {
+              if (!e) return false;
+              const chKey = `${e.classLevel}::${Number(e.chapterNum)}`;
+              if (
+                affectedChapterKeys.has(chKey) &&
+                !e.updatedAt &&
+                !bundleRank.has(e.id) &&
+                /^xi-9-not-\d+$/.test(String(e.id || ''))
+              ) {
+                return false;
+              }
+              return true;
+            });
+            if (db.entries.length !== beforeLen) {
+              mutated = true;
             }
             for (const chKey of affectedChapterKeys) {
               const slotIndices = [];
