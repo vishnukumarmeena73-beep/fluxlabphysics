@@ -337,8 +337,8 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
       {/* ==================== ATMOSPHERIC DEEP TEAL HERO HEADER ==================== */}
       <section
         aria-label="FluxLab Learning Hub Hero"
-        className={`relative overflow-hidden bg-gradient-to-br from-[#0c3b46] via-[#114f5c] to-[#0b2a36] text-white rounded-b-[32px] sm:rounded-b-[44px] shadow-[0_18px_50px_-24px_rgba(11,42,54,0.65)] ${
-          activeTab === 'home' ? 'pt-9 pb-12 sm:pt-12 sm:pb-16' : 'pt-6 pb-8 sm:pt-8 sm:pb-10'
+        className={`relative overflow-hidden bg-gradient-to-br from-[#0c3b46] via-[#114f5c] to-[#0b2a36] text-white rounded-b-[28px] sm:rounded-b-[36px] shadow-[0_16px_44px_-24px_rgba(11,42,54,0.65)] ${
+          activeTab === 'home' ? 'pt-6 pb-7 md:pt-7 md:pb-8' : 'pt-5 pb-6 md:pt-6 md:pb-7'
         }`}
       >
         <HeroAtmospherePattern />
@@ -353,16 +353,16 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
           {/* Eyebrow + Emblem */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11px] sm:text-xs font-semibold tracking-wide text-teal-100 mb-4">
-            <FluxLabLogo size={20} showWordmark={false} />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11px] font-semibold tracking-wide text-teal-100 mb-2.5">
+            <FluxLabLogo size={18} showWordmark={false} />
             <span>CBSE Classes IX–XII · Physics, Chemistry, Mathematics &amp; Economics</span>
           </div>
 
           <h1
-            className={`font-extrabold tracking-tight text-white max-w-3xl leading-[1.08] ${
+            className={`font-extrabold tracking-tight text-white max-w-3xl leading-tight ${
               activeTab === 'home'
-                ? 'text-3xl sm:text-5xl lg:text-[54px]'
-                : 'text-2xl sm:text-4xl'
+                ? 'text-3xl md:text-[2.5rem]'
+                : 'text-2xl sm:text-3xl'
             }`}
             style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}
           >
@@ -373,27 +373,27 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
           </h1>
 
           {activeTab === 'home' && (
-            <p className="mt-3 text-sm sm:text-base text-teal-100/90 max-w-2xl leading-relaxed">
-              A curated multi-subject gallery for NCERT derivations, board-level practice sets, visual atlases, and interactive STEM labs.
+            <p className="mt-1.5 text-sm text-teal-100/90 max-w-3xl leading-snug">
+              A curated multi-subject gallery for NCERT derivations, board-level practice sets, visual atlases, and interactive STEM &amp; Economics labs.
             </p>
           )}
 
           {/* Centered Rounded-Full Frosted Search Pill (triggers Ctrl+K modal) */}
-          <div className={`w-full max-w-2xl ${activeTab === 'home' ? 'mt-7' : 'mt-5'}`}>
+          <div className={`w-full max-w-2xl ${activeTab === 'home' ? 'mt-4' : 'mt-3.5'}`}>
             <button
               type="button"
               id="hero-global-search-pill"
               onClick={onOpenSearch}
               aria-label="Search chapters, derivations, formulas, or practice sets (Ctrl+K)"
-              className="group w-full flex items-center justify-between gap-3 rounded-full bg-white/14 hover:bg-white/20 focus-visible:bg-white/22 border border-white/25 hover:border-white/40 backdrop-blur-xl px-5 py-3.5 sm:py-4 text-left shadow-lg shadow-slate-950/20 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="group w-full flex items-center justify-between gap-3 rounded-full bg-white/14 hover:bg-white/20 focus-visible:bg-white/22 border border-white/25 hover:border-white/40 backdrop-blur-xl px-5 py-2.5 text-left shadow-lg shadow-slate-950/20 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               <span className="flex items-center gap-3 min-w-0">
-                <Search className="w-5 h-5 text-teal-100 shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true" />
-                <span className="text-sm sm:text-[15px] text-white/90 truncate">
+                <Search className="w-4 h-4 text-teal-100 shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true" />
+                <span className="text-sm text-white/90 truncate">
                   Search chapters, derivations, formulas, or practice sets...
                 </span>
               </span>
-              <kbd className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold text-teal-50 shrink-0">
+              <kbd className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold text-teal-50 shrink-0">
                 Ctrl+K
               </kbd>
             </button>
@@ -402,14 +402,14 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
           {/* Horizontal Quick-Jump Topic Chips */}
           <div
             aria-label="Quick-jump topics"
-            className="mt-5 w-full max-w-5xl flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 px-1"
+            className="mt-3 md:mt-3.5 w-full max-w-5xl flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-0.5 px-1"
           >
             {QUICK_CHIPS.map((chip) => (
               <button
                 key={chip.id}
                 type="button"
                 onClick={() => handleQuickChip(chip.id)}
-                className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/22 border border-white/18 text-[12px] font-semibold text-teal-50 hover:text-white whitespace-nowrap shrink-0 backdrop-blur-md transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 hover:bg-white/22 border border-white/18 text-[12px] font-semibold text-teal-50 hover:text-white whitespace-nowrap shrink-0 backdrop-blur-md transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 {chip.label}
               </button>
@@ -424,56 +424,56 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
             VIEW 1: HOME (Subject Portals + Featured Exhibit + Carousel + Strip)
             ================================================================= */}
         {activeTab === 'home' && (
-          <div className="space-y-12 sm:space-y-14 pt-9 sm:pt-11">
+          <div className="space-y-10 sm:space-y-12 mt-5 md:mt-6">
             {/* Primary "Explore Subjects" Portal Row (Always Visible on Home) */}
             <section aria-labelledby={`${uid}-subjects-heading`}>
-              <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+              <div className="flex flex-wrap items-end justify-between gap-2 mb-3.5">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-400">
                     Multi-Subject Hub
                   </p>
                   <h2
                     id={`${uid}-subjects-heading`}
-                    className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5"
+                    className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mt-0.5"
                   >
                     Explore Subjects
                   </h2>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Choose your standalone learning portal
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
                 {/* 1. Physics (in-app tab switch to Classes) */}
                 <button
                   type="button"
                   id="subject-portal-physics"
                   onClick={() => switchTab('classes', { classFilter: 'ALL', scrollToContent: true })}
-                  className="group relative h-[286px] sm:h-[304px] rounded-[26px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
+                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
                     <PhysicsPortalArt />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/38 to-slate-950/12" />
-                  <div className="relative h-full p-5 flex flex-col justify-between">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
+                  <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/40 backdrop-blur-md text-[11px] font-bold text-cyan-100">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/40 backdrop-blur-md text-[10px] font-bold text-cyan-100">
                         <span className="w-1.5 h-1.5 rounded-full bg-cyan-300" aria-hidden="true" />
                         Active Portal
                       </span>
-                      <span className="w-9 h-9 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
-                        <Atom className="w-4 h-4" aria-hidden="true" />
+                      <span className="w-7 h-7 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                        <Atom className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-2xl font-extrabold text-white tracking-tight">Physics</h3>
-                      <p className="text-xs sm:text-[13px] text-slate-200/95 leading-relaxed mt-1.5">
+                      <h3 className="text-xl font-extrabold text-white tracking-tight leading-tight">Physics</h3>
+                      <p className="text-xs text-slate-200/95 leading-snug mt-1 line-clamp-2">
                         Classes IX–XII · NCERT Notes, Derivations, Graphs Atlas &amp; Ray Optics Set
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-950 text-xs font-bold group-hover:bg-cyan-200 transition-colors">
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[11px] font-bold group-hover:bg-cyan-200 transition-colors">
                         Explore Physics
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </div>
@@ -483,33 +483,33 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 <a
                   id="subject-portal-chemistry"
                   href="/chemistry/"
-                  className="group relative h-[286px] sm:h-[304px] rounded-[26px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
+                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
                     <ChemistryPortalArt />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/38 to-slate-950/12" />
-                  <div className="relative h-full p-5 flex flex-col justify-between">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
+                  <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/22 border border-amber-300/45 backdrop-blur-md text-[11px] font-bold text-amber-100">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/22 border border-amber-300/45 backdrop-blur-md text-[10px] font-bold text-amber-100">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
                         Live Portal
                       </span>
-                      <span className="w-9 h-9 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
-                        <FlaskConical className="w-4 h-4" aria-hidden="true" />
+                      <span className="w-7 h-7 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                        <FlaskConical className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
                     <div>
                       <div className="flex items-baseline gap-2">
-                        <h3 className="text-2xl font-extrabold text-white tracking-tight">Chemistry</h3>
+                        <h3 className="text-xl font-extrabold text-white tracking-tight leading-tight">Chemistry</h3>
                         <span className="text-[11px] font-semibold text-amber-200/95">ChemAtelier</span>
                       </div>
-                      <p className="text-xs sm:text-[13px] text-slate-200/95 leading-relaxed mt-1.5">
+                      <p className="text-xs text-slate-200/95 leading-snug mt-1 line-clamp-2">
                         Classes IX–XII · 3D Orbitals, Rutherford, SHE EMF &amp; Kinetics Labs
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-950 text-xs font-bold group-hover:bg-amber-200 transition-colors">
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[11px] font-bold group-hover:bg-amber-200 transition-colors">
                         Open ChemAtelier
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </div>
@@ -519,29 +519,29 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 <a
                   id="subject-portal-mathematics"
                   href="/mathematics/"
-                  className="group relative h-[286px] sm:h-[304px] rounded-[26px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
+                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
                     <MathematicsPortalArt />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/38 to-slate-950/12" />
-                  <div className="relative h-full p-5 flex flex-col justify-between">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
+                  <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-400/22 border border-violet-300/40 backdrop-blur-md text-[11px] font-bold text-violet-100">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-400/22 border border-violet-300/40 backdrop-blur-md text-[10px] font-bold text-violet-100">
                         Portal
                       </span>
-                      <span className="w-9 h-9 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white text-sm font-bold">
+                      <span className="w-7 h-7 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white text-xs font-bold">
                         ∫x
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-2xl font-extrabold text-white tracking-tight">Mathematics</h3>
-                      <p className="text-xs sm:text-[13px] text-slate-200/95 leading-relaxed mt-1.5">
+                      <h3 className="text-xl font-extrabold text-white tracking-tight leading-tight">Mathematics</h3>
+                      <p className="text-xs text-slate-200/95 leading-snug mt-1 line-clamp-2">
                         Classes IX–XII · Calculus, Vectors, Matrices &amp; Interactive Visualizers
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-950 text-xs font-bold group-hover:bg-violet-200 transition-colors">
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[11px] font-bold group-hover:bg-violet-200 transition-colors">
                         Open Mathematics
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </div>
@@ -551,29 +551,29 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 <a
                   id="subject-portal-economics"
                   href="/economics/"
-                  className="group relative h-[286px] sm:h-[304px] rounded-[26px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
+                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
                     <EconomicsPortalArt />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/38 to-slate-950/12" />
-                  <div className="relative h-full p-5 flex flex-col justify-between">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
+                  <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-400/22 border border-orange-300/40 backdrop-blur-md text-[11px] font-bold text-orange-100">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-400/22 border border-orange-300/40 backdrop-blur-md text-[10px] font-bold text-orange-100">
                         Portal
                       </span>
-                      <span className="w-9 h-9 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
-                        <LineChart className="w-4 h-4" aria-hidden="true" />
+                      <span className="w-7 h-7 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                        <LineChart className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-2xl font-extrabold text-white tracking-tight">Economics</h3>
-                      <p className="text-xs sm:text-[13px] text-slate-200/95 leading-relaxed mt-1.5">
+                      <h3 className="text-xl font-extrabold text-white tracking-tight leading-tight">Economics</h3>
+                      <p className="text-xs text-slate-200/95 leading-snug mt-1 line-clamp-2">
                         Classes XI–XII · Macroeconomics, Statistics &amp; Indian Economic Development
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-950 text-xs font-bold group-hover:bg-orange-200 transition-colors">
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[11px] font-bold group-hover:bg-orange-200 transition-colors">
                         Open Economics
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </div>
