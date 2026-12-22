@@ -54,6 +54,7 @@ import {
   SnellPrismDiagram,
   VenturiBernoulliDiagram,
 } from './RealPhysicsDiagrams';
+import { ChapterConceptBanner } from './ChapterConceptDiagrams';
 import { trackEvent } from '../utils/analytics';
 
 export type { CurriculumClass, HubTab };
@@ -919,34 +920,20 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                      {items.map((ch) => {
-                        const branchMeta = BRANCH_META_MAP[ch.branch];
-                        return (
+                      {items.map((ch) => (
                           <button
                             key={`${ch.classLevel}-${ch.num}`}
                             type="button"
                             onClick={() => onNavigateStudy(ch.classLevel, ch.num)}
                             className="group rounded-[22px] overflow-hidden bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                           >
-                            {/* Thematic Gradient Card Header */}
-                            <div className={`relative h-24 bg-gradient-to-br ${branchMeta.headerGradient} p-4 flex items-start justify-between text-white overflow-hidden`}>
-                              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/18 border border-white/25 backdrop-blur-md text-[11px] font-bold tracking-wide">
-                                {formatChapterCode(ch.num)}
-                              </span>
-                              <div className="flex items-center gap-1.5">
-                                {ch.badge && (
-                                  <span className="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
-                                    {ch.badge}
-                                  </span>
-                                )}
-                                <span className="w-8 h-8 rounded-full bg-white/14 border border-white/20 flex items-center justify-center">
-                                  <BranchIcon branch={ch.branch} className="w-4 h-4" />
-                                </span>
-                              </div>
-                              <div className="absolute bottom-2.5 left-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/80">
-                                {branchMeta.shortLabel}
-                              </div>
-                            </div>
+                            {/* Unique Core-Concept Physics SVG Schematic Banner */}
+                            <ChapterConceptBanner
+                              classLevel={ch.classLevel}
+                              chapterNum={ch.num}
+                              chapterCodeLabel={formatChapterCode(ch.num)}
+                              badge={ch.badge}
+                            />
 
                             {/* Card Body */}
                             <div className="p-4 flex-1 flex flex-col justify-between gap-3">
@@ -968,8 +955,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                               </div>
                             </div>
                           </button>
-                        );
-                      })}
+                      ))}
                     </div>
                   </section>
                 );
