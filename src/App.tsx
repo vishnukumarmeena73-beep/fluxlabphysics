@@ -7,7 +7,11 @@ import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot, Root } from 'react-dom/client';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ExploreHub, CurriculumClass as HubCurriculumClass } from './components/ExploreHub';
+import {
+  ExploreHub,
+  CurriculumClass as HubCurriculumClass,
+  HubTab,
+} from './components/ExploreHub';
 import { Class11OutlineSidebar, type Class11OutlineLabMeta } from './components/Class11OutlineSidebar';
 import { FluxLabLogo } from './components/FluxLabLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
@@ -3694,11 +3698,21 @@ function readSavedStudyState(): { classLevel: HubCurriculumClass; chapterNum: nu
 }
 
 function saveStudyState(cls: HubCurriculumClass, ch: number) {
+  const clamped = clampChapterForClass(cls, ch);
   try {
     localStorage.setItem(
       LAST_STUDY_STORAGE_KEY,
-      JSON.stringify({ classLevel: cls, chapterNum: clampChapterForClass(cls, ch) }),
+      JSON.stringify({ classLevel: cls, chapterNum: clamped }),
     );
+    const recentRaw = localStorage.getItem('fluxlabRecentChapters');
+    const prev: Array<{ classLevel: HubCurriculumClass; chapterNum: number; timestamp: number }> =
+      recentRaw ? JSON.parse(recentRaw) : [];
+    const safePrev = Array.isArray(prev) ? prev : [];
+    const filtered = safePrev.filter(
+      (item) => !(item?.classLevel === cls && Number(item?.chapterNum) === clamped),
+    );
+    const next = [{ classLevel: cls, chapterNum: clamped, timestamp: Date.now() }, ...filtered].slice(0, 8);
+    localStorage.setItem('fluxlabRecentChapters', JSON.stringify(next));
   } catch {}
 }
 
@@ -3827,6 +3841,74 @@ const ChemistrySwitchLink: React.FC<{
   </a>
 );
 
+/** Plain full-page anchor pill linking FluxLab Physics to Simulations (/simulations/). */
+const SimulationsSwitchLink: React.FC<{
+  id: string;
+  compact?: boolean;
+  abbreviate?: boolean;
+  iconOnlyBelowMd?: boolean;
+  hideOnNarrowMobileStudy?: boolean;
+}> = ({
+  id,
+  compact = false,
+  abbreviate = false,
+  iconOnlyBelowMd = false,
+  hideOnNarrowMobileStudy = false,
+}) => (
+  <a
+    id={id}
+    href="/simulations/"
+    aria-label="Simulations — Interactive Physics Simulations"
+    title="Open Interactive Physics Simulations"
+    className={`${
+      hideOnNarrowMobileStudy ? 'hidden min-[480px]:inline-flex' : 'inline-flex'
+    } items-center rounded-full border border-teal-200/90 dark:border-teal-800/80 bg-teal-50/85 dark:bg-teal-950/55 hover:bg-teal-100/90 dark:hover:bg-teal-900/60 hover:border-teal-300 dark:hover:border-teal-700 text-teal-800 dark:text-teal-300 font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs ${
+      compact
+        ? abbreviate
+          ? 'gap-1 px-1.5 py-1 text-[11px]'
+          : 'gap-1 px-2 py-1 text-[11px]'
+        : iconOnlyBelowMd
+          ? 'gap-1.5 px-1.5 md:px-2.5 py-1 text-[11px] md:text-xs'
+          : 'gap-1.5 px-2 md:px-2.5 py-1 text-[11px] md:text-xs'
+    }`}
+  >
+    <svg
+      className={`${compact ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-teal-600 dark:text-teal-400 shrink-0`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(45 12 12)" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-45 12 12)" />
+    </svg>
+    {compact ? (
+      abbreviate ? (
+        <>
+          <span className="hidden min-[540px]:inline">Simulations</span>
+          <span className="min-[540px]:hidden">Sims</span>
+        </>
+      ) : (
+        <>
+          <span className="hidden min-[470px]:inline">Simulations</span>
+          <span className="min-[470px]:hidden">Sims</span>
+        </>
+      )
+    ) : iconOnlyBelowMd ? (
+      <span className="hidden md:inline">Simulations</span>
+    ) : (
+      <>
+        <span className="hidden md:inline">Simulations</span>
+        <span className="md:hidden">Sims</span>
+      </>
+    )}
+  </a>
+);
+
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
@@ -3849,6 +3931,7 @@ export default function App() {
   });
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [hubTab, setHubTab] = useState<HubTab>('home');
   const [formulaSheetRequest, setFormulaSheetRequest] = useState<{
     chapterNum: number;
     classId: string | null;
@@ -3965,6 +4048,18 @@ export default function App() {
       document.documentElement.classList.toggle('dark', theme === 'dark');
     } catch {}
   }, [theme]);
+
+  // Mark active route scope on <html> so hub header stays clean and gallery-themed
+  useEffect(() => {
+    try {
+      document.documentElement.setAttribute('data-flux-route', isExploreRoute ? 'hub' : 'app');
+    } catch {}
+    return () => {
+      try {
+        document.documentElement.removeAttribute('data-flux-route');
+      } catch {}
+    };
+  }, [isExploreRoute]);
 
   // Sync Class X editorial reading text size with <html> and localStorage
   useEffect(() => {
@@ -4969,10 +5064,13 @@ export default function App() {
           <button
             type="button"
             id="fluxlab-brand-home-btn"
-            onClick={() => navigate('/')}
+            onClick={() => {
+              setHubTab('home');
+              navigate('/');
+            }}
             aria-label="FluxLab Explore Home"
-            title="Return to FluxLab Explore Hub"
-            className="flex items-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 hover:opacity-90 transition-opacity"
+            title="Return to FluxLab Learning Hub"
+            className="flex items-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 hover:opacity-90 transition-opacity"
           >
             <FluxLabLogo size={32} showWordmark={true} />
           </button>,
@@ -4981,62 +5079,150 @@ export default function App() {
 
       {routePillSlotEl &&
         createPortal(
-          <nav
-            aria-label="Workspace Switcher"
-            className="inline-flex items-center gap-2 lg:gap-3.5 xl:gap-5 ml-1 sm:ml-2 xl:ml-4 text-[12px] xl:text-[13px] font-semibold"
-          >
-            <button
-              type="button"
-              id="nav-explore-pill-btn"
-              onClick={() => navigate('/')}
-              aria-current={isExploreRoute ? 'page' : undefined}
-              className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                isExploreRoute
-                  ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+          isExploreRoute ? (
+            <nav
+              aria-label="Hub sections"
+              className="hub-center-tabs inline-flex items-center gap-1 p-1 rounded-full bg-[#f3f2ee]/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 shadow-2xs"
             >
-              Explore
-            </button>
-            <button
-              type="button"
-              id="nav-study-pill-btn"
-              onClick={handleGoToLastStudy}
-              aria-current={isStudyRoute ? 'page' : undefined}
-              className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                isStudyRoute
-                  ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+              {(
+                [
+                  { id: 'home', label: 'Home', shortLabel: 'Home' },
+                  { id: 'classes', label: 'Classes', shortLabel: 'Classes' },
+                  { id: 'practice', label: 'Practice & Tools', shortLabel: 'Practice' },
+                  { id: 'explore', label: 'Explore', shortLabel: 'Explore' },
+                ] as Array<{ id: HubTab; label: string; shortLabel: string }>
+              ).map((tab) => {
+                const active = hubTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    id={`hub-nav-tab-${tab.id}`}
+                    onClick={() => {
+                      setHubTab(tab.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    aria-current={active ? 'page' : undefined}
+                    className={`px-3 xl:px-3.5 py-1.5 rounded-full text-[12px] font-bold transition-all whitespace-nowrap cursor-pointer ${
+                      active
+                        ? 'bg-[#0c3b46] text-white dark:bg-cyan-400 dark:text-slate-950 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
+                    }`}
+                  >
+                    <span className="xl:hidden">{tab.shortLabel}</span>
+                    <span className="hidden xl:inline">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          ) : (
+            <nav
+              aria-label="Workspace Switcher"
+              className="inline-flex items-center gap-1.5 md:gap-2 lg:gap-3.5 xl:gap-5 ml-0.5 md:ml-2 xl:ml-4 text-[11px] md:text-[12px] xl:text-[13px] font-semibold"
             >
-              Study
-            </button>
-            <button
-              type="button"
-              id="nav-graphs-atlas-pill-btn"
-              onClick={() => navigate('/graphs-atlas')}
-              aria-current={isGraphsAtlasRoute ? 'page' : undefined}
-              className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                isGraphsAtlasRoute
-                  ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <span className="xl:hidden">Graphs</span>
-              <span className="hidden xl:inline">Graphs Atlas</span>
-            </button>
-            <ChemistrySwitchLink id="nav-chemistry-pill-link" />
-          </nav>,
+              <button
+                type="button"
+                id="nav-explore-pill-btn"
+                onClick={() => {
+                  setHubTab('home');
+                  navigate('/');
+                }}
+                aria-current={isExploreRoute ? 'page' : undefined}
+                className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                  isExploreRoute
+                    ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                Explore
+              </button>
+              <button
+                type="button"
+                id="nav-study-pill-btn"
+                onClick={handleGoToLastStudy}
+                aria-current={isStudyRoute ? 'page' : undefined}
+                className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                  isStudyRoute
+                    ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                Study
+              </button>
+              <button
+                type="button"
+                id="nav-graphs-atlas-pill-btn"
+                onClick={() => navigate('/graphs-atlas')}
+                aria-current={isGraphsAtlasRoute ? 'page' : undefined}
+                className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                  isGraphsAtlasRoute
+                    ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <span className="xl:hidden">Graphs</span>
+                <span className="hidden xl:inline">Graphs Atlas</span>
+              </button>
+              <ChemistrySwitchLink id="nav-chemistry-pill-link" />
+              <SimulationsSwitchLink
+                id="nav-simulations-pill-link"
+                iconOnlyBelowMd={isStudyRoute && (isClass12 || isClass11)}
+              />
+            </nav>
+          ),
           routePillSlotEl,
+        )}
+
+      {isExploreRoute &&
+        publicHeaderNavEl &&
+        createPortal(
+          <div
+            aria-label="Subject portals switcher"
+            className="hidden lg:inline-flex items-center gap-0.5 p-0.5 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 text-[11px] font-semibold shrink-0"
+          >
+            <span className="px-2.5 py-1 rounded-full bg-[#0c3b46]/10 dark:bg-cyan-400/15 text-[#0c3b46] dark:text-cyan-300 font-bold whitespace-nowrap">
+              Physics
+            </span>
+            <a
+              href="/chemistry/"
+              className="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 hover:text-teal-800 dark:hover:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+            >
+              <span className="xl:hidden">Chem</span>
+              <span className="hidden xl:inline">Chemistry</span>
+            </a>
+            <a
+              href="/mathematics/"
+              className="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 hover:text-violet-800 dark:hover:text-violet-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+            >
+              <span className="xl:hidden">Maths</span>
+              <span className="hidden xl:inline">Mathematics</span>
+            </a>
+            <a
+              href="/economics/"
+              className="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 hover:text-orange-800 dark:hover:text-orange-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+            >
+              <span className="xl:hidden">Econ</span>
+              <span className="hidden xl:inline">Economics</span>
+            </a>
+          </div>,
+          publicHeaderNavEl,
         )}
 
       {mobileChemistrySlotEl &&
         createPortal(
-          <ChemistrySwitchLink
-            id="mobile-nav-chemistry-link"
-            compact
-            abbreviate={isStudyRoute}
-          />,
+          <div className="inline-flex items-center gap-1">
+            <ChemistrySwitchLink
+              id="mobile-nav-chemistry-link"
+              compact
+              abbreviate={isStudyRoute}
+            />
+            <SimulationsSwitchLink
+              id="mobile-nav-simulations-link"
+              compact
+              abbreviate={isStudyRoute}
+              hideOnNarrowMobileStudy={isStudyRoute && (isClass12 || isClass11)}
+            />
+          </div>,
           mobileChemistrySlotEl,
         )}
 
@@ -5045,6 +5231,9 @@ export default function App() {
         createPortal(
           <ExploreHub
             theme={theme}
+            activeTab={hubTab}
+            onTabChange={setHubTab}
+            onOpenSearch={() => setIsSearchOpen(true)}
             onNavigateStudy={navigateToStudy}
             onOpenFormulaSheet={handleOpenFormulaSheetFromHub}
             onOpenTop25={handleOpenTop25FromHub}

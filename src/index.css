@@ -1879,3 +1879,35 @@ svg.c11-tikz-svg .tk-halo {
 .dark .physics-prose details.c11-selfcheck-item .c11-selfcheck-ans {
   color: #cbd5e1;
 }
+
+/* ==========================================================================
+   FluxLab Learning Hub Header Chrome (Scoped strictly to `/` homepage)
+   ========================================================================== */
+html[data-flux-route='hub'] #top-navbar {
+  background-color: rgba(248, 247, 244, 0.88);
+  border-bottom-color: rgba(226, 224, 217, 0.85);
+}
+html.dark[data-flux-route='hub'] #top-navbar {
+  background-color: rgba(11, 17, 32, 0.88);
+  border-bottom-color: rgba(30, 41, 59, 0.85);
+}
+html[data-flux-route='hub'] #top-navbar > div {
+  position: relative;
+}
+@media (min-width: 1360px) {
+  html[data-flux-route='hub'] .hub-center-tabs {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+/* Compact circular search icon button on hub header since hero has full pill search */
+html[data-flux-route='hub'] #quick-search-trigger {
+  padding: 0.5rem;
+  border-radius: 9999px;
+}
+html[data-flux-route='hub'] #quick-search-trigger .search-label-full,
+html[data-flux-route='hub'] #quick-search-trigger .search-label-short,
+html[data-flux-route='hub'] #quick-search-trigger .search-kbd-hint {
+  display: none !important;
+}
