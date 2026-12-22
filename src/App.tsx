@@ -3841,6 +3841,49 @@ const ChemistrySwitchLink: React.FC<{
   </a>
 );
 
+/** Plain full-page anchor pill linking FluxLab Physics to EconAtelier (/economics/). */
+const EconomicsSwitchLink: React.FC<{
+  id: string;
+  compact?: boolean;
+  abbreviate?: boolean;
+}> = ({ id, compact = false, abbreviate = false }) => (
+  <a
+    id={id}
+    href="/economics/"
+    aria-label="Economics — Switch to EconAtelier"
+    title="Switch to EconAtelier — Interactive Economics Studio"
+    className={`inline-flex items-center rounded-full border border-teal-200/90 dark:border-teal-800/80 bg-teal-50/85 dark:bg-teal-950/55 hover:bg-teal-100/90 dark:hover:bg-teal-900/60 hover:border-teal-300 dark:hover:border-teal-700 text-teal-800 dark:text-teal-300 font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs ${
+      compact
+        ? abbreviate
+          ? 'gap-1 px-1.5 py-1 text-[11px]'
+          : 'gap-1 px-2 py-1 text-[11px]'
+        : 'gap-1.5 px-2.5 py-1 text-xs'
+    }`}
+  >
+    <svg
+      className={`${compact ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-teal-600 dark:text-teal-400 shrink-0`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M3 3v18h18" />
+      <path d="M7 16l4-4 4 3 5-6" />
+    </svg>
+    {abbreviate ? (
+      <>
+        <span className="hidden min-[440px]:inline">Economics</span>
+        <span className="min-[440px]:hidden">Econ</span>
+      </>
+    ) : (
+      <span>Economics</span>
+    )}
+  </a>
+);
+
 /** Plain full-page anchor pill linking FluxLab Physics to Simulations (/simulations/). */
 const SimulationsSwitchLink: React.FC<{
   id: string;
@@ -5164,6 +5207,7 @@ export default function App() {
                 <span className="hidden xl:inline">Graphs Atlas</span>
               </button>
               <ChemistrySwitchLink id="nav-chemistry-pill-link" />
+              <EconomicsSwitchLink id="nav-economics-pill-link" />
               <SimulationsSwitchLink
                 id="nav-simulations-pill-link"
                 iconOnlyBelowMd={isStudyRoute && (isClass12 || isClass11)}
@@ -5216,6 +5260,11 @@ export default function App() {
               compact
               abbreviate={isStudyRoute}
             />
+            <EconomicsSwitchLink
+              id="mobile-nav-economics-link"
+              compact
+              abbreviate={isStudyRoute}
+            />
             <SimulationsSwitchLink
               id="mobile-nav-simulations-link"
               compact
@@ -5235,6 +5284,15 @@ export default function App() {
             onTabChange={setHubTab}
             onOpenSearch={() => setIsSearchOpen(true)}
             onNavigateStudy={navigateToStudy}
+            onOpenChapterDerivation={(classLevel, chapterNum, derivId) => {
+              const clampedCh = clampChapterForClass(classLevel, chapterNum);
+              pendingStudyTargetRef.current = {
+                classLevel,
+                chapterNum: clampedCh,
+                category: 'derivations',
+              };
+              navigate(`${toStudyPath(classLevel, clampedCh)}#${derivId}`);
+            }}
             onOpenFormulaSheet={handleOpenFormulaSheetFromHub}
             onOpenTop25={handleOpenTop25FromHub}
             onOpenGraphsAtlas={() => navigate('/graphs-atlas')}

@@ -42,17 +42,18 @@ import {
   type PhysicsBranchId,
 } from './hub/hubCatalog';
 import {
-  ChemistryPortalArt,
-  EconomicsPortalArt,
-  ElectrostaticsPortraitArt,
-  FluidsExhibitArt,
-  GraphsAtlasPortraitArt,
+  ChemistryPortalDiagram,
+  EconomicsPortalDiagram,
+  ElectricDipoleDiagram,
+  HeatingPhaseCurveDiagram,
   HeroAtmospherePattern,
-  MathematicsPortalArt,
-  PhysicsPortalArt,
-  RayOpticsPortraitArt,
-  ThermalExhibitArt,
-} from './hub/SubjectPortalArtwork';
+  MathematicsPortalDiagram,
+  PhysicsPortalDiagram,
+  PlanckBlackbodyDiagram,
+  SHMEnergyDiagram,
+  SnellPrismDiagram,
+  VenturiBernoulliDiagram,
+} from './RealPhysicsDiagrams';
 import { trackEvent } from '../utils/analytics';
 
 export type { CurriculumClass, HubTab };
@@ -87,6 +88,11 @@ export interface ExploreHubProps {
     category?: string,
     entryId?: string,
   ) => void;
+  onOpenChapterDerivation: (
+    classLevel: CurriculumClass,
+    chapterNum: number,
+    derivId: string,
+  ) => void;
   onOpenFormulaSheet: () => void;
   onOpenTop25: () => void;
   onOpenGraphsAtlas: () => void;
@@ -118,25 +124,27 @@ const FEATURED_EXHIBITS = [
     id: 'thermal',
     classLevel: 'XI' as CurriculumClass,
     chapterNum: 10,
+    derivId: 'deriv-ch10-expansion-ratio',
     eyebrow: 'Featured Exhibit · Newly Refined',
     chapterTag: 'Class XI · Chapter 10',
     title: 'Thermal Properties of Matter',
     summary:
       'Refined NCERT 2026–27 notes covering thermal expansion, calorimetry, conduction, Newton’s law of cooling, Stefan–Boltzmann radiation, and Wien’s displacement law.',
     highlights: ['Refined Notes', 'Derivations', 'Selected NCERT & CBQ'],
-    artwork: <ThermalExhibitArt />,
+    artwork: <PlanckBlackbodyDiagram />,
   },
   {
     id: 'fluids',
     classLevel: 'XI' as CurriculumClass,
     chapterNum: 9,
+    derivId: 'deriv-bernoullis-principle',
     eyebrow: 'Featured Exhibit · Newly Refined',
     chapterTag: 'Class XI · Chapter 9',
     title: 'Mechanical Properties of Fluids',
     summary:
       'Complete gallery-grade walkthrough of Pascal’s law, streamlines, Bernoulli’s principle, Torricelli’s law, Stokes’ viscous drag, surface tension, and capillary rise.',
     highlights: ['Refined Notes', 'Derivations', 'Selected NCERT & CBQ'],
-    artwork: <FluidsExhibitArt />,
+    artwork: <VenturiBernoulliDiagram />,
   },
 ];
 
@@ -156,6 +164,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
   onTabChange,
   onOpenSearch,
   onNavigateStudy,
+  onOpenChapterDerivation,
   onOpenFormulaSheet,
   onOpenTop25,
   onOpenGraphsAtlas,
@@ -283,8 +292,9 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
       category: 'Practice Set',
       meta: 'Class XII · 10 Live Qs',
       title: 'Ray Optics Practice Set',
-      subtitle: 'Lens Maker, Prism & TIR numericals with stepwise ray diagrams.',
-      artwork: <RayOpticsPortraitArt />,
+      subtitle: 'Snell’s law prism dispersion, Lens Maker & TIR numericals.',
+      artwork: <SnellPrismDiagram />,
+      stageBg: 'bg-[#0f172a]',
       onClick: onOpenRayOpticsPractice,
     },
     {
@@ -292,8 +302,9 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
       category: 'Chapter Notes',
       meta: 'Class XI · Ch 09',
       title: 'Mechanical Properties of Fluids',
-      subtitle: 'Bernoulli, viscosity, surface tension & refined NCERT derivations.',
-      artwork: <FluidsExhibitArt />,
+      subtitle: 'Venturi pressure drop, Bernoulli, viscosity & surface tension.',
+      artwork: <VenturiBernoulliDiagram compact />,
+      stageBg: 'bg-[#082f49]',
       onClick: () => onNavigateStudy('XI', 9),
     },
     {
@@ -301,8 +312,9 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
       category: 'Chapter Notes',
       meta: 'Class XI · Ch 10',
       title: 'Thermal Properties of Matter',
-      subtitle: 'Expansion, calorimetry, heat transfer & blackbody radiation laws.',
-      artwork: <ThermalExhibitArt compact />,
+      subtitle: 'Water heating curve, latent heat plateaus (Lᶠ, Lᵛ) & expansion.',
+      artwork: <HeatingPhaseCurveDiagram />,
+      stageBg: 'bg-[#1e1b4b]',
       onClick: () => onNavigateStudy('XI', 10),
     },
     {
@@ -310,8 +322,9 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
       category: 'Interactive Atlas',
       meta: 'Classes X–XII · 25+ Plots',
       title: 'Physics Graphs Atlas',
-      subtitle: 'Slope, area, intercept cues, examiner traps & self-test mode.',
-      artwork: <GraphsAtlasPortraitArt />,
+      subtitle: 'SHM energy curves, slopes, intercepts, traps & self-test mode.',
+      artwork: <SHMEnergyDiagram />,
+      stageBg: 'bg-[#0f172a]',
       onClick: onOpenGraphsAtlas,
     },
     {
@@ -319,8 +332,9 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
       category: 'Board Revision',
       meta: 'Class XII · Ch 01',
       title: "Electrostatics & Gauss's Law",
-      subtitle: 'Electric field lines, dipole torque, flux proofs & board PYQs.',
-      artwork: <ElectrostaticsPortraitArt />,
+      subtitle: 'Dipole field lines, equipotentials, flux proofs & board PYQs.',
+      artwork: <ElectricDipoleDiagram />,
+      stageBg: 'bg-[#1e1b4b]',
       onClick: () => onNavigateStudy('XII', 1),
     },
   ];
@@ -453,7 +467,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
-                    <PhysicsPortalArt />
+                    <PhysicsPortalDiagram />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
                   <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
@@ -486,7 +500,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
-                    <ChemistryPortalArt />
+                    <ChemistryPortalDiagram />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
                   <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
@@ -522,7 +536,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
-                    <MathematicsPortalArt />
+                    <MathematicsPortalDiagram />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
                   <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
@@ -554,7 +568,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
-                    <EconomicsPortalArt />
+                    <EconomicsPortalDiagram />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
                   <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
@@ -584,16 +598,17 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
             {/* Featured Spotlight Card (Inspired by "On This Day" / "Travel Inspiration" Split Card) */}
             <section aria-labelledby={`${uid}-featured-heading`}>
               <div className="rounded-[28px] overflow-hidden bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-5 relative min-h-[230px] lg:min-h-[300px] overflow-hidden">
-                  <div className="absolute inset-0">{activeExhibit.artwork}</div>
-                  <div className="absolute inset-0 bg-gradient-to-tr from-slate-950/60 via-transparent to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/18 border border-white/25 backdrop-blur-md text-[11px] font-bold text-white">
+                <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-[280px] bg-[#1e1b4b] overflow-hidden flex items-center justify-center">
+                  <div className="w-full h-full flex items-center justify-center">{activeExhibit.artwork}</div>
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-slate-950/55 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/65 to-transparent" />
+                  <div className="absolute top-3.5 left-3.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/55 border border-white/20 backdrop-blur-md text-[11px] font-bold text-white">
                       <Sparkles className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
                       {activeExhibit.eyebrow}
                     </span>
                   </div>
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-white/95 bg-slate-950/40 backdrop-blur-sm px-3 py-1 rounded-full">
                       {activeExhibit.chapterTag}
                     </span>
@@ -653,10 +668,10 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     <button
                       type="button"
                       onClick={() =>
-                        onNavigateStudy(
+                        onOpenChapterDerivation(
                           activeExhibit.classLevel,
                           activeExhibit.chapterNum,
-                          'derivations',
+                          activeExhibit.derivId,
                         )
                       }
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-[#f8f7f4] dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-colors cursor-pointer"
@@ -703,39 +718,46 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 </div>
               </div>
 
-              <div
-                ref={carouselRef}
-                className="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-1 px-1"
-              >
-                {whatsNewCards.map((card) => (
-                  <button
-                    key={card.id}
-                    type="button"
-                    onClick={card.onClick}
-                    className="group relative snap-start shrink-0 w-[258px] sm:w-[274px] h-[346px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                  >
-                    <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.05]">
-                      {card.artwork}
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/94 via-slate-950/32 to-slate-950/15" />
-                    <div className="relative h-full p-5 flex flex-col justify-between">
-                      <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-white/18 border border-white/25 backdrop-blur-md text-[11px] font-bold text-white">
-                        {card.category}
-                      </span>
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-200">
-                          {card.meta}
-                        </p>
-                        <h3 className="text-xl font-extrabold text-white leading-snug mt-1">
-                          {card.title}
-                        </h3>
-                        <p className="text-xs text-slate-200/90 leading-relaxed mt-1.5 line-clamp-2">
-                          {card.subtitle}
-                        </p>
+              <div className="relative">
+                <div
+                  ref={carouselRef}
+                  className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 pr-12 -mx-1 px-1"
+                >
+                  {whatsNewCards.map((card) => (
+                    <button
+                      key={card.id}
+                      type="button"
+                      onClick={card.onClick}
+                      className="group snap-start shrink-0 w-[262px] sm:w-[278px] rounded-[24px] overflow-hidden bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    >
+                      <div className={`relative h-[168px] w-full ${card.stageBg} overflow-hidden flex items-center justify-center shrink-0`}>
+                        <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]">
+                          {card.artwork}
+                        </div>
+                        <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-950/60 border border-white/20 backdrop-blur-md text-[10px] font-bold text-white">
+                          {card.category}
+                        </span>
                       </div>
-                    </div>
-                  </button>
-                ))}
+                      <div className="p-4 flex-1 flex flex-col justify-between gap-1.5">
+                        <div>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">
+                            {card.meta}
+                          </p>
+                          <h3 className="text-base font-extrabold text-slate-900 dark:text-white leading-snug mt-0.5 group-hover:text-teal-700 dark:group-hover:text-cyan-300 transition-colors">
+                            {card.title}
+                          </h3>
+                          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mt-1 line-clamp-2">
+                            {card.subtitle}
+                          </p>
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#f8f7f4] dark:from-[#0b1120] via-[#f8f7f4]/75 dark:via-[#0b1120]/75 to-transparent"
+                />
               </div>
             </section>
 
@@ -753,7 +775,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   onClick={() => switchTab('classes', { classFilter: 'ALL', scrollToContent: true })}
                   className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
                 >
-                  View all 36 chapters
+                  View all {ALL_CHAPTERS.length} chapters
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -1040,8 +1062,8 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                       </button>
                     </div>
                   </div>
-                  <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full overflow-hidden">
-                    <RayOpticsPortraitArt />
+                  <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full bg-[#0f172a] overflow-hidden flex items-center justify-center">
+                    <SnellPrismDiagram />
                   </div>
                 </div>
               </section>
@@ -1060,8 +1082,8 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 {(practiceFilter === 'highlights' || practiceFilter === 'atlases') && (
                   <div className="rounded-[24px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
                     <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700">
-                        <GraphsAtlasPortraitArt />
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 bg-[#0f172a] border border-slate-200 dark:border-slate-700">
+                        <SHMEnergyDiagram />
                       </div>
                       <div className="min-w-0">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#eef4ff] dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold uppercase tracking-wider">
@@ -1585,9 +1607,20 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
             <a href="/economics/" className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-cyan-400 transition-colors">
               Economics
             </a>
-            <a href="/simulations/" className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-cyan-400 transition-colors">
-              Simulations
-            </a>
+            <button
+              type="button"
+              onClick={onOpenGraphsAtlas}
+              className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+            >
+              Graphs Atlas
+            </button>
+            <button
+              type="button"
+              onClick={onOpenRayOpticsPractice}
+              className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+            >
+              Ray Optics Practice
+            </button>
             <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
               NCERT Rationalised Aligned
             </span>
