@@ -16,6 +16,11 @@ import { Class11OutlineSidebar, type Class11OutlineLabMeta } from './components/
 import { FluxLabLogo } from './components/FluxLabLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { trackEvent, trackPageView } from './utils/analytics';
+import {
+  copyNoteCardToClipboard,
+  resolveEntryBlockLabel,
+  resolveNoteBlockLabel,
+} from './utils/noteBlocks';
 import type { Class11DerivationEntry } from './data/class11DerivationsIndex';
 import {
   CBSE_CLASS11_UNIT_WEIGHTAGE,
@@ -582,6 +587,14 @@ declare global {
     __TOP25_CONTROLLER_MOUNTED__?: boolean;
     __renderMathInText__?: (text: string, forceFullMath?: boolean) => string;
     __renderPhysicsContentIntoNode__?: (rawContent: string, targetElement: HTMLElement) => void;
+    __resolveNoteBlockLabel__?: (opts: {
+      explicitLabel?: string;
+      blockType?: string;
+      category?: string;
+      title?: string;
+      bodyText?: string;
+    }) => string;
+    __copyNoteCard__?: (articleEl: HTMLElement) => Promise<boolean>;
     __enhanceSvgVectorLabels__?: (containerEl: HTMLElement) => void;
     __renderStudentPortal__?: () => void;
     __setPortalChapter__?: (
@@ -1944,18 +1957,29 @@ export function renderPhysicsContentIntoNode(
   targetElement.classList.toggle('class10-editorial-note', isClass10Note);
 
   let stmtTitle = 'Theorem / Problem Statement';
-  let proofTitle = 'Step-by-Step Mathematical Proof';
+  const entryTitle = entryContext && 'title' in entryContext ? entryContext.title || '' : '';
+  const entryExplicitLabel = entryContext && 'blockLabel' in entryContext ? entryContext.blockLabel : undefined;
+  const entryBlockType = entryContext && 'blockType' in entryContext ? entryContext.blockType : undefined;
+  let proofTitle = resolveNoteBlockLabel({
+    explicitLabel: entryExplicitLabel,
+    blockType: entryBlockType,
+    category,
+    title: entryTitle,
+    bodyText: rawContent,
+  });
   let resTitle = 'Key Result & Final Formula';
   const tipTitle = 'Conceptual Note & Exam Edge';
 
   if (isJunior) {
     if (isDerivNote) {
       stmtTitle = 'Concept Overview & Key Terms';
-      proofTitle = 'Detailed Explanation & Rules';
+      if (!entryExplicitLabel && !entryBlockType && proofTitle === 'STEP-BY-STEP DERIVATION') {
+        proofTitle = 'Detailed Explanation & Rules';
+      }
       resTitle = 'Key Takeaways & Formulas';
     } else {
       stmtTitle = 'Question / Scenario';
-      proofTitle = 'Step-by-Step Solution';
+      proofTitle = 'STEP-BY-STEP SOLUTION';
       resTitle = 'Final Answer';
     }
   }
@@ -1968,9 +1992,23 @@ export function renderPhysicsContentIntoNode(
   ];
 
   for (const def of calloutDefs) {
-    const regex = new RegExp(`\\[${def.tag}\\]([\\s\\S]*?)\\[\\/${def.tag}\\]`, 'g');
-    text = text.replace(regex, (_, innerBody: string) => {
+    const regex = new RegExp(`\\[${def.tag}(?:\\s+label="([^"]+)")?\\]([\\s\\S]*?)\\[\\/${def.tag}\\]`, 'g');
+    text = text.replace(regex, (_, customLabel: string | undefined, innerBody: string) => {
       const innerHtml = parseMarkdown(innerBody.trim());
+      const resolvedTitle =
+        def.tag === 'DERIVATION'
+          ? customLabel
+            ? customLabel.trim().toUpperCase()
+            : resolveNoteBlockLabel({
+                explicitLabel: entryExplicitLabel,
+                blockType: entryBlockType,
+                category,
+                title: entryTitle,
+                bodyText: innerBody,
+              })
+          : customLabel
+            ? customLabel.trim()
+            : def.title;
       if (isClass10Note && def.tag === 'STATEMENT') {
         const editorialLeadHtml = `
           <div class="tcb-box tcb-statement tcb-editorial-lead">
@@ -1978,7 +2016,7 @@ export function renderPhysicsContentIntoNode(
               <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
               </svg>
-              <span>${def.title}</span>
+              <span>${resolvedTitle}</span>
             </div>
             <div class="tcb-body">${innerHtml}</div>
           </div>
@@ -1986,8 +2024,8 @@ export function renderPhysicsContentIntoNode(
         return pushBlockToken(editorialLeadHtml);
       }
       const boxHtml = `
-        <div class="tcb-box ${def.cls}">
-          <div class="tcb-header"><span>${def.title}</span></div>
+        <div class="tcb-box ${def.cls}"${customLabel ? ' data-custom-label="true"' : ''}>
+          <div class="tcb-header"><span>${resolvedTitle}</span></div>
           <div class="tcb-body">${innerHtml}</div>
         </div>
       `;
@@ -2720,7 +2758,16 @@ function enhanceDomMathEverywhere() {
           const expected = isJunior ? (isDeriv ? 'Concept Overview & Key Terms' : 'Question / Scenario') : 'Theorem / Problem Statement';
           if (headerSpan.textContent !== expected) headerSpan.textContent = expected;
         } else if (box.classList.contains('tcb-derivation')) {
-          const expected = isJunior ? (isDeriv ? 'Detailed Explanation & Rules' : 'Step-by-Step Solution') : 'Step-by-Step Mathematical Proof';
+          if (box.dataset.customLabel === 'true') return;
+          const bodyHtml = box.querySelector('.tcb-body')?.innerHTML || '';
+          const expected = resolveEntryBlockLabel(
+            matchedEntry || {
+              classLevel: classLevel as PhysicsEntry['classLevel'],
+              category: category as PhysicsEntry['category'],
+              title: article.querySelector('h2')?.textContent || '',
+            },
+            bodyHtml,
+          );
           if (headerSpan.textContent !== expected) headerSpan.textContent = expected;
         } else if (box.classList.contains('tcb-result')) {
           const expected = isJunior ? (isDeriv ? 'Key Takeaways & Formulas' : 'Final Answer') : 'Key Result & Final Formula';
@@ -4723,6 +4770,15 @@ export default function App() {
 
   // Wire App Shell Buttons & Listeners
   useEffect(() => {
+    window.__resolveNoteBlockLabel__ = (opts) =>
+      resolveNoteBlockLabel({
+        explicitLabel: opts.explicitLabel,
+        blockType: opts.blockType as PhysicsEntry['blockType'],
+        category: opts.category,
+        title: opts.title,
+        bodyText: opts.bodyText,
+      });
+    window.__copyNoteCard__ = (articleEl) => copyNoteCardToClipboard(articleEl);
     window.__isClassDataLoaded__ = isClassDataLoaded;
     window.__ensureClassDataLoaded__ = ensureClassLoadedAndMerged;
     window.__ensureAllClassesLoaded__ = async () => {
@@ -4938,6 +4994,8 @@ export default function App() {
     handleScroll();
 
     return () => {
+      delete window.__resolveNoteBlockLabel__;
+      delete window.__copyNoteCard__;
       delete window.__isClassDataLoaded__;
       delete window.__ensureClassDataLoaded__;
       delete window.__ensureAllClassesLoaded__;

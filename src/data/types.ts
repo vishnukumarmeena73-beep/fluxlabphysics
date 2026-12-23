@@ -12,6 +12,14 @@ export type ContentCategory =
   | 'Core Derivations'
   | 'Selected NCERT Examples';
 
+export type NoteBlockType =
+  | 'derivation'
+  | 'concept'
+  | 'comparison'
+  | 'definition'
+  | 'formula'
+  | 'applications';
+
 export interface PhysicsEntry {
   id: string;
   classLevel: ClassLevel;
@@ -20,6 +28,8 @@ export interface PhysicsEntry {
   title: string;
   sourceBadge: string;
   pyqTag?: string;
+  blockType?: NoteBlockType;
+  blockLabel?: string;
   content: string;
   updatedAt?: string;
 }

@@ -203,286 +203,721 @@ export const CLASS11_CH8_DIAGRAMS: Record<string, PrebuiltDiagram> = {
 
 export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
   /* ==========================================================================
-     1. CHAPTER NOTES (4 High-Yield Short-Notes Cards)
+     1. CHAPTER NOTES — NCERT PART II CH 8 (RATIONALISED 2026–27 SYLLABUS)
      ========================================================================== */
   {
     id: 'xi-8-not-1',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'KEY DEFINITION & LAW',
     title: '8.1 Elasticity, Plasticity, Stress & Strain',
-    sourceBadge: 'NCERT Ch 8 §8.1–8.3',
-    pyqTag: 'NCERT Ch 8 • Stress, Strain & Deformation Modes',
-    content: `[STATEMENT]
-- **Elasticity:** Tendency of a body to regain its original size and shape after removal of a deforming force (e.g., quartz, steel).
-- **Plasticity:** Inability to regain original configuration, leaving permanent deformation on unloading (e.g., putty, mud).
-- **Core Definitions:**
-$$\\sigma = \\frac{F_{\\text{restoring}}}{A} \\;\\;(\\text{N m}^{-2}\\text{ or Pa},\\;[ML^{-1}T^{-2}]) \\qquad \\varepsilon = \\frac{\\Delta \\text{dimension}}{\\text{original dimension}} \\;\\;(\\text{Unitless, } [M^0L^0T^0])$$
-[/STATEMENT]
+    sourceBadge: 'NCERT §8.1–8.2',
+    pyqTag: 'Key Definitions • NCERT Fig. 8.1 • Stress & Strain Classification',
+    content: `<div id="stress-strain" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Deforming Force:</strong> An external force that changes the size, shape, or both of a real solid body.</p>
+<p><strong>Restoring Force:</strong> Internal interatomic force developed inside a deformed body opposing deformation and tending to restore its original configuration ($F_{\\text{restoring}} = F_{\\text{applied}}$ in static equilibrium).</p>
+<p><strong>Elastic Body &amp; Elasticity:</strong> A body that regains its original size and shape completely once the deforming force is removed (e.g., steel, quartz).</p>
+<p><strong>Plastic Body &amp; Plasticity:</strong> A body that shows no tendency to recover and retains permanent deformation after the deforming force is removed (e.g., putty, wet clay).</p>
+<p><strong>Stress ($\\sigma$):</strong> Internal restoring force per unit cross-sectional area:</p>
+</div>
 
-[DIAGRAM:XI11_CH8_THREE_MODES]
+$$\\sigma = \\frac{F}{A} \\qquad (\\text{SI Unit: } \\text{N m}^{-2} \\text{ or Pa}; \\quad \\text{Dimensions: } [M L^{-1} T^{-2}])$$
 
-[DERIVATION]
-| Type | Formula | Applies To |
-| :--- | :--- | :--- |
-| **Longitudinal (Tensile / Compressive)** | $\\sigma = \\dfrac{F}{A}, \\quad \\varepsilon = \\dfrac{\\Delta L}{L}$ | Solids (rods, wires) |
-| **Hydraulic / Volumetric** | $\\sigma = \\Delta P, \\quad \\varepsilon = -\\dfrac{\\Delta V}{V}$ | Solids, liquids &amp; gases |
-| **Shearing / Tangential** | $\\sigma_s = \\dfrac{F_t}{A}, \\quad \\varepsilon_s = \\dfrac{\\Delta x}{L} = \\tan\\theta \\approx \\theta$ | **Solids only** |
+<div class="c11-notes-lines">
+<p><strong>Strain ($\\varepsilon$):</strong> Fractional change in a geometric dimension produced by stress — strictly <strong>dimensionless</strong> ($[M^0 L^0 T^0]$) with no SI unit.</p>
+</div>
 
-* **Key Distinction:** Pressure inside a fluid is strictly **scalar and isotropic**, whereas internal **stress** in a solid depends on plane orientation (tension, compression, or shear).
-[/DERIVATION]
+<figure class="c11-tikz-card" id="fig-8-1-stress-strain">
+<svg class="c11-tikz-svg" viewBox="0 0 540 282" width="100%" role="img" aria-label="NCERT four-panel diagram comparing (a) tensile stretching (F, A, ΔL/L), (b) compressive shortening, (c) tangential shear tilt (F, L, Δx, θ), and (d) hydraulic volumetric compression (p, V, V-ΔV, ΔV/V)">
+<defs>
+<linearGradient id="tk-c8-81-wg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" class="tk-wg-top"/>
+<stop offset="100%" class="tk-wg-bot"/>
+</linearGradient>
+<marker id="tk-c8-81-f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-force-f"/>
+</marker>
+<marker id="tk-c8-81-v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
+</marker>
+</defs>
 
-[RESULT]
-$$\\sigma = \\frac{F}{A} \\; ([M^1L^{-1}T^{-2}]) \\qquad \\varepsilon = \\frac{\\Delta L}{L}, \\quad \\varepsilon_V = -\\frac{\\Delta V}{V}, \\quad \\theta = \\frac{\\Delta x}{L} \\; (\\text{Dimensionless})$$
-[/RESULT]`,
+<line x1="135" y1="12" x2="135" y2="270" class="tk-geom-dashed" stroke-width="0.95"/>
+<line x1="270" y1="12" x2="270" y2="270" class="tk-geom-dashed" stroke-width="0.95"/>
+<line x1="405" y1="12" x2="405" y2="270" class="tk-geom-dashed" stroke-width="0.95"/>
+
+<!-- (a) Tensile: uniform rod width from support to L + ΔL -->
+<text x="68" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(a) Tensile</text>
+<line x1="34" y1="44" x2="102" y2="44" class="tk-geom" stroke-width="1.6"/>
+<path d="M 40 44 L 45 38 M 52 44 L 57 38 M 64 44 L 69 38 M 76 44 L 81 38 M 88 44 L 93 38" class="tk-geom" stroke-width="0.95"/>
+<rect x="52" y="44" width="32" height="136" class="tk-peach-front" stroke-width="1.25"/>
+<rect x="53" y="150" width="30" height="29" class="tk-film-tint"/>
+<line x1="32" y1="150" x2="106" y2="150" class="tk-geom-dashed" stroke-width="1.05"/>
+<line x1="84" y1="180" x2="106" y2="180" class="tk-geom-dashed" stroke-width="0.95"/>
+<ellipse cx="68" cy="112" rx="16" ry="3.8" class="tk-geom-dashed" stroke-width="0.95"/>
+<text x="68" y="106" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink tk-halo">A</text>
+<line x1="36" y1="46" x2="36" y2="148" class="tk-vel" stroke-width="1.25" marker-start="url(#tk-c8-81-v)" marker-end="url(#tk-c8-81-v)"/>
+<text x="29" y="100" text-anchor="end" font-size="10.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">L</text>
+<line x1="100" y1="153" x2="100" y2="177" class="tk-vel" stroke-width="1.25" marker-start="url(#tk-c8-81-v)" marker-end="url(#tk-c8-81-v)"/>
+<text x="106" y="169" text-anchor="start" font-size="10" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">ΔL</text>
+<line x1="68" y1="180" x2="68" y2="220" class="tk-force" stroke-width="1.7" marker-end="url(#tk-c8-81-f)"/>
+<text x="77" y="210" text-anchor="start" font-size="11" font-weight="700" font-style="italic" class="tk-force-f tk-halo">F</text>
+<text x="68" y="248" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f">ε = ΔL / L</text>
+<text x="68" y="264" text-anchor="middle" font-size="8.5" font-weight="600" class="tk-muted">Elongation</text>
+
+<!-- (b) Compressive: unsigned strain formula -->
+<text x="202" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(b) Compressive</text>
+<rect x="184" y="64" width="36" height="32" class="tk-geom-dashed" stroke-width="1.15"/>
+<rect x="182" y="96" width="40" height="94" class="tk-peach-front" stroke-width="1.25"/>
+<line x1="166" y1="190" x2="238" y2="190" class="tk-geom" stroke-width="1.6"/>
+<path d="M 172 190 L 166 197 M 184 190 L 178 197 M 196 190 L 190 197 M 208 190 L 202 197 M 220 190 L 214 197 M 232 190 L 226 197" class="tk-geom" stroke-width="0.95"/>
+<ellipse cx="202" cy="144" rx="20" ry="4" class="tk-geom-dashed" stroke-width="0.95"/>
+<text x="202" y="138" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink tk-halo">A</text>
+<line x1="202" y1="36" x2="202" y2="91" class="tk-force" stroke-width="1.7" marker-end="url(#tk-c8-81-f)"/>
+<text x="211" y="54" text-anchor="start" font-size="11" font-weight="700" font-style="italic" class="tk-force-f tk-halo">F</text>
+<line x1="164" y1="67" x2="164" y2="187" class="tk-vel" stroke-width="1.25" marker-start="url(#tk-c8-81-v)" marker-end="url(#tk-c8-81-v)"/>
+<text x="157" y="132" text-anchor="end" font-size="10.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">L</text>
+<line x1="224" y1="64" x2="244" y2="64" class="tk-geom-dashed" stroke-width="0.9"/>
+<line x1="224" y1="96" x2="244" y2="96" class="tk-geom-dashed" stroke-width="0.9"/>
+<line x1="238" y1="67" x2="238" y2="93" class="tk-vel" stroke-width="1.25" marker-start="url(#tk-c8-81-v)" marker-end="url(#tk-c8-81-v)"/>
+<text x="244" y="84" text-anchor="start" font-size="10" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">ΔL</text>
+<text x="202" y="248" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f">ε = ΔL / L</text>
+<text x="202" y="264" text-anchor="middle" font-size="8.5" font-weight="600" class="tk-muted">Compression</text>
+
+<!-- (c) Shearing: unobstructed θ beside/inside angle arc -->
+<text x="338" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(c) Shearing</text>
+<line x1="292" y1="190" x2="388" y2="190" class="tk-geom" stroke-width="1.6"/>
+<path d="M 298 190 L 292 197 M 310 190 L 304 197 M 322 190 L 316 197 M 334 190 L 328 197 M 346 190 L 340 197 M 358 190 L 352 197 M 370 190 L 364 197 M 382 190 L 376 197" class="tk-geom" stroke-width="0.95"/>
+<rect x="304" y="96" width="52" height="94" class="tk-geom-dashed" stroke-width="1.1"/>
+<polygon points="304,190 356,190 392,96 340,96" class="tk-peach-mid" stroke-width="1.3"/>
+<line x1="340" y1="62" x2="392" y2="62" class="tk-force" stroke-width="1.7" marker-end="url(#tk-c8-81-f)"/>
+<text x="366" y="53" text-anchor="middle" font-size="10.5" font-weight="700" font-style="italic" class="tk-force-f tk-halo">F</text>
+<line x1="304" y1="74" x2="304" y2="92" class="tk-geom-dashed" stroke-width="0.9"/>
+<line x1="340" y1="74" x2="340" y2="92" class="tk-geom-dashed" stroke-width="0.9"/>
+<line x1="307" y1="79" x2="337" y2="79" class="tk-vel" stroke-width="1.2" marker-start="url(#tk-c8-81-v)" marker-end="url(#tk-c8-81-v)"/>
+<text x="322" y="72" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">Δx</text>
+<line x1="292" y1="99" x2="292" y2="187" class="tk-vel" stroke-width="1.25" marker-start="url(#tk-c8-81-v)" marker-end="url(#tk-c8-81-v)"/>
+<text x="286" y="146" text-anchor="end" font-size="10.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">L</text>
+<path d="M 304 142 A 48 48 0 0 1 321 145" class="tk-geom" stroke-width="1.15"/>
+<text x="311" y="155" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink tk-halo">θ</text>
+<text x="338" y="248" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f">θ ≈ Δx / L</text>
+<text x="338" y="264" text-anchor="middle" font-size="8.5" font-weight="600" class="tk-muted">Shape tilt only</text>
+
+<!-- (d) Hydraulic: 8 symmetric radial inward pressure arrows every 45° + V vs V-ΔV -->
+<text x="472" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(d) Hydraulic</text>
+<rect x="413" y="42" width="118" height="172" rx="10" fill="url(#tk-c8-81-wg)" stroke="none"/>
+<rect x="413" y="42" width="118" height="172" rx="10" class="tk-water-line" stroke-width="1.15"/>
+<circle cx="472" cy="128" r="32" class="tk-geom-dashed" stroke-width="1.15"/>
+<circle cx="472" cy="128" r="20" class="tk-peach-front" stroke-width="1.3"/>
+<text x="472" y="131" text-anchor="middle" font-size="8.2" font-weight="700" font-style="italic" class="tk-ink tk-halo">V−ΔV</text>
+<text x="510" y="114" text-anchor="start" font-size="9.2" font-weight="700" font-style="italic" class="tk-muted tk-halo">V</text>
+<line x1="524" y1="128" x2="506" y2="128" class="tk-force" stroke-width="1.45" marker-end="url(#tk-c8-81-f)"/>
+<line x1="509" y1="165" x2="496" y2="152" class="tk-force" stroke-width="1.45" marker-end="url(#tk-c8-81-f)"/>
+<line x1="472" y1="180" x2="472" y2="162" class="tk-force" stroke-width="1.45" marker-end="url(#tk-c8-81-f)"/>
+<line x1="435" y1="165" x2="448" y2="152" class="tk-force" stroke-width="1.45" marker-end="url(#tk-c8-81-f)"/>
+<line x1="420" y1="128" x2="438" y2="128" class="tk-force" stroke-width="1.45" marker-end="url(#tk-c8-81-f)"/>
+<line x1="435" y1="91" x2="448" y2="104" class="tk-force" stroke-width="1.45" marker-end="url(#tk-c8-81-f)"/>
+<line x1="472" y1="76" x2="472" y2="94" class="tk-force" stroke-width="1.45" marker-end="url(#tk-c8-81-f)"/>
+<line x1="509" y1="91" x2="496" y2="104" class="tk-force" stroke-width="1.45" marker-end="url(#tk-c8-81-f)"/>
+<text x="472" y="66" text-anchor="middle" font-size="10.5" font-weight="700" font-style="italic" class="tk-force-f tk-halo">p</text>
+<text x="472" y="248" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f">ε<tspan dy="2.5" font-size="7.5">V</tspan><tspan dy="-2.5"> = ΔV / V</tspan></text>
+<text x="472" y="264" text-anchor="middle" font-size="8.5" font-weight="600" class="tk-muted">Isotropic pressure p</text>
+</svg>
+<figcaption><strong>Fig. 8.1 (NCERT):</strong> Deformation modes — <em>(a)</em> Tensile elongation, <em>(b)</em> Axial compression, <em>(c)</em> Tangential shearing strain $\\theta \\approx \\Delta x/L$, and <em>(d)</em> Isotropic hydraulic compression under pressure $p$.</figcaption>
+</figure>
+
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Type</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Stress Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Strain Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Geometric Effect</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-3 py-2 font-semibold">Longitudinal (Tensile / Compressive)</td>
+<td class="px-3 py-2">$\\sigma = \\dfrac{F}{A}$ (normal)</td>
+<td class="px-3 py-2">$\\varepsilon = \\dfrac{\\Delta L}{L}$</td>
+<td class="px-3 py-2">Change in length (stretch or shortening)</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Shearing (Tangential)</td>
+<td class="px-3 py-2">$\\sigma_s = \\dfrac{F}{A}$ (tangential)</td>
+<td class="px-3 py-2">$\\tan\\theta \\approx \\theta = \\dfrac{\\Delta x}{L}$</td>
+<td class="px-3 py-2">Change in shape (angular tilt, volume constant)</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Hydraulic (Volumetric)</td>
+<td class="px-3 py-2">$\\sigma_v = p = \\dfrac{F}{A}$ (isotropic)</td>
+<td class="px-3 py-2">$\\varepsilon_V = \\dfrac{\\Delta V}{V}$</td>
+<td class="px-3 py-2">Change in volume (shape unchanged)</td>
+</tr>
+</tbody>
+</table>
+</div>`,
   },
+
   {
     id: 'xi-8-not-2',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
-    title: "8.2 Hooke's Law & Stress–Strain Curve",
-    sourceBadge: 'NCERT Ch 8 §8.4–8.5',
-    pyqTag: "NCERT Ch 8 • Hooke's Law & Stress–Strain Curve",
-    content: `[STATEMENT]
-- **Hooke's Law:** Within the proportional limit, internal restoring stress varies linearly with strain — $E$ depends **ONLY on material &amp; temperature**, NOT on wire length or cross-section:
-$$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text{Strain}} = E \\qquad (\\text{Modulus of Elasticity; SI unit: Pa})$$
-[/STATEMENT]
+    blockType: 'definition',
+    blockLabel: 'KEY DEFINITION & LAW',
+    title: "8.2 Hooke's Law",
+    sourceBadge: 'NCERT §8.3',
+    pyqTag: 'Proportional Limit & Modulus of Elasticity',
+    content: `<div id="hookes-law" class="scroll-mt-32 c11-law-box">
+<div class="c11-callout-kicker">NCERT Empirical Law Statement</div>
+<p><strong>Hooke's Law:</strong> Within the <strong>proportional limit</strong> (for small deformations), stress is directly proportional to strain.</p>
+</div>
 
-[DIAGRAM:XI11_CH8_STRESS_STRAIN_CURVE]
+$$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text{Strain}} = k \\quad (\\text{Modulus of Elasticity})$$
 
-[DERIVATION]
-* **$O \\to A$:** **Proportional limit** — Hooke's law is strictly linear ($\\text{slope} = Y$).
-* **$B$:** **Elastic limit / Yield point** — maximum stress without permanent deformation (**Yield Strength $S_y$**).
-* **$B \\to D$:** **Plastic deformation** — permanent set ($OO'$) remains even after unloading.
-* **$D$:** **Ultimate Tensile Strength ($S_u$)** — maximum tensile stress sustained before necking.
-* **$E$:** **Fracture point** — localized necking leads to sudden snapping.
+<div class="c11-notes-lines">
+<p><strong>Modulus of Elasticity ($k$):</strong> Constant of proportionality depending strictly on the <strong>nature of the material</strong> and temperature — independent of wire length $L$ or cross-sectional area $A$.</p>
+<p><strong>Units &amp; Dimensions:</strong> Since strain is dimensionless, $k$ shares the SI unit ($\\text{N m}^{-2}$ or $\\text{Pa}$) and dimensions ($[M L^{-1} T^{-2}]$) of stress.</p>
+<p><strong>Empirical Scope &amp; Exceptions:</strong> Hooke's law is an <strong>empirical law</strong> valid for most materials (metals, glass) up to the proportional limit. Substances such as <strong>rubber and elastomers</strong> (e.g., human aorta) show non-linear stress–strain behaviour and do <strong>not</strong> obey Hooke's law.</p>
+</div>
 
-| Material Class | Stress–Strain Signature | Examples |
-| :--- | :--- | :--- |
-| **Ductile** | Large plastic zone ($D\\text{–}E$ far apart) $\\to$ drawn into wires | Copper, Mild Steel |
-| **Brittle** | Tiny plastic zone ($D$ &amp; $E$ very close) $\\to$ snaps suddenly | Glass, Cast Iron |
-| **Elastomers** | Huge elastic strain with non-linear curve, zero plastic region | Rubber, Aorta |
-[/DERIVATION]
-
-[RESULT]
-$$\\sigma = E\\,\\varepsilon \\; (\\text{Proportional region } O \\to A) \\qquad Y_{\\text{steel}} \\approx 2 \\times 10^{11}\\text{ Pa} \\gg Y_{\\text{rubber}}$$
-[/RESULT]
-
-[TIP]
-**Exam Trap:** **Steel is MORE elastic than rubber** because elasticity measures resistance to deformation — steel requires a vastly larger stress for the same strain ($Y_{\\text{steel}} \\gg Y_{\\text{rubber}}$).
-[/TIP]`,
+<div class="c11-trap-box">
+<div class="c11-callout-kicker">Exam Trap &bull; Axis-Swap Slope</div>
+<p>When stress is on the vertical axis and strain is on the horizontal axis, $\\text{slope} = k$. If a board question plots strain on the vertical axis and stress on the horizontal axis, $\\text{slope} = 1/k$.</p>
+</div>`,
   },
+
+  {
+    id: 'xi-8-not-5',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'derivations',
+    blockType: 'concept',
+    blockLabel: 'CONCEPT & CURVE ANALYSIS',
+    title: '8.3 Stress–Strain Curve & Classification of Materials',
+    sourceBadge: 'NCERT §8.4',
+    pyqTag: 'NCERT Figs. 8.2 & 8.3 • Ductile vs. Brittle vs. Elastomers',
+    content: `<div id="stress-strain-curve" class="scroll-mt-32"></div>
+
+<figure class="c11-tikz-card" id="fig-8-2-stress-strain-curve">
+<svg class="c11-tikz-svg" viewBox="0 0 490 286" width="100%" role="img" aria-label="NCERT Fig. 8.2 stress-strain curve for a metal showing proportional limit A, yield point B (σ_y), plastic point C unloading parallel to OA to O prime with permanent set OO prime < 1%, ultimate tensile strength D (σ_u), fracture E, and shaded elastic vs plastic regions">
+<defs>
+<marker id="tk-c8-82-v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
+</marker>
+</defs>
+
+<!-- Shaded Elastic (O -> B) and Plastic (B -> E) regions -->
+<path d="M 66 220 L 136 126 Q 150 104 166 98 V 220 Z" class="tk-film-tint"/>
+<path d="M 166 98 C 186 94 198 106 214 102 C 254 88 286 52 324 52 C 358 52 380 74 402 98 V 220 H 166 Z" class="tk-film-stretch"/>
+
+<!-- Axes -->
+<line x1="60" y1="220" x2="444" y2="220" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-82-v)"/>
+<line x1="66" y1="226" x2="66" y2="24" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-82-v)"/>
+<text x="450" y="224" text-anchor="start" font-size="10.5" font-weight="700" class="tk-ink">Strain</text>
+<text x="66" y="16" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">Stress</text>
+<text x="58" y="233" text-anchor="end" font-size="10" font-weight="700" class="tk-ink">O</text>
+
+<!-- Stress-strain curve segments -->
+<line x1="66" y1="220" x2="136" y2="126" class="tk-vel" stroke-width="2.3"/>
+<path d="M 136 126 Q 150 104 166 98 C 186 94 198 106 214 102 C 254 88 286 52 324 52 C 358 52 380 74 402 98" fill="none" class="tk-force" stroke-width="2.3"/>
+
+<!-- Dashed unloading parallel to OA from C(214,102) down to O'(126,220) -->
+<line x1="214" y1="102" x2="126" y2="220" class="tk-geom-dashed" stroke-width="1.35"/>
+
+<!-- Horizontal dashed levels sigma_y and sigma_u -->
+<line x1="66" y1="98" x2="166" y2="98" class="tk-geom-dashed" stroke-width="1.1"/>
+<text x="58" y="101" text-anchor="end" font-size="10.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">σ<tspan dy="2.5" font-size="8">y</tspan></text>
+<line x1="66" y1="52" x2="324" y2="52" class="tk-geom-dashed" stroke-width="1.1"/>
+<text x="58" y="56" text-anchor="end" font-size="10.5" font-weight="700" font-style="italic" class="tk-force-f tk-halo">σ<tspan dy="2.5" font-size="8">u</tspan></text>
+
+<!-- Region labels inside shaded area & clear of O-A line -->
+<text x="98" y="207" text-anchor="middle" font-size="8.8" font-weight="700" class="tk-vel-f tk-halo">Elastic</text>
+<text x="96" y="124" text-anchor="middle" font-size="8" font-weight="600" font-style="italic" class="tk-vel-f tk-halo">Proportional</text>
+<text x="96" y="135" text-anchor="middle" font-size="8" font-weight="600" font-style="italic" class="tk-vel-f tk-halo">limit (O–A)</text>
+<text x="292" y="207" text-anchor="middle" font-size="9" font-weight="700" class="tk-force-f tk-halo">Plastic Region</text>
+
+<!-- Landmark points A, B, C (on curve), O' (on axis), D, E -->
+<circle cx="136" cy="126" r="3.6" class="tk-vel-f"/>
+<text x="128" y="121" text-anchor="end" font-size="10" font-weight="700" class="tk-ink tk-halo">A</text>
+
+<circle cx="166" cy="98" r="3.8" class="tk-vel-f"/>
+<text x="162" y="84" text-anchor="middle" font-size="9.2" font-weight="700" class="tk-ink tk-halo">B (Yield point)</text>
+
+<circle cx="214" cy="102" r="3.8" class="tk-force-f"/>
+<text x="218" y="92" text-anchor="start" font-size="10" font-weight="700" class="tk-force-f tk-halo">C</text>
+
+<circle cx="126" cy="220" r="3.4" class="tk-ink"/>
+<text x="126" y="236" text-anchor="middle" font-size="10" font-weight="700" class="tk-ink tk-halo">O′</text>
+<line x1="68" y1="246" x2="124" y2="246" class="tk-vel" stroke-width="1.2" marker-start="url(#tk-c8-82-v)" marker-end="url(#tk-c8-82-v)"/>
+<text x="108" y="261" text-anchor="middle" font-size="8.4" font-weight="600" class="tk-muted tk-halo">OO′ = Permanent set (&lt; 1%)</text>
+
+<circle cx="324" cy="52" r="4" class="tk-force-f"/>
+<text x="324" y="38" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-force-f tk-halo">D (Ultimate strength)</text>
+
+<circle cx="402" cy="98" r="3.8" class="tk-ink"/>
+<text x="410" y="101" text-anchor="start" font-size="9.5" font-weight="700" class="tk-ink tk-halo">E (Fracture)</text>
+<text x="328" y="274" text-anchor="middle" font-size="8.8" font-weight="600" class="tk-muted">Brittle: D &amp; E close  •  Ductile: D &amp; E wide apart</text>
+</svg>
+<figcaption><strong>Fig. 8.2 (NCERT):</strong> Typical stress–strain curve for a metal showing proportional limit $A$, elastic/yield point $B$ ($\\sigma_y$), plastic point $C$ unloading parallel to $OA$ to $O'$ (permanent set $OO' \\lt 1\\%$), ultimate tensile strength $D$ ($\\sigma_u$), and fracture point $E$.</figcaption>
+</figure>
+
+<div class="c11-decl-block">
+<div class="c11-decl-row"><span class="c11-decl-label">$O \\to A$ (Linear Region):</span><span class="c11-decl-math">Hooke's law holds strictly; curve returns linearly to $O$ on unloading ($A$ = proportional limit).</span></div>
+<div class="c11-decl-row"><span class="c11-decl-label">$A \\to B$ (Non-linear Elastic):</span><span class="c11-decl-math">Stress is not proportional to strain, yet body still returns completely to $O$ on unloading ($B$ = yield point, yield strength $\\sigma_y$).</span></div>
+<div class="c11-decl-row"><span class="c11-decl-label">$C \\to O'$ (Plastic Permanent Set):</span><span class="c11-decl-math">Beyond $B$, unloading from point $C$ along dashed line $CO'$ parallel to $OA$ leaves permanent set $OO'$ ($\\lt 1\\%$ strain).</span></div>
+<div class="c11-decl-row"><span class="c11-decl-label">$D$ (Ultimate Tensile Strength):</span><span class="c11-decl-math">Peak tensile stress $\\sigma_u$ sustained before localized necking begins.</span></div>
+<div class="c11-decl-row"><span class="c11-decl-label">$E$ (Fracture Point):</span><span class="c11-decl-math">Beyond $D$, stress falls even as strain increases until the specimen fractures at $E$.</span></div>
+</div>
+
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Material Class</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Positions of $D$ &amp; $E$</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Curve Behaviour</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Examples</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-3 py-2 font-semibold">Ductile</td>
+<td class="px-3 py-2">$D$ and $E$ are <strong>far apart</strong></td>
+<td class="px-3 py-2">Large plastic deformation before fracture; drawn into wires</td>
+<td class="px-3 py-2">Copper, Mild Steel, Aluminium</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Brittle</td>
+<td class="px-3 py-2">$D$ and $E$ are <strong>close together</strong></td>
+<td class="px-3 py-2">Breaks abruptly just past ultimate strength</td>
+<td class="px-3 py-2">Glass, Cast Iron, Chalk</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Elastomers</td>
+<td class="px-3 py-2"><strong>No plastic region</strong></td>
+<td class="px-3 py-2">Large reversible elastic strain; non-linear curve (violates Hooke's law)</td>
+<td class="px-3 py-2">Rubber, Human Aorta</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<figure class="c11-tikz-card" id="fig-8-3-elastomer-curve">
+<svg class="c11-tikz-svg" viewBox="0 0 420 220" width="100%" role="img" aria-label="NCERT stress-strain curve for an elastomer (aorta tissue or vulcanised rubber) rising non-linearly over large elastic strain up to 1.0 with zero plastic zone">
+<defs>
+<marker id="tk-c8-83-v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
+</marker>
+</defs>
+
+<line x1="68" y1="184" x2="378" y2="184" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-83-v)"/>
+<line x1="74" y1="190" x2="74" y2="24" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-83-v)"/>
+<text x="384" y="188" text-anchor="start" font-size="10.5" font-weight="700" class="tk-ink">Strain</text>
+<text x="64" y="32" text-anchor="end" font-size="10" font-weight="700" class="tk-ink">Stress</text>
+<text x="64" y="45" text-anchor="end" font-size="8.5" font-weight="600" class="tk-muted">(10<tspan dy="-3" font-size="7">6</tspan><tspan dy="3"> Pa)</tspan></text>
+<text x="68" y="198" text-anchor="end" font-size="9.5" font-weight="700" class="tk-ink">O</text>
+
+<line x1="204" y1="180" x2="204" y2="188" class="tk-geom" stroke-width="1.2"/>
+<text x="204" y="201" text-anchor="middle" font-size="9.5" font-weight="600" class="tk-ink">0.5</text>
+<line x1="334" y1="180" x2="334" y2="188" class="tk-geom" stroke-width="1.2"/>
+<text x="334" y="201" text-anchor="middle" font-size="9.5" font-weight="600" class="tk-ink">1.0</text>
+<text x="66" y="72" text-anchor="end" font-size="9" font-weight="600" class="tk-ink">1.5</text>
+<text x="66" y="110" text-anchor="end" font-size="9" font-weight="600" class="tk-ink">1.0</text>
+<text x="66" y="148" text-anchor="end" font-size="9" font-weight="600" class="tk-ink">0.5</text>
+
+<path d="M 74 184 C 154 181 248 158 334 46" fill="none" class="tk-force" stroke-width="2.4"/>
+<text x="176" y="70" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-force-f">Non-linear elastic recovery</text>
+<text x="176" y="84" text-anchor="middle" font-size="8.8" font-weight="600" class="tk-muted">(No well-defined plastic region)</text>
+</svg>
+<figcaption><strong>Fig. 8.3 (NCERT):</strong> Elastomer (aorta / vulcanised rubber) stress–strain curve showing large reversible strain up to $100\\%$ without linear Hookean behaviour or plastic yield.</figcaption>
+</figure>`,
+  },
+
   {
     id: 'xi-8-not-3',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
-    title: "8.3 Moduli of Elasticity & Poisson's Ratio (Interactive Studio)",
-    sourceBadge: 'NCERT Ch 8 §8.6 (Interactive Studio)',
-    pyqTag: "NCERT Ch 8 • Young's, Bulk, Shear Moduli & Poisson's Ratio",
-    content: `[STATEMENT]
-- **Elastic Moduli ($Y, B, G$):** Measure material resistance to longitudinal stretch, uniform compression, and tangential shear (SI unit $\\text{Pa} = \\text{N m}^{-2}$, $[ML^{-1}T^{-2}]$).
-- **Poisson's Ratio ($\\sigma$):** Ratio of lateral contraction strain to longitudinal extension strain:
-$$\\sigma = -\\frac{\\Delta d / d}{\\Delta L / L} \\qquad (\\text{Dimensionless; theoretical } -1 < \\sigma < 0.5,\\; \\text{practical metals } 0.2\\text{–}0.4)$$
-[/STATEMENT]
+    blockType: 'comparison',
+    blockLabel: 'CLASSIFICATION & COMPARISON',
+    title: "8.4 Moduli of Elasticity & Poisson's Ratio",
+    sourceBadge: 'NCERT §8.5 (Consolidated)',
+    pyqTag: 'Y, G, B, k & σ • Steel vs. Rubber • Solids Lab',
+    content: `<div id="elastic-moduli" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Moduli of Elasticity:</strong> Within the elastic limit, the ratio of stress to corresponding strain characterizes material stiffness (SI unit: $\\text{N m}^{-2}$ or $\\text{Pa}$; Dimensions: $[M L^{-1} T^{-2}]$).</p>
+</div>
 
-[DERIVATION]
-| Elastic Modulus | Defining Formula | Key Properties |
-| :--- | :--- | :--- |
-| **Young's Modulus ($Y$)** | $Y = \\dfrac{F L}{A\\,\\Delta L}$ | **Solids only**; slope of linear $\\sigma\\text{–}\\varepsilon$ curve ($k_{\\text{wire}} = \\frac{YA}{L}$) |
-| **Bulk Modulus ($B$)** | $B = -\\dfrac{\\Delta P}{\\Delta V / V}$ | Solids, liquids &amp; gases; **Compressibility** $k = \\dfrac{1}{B}$ ($B_{\\text{sol}} > B_{\\text{liq}} \\gg B_{\\text{gas}}$) |
-| **Shear Modulus / Rigidity ($G$)** | $G = \\dfrac{F_t}{A\\,\\theta}$ | **Solids only**; resists shape change ($G \\approx Y/3$, qualitative idea) |
+<div class="overflow-x-auto my-2">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Modulus / Ratio</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">States &amp; NCERT Benchmark</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-3 py-2 font-semibold">Young's Modulus ($Y$)</td>
+<td class="px-3 py-2">$Y = \\dfrac{FL}{A\\,\\Delta L}$</td>
+<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
+<td class="px-3 py-2"><strong>Solids only</strong> ($Y_{\\text{steel}} \\approx 2.0 \\times 10^{11}\\text{ Pa}$)</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Shear Modulus ($G$)</td>
+<td class="px-3 py-2">$G = \\dfrac{F}{A\\,\\theta} = \\dfrac{FL}{A\\,\\Delta x}$</td>
+<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
+<td class="px-3 py-2"><strong>Solids only</strong> ($G \\approx Y/3$ for metals)</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Bulk Modulus ($B$)</td>
+<td class="px-3 py-2">$B = -\\dfrac{\\Delta P}{\\Delta V / V}$</td>
+<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
+<td class="px-3 py-2"><strong>Solids, liquids &amp; gases</strong> ($B_s \\gt B_l \\gg B_g$)</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Compressibility ($k$)</td>
+<td class="px-3 py-2">$k = \\dfrac{1}{B} = -\\dfrac{\\Delta V / V}{\\Delta P}$</td>
+<td class="px-3 py-2">$\\text{Pa}^{-1}$</td>
+<td class="px-3 py-2">Reciprocal of bulk modulus</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Poisson's Ratio ($\\sigma$)</td>
+<td class="px-3 py-2">$\\sigma = -\\dfrac{\\Delta d / d}{\\Delta L / L}$</td>
+<td class="px-3 py-2">Dimensionless</td>
+<td class="px-3 py-2">Steel $\\approx 0.28\\text{–}0.30$</td>
+</tr>
+</tbody>
+</table>
+</div>
 
-* **Why Ideal Fluids Have Zero $Y$ and $G$:** Fluids cannot support static tension or shear stress without flowing continuously ($Y = G = 0$, only $B > 0$).
-* **Thermal Stress (Clamped Rod):** Suppressing free thermal expansion ($\\varepsilon = \\alpha\\Delta T$) creates $\\sigma_{\\text{th}} = Y\\alpha\\Delta T$ and thrust $F_{\\text{th}} = YA\\alpha\\Delta T$ (independent of rod length $L$).
-[/DERIVATION]
+<div class="c11-notes-lines">
+<h3>8.4.1 Young's Modulus ($Y$)</h3>
+<p>Ratio of longitudinal (tensile or compressive) stress to longitudinal strain: $Y = \\dfrac{FL}{A\\,\\Delta L}$. Typical NCERT values: steel $2.0 \\times 10^{11}\\text{ Pa}$, copper $1.1 \\times 10^{11}\\text{ Pa}$, aluminium $7.0 \\times 10^{10}\\text{ Pa}$.</p>
+</div>
 
-[RESULT]
-$$Y = \\frac{F L}{A\\,\\Delta L} \\qquad B = -\\frac{\\Delta P}{\\Delta V / V}, \\; k = \\frac{1}{B} \\qquad G = \\frac{F_t}{A\\,\\theta} \\qquad \\sigma = -\\frac{\\Delta d / d}{\\Delta L / L}$$
-[/RESULT]
+<div class="c11-law-box">
+<div class="c11-callout-kicker">CBSE Conceptual Classic &bull; Why Steel Is More Elastic Than Rubber</div>
+<p>Elasticity measures <strong>resistance to deformation</strong> and prompt recovery, not stretchiness. For identical load $F$, length $L$, and area $A$, $\\Delta L = \\dfrac{FL}{AY} \\implies \\Delta L_{\\text{steel}} \\ll \\Delta L_{\\text{rubber}}$, so <strong>$Y_{\\text{steel}} \\gt Y_{\\text{rubber}}$</strong>.</p>
+</div>
 
-[TIP]
-**Board Tip:** Changing a wire's length $L$ or radius $r$ changes its elongation $\\Delta L$, yet its **Young's modulus $Y$ remains strictly invariant** (constant-$V$ stretch limit corresponds to $\\sigma = 0.5$).
-[/TIP]`,
+<div class="c11-notes-lines">
+<h3>8.4.2 Shear Modulus ($G$)</h3>
+<p>Ratio of tangential shearing stress ($F/A$) to shearing strain ($\\theta \\approx \\Delta x / L$): $G = \\dfrac{F}{A\\theta}$. Non-zero for <strong>solids only</strong> ($G = 0$ for ideal static fluids). Empirically, $G \\approx Y/3$ for most metals.</p>
+
+<h3>8.4.3 Bulk Modulus ($B$) &amp; Compressibility ($k$)</h3>
+<p>Ratio of excess hydraulic pressure $\\Delta P$ to volumetric strain $\\Delta V / V$: $B = -\\dfrac{\\Delta P}{\\Delta V / V}$, and compressibility $k = \\dfrac{1}{B}$. The minus sign ensures $B \\gt 0$ because increasing pressure ($\\Delta P \\gt 0$) reduces volume ($\\Delta V \\lt 0$).</p>
+
+<h3>8.4.4 Poisson's Ratio ($\\sigma$)</h3>
+<p>Ratio of lateral strain to longitudinal strain: $\\sigma = -\\dfrac{\\Delta d / d}{\\Delta L / L}$ (dimensionless; minus sign accounts for lateral contraction when length increases). For most metals, $0.2 \\lt \\sigma \\lt 0.4$ (theoretical range $-1 \\lt \\sigma \\le 0.5$).</p>
+</div>
+
+<div class="c11-trap-box">
+<div class="c11-callout-kicker">Exam Trap &bull; Intrinsic Constant</div>
+<p>$Y$, $G$, $B$, and $\\sigma$ are intrinsic material constants: halving a wire's length or doubling its radius changes elongation $\\Delta L$, <strong>never</strong> Young's modulus $Y$.</p>
+</div>`,
   },
+
   {
-    id: 'xi-8-not-4',
+    id: 'xi-8-not-9',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
-    title: '8.4 Elastic Potential Energy, Energy Density & Self-Weight Stretch',
-    sourceBadge: 'NCERT Ch 8 §8.7',
-    pyqTag: 'NCERT Ch 8 • Elastic Energy Density & Self-Weight Elongation',
-    content: `[STATEMENT]
-- **Stored Elastic Potential Energy ($U$):** Work done stretching a wire within Hooke's limit equals the triangular **Area under the $F\\text{–}\\Delta L$ graph**:
-$$U = \\frac{1}{2}F\\,\\Delta L = \\frac{1}{2}\\frac{YA}{L}(\\Delta L)^2 = \\frac{F^2 L}{2YA}$$
-- **Elastic Energy Density ($u = U/AL$):** Potential energy stored per unit volume equals the **Area under the $\\sigma\\text{–}\\varepsilon$ graph** ($\\text{J m}^{-3}$):
-$$u = \\frac{1}{2}\\sigma\\varepsilon = \\frac{1}{2}Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}$$
-[/STATEMENT]
+    blockType: 'derivation',
+    blockLabel: 'STEP-BY-STEP DERIVATION',
+    title: '8.5 Elastic Potential Energy in a Stretched Wire & Self-Weight Elongation',
+    sourceBadge: 'NCERT §8.5.5 · Board Derivations',
+    pyqTag: 'Calculus Integration • Strain Energy & Self-Weight',
+    content: `<div id="elastic-potential-energy" class="scroll-mt-32"></div>
 
-[DERIVATION]
-<details class="flux-derivation-box" id="deriv-ch8-elastic-pe">
-<summary><span class="flux-deriv-summary-left"><span class="flux-deriv-pill">Derivation</span> <strong>Elastic Potential Energy &amp; Energy Density ($U = \\frac{1}{2}F\\Delta L,\\; u = \\frac{1}{2}\\sigma\\varepsilon$)</strong></span><span class="flux-deriv-chevron" aria-hidden="true">▾</span></summary>
-<div class="flux-derivation-body">
-<div class="flux-deriv-diagram-frame">
-<svg class="flux-deriv-svg" viewBox="0 0 540 245" width="100%" role="img" aria-label="Wire extension element dl and linear Hooke force-extension triangle diagram">
+<section class="c11-inline-deriv" id="deriv-ch8-elastic-pe">
+<div class="c11-inline-deriv-header">
+<span class="c11-deriv-kicker">Derivation 1 &bull; Elastic Potential Energy ($U$) &amp; Energy Density ($u$)</span>
+</div>
+<p><em>Consider stretching a wire of natural length $L$, cross-sectional area $A$, and Young's modulus $Y$ slowly up to final extension $l$.</em></p>
+
+<figure class="c11-tikz-card" id="fig-8-4-elastic-pe">
+<svg class="c11-tikz-svg" viewBox="0 0 480 220" width="100%" role="img" aria-label="Stretched wire of length L with extension dl alongside linear force-extension F(l) triangle showing stored elastic potential energy U = Area = ½FΔL">
 <defs>
-<marker id="deriv-ch8-epe-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8 z" class="ds-axis-f"/></marker>
-<marker id="deriv-ch8-epe-farr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8 z" class="ds-rose-f"/></marker>
+<marker id="tk-c8-84-f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-force-f"/>
+</marker>
+<marker id="tk-c8-84-v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
+</marker>
 </defs>
-<rect x="6" y="6" width="224" height="233" rx="10" class="ds-panel"/>
-<rect x="238" y="6" width="296" height="233" rx="10" class="ds-panel"/>
-<text x="118" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">Stretched Wire (L, A, Y)</text>
-<line x1="56" y1="38" x2="154" y2="38" class="ds-ink-s" stroke-width="2.5"/>
-<line x1="64" y1="32" x2="72" y2="38" class="ds-muted" stroke-width="1.2"/>
-<line x1="80" y1="32" x2="88" y2="38" class="ds-muted" stroke-width="1.2"/>
-<line x1="96" y1="32" x2="104" y2="38" class="ds-muted" stroke-width="1.2"/>
-<line x1="112" y1="32" x2="120" y2="38" class="ds-muted" stroke-width="1.2"/>
-<line x1="128" y1="32" x2="136" y2="38" class="ds-muted" stroke-width="1.2"/>
-<line x1="144" y1="32" x2="152" y2="38" class="ds-muted" stroke-width="1.2"/>
-<rect x="93" y="38" width="24" height="102" class="ds-sky-f" stroke-width="1.5"/>
-<rect x="93" y="38" width="24" height="102" fill="none" class="ds-sky-s" stroke-width="1.5"/>
-<rect x="93" y="140" width="24" height="48" fill="none" class="ds-sky-s" stroke-width="1.5" stroke-dasharray="3 2"/>
-<rect x="93" y="158" width="24" height="9" class="ds-amber-f" fill-opacity="0.7"/>
-<rect x="93" y="158" width="24" height="9" fill="none" class="ds-amber-s" stroke-width="1.4"/>
-<line x1="58" y1="140" x2="140" y2="140" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="58" y1="188" x2="140" y2="188" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="66" y1="40" x2="66" y2="138" class="ds-axis" stroke-width="1.3" marker-start="url(#deriv-ch8-epe-arr)" marker-end="url(#deriv-ch8-epe-arr)"/>
-<line x1="66" y1="142" x2="66" y2="186" class="ds-axis" stroke-width="1.3" marker-start="url(#deriv-ch8-epe-arr)" marker-end="url(#deriv-ch8-epe-arr)"/>
-<text x="50" y="93" text-anchor="middle" font-size="12" font-weight="700" class="ds-ink">L</text>
-<text x="46" y="168" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">ΔL</text>
-<line x1="118" y1="88" x2="142" y2="88" class="ds-muted" stroke-width="1"/>
-<text x="147" y="92" text-anchor="start" font-size="11" font-weight="600" class="ds-ink">Area A</text>
-<line x1="119" y1="162" x2="142" y2="162" class="ds-amber-s" stroke-width="1.2"/>
-<text x="147" y="166" text-anchor="start" font-size="11.5" font-weight="700" class="ds-ink">dl</text>
-<line x1="105" y1="188" x2="105" y2="225" class="ds-rose-s" stroke-width="2.2" marker-end="url(#deriv-ch8-epe-farr)"/>
-<text x="120" y="218" text-anchor="start" font-size="12" font-weight="700" class="ds-ink">F</text>
-<text x="386" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">Hooke Force-Extension Graph</text>
-<polygon points="285,205 475,72 475,205" class="ds-sky-f" fill-opacity="0.22"/>
-<polygon points="395,205 395,128 407,119.6 407,205" class="ds-amber-f" fill-opacity="0.72"/>
-<polygon points="395,205 395,128 407,119.6 407,205" fill="none" class="ds-amber-s" stroke-width="1.4"/>
-<line x1="285" y1="205" x2="508" y2="205" class="ds-axis" stroke-width="1.6" marker-end="url(#deriv-ch8-epe-arr)"/>
-<line x1="285" y1="205" x2="285" y2="44" class="ds-axis" stroke-width="1.6" marker-end="url(#deriv-ch8-epe-arr)"/>
-<line x1="285" y1="72" x2="475" y2="72" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="475" y1="72" x2="475" y2="205" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="285" y1="205" x2="475" y2="72" class="ds-indigo-s" stroke-width="2.4"/>
-<circle cx="475" cy="72" r="3.5" class="ds-indigo-f"/>
-<text x="514" y="209" text-anchor="start" font-size="11.5" font-weight="700" class="ds-ink">l</text>
-<text x="272" y="220" text-anchor="middle" font-size="11" class="ds-ink">O</text>
-<text x="270" y="76" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">F</text>
-<text x="266" y="54" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">F(l)</text>
-<text x="401" y="221" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">l</text>
-<text x="475" y="221" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">ΔL</text>
-<text x="380" y="56" text-anchor="middle" font-size="11" font-weight="600" class="ds-ink">F(l) = (YA/L) l</text>
-<line x1="352" y1="92" x2="399" y2="124" class="ds-amber-s" stroke-width="1.3" marker-end="url(#deriv-ch8-epe-arr)"/>
-<text x="342" y="88" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink ds-label">dW = F(l) dl</text>
-<text x="441" y="166" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink ds-label">U = Area</text>
-<text x="441" y="184" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink ds-label">= ½ F ΔL</text>
+
+<line x1="196" y1="12" x2="196" y2="208" class="tk-geom-dashed" stroke-width="0.95"/>
+<text x="98" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">Stretched Wire (L, A, Y)</text>
+<line x1="48" y1="38" x2="148" y2="38" class="tk-geom" stroke-width="1.6"/>
+<path d="M 54 38 L 59 32 M 66 38 L 71 32 M 78 38 L 83 32 M 90 38 L 95 32 M 102 38 L 107 32 M 114 38 L 119 32 M 126 38 L 131 32 M 138 38 L 143 32" class="tk-geom" stroke-width="0.95"/>
+<rect x="85" y="38" width="26" height="98" class="tk-peach-front" stroke-width="1.25"/>
+<rect x="87" y="136" width="22" height="44" class="tk-film-tint" stroke-width="1"/>
+<rect x="87" y="136" width="22" height="44" class="tk-geom-dashed" stroke-width="1.15"/>
+<rect x="87" y="152" width="22" height="9" class="tk-peach-mid" stroke-width="1.1"/>
+<line x1="56" y1="41" x2="56" y2="133" class="tk-vel" stroke-width="1.25" marker-start="url(#tk-c8-84-v)" marker-end="url(#tk-c8-84-v)"/>
+<text x="49" y="90" text-anchor="end" font-size="10.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">L</text>
+<line x1="56" y1="139" x2="56" y2="177" class="tk-vel" stroke-width="1.25" marker-start="url(#tk-c8-84-v)" marker-end="url(#tk-c8-84-v)"/>
+<text x="49" y="161" text-anchor="end" font-size="10" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">ΔL</text>
+<text x="122" y="88" text-anchor="start" font-size="9.5" font-weight="600" class="tk-ink tk-halo">Area A</text>
+<line x1="110" y1="156" x2="128" y2="156" class="tk-geom-dashed" stroke-width="0.9"/>
+<text x="132" y="160" text-anchor="start" font-size="10" font-weight="700" font-style="italic" class="tk-ink tk-halo">dl</text>
+<line x1="98" y1="180" x2="98" y2="212" class="tk-force" stroke-width="1.7" marker-end="url(#tk-c8-84-f)"/>
+<text x="108" y="205" text-anchor="start" font-size="10.5" font-weight="700" font-style="italic" class="tk-force-f tk-halo">F</text>
+
+<!-- Right panel: F vs l -->
+<text x="338" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">Force vs. Extension Graph</text>
+<polygon points="242,184 426,56 426,184" class="tk-film-tint"/>
+<polygon points="344,184 344,113 356,104.7 356,184" class="tk-film-stretch"/>
+<polygon points="344,184 344,113 356,104.7 356,184" class="tk-geom-dashed" stroke-width="1"/>
+<line x1="236" y1="184" x2="454" y2="184" class="tk-geom" stroke-width="1.45" marker-end="url(#tk-c8-84-v)"/>
+<line x1="242" y1="190" x2="242" y2="34" class="tk-geom" stroke-width="1.45" marker-end="url(#tk-c8-84-v)"/>
+<line x1="242" y1="56" x2="426" y2="56" class="tk-geom-dashed" stroke-width="1"/>
+<line x1="426" y1="56" x2="426" y2="184" class="tk-geom-dashed" stroke-width="1"/>
+<line x1="242" y1="184" x2="426" y2="56" class="tk-vel" stroke-width="2.2"/>
+<circle cx="426" cy="56" r="3.4" class="tk-vel-f"/>
+<text x="458" y="188" text-anchor="start" font-size="10.5" font-weight="700" font-style="italic" class="tk-ink">l</text>
+<text x="234" y="197" text-anchor="end" font-size="9.5" font-weight="700" class="tk-ink">O</text>
+<text x="234" y="60" text-anchor="end" font-size="10.5" font-weight="700" font-style="italic" class="tk-ink">F</text>
+<text x="234" y="42" text-anchor="end" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink">F(l)</text>
+<text x="350" y="200" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink">l</text>
+<text x="426" y="200" text-anchor="middle" font-size="10" font-weight="700" font-style="italic" class="tk-ink">ΔL</text>
+<text x="322" y="88" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-force-f tk-halo">dW = F(l) dl</text>
+<text x="392" y="152" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-vel-f tk-halo">U = Area</text>
+<text x="392" y="166" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-vel-f tk-halo">= ½ F ΔL</text>
 </svg>
-</div>
-<h4 class="flux-deriv-subhead">Zero-Skipped-Step Integral &amp; Density Derivation</h4>
-<ol class="flux-deriv-steps">
-<li>Within the proportional limit, the restoring tensile force at any intermediate extension $l$ scales linearly with strain $\\varepsilon(l) = l/L$:
-$$F(l) = Y A \\varepsilon(l) = \\left(\\frac{Y A}{L}\\right) l$$</li>
-<li>Calculate elemental work done $dW$ in producing an infinitesimal additional elongation $dl$ <em>(treating $F(l)$ as constant over strip width $dl$)</em>:
-$$dW = F(l)\\,dl = \\frac{Y A}{L}\\,l\\,dl$$</li>
-<li>Integrate from $l = 0$ to final extension $l = \\Delta L$ <em>(summing vertical area strips under the line $F(l) = \\frac{YA}{L}l$)</em>:
-$$W = \\int_{0}^{\\Delta L} \\frac{Y A}{L}\\,l\\,dl = \\frac{Y A}{L} \\left[\\frac{l^2}{2}\\right]_{0}^{\\Delta L} = \\frac{1}{2}\\left(\\frac{Y A\\,\\Delta L}{L}\\right)\\Delta L$$</li>
-<li>Substitute final applied tension $F = \\frac{Y A\\,\\Delta L}{L}$ and store $W$ as elastic potential energy $U$:
-$$U = W = \\frac{1}{2}\\,F\\,\\Delta L = \\text{Area of right triangle } (\\text{base } \\Delta L,\\; \\text{height } F)$$</li>
-<li>Divide both sides by wire volume $V = A L$ <em>(using $\\sigma = F/A$, $\\varepsilon = \\Delta L/L$, and Hooke's law $\\sigma = Y\\varepsilon$)</em>:
-$$u = \\frac{U}{AL} = \\frac{1}{2}\\left(\\frac{F}{A}\\right)\\left(\\frac{\\Delta L}{L}\\right) = \\frac{1}{2}\\,\\sigma\\,\\varepsilon = \\frac{1}{2}\\,Y\\,\\varepsilon^2 = \\frac{\\sigma^2}{2Y}$$</li>
-</ol>
-</div>
-</details>
+<figcaption><strong>Fig. 8.4:</strong> Integrating elemental work $dW = F(l)\\,dl = (YA/L)l\\,dl$ from $0$ to $\\Delta L$ gives the triangular area $U = \\frac{1}{2}F\\,\\Delta L$.</figcaption>
+</figure>
 
-* **Elongation Under Own Weight:** A uniform vertical wire/rod of length $L$, mass $M$, and density $\\rho$ stretches by **half** the extension produced if full mass $M$ hung at the bottom tip:
-  $$\\Delta L = \\frac{\\rho g L^2}{2Y} = \\frac{MgL}{2AY} \\qquad \\left(L_{\\max} = \\frac{\\sigma_u}{\\rho g}\\right)$$
+<div class="c11-decl-block">
+<div class="c11-decl-row"><span class="c11-decl-label">Step 1 — Instantaneous restoring force at extension $x$:</span><span class="c11-decl-math">$F = \\dfrac{YA}{L}\\,x$</span></div>
+<div class="c11-decl-row"><span class="c11-decl-label">Step 2 — Infinitesimal work for additional extension $dx$:</span><span class="c11-decl-math">$dW = F\\,dx = \\dfrac{YA}{L}\\,x\\,dx$</span></div>
+</div>
 
-<details class="flux-derivation-box" id="deriv-ch8-self-weight">
-<summary><span class="flux-deriv-summary-left"><span class="flux-deriv-pill">Derivation</span> <strong>Elongation of Heavy Wire Under Self-Weight ($\\Delta L = \\frac{MgL}{2YA} = \\frac{\\rho g L^2}{2Y}$)</strong></span><span class="flux-deriv-chevron" aria-hidden="true">▾</span></summary>
-<div class="flux-derivation-body">
-<div class="flux-deriv-diagram-frame">
-<svg class="flux-deriv-svg" viewBox="0 0 540 245" width="100%" role="img" aria-label="Uniform suspended wire with element dx at height x from free bottom end and linear tension profile T(x)">
+<p><strong>Step 3 — Integrate from $x = 0$ to final extension $x = l$:</strong></p>
+
+$$W = \\int_0^{l} \\frac{YA}{L}\\,x\\,dx = \\frac{YA}{L}\\left[\\frac{x^2}{2}\\right]_0^l = \\frac{1}{2}\\frac{YA}{L}\\,l^2 = \\boxed{\\frac{1}{2}Fl}$$
+
+<p><strong>Step 4 — Elastic Energy Density ($u$, dividing by wire volume $V = AL$):</strong></p>
+
+$$u = \\frac{U}{AL} = \\frac{1}{2}\\left(\\frac{F}{A}\\right)\\left(\\frac{l}{L}\\right) = \\boxed{\\frac{1}{2} \\times \\text{Stress} \\times \\text{Strain} = \\frac{1}{2}Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}}$$
+
+<p><strong>Graphical Meaning:</strong> Within the proportional limit $O \\to A$, the elastic energy density $u$ equals the <strong>area of the triangle under the stress–strain curve</strong> ($\\frac{1}{2}\\sigma\\varepsilon$).</p>
+</section>
+
+<section class="c11-inline-deriv mt-5" id="deriv-ch8-self-weight">
+<div class="c11-inline-deriv-header">
+<span class="c11-deriv-kicker">Derivation 2 &bull; Elongation of a Uniform Wire Under Its Own Weight</span>
+</div>
+<p><em>Consider a uniform vertical wire of mass $M$, length $L$, cross-sectional area $A$, density $\\rho = M/(AL)$, and Young's modulus $Y$ hanging freely from a rigid support.</em></p>
+
+<div class="c11-decl-block">
+<div class="c11-decl-row"><span class="c11-decl-label">Step 1 — Weight supported by element $dx$ at distance $x$ from free bottom end:</span><span class="c11-decl-math">$F(x) = \\dfrac{Mg}{L}\\,x$</span></div>
+<div class="c11-decl-row"><span class="c11-decl-label">Step 2 — Extension of infinitesimal element $dx$:</span><span class="c11-decl-math">$d(\\Delta L) = \\dfrac{F(x)\\,dx}{AY} = \\dfrac{Mg}{AYL}\\,x\\,dx$</span></div>
+</div>
+
+<p><strong>Step 3 — Integrate from bottom end ($x = 0$) to top support ($x = L$):</strong></p>
+
+$$\\Delta L = \\int_0^L \\frac{Mg}{AYL}\\,x\\,dx = \\frac{Mg}{AYL}\\left[\\frac{x^2}{2}\\right]_0^L = \\boxed{\\frac{MgL}{2AY} = \\frac{\\rho g L^2}{2Y}}$$
+
+<p><em>Notice this is exactly <strong>half</strong> the extension produced if the entire mass $M$ were concentrated as a point load at the free bottom tip ($MgL / AY$).</em></p>
+</section>
+
+<div class="c11-trap-box">
+<div class="c11-callout-kicker">Exam Trap &bull; Constant Force vs. Constant Stretch</div>
+<p>Compare $U = \\dfrac{F^2 L}{2YA} = \\dfrac{YA(\\Delta L)^2}{2L}$ carefully: under the <strong>same load $F$</strong>, softer material stores more energy ($U \\propto 1/Y$); under the <strong>same stretch $\\Delta L$</strong>, stiffer material stores more energy ($U \\propto Y$).</p>
+</div>`,
+  },
+
+  {
+    id: 'xi-8-not-10',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'derivations',
+    blockType: 'applications',
+    blockLabel: 'APPLICATIONS & EXAM NOTES',
+    title: '8.6 Applications of Elastic Behaviour of Materials',
+    sourceBadge: 'NCERT §8.6',
+    pyqTag: 'NCERT Fig. 8.5 • Crane Rope, I-Girders, Pillars & Mountains',
+    content: `<div id="applications-elasticity" class="scroll-mt-32 c11-notes-lines">
+<p><strong>1. Metallic Crane Rope Design:</strong> To lift mass $M$ safely without permanent deformation, tensile stress $Mg / A$ must stay below the elastic yield strength $\\sigma_y$:</p>
+</div>
+
+$$\\boxed{A \\ge \\frac{Mg}{\\sigma_y}}$$
+
+<div class="c11-notes-lines">
+<p><strong>Safety Factor &amp; Braided Strands:</strong> Engineers apply a generous <em>factor of safety</em> (~10) to avoid dynamic shock failure, and braid many thin steel wires together instead of a single thick solid rod so the rope retains high strength <strong>and flexibility</strong> around pulleys.</p>
+<p><strong>2. Bending (Sag) of a Beam:</strong> A rectangular bar of length $l$, breadth $b$, depth $d$, and Young's modulus $Y$ loaded centrally with weight $W$ bends downward by sag $\\delta$:</p>
+</div>
+
+$$\\boxed{\\delta = \\frac{W l^3}{4 b d^3 Y}}$$
+
+<figure class="c11-tikz-card" id="fig-8-5-beam-ibeam">
+<svg class="c11-tikz-svg" viewBox="0 0 500 236" width="100%" role="img" aria-label="NCERT Fig. 8.5 showing (a) sag δ of a centrally loaded beam of span l, depth d, breadth b, and (b) I-shaped girder cross-section with top compression flange, neutral axis, and bottom tension flange">
 <defs>
-<marker id="deriv-ch8-sw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8 z" class="ds-axis-f"/></marker>
-<marker id="deriv-ch8-sw-farr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8 z" class="ds-rose-f"/></marker>
+<marker id="tk-c8-85-f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-force-f"/>
+</marker>
+<marker id="tk-c8-85-v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
+</marker>
 </defs>
-<rect x="6" y="6" width="260" height="233" rx="10" class="ds-panel"/>
-<rect x="274" y="6" width="260" height="233" rx="10" class="ds-panel"/>
-<text x="136" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">Uniform Rod Under Gravity (M, ρ, L)</text>
-<line x1="72" y1="40" x2="184" y2="40" class="ds-ink-s" stroke-width="2.5"/>
-<line x1="80" y1="34" x2="88" y2="40" class="ds-muted" stroke-width="1.2"/>
-<line x1="96" y1="34" x2="104" y2="40" class="ds-muted" stroke-width="1.2"/>
-<line x1="112" y1="34" x2="120" y2="40" class="ds-muted" stroke-width="1.2"/>
-<line x1="128" y1="34" x2="136" y2="40" class="ds-muted" stroke-width="1.2"/>
-<line x1="144" y1="34" x2="152" y2="40" class="ds-muted" stroke-width="1.2"/>
-<line x1="160" y1="34" x2="168" y2="40" class="ds-muted" stroke-width="1.2"/>
-<rect x="112" y="40" width="32" height="164" class="ds-sky-f" fill-opacity="0.22"/>
-<rect x="112" y="124" width="32" height="80" class="ds-indigo-f" fill-opacity="0.24"/>
-<rect x="112" y="40" width="32" height="164" fill="none" class="ds-sky-s" stroke-width="1.6"/>
-<rect x="112" y="114" width="32" height="10" class="ds-amber-f" fill-opacity="0.72"/>
-<rect x="112" y="114" width="32" height="10" fill="none" class="ds-amber-s" stroke-width="1.4"/>
-<line x1="40" y1="40" x2="112" y2="40" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="68" y1="119" x2="112" y2="119" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="40" y1="204" x2="112" y2="204" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="48" y1="42" x2="48" y2="202" class="ds-axis" stroke-width="1.3" marker-start="url(#deriv-ch8-sw-arr)" marker-end="url(#deriv-ch8-sw-arr)"/>
-<line x1="76" y1="121" x2="76" y2="202" class="ds-axis" stroke-width="1.3" marker-start="url(#deriv-ch8-sw-arr)" marker-end="url(#deriv-ch8-sw-arr)"/>
-<text x="33" y="126" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">L</text>
-<text x="64" y="166" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">x</text>
-<line x1="145" y1="119" x2="164" y2="119" class="ds-amber-s" stroke-width="1.2"/>
-<text x="169" y="123" text-anchor="start" font-size="11.5" font-weight="700" class="ds-ink">dx</text>
-<line x1="128" y1="124" x2="128" y2="180" class="ds-rose-s" stroke-width="2" marker-end="url(#deriv-ch8-sw-farr)"/>
-<text x="154" y="166" text-anchor="start" font-size="11" font-weight="700" class="ds-ink">T(x) = ρgAx</text>
-<text x="154" y="56" text-anchor="start" font-size="10.5" font-weight="600" class="ds-ink">σ_max = ρgL</text>
-<text x="136" y="224" text-anchor="middle" font-size="10.5" font-weight="600" class="ds-ink">Free Bottom (x = 0, T = 0)</text>
-<text x="404" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">Linear Tension Profile T(x)</text>
-<polygon points="325,204 325,58 490,58" class="ds-sky-f" fill-opacity="0.22"/>
-<polygon points="325,114 427.1,114 415.9,124 325,124" class="ds-amber-f" fill-opacity="0.72"/>
-<polygon points="325,114 427.1,114 415.9,124 325,124" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<line x1="325" y1="204" x2="512" y2="204" class="ds-axis" stroke-width="1.5" marker-end="url(#deriv-ch8-sw-arr)"/>
-<line x1="325" y1="204" x2="325" y2="40" class="ds-axis" stroke-width="1.5" marker-end="url(#deriv-ch8-sw-arr)"/>
-<line x1="325" y1="58" x2="490" y2="58" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="490" y1="58" x2="490" y2="204" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="325" y1="204" x2="490" y2="58" class="ds-indigo-s" stroke-width="2.4"/>
-<circle cx="490" cy="58" r="3.2" class="ds-indigo-f"/>
-<text x="311" y="47" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">x</text>
-<text x="311" y="62" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">L</text>
-<text x="312" y="218" text-anchor="middle" font-size="11" class="ds-ink">O</text>
-<text x="490" y="220" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">Mg</text>
-<text x="515" y="220" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">T</text>
-<text x="378" y="88" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink ds-label">Area = ½ Mg L</text>
-<line x1="446" y1="149" x2="412" y2="126" class="ds-amber-s" stroke-width="1.2" marker-end="url(#deriv-ch8-sw-arr)"/>
-<text x="458" y="164" text-anchor="middle" font-size="10.5" font-weight="700" class="ds-ink">T(x) = ρgAx</text>
+
+<line x1="278" y1="12" x2="278" y2="224" class="tk-geom-dashed" stroke-width="0.95"/>
+<text x="142" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(a) Bending of Loaded Beam (l, b, d)</text>
+
+<!-- Supports -->
+<polygon points="44,124 31,152 57,152" class="tk-piston" stroke-width="1.2"/>
+<polygon points="240,124 227,152 253,152" class="tk-piston" stroke-width="1.2"/>
+<line x1="24" y1="152" x2="260" y2="152" class="tk-geom" stroke-width="1.35"/>
+
+<!-- Span l brace above -->
+<line x1="44" y1="54" x2="44" y2="104" class="tk-geom-dashed" stroke-width="0.9"/>
+<line x1="240" y1="54" x2="240" y2="104" class="tk-geom-dashed" stroke-width="0.9"/>
+<line x1="47" y1="58" x2="237" y2="58" class="tk-vel" stroke-width="1.25" marker-start="url(#tk-c8-85-v)" marker-end="url(#tk-c8-85-v)"/>
+<text x="142" y="49" text-anchor="middle" font-size="10.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">l</text>
+
+<!-- Undeflected horizontal dashed line -->
+<line x1="44" y1="108" x2="240" y2="108" class="tk-geom-dashed" stroke-width="1.15"/>
+<!-- Deflected beam -->
+<path d="M 44 108 Q 142 146 240 108 L 240 124 Q 142 162 44 124 Z" class="tk-peach-front" stroke-width="1.35"/>
+<!-- Central Load W -->
+<line x1="142" y1="74" x2="142" y2="122" class="tk-force" stroke-width="1.8" marker-end="url(#tk-c8-85-f)"/>
+<text x="132" y="92" text-anchor="end" font-size="11" font-weight="700" font-style="italic" class="tk-force-f tk-halo">W</text>
+<!-- Sag delta -->
+<line x1="154" y1="109" x2="154" y2="127" class="tk-vel" stroke-width="1.3" marker-start="url(#tk-c8-85-v)" marker-end="url(#tk-c8-85-v)"/>
+<text x="161" y="121" text-anchor="start" font-size="10.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">δ</text>
+
+<text x="142" y="182" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f">δ = W l<tspan dy="-3" font-size="7.5">3</tspan><tspan dy="3"> / (4 b d</tspan><tspan dy="-3" font-size="7.5">3</tspan><tspan dy="3"> Y)</tspan></text>
+<text x="142" y="200" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">2× depth d cuts sag 8× vs. 2× b (only 2×)</text>
+
+<!-- (b) I-Section Girder -->
+<text x="390" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(b) I-Section Girder</text>
+<path d="M 326 56 L 402 56 L 402 72 L 374 72 L 374 152 L 402 152 L 402 168 L 326 168 L 326 152 L 354 152 L 354 72 L 326 72 Z" class="tk-prism-side" stroke-width="1.35"/>
+<line x1="316" y1="112" x2="412" y2="112" class="tk-geom-dashed" stroke-width="1"/>
+<!-- Dimensions b and d -->
+<line x1="326" y1="43" x2="402" y2="43" class="tk-vel" stroke-width="1.2" marker-start="url(#tk-c8-85-v)" marker-end="url(#tk-c8-85-v)"/>
+<text x="364" y="37" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">b</text>
+<line x1="314" y1="59" x2="314" y2="165" class="tk-vel" stroke-width="1.2" marker-start="url(#tk-c8-85-v)" marker-end="url(#tk-c8-85-v)"/>
+<text x="307" y="115" text-anchor="end" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">d</text>
+<!-- Stress region callouts -->
+<text x="416" y="67" text-anchor="start" font-size="9" font-weight="700" class="tk-force-f">Compression</text>
+<text x="416" y="115" text-anchor="start" font-size="8.8" font-weight="600" class="tk-muted">Neutral Axis</text>
+<text x="416" y="163" text-anchor="start" font-size="9" font-weight="700" class="tk-vel-f">Tension</text>
+<text x="390" y="200" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">High load capacity &amp; resists buckling</text>
 </svg>
-</div>
-<h4 class="flux-deriv-subhead">Zero-Skipped-Step Calculus Integration</h4>
-<ol class="flux-deriv-steps">
-<li>Measure height $x$ upward from the free bottom end ($x = 0$) to the rigid support ($x = L$). The portion of length $x$ below any slice $dx$ has mass $m(x) = \\rho A x$ <em>(using $M = \\rho A L$)</em>.</li>
-<li>Write the downward tensile load $T(x)$ balanced across slice $dx$ at height $x$:
-$$T(x) = m(x)\\,g = \\rho g A x = \\left(\\frac{Mg}{L}\\right) x$$</li>
-<li>Apply Hooke's law $Y = \\frac{T(x)/A}{d(\\Delta L)/dx}$ to express the elementary elongation $d(\\Delta L)$ of thickness $dx$:
-$$d(\\Delta L) = \\frac{T(x)\\,dx}{Y A} = \\frac{(\\rho g A x)\\,dx}{Y A} = \\frac{\\rho g}{Y}\\,x\\,dx$$</li>
-<li>Integrate from $x = 0$ to $x = L$ <em>(summing stretches of all slices from free end to ceiling)</em>:
-$$\\Delta L = \\int_{0}^{L} \\frac{\\rho g}{Y}\\,x\\,dx = \\frac{\\rho g}{Y}\\left[\\frac{x^2}{2}\\right]_{0}^{L} = \\frac{\\rho g L^2}{2Y}$$</li>
-<li>Substitute total rod weight $M g = \\rho A L g$ <em>(multiplying numerator &amp; denominator by cross-sectional area $A$)</em>:
-$$\\Delta L = \\frac{(\\rho A L g)\\,L}{2 Y A} = \\frac{M g L}{2 Y A} = \\frac{1}{2}\\left(\\frac{Mg\\,L}{Y A}\\right)$$
-<em>(Equivalent to concentrating half the wire's weight at the bottom end, or applying the entire weight at its mid-point / centre of mass $L/2$.)</em></li>
-<li><strong>Maximum Self-Supporting Length ($L_{\\max}$):</strong> Tensile stress peaks at the top ceiling ($x = L$), where $\\sigma_{\\max} = \\frac{T(L)}{A} = \\rho g L$. Setting $\\sigma_{\\max} \\le \\sigma_u$:
-$$\\rho g L_{\\max} = \\sigma_u \\implies L_{\\max} = \\frac{\\sigma_u}{\\rho g}$$</li>
-</ol>
-</div>
-</details>
-[/DERIVATION]
+<figcaption><strong>Fig. 8.5 (NCERT):</strong> <em>(a)</em> Central beam sag $\\delta \\propto 1/(bd^3Y)$; <em>(b)</em> I-section concentrates steel in compressed top and stretched bottom flanges while saving material near the neutral axis.</figcaption>
+</figure>
 
-[RESULT]
-$$U = \\frac{1}{2}F\\,\\Delta L = \\frac{F^2 L}{2YA} \\qquad u = \\frac{1}{2}\\sigma\\varepsilon = \\frac{1}{2}Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y} \\qquad \\Delta L_{\\text{self}} = \\frac{\\rho g L^2}{2Y} = \\frac{MgL}{2AY}$$
-[/RESULT]
+<div class="c11-decl-block">
+<div class="c11-decl-row"><span class="c11-decl-label">Why depth $d$ dominates stiffness:</span><span class="c11-decl-math">Because $\\delta \\propto 1/(b\\,d^3)$, doubling depth $d$ reduces sag by <strong>$8\\times$ ($2^3$)</strong> whereas doubling breadth $b$ only cuts sag by <strong>$2\\times$</strong>.</span></div>
+<div class="c11-decl-row"><span class="c11-decl-label">Why I-section girders are used:</span><span class="c11-decl-math">Stress peaks at the top (compression) and bottom (tension) flanges and nearly vanishes at the central neutral axis; removing lightly stressed core material keeps high depth $d$, lowers dead weight, and prevents sideways <strong>buckling</strong>.</span></div>
+<div class="c11-decl-row"><span class="c11-decl-label">Pillars &amp; Distributed Ends:</span><span class="c11-decl-math">Flared ends spread compressive load; hollow cylindrical pillars outperform solid pillars of equal mass against bending.</span></div>
+</div>
 
-[TIP]
-**Board Tip:** **Breaking stress** depends ONLY on material (independent of wire length or cross-section), while **breaking force** $F_{\\max} = \\sigma_{\\text{break}}\\cdot A \\propto r^2$. For same tension $F$, $U \\propto 1/Y$; for same stretch $\\Delta L$, $U \\propto Y$.
-[/TIP]`,
+<div class="c11-notes-lines">
+<p><strong>3. Maximum Height of a Mountain on Earth ($h$):</strong> Base rock experiences downward stress $h\\rho g$ balanced against elastic shear limit $\\sigma_{\\text{shear}}$ ($\\approx 3 \\times 10^8\\text{ N m}^{-2}$ for rock of $\\rho \\approx 3 \\times 10^3\\text{ kg m}^{-3}$):</p>
+</div>
+
+$$h\\rho g \\approx \\sigma_{\\text{shear}} \\implies \\boxed{h \\approx \\frac{\\sigma_{\\text{shear}}}{\\rho g} \\approx \\frac{3 \\times 10^8}{(3 \\times 10^3)(10)} = 10^4\\text{ m} = 10\\text{ km}}$$
+
+<div class="c11-notes-lines">
+<p><em>(Consistent with Mount Everest at $\\approx 8.85\\text{ km}$ — taller peaks would flow plastically outward under their own base shear stress.)</em></p>
+</div>`,
+  },
+
+  {
+    id: 'xi-8-not-11',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'derivations',
+    blockType: 'formula',
+    blockLabel: 'FORMULA & DIMENSIONAL SUMMARY',
+    title: 'Formula Sheet: Complete Ch 8 Formulas, SI Units & Dimensions',
+    sourceBadge: 'NCERT §8.1–8.6 · Complete Summary',
+    pyqTag: 'High-Yield Formula & Dimensional Reference',
+    content: `<p>Quick revision sheet covering every rationalised formula, SI unit, and dimensional formula across <strong>Sections 8.1–8.6</strong>:</p>
+
+<div class="overflow-x-auto my-2">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Concept</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Key Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Dimensions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-3 py-2 font-semibold">Tensile / Compressive Stress</td>
+<td class="px-3 py-2">$\\sigma = \\dfrac{F}{A}$</td>
+<td class="px-3 py-2">$\\text{N m}^{-2}$ or $\\text{Pa}$</td>
+<td class="px-3 py-2">$[ML^{-1}T^{-2}]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Longitudinal / Shear / Volume Strain</td>
+<td class="px-3 py-2">$\\dfrac{\\Delta L}{L}, \\quad \\theta = \\dfrac{\\Delta x}{L}, \\quad \\dfrac{\\Delta V}{V}$</td>
+<td class="px-3 py-2">Unitless</td>
+<td class="px-3 py-2">$[M^0L^0T^0]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Young's Modulus ($Y$)</td>
+<td class="px-3 py-2">$Y = \\dfrac{FL}{A\\,\\Delta L}$</td>
+<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
+<td class="px-3 py-2">$[ML^{-1}T^{-2}]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Shear Modulus ($G$)</td>
+<td class="px-3 py-2">$G = \\dfrac{F}{A\\,\\theta} = \\dfrac{FL}{A\\,\\Delta x}$</td>
+<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
+<td class="px-3 py-2">$[ML^{-1}T^{-2}]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Bulk Modulus ($B$) &amp; Compressibility</td>
+<td class="px-3 py-2">$B = -\\dfrac{p}{\\Delta V / V}, \\quad k = \\dfrac{1}{B}$</td>
+<td class="px-3 py-2">$B:\\ \\text{Pa}, \\quad k:\\ \\text{Pa}^{-1}$</td>
+<td class="px-3 py-2">$k:\\ [M^{-1}LT^{2}]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Poisson's Ratio ($\\sigma$)</td>
+<td class="px-3 py-2">$\\sigma = \\dfrac{\\Delta d / d}{\\Delta L / L}$</td>
+<td class="px-3 py-2">Unitless</td>
+<td class="px-3 py-2">$[M^0L^0T^0]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Elastic Potential Energy ($U$)</td>
+<td class="px-3 py-2">$U = \\dfrac{1}{2}F\\,\\Delta L = \\dfrac{YA(\\Delta L)^2}{2L}$</td>
+<td class="px-3 py-2">$\\text{J}$</td>
+<td class="px-3 py-2">$[ML^2T^{-2}]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Elastic Energy Density ($u$)</td>
+<td class="px-3 py-2">$u = \\dfrac{1}{2}\\sigma\\varepsilon = \\dfrac{1}{2}Y\\varepsilon^2 = \\dfrac{\\sigma^2}{2Y}$</td>
+<td class="px-3 py-2">$\\text{J m}^{-3}$</td>
+<td class="px-3 py-2">$[ML^{-1}T^{-2}]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Beam Midspan Sag ($\\delta$)</td>
+<td class="px-3 py-2">$\\delta = \\dfrac{W l^3}{4 b d^3 Y}$</td>
+<td class="px-3 py-2">$\\text{m}$</td>
+<td class="px-3 py-2">$[L]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Max Mountain Height</td>
+<td class="px-3 py-2">$h \\approx \\dfrac{\\sigma_{\\text{shear}}}{\\rho g} \\approx 10\\text{ km}$</td>
+<td class="px-3 py-2">$\\text{m}$</td>
+<td class="px-3 py-2">$[L]$</td>
+</tr>
+</tbody>
+</table>
+</div>`,
   },
 
   /* ==========================================================================

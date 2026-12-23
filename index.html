@@ -141,21 +141,52 @@
       scrollbar-width: none;
     }
 
-    /* Block PDF printing */
+    /* Clean Print / Save-as-PDF Styles for Active Chapter Notes */
     @media print {
-      body {
+      #top-navbar,
+      #reading-progress-bar,
+      #sticky-filter-bar,
+      #student-sidebar,
+      #sidebar-backdrop,
+      #class11-outline-sidebar-slot,
+      #topic-jump-strip-slot,
+      #chapter-practice-banner-slot,
+      #bottom-chapter-nav,
+      #formula-sheet-btn,
+      #fullscreen-reader-btn,
+      #print-notes-btn,
+      #drive-notes-btn,
+      .card-focus-btn,
+      .card-copy-btn {
         display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #student-reader-layout-grid {
+        display: block !important;
+      }
+      #student-reader-main-col {
+        width: 100% !important;
+        max-width: none !important;
+      }
+      article {
+        break-inside: avoid-page;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
       }
     }
 
-    /* Strict Read-Only Protection on Student Portal Content */
+    /* Cleanly selectable and copyable Physics notes */
     .student-protected,
-    .student-protected * {
-      user-select: none !important;
-      -webkit-user-select: none !important;
-      -moz-user-select: none !important;
-      -ms-user-select: none !important;
-      -webkit-touch-callout: none !important;
+    .student-protected *,
+    .physics-prose,
+    .physics-prose * {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
     }
 
     /* Academic Typography inside rendered physics cards */
@@ -589,6 +620,13 @@
                 <span id="fullscreen-reader-label">Full-Screen Reader</span>
               </button>
 
+              <button id="print-notes-btn" type="button" onclick="window.print()" title="Print or Save Active Chapter Notes as PDF" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-xs whitespace-nowrap shrink-0 cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+                </svg>
+                <span>Print / Save Notes</span>
+              </button>
+
               <a id="drive-notes-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-sm whitespace-nowrap shrink-0 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm8.58 0H9.43l6.56 11.5h6.86L16.29 3.5zm-1.15 12.5H3.86L.43 22h11.29l3.42-6z" opacity="0.9"/>
@@ -646,8 +684,8 @@
           <aside id="class11-outline-sidebar-slot" aria-label="NCERT Chapter Outline" class="hidden"></aside>
 
           <div id="student-reader-main-col" class="min-w-0">
-            <!-- Student Content Cards Feed (Strictly Protected) -->
-            <div id="student-cards-feed" class="space-y-8 student-protected">
+            <!-- Student Content Cards Feed (Copy-Friendly & Selectable) -->
+            <div id="student-cards-feed" class="space-y-8 select-text">
               <!-- Cards injected dynamically -->
             </div>
 
@@ -1539,18 +1577,28 @@
         const isDeriv = category === 'derivations' || category === 'Core Derivations';
 
         let stmtTitle = 'Theorem / Problem Statement';
-        let proofTitle = 'Step-by-Step Mathematical Proof';
+        let proofTitle = typeof window.__resolveNoteBlockLabel__ === 'function'
+          ? window.__resolveNoteBlockLabel__({
+              explicitLabel: entry && entry.blockLabel,
+              blockType: entry && entry.blockType,
+              category,
+              title: (entry && entry.title) || '',
+              bodyText: rawContent || '',
+            })
+          : (isDeriv ? 'CONCEPT & CURVE ANALYSIS' : 'STEP-BY-STEP SOLUTION');
         let resTitle = 'Key Result & Final Formula';
         const tipTitle = 'Conceptual Note & Exam Edge';
 
         if (isJunior) {
           if (isDeriv) {
             stmtTitle = 'Concept Overview & Key Terms';
-            proofTitle = 'Detailed Explanation & Rules';
+            if (!(entry && (entry.blockLabel || entry.blockType)) && proofTitle === 'STEP-BY-STEP DERIVATION') {
+              proofTitle = 'Detailed Explanation & Rules';
+            }
             resTitle = 'Key Takeaways & Formulas';
           } else {
             stmtTitle = 'Question / Scenario';
-            proofTitle = 'Step-by-Step Solution';
+            proofTitle = 'STEP-BY-STEP SOLUTION';
             resTitle = 'Final Answer';
           }
         }
@@ -1563,12 +1611,28 @@
         ];
 
         for (const def of calloutDefs) {
-          const regex = new RegExp(`\\[${def.tag}\\]([\\s\\S]*?)\\[\\/${def.tag}\\]`, 'g');
-          text = text.replace(regex, (_, innerBody) => {
+          const regex = new RegExp(`\\[${def.tag}(?:\\s+label="([^"]+)")?\\]([\\s\\S]*?)\\[\\/${def.tag}\\]`, 'g');
+          text = text.replace(regex, (_, customLabel, innerBody) => {
             const innerHtml = marked.parse(innerBody.trim(), { breaks: false, gfm: true });
+            const resolvedTitle =
+              def.tag === 'DERIVATION'
+                ? customLabel
+                  ? customLabel.trim().toUpperCase()
+                  : typeof window.__resolveNoteBlockLabel__ === 'function'
+                    ? window.__resolveNoteBlockLabel__({
+                        explicitLabel: entry && entry.blockLabel,
+                        blockType: entry && entry.blockType,
+                        category,
+                        title: (entry && entry.title) || '',
+                        bodyText: innerBody,
+                      })
+                    : def.title
+                : customLabel
+                  ? customLabel.trim()
+                  : def.title;
             const boxHtml = `
-              <div class="tcb-box ${def.cls}">
-                <div class="tcb-header"><span>${def.title}</span></div>
+              <div class="tcb-box ${def.cls}"${customLabel ? ' data-custom-label="true"' : ''}>
+                <div class="tcb-header"><span>${resolvedTitle}</span></div>
                 <div class="tcb-body">${innerHtml}</div>
               </div>
             `;
@@ -1805,10 +1869,9 @@
 
       const READONLY_MSG = 'Read-Only Mode: Content copying & printing are disabled. Use the Google Drive button for downloadable notes.';
 
+      /* Students can freely select, copy, and print Physics notes. */
       function isReadOnlyActiveForTarget(target) {
-        if (state.activeView === 'studio') return false;
-        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) return false;
-        return true;
+        return false;
       }
 
       document.addEventListener('contextmenu', (e) => {
@@ -2283,8 +2346,8 @@
         }
         if (el.studentFeed) {
           el.studentFeed.className = isClass11
-            ? 'space-y-6 student-protected'
-            : 'space-y-8 student-protected';
+            ? 'space-y-6 select-text'
+            : 'space-y-8 select-text';
         }
 
         const filtered = chEntries.filter((e) => e.category === state.activeCategory);
@@ -2374,16 +2437,34 @@
           card.dataset.category = entry.category;
           card.dataset.entryId = entry.id;
 
+          const cardBlockLabel = typeof window.__resolveNoteBlockLabel__ === 'function'
+            ? window.__resolveNoteBlockLabel__({
+                explicitLabel: entry.blockLabel,
+                blockType: entry.blockType,
+                category: entry.category,
+                title: entry.title,
+                bodyText: entry.content,
+              })
+            : (isDeriv ? 'CONCEPT & CURVE ANALYSIS' : 'STEP-BY-STEP SOLUTION');
+
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-bold text-slate-700 dark:text-slate-300">${escapeHtml(catMeta.label)}</span>
+                <span class="card-block-type-pill inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/60">${escapeHtml(cardBlockLabel)}</span>
                 ${pyqBadgeHtml}
                 ${sourceBadgeHtml}
                 <span class="text-slate-400 dark:text-slate-500">&middot;</span>
                 <span class="font-mono text-slate-500 dark:text-slate-400 tabular-nums">Class ${entry.classLevel} &bull; Ch ${entry.chapterNum}</span>
               </div>
               <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-copy-id="${escapeHtml(entry.id)}" title="Copy clean formatted notes for Word, Google Docs, or WhatsApp" class="card-copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                  <span>Copy</span>
+                </button>
                 <button type="button" data-focus-id="${escapeHtml(entry.id)}" class="card-focus-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                   isCardFocused
                     ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 shadow-xs'
@@ -2400,15 +2481,40 @@
                 </button>
               </div>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 ${isClass10Note ? "font-['Plus_Jakarta_Sans',sans-serif]" : 'font-serif'} tracking-tight pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 ${isClass10Note ? "font-['Plus_Jakarta_Sans',sans-serif]" : 'font-serif'} tracking-tight pb-3 mb-4 border-b border-slate-100 dark:border-slate-800 select-text">
               ${typeof window.__renderMathInText__ === 'function' ? window.__renderMathInText__(entry.title) : escapeHtml(entry.title)}
             </h2>
-            <div class="physics-prose${isClass10Note ? ' class10-editorial-note' : ''}${isClass11Editorial ? ' c11-editorial-note' : ''} card-body-slot"></div>
+            <div class="physics-prose${isClass10Note ? ' class10-editorial-note' : ''}${isClass11Editorial ? ' c11-editorial-note' : ''} card-body-slot select-text"></div>
           `;
 
           el.studentFeed.appendChild(card);
           const bodySlot = card.querySelector('.card-body-slot');
           renderPhysicsContent(entry.content, bodySlot, entry);
+
+          const copyBtn = card.querySelector('.card-copy-btn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', async () => {
+              const labelSpan = copyBtn.querySelector('span');
+              let ok = false;
+              if (typeof window.__copyNoteCard__ === 'function') {
+                ok = await window.__copyNoteCard__(card);
+              } else {
+                try {
+                  await navigator.clipboard.writeText(card.innerText || '');
+                  ok = true;
+                } catch {}
+              }
+              if (ok && labelSpan) {
+                const prev = labelSpan.textContent;
+                labelSpan.textContent = 'Copied ✓';
+                copyBtn.classList.add('text-emerald-700', 'dark:text-emerald-300', 'border-emerald-300', 'dark:border-emerald-700');
+                setTimeout(() => {
+                  labelSpan.textContent = prev || 'Copy';
+                  copyBtn.classList.remove('text-emerald-700', 'dark:text-emerald-300', 'border-emerald-300', 'dark:border-emerald-700');
+                }, 1800);
+              }
+            });
+          }
 
           const focusBtn = card.querySelector('.card-focus-btn');
           focusBtn.addEventListener('click', () => {
