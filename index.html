@@ -655,6 +655,9 @@
               <button type="button" data-cat="competitive" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
                 ★ Reference &amp; Competitive Edge <span class="ml-1 opacity-75" id="tab-count-competitive">(0)</span>
               </button>
+              <button type="button" data-cat="mcq" class="cat-tab-btn hidden px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+                MCQ Quiz <span class="ml-1 opacity-75" id="tab-count-mcq">(0)</span>
+              </button>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <div id="note-font-size-slot" class="shrink-0"></div>
@@ -688,6 +691,9 @@
             <div id="student-cards-feed" class="space-y-8 select-text">
               <!-- Cards injected dynamically -->
             </div>
+
+            <!-- Reusable Interactive MCQ Quiz Deck Portal Slot -->
+            <div id="student-mcq-mount" class="hidden"></div>
 
             <!-- Bottom Chapter Navigation (Previous / Next Chapter) -->
             <nav id="bottom-chapter-nav" aria-label="Chapter Navigation" class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -960,6 +966,7 @@
         examples: { label: 'Selected NCERT Examples' },
         exercises: { label: 'Selected NCERT Exercises' },
         competitive: { label: '★ Reference & Competitive Edge' },
+        mcq: { label: 'MCQ Quiz' },
       };
       let PREBUILT_DIAGRAMS = {};
       let DEFAULT_ENTRIES = [];
@@ -2297,13 +2304,27 @@
           if (countCompEl) countCompEl.textContent = `(${counts.competitive})`;
         }
 
+        const mcqCount = (typeof window.__getChapterMcqCount__ === 'function')
+          ? window.__getChapterMcqCount__(state.activeClass, state.activeChapter)
+          : 0;
+        const mcqTabBtn = document.querySelector('.cat-tab-btn[data-cat="mcq"]');
+        if (mcqCount === 0 && state.activeCategory === 'mcq') {
+          state.activeCategory = 'derivations';
+        }
+        if (mcqTabBtn) {
+          mcqTabBtn.classList.toggle('hidden', mcqCount === 0);
+          const isMcqActive = state.activeCategory === 'mcq';
+          mcqTabBtn.innerHTML = `MCQ Quiz <span class="ml-1 ${isMcqActive ? 'text-slate-200 dark:text-slate-700 opacity-90' : 'opacity-75'}" id="tab-count-mcq">(${mcqCount})</span>`;
+        }
+
         el.catTabBtns.forEach((btn) => {
           const cat = btn.dataset.cat;
           const active = cat === state.activeCategory;
+          const hiddenCls = (cat === 'mcq' && mcqCount === 0) ? ' hidden' : '';
           if (active) {
-            btn.className = 'cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-xs whitespace-nowrap shrink-0';
+            btn.className = `cat-tab-btn${hiddenCls} px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-xs whitespace-nowrap shrink-0`;
           } else {
-            btn.className = 'cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0';
+            btn.className = `cat-tab-btn${hiddenCls} px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0`;
           }
         });
 
@@ -2348,6 +2369,19 @@
           el.studentFeed.className = isClass11
             ? 'space-y-6 select-text'
             : 'space-y-8 select-text';
+        }
+
+        const mcqMountEl = document.getElementById('student-mcq-mount');
+        if (state.activeCategory === 'mcq' && mcqCount > 0) {
+          if (el.studentFeed) {
+            el.studentFeed.classList.add('hidden');
+            el.studentFeed.innerHTML = '';
+          }
+          if (mcqMountEl) mcqMountEl.classList.remove('hidden');
+          return;
+        } else {
+          if (mcqMountEl) mcqMountEl.classList.add('hidden');
+          if (el.studentFeed) el.studentFeed.classList.remove('hidden');
         }
 
         const filtered = chEntries.filter((e) => e.category === state.activeCategory);

@@ -45,6 +45,19 @@ export interface PrebuiltDiagram {
   svg: string;
 }
 
+export type McqOptionKey = 'A' | 'B' | 'C' | 'D';
+
+export interface ChapterMcqItem {
+  id: string;
+  questionNum: number;
+  topicTag: string;
+  difficulty: 'NCERT Concept' | 'CBSE Standard' | 'HOTS';
+  stem: string;
+  options: Record<McqOptionKey, string>;
+  correctAnswer: McqOptionKey;
+  explanation: string;
+}
+
 export interface SyllabusChapter {
   num: number;
   title: string;

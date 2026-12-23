@@ -13,6 +13,8 @@ import {
   HubTab,
 } from './components/ExploreHub';
 import { Class11OutlineSidebar, type Class11OutlineLabMeta } from './components/Class11OutlineSidebar';
+import { InteractiveMcqDeck } from './components/InteractiveMcqDeck';
+import type { ChapterMcqItem } from './data/types';
 import { FluxLabLogo } from './components/FluxLabLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { trackEvent, trackPageView } from './utils/analytics';
@@ -617,6 +619,7 @@ declare global {
     __getActiveNoteTopics__?: () => Array<{ id: string; title: string }>;
     __getClass11OutlineSections__?: () => Array<{ id: string; title: string }>;
     __selectClass11OutlineSection__?: (entryId: string) => void;
+    __getChapterMcqCount__?: (classLevel: string, chapterNum: number) => number;
     __openStudySidebarDrawer__?: () => void;
     __closeStudySidebarDrawer__?: () => void;
     __toggleStudySidebarDrawer__?: () => void;
@@ -1033,6 +1036,26 @@ function renderBareLatexInPlainSegment(plainText: string): string {
  * converting broken Unicode vector arrows (\u20d7 / ▯), and rendering any stray bare LaTeX commands.
  * Never re-processes already-rendered KaTeX HTML.
  */
+const CHAPTER_MCQ_LOADERS: Record<
+  string,
+  { count: number; load: () => Promise<ChapterMcqItem[]> }
+> = {
+  'XI-8': {
+    count: 10,
+    load: () => import('./data/class11_ch8_mcqs').then((m) => m.CLASS11_CH8_MCQS),
+  },
+};
+
+function getChapterMcqKey(classLevel: string, chapterNum: number): string {
+  const shortClass = String(classLevel || '').replace(/^Class\s*/i, '').trim().toUpperCase();
+  return `${shortClass}-${Number(chapterNum)}`;
+}
+
+if (typeof window !== 'undefined') {
+  window.__getChapterMcqCount__ = (classLevel: string, chapterNum: number) =>
+    CHAPTER_MCQ_LOADERS[getChapterMcqKey(classLevel, chapterNum)]?.count || 0;
+}
+
 export function renderMathInText(text: string, forceFullMath = false): string {
   if (text === null || text === undefined) return '';
   const rawInput = String(text);
@@ -4156,6 +4179,38 @@ export default function App() {
   const [topicJumpStripSlotEl, setTopicJumpStripSlotEl] = useState<HTMLElement | null>(null);
   const [class11SidebarSlotEl, setClass11SidebarSlotEl] = useState<HTMLElement | null>(null);
   const [class11OutlineSlotEl, setClass11OutlineSlotEl] = useState<HTMLElement | null>(null);
+  const [studentMcqSlotEl, setStudentMcqSlotEl] = useState<HTMLElement | null>(null);
+  const [activeChapterMcqs, setActiveChapterMcqs] = useState<ChapterMcqItem[]>([]);
+  const [isLoadingMcqs, setIsLoadingMcqs] = useState(false);
+
+  useEffect(() => {
+    const key = getChapterMcqKey(portalClass, Number(portalChapter));
+    const loader = CHAPTER_MCQ_LOADERS[key];
+    if (!loader) {
+      setActiveChapterMcqs([]);
+      setIsLoadingMcqs(false);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingMcqs(true);
+    loader
+      .load()
+      .then((items) => {
+        if (!cancelled) {
+          setActiveChapterMcqs(items);
+          setIsLoadingMcqs(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setActiveChapterMcqs([]);
+          setIsLoadingMcqs(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [portalClass, portalChapter]);
 
   const selectedClass = portalClass;
   const isClass12 = isClass12Curriculum(selectedClass);
@@ -4856,6 +4911,7 @@ export default function App() {
     setNoteFontSizeSlotEl(document.getElementById('note-font-size-slot'));
     setTopicJumpStripSlotEl(document.getElementById('topic-jump-strip-slot'));
     setClass11OutlineSlotEl(document.getElementById('class11-outline-sidebar-slot'));
+    setStudentMcqSlotEl(document.getElementById('student-mcq-mount'));
     mountTop25BoardController();
 
     let c12PracticeSidebarSlot = document.getElementById('class12-practice-sidebar-slot');
@@ -5709,6 +5765,30 @@ export default function App() {
             onLaunchLab={() => setIsClass11LabModalOpen(true)}
           />,
           topicJumpStripSlotEl,
+        )}
+      {isStudyRoute &&
+        portalCategory === 'mcq' &&
+        studentMcqSlotEl &&
+        createPortal(
+          isLoadingMcqs ? (
+            <div className="max-w-[780px] mx-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+              Loading interactive MCQ quiz&hellip;
+            </div>
+          ) : activeChapterMcqs.length > 0 ? (
+            <InteractiveMcqDeck
+              key={`${normalizeHubClass(portalClass)}-${Number(portalChapter)}`}
+              classLevel={normalizeHubClass(portalClass).replace('Class ', '')}
+              chapterNum={Number(portalChapter)}
+              chapterTitle={
+                SYLLABUS[normalizeHubClass(portalClass)].find(
+                  (c) => Number(c.num) === Number(portalChapter)
+                )?.title || `Chapter ${portalChapter}`
+              }
+              mcqs={activeChapterMcqs}
+              renderMath={(txt) => renderMathInText(txt)}
+            />
+          ) : null,
+          studentMcqSlotEl
         )}
       {isStudyRoute &&
         isClass11 &&
