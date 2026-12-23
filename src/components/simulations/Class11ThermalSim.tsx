@@ -172,31 +172,39 @@ function kelvinToBlackbodyRgb(tempK: number): {
     b = 255;
   }
 
-  // Deepen very cool ember tones (1500–2200 K) for realistic cherry-red look
+  // Deepen cool ember & orange-red tones (1500–3900 K) so they stay rich instead of pale beige
   if (tempK < 2200) {
     const f = Math.max(0, (tempK - 1500) / 700);
-    r = Math.round(185 + 70 * f);
-    g = Math.round(28 + Math.max(0, g - 28) * (0.28 + 0.72 * f));
-    b = Math.round(20 * f);
+    r = Math.round(168 + 87 * f);
+    g = Math.round(18 + Math.max(0, g - 18) * (0.22 + 0.48 * f));
+    b = Math.round(10 * f);
+  } else if (tempK < 3900) {
+    const f = Math.max(0, (tempK - 2200) / 1700);
+    r = 255;
+    g = Math.round(58 + 104 * Math.pow(f, 1.15));
+    b = Math.round(8 + 62 * Math.pow(f, 2.0));
   } else {
     r = Math.round(Math.max(0, Math.min(255, r)));
     g = Math.round(Math.max(0, Math.min(255, g)));
     b = Math.round(Math.max(0, Math.min(255, b)));
   }
 
-  // Slightly push cool high-T blue-white brilliance
+  // Push high-T blue-white brilliance (Sirius 9500 K)
   if (tempK >= 7000) {
     const bf = Math.min(1, (tempK - 7000) / 2500);
-    r = Math.round(r * (1 - 0.14 * bf));
-    g = Math.round(g * (1 - 0.04 * bf));
+    r = Math.round(r * (1 - 0.18 * bf));
+    g = Math.round(g * (1 - 0.05 * bf));
     b = 255;
   }
 
   const toHex = (n: number) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0');
   const hex = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-  const coreHex = `#${toHex(Math.round(r + (255 - r) * 0.65))}${toHex(
-    Math.round(g + (255 - g) * 0.65),
-  )}${toHex(Math.round(b + (255 - b) * 0.65))}`;
+  const coreHex =
+    tempK < 3900
+      ? `#${toHex(Math.min(255, r))}${toHex(Math.round(g + (215 - g) * (0.24 + 0.28 * ((tempK - 1500) / 2400))))}${toHex(Math.round(b + (110 - b) * 0.18))}`
+      : `#${toHex(Math.round(r + (255 - r) * 0.65))}${toHex(
+          Math.round(g + (255 - g) * 0.65),
+        )}${toHex(Math.round(b + (255 - b) * 0.65))}`;
 
   let label = 'Dim Cherry-Red Ember';
   let spectralClass = 'Near-IR Peak';
@@ -421,8 +429,12 @@ export const Class11ThermalSim: React.FC = () => {
   const stefanFluxMWm2 = (STEFAN_SIGMA * Math.pow(bbTempK, 4)) / 1e6;
   const bbAppearance = kelvinToBlackbodyRgb(bbTempK);
 
-  // Normalized visual brightness factor (0.20 at 1500 K → 1.00 at 9500 K)
-  const brightnessNorm = Math.max(0, Math.min(1, Math.pow((bbTempK - 1200) / (9500 - 1200), 0.72)));
+  // Normalized visual brightness factor (dim ember at 1500 K → blazing bloom at 9500 K)
+  const brightnessNorm = Math.max(0, Math.min(1, Math.pow((bbTempK - 1350) / (9500 - 1350), 0.78)));
+
+  // Linear ceiling switches dynamically so 3500 K and 5800 K stay readable in Linear mode
+  const linearCeilingTemp = bbTempK <= 5800 ? 5800 : 9500;
+  const linearYBadge = linearCeilingTemp === 5800 ? 'Y-max: Sun 5800 K' : 'Y-max: Sirius 9500 K';
 
   // Spectrum SVG geometry (viewBox 0 0 560 302)
   const specGeom = useMemo(() => {
@@ -434,35 +446,41 @@ export const Class11ThermalSim: React.FC = () => {
     const MAX_NM = 2150;
     const nmToX = (nm: number) => gx + ((nm - MIN_NM) / (MAX_NM - MIN_NM)) * gw;
 
-    const maxPeakRef = planckSpectralRadiance(WIEN_B_NM_K / 9500, 9500);
-    const valToY = (raw: number, mode: SpectrumScale) => {
-      const ratio = Math.max(0, raw / maxPeakRef);
-      const scaled = mode === 'linear' ? ratio : Math.pow(ratio, 0.3);
-      return gy + gh - Math.min(0.96, scaled * 0.94) * gh;
+    const peakAt = (T: number) => planckSpectralRadiance(WIEN_B_NM_K / T, T);
+    const maxPeak9500 = peakAt(9500);
+    const maxPeak5800 = peakAt(5800);
+
+    const valToY = (raw: number, mode: SpectrumScale, linCeilTemp: number) => {
+      const denom = mode === 'linear' ? (linCeilTemp === 5800 ? maxPeak5800 : maxPeak9500) : maxPeak9500;
+      const ratio = Math.max(0, raw / denom);
+      // Clean monotonic power scale B^0.32 -> peak height scales strictly as T^1.6 (1800 K ≈ 7%, 5800 K ≈ 45%, 9500 K ≈ 92%)
+      const scaled = mode === 'linear' ? ratio : Math.pow(ratio, 0.32);
+      return gy + gh - Math.min(1.04, scaled * 0.92) * gh;
     };
 
-    const buildCurve = (T: number, mode: SpectrumScale) => {
+    const buildCurve = (T: number, mode: SpectrumScale, linCeilTemp: number) => {
       const samples = 130;
       const pts: string[] = [];
       for (let i = 0; i <= samples; i++) {
         const nm = MIN_NM + ((MAX_NM - MIN_NM) * i) / samples;
         const x = nmToX(nm);
-        const y = valToY(planckSpectralRadiance(nm, T), mode);
+        const y = valToY(planckSpectralRadiance(nm, T), mode, linCeilTemp);
         pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
       }
       return pts.join(' ');
     };
 
-    // Wien locus connecting true peaks across 2500 K → 9500 K
-    const buildWienLocus = (mode: SpectrumScale) => {
+    // Wien locus connecting true peaks across 2000 K → 9500 K
+    const buildWienLocus = (mode: SpectrumScale, linCeilTemp: number) => {
       const pts: string[] = [];
       const steps = 40;
       for (let i = 0; i <= steps; i++) {
-        const T = 2000 + (7500 * i) / steps;
+        const T = 1800 + (7700 * i) / steps;
         const lm = WIEN_B_NM_K / T;
         if (lm < MIN_NM || lm > MAX_NM) continue;
+        const y = valToY(planckSpectralRadiance(lm, T), mode, linCeilTemp);
+        if (y < gy - 4) continue;
         const x = nmToX(lm);
-        const y = valToY(planckSpectralRadiance(lm, T), mode);
         pts.push(`${pts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
       }
       return pts.join(' ');
@@ -472,8 +490,8 @@ export const Class11ThermalSim: React.FC = () => {
   }, []);
 
   const liveCurveD = useMemo(
-    () => specGeom.buildCurve(bbTempK, spectrumScale),
-    [specGeom, bbTempK, spectrumScale],
+    () => specGeom.buildCurve(bbTempK, spectrumScale, linearCeilingTemp),
+    [specGeom, bbTempK, spectrumScale, linearCeilingTemp],
   );
   const liveAreaD = useMemo(() => {
     const baseY = specGeom.gy + specGeom.gh;
@@ -482,28 +500,37 @@ export const Class11ThermalSim: React.FC = () => {
     ).toFixed(1)} ${baseY} Z`;
   }, [liveCurveD, specGeom]);
 
+  // Descending right-shoulder anchor wavelengths (clear of VIS left border & Wien locus)
   const refCurves = useMemo(
     () =>
-      [3500, 5800, 9500].map((T) => ({
+      [
+        { T: 3500, labelNm: 1480 },
+        { T: 5800, labelNm: 1060 },
+        { T: 9500, labelNm: 820 },
+      ].map(({ T, labelNm }) => ({
         T,
         color: kelvinToBlackbodyRgb(T).hex,
-        d: specGeom.buildCurve(T, spectrumScale),
-        px: specGeom.nmToX(WIEN_B_NM_K / T),
-        py: specGeom.valToY(planckSpectralRadiance(WIEN_B_NM_K / T, T), spectrumScale),
+        d: specGeom.buildCurve(T, spectrumScale, linearCeilingTemp),
+        lx: specGeom.nmToX(labelNm),
+        ly: specGeom.valToY(planckSpectralRadiance(labelNm, T), spectrumScale, linearCeilingTemp),
       })),
-    [specGeom, spectrumScale],
+    [specGeom, spectrumScale, linearCeilingTemp],
   );
 
   const wienLocusD = useMemo(
-    () => specGeom.buildWienLocus(spectrumScale),
-    [specGeom, spectrumScale],
+    () => specGeom.buildWienLocus(spectrumScale, linearCeilingTemp),
+    [specGeom, spectrumScale, linearCeilingTemp],
   );
 
   const livePeakX = Math.max(
     specGeom.gx,
     Math.min(specGeom.gx + specGeom.gw, specGeom.nmToX(lambdaPeakNm)),
   );
-  const livePeakY = specGeom.valToY(planckSpectralRadiance(lambdaPeakNm, bbTempK), spectrumScale);
+  const livePeakY = specGeom.valToY(
+    planckSpectralRadiance(lambdaPeakNm, bbTempK),
+    spectrumScale,
+    linearCeilingTemp,
+  );
 
   // Vessel physical levels (strictly 0 liquid water during ice warming & superheated steam!)
   const vesselX = 68;
@@ -1402,9 +1429,9 @@ export const Class11ThermalSim: React.FC = () => {
          ===================================================================== */}
       {activeTab === 'blackbody' && (
         <div className="p-4 sm:p-5 space-y-4">
-          {/* Presets + Temperature Slider */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 bg-slate-900/75 border border-slate-800 rounded-xl p-3 items-center">
-            <div className="lg:col-span-7 flex flex-wrap gap-1.5">
+          {/* Compact Balanced Preset Row + Temperature Slider */}
+          <div className="flex flex-col gap-3 bg-slate-900/75 border border-slate-800 rounded-xl p-3">
+            <div className="flex flex-wrap items-center gap-1.5">
               {[
                 { label: 'Dim Ember (1800 K)', val: 1800 },
                 { label: 'Tungsten (2800 K)', val: 2800 },
@@ -1426,8 +1453,8 @@ export const Class11ThermalSim: React.FC = () => {
                 </button>
               ))}
             </div>
-            <div className="lg:col-span-5 space-y-1">
-              <div className="flex justify-between text-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pt-1 border-t border-slate-800/80">
+              <div className="flex items-center justify-between sm:justify-start gap-2.5 text-xs shrink-0">
                 <span className="text-slate-300 font-semibold">Blackbody Temp T</span>
                 <span className="font-mono font-bold" style={{ color: bbAppearance.coreHex }}>
                   {bbTempK} K ({(bbTempK - 273.15).toFixed(0)}°C)
@@ -1483,11 +1510,11 @@ export const Class11ThermalSim: React.FC = () => {
                   </radialGradient>
                 </defs>
 
-                {/* Deep space backdrop pulse */}
+                {/* Deep space backdrop pulse — dramatically wider bloom at high T */}
                 <circle
                   cx={150}
-                  cy={126}
-                  r={72 + 54 * brightnessNorm + (prefersReducedMotion ? 0 : Math.sin(animTime * 2.4) * 3)}
+                  cy={118}
+                  r={58 + 74 * brightnessNorm + (prefersReducedMotion ? 0 : Math.sin(animTime * 2.4) * 3)}
                   fill="url(#t10-bb-outer-bloom)"
                 />
 
@@ -1497,43 +1524,32 @@ export const Class11ThermalSim: React.FC = () => {
                     stroke={bbAppearance.coreHex}
                     strokeWidth={1.2 + brightnessNorm * 1.4}
                     strokeLinecap="round"
-                    opacity={Math.min(0.6, ((bbTempK - 5200) / 4300) * 0.55)}
+                    opacity={Math.min(0.65, ((bbTempK - 5200) / 4300) * 0.6)}
                   >
-                    <line x1={150} y1={126 - (68 + 26 * brightnessNorm)} x2={150} y2={126 + (68 + 26 * brightnessNorm)} />
-                    <line x1={150 - (68 + 26 * brightnessNorm)} y1={126} x2={150 + (68 + 26 * brightnessNorm)} y2={126} />
+                    <line x1={150} y1={118 - (64 + 34 * brightnessNorm)} x2={150} y2={118 + (64 + 34 * brightnessNorm)} />
+                    <line x1={150 - (64 + 34 * brightnessNorm)} y1={118} x2={150 + (64 + 34 * brightnessNorm)} y2={118} />
                   </g>
                 )}
 
                 {/* Mid Corona */}
                 <circle
                   cx={150}
-                  cy={126}
-                  r={56 + 28 * brightnessNorm}
+                  cy={118}
+                  r={46 + 40 * brightnessNorm}
                   fill="url(#t10-bb-inner-corona)"
                 />
 
                 {/* Glowing Photosphere Core */}
                 <circle
                   cx={150}
-                  cy={126}
-                  r={46 + 10 * brightnessNorm}
+                  cy={118}
+                  r={40 + 14 * brightnessNorm}
                   fill="url(#t10-bb-core)"
-                />
-
-                {/* Relative brightness bar underneath star */}
-                <rect x={44} y={222} width={212} height="6" rx="3" fill="#1e293b" />
-                <rect
-                  x={44}
-                  y={222}
-                  width={Math.max(12, 212 * brightnessNorm)}
-                  height="6"
-                  rx="3"
-                  fill={bbAppearance.hex}
                 />
 
                 <text
                   x={150}
-                  y={246}
+                  y={216}
                   textAnchor="middle"
                   fontSize="13"
                   fontWeight="800"
@@ -1544,7 +1560,7 @@ export const Class11ThermalSim: React.FC = () => {
                 </text>
                 <text
                   x={150}
-                  y={263}
+                  y={233}
                   textAnchor="middle"
                   fontSize="10"
                   fontWeight="700"
@@ -1555,7 +1571,7 @@ export const Class11ThermalSim: React.FC = () => {
                 </text>
                 <text
                   x={150}
-                  y={278}
+                  y={248}
                   textAnchor="middle"
                   fontSize="9"
                   fontWeight="600"
@@ -1567,37 +1583,66 @@ export const Class11ThermalSim: React.FC = () => {
                   {` = ${stefanRatioSun < 0.1 ? stefanRatioSun.toFixed(3) : stefanRatioSun.toFixed(2)}×`}
                 </text>
               </svg>
+
+              {/* Sleek Thin Read-Only Brightness Meter (no slider thumb look) */}
+              <div className="mt-1 px-2 pt-2 border-t border-slate-800/80">
+                <div className="flex items-center justify-between text-[10px] font-semibold mb-1">
+                  <span className="text-slate-400">Relative Brightness</span>
+                  <span className="font-mono font-bold" style={{ color: bbAppearance.coreHex }}>
+                    {stefanRatioSun < 0.1 ? stefanRatioSun.toFixed(3) : stefanRatioSun.toFixed(2)}×
+                  </span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden" role="progressbar" aria-valuenow={Math.round(brightnessNorm * 100)} aria-valuemin={0} aria-valuemax={100}>
+                  <div
+                    className="h-full rounded-full transition-all duration-200"
+                    style={{
+                      width: `${Math.max(4, Math.round(brightnessNorm * 100))}%`,
+                      backgroundColor: bbAppearance.hex,
+                    }}
+                  />
+                </div>
+              </div>
             </div>
 
             {/* RIGHT: LIVE PLANCK SPECTRUM WITH RISING PEAK & LEFTWARD WIEN SHIFT */}
             <div className="lg:col-span-7 rounded-xl border border-slate-800 bg-[#070c18] p-3 flex flex-col">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 px-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Planck Spectrum &amp; Wien Peak Shift (λ<sub>m</sub> = b / T)
+                  Planck Spectrum &amp; Wien Peak Shift{' '}
+                  <span className="normal-case font-semibold text-slate-200">
+                    (λ<sub>m</sub> = b / T)
+                  </span>
                 </span>
-                <div className="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-[10px] font-semibold">
-                  <button
-                    type="button"
-                    onClick={() => setSpectrumScale('perceptual')}
-                    className={`px-2 py-0.5 rounded cursor-pointer ${
-                      spectrumScale === 'perceptual'
-                        ? 'bg-cyan-500 text-slate-950 font-bold'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Relative Scale
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSpectrumScale('linear')}
-                    className={`px-2 py-0.5 rounded cursor-pointer ${
-                      spectrumScale === 'linear'
-                        ? 'bg-amber-400 text-slate-950 font-bold'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Linear (T⁵ Peak)
-                  </button>
+                <div className="flex items-center gap-2">
+                  {spectrumScale === 'linear' && (
+                    <span className="text-[9.5px] font-mono font-bold px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/40 text-amber-200">
+                      {linearYBadge}
+                    </span>
+                  )}
+                  <div className="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-[10px] font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setSpectrumScale('perceptual')}
+                      className={`px-2 py-0.5 rounded cursor-pointer ${
+                        spectrumScale === 'perceptual'
+                          ? 'bg-cyan-500 text-slate-950 font-bold'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      Visual Scale (Power)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSpectrumScale('linear')}
+                      className={`px-2 py-0.5 rounded cursor-pointer ${
+                        spectrumScale === 'linear'
+                          ? 'bg-amber-400 text-slate-950 font-bold'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      Linear (T⁵ Peak)
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -1616,9 +1661,12 @@ export const Class11ThermalSim: React.FC = () => {
                     <stop offset="100%" stopColor="#ef4444" stopOpacity="0.28" />
                   </linearGradient>
                   <linearGradient id="t10-live-bb-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor={bbAppearance.hex} stopOpacity={0.22 + 0.34 * brightnessNorm} />
-                    <stop offset="100%" stopColor={bbAppearance.hex} stopOpacity="0.02" />
+                    <stop offset="0%" stopColor={bbAppearance.hex} stopOpacity={0.26 + 0.34 * brightnessNorm} />
+                    <stop offset="100%" stopColor={bbAppearance.hex} stopOpacity="0.03" />
                   </linearGradient>
+                  <clipPath id="t10-spec-plot-clip">
+                    <rect x={specGeom.gx} y={specGeom.gy - 2} width={specGeom.gw} height={specGeom.gh + 4} />
+                  </clipPath>
                 </defs>
 
                 {/* Visible VIBGYOR vertical band (380–750 nm) */}
@@ -1681,50 +1729,60 @@ export const Class11ThermalSim: React.FC = () => {
                   strokeWidth="1.6"
                 />
 
-                {/* Faint strictly nested reference curves (3500 K, 5800 K, 9500 K) */}
-                {refCurves.map((rc) => (
-                  <g key={rc.T}>
+                {/* Clipped Plot Area */}
+                <g clipPath="url(#t10-spec-plot-clip)">
+                  {/* Faint strictly nested reference curves (3500 K, 5800 K, 9500 K) */}
+                  {refCurves.map((rc) => (
                     <path
+                      key={rc.T}
                       d={rc.d}
                       fill="none"
                       stroke={rc.color}
-                      strokeOpacity="0.28"
+                      strokeOpacity="0.32"
                       strokeWidth="1.5"
                       strokeDasharray="4 4"
                     />
+                  ))}
+
+                  {/* Wien's Displacement Locus */}
+                  <path
+                    d={wienLocusD}
+                    fill="none"
+                    stroke="#fde047"
+                    strokeOpacity="0.48"
+                    strokeWidth="1.3"
+                    strokeDasharray="3 3"
+                  />
+
+                  {/* Live Glowing Area + Curve */}
+                  <path d={liveAreaD} fill="url(#t10-live-bb-fill)" />
+                  <path
+                    d={liveCurveD}
+                    fill="none"
+                    stroke={bbAppearance.coreHex}
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                  />
+                </g>
+
+                {/* Reference Curve Labels anchored cleanly on descending right shoulders */}
+                {refCurves.map((rc) => {
+                  if (rc.ly < specGeom.gy + 8 || rc.ly > specGeom.gy + specGeom.gh - 8) return null;
+                  return (
                     <text
-                      x={Math.min(specGeom.gx + specGeom.gw - 38, rc.px + 6)}
-                      y={Math.max(specGeom.gy + 26, rc.py - 6)}
-                      fontSize="8.2"
+                      key={`lbl-${rc.T}`}
+                      x={Math.min(specGeom.gx + specGeom.gw - 36, rc.lx + 4)}
+                      y={rc.ly - 5}
+                      fontSize="8.4"
                       fontWeight="700"
                       fontFamily="JetBrains Mono, monospace"
                       fill={rc.color}
-                      opacity="0.7"
+                      opacity="0.82"
                     >
                       {rc.T} K
                     </text>
-                  </g>
-                ))}
-
-                {/* Wien's Displacement Locus (λ_m T = b) */}
-                <path
-                  d={wienLocusD}
-                  fill="none"
-                  stroke="#fde047"
-                  strokeOpacity="0.45"
-                  strokeWidth="1.3"
-                  strokeDasharray="3 3"
-                />
-
-                {/* Live Glowing Area + Curve */}
-                <path d={liveAreaD} fill="url(#t10-live-bb-fill)" />
-                <path
-                  d={liveCurveD}
-                  fill="none"
-                  stroke={bbAppearance.coreHex}
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                />
+                  );
+                })}
 
                 {/* Vertical Wien Peak Indicator */}
                 <line
@@ -1732,27 +1790,49 @@ export const Class11ThermalSim: React.FC = () => {
                   y1={livePeakY}
                   x2={livePeakX}
                   y2={specGeom.gy + specGeom.gh}
-                  stroke="#fde047"
+                  stroke="#facc15"
                   strokeWidth="1.5"
                   strokeDasharray="4 3"
                 />
-                <circle cx={livePeakX} cy={livePeakY} r="9" fill="#fde047" opacity="0.22" />
-                <circle cx={livePeakX} cy={livePeakY} r="4.8" fill="#fde047" stroke="#0f172a" strokeWidth="1.4" />
+                <circle cx={livePeakX} cy={livePeakY} r="9" fill="#facc15" opacity="0.22" />
+                <circle cx={livePeakX} cy={livePeakY} r="4.8" fill="#facc15" stroke="#0f172a" strokeWidth="1.4" />
 
-                {/* Clean Non-Overlapping Peak Badge */}
-                <text
-                  x={livePeakX > specGeom.gx + specGeom.gw * 0.62 ? livePeakX - 10 : livePeakX + 10}
-                  y={Math.max(specGeom.gy + 28, Math.min(specGeom.gy + specGeom.gh - 18, livePeakY + 4))}
-                  textAnchor={livePeakX > specGeom.gx + specGeom.gw * 0.62 ? 'end' : 'start'}
-                  fontSize="10"
-                  fontWeight="800"
-                  fontFamily="JetBrains Mono, monospace"
-                  fill="#fde68a"
-                >
-                  λ
-                  <tspan baselineShift="sub" fontSize="8">m</tspan>
-                  {` = ${lambdaPeakNm.toFixed(0)} nm`}
-                </text>
+                {/* Clean Collision-Free Peak Readout Pill with True SVG Subscript */}
+                {(() => {
+                  const pillW = 86;
+                  const pillH = 20;
+                  const shiftLeft = livePeakX > specGeom.gx + specGeom.gw - 108;
+                  const rawPillX = shiftLeft ? livePeakX - pillW - 8 : livePeakX + 8;
+                  const pillX = Math.max(specGeom.gx + 4, Math.min(specGeom.gx + specGeom.gw - pillW - 4, rawPillX));
+                  const pillY = Math.max(specGeom.gy + 4, Math.min(specGeom.gy + specGeom.gh - pillH - 4, livePeakY - 24));
+                  return (
+                    <g>
+                      <rect
+                        x={pillX}
+                        y={pillY}
+                        width={pillW}
+                        height={pillH}
+                        rx="4"
+                        fill="#0b1120"
+                        fillOpacity="0.86"
+                        stroke="#facc15"
+                        strokeOpacity="0.55"
+                        strokeWidth="0.9"
+                      />
+                      <text
+                        x={pillX + pillW / 2}
+                        y={pillY + 13.5}
+                        textAnchor="middle"
+                        fill="#facc15"
+                        fontSize="10.5"
+                        fontWeight="600"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        λ<tspan baselineShift="sub" fontSize="8">m</tspan> = {lambdaPeakNm.toFixed(0)} nm
+                      </text>
+                    </g>
+                  );
+                })()}
 
                 {/* X-axis ticks */}
                 {[400, 800, 1200, 1600, 2000].map((nmTick) => (
@@ -1819,7 +1899,7 @@ export const Class11ThermalSim: React.FC = () => {
                 <span className="uppercase">Emitted Flux</span> σT⁴
               </div>
               <div className="mt-1 text-sm sm:text-base font-bold font-mono text-emerald-300">
-                {stefanFluxMWm2.toFixed(2)} MW/m²
+                {stefanFluxMWm2.toFixed(2)} MW m⁻²
               </div>
             </div>
             <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
