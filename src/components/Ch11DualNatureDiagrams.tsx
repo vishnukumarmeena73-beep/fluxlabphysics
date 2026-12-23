@@ -338,6 +338,140 @@ export const CH11_DUAL_NATURE_DIAGRAMS: Record<string, Ch11DiagramEntry> = {
       <text x="300" y="283" text-anchor="middle" font-size="8.8" font-weight="700" font-family="JetBrains Mono, monospace" fill="#64748b">Higher frequency ν ⇒ more negative stopping potential (−V₀₃ &lt; −V₀₂ &lt; −V₀₁)</text>
     </svg>`,
   },
+
+  fig_11_5_millikan_v0_vs_nu: {
+    caption:
+      '<strong>Figure 11.5 (NCERT):</strong> Millikan’s stopping potential (<em>V</em><sub>0</sub>) versus frequency (<em>ν</em>) graph for two different metals <em>A</em> and <em>B</em>. Both lines are strictly parallel with identical universal slope <em>h/e</em>; horizontal intercepts give threshold frequencies <em>ν</em><sub>0A</sub> and <em>ν</em><sub>0B</sub>, and negative vertical intercepts give −<em>φ</em><sub>0A</sub>/<em>e</em> and −<em>φ</em><sub>0B</sub>/<em>e</em>.',
+    svg: `<svg class="w-full max-w-[600px] mx-auto h-auto block" viewBox="0 0 600 312" role="img" aria-label="Millikan stopping potential V0 versus frequency nu graph showing two strictly parallel straight lines for Metal A and Metal B with equal slope h/e">
+      <defs>
+        <pattern id="d11-grid-mill" width="44" height="36" patternUnits="userSpaceOnUse" x="128" y="44">
+          <path d="M 44 0 L 0 0 0 36" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.1"/>
+        </pattern>
+      </defs>
+
+      <!-- Title -->
+      <text x="300" y="21" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Millikan’s V<tspan baseline-shift="sub" font-size="9">0</tspan> vs. ν Plot for Two Metals (A &amp; B)</text>
+
+      <!-- Subtle grid strictly in quadrant I (above V0 = 0) -->
+      <rect x="128" y="44" width="420" height="132" fill="url(#d11-grid-mill)" class="d8-ink"/>
+
+      <!-- Frequency axis (V0 = 0 at y = 176) -->
+      <line x1="128" y1="176" x2="554" y2="176" class="d8-ink-s" stroke-width="1.9"/>
+      <polygon points="554,171.5 564,176 554,180.5" class="d8-ink-f"/>
+      <text x="562" y="196" text-anchor="end" font-size="10.2" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">Frequency ν →</text>
+
+      <!-- Stopping Potential axis (nu = 0 at x = 128, extended cleanly downward for intercepts) -->
+      <line x1="128" y1="274" x2="128" y2="42" class="d8-ink-s" stroke-width="1.9"/>
+      <polygon points="123.5,42 128,32 132.5,42" class="d8-ink-f"/>
+      <text x="118" y="46" text-anchor="end" font-size="10" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">V<tspan baseline-shift="sub" font-size="7.8">0</tspan> (V)</text>
+      <text x="118" y="180" text-anchor="end" font-size="9.6" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">O</text>
+
+      <!-- Metal A (blue, slope dy/dx = -0.45): (128, 218) -> (221.3, 176) -> (492, 54.2) -->
+      <line x1="128" y1="218" x2="221.3" y2="176" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="221.3" y1="176" x2="492" y2="54.2" stroke="#0284c7" stroke-width="2.9" stroke-linecap="round"/>
+
+      <!-- Metal B (crimson, EXACT same slope -0.45): (128, 260) -> (314.7, 176) -> (536, 76.4) -->
+      <line x1="128" y1="260" x2="314.7" y2="176" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="314.7" y1="176" x2="536" y2="76.4" stroke="#e11d48" stroke-width="2.9" stroke-linecap="round"/>
+
+      <!-- Vertical Intercept Markers -->
+      <circle cx="128" cy="218" r="4" fill="#0284c7" stroke="#ffffff" stroke-width="1.3"/>
+      <text x="118" y="222" text-anchor="end" font-size="9.8" font-weight="800" font-family="Inter, sans-serif" fill="#0369a1">−φ<tspan baseline-shift="sub" font-size="7.2">0A</tspan> / e</text>
+
+      <circle cx="128" cy="260" r="4" fill="#e11d48" stroke="#ffffff" stroke-width="1.3"/>
+      <text x="118" y="264" text-anchor="end" font-size="9.8" font-weight="800" font-family="Inter, sans-serif" fill="#be123c">−φ<tspan baseline-shift="sub" font-size="7.2">0B</tspan> / e</text>
+
+      <!-- Horizontal Threshold Frequency Markers -->
+      <circle cx="221.3" cy="176" r="4.3" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+      <text x="221" y="196" text-anchor="middle" font-size="10.2" font-weight="800" font-family="Inter, sans-serif" fill="#0369a1">ν<tspan baseline-shift="sub" font-size="7.6">0A</tspan></text>
+
+      <circle cx="314.7" cy="176" r="4.3" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>
+      <text x="315" y="196" text-anchor="middle" font-size="10.2" font-weight="800" font-family="Inter, sans-serif" fill="#be123c">ν<tspan baseline-shift="sub" font-size="7.6">0B</tspan></text>
+
+      <!-- Right-triangle slope cue ABOVE Metal A (completely clear of Metal B!) -->
+      <line x1="310" y1="136.1" x2="310" y2="95.6" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <line x1="310" y1="95.6" x2="400" y2="95.6" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <text x="303" y="119" text-anchor="end" font-size="9" font-weight="700" font-family="Inter, sans-serif" fill="#0f766e">ΔV<tspan baseline-shift="sub" font-size="7">0</tspan></text>
+      <text x="355" y="89" text-anchor="middle" font-size="9" font-weight="700" font-family="Inter, sans-serif" fill="#0f766e">Δν</text>
+
+      <!-- Universal Slope Pill -->
+      <rect x="176" y="46" width="186" height="24" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="269" y="61.5" text-anchor="middle" font-size="9.4" font-weight="800" font-family="Inter, sans-serif" fill="#0f766e">Equal Slope = h / e (Universal)</text>
+
+      <!-- Metal Labels (well-separated) -->
+      <text x="498" y="54" text-anchor="start" font-size="10" font-weight="800" font-family="Inter, sans-serif" fill="#0284c7">Metal A (φ<tspan baseline-shift="sub" font-size="7.4">0A</tspan>)</text>
+      <text x="541" y="96" text-anchor="end" font-size="10" font-weight="800" font-family="Inter, sans-serif" fill="#e11d48">Metal B (φ<tspan baseline-shift="sub" font-size="7.4">0B</tspan>)</text>
+
+      <!-- Footer -->
+      <text x="300" y="298" text-anchor="middle" font-size="8.8" font-weight="700" font-family="JetBrains Mono, monospace" fill="#64748b">V₀ = (h/e)ν − φ₀/e  ·  Parallel lines confirm h/e is independent of emitter metal</text>
+    </svg>`,
+  },
+
+  fig_11_6_debroglie_vs_inv_sqrt_v: {
+    caption:
+      '<strong>Figure 11.6 (CBSE Classic):</strong> de Broglie wavelength (<em>λ</em>) versus 1/√<em>V</em> for a proton (<em>p</em>), deuteron (<em>d</em>), and alpha particle (<em>α</em>) accelerated through potential difference <em>V</em>. Plotted to the exact theoretical slope ratio 1 : 1/√2 : 1/(2√2).',
+    svg: `<svg class="w-full max-w-[600px] mx-auto h-auto block" viewBox="0 0 600 296" role="img" aria-label="de Broglie wavelength versus 1 over root V graph showing three straight lines from the origin for proton, deuteron, and alpha particle with exact slope ratios 1, 0.71, and 0.35">
+      <defs>
+        <pattern id="d11-grid-deb" width="45" height="34" patternUnits="userSpaceOnUse" x="104" y="54">
+          <path d="M 45 0 L 0 0 0 34" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.1"/>
+        </pattern>
+      </defs>
+
+      <!-- Title -->
+      <text x="300" y="21" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">de Broglie Wavelength λ vs. 1 / √V (p, d &amp; α)</text>
+
+      <!-- Plot grid strictly inside Quadrant I -->
+      <rect x="104" y="54" width="360" height="170" fill="url(#d11-grid-deb)" class="d8-ink"/>
+
+      <!-- Zero-overhang axes strictly from O = (104, 224) -->
+      <line x1="104" y1="224" x2="492" y2="224" class="d8-ink-s" stroke-width="1.9"/>
+      <polygon points="492,219.5 502,224 492,228.5" class="d8-ink-f"/>
+      <line x1="104" y1="224" x2="104" y2="48" class="d8-ink-s" stroke-width="1.9"/>
+      <polygon points="99.5,48 104,38 108.5,48" class="d8-ink-f"/>
+
+      <!-- Origin & Axis labels -->
+      <text x="94" y="236" text-anchor="end" font-size="10.2" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">O</text>
+      <text x="294" y="254" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">1 / √V  (V⁻¹ᐟ²) →</text>
+      <text x="94" y="52" text-anchor="end" font-size="11" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">λ</text>
+      <text x="52" y="139" text-anchor="middle" font-size="9.8" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f" transform="rotate(-90 52 139)">de Broglie Wavelength (λ) ↑</text>
+
+      <!-- Vertical reference dashed line at x = 464 showing exact height ratios -->
+      <line x1="464" y1="62" x2="464" y2="224" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+      <!-- Three exact mathematical lines from O(104, 224) to x = 464 (dx = 360) -->
+      <!-- Proton (p): m, e -> relative slope = 1.000 -> dy = -162 -> y = 62 -->
+      <line x1="104" y1="224" x2="464" y2="62" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="464" cy="62" r="4" fill="#0284c7" stroke="#ffffff" stroke-width="1.3"/>
+
+      <!-- Deuteron (d): 2m, e -> relative slope = 1/sqrt(2) = 0.7071 -> dy = -114.6 -> y = 109.4 -->
+      <line x1="104" y1="224" x2="464" y2="109.4" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="464" cy="109.4" r="4" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+
+      <!-- Alpha (alpha): 4m, 2e -> relative slope = 1/(2sqrt(2)) = 0.3536 -> dy = -57.3 -> y = 166.7 -->
+      <line x1="104" y1="224" x2="464" y2="166.7" stroke="#e11d48" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="464" cy="166.7" r="4" fill="#e11d48" stroke="#ffffff" stroke-width="1.3"/>
+
+      <!-- Right-side legend labels (no overlaps) -->
+      <text x="472" y="60" text-anchor="start" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#0284c7">Proton (p): m, e</text>
+      <text x="472" y="72" text-anchor="start" font-size="8.6" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0369a1">rel. slope = 1.00</text>
+
+      <text x="472" y="107" text-anchor="start" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#059669">Deuteron (d): 2m, e</text>
+      <text x="472" y="119" text-anchor="start" font-size="8.6" font-weight="700" font-family="JetBrains Mono, monospace" fill="#047857">rel. slope = 0.71</text>
+
+      <text x="472" y="164" text-anchor="start" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#e11d48">Alpha (α): 4m, 2e</text>
+      <text x="472" y="176" text-anchor="start" font-size="8.6" font-weight="700" font-family="JetBrains Mono, monospace" fill="#be123c">rel. slope = 0.35</text>
+
+      <!-- Origin dot -->
+      <circle cx="104" cy="224" r="3.8" class="d8-ink-f"/>
+
+      <!-- Slope Ratio Callout Pill -->
+      <rect x="134" y="54" width="194" height="22" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+      <text x="231" y="68.5" text-anchor="middle" font-size="8.9" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1d4ed8">λ<tspan baseline-shift="sub" font-size="6.8">p</tspan> : λ<tspan baseline-shift="sub" font-size="6.8">d</tspan> : λ<tspan baseline-shift="sub" font-size="6.8">α</tspan> = 1 : 1/√2 : 1/(2√2)</text>
+
+      <!-- Footer -->
+      <text x="300" y="280" text-anchor="middle" font-size="8.6" font-weight="600" font-family="Inter, sans-serif" fill="#64748b">Slope = h / √(2mq) — smaller m·q yields steeper line (an electron’s slope is ~43× steeper than a proton’s).</text>
+    </svg>`,
+  },
 };
 
 export function renderCh11DiagramHtml(id: keyof typeof CH11_DUAL_NATURE_DIAGRAMS): string {

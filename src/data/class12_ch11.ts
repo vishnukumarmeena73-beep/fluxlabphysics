@@ -525,45 +525,47 @@ ${renderCh11DiagramHtml('fig_11_4_current_vs_potential_frequency')}
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
+    blockType: 'comparison',
+    blockLabel: 'CLASSIFICATION & COMPARISON',
     title: '11.5 Photoelectric Effect and Wave Theory of Light',
-    sourceBadge: 'CBSE Board / NCERT Core §11.5 (Phase 2)',
-    content: `[STATEMENT]
-Explain in detail the **three fundamental reasons** why the classical electromagnetic wave theory of light fails to explain the experimental observations of the photoelectric effect (intensity independence of $K_{\\text{max}}$, existence of threshold frequency $\\nu_0$, and instantaneous emission without time lag).
-[/STATEMENT]
+    sourceBadge: 'NCERT §11.5',
+    pyqTag: 'CBSE 2–3M • Three Failures of Classical Wave Theory',
+    content: `<div id="ch11-wave-failure" class="scroll-mt-32 c11-notes-lines">
+<p>In classical electromagnetic wave theory, radiant energy spreads continuously over the entire wavefront and is absorbed steadily by free electrons from the oscillating electric field $\\vec{E}$.</p>
+<p>This wave picture suffers <strong>three decisive failures</strong> when tested against photoelectric experiments:</p>
+<p><strong>1. Intensity–Kinetic Energy Contradiction:</strong> Wave theory predicts larger intensity means larger electric-field amplitude $E_0$, transferring more energy so $K_{\\max}$ should rise with intensity; experimentally, $K_{\\max}$ is <strong>completely independent of intensity</strong>.</p>
+<p><strong>2. Threshold Frequency Contradiction:</strong> Wave theory predicts that light of <em>any</em> frequency—if sufficiently intense—should eventually eject electrons; experimentally, <strong>zero emission occurs below $\\nu_0$</strong> regardless of intensity.</p>
+<p><strong>3. Time-Lag Contradiction:</strong> Energy spread continuously over a wavefront would take hours for a single tiny atomic cross-section to accumulate $\\phi_0$; experimentally, emission is <strong>instantaneous ($&lt; 10^{-9}\\text{ s}$)</strong>.</p>
+</div>
 
-[DERIVATION]
-According to the classical electromagnetic wave picture, light consists of continuous electric and magnetic field waves ($\\vec{E}$ and $\\vec{B}$) that distribute energy smoothly and uniformly over the entire wavefront. When this continuous wave strikes a metal surface, free electrons absorb energy continuously from the oscillating electric field $\\vec{E}$. This classical model leads to **three direct contradictions** with experiment:
-
----
-
-**1. Contradiction Regarding Maximum Kinetic Energy ($K_{\\text{max}}$) vs. Intensity ($I$):**
-- **Classical Wave Prediction:** The intensity of an electromagnetic wave is proportional to the square of its electric field amplitude ($I = \\frac{1}{2} c \\varepsilon_0 E_0^2$). A more intense beam has a larger electric field amplitude $E_0$, exerts a larger force $\\vec{F} = -e\\vec{E}_0$ on the electrons, and transfers more energy per unit time. Therefore, increasing the intensity $I$ **should increase the maximum kinetic energy $K_{\\text{max}}$** (and hence increase the stopping potential $V_0$).
-- **Experimental Fact:** Experimentally, $K_{\\text{max}} = eV_0$ is **strictly independent of light intensity** and depends only on the frequency $\\nu$.
-
----
-
-**2. Contradiction Regarding the Existence of a Threshold Frequency ($\\nu_0$):**
-- **Classical Wave Prediction:** In wave theory, energy absorption is governed by wave intensity $I$ rather than frequency $\\nu$. Regardless of what frequency $\\nu$ is used, a sufficiently intense light beam (or a dimmer beam shining for a long enough duration) should supply the required work function $\\phi_0$ to the electrons and eject them. Therefore, **no threshold frequency $\\nu_0$ should exist**.
-- **Experimental Fact:** For every metal, there exists a sharp cut-off **threshold frequency $\\nu_0$** below which **no photoelectric emission occurs whatsoever**, even if an extremely intense laser beam illuminates the surface for hours.
-
----
-
-**3. Contradiction Regarding Time Lag (Instantaneous Emission):**
-- **Classical Wave Prediction:** In the wave model, radiant power is spread uniformly across the entire wavefront area $A$. A single atomic electron intercepts only a tiny cross-sectional area of atomic dimensions ($a \\sim 10^{-20}\\text{ m}^2$). Under a weak illumination (e.g., $I \\sim 10^{-5}\\text{ W m}^{-2}$), the rate at which a single target atom absorbs energy is minuscule ($P_{\\text{atom}} = I \\cdot a \\sim 10^{-25}\\text{ W}$). To accumulate a typical work function $\\phi_0 \\sim 2\\text{ eV} \\approx 3.2 \\times 10^{-19}\\text{ J}$, an electron would require a **time delay of several hours** ($\\Delta t = \\frac{\\phi_0}{P_{\\text{atom}}} \\sim 10^6\\text{ s}$)!
-- **Experimental Fact:** Photoelectric emission is **completely instantaneous** (time lag $\\le 10^{-9}\\text{ s}$), even when the incident radiation is extremely faint, because energy is concentrated in discrete packets (photons) absorbed in a single all-or-nothing collision.
-[/DERIVATION]
-
-[RESULT]
-| Experimental Feature | Classical Wave Theory Prediction | Experimental Reality (Quantum Picture) |
-| :--- | :--- | :--- |
-| **Effect of Intensity $I$ on $K_{\\text{max}}$** | $K_{\\text{max}}$ should increase with $I$. | $K_{\\text{max}} = eV_0$ is **independent** of $I$. |
-| **Threshold Frequency $\\nu_0$** | No threshold $\\nu_0$ should exist. | Emission is **impossible** for $\\nu < \\nu_0$. |
-| **Time Delay $\\Delta t$** | Hours of delay for weak light. | **Instantaneous** ($< 10^{-9}\\text{ s}$). |
-[/RESULT]
-
-[TIP]
-**3-Mark Board Exam Structure:** Whenever asked *"Why can wave theory not explain the photoelectric effect?"*, always present the three numbered headings: **(1) Intensity Problem ($K_{\\text{max}}$ independence)**, **(2) Frequency Problem (Existence of $\\nu_0$)**, and **(3) Time-Lag Problem (Instantaneous emission)**.
-[/TIP]`,
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Observable Feature</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Wave Theory Prediction</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Experimental Observation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-3 py-2 font-semibold">Effect of Intensity $I$ on $K_{\\max}$</td>
+<td class="px-3 py-2">$K_{\\max}$ should increase with $I$</td>
+<td class="px-3 py-2"><strong>Independent of $I$</strong> (depends only on $\\nu$)</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Threshold Frequency $\\nu_0$</td>
+<td class="px-3 py-2">No threshold frequency should exist</td>
+<td class="px-3 py-2"><strong>Zero emission for $\\nu &lt; \\nu_0$</strong> at any intensity</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Emission Time Lag $\\Delta t$</td>
+<td class="px-3 py-2">Hours of delay for weak illumination</td>
+<td class="px-3 py-2"><strong>Instantaneous</strong> ($&lt; 10^{-9}\\text{ s}$)</td>
+</tr>
+</tbody>
+</table>
+</div>`,
   },
 
   {
@@ -571,68 +573,83 @@ According to the classical electromagnetic wave picture, light consists of conti
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
+    blockType: 'derivation',
+    blockLabel: 'DERIVATION',
     title: "11.6 Einstein's Photoelectric Equation",
-    sourceBadge: 'CBSE Board / NCERT Core §11.6 (Phase 2)',
-    content: `[STATEMENT]
-State **Einstein's quantum explanation** of the photoelectric effect (1905) and derive **Einstein's Photoelectric Equation**:
-$$K_{\\text{max}} = \\frac{1}{2}m v_{\\text{max}}^2 = h\\nu - \\phi_0 = h(\\nu - \\nu_0) = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{\\lambda_0}\\right)$$
-Show how Einstein's equation explains all experimental laws of photoelectric emission, and demonstrate how Planck's constant $h$ and the work function $\\phi_0$ are determined from the slope and intercepts of the $V_0\\text{–}\\nu$ graph.
-[/STATEMENT]
+    sourceBadge: 'NCERT §11.6',
+    pyqTag: 'CBSE 3M • Eqs. (11.3)–(11.4) • Millikan Plot',
+    content: `<div id="ch11-einstein" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Einstein's Quantum Postulate (1905):</strong> Radiant energy is emitted, propagated, and absorbed in discrete quanta called <strong>photons</strong>, each carrying energy $E = h\\nu$.</p>
+<p>In photoelectric emission, a single free electron absorbs <strong>one entire photon</strong> in an elementary one-to-one collision.</p>
+</div>
 
-[DIAGRAM:EINSTEIN_MILLIKAN_SLOPE_GRAPH]
+<section class="flux-flowing-deriv mt-3" id="deriv-ch11-einstein-eq">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Einstein's Photoelectric Equation, Threshold &amp; Stopping Potential</span>
+</div>
+<p>When an electron absorbs energy $h\\nu$, a minimum energy equal to the work function $\\phi_0$ frees it from the surface barrier, and the remainder becomes its maximum kinetic energy $K_{\\max}$:</p>
 
-[DERIVATION]
-**1. Einstein's Photon Hypothesis & Conservation of Energy:**
-In 1905, Albert Einstein extended Planck's quantum hypothesis by proposing that electromagnetic radiation of frequency $\\nu$ (wavelength $\\lambda$) consists of discrete packets or quanta of energy called **photons**, each carrying energy:
-$$E = h\\nu = \\frac{hc}{\\lambda}$$
-where $h = 6.626 \\times 10^{-34}\\text{ J s}$ is Planck's constant.
+$$K_{\\max} = h\\nu - \\phi_0$$
 
-In the photoelectric process, a single incident photon interacts with a **single free electron** in a one-to-one elastic/absorption event. The absorbed energy $h\\nu$ is used in two ways:
-1. A minimum energy called the **work function ($\\phi_0$)** is required to overcome the surface potential barrier without suffering internal collisions.
-2. The remaining energy appears as the **maximum kinetic energy ($K_{\\text{max}}$)** of the ejected photoelectron (for electrons lying right at the top of the Fermi surface that suffer no internal energy loss):
-   $$K_{\\text{max}} = \\frac{1}{2} m v_{\\text{max}}^2 = h\\nu - \\phi_0 \\quad \\text{--- (Equation 1: Einstein's Photoelectric Equation)}$$
-*(Electrons originating deeper inside the metal lose part of their kinetic energy in internal collisions before escaping, and therefore emerge with kinetic energies $K < K_{\\text{max}}$).*
+<p>At the threshold frequency $\\nu = \\nu_0$ (threshold wavelength $\\lambda_0 = c/\\nu_0$), electrons just escape with zero kinetic energy ($K_{\\max} = 0$):</p>
 
----
+$$\\begin{aligned}
+0 &= h\\nu_0 - \\phi_0 \\\\[6pt]
+\\implies \\phi_0 &= h\\nu_0 = \\frac{hc}{\\lambda_0}
+\\end{aligned}$$
 
-**2. Threshold Frequency ($\\nu_0$) and Threshold Wavelength ($\\lambda_0$):**
-At the threshold of emission, the ejected electron just escapes the metal surface with zero kinetic energy ($K_{\\text{max}} = 0$) when $\\nu = \\nu_0$ (or $\\lambda = \\lambda_0$):
-$$0 = h\\nu_0 - \\phi_0 \\implies \\phi_0 = h\\nu_0 = \\frac{hc}{\\lambda_0} \\quad \\text{--- (Equation 2)}$$
-Substituting Equation (2) into Equation (1) gives the alternative forms of Einstein's Photoelectric Equation:
-$$K_{\\text{max}} = h(\\nu - \\nu_0) = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{\\lambda_0}\\right) \\quad \\text{--- (Equation 3)}$$
+<p>Substituting $\\phi_0 = h\\nu_0$ and $K_{\\max} = e V_0$ yields Millikan's linear stopping-potential relation:</p>
 
----
+$$\\begin{aligned}
+e V_0 &= h\\nu - \\phi_0 = h(\\nu - \\nu_0) \\\\[6pt]
+V_0 &= \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e}
+\\end{aligned}$$
+</section>
 
-**3. Deduction of All Laws of Photoelectric Emission:**
-1. **Existence of Threshold Frequency ($\\nu_0$):** If $\\nu < \\nu_0$ (or $\\lambda > \\lambda_0$), Equation (3) gives $K_{\\text{max}} < 0$, which is physically impossible. Hence, no photoelectric emission can occur for $\\nu < \\nu_0$, no matter how large the intensity is.
-2. **Independence of $K_{\\text{max}}$ from Intensity:** Equation (1) shows that $K_{\\text{max}} = h\\nu - \\phi_0$ depends only on $\\nu$ and $\\phi_0$, and does not contain intensity $I$.
-3. **Proportionality of Photocurrent to Intensity:** Greater intensity $I$ means a larger number of photons striking unit area per second, which proportionally ejects more photoelectrons per second ($i_p \\propto I$) for $\\nu > \\nu_0$.
-4. **Instantaneous Emission:** Since photoelectric emission results from an elementary one-photon–one-electron collision, energy transfer is immediate with no time lag.
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$K_{\\max} = h\\nu - \\phi_0 = h(\\nu - \\nu_0) = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{\\lambda_0}\\right)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.3)">(11.3)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: J or eV &middot; Dimensions of $K_{\\max}$: $[M L^2 T^{-2}]$ &middot; $h$: $[M L^2 T^{-1}]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$K_{\\max}$</dt><dd class="flux-where-desc">Maximum kinetic energy of photoelectrons <span class="flux-where-unit">(J or eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$h$</dt><dd class="flux-where-desc">Planck's constant, $6.626 \\times 10^{-34}$ <span class="flux-where-unit">(J s)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\nu,\\ \\lambda$</dt><dd class="flux-where-desc">Incident frequency and wavelength <span class="flux-where-unit">(Hz, m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\phi_0$</dt><dd class="flux-where-desc">Work function of the emitter metal <span class="flux-where-unit">(J or eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\nu_0,\\ \\lambda_0$</dt><dd class="flux-where-desc">Threshold frequency and wavelength <span class="flux-where-unit">(Hz, m)</span></dd></div>
+</dl>
+</div>
+</div>
 
----
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.4)">(11.4)</span>
+</div>
+<div class="flux-key-eq-meta">Millikan's Linear Form &middot; $y = mx + c$ &middot; Universal Slope $h/e = 4.136 \\times 10^{-15}$ V s</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$h/e$</dt><dd class="flux-where-desc">Universal slope, independent of emitter metal <span class="flux-where-unit">(V s)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$-\\phi_0/e$</dt><dd class="flux-where-desc">Vertical ($V_0$-axis) intercept <span class="flux-where-unit">(V)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\nu_0$</dt><dd class="flux-where-desc">Horizontal ($\\nu$-axis) intercept <span class="flux-where-unit">(Hz)</span></dd></div>
+</dl>
+</div>
+</div>
 
-**4. Determination of $h$ and $\\phi_0$ from the $V_0\\text{–}\\nu$ Graph (Millikan's Verification):**
-Since $K_{\\text{max}} = e V_0$, where $V_0$ is the stopping potential, Equation (1) becomes:
-$$e V_0 = h\\nu - \\phi_0 \\implies V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e} \\quad \\text{--- (Equation 4)}$$
-Comparing Equation (4) with the standard straight-line equation $y = m x + c$:
-- **Slope of the $V_0\\text{–}\\nu$ Line:**
-  $$m = \\tan\\theta = \\frac{\\Delta V_0}{\\Delta \\nu} = \\frac{h}{e} \\implies h = e \\times (\\text{Slope})$$
-  Note that the slope $\\frac{h}{e}$ is a **universal constant independent of the nature of the metal**, so $V_0\\text{–}\\nu$ lines for all metals are parallel!
-- **$y$-Intercept (on the $V_0$ axis):**
-  $$c = -\\frac{\\phi_0}{e} \\implies \\phi_0 = e \\times |y\\text{-intercept}|$$
-- **$x$-Intercept (on the $\\nu$ axis):** Setting $V_0 = 0$ gives the threshold frequency $\\nu_0 = \\frac{\\phi_0}{h}$.
-[/DERIVATION]
+<div class="c11-notes-lines">
+<p><strong>Range of Electron Energies ($0 \\le K \\le K_{\\max}$):</strong> Electrons bound deeper below the surface lose extra energy in internal lattice collisions before escaping, emerging with kinetic energy less than $K_{\\max}$.</p>
+<h3>How Einstein's Equation Explains All Four Laws</h3>
+<p><strong>Linear $K_{\\max}$ vs. $\\nu$:</strong> $K_{\\max} = h\\nu - \\phi_0$ rises strictly linearly with $\\nu$ and has zero dependence on intensity.</p>
+<p><strong>Sharp Threshold $\\nu_0$:</strong> Since $K_{\\max} \\ge 0$, emission requires $h\\nu \\ge \\phi_0$, i.e. $\\nu \\ge \\nu_0$, regardless of intensity.</p>
+<p><strong>Photocurrent $\\propto$ Intensity:</strong> Higher intensity at fixed $\\nu$ delivers more photons per second—producing proportionally more one-to-one electron ejections.</p>
+<p><strong>Instantaneous Emission:</strong> Absorption of one photon by one electron occurs in a single elementary collision without waiting for energy accumulation.</p>
+</div>
 
-[RESULT]
-$$K_{\\text{max}} = e V_0 = h\\nu - \\phi_0 = h(\\nu - \\nu_0) = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{\\lambda_0}\\right)$$
-$$V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e} \\implies \\text{Slope} = \\frac{h}{e}, \\quad y\\text{-intercept} = -\\frac{\\phi_0}{e}, \\quad x\\text{-intercept} = \\nu_0$$
-[/RESULT]
-
-[TIP]
-**Graph of $K_{\\text{max}}$ vs. $\\nu$ vs. Graph of $V_0$ vs. $\\nu$:**
-- In a **$K_{\\text{max}}$ vs. $\\nu$** graph (with $K_{\\text{max}}$ in Joules), the **slope is $h$** and the **$y$-intercept is $-\\phi_0$**.
-- In a **$V_0$ vs. $\\nu$** graph (with $V_0$ in Volts), the **slope is $\\frac{h}{e}$** and the **$y$-intercept is $-\\frac{\\phi_0}{e}$**. Always check the vertical axis label carefully in exam questions!
-[/TIP]`,
+${renderCh11DiagramHtml('fig_11_5_millikan_v0_vs_nu')}`,
   },
 
   {
@@ -640,44 +657,54 @@ $$V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e} \\implies \\text{Sl
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
     title: '11.7 Particle Nature of Light: The Photon',
-    sourceBadge: 'CBSE Board / NCERT Core §11.7 (Phase 2)',
-    content: `[STATEMENT]
-Summarize the fundamental quantum properties of a **photon** (rest mass, energy, linear momentum, and neutrality) and derive the expression for the **number of photons emitted per second** ($N = \\frac{P\\lambda}{hc}$) by a monochromatic source of power $P$ and wavelength $\\lambda$.
-[/STATEMENT]
+    sourceBadge: 'NCERT §11.7',
+    pyqTag: 'CBSE 2M • Six Photon Properties • Eqs. (11.5)–(11.6)',
+    content: `<div id="ch11-photon" class="scroll-mt-32 c11-notes-lines">
+<p>In interacting with matter, electromagnetic radiation behaves as discrete particle-like packets of energy called <strong>photons</strong>, summarized by six essential NCERT properties:</p>
+<p><strong>1. Interaction &amp; Speed:</strong> Each photon travels through vacuum at $c = 3.0 \\times 10^8\\text{ m s}^{-1}$, independent of the motion of the light source.</p>
+<p><strong>2. Energy &amp; Momentum:</strong> Each photon of frequency $\\nu$ and wavelength $\\lambda$ carries a definite quantum of energy $E$ and linear momentum $p$:</p>
+</div>
 
-[DERIVATION]
-**1. Fundamental Properties of a Photon:**
-In interaction with matter, radiation behaves as if it is made up of discrete corpuscles or quanta called **photons**:
-1. **Energy of a Photon ($E$):** Each photon of frequency $\\nu$ and vacuum wavelength $\\lambda$ carries a definite quantum of energy:
-   $$E = h\\nu = \\frac{hc}{\\lambda} \\quad \\text{--- (Equation 1)}$$
-   *(Useful numerical shortcut: $hc \\approx 1242\\text{ eV}\\cdot\\text{nm}$, so $E(\\text{in eV}) = \\frac{1242}{\\lambda(\\text{in nm})}$).*
-2. **Linear Momentum of a Photon ($p$):** From Einstein's relativistic energy–momentum relation $E^2 = (pc)^2 + (m_0 c^2)^2$, since a photon travels at speed $c$, its **rest mass is identically zero ($m_0 = 0$)**. Hence $E = pc$, and its linear momentum is:
-   $$p = \\frac{E}{c} = \\frac{h\\nu}{c} = \\frac{h}{\\lambda} \\quad \\text{--- (Equation 2)}$$
-3. **Invariance Under Intensity Change:** All photons of light of a particular frequency $\\nu$ and wavelength $\\lambda$ have the **exact same energy $E = h\\nu$ and momentum $p = \\frac{h}{\\lambda}$**, regardless of the intensity of radiation. Increasing the intensity merely increases the *number of photons* crossing unit area per unit time.
-4. **Electrical Neutrality:** Photons are electrically neutral ($q = 0$) and are therefore **not deflected by electric or magnetic fields**.
-5. **Photon Number is Not Necessarily Conserved:** In a photon–particle collision (such as the photoelectric effect or Compton scattering), total energy and total linear momentum are strictly conserved, but a photon may be completely absorbed or new photons may be created.
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$E = h\\nu = \\frac{hc}{\\lambda}, \\qquad p = \\frac{h\\nu}{c} = \\frac{h}{\\lambda} = \\frac{E}{c}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.5)">(11.5)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: $E$ in J (or eV), $p$ in kg m s⁻¹ &middot; Dimensions: $[M L^2 T^{-2}]$, $[M L T^{-1}]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$E$</dt><dd class="flux-where-desc">Energy carried by a single photon <span class="flux-where-unit">(J or eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$p$</dt><dd class="flux-where-desc">Linear momentum of the photon <span class="flux-where-unit">(kg m s⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$c$</dt><dd class="flux-where-desc">Speed of light in vacuum, $3.0 \\times 10^8$ <span class="flux-where-unit">(m s⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
 
----
+<div class="c11-notes-lines">
+<p><strong>3. Intensity Dependence:</strong> All photons of a given frequency $\\nu$ carry identical energy $h\\nu$ and momentum $h/\\lambda$ independent of intensity; higher intensity raises only the <strong>photon flux</strong> (photons crossing unit area per second).</p>
+<p><strong>4. Electrical Neutrality:</strong> Photons carry zero electric charge ($q = 0$) and are <strong>not deflected by electric or magnetic fields</strong>.</p>
+<p><strong>5. Rest Mass:</strong> Photons have <strong>zero rest mass</strong> ($m_0 = 0$) and cannot exist at rest.</p>
+<p><strong>6. Conservation in Collisions:</strong> In photon–particle collisions (e.g., Compton scattering), <strong>total energy and total momentum are conserved</strong>, whereas <strong>photon number need not be conserved</strong> (photons may be absorbed or newly created).</p>
+</div>
 
-**2. Photon Flux & Number of Photons Emitted per Second ($N$):**
-Consider a monochromatic source of radiant power $P$ (in Watts, $\\text{J s}^{-1}$) emitting light of wavelength $\\lambda$ (frequency $\\nu$).
-- Total energy emitted per second $= P$.
-- Energy carried by a single photon $= E = h\\nu = \\frac{hc}{\\lambda}$.
-- Therefore, the **number of photons emitted per second ($N$)** is:
-  $$N = \\frac{\\text{Total Power } P}{\\text{Energy of 1 Photon } E} = \\frac{P}{h\\nu} = \\frac{P \\lambda}{h c} \\quad \\text{--- (Equation 3)}$$
-
-Similarly, if a parallel beam of intensity $I$ (in $\\text{W m}^{-2}$) falls normally on a surface of area $A$, the incident power is $P = I A$, and the **photon flux** (number of photons striking unit area per second) is:
-$$\\Phi_{\\text{photon}} = \\frac{N}{A} = \\frac{I}{h\\nu} = \\frac{I \\lambda}{h c} \\quad (\\text{in photons m}^{-2}\\text{ s}^{-1})$$
-[/DERIVATION]
-
-[RESULT]
-$$m_0 = 0, \\qquad E = h\\nu = \\frac{hc}{\\lambda}, \\qquad p = \\frac{E}{c} = \\frac{h\\nu}{c} = \\frac{h}{\\lambda}, \\qquad N = \\frac{P}{h\\nu} = \\frac{P\\lambda}{hc}$$
-[/RESULT]
-
-[TIP]
-**Effective Dynamic Mass of a Photon:** While a photon's **rest mass is strictly zero** ($m_0 = 0$), its equivalent relativistic mass in motion is $m_{\\text{eff}} = \\frac{E}{c^2} = \\frac{h\\nu}{c^2} = \\frac{h}{c\\lambda}$, which allows photons to experience gravitational frequency shifts (gravitational redshift) near massive stars.
-[/TIP]`,
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$E\\text{ (in eV)} \\approx \\frac{1240}{\\lambda\\text{ (in nm)}} = \\frac{12400}{\\lambda\\text{ (in Å)}}, \\qquad N = \\frac{P}{E} = \\frac{P\\lambda}{hc}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.6)">(11.6)</span>
+</div>
+<div class="flux-key-eq-meta">CBSE Numerical Shortcuts &middot; $hc \\approx 1240\\text{ eV nm}$ &middot; $N$ in photons s⁻¹</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$P$</dt><dd class="flux-where-desc">Monochromatic source radiant power <span class="flux-where-unit">(W)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$N$</dt><dd class="flux-where-desc">Number of photons emitted per second <span class="flux-where-unit">(s⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>`,
   },
 
   {
@@ -685,64 +712,134 @@ $$m_0 = 0, \\qquad E = h\\nu = \\frac{hc}{\\lambda}, \\qquad p = \\frac{E}{c} = 
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
+    blockType: 'derivation',
+    blockLabel: 'DERIVATION',
     title: '11.8 Wave Nature of Matter (de Broglie Hypothesis)',
-    sourceBadge: 'CBSE Board / NCERT Core §11.8 (Phase 2)',
-    content: `[STATEMENT]
-State **de Broglie's hypothesis** of matter waves and derive the de Broglie wavelength $\\lambda$ of a material particle of mass $m$ in terms of:
-1. Linear momentum $p$ and velocity $v$: $\\lambda = \\frac{h}{p} = \\frac{h}{mv}$.
-2. Kinetic energy $K$: $\\lambda = \\frac{h}{\\sqrt{2mK}}$.
-3. Accelerating potential $V$ for a particle of charge $q$: $\\lambda = \\frac{h}{\\sqrt{2mqV}}$.
-Hence show that for an electron accelerated from rest through a potential difference of $V$ volts, $\\lambda_e = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \\frac{12.27}{\\sqrt{V}}\\,\\text{\\AA}$.
-[/STATEMENT]
+    sourceBadge: 'NCERT §11.8',
+    pyqTag: 'CBSE 3M • Eqs. (11.7)–(11.10) • Matter Waves',
+    content: `<div id="ch11-debroglie" class="scroll-mt-32 c11-notes-lines">
+<p><strong>de Broglie Hypothesis (1924):</strong> Guided by nature's symmetry—since radiation shows both wave and particle character—Louis de Broglie proposed that every moving material particle carries an associated <strong>matter wave</strong> of wavelength $\\lambda$.</p>
+</div>
 
-[DIAGRAM:DE_BROGLIE_MATTER_WAVE]
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\lambda = \\frac{h}{p} = \\frac{h}{mv}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.7)">(11.7)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: m &middot; Dimensions of $\\lambda$: $[L]$ &middot; $h = 6.626 \\times 10^{-34}\\text{ J s}$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\lambda$</dt><dd class="flux-where-desc">de Broglie matter-wave wavelength <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$h$</dt><dd class="flux-where-desc">Planck's constant, $6.626 \\times 10^{-34}$ <span class="flux-where-unit">(J s)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$p$</dt><dd class="flux-where-desc">Linear momentum of the particle <span class="flux-where-unit">(kg m s⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m,\\ v$</dt><dd class="flux-where-desc">Particle mass and non-relativistic speed <span class="flux-where-unit">(kg, m s⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
 
-[DERIVATION]
-**1. de Broglie's Hypothesis of Wave–Particle Symmetry (1924):**
-Louis de Broglie reasoned that nature is symmetrical and that the two fundamental physical entities—**matter** and **energy (radiation)**—must share dual wave–particle characteristics. If radiation (which is classically a wave) exhibits particle-like momentum $p = \\frac{h}{\\lambda}$, then moving material particles (like electrons, protons, or neutrons) of mass $m$ and velocity $v$ should also have an associated wave, called a **matter wave** or **de Broglie wave**, of wavelength $\\lambda$:
-$$\\lambda = \\frac{h}{p} = \\frac{h}{m v} \\quad \\text{--- (Equation 1: de Broglie Relation)}$$
-Note that Equation (1) bridges the wave attribute ($\\lambda$) on the left-hand side with the particle attribute ($p = mv$) on the right-hand side through Planck's constant $h$.
+<section class="flux-flowing-deriv mt-3" id="deriv-ch11-debroglie-v">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Wavelength in Terms of Kinetic Energy ($K$) &amp; Potential ($V$)</span>
+</div>
+<p>Consider a particle of mass $m$ and charge $q$ accelerated from rest through a potential difference $V$. Its kinetic energy $K = qV$ relates to linear momentum $p$ via $K = p^2 / (2m)$:</p>
 
----
+$$\\begin{aligned}
+K &= \\frac{p^2}{2m} = qV \\\\[6pt]
+\\implies p &= \\sqrt{2mK} = \\sqrt{2mqV} \\\\[6pt]
+\\lambda &= \\frac{h}{p} = \\frac{h}{\\sqrt{2mK}} = \\frac{h}{\\sqrt{2mqV}}
+\\end{aligned}$$
+</section>
 
-**2. de Broglie Wavelength in Terms of Kinetic Energy ($K$):**
-For a non-relativistic particle of mass $m$ moving with speed $v$, its kinetic energy is:
-$$K = \\frac{1}{2} m v^2 = \\frac{p^2}{2m} \\implies p = \\sqrt{2 m K}$$
-Substituting $p = \\sqrt{2mK}$ into Equation (1):
-$$\\lambda = \\frac{h}{\\sqrt{2 m K}} \\quad \\text{--- (Equation 2)}$$
-*(For a gas molecule in thermal equilibrium at absolute temperature $T$, average kinetic energy is $K = \\frac{3}{2} k_B T$, yielding the thermal de Broglie wavelength $\\lambda = \\frac{h}{\\sqrt{3 m k_B T}}$).*
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\lambda = \\frac{h}{\\sqrt{2mK}} = \\frac{h}{\\sqrt{2mqV}}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.8)">(11.8)</span>
+</div>
+<div class="flux-key-eq-meta">General Charged Particle &middot; SI Unit: m &middot; Dimensions: $[L]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$K$</dt><dd class="flux-where-desc">Kinetic energy of the particle <span class="flux-where-unit">(J)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$q$</dt><dd class="flux-where-desc">Magnitude of particle electric charge <span class="flux-where-unit">(C)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$V$</dt><dd class="flux-where-desc">Accelerating potential difference <span class="flux-where-unit">(V)</span></dd></div>
+</dl>
+</div>
+</div>
 
----
+<section class="flux-flowing-deriv mt-3" id="deriv-ch11-electron-shortcut">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Substitution &bull; Exact Accelerated-Electron Wavelength Formula</span>
+</div>
+<p>Substituting $h = 6.626 \\times 10^{-34}\\text{ J s}$, $m_e = 9.11 \\times 10^{-31}\\text{ kg}$, and $e = 1.602 \\times 10^{-19}\\text{ C}$ into Eq. (11.8):</p>
 
-**3. de Broglie Wavelength of a Charged Particle Accelerated Through Potential ($V$):**
-Suppose a particle of mass $m$ and electric charge $q$ is accelerated from rest through an electrostatic potential difference $V$. By work–energy theorem, the kinetic energy gained is:
-$$K = q V$$
-Substituting $K = qV$ into Equation (2) gives:
-$$\\lambda = \\frac{h}{\\sqrt{2 m q V}} \\quad \\text{--- (Equation 3)}$$
+$$\\begin{aligned}
+\\lambda_e &= \\frac{6.626 \\times 10^{-34}}{\\sqrt{2(9.11 \\times 10^{-31})(1.602 \\times 10^{-19})V}} \\\\[6pt]
+          &= \\frac{1.227 \\times 10^{-9}}{\\sqrt{V}}\\text{ m} = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \\frac{12.27}{\\sqrt{V}}\\text{ Å}
+\\end{aligned}$$
+</section>
 
----
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\lambda_e = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \\frac{12.27}{\\sqrt{V}}\\text{ Å}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.9)">(11.9)</span>
+</div>
+<div class="flux-key-eq-meta">Accelerated Electron Shortcut &middot; At $V = 100\\text{ V}$, $\\lambda_e = 0.123\\text{ nm}$ ($1.23\\text{ Å}$)</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$V$</dt><dd class="flux-where-desc">Accelerating potential applied to the electron <span class="flux-where-unit">(V)</span></dd></div>
+</dl>
+</div>
+</div>
 
-**4. Numerical Formula for an Electron ($q = e, m = m_e$):**
-For an electron accelerated through $V$ volts, substitute the fundamental constants:
-- $h = 6.626 \\times 10^{-34}\\text{ J s}$
-- $m_e = 9.11 \\times 10^{-31}\\text{ kg}$
-- $e = 1.602 \\times 10^{-19}\\text{ C}$
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\lambda_{\\text{th}} = \\frac{h}{\\sqrt{3 m k_B T}}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.10)">(11.10)</span>
+</div>
+<div class="flux-key-eq-meta">Thermal Neutrons / Gas Molecules (CBSE &amp; NEET Reference) &middot; SI Unit: m</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$k_B$</dt><dd class="flux-where-desc">Boltzmann constant, $1.38 \\times 10^{-23}$ <span class="flux-where-unit">(J K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$T$</dt><dd class="flux-where-desc">Absolute temperature in equilibrium <span class="flux-where-unit">(K)</span></dd></div>
+</dl>
+</div>
+</div>
 
-$$\\lambda_e = \\frac{6.626 \\times 10^{-34}}{\\sqrt{2 \\times (9.11 \\times 10^{-31}) \\times (1.602 \\times 10^{-19}) \\times V}}$$
-$$\\lambda_e = \\frac{6.626 \\times 10^{-34}}{5.403 \\times 10^{-25} \\sqrt{V}} = \\frac{1.227 \\times 10^{-9}}{\\sqrt{V}}\\text{ m}$$
-Expressing in nanometres ($1\\text{ nm} = 10^{-9}\\text{ m}$) and Angstroms ($1\\,\\text{\\AA} = 10^{-10}\\text{ m}$):
-$$\\lambda_e = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \\frac{12.27}{\\sqrt{V}}\\,\\text{\\AA} \\quad \\text{--- (Equation 4)}$$
-*(For example, an electron accelerated through $V = 100\\text{ V}$ has $\\lambda_e = \\frac{1.227}{\\sqrt{100}} = 0.1227\\text{ nm} = 1.227\\,\\text{\\AA}$, which is comparable to X-ray wavelengths and interatomic crystal spacing.)*
-[/DERIVATION]
+<div class="c11-notes-lines">
+<h3>Why Macroscopic Objects Show No Observable Wave Nature</h3>
+</div>
 
-[RESULT]
-$$\\lambda = \\frac{h}{p} = \\frac{h}{mv} = \\frac{h}{\\sqrt{2mK}} = \\frac{h}{\\sqrt{2mqV}}$$
-$$\\text{For an electron: } \\lambda_e = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \\frac{12.27}{\\sqrt{V}}\\,\\text{\\AA}$$
-[/RESULT]
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Moving Object</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Parameters</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">de Broglie Wavelength $\\lambda$</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Observability</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-3 py-2 font-semibold">Bullet / Ball</td>
+<td class="px-3 py-2">$m = 0.12\\text{ kg},\\ v = 20\\text{ m s}^{-1}$</td>
+<td class="px-3 py-2 font-mono">$2.76 \\times 10^{-34}\\text{ m}$</td>
+<td class="px-3 py-2">Vastly smaller than a nucleus ($\\sim 10^{-15}\\text{ m}$) — <strong>undetectable</strong></td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Accelerated Electron</td>
+<td class="px-3 py-2">$V = 100\\text{ V}$</td>
+<td class="px-3 py-2 font-mono">$0.123\\text{ nm}$ ($1.23\\text{ Å}$)</td>
+<td class="px-3 py-2">Matches crystal atomic spacing ($\\sim 0.1\\text{ nm}$) — <strong>clear wave diffraction</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
 
-[TIP]
-**Why Macroscopic Objects Show No Observable Wave Behaviour:** Since $h = 6.63 \\times 10^{-34}\\text{ J s}$ is extraordinarily small, a cricket ball of mass $m = 0.15\\text{ kg}$ moving at $v = 30\\text{ m s}^{-1}$ has $\\lambda = \\frac{h}{mv} \\approx 1.47 \\times 10^{-34}\\text{ m}$, which is $10^{19}$ times smaller than an atomic nucleus and impossible to diffract! For subatomic electrons ($m_e = 9.11 \\times 10^{-31}\\text{ kg}$), however, $\\lambda \\sim 10^{-10}\\text{ m}$ is readily measurable.
-[/TIP]`,
+${renderCh11DiagramHtml('fig_11_6_debroglie_vs_inv_sqrt_v')}`,
   },
 
   {
@@ -754,8 +851,12 @@ $$\\text{For an electron: } \\lambda_e = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \
     blockLabel: 'SYMBOLS & PHYSICAL QUANTITIES',
     title: 'Formula Sheet: Complete Ch 11 Symbols, Formulas & SI Units',
     sourceBadge: 'NCERT §11.1–11.8 · Master Reference',
-    pyqTag: 'Final Revision Table & Symbol Glossary (Strict Final Item)',
-    content: `<p>Quick-revision summary for <strong>Class XII Chapter 11 (Dual Nature of Radiation and Matter)</strong> in exact rationalized NCERT 2026–27 sequence (§11.1–§11.8, excluding Davisson–Germer).</p>
+    pyqTag: 'Final Revision Table & Constants Glossary (Strict Final Item)',
+    content: `<p>Complete quick-revision reference for <strong>Class XII Chapter 11 (Dual Nature of Radiation and Matter)</strong> in exact rationalized NCERT 2026–27 sequence (§11.1–§11.8, strictly omitting Davisson–Germer).</p>
+
+<div class="c11-notes-lines">
+<h3>1. Master Chapter 11 Formula Table (Equations 11.1–11.10)</h3>
+</div>
 
 <div class="overflow-x-auto my-2">
 <table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
@@ -767,14 +868,47 @@ $$\\text{For an electron: } \\lambda_e = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \
 </tr>
 </thead>
 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-<tr><td class="px-3 py-2 font-semibold">Specific Charge of Electron</td><td class="px-3 py-2">$e/m = 1.76 \\times 10^{11}$</td><td class="px-3 py-2">$\\text{C kg}^{-1}$ &middot; $[M^{-1} T A]$</td></tr>
-<tr><td class="px-3 py-2 font-semibold">Electron-Volt (11.1)</td><td class="px-3 py-2">$1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$</td><td class="px-3 py-2">$\\text{J}$ &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Electron-Volt Conversion (11.1)</td><td class="px-3 py-2">$1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$</td><td class="px-3 py-2">$\\text{J}$ &middot; $[M L^2 T^{-2}]$</td></tr>
 <tr><td class="px-3 py-2 font-semibold">Stopping Potential &amp; $K_{\\max}$ (11.2)</td><td class="px-3 py-2">$K_{\\max} = \\dfrac{1}{2} m v_{\\max}^2 = e V_0$</td><td class="px-3 py-2">$\\text{J}$ (or eV) &middot; $[M L^2 T^{-2}]$</td></tr>
-<tr><td class="px-3 py-2 font-semibold">Einstein's Photoelectric Equation</td><td class="px-3 py-2">$K_{\\max} = h\\nu - \\phi_0 = h(\\nu - \\nu_0)$</td><td class="px-3 py-2">$\\text{J}$ (or eV) &middot; $[M L^2 T^{-2}]$</td></tr>
-<tr><td class="px-3 py-2 font-semibold">Work Function &amp; Threshold</td><td class="px-3 py-2">$\\phi_0 = h\\nu_0 = \\dfrac{hc}{\\lambda_0}$</td><td class="px-3 py-2">$\\text{J}$ (or eV) &middot; $[M L^2 T^{-2}]$</td></tr>
-<tr><td class="px-3 py-2 font-semibold">Photon Energy &amp; Momentum</td><td class="px-3 py-2">$E = h\\nu = \\dfrac{hc}{\\lambda},\\quad p = \\dfrac{h}{\\lambda}$</td><td class="px-3 py-2">$\\text{J},\\ \\text{kg m s}^{-1}$</td></tr>
-<tr><td class="px-3 py-2 font-semibold">de Broglie Wavelength</td><td class="px-3 py-2">$\\lambda = \\dfrac{h}{p} = \\dfrac{h}{\\sqrt{2mK}} = \\dfrac{h}{\\sqrt{2mqV}}$</td><td class="px-3 py-2">$\\text{m}$ &middot; $[L]$</td></tr>
-<tr><td class="px-3 py-2 font-semibold">Accelerated Electron Wavelength</td><td class="px-3 py-2">$\\lambda_e = \\dfrac{1.227}{\\sqrt{V}}\\text{ nm}$</td><td class="px-3 py-2">$\\text{nm}$ &middot; $[L]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Einstein's Photoelectric Equation (11.3)</td><td class="px-3 py-2">$K_{\\max} = h\\nu - \\phi_0 = h(\\nu - \\nu_0) = hc\\left(\\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_0}\\right)$</td><td class="px-3 py-2">$\\text{J}$ (or eV) &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Millikan's $V_0$ vs. $\\nu$ Form (11.4)</td><td class="px-3 py-2">$V_0 = \\left(\\dfrac{h}{e}\\right)\\nu - \\dfrac{\\phi_0}{e}$ &nbsp;(slope $h/e$, intercept $-\\phi_0/e$)</td><td class="px-3 py-2">$\\text{V}$ &middot; $[M L^2 T^{-3} A^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Photon Energy &amp; Momentum (11.5)</td><td class="px-3 py-2">$E = h\\nu = \\dfrac{hc}{\\lambda},\\quad p = \\dfrac{h}{\\lambda} = \\dfrac{E}{c}$</td><td class="px-3 py-2">$\\text{J},\\ \\text{kg m s}^{-1}$ &middot; $[M L T^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">1240 Shortcut &amp; Photon Rate (11.6)</td><td class="px-3 py-2">$E\\text{ (eV)} \\approx \\dfrac{1240}{\\lambda\\text{ (nm)}},\\quad N = \\dfrac{P\\lambda}{hc}$</td><td class="px-3 py-2">$\\text{eV},\\ \\text{s}^{-1}$ &middot; $[T^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">de Broglie Wavelength (11.7)</td><td class="px-3 py-2">$\\lambda = \\dfrac{h}{p} = \\dfrac{h}{mv}$</td><td class="px-3 py-2">$\\text{m}$ &middot; $[L]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Charged Particle Wavelength (11.8)</td><td class="px-3 py-2">$\\lambda = \\dfrac{h}{\\sqrt{2mK}} = \\dfrac{h}{\\sqrt{2mqV}}$</td><td class="px-3 py-2">$\\text{m}$ &middot; $[L]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Electron Shortcut (11.9)</td><td class="px-3 py-2">$\\lambda_e = \\dfrac{1.227}{\\sqrt{V}}\\text{ nm} = \\dfrac{12.27}{\\sqrt{V}}\\text{ Å}$</td><td class="px-3 py-2">$\\text{nm}$ &middot; $[L]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Thermal de Broglie Wavelength (11.10)</td><td class="px-3 py-2">$\\lambda_{\\text{th}} = \\dfrac{h}{\\sqrt{3 m k_B T}}$</td><td class="px-3 py-2">$\\text{m}$ &middot; $[L]$</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="c11-notes-lines">
+<h3>2. Essential Physical Constants &amp; Symbols Glossary (§11.1–11.8)</h3>
+</div>
+
+<div class="overflow-x-auto my-2">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Symbol</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Quantity / Constant</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Value / Unit &amp; Dimensions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-1.5 font-mono">$h$</td><td class="px-3 py-1.5">Planck's constant</td><td class="px-3 py-1.5">$6.626 \\times 10^{-34}\\text{ J s}$ &middot; $[M L^2 T^{-1}]$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$c$</td><td class="px-3 py-1.5">Speed of light in vacuum</td><td class="px-3 py-1.5">$3.0 \\times 10^8\\text{ m s}^{-1}$ &middot; $[L T^{-1}]$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$e$</td><td class="px-3 py-1.5">Elementary charge</td><td class="px-3 py-1.5">$1.602 \\times 10^{-19}\\text{ C}$ &middot; $[A T]$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$1\\text{ eV}$</td><td class="px-3 py-1.5">Electron-volt energy unit</td><td class="px-3 py-1.5">$1.602 \\times 10^{-19}\\text{ J}$ &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$m_e$</td><td class="px-3 py-1.5">Rest mass of electron</td><td class="px-3 py-1.5">$9.11 \\times 10^{-31}\\text{ kg}$ &middot; $[M]$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$m_p$</td><td class="px-3 py-1.5">Rest mass of proton</td><td class="px-3 py-1.5">$1.67 \\times 10^{-27}\\text{ kg}$ &middot; $[M]$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$hc$</td><td class="px-3 py-1.5">Photon energy–wavelength product</td><td class="px-3 py-1.5">$\\approx 1240\\text{ eV nm}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$h/e$</td><td class="px-3 py-1.5">Universal $V_0$–$\\nu$ slope</td><td class="px-3 py-1.5">$4.136 \\times 10^{-15}\\text{ V s}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$\\phi_0$</td><td class="px-3 py-1.5">Work function of metal surface</td><td class="px-3 py-1.5">J or eV &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$\\nu_0,\\ \\lambda_0$</td><td class="px-3 py-1.5">Threshold frequency &amp; wavelength</td><td class="px-3 py-1.5">Hz ($[T^{-1}]$), m ($[L]$)</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$V_0$</td><td class="px-3 py-1.5">Stopping (cut-off) potential</td><td class="px-3 py-1.5">V ($[M L^2 T^{-3} A^{-1}]$)</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$K_{\\max}$</td><td class="px-3 py-1.5">Maximum photoelectron kinetic energy</td><td class="px-3 py-1.5">J or eV &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$\\lambda$</td><td class="px-3 py-1.5">de Broglie matter-wave wavelength</td><td class="px-3 py-1.5">m ($[L]$)</td></tr>
 </tbody>
 </table>
 </div>`,
