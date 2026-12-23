@@ -199,7 +199,7 @@ const LAB_META: Record<QuickLabId, QuickLabMeta> = {
     classBadge: 'CLASS XII • CHAPTER 11',
     title: 'Photoelectric Effect & Stopping Potential',
     subtitle:
-      'Test Cs, Na & Zn cathodes with live quartz photo-tube electrons, K_max vs ν (slope = h) & intensity-invariant −V₀.',
+      'Test Caesium, Sodium & Zinc cathodes with live quartz photo-tube electrons, Kₘₐₓ vs ν (slope = h) & intensity-invariant −V₀.',
     chapterNum: 11,
     category: 'derivations',
     entryId: 'xii-11-der-1',

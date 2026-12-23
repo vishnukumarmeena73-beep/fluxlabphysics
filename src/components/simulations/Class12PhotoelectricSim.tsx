@@ -18,7 +18,7 @@ const HC_EV_NM = 1239.842;
 const METALS: Record<MetalSpec['id'], MetalSpec> = {
   cesium: {
     id: 'cesium',
-    name: 'Cesium (Cs)',
+    name: 'Caesium (Cs)',
     symbol: 'Cs',
     phi0: 2.14,
     plateFill: '#fde047',
@@ -150,7 +150,14 @@ interface ElectronParticle {
   alpha: number;
 }
 
-export const Class12PhotoelectricSim: React.FC = () => {
+export interface Class12PhotoelectricSimProps {
+  /** When true (inside the collapsible drawer), hide the duplicate inner studio heading. */
+  hideHeader?: boolean;
+}
+
+export const Class12PhotoelectricSim: React.FC<Class12PhotoelectricSimProps> = ({
+  hideHeader = false,
+}) => {
   const [metalId, setMetalId] = useState<MetalSpec['id']>('cesium');
   const [freqPeta, setFreqPeta] = useState<number>(1.0); // 0.30 to 1.50 (x10^15 Hz)
   const [intensity, setIntensity] = useState<number>(70); // 10 to 100%
@@ -542,13 +549,13 @@ export const Class12PhotoelectricSim: React.FC = () => {
       ctx.closePath();
       ctx.fill();
 
-      // Electric field vector hint inside tube when |V| > 0.05
+      // Electric field / force-on-e⁻ direction hint inside tube
       if (Math.abs(curVoltage) > 0.05) {
         const dir = curVoltage > 0 ? 1 : -1;
-        const fieldColor = curVoltage > 0 ? 'rgba(52, 211, 153, 0.28)' : 'rgba(245, 158, 11, 0.30)';
+        const fieldColor = curVoltage > 0 ? 'rgba(52, 211, 153, 0.34)' : 'rgba(245, 158, 11, 0.36)';
         ctx.strokeStyle = fieldColor;
         ctx.fillStyle = fieldColor;
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.4;
         const midX1 = cathodeX + (anodeX - cathodeX) * 0.36;
         const midX2 = cathodeX + (anodeX - cathodeX) * 0.64;
         for (const fy of [plateMidY - 24, plateMidY + 24]) {
@@ -564,11 +571,22 @@ export const Class12PhotoelectricSim: React.FC = () => {
           ctx.closePath();
           ctx.fill();
         }
-        ctx.fillStyle = curVoltage > 0 ? 'rgba(52, 211, 153, 0.65)' : 'rgba(245, 158, 11, 0.72)';
+        ctx.fillStyle = curVoltage > 0 ? 'rgba(52, 211, 153, 0.80)' : 'rgba(251, 191, 36, 0.85)';
         ctx.font = '600 9.5px "Inter", system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(
-          curVoltage > 0 ? 'Accelerating V > 0' : 'Retarding V < 0',
+          curVoltage > 0
+            ? 'Accelerating (V > 0) · Force on e⁻ →'
+            : 'Retarding (V < 0) · Force on e⁻ ←',
+          (cathodeX + anodeX) / 2,
+          chamber.y + chamber.h - 10
+        );
+      } else {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.78)';
+        ctx.font = '600 9.5px "Inter", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          'Zero Bias (V = 0 V) · Free Drift →',
           (cathodeX + anodeX) / 2,
           chamber.y + chamber.h - 10
         );
@@ -749,7 +767,7 @@ export const Class12PhotoelectricSim: React.FC = () => {
         ctx.font = '700 10px "Inter", system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(
-          `CUT-OFF: V ≤ -V₀ (-${curTel.v0.toFixed(2)} V) → Photocurrent I = 0 μA`,
+          `CUT-OFF: V ≤ −V₀ (−${curTel.v0.toFixed(2)} V) → Photocurrent I = 0 μA`,
           tubeRect.x + tubeRect.w / 2,
           chamber.y + 25.5
         );
@@ -775,20 +793,22 @@ export const Class12PhotoelectricSim: React.FC = () => {
   return (
     <div className="rounded-2xl bg-[#0b1120] border border-slate-800/90 text-slate-100 shadow-2xl overflow-hidden">
       {/* Header Bar */}
-      <div className="px-4 sm:px-5 py-3.5 border-b border-slate-800/90 bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 sm:px-5 py-3 border-b border-slate-800/90 bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              Class XII · Dual Nature
-            </span>
-            <h3 className="text-sm sm:text-base font-bold !text-white">
-              Photoelectric Effect &amp; Stopping Potential Studio
-            </h3>
-          </div>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Verify <span className="font-mono text-amber-300">K_max = hν − φ₀</span>, threshold frequency{' '}
-            <span className="font-mono text-cyan-300">ν₀</span>, and intensity-invariant{' '}
-            <span className="font-mono text-rose-300">−V₀</span> live.
+          {!hideHeader && (
+            <div className="flex items-center gap-2 mb-0.5">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Class XII · Dual Nature
+              </span>
+              <h3 className="text-sm sm:text-base font-bold !text-white">
+                Photoelectric Effect &amp; Stopping Potential Studio
+              </h3>
+            </div>
+          )}
+          <p className="text-xs text-slate-400">
+            Verify <span className="font-mono text-amber-300">K<sub>max</sub> = hν − φ<sub>0</sub></span>, threshold frequency{' '}
+            <span className="font-mono text-cyan-300">ν<sub>0</sub></span>, and intensity-invariant{' '}
+            <span className="font-mono text-rose-300">−V<sub>0</sub></span> live.
           </p>
         </div>
 
@@ -805,14 +825,14 @@ export const Class12PhotoelectricSim: React.FC = () => {
             onClick={jumpToStoppingPotential}
             className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/40 transition-colors cursor-pointer"
           >
-            Jump to Stopping Potential (-V₀)
+            Jump to Stopping Potential (−V<sub>0</sub>)
           </button>
           <button
             type="button"
             onClick={setBelowThreshold}
             className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/40 transition-colors cursor-pointer"
           >
-            Below Threshold (ν &lt; ν₀)
+            Below Threshold (ν &lt; ν<sub>0</sub>)
           </button>
           <button
             type="button"
@@ -862,11 +882,14 @@ export const Class12PhotoelectricSim: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Light Frequency */}
           <div className="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
-            <div className="flex items-center justify-between text-xs mb-1.5">
-              <label htmlFor="pe-freq" className="font-semibold text-slate-300">
+            <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <label htmlFor="pe-freq" className="font-semibold text-slate-300 truncate">
                 Light Frequency (ν)
               </label>
-              <span className="font-mono font-bold" style={{ color: telemetry.spectrum.hex }}>
+              <span
+                className="font-mono font-bold whitespace-nowrap shrink-0"
+                style={{ color: telemetry.spectrum.hex }}
+              >
                 {freqPeta.toFixed(2)} × 10¹⁵ Hz
               </span>
             </div>
@@ -907,7 +930,7 @@ export const Class12PhotoelectricSim: React.FC = () => {
             />
             <div className="flex justify-between text-[10px] text-slate-500 mt-1">
               <span>10% (Dim)</span>
-              <span>V₀ invariant!</span>
+              <span>V<sub>0</sub> invariant!</span>
               <span>100% (Bright)</span>
             </div>
           </div>
@@ -949,7 +972,7 @@ export const Class12PhotoelectricSim: React.FC = () => {
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Photon Energy hν
+              Photon Energy (<span className="normal-case">hν</span>)
             </div>
             <div className="text-sm font-mono font-bold mt-0.5" style={{ color: telemetry.spectrum.hex }}>
               {telemetry.hNu.toFixed(2)} eV
@@ -959,17 +982,17 @@ export const Class12PhotoelectricSim: React.FC = () => {
 
           <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Work Function φ₀
+              Work Function (<span className="normal-case">φ<sub>0</sub></span>)
             </div>
             <div className="text-sm font-mono font-bold text-slate-100 mt-0.5">
               {metal.phi0.toFixed(2)} eV
             </div>
-            <div className="text-[10px] text-slate-500">ν₀ = {telemetry.nu0.toFixed(2)}×10¹⁵ Hz</div>
+            <div className="text-[10px] text-slate-500">ν<sub>0</sub> = {telemetry.nu0.toFixed(2)}×10¹⁵ Hz</div>
           </div>
 
           <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Max KE (K_max)
+              Max KE (<span className="normal-case">K<sub>max</sub></span>)
             </div>
             <div
               className={`text-sm font-mono font-bold mt-0.5 ${
@@ -979,13 +1002,13 @@ export const Class12PhotoelectricSim: React.FC = () => {
               {telemetry.kMax.toFixed(2)} eV
             </div>
             <div className="text-[10px] text-slate-500">
-              {telemetry.emitting ? 'hν − φ₀ > 0' : 'Threshold not met'}
+              {telemetry.emitting ? <>hν − φ<sub>0</sub> &gt; 0</> : 'Threshold not met'}
             </div>
           </div>
 
           <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Stopping Pot. V₀
+              Stopping Pot. (<span className="normal-case">V<sub>0</sub></span>)
             </div>
             <div className="text-sm font-mono font-bold text-rose-300 mt-0.5">
               {telemetry.v0.toFixed(2)} V
@@ -995,7 +1018,7 @@ export const Class12PhotoelectricSim: React.FC = () => {
 
           <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 col-span-2 sm:col-span-1">
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Photocurrent I
+              Photocurrent (<span className="normal-case">I</span>)
             </div>
             <div
               className={`text-sm font-mono font-bold mt-0.5 ${
@@ -1004,7 +1027,7 @@ export const Class12PhotoelectricSim: React.FC = () => {
             >
               {telemetry.current.toFixed(1)} μA
             </div>
-            <div className="text-[10px] text-slate-500">I_sat = {telemetry.iSat.toFixed(1)} μA</div>
+            <div className="text-[10px] text-slate-500">I<sub>sat</sub> = {telemetry.iSat.toFixed(1)} μA</div>
           </div>
         </div>
       </div>
@@ -1012,8 +1035,43 @@ export const Class12PhotoelectricSim: React.FC = () => {
   );
 };
 
+/** Draws a sequence of text & subscript segments horizontally left-to-right. */
+function drawRichRun(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  segments: Array<{ text: string; sub?: boolean }>,
+  baseFont: string,
+  subFont: string,
+  subDrop = 2.5
+): number {
+  let cursor = x;
+  ctx.textAlign = 'left';
+  for (const seg of segments) {
+    ctx.font = seg.sub ? subFont : baseFont;
+    ctx.fillText(seg.text, cursor, seg.sub ? y + subDrop : y);
+    cursor += ctx.measureText(seg.text).width;
+  }
+  return cursor;
+}
+
+/** Measures total width of a drawRichRun segment list. */
+function measureRichRun(
+  ctx: CanvasRenderingContext2D,
+  segments: Array<{ text: string; sub?: boolean }>,
+  baseFont: string,
+  subFont: string
+): number {
+  let total = 0;
+  for (const seg of segments) {
+    ctx.font = seg.sub ? subFont : baseFont;
+    total += ctx.measureText(seg.text).width;
+  }
+  return total;
+}
+
 /**
- * Helper: Draws Graph 1 — K_max (eV) vs Frequency nu (x10^15 Hz)
+ * Helper: Draws Graph 1 — Kₘₐₓ (eV) vs Frequency ν (×10¹⁵ Hz)
  */
 function drawKMaxVsFreqGraph(
   ctx: CanvasRenderingContext2D,
@@ -1033,12 +1091,22 @@ function drawKMaxVsFreqGraph(
   ctx.stroke();
 
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = '700 10.5px "Inter", system-ui, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('K_max vs Frequency ν (Slope = h)', rect.x + 12, rect.y + 18);
+  drawRichRun(
+    ctx,
+    rect.x + 12,
+    rect.y + 18,
+    [
+      { text: 'K' },
+      { text: 'max', sub: true },
+      { text: ' vs. Frequency ν (Slope = h)' },
+    ],
+    '700 10.5px "Inter", system-ui, sans-serif',
+    '700 7.6px "Inter", system-ui, sans-serif',
+    2.4
+  );
 
-  const ml = 38;
-  const mr = 16;
+  const ml = 48;
+  const mr = 22;
   const mt = 28;
   const mb = 32;
   const gx = rect.x + ml;
@@ -1077,6 +1145,29 @@ function drawKMaxVsFreqGraph(
   ctx.lineTo(gx, gy + gh);
   ctx.stroke();
 
+  // Rotated Y-axis label: Kₘₐₓ (eV)
+  ctx.save();
+  ctx.translate(rect.x + 13, gy + gh / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = '#94a3b8';
+  const yLabelSegs = [{ text: 'K' }, { text: 'max', sub: true }, { text: ' (eV)' }];
+  const yLabelW = measureRichRun(
+    ctx,
+    yLabelSegs,
+    '600 9.5px "Inter", system-ui, sans-serif',
+    '600 7px "Inter", system-ui, sans-serif'
+  );
+  drawRichRun(
+    ctx,
+    -yLabelW / 2,
+    3,
+    yLabelSegs,
+    '600 9.5px "Inter", system-ui, sans-serif',
+    '600 7px "Inter", system-ui, sans-serif',
+    2
+  );
+  ctx.restore();
+
   // Y-axis tick labels
   ctx.fillStyle = '#64748b';
   ctx.font = '600 9px "JetBrains Mono", monospace';
@@ -1095,19 +1186,27 @@ function drawKMaxVsFreqGraph(
   ctx.font = '600 9.5px "Inter", system-ui, sans-serif';
   ctx.fillText('Frequency ν (×10¹⁵ Hz)', gx + gw / 2, rect.y + rect.h - 5);
 
-  // Ghost reference lines for other metals showing identical slope h!
+  // Reference lines for all other metals showing identical universal slope h + small tip labels (Cs, Na, Zn)
   for (const m of Object.values(METALS)) {
     if (m.id === metal.id) continue;
     const mNu0 = m.phi0 / H_EV_PETA;
-    const endNu = xMax;
-    const endK = Math.min(yMax, H_EV_PETA * endNu - m.phi0);
+    const endK = Math.min(yMax, H_EV_PETA * xMax - m.phi0);
     const clipEndNu = (endK + m.phi0) / H_EV_PETA;
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
-    ctx.lineWidth = 1.2;
+    const tipX = toPxX(clipEndNu);
+    const tipY = toPxY(endK);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1.25;
     ctx.beginPath();
     ctx.moveTo(toPxX(mNu0), zeroY);
-    ctx.lineTo(toPxX(clipEndNu), toPxY(endK));
+    ctx.lineTo(tipX, tipY);
     ctx.stroke();
+
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
+    ctx.font = '700 8.5px "Inter", system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    const labelY = m.id === 'zinc' ? tipY + 2 : tipY + 8;
+    const labelX = Math.min(rect.x + rect.w - 18, tipX + (m.id === 'zinc' ? 4 : -2));
+    ctx.fillText(m.symbol, labelX, Math.max(gy + 8, labelY));
   }
 
   // Selected metal: dashed intercept down to (0, -phi0)
@@ -1121,21 +1220,43 @@ function drawKMaxVsFreqGraph(
   ctx.stroke();
   ctx.restore();
 
-  // −φ0 label on y-axis
+  // −φ₀ = −2.14 eV label on y-axis (with true subscript)
   ctx.fillStyle = '#fbbf24';
-  ctx.font = '600 8.5px "Inter", system-ui, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText(`−φ₀ (${metal.phi0.toFixed(2)})`, gx + 4, toPxY(-metal.phi0) + 10);
+  drawRichRun(
+    ctx,
+    gx + 5,
+    toPxY(-metal.phi0) + 10,
+    [
+      { text: '−φ' },
+      { text: '0', sub: true },
+      { text: ` = −${metal.phi0.toFixed(2)} eV` },
+    ],
+    '600 8.6px "Inter", system-ui, sans-serif',
+    '600 6.5px "Inter", system-ui, sans-serif',
+    2
+  );
 
   // Selected metal: solid active slope K_max = h*nu - phi0 above nu0
   const topNu = Math.min(xMax, (yMax + metal.phi0) / H_EV_PETA);
   const topK = H_EV_PETA * topNu - metal.phi0;
+  const activeTipX = toPxX(topNu);
+  const activeTipY = toPxY(topK);
   ctx.strokeStyle = '#22d3ee';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.moveTo(toPxX(nu0), zeroY);
-  ctx.lineTo(toPxX(topNu), toPxY(topK));
+  ctx.lineTo(activeTipX, activeTipY);
   ctx.stroke();
+
+  // Highlighted active metal tip tag
+  ctx.fillStyle = '#22d3ee';
+  ctx.font = '800 9px "Inter", system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(
+    metal.symbol,
+    Math.min(rect.x + rect.w - 18, activeTipX + (metal.id === 'zinc' ? 4 : -2)),
+    Math.max(gy + 8, metal.id === 'zinc' ? activeTipY + 2 : activeTipY + 8)
+  );
 
   // Threshold marker nu0 on horizontal axis
   const nu0X = toPxX(nu0);
@@ -1144,9 +1265,15 @@ function drawKMaxVsFreqGraph(
   ctx.arc(nu0X, zeroY, 3.5, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#fda4af';
-  ctx.font = '700 9px "Inter", system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('ν₀', nu0X, zeroY + 12);
+  drawRichRun(
+    ctx,
+    nu0X - 5,
+    zeroY + 12,
+    [{ text: 'ν' }, { text: '0', sub: true }],
+    '700 9px "Inter", system-ui, sans-serif',
+    '700 6.6px "Inter", system-ui, sans-serif',
+    2
+  );
 
   // Live operating dot
   const curX = toPxX(freqPeta);
@@ -1173,7 +1300,7 @@ function drawKMaxVsFreqGraph(
 }
 
 /**
- * Helper: Draws Graph 2 — Photocurrent I (uA) vs Collector Voltage V (V)
+ * Helper: Draws Graph 2 — Photocurrent I (μA) vs Collector Voltage V (V)
  */
 function drawIVGraph(
   ctx: CanvasRenderingContext2D,
@@ -1196,9 +1323,9 @@ function drawIVGraph(
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '700 10.5px "Inter", system-ui, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('Photocurrent I vs Collector Voltage V', rect.x + 12, rect.y + 18);
+  ctx.fillText('Photocurrent I vs. Collector Voltage V', rect.x + 12, rect.y + 18);
 
-  const ml = 38;
+  const ml = 48;
   const mr = 16;
   const mt = 28;
   const mb = 32;
@@ -1247,6 +1374,16 @@ function drawIVGraph(
   ctx.lineTo(vZeroX, gy + gh);
   ctx.stroke();
 
+  // Rotated Y-axis label: Photocurrent I (μA)
+  ctx.save();
+  ctx.translate(rect.x + 13, gy + gh / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '600 9.5px "Inter", system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Photocurrent I (μA)', 0, 3);
+  ctx.restore();
+
   // Axis labels
   ctx.fillStyle = '#64748b';
   ctx.font = '600 9px "JetBrains Mono", monospace';
@@ -1263,10 +1400,11 @@ function drawIVGraph(
   ctx.fillText('Collector Voltage V (Volt)', gx + gw / 2, rect.y + rect.h - 5);
 
   if (tel.emitting) {
-    // Half-intensity reference ghost curve demonstrating invariant -V0!
+    // Reference intensity ghost curve demonstrating invariant -V0!
     const refIntensity = intensityPct > 55 ? Math.max(15, intensityPct * 0.5) : 95;
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-    ctx.lineWidth = 1.2;
+    const refISat = refIntensity * 0.8;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.30)';
+    ctx.lineWidth = 1.25;
     ctx.beginPath();
     const steps = 60;
     for (let i = 0; i <= steps; i++) {
@@ -1279,10 +1417,20 @@ function drawIVGraph(
     }
     ctx.stroke();
 
+    // Subtle reference intensity tag at right end of ghost curve (never collides with I_sat label!)
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.78)';
+    ctx.font = '600 8px "Inter", system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    const refLabelY =
+      refIntensity < intensityPct
+        ? Math.min(iZeroY - 5, toPxY(refISat) + 11)
+        : Math.max(gy + 10, toPxY(refISat) - 4);
+    ctx.fillText(`Ref ${Math.round(refIntensity)}% I`, gx + gw - 6, refLabelY);
+
     // Saturation plateau line
     ctx.save();
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.38)';
     ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.moveTo(vZeroX, toPxY(tel.iSat));
@@ -1290,10 +1438,28 @@ function drawIVGraph(
     ctx.stroke();
     ctx.restore();
 
+    // Proper subscripted I_sat = 56 μA cleanly just above dashed saturation line
+    const iSatSegs = [
+      { text: 'I' },
+      { text: 'sat', sub: true },
+      { text: ` = ${tel.iSat.toFixed(0)} μA` },
+    ];
+    const iSatW = measureRichRun(
+      ctx,
+      iSatSegs,
+      '600 8.7px "Inter", system-ui, sans-serif',
+      '600 6.5px "Inter", system-ui, sans-serif'
+    );
     ctx.fillStyle = '#6ee7b7';
-    ctx.font = '600 8.5px "Inter", system-ui, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(`I_sat=${tel.iSat.toFixed(0)}μA`, gx + gw - 8, toPxY(tel.iSat) - 4);
+    drawRichRun(
+      ctx,
+      gx + gw - iSatW - 6,
+      Math.max(gy + 10, toPxY(tel.iSat) - 5),
+      iSatSegs,
+      '600 8.7px "Inter", system-ui, sans-serif',
+      '600 6.5px "Inter", system-ui, sans-serif',
+      2
+    );
 
     // Active I-V Curve
     ctx.strokeStyle = '#34d399';
@@ -1309,17 +1475,43 @@ function drawIVGraph(
     }
     ctx.stroke();
 
-    // -V0 cut-off dot on axis
+    // -V₀ cut-off dot on axis with pill cleanly offset below-left (zero collision with dot or curve!)
     const cutV = Math.max(vMin, -tel.v0);
     const cutPx = toPxX(cutV);
     ctx.fillStyle = '#f43f5e';
     ctx.beginPath();
-    ctx.arc(cutPx, iZeroY, 3.6, 0, Math.PI * 2);
+    ctx.arc(cutPx, iZeroY, 3.8, 0, Math.PI * 2);
     ctx.fill();
+
+    const v0Segs = [{ text: '−V' }, { text: '0', sub: true }];
+    const v0W = measureRichRun(
+      ctx,
+      v0Segs,
+      '700 8.8px "Inter", system-ui, sans-serif',
+      '700 6.6px "Inter", system-ui, sans-serif'
+    );
+    const pillPadX = 4;
+    const pillW = v0W + pillPadX * 2;
+    const pillH = 14;
+    const pillX = Math.max(gx + 2, Math.min(gx + gw - pillW - 2, cutPx - pillW - 4));
+    const pillY = Math.min(iZeroY - pillH - 6, gy + gh - pillH - 6);
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.86)';
+    ctx.strokeStyle = 'rgba(244, 63, 94, 0.45)';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.roundRect(pillX, pillY, pillW, pillH, 4);
+    ctx.fill();
+    ctx.stroke();
     ctx.fillStyle = '#fda4af';
-    ctx.font = '700 9px "Inter", system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('−V₀', cutPx, iZeroY - 7);
+    drawRichRun(
+      ctx,
+      pillX + pillPadX,
+      pillY + 10,
+      v0Segs,
+      '700 8.8px "Inter", system-ui, sans-serif',
+      '700 6.6px "Inter", system-ui, sans-serif',
+      2
+    );
   } else {
     // Flat zero line when below threshold
     ctx.strokeStyle = '#f59e0b';

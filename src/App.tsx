@@ -2198,7 +2198,7 @@ const LazyLabLoadingFallback: React.FC<{ label?: string }> = ({
 
 const LazyCollapsedLabDrawer: React.FC<{
   title: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   labBadge?: string;
   defaultExpanded?: boolean;
   renderSim: () => React.ReactNode;
@@ -2248,7 +2248,7 @@ const LazyCollapsedLabDrawer: React.FC<{
               {title}
             </h3>
             {subtitle && (
-              <p className="text-xs text-slate-400 line-clamp-1">{subtitle}</p>
+              <p className="text-xs text-slate-400 line-clamp-2 sm:line-clamp-none">{subtitle}</p>
             )}
           </div>
         </div>
@@ -2614,10 +2614,14 @@ function mountInteractiveLabIfNeeded(entryId: string, targetElement: HTMLElement
     contentToRender = (
       <LazyCollapsedLabDrawer
         title="Photoelectric Effect & Stopping Potential Studio"
-        subtitle="Test Cs, Na & Zn cathodes with live quartz photo-tube particles, Kₘₐₓ vs ν slope = h & intensity-invariant −V₀"
+        subtitle={
+          <>
+            Test Caesium, Sodium &amp; Zinc cathodes with live quartz photo-tube electrons, K<sub>max</sub> vs ν (slope = h) &amp; intensity-invariant −V<sub>0</sub>.
+          </>
+        }
         labBadge="Class XII Dual Nature Lab"
         defaultExpanded={true}
-        renderSim={() => <LazyClass12PhotoelectricSim />}
+        renderSim={() => <LazyClass12PhotoelectricSim hideHeader={true} />}
       />
     );
   }
