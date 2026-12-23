@@ -41,6 +41,8 @@ function toPlainCopyText(str: string): string {
     .replace(/\\Delta/g, 'Δ')
     .replace(/\\rho/g, 'ρ')
     .replace(/\\delta/g, 'δ')
+    .replace(/\\mu/g, 'μ')
+    .replace(/\^\\circ|\\circ/g, '°')
     .replace(/\\pi/g, 'π')
     .replace(/\\times/g, '×')
     .replace(/\\propto/g, '∝')
@@ -64,6 +66,8 @@ const DIFFICULTY_STYLES: Record<ChapterMcqItem['difficulty'], string> = {
     'bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70',
   HOTS:
     'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
+  Numerical:
+    'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
 };
 
 export const InteractiveMcqDeck: React.FC<InteractiveMcqDeckProps> = ({
@@ -74,15 +78,27 @@ export const InteractiveMcqDeck: React.FC<InteractiveMcqDeckProps> = ({
   renderMath,
 }) => {
   const [mode, setMode] = useState<'verifier' | 'instant'>('verifier');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'conceptual' | 'numerical'>('all');
   const [selected, setSelected] = useState<Record<string, McqOptionKey>>({});
   const [verified, setVerified] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [retryIds, setRetryIds] = useState<Set<string> | null>(null);
 
-  const activeMcqs = useMemo(
-    () => (retryIds ? mcqs.filter((m) => retryIds.has(m.id)) : mcqs),
-    [mcqs, retryIds]
+  const conceptualCount = useMemo(
+    () => mcqs.filter((m) => m.category === 'conceptual').length,
+    [mcqs]
   );
+  const numericalCount = useMemo(
+    () => mcqs.filter((m) => m.category === 'numerical').length,
+    [mcqs]
+  );
+  const hasCategoryFilter = conceptualCount > 0 && numericalCount > 0 && !retryIds;
+
+  const activeMcqs = useMemo(() => {
+    if (retryIds) return mcqs.filter((m) => retryIds.has(m.id));
+    if (categoryFilter === 'all') return mcqs;
+    return mcqs.filter((m) => m.category === categoryFilter);
+  }, [mcqs, retryIds, categoryFilter]);
 
   const totalCount = activeMcqs.length;
   const verifiedCount = activeMcqs.filter((m) => verified[m.id]).length;
@@ -130,6 +146,7 @@ export const InteractiveMcqDeck: React.FC<InteractiveMcqDeckProps> = ({
 
   const handleResetAll = () => {
     setRetryIds(null);
+    setCategoryFilter('all');
     setSelected({});
     setVerified({});
     setCopiedId(null);
@@ -235,6 +252,37 @@ export const InteractiveMcqDeck: React.FC<InteractiveMcqDeckProps> = ({
             style={{ width: `${totalCount > 0 ? Math.round((verifiedCount / totalCount) * 100) : 0}%` }}
           />
         </div>
+        {hasCategoryFilter && (
+          <div
+            className="mt-2.5 flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Filter MCQs by category"
+          >
+            {(
+              [
+                { key: 'all', label: `All (${mcqs.length})` },
+                { key: 'conceptual', label: `Conceptual (${conceptualCount})` },
+                { key: 'numerical', label: `Numerical (${numericalCount})` },
+              ] as const
+            ).map((pill) => {
+              const active = categoryFilter === pill.key;
+              return (
+                <button
+                  key={pill.key}
+                  type="button"
+                  onClick={() => setCategoryFilter(pill.key)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-bold border transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                    active
+                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
         {retryIds && (
           <div className="mt-2.5 flex items-center justify-between gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl px-3 py-1.5">
             <span className="font-semibold">

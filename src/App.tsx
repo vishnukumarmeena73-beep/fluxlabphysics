@@ -1041,7 +1041,7 @@ const CHAPTER_MCQ_LOADERS: Record<
   { count: number; load: () => Promise<ChapterMcqItem[]> }
 > = {
   'XI-8': {
-    count: 10,
+    count: 20,
     load: () => import('./data/class11_ch8_mcqs').then((m) => m.CLASS11_CH8_MCQS),
   },
 };

@@ -51,7 +51,8 @@ export interface ChapterMcqItem {
   id: string;
   questionNum: number;
   topicTag: string;
-  difficulty: 'NCERT Concept' | 'CBSE Standard' | 'HOTS';
+  category?: 'conceptual' | 'numerical';
+  difficulty: 'NCERT Concept' | 'CBSE Standard' | 'HOTS' | 'Numerical';
   stem: string;
   options: Record<McqOptionKey, string>;
   correctAnswer: McqOptionKey;
