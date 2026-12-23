@@ -1527,447 +1527,1031 @@ h_{\\max} &\\approx \\frac{3 \\times 10^8\\text{ Pa}}{(3 \\times 10^3\\text{ kg 
   },
 
   /* ==========================================================================
-     2. WORKED NCERT EXAMPLES & EXERCISES (6 Rationalised Numerical Problems)
+     2. SELECTED NCERT EXAMPLES (5 Official Rationalised Ch 8 Solved Examples)
      ========================================================================== */
   {
     id: 'xi-8-ex-1',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'examples',
-    title: "NCERT Example 8.1: Structural Steel Rod Under Tension — Stress, Elongation & Strain",
+    title: "NCERT Example 8.1: Structural Steel Rod — Stress, Elongation & Strain",
     sourceBadge: 'NCERT Example 8.1',
-    pyqTag: "NCERT Solved Example • Young's Modulus Calculation",
-    content: `
-[STATEMENT]
-A structural steel rod has a radius of **$r = 10\\text{ mm}$** and a length of **$L = 1.0\\text{ m}$**. A tensile force of **$F = 100\\text{ kN}$** stretches it along its length. Calculate **(a) tensile stress**, **(b) elongation**, and **(c) percentage strain** on the rod (given $Y_{\\text{steel}} = 2.0 \\times 10^{11}\\text{ N m}^{-2}$).
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Cross-sectional area ($A = \\pi r^2$, with $r = 10\\text{ mm} = 1.0 \\times 10^{-2}\\text{ m}$):**
-   $$A = \\pi (1.0 \\times 10^{-2})^2 = 3.1416 \\times 10^{-4}\\text{ m}^2$$
-
-2. **Tensile Stress ($\\sigma = F / A$):**
-   $$\\sigma = \\frac{100 \\times 10^3}{3.1416 \\times 10^{-4}} = \\mathbf{3.18 \\times 10^8\\text{ N m}^{-2} \\; (\\text{Pa})}$$
-
-3. **Elongation ($\\Delta L = \\dfrac{\\sigma\\,L}{Y}$):**
-   $$\\Delta L = \\frac{(3.183 \\times 10^8)(1.0)}{2.0 \\times 10^{11}} = 1.59 \\times 10^{-3}\\text{ m} = \\mathbf{1.59\\text{ mm}}$$
-
-4. **Percentage Strain:**
-   $$\\text{Strain} = \\frac{\\Delta L}{L} \\times 100\\% = \\frac{1.59 \\times 10^{-3}}{1.0} \\times 100\\% = \\mathbf{0.16\\%}$$
-[\/DERIVATION]
-
-[RESULT]
-* **Stress:** $\\mathbf{3.18 \\times 10^8\\text{ Pa}}$ | **Elongation:** $\\mathbf{1.59\\text{ mm}}$ | **Strain:** $\\mathbf{0.16\\%}$
-[\/RESULT]
-    `,
+    pyqTag: "Young's Modulus • Tensile Stress",
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A structural steel rod has a radius of $r = 10\\text{ mm}$ and a length of $L = 1.0\\text{ m}$. A tensile force of $F = 100\\text{ kN}$ stretches it along its length.</p>
+<p>Calculate <strong>(a) tensile stress</strong>, <strong>(b) elongation</strong>, and <strong>(c) percentage strain</strong> on the rod, given $Y_{\\text{steel}} = 2.0 \\times 10^{11}\\text{ Pa}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 8.1 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$r = 10\\text{ mm} = 1.0 \\times 10^{-2}\\text{ m}$</div>
+<div class="flux-sol-given-item">$L = 1.0\\text{ m}$</div>
+<div class="flux-sol-given-item">$F = 100\\text{ kN} = 1.0 \\times 10^{5}\\text{ N}$</div>
+<div class="flux-sol-given-item">$Y = 2.0 \\times 10^{11}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$\\sigma = F/A$, &nbsp; $A = \\pi r^2$, &nbsp; $\\Delta L = \\sigma L / Y$, &nbsp; $\\varepsilon = \\Delta L / L$</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+A &= \\pi r^2 = \\pi(1.0 \\times 10^{-2}\\text{ m})^2 = 3.142 \\times 10^{-4}\\text{ m}^2 \\\\[6pt]
+\\sigma &= \\frac{F}{A} = \\frac{1.0 \\times 10^5\\text{ N}}{3.142 \\times 10^{-4}\\text{ m}^2} = 3.183 \\times 10^8\\text{ N m}^{-2} \\\\[6pt]
+\\Delta L &= \\frac{\\sigma L}{Y} = \\frac{(3.183 \\times 10^8\\text{ Pa})(1.0\\text{ m})}{2.0 \\times 10^{11}\\text{ Pa}} = 1.59 \\times 10^{-3}\\text{ m} = 1.59\\text{ mm} \\\\[6pt]
+\\varepsilon &= \\frac{\\Delta L}{L} = 1.59 \\times 10^{-3} = 0.16\\%
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $\\sigma = 3.18 \\times 10^8\\text{ N m}^{-2}$ &nbsp;|&nbsp; <strong>(b)</strong> $\\Delta L = 1.59\\text{ mm}$ &nbsp;|&nbsp; <strong>(c)</strong> $\\varepsilon = 1.59 \\times 10^{-3}\\ (0.16\\%)$</div>
+</div>
+</div>
+</details>
+</div>`,
   },
   {
     id: 'xi-8-ex-2',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'examples',
-    title: 'NCERT Example 8.2: Composite Copper & Steel Wire Joined in Series — Applied Load',
+    title: 'NCERT Example 8.2: Copper & Steel Wires Connected End-to-End (Series Load)',
     sourceBadge: 'NCERT Example 8.2',
-    pyqTag: 'NCERT Solved Example • Composite Series Wire',
-    content: `
-[STATEMENT]
-A copper wire of length **$L_c = 2.2\\text{ m}$** and a steel wire of length **$L_s = 1.6\\text{ m}$**, both of identical diameter **$3.0\\text{ mm}$**, are connected end-to-end (in series). When stretched by a load, the **net total elongation** is **$0.70\\text{ mm}$**. Obtain the **load ($F$) applied** ($Y_{\\text{Cu}} = 1.1 \\times 10^{11}\\text{ Pa}, \\; Y_{\\text{steel}} = 2.0 \\times 10^{11}\\text{ Pa}$).
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Equal Tension & Area ($F$ and $A$ identical in series):**
-   Notice radius $r = 1.5\\text{ mm} = 1.5 \\times 10^{-3}\\text{ m}$, so $A = \\pi (1.5\\times 10^{-3})^2 = 7.069 \\times 10^{-6}\\text{ m}^2$. Since $\\Delta L = \\frac{F L}{A Y}$:
-   $$\\frac{\\Delta L_c}{\\Delta L_s} = \\frac{L_c / Y_c}{L_s / Y_s} = \\frac{2.2 / (1.1 \\times 10^{11})}{1.6 / (2.0 \\times 10^{11})} = \\frac{2.0}{0.80} = 2.5$$
-
-2. **Split Total Elongation ($\\Delta L_c + \\Delta L_s = 0.70\\text{ mm}$):**
-   $$2.5\\,\\Delta L_s + \\Delta L_s = 0.70\\text{ mm} \\implies 3.5\\,\\Delta L_s = 0.70 \\implies \\Delta L_s = \\mathbf{0.20\\text{ mm}} = 2.0 \\times 10^{-4}\\text{ m}$$
-   (and copper stretches $\\Delta L_c = 0.50\\text{ mm}$).
-
-3. **Compute Tensile Load $F$ using Steel Segment:**
-   $$F = \\frac{Y_{\\text{steel}}\\,A\\,\\Delta L_s}{L_s} = \\frac{(2.0 \\times 10^{11})(7.069 \\times 10^{-6})(2.0 \\times 10^{-4})}{1.6} = 176.7\\text{ N} \\approx \\mathbf{1.8 \\times 10^2\\text{ N}}$$
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{F \\approx 1.8 \\times 10^2\\text{ N}} \\qquad (\\Delta L_{\\text{steel}} = 0.20\\text{ mm}, \\; \\Delta L_{\\text{Cu}} = 0.50\\text{ mm})$$
-[\/RESULT]
-    `,
+    pyqTag: 'Series Composite Wire • Applied Load',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A copper wire of length $L_c = 2.2\\text{ m}$ and a steel wire of length $L_s = 1.6\\text{ m}$, both of diameter $d = 3.0\\text{ mm}$, are connected end-to-end in series.</p>
+<p>When stretched by a load $W$, the net elongation is $0.70\\text{ mm}$. Find the load $W$ applied ($Y_c = 1.1 \\times 10^{11}\\text{ Pa}$, $Y_s = 2.0 \\times 10^{11}\\text{ Pa}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 8.2 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$L_c = 2.2\\text{ m},\\ L_s = 1.6\\text{ m}$</div>
+<div class="flux-sol-given-item">$r = d/2 = 1.5 \\times 10^{-3}\\text{ m}$</div>
+<div class="flux-sol-given-item">$\\Delta L_c + \\Delta L_s = 0.70\\text{ mm} = 7.0 \\times 10^{-4}\\text{ m}$</div>
+<div class="flux-sol-given-item">$Y_c = 1.1 \\times 10^{11}\\text{ Pa},\\ Y_s = 2.0 \\times 10^{11}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>In series, both wires share identical tension $W$ and area $A = \\pi r^2$, so $\\Delta L \\propto L/Y$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+A &= \\pi(1.5 \\times 10^{-3}\\text{ m})^2 = 7.069 \\times 10^{-6}\\text{ m}^2 \\\\[6pt]
+\\frac{\\Delta L_c}{\\Delta L_s} &= \\frac{L_c / Y_c}{L_s / Y_s} = \\frac{2.2 / (1.1 \\times 10^{11})}{1.6 / (2.0 \\times 10^{11})} = \\frac{2.0}{0.80} = 2.5 \\\\[6pt]
+2.5\\,\\Delta L_s + \\Delta L_s &= 0.70\\text{ mm} \\implies \\Delta L_s = 0.20\\text{ mm},\\quad \\Delta L_c = 0.50\\text{ mm} \\\\[6pt]
+W &= \\frac{Y_s A\\,\\Delta L_s}{L_s} = \\frac{(2.0 \\times 10^{11})(7.069 \\times 10^{-6})(2.0 \\times 10^{-4})}{1.6} = 176.7\\text{ N}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Applied Load:</strong> $W \\approx 1.8 \\times 10^2\\text{ N}\\ (177\\text{ N})$ &nbsp;|&nbsp; $\\Delta L_c = 0.50\\text{ mm},\\ \\Delta L_s = 0.20\\text{ mm}$</div>
+</div>
+</div>
+</details>
+</div>`,
   },
   {
     id: 'xi-8-ex-3',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'examples',
-    title: 'NCERT Example 8.4: Shearing Displacement of a Square Lead Slab Fixed at Opposite Edge',
-    sourceBadge: 'NCERT Example 8.4',
-    pyqTag: 'NCERT Solved Example • Shear Modulus',
-    content: `
-[STATEMENT]
-A square lead slab of side **$L = 50\\text{ cm}$** and thickness **$t = 10\\text{ cm}$** is subjected to a shearing force of magnitude **$F = 9.0 \\times 10^4\\text{ N}$** applied parallel to its narrow vertical face while the opposite vertical face is bolted down flat. How much will the **upper edge be displaced ($\\Delta x$)**? (Shear modulus of lead $G = 5.6 \\times 10^9\\text{ N m}^{-2}$.)
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Identify the Sheared Area $A$ and Orthogonal Thickness $L$:**
-   Force acts along the narrow rectangular face ($50\\text{ cm} \\times 10\\text{ cm}$):
-   $$A = 0.50\\text{ m} \\times 0.10\\text{ m} = \\mathbf{0.050\\text{ m}^2}$$
-   Distance perpendicular to the sheared face (between bolted face and moving face) is $L = 0.50\\text{ m}$.
-
-2. **Compute Shearing Stress ($\\sigma_s = F / A$):**
-   $$\\sigma_s = \\frac{9.0 \\times 10^4}{0.050} = \\mathbf{1.80 \\times 10^6\\text{ Pa}}$$
-
-3. **Find Lateral Shear Displacement ($G = \\dfrac{\\sigma_s}{\\Delta x / L}$):**
-   $$\\Delta x = \\frac{\\sigma_s\\,L}{G} = \\frac{(1.80 \\times 10^6)(0.50)}{5.6 \\times 10^9} = 1.607 \\times 10^{-4}\\text{ m} \\approx \\mathbf{0.16\\text{ mm}}$$
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{\\Delta x \\approx 0.16\\text{ mm}}$$
-[\/RESULT]
-    `,
+    title: 'NCERT Example 8.3: Circus Human Pyramid — Compression of Thighbones',
+    sourceBadge: 'NCERT Example 8.3',
+    pyqTag: "Compressive Strain • Young's Modulus",
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>In a human pyramid of total mass $280\\text{ kg}$, the bottom performer has mass $60\\text{ kg}$ and stands symmetrically on both legs.</p>
+<p>If each thighbone (femur) has length $L = 0.50\\text{ m}$, effective radius $r = 2.0\\text{ cm}$, and $Y_{\\text{bone}} = 9.4 \\times 10^9\\text{ Pa}$, find the compression in each thighbone ($g = 9.8\\text{ m s}^{-2}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 8.3 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Extra load mass: $280 - 60 = 220\\text{ kg}$</div>
+<div class="flux-sol-given-item">Mass per femur: $m = 110\\text{ kg}$</div>
+<div class="flux-sol-given-item">$L = 0.50\\text{ m},\\ r = 2.0 \\times 10^{-2}\\text{ m}$</div>
+<div class="flux-sol-given-item">$Y_{\\text{bone}} = 9.4 \\times 10^9\\text{ Pa},\\ g = 9.8\\text{ m s}^{-2}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Compressive force $F = mg$ per femur; &nbsp; $\\Delta L = FL/(AY)$ with $A = \\pi r^2$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+F &= (110\\text{ kg})(9.8\\text{ m s}^{-2}) = 1078\\text{ N} \\\\[6pt]
+A &= \\pi(2.0 \\times 10^{-2}\\text{ m})^2 = 1.257 \\times 10^{-3}\\text{ m}^2 \\\\[6pt]
+\\Delta L &= \\frac{FL}{AY_{\\text{bone}}} = \\frac{(1078\\text{ N})(0.50\\text{ m})}{(1.257 \\times 10^{-3}\\text{ m}^2)(9.4 \\times 10^9\\text{ Pa})} \\\\[6pt]
+         &= 4.56 \\times 10^{-5}\\text{ m} \\approx 4.55 \\times 10^{-5}\\text{ m}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Compression per thighbone:</strong> $\\Delta L = 4.55 \\times 10^{-5}\\text{ m}$ (fractional compression $\\approx 0.009\\%$)</div>
+</div>
+<div class="flux-sol-insight">
+<div class="flux-sol-kicker">Exam Insight:</div>
+<div>Subtract the bottom performer's own mass ($60\\text{ kg}$) and divide the remaining $220\\text{ kg}$ equally between the two thighbones!</div>
+</div>
+</div>
+</details>
+</div>`,
   },
   {
     id: 'xi-8-ex-4',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'examples',
-    title: 'NCERT Example 8.5: Fractional Volume Compression of Water in the Deep Indian Ocean',
-    sourceBadge: 'NCERT Example 8.5',
-    pyqTag: 'NCERT Solved Example • Bulk Modulus Compression',
-    content: `
-[STATEMENT]
-The average depth of the Indian Ocean is about **$h = 3000\\text{ m}$**. Calculate the **fractional compression ($|\\Delta V / V|$)** of water at the bottom of the ocean, given the Bulk Modulus of water **$B = 2.2 \\times 10^9\\text{ N m}^{-2}$** ($\\rho_{\\text{water}} = 1000\\text{ kg m}^{-3}, \\; g = 10\\text{ m s}^{-2}$).
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Hydrostatic Hydraulic Pressure at $3000\\text{ m}$ Depth:**
-   $$p = h\\,\\rho\\,g = 3000 \\times 1000 \\times 10 = \\mathbf{3.0 \\times 10^7\\text{ Pa}}$$
-
-2. **Compute Volumetric Strain / Fractional Compression ($B = \\dfrac{p}{|\\Delta V / V|}$):**
-   $$\\left|\\frac{\\Delta V}{V}\\right| = \\frac{p}{B} = \\frac{3.0 \\times 10^7}{2.2 \\times 10^9} = 0.01364 \\approx \\mathbf{1.36\\%}$$
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{\\left|\\frac{\\Delta V}{V}\\right| = 1.36 \\times 10^{-2} = 1.36\\%}$$
-[\/RESULT]
-    `,
+    title: 'NCERT Example 8.4: Square Lead Slab Under Tangential Shear Force',
+    sourceBadge: 'NCERT Example 8.4',
+    pyqTag: 'Shear Modulus • Area Trap',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A square lead slab of side $L = 50\\text{ cm}$ and thickness $t = 10\\text{ cm}$ is bolted flat along one narrow edge.</p>
+<p>A shearing force $F = 9.0 \\times 10^4\\text{ N}$ is applied parallel to the opposite narrow face. Find the upper edge displacement $\\Delta x$ ($G = 5.6 \\times 10^9\\text{ Pa}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 8.4 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Side $L = 0.50\\text{ m}$, thickness $t = 0.10\\text{ m}$</div>
+<div class="flux-sol-given-item">Narrow sheared area $A = L t = 0.050\\text{ m}^2$</div>
+<div class="flux-sol-given-item">$F = 9.0 \\times 10^4\\text{ N}$</div>
+<div class="flux-sol-given-item">$G = 5.6 \\times 10^9\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$G = \\sigma_s / (\\Delta x/L) = FL / (A\\,\\Delta x)$</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+A &= (0.50\\text{ m})(0.10\\text{ m}) = 0.050\\text{ m}^2 \\\\[6pt]
+\\sigma_s &= \\frac{F}{A} = \\frac{9.0 \\times 10^4\\text{ N}}{0.050\\text{ m}^2} = 1.80 \\times 10^6\\text{ Pa} \\\\[6pt]
+\\Delta x &= \\frac{\\sigma_s L}{G} = \\frac{(1.80 \\times 10^6\\text{ Pa})(0.50\\text{ m})}{5.6 \\times 10^9\\text{ Pa}} = 1.61 \\times 10^{-4}\\text{ m} \\approx 0.16\\text{ mm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Upper edge displacement:</strong> $\\Delta x = 1.6 \\times 10^{-4}\\text{ m} = 0.16\\text{ mm}$</div>
+</div>
+<div class="flux-sol-insight">
+<div class="flux-sol-kicker">Exam Trap:</div>
+<div>The sheared area is the <strong>narrow face</strong> ($0.50 \\times 0.10 = 0.050\\text{ m}^2$), NOT the broad square face ($0.50 \\times 0.50\\text{ m}^2$)!</div>
+</div>
+</div>
+</details>
+</div>`,
   },
+  {
+    id: 'xi-8-ex-5',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'examples',
+    title: 'NCERT Example 8.5: Indian Ocean Floor — Bulk Compression of Water',
+    sourceBadge: 'NCERT Example 8.5',
+    pyqTag: 'Bulk Modulus • Hydrostatic Pressure',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The average depth of the Indian Ocean is about $h = 3000\\text{ m}$. Calculate the fractional compression $|\\Delta V/V|$ of water at the ocean bottom.</p>
+<p>Given: Bulk modulus of water $B = 2.2 \\times 10^9\\text{ Pa}$, density $\\rho = 1000\\text{ kg m}^{-3}$, and $g = 10\\text{ m s}^{-2}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 8.5 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$h = 3000\\text{ m}$</div>
+<div class="flux-sol-given-item">$\\rho = 1000\\text{ kg m}^{-3},\\ g = 10\\text{ m s}^{-2}$</div>
+<div class="flux-sol-given-item">$B = 2.2 \\times 10^9\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Excess hydrostatic pressure $\\Delta P = h\\rho g$; &nbsp; $B = -\\Delta P/(\\Delta V/V)$</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta P &= h\\rho g = (3000)(1000)(10) = 3.0 \\times 10^7\\text{ Pa} \\\\[6pt]
+\\left|\\frac{\\Delta V}{V}\\right| &= \\frac{\\Delta P}{B} = \\frac{3.0 \\times 10^7\\text{ Pa}}{2.2 \\times 10^9\\text{ Pa}} = 1.36 \\times 10^{-2} = 1.36\\%
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Fractional compression:</strong> $|\\Delta V/V| = 1.36 \\times 10^{-2} = 1.36\\%$</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  /* ==========================================================================
+     3. SELECTED NCERT EXERCISES (7 Highest-Yield Ch 8 Problems)
+     ========================================================================== */
   {
     id: 'xi-8-exc-1',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'exercises',
-    title: 'NCERT Exercise: Minimum Safe Diameter of a Steel Crane Cable Lifting 10 Tonnes',
-    sourceBadge: 'NCERT Example 8.6 / Exercise',
-    pyqTag: 'NCERT Exercise • Yield Limit Crane Design',
-    content: `
-[STATEMENT]
-Compute the **minimum required diameter ($d_{\\min}$)** of a solid cylindrical steel crane cable intended to support a heavy load of **$M = 10^4\\text{ kg}$** ($10\\text{ metric tonnes}$), assuming the elastic yield strength of steel is **$\\sigma_y = 3.0 \\times 10^8\\text{ N m}^{-2}$** (take $g = 9.8\\text{ m s}^{-2}$). Why do crane cables actually use much thicker braided wire?
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Compute Tension Load on Cable:**
-   $$F = M\\,g = 10^4 \\times 9.8 = \\mathbf{9.8 \\times 10^4\\text{ N}}$$
-
-2. **Ensure Working Stress Stays Below Yield Stress ($F / A \\le \\sigma_y$):**
-   $$A_{\\min} = \\pi r_{\\min}^2 = \\frac{F}{\\sigma_y} = \\frac{9.8 \\times 10^4}{3.0 \\times 10^8} = \\mathbf{3.267 \\times 10^{-4}\\text{ m}^2}$$
-
-3. **Solve for Radius and Diameter:**
-   $$r_{\\min} = \\sqrt{\\frac{3.267 \\times 10^{-4}}{\\pi}} = \\sqrt{1.040 \\times 10^{-4}} \\approx 1.020 \\times 10^{-2}\\text{ m} = 1.02\\text{ cm}$$
-   $$d_{\\min} = 2\\,r_{\\min} \\approx \\mathbf{2.04\\text{ cm}}$$
-   *(In real safety-critical crane design, engineers apply a **safety factor of ~10**, picking diameter $\\sim 6\\text{ cm}$ made of braided thin wires so it bends smoothly around pulleys without kinking!)*
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{d_{\\min} \\approx 2.04\\text{ cm}} \\qquad (\\text{Braided with } \\sim 10\\times \\text{ safety factor in real cranes})$$
-[\/RESULT]
-    `,
+    title: "NCERT Ex. 8.1: Comparing Young's Moduli — Steel vs. Copper",
+    sourceBadge: 'NCERT Ex. 8.1',
+    pyqTag: "Young's Modulus Ratio",
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A steel wire of length $4.7\\text{ m}$ and cross-section $3.0 \\times 10^{-5}\\text{ m}^2$ stretches by the same amount as a copper wire of length $3.5\\text{ m}$ and cross-section $4.0 \\times 10^{-5}\\text{ m}^2$ under a given load.</p>
+<p>What is the ratio of the Young's modulus of steel to that of copper ($Y_s/Y_c$)?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 8.1 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Steel: $L_s = 4.7\\text{ m},\\ A_s = 3.0 \\times 10^{-5}\\text{ m}^2$</div>
+<div class="flux-sol-given-item">Copper: $L_c = 3.5\\text{ m},\\ A_c = 4.0 \\times 10^{-5}\\text{ m}^2$</div>
+<div class="flux-sol-given-item">Same load $F$ &amp; same stretch $\\Delta L$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$Y = FL/(A\\,\\Delta L) \\implies Y \\propto L/A$ for equal $F$ and $\\Delta L$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{Y_s}{Y_c} &= \\frac{F L_s / (A_s \\Delta L)}{F L_c / (A_c \\Delta L)} = \\frac{L_s A_c}{L_c A_s} \\\\[6pt]
+                &= \\frac{4.7 \\times (4.0 \\times 10^{-5})}{3.5 \\times (3.0 \\times 10^{-5})} = \\frac{18.8}{10.5} \\approx 1.79
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$Y_s / Y_c \\approx 1.79$ (ratio $\\mathbf{1.79 : 1}$)</div>
+</div>
+</div>
+</details>
+</div>`,
   },
   {
     id: 'xi-8-exc-2',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'exercises',
-    title: 'NCERT Exercise: Elongation, Elastic Potential Energy & Energy Density in Loaded Steel Wire',
-    sourceBadge: 'NCERT Exercise • Elastic Energy',
-    pyqTag: 'NCERT Exercise • Stretched Wire Energy',
-    content: `
-[STATEMENT]
-A steel wire of length **$L = 4.0\\text{ m}$** and uniform cross-sectional area **$A = 2.0\\text{ mm}^2$** supports a hanging mass of **$m = 20\\text{ kg}$** ($Y_{\\text{steel}} = 2.0 \\times 10^{11}\\text{ Pa}, \\; g = 10\\text{ m s}^{-2}$). Calculate:
-1. **Elongation ($\\Delta L$)** produced in the wire.
-2. **Elastic Potential Energy ($U$)** stored inside the wire.
-3. **Elastic Energy Density ($u$)** per unit volume.
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Convert units to SI ($A = 2.0\\text{ mm}^2 = 2.0 \\times 10^{-6}\\text{ m}^2$, $F = mg = 200\\text{ N}$):**
-   $$\\Delta L = \\frac{F\\,L}{A\\,Y} = \\frac{200 \\times 4.0}{(2.0 \\times 10^{-6})(2.0 \\times 10^{11})} = \\frac{800}{4.0 \\times 10^5} = 2.0 \\times 10^{-3}\\text{ m} = \\mathbf{2.0\\text{ mm}}$$
-
-2. **Stored Elastic Potential Energy ($U = \\frac{1}{2} F\\,\\Delta L$):**
-   $$U = \\frac{1}{2} \\times 200 \\times (2.0 \\times 10^{-3}) = \\mathbf{0.20\\text{ J}}$$
-
-3. **Elastic Energy Density ($u = U / V$, where $V = A L = 8.0 \\times 10^{-6}\\text{ m}^3$):**
-   $$u = \\frac{0.20}{8.0 \\times 10^{-6}} = \\mathbf{2.5 \\times 10^4\\text{ J m}^{-3}}$$
-[\/DERIVATION]
-
-[RESULT]
-* **Elongation:** $\\mathbf{2.0\\text{ mm}}$ | **Elastic Energy:** $\\mathbf{0.20\\text{ J}}$ | **Energy Density:** $\\mathbf{2.5 \\times 10^4\\text{ J m}^{-3}}$
-[\/RESULT]
-    `,
+    title: 'NCERT Ex. 8.3 & 8.4: Stress–Strain Graph Comparison & Helical Coil Stretching',
+    sourceBadge: 'NCERT Ex. 8.3 & 8.4',
+    pyqTag: 'Graph Reading • True/False Conceptual Classic',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>From the two stress–strain curves <strong>A</strong> and <strong>B</strong> plotted to the same scale, compare <strong>(a)</strong> which material has the greater Young's modulus, and <strong>(b)</strong> which is stronger.</p>
+<p>Also state <strong>True or False</strong> with brief reasoning: <strong>(i)</strong> The Young's modulus of rubber is greater than that of steel. <strong>(ii)</strong> Stretching of a helical coil is determined by its shear modulus $G$.</p>
+<figure class="c11-tikz-card" id="fig-ex-8-3-ab">
+<svg class="c11-tikz-svg" viewBox="0 0 460 206" width="100%" role="img" aria-label="Stress-strain comparison of Material A (steeper slope and higher fracture point) versus Material B (gentler slope and lower fracture point)">
+<defs>
+<marker id="tk-c8-ex3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
+</marker>
+</defs>
+<line x1="64" y1="170" x2="404" y2="170" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-ex3)"/>
+<line x1="70" y1="176" x2="70" y2="20" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-ex3)"/>
+<text x="412" y="174" text-anchor="start" font-size="10.2" font-weight="700" class="tk-ink">Strain</text>
+<text x="70" y="14" text-anchor="middle" font-size="10.2" font-weight="700" class="tk-ink">Stress</text>
+<text x="61" y="182" text-anchor="end" font-size="9.5" font-weight="700" class="tk-ink">O</text>
+<!-- Material A: steeper initial slope, higher fracture stress -->
+<path d="M 70 170 L 142 54 Q 170 36 218 42" fill="none" class="tk-vel" stroke-width="2.5"/>
+<circle cx="218" cy="42" r="3.6" class="tk-vel-f"/>
+<text x="228" y="45" text-anchor="start" font-size="10" font-weight="700" class="tk-vel-f">Material A</text>
+<!-- Material B: gentler slope, lower fracture stress -->
+<path d="M 70 170 L 210 102 Q 260 88 320 98" fill="none" class="tk-force" stroke-width="2.5"/>
+<circle cx="320" cy="98" r="3.6" class="tk-force-f"/>
+<text x="330" y="102" text-anchor="start" font-size="10" font-weight="700" class="tk-force-f">Material B</text>
+<text x="240" y="196" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">Both curves drawn to the exact same stress and strain scales</text>
+</svg>
+</figure>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 8.3 &amp; 8.4 &bull; Complete Explanation</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>In a stress–strain plot: <strong>initial slope</strong> $= Y$ and <strong>peak stress</strong> $= \\sigma_u$ (strength).</div>
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>
+<p><strong>(a) Higher $Y$:</strong> <strong>Material A</strong> — its linear slope is noticeably steeper than B's.</p>
+<p><strong>(b) Stronger:</strong> <strong>Material A</strong> — it sustains a higher fracture / ultimate stress before snapping.</p>
+<p><strong>(i) False:</strong> For equal stress, steel suffers far less strain than rubber, so $Y_{\\text{steel}} > Y_{\\text{rubber}}$.</p>
+<p><strong>(ii) True:</strong> Pulling a helical coil twists its wire cross-section (torsion), which is governed by <strong>shear modulus $G$</strong>.</p>
+</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+  {
+    id: 'xi-8-exc-3',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'exercises',
+    title: 'NCERT Ex. 8.5: Vertical Steel & Brass Composite Wires Carrying 4 kg & 6 kg',
+    sourceBadge: 'NCERT Ex. 8.5',
+    pyqTag: 'Composite Wires • Cumulative Load Trap',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Two wires of equal diameter $d = 0.25\\text{ cm}$ — steel (length $1.5\\text{ m}$) attached at the top carrying a $4.0\\text{ kg}$ mass at its bottom, and brass (length $1.0\\text{ m}$) hanging below the $4.0\\text{ kg}$ mass carrying a $6.0\\text{ kg}$ mass — hang vertically.</p>
+<p>Compute the elongation of each wire ($Y_{\\text{steel}} = 2.0 \\times 10^{11}\\text{ Pa}$, $Y_{\\text{brass}} = 0.91 \\times 10^{11}\\text{ Pa}$, $g = 9.8\\text{ m s}^{-2}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 8.5 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$d = 2.5 \\times 10^{-3}\\text{ m} \\implies A = \\pi d^2/4 = 4.909 \\times 10^{-6}\\text{ m}^2$</div>
+<div class="flux-sol-given-item">Steel load: $4 + 6 = 10\\text{ kg} \\implies F_s = 98\\text{ N}$</div>
+<div class="flux-sol-given-item">Brass load: $6\\text{ kg} \\implies F_b = 58.8\\text{ N}$</div>
+<div class="flux-sol-given-item">$L_s = 1.5\\text{ m},\\ L_b = 1.0\\text{ m}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$\\Delta L = FL/(AY)$ applied separately using each wire's actual supported tension.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta L_s &= \\frac{F_s L_s}{A Y_s} = \\frac{(98\\text{ N})(1.5\\text{ m})}{(4.909 \\times 10^{-6}\\text{ m}^2)(2.0 \\times 10^{11}\\text{ Pa})} = 1.50 \\times 10^{-4}\\text{ m} \\\\[6pt]
+\\Delta L_b &= \\frac{F_b L_b}{A Y_b} = \\frac{(58.8\\text{ N})(1.0\\text{ m})}{(4.909 \\times 10^{-6}\\text{ m}^2)(0.91 \\times 10^{11}\\text{ Pa})} = 1.32 \\times 10^{-4}\\text{ m}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Steel:</strong> $\\Delta L_s = 1.50 \\times 10^{-4}\\text{ m}$ &nbsp;|&nbsp; <strong>Brass:</strong> $\\Delta L_b = 1.32 \\times 10^{-4}\\text{ m}$</div>
+</div>
+<div class="flux-sol-insight">
+<div class="flux-sol-kicker">Exam Trap:</div>
+<div>The upper steel wire supports <strong>both</strong> masses ($4 + 6 = 10\\text{ kg}$), while the lower brass wire supports only $6\\text{ kg}$!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+  {
+    id: 'xi-8-exc-4',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'exercises',
+    title: 'NCERT Ex. 8.6: Aluminium Cube Fixed to a Wall — Pure Shear Deflection',
+    sourceBadge: 'NCERT Ex. 8.6',
+    pyqTag: 'Shear Modulus • Deflection',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The edge of an aluminium cube is $L = 10\\text{ cm}$ long. One vertical face is firmly fixed to a wall, and a mass of $m = 100\\text{ kg}$ is hung from the opposite face.</p>
+<p>What is the vertical deflection $\\Delta x$ of this face ($G_{\\text{Al}} = 25\\text{ GPa}$, $g = 9.8\\text{ m s}^{-2}$)?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 8.6 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$L = 10\\text{ cm} = 0.10\\text{ m},\\ A = L^2 = 0.010\\text{ m}^2$</div>
+<div class="flux-sol-given-item">$F = mg = (100)(9.8) = 980\\text{ N}$</div>
+<div class="flux-sol-given-item">$G = 25\\text{ GPa} = 2.5 \\times 10^{10}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$G = FL/(A\\,\\Delta x) \\implies \\Delta x = FL/(AG)$</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta x &= \\frac{FL}{AG} = \\frac{(980\\text{ N})(0.10\\text{ m})}{(0.010\\text{ m}^2)(2.5 \\times 10^{10}\\text{ Pa})} \\\\[6pt]
+         &= \\frac{98}{2.5 \\times 10^8} = 3.92 \\times 10^{-7}\\text{ m}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Vertical shear deflection:</strong> $\\Delta x = 3.92 \\times 10^{-7}\\text{ m}$</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+  {
+    id: 'xi-8-exc-5',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'exercises',
+    title: 'NCERT Ex. 8.10: Rigid 15 kg Bar Supported by Two Copper & One Iron Wire',
+    sourceBadge: 'NCERT Ex. 8.10',
+    pyqTag: 'Equal Extension • Diameter Ratio',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A rigid bar of mass $15\\text{ kg}$ is supported symmetrically by three wires each $2.0\\text{ m}$ long: the two outer wires are copper and the middle wire is iron.</p>
+<p>Determine the ratio of their diameters ($d_{\\text{Cu}}/d_{\\text{Fe}}$) if each wire carries the same tension and stays horizontal ($Y_{\\text{Fe}} = 190\\text{ GPa}$, $Y_{\\text{Cu}} = 110\\text{ GPa}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 8.10 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Equal $F$, equal $L = 2.0\\text{ m}$, equal $\\Delta L$</div>
+<div class="flux-sol-given-item">$Y_{\\text{Fe}} = 190\\text{ GPa},\\ Y_{\\text{Cu}} = 110\\text{ GPa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$A = \\pi d^2/4 = FL/(Y\\,\\Delta L) \\implies d \\propto 1/\\sqrt{Y}$</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{d_{\\text{Cu}}^2}{d_{\\text{Fe}}^2} &= \\frac{Y_{\\text{Fe}}}{Y_{\\text{Cu}}} = \\frac{190}{110} = 1.727 \\\\[6pt]
+\\frac{d_{\\text{Cu}}}{d_{\\text{Fe}}} &= \\sqrt{\\frac{190}{110}} = \\sqrt{1.727} \\approx 1.31
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Diameter ratio:</strong> $d_{\\text{Cu}} / d_{\\text{Fe}} \\approx 1.31$</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+  {
+    id: 'xi-8-exc-6',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'exercises',
+    title: 'NCERT Ex. 8.11: Steel Wire Whirling a 14.5 kg Mass in a Vertical Circle',
+    sourceBadge: 'NCERT Ex. 8.11',
+    pyqTag: 'Circular Motion + Elasticity',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A $14.5\\text{ kg}$ mass fastened to the end of a steel wire of unstretched length $L = 1.0\\text{ m}$ is whirled in a vertical circle with angular velocity $f = 2\\text{ rev s}^{-1}$.</p>
+<p>If the wire's cross-sectional area is $A = 0.065\\text{ cm}^2$, calculate its elongation at the <strong>lowest point</strong> of the path ($Y = 2.0 \\times 10^{11}\\text{ Pa}$, $g = 9.8\\text{ m s}^{-2}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 8.11 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m = 14.5\\text{ kg},\\ L = 1.0\\text{ m}$</div>
+<div class="flux-sol-given-item">$\\omega = 2\\pi f = 4\\pi\\text{ rad s}^{-1}$</div>
+<div class="flux-sol-given-item">$A = 0.065\\text{ cm}^2 = 6.5 \\times 10^{-6}\\text{ m}^2$</div>
+<div class="flux-sol-given-item">$Y = 2.0 \\times 10^{11}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>At the lowest point, tension $T = mg + m\\omega^2 L$; &nbsp; $\\Delta L = TL/(AY)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+T &= mg + m\\omega^2 L \\\\[6pt]
+  &= (14.5)(9.8) + (14.5)(16\\pi^2)(1.0) \\\\[6pt]
+  &= 142.1 + 2289.7 = 2431.8\\text{ N} \\\\[6pt]
+\\Delta L &= \\frac{TL}{AY} = \\frac{(2431.8\\text{ N})(1.0\\text{ m})}{(6.5 \\times 10^{-6}\\text{ m}^2)(2.0 \\times 10^{11}\\text{ Pa})} = 1.87 \\times 10^{-3}\\text{ m} = 1.87\\text{ mm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Elongation at lowest point:</strong> $\\Delta L = 1.87\\text{ mm}$ ($T = 2431.8\\text{ N}$)</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+  {
+    id: 'xi-8-exc-7',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'exercises',
+    title: 'NCERT Ex. 8.13: Density of Seawater at 80.0 atm Pressure Depth',
+    sourceBadge: 'NCERT Ex. 8.13',
+    pyqTag: 'Compressibility • Density Change',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The density of seawater at the surface is $\\rho_0 = 1.03 \\times 10^3\\text{ kg m}^{-3}$. Find its density at a depth where the pressure is $\\Delta P = 80.0\\text{ atm}$.</p>
+<p>Given: compressibility of water $k = 45.8 \\times 10^{-11}\\text{ Pa}^{-1}$ ($1\\text{ atm} = 1.013 \\times 10^5\\text{ Pa}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 8.13 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\rho_0 = 1.03 \\times 10^3\\text{ kg m}^{-3}$</div>
+<div class="flux-sol-given-item">$\\Delta P = 80.0 \\times 1.013 \\times 10^5 = 8.104 \\times 10^6\\text{ Pa}$</div>
+<div class="flux-sol-given-item">$k = 45.8 \\times 10^{-11}\\text{ Pa}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$|\\Delta V/V| = k\\,\\Delta P$; &nbsp; $\\rho = \\rho_0 / (1 - |\\Delta V/V|)$ (mass constant)</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\left|\\frac{\\Delta V}{V}\\right| &= k\\,\\Delta P = (45.8 \\times 10^{-11})(8.104 \\times 10^6) = 3.71 \\times 10^{-3} \\\\[6pt]
+\\rho &= \\frac{\\rho_0}{1 - |\\Delta V/V|} = \\frac{1.03 \\times 10^3}{1 - 0.00371} \\approx 1.034 \\times 10^3\\text{ kg m}^{-3}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Density at 80.0 atm depth:</strong> $\\rho = 1.034 \\times 10^3\\text{ kg m}^{-3}$</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   /* ==========================================================================
-     3. COMPETENCY-BASED QUESTIONS (CBQ & JEE/NEET Foundation — 10 Cards)
+     4. ★ CBQ (12 Curated Questions: HRW, Serway–Jewett, NEET, JEE Main & CBSE)
      ========================================================================== */
   {
     id: 'xi-8-cbq-1',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 1 (Assertion–Reason): Steel vs. Rubber Elasticity & Hollow Shaft Strength',
-    sourceBadge: 'CBSE Assertion–Reason (Rationalised)',
-    pyqTag: 'CBQ • Elasticity Definitions & Structural Shafts',
-    content: `
-For **Parts A and B**, select the correct choice:
-**(a)** Both A and R true, R explains A; **(b)** Both true, R does NOT explain A; **(c)** A true, R false; **(d)** A false, R true.
-
-* **Part A:**
-  * **Assertion (A):** Steel is significantly more elastic than vulcanised rubber.
-  * **Reason (R):** For the same tensile stress, strain developed in steel is far smaller than strain developed in rubber, giving steel a vastly larger Young's modulus ($Y = \\sigma / \\varepsilon$).
-
-* **Part B:**
-  * **Assertion (A):** A hollow cylindrical shaft resists twisting torque better than a solid shaft of the same material, length, and equal mass.
-  * **Reason (R):** Placing material farther from the central axis maximizes outer shear resistance for the same cross-sectional area ($\\tau_{\\text{max}}$ per unit mass is higher).
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ul>
-      <li><strong>Part A — Option (a):</strong> Higher Young's modulus equals greater elasticity ($Y_{\\text{steel}} \\gg Y_{\\text{rubber}}$).</li>
-      <li><strong>Part B — Option (a):</strong> Outer radius is larger in a hollow pipe of equal mass, giving superior torsional rigidity and bending resistance!</li>
-    </ul>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 1: Maximum Self-Supporting Length of a Freely Hanging Steel Wire',
+    sourceBadge: 'Halliday–Resnick–Walker',
+    pyqTag: 'Breaking Under Self-Weight • Thickness Independent',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Find the maximum length $L_{\\max}$ of a uniform steel wire ($\\rho = 7.8 \\times 10^3\\text{ kg m}^{-3}$, ultimate tensile strength $\\sigma_u = 4.0 \\times 10^8\\text{ Pa}$) that can hang vertically without snapping under its own weight ($g = 9.8\\text{ m s}^{-2}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>HRW &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\rho = 7.8 \\times 10^3\\text{ kg m}^{-3}$</div>
+<div class="flux-sol-given-item">$\\sigma_u = 4.0 \\times 10^8\\text{ Pa},\\ g = 9.8\\text{ m s}^{-2}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Maximum stress occurs at the top support: $\\sigma_{\\max} = Mg/A = (\\rho A L g)/A = \\rho g L \\le \\sigma_u$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\rho g L_{\\max} &= \\sigma_u \\\\[6pt]
+L_{\\max} &= \\frac{\\sigma_u}{\\rho g} = \\frac{4.0 \\times 10^8\\text{ Pa}}{(7.8 \\times 10^3\\text{ kg m}^{-3})(9.8\\text{ m s}^{-2})} \\\\[6pt]
+         &= 5.23 \\times 10^3\\text{ m} = 5.23\\text{ km}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$L_{\\max} = 5.23\\text{ km}$</div>
+</div>
+<div class="flux-sol-insight">
+<div class="flux-sol-kicker">Conceptual Takeaway:</div>
+<div>The area $A$ cancels out completely—thickening the cable adds weight in the exact same proportion as strength!</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-2',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 2 (Case-Study): Choosing Engineering Materials from Stress–Strain Graphs A & B',
-    sourceBadge: 'CBSE Case-Study (4 Marks)',
-    pyqTag: 'CBQ • Reading UTS, Yield & Slope from Curves',
-    content: `
-An engineer inspects tensile test curves for **Material A** and **Material B**:
-* **Material A:** Linear slope up to $\\sigma_y = 280\\text{ MPa}$ at $\\varepsilon = 0.0014$, peak UTS at $420\\text{ MPa}$, followed by a wide plastic stretch snapping at $\\varepsilon = 0.28$.
-* **Material B:** Steep linear slope up to $\\sigma_y = 360\\text{ MPa}$ at $\\varepsilon = 0.0012$, snapping immediately at $\\varepsilon = 0.0015$ right after yield!
-
-Answer:
-1. Compute the **Young's Modulus ($Y$)** of both **A** and **B** in $\\text{GPa}$.
-2. Classify each material as **Ductile** or **Brittle**.
-3. Which material should be selected for heavy **suspension bridge cables** exposed to dynamic shock? Why?
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Young's Modulus ($Y = \\sigma / \\varepsilon$):</strong>
-        <br/>• $Y_A = \\dfrac{280\\times 10^6}{0.0014} = 2.0 \\times 10^{11}\\text{ Pa} = \\mathbf{200\\text{ GPa}}$
-        <br/>• $Y_B = \\dfrac{360\\times 10^6}{0.0012} = 3.0 \\times 10^{11}\\text{ Pa} = \\mathbf{300\\text{ GPa}}$
-      </li>
-      <li><strong>Classification:</strong> **Material A is Ductile** (wide plastic zone $0.0014 \\to 0.28$); **Material B is Brittle** (fractures immediately at $\\varepsilon = 0.0015$).</li>
-      <li><strong>Cable Selection:</strong> **Material A** — although $B$ is stiffer, a brittle material gives zero visual necking warning and shatters catastrophically under sudden gust overloads, whereas ductile A absorbs impact energy plastically!</li>
-    </ol>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 2: Punching a Circular Hole Through a Steel Sheet — Shear Trap',
+    sourceBadge: 'Halliday–Resnick–Walker',
+    pyqTag: 'Shear Strength • Cylindrical Wall Area',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Find the minimum vertical force $F$ required to punch a circular hole of diameter $d = 2.0\\text{ cm}$ through a steel sheet of thickness $t = 5.0\\text{ mm}$ whose ultimate shear strength is $\\sigma_{s,\\max} = 3.5 \\times 10^8\\text{ Pa}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>HRW &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$d = 2.0 \\times 10^{-2}\\text{ m}$</div>
+<div class="flux-sol-given-item">$t = 5.0 \\times 10^{-3}\\text{ m}$</div>
+<div class="flux-sol-given-item">$\\sigma_{s,\\max} = 3.5 \\times 10^8\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Sheared surface is the <strong>cylindrical wall</strong> of the punched slug: $A = \\pi d t$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+A &= \\pi d t = \\pi(2.0 \\times 10^{-2}\\text{ m})(5.0 \\times 10^{-3}\\text{ m}) = 3.142 \\times 10^{-4}\\text{ m}^2 \\\\[6pt]
+F &= \\sigma_{s,\\max}\\,A = (3.5 \\times 10^8\\text{ Pa})(3.142 \\times 10^{-4}\\text{ m}^2) = 1.10 \\times 10^5\\text{ N} = 110\\text{ kN}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Minimum punching force:</strong> $F = 110\\text{ kN}$</div>
+</div>
+<div class="flux-sol-insight">
+<div class="flux-sol-kicker">Exam Trap:</div>
+<div>Never use the flat circular area $\\pi d^2/4$ — the metal shears along the <strong>vertical perimeter wall</strong> $\\pi d t$!</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-3',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 3 (Graph Trap): Strain (y-axis) vs. Stress (x-axis) Slope Inversion!',
-    sourceBadge: 'CBSE / JEE Graph Slope Trap',
-    pyqTag: 'CBQ • Axis-Swap Hooke Slope Trap',
-    content: `
-Two metallic wires $P$ and $Q$ of equal dimensions yield straight-line plots with **Strain ($\\varepsilon$) plotted on the VERTICAL y-axis** and **Stress ($\\sigma$) on the HORIZONTAL x-axis**, inclined at angles **$\\theta_P = 30^\\circ$** and **$\\theta_Q = 60^\\circ$** to the Stress axis! Find the exact ratio **$Y_P : Y_Q$**.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <p><strong>Trap Alert!</strong> Usually Stress is on $y$ and Strain is on $x$ ($Y = \\text{slope}$). Here axes are swapped, so slope $= \\dfrac{\\varepsilon}{\\sigma} = \\dfrac{1}{Y}$!</p>
-    $$Y = \\frac{1}{\\text{slope}} = \\cot\\theta \\implies \\frac{Y_P}{Y_Q} = \\frac{\\cot 30^\\circ}{\\cot 60^\\circ} = \\frac{\\sqrt{3}}{1/\\sqrt{3}} = \\mathbf{3 : 1}$$
-    <p>Wire $P$ (flatter line against Stress axis) is **$3\\times$ stiffer** than Wire $Q$!</p>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 3: Elongation of an Accelerating Elevator Steel Cable',
+    sourceBadge: 'Serway & Jewett',
+    pyqTag: "Dynamics + Young's Modulus",
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A steel cable of radius $r = 1.0\\text{ cm}$ and length $L = 20\\text{ m}$ ($Y = 2.0 \\times 10^{11}\\text{ Pa}$) accelerates a $1200\\text{ kg}$ elevator upward at $a = 2.0\\text{ m s}^{-2}$ ($g = 10\\text{ m s}^{-2}$). Find the elongation $\\Delta L$ of the cable.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>Serway &amp; Jewett &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m = 1200\\text{ kg},\\ a = 2.0\\text{ m s}^{-2},\\ g = 10\\text{ m s}^{-2}$</div>
+<div class="flux-sol-given-item">$r = 1.0 \\times 10^{-2}\\text{ m} \\implies A = \\pi r^2 = 3.142 \\times 10^{-4}\\text{ m}^2$</div>
+<div class="flux-sol-given-item">$L = 20\\text{ m},\\ Y = 2.0 \\times 10^{11}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Upward acceleration raises cable tension: $T = m(g + a)$; &nbsp; $\\Delta L = TL/(AY)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+T &= m(g + a) = (1200)(10 + 2.0) = 1.44 \\times 10^4\\text{ N} \\\\[6pt]
+\\Delta L &= \\frac{TL}{AY} = \\frac{(1.44 \\times 10^4)(20)}{(3.142 \\times 10^{-4})(2.0 \\times 10^{11})} \\\\[6pt]
+         &= 4.58 \\times 10^{-3}\\text{ m} = 4.58\\text{ mm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Cable elongation:</strong> $\\Delta L = 4.58\\text{ mm}$ ($T = 1.44 \\times 10^4\\text{ N}$)</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-4',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 4 (Graph Numerical): Reading Elastic Energy Density from Linear σ–ε Triangle',
-    sourceBadge: 'NEET / CBSE Graph Numerical',
-    pyqTag: 'CBQ • Stress–Strain Shaded Area Energy Density',
-    content: `
-A wire exhibits a straight-line stress–strain plot passing through $(0, 0)$ up to proportional limit $A$ at **$\\sigma = 1.6 \\times 10^8\\text{ Pa}$** and **$\\varepsilon = 8.0 \\times 10^{-4}$**. Calculate **(1) Young's Modulus $Y$** and **(2) Elastic Potential Energy ($U$)** stored if wire volume is $5.0 \\times 10^{-6}\\text{ m}^3$.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Young's Modulus:</strong> $Y = \\dfrac{\\sigma}{\\varepsilon} = \\dfrac{1.6 \\times 10^8}{8.0 \\times 10^{-4}} = \\mathbf{2.0 \\times 10^{11}\\text{ Pa}}$.</li>
-      <li><strong>Energy Density &amp; Total Energy:</strong>
-        $$u = \\frac{1}{2}\\sigma\\varepsilon = \\frac{1}{2}(1.6 \\times 10^8)(8.0 \\times 10^{-4}) = \\mathbf{6.4 \\times 10^4\\text{ J m}^{-3}}$$
-        $$U = u \\times V = (6.4 \\times 10^4)(5.0 \\times 10^{-6}) = \\mathbf{0.32\\text{ J}}$$
-      </li>
-    </ol>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 4: Volume Decrease of a Solid Brass Sphere in the Deep Sea',
+    sourceBadge: 'Serway & Jewett',
+    pyqTag: 'Bulk Modulus • Isotropic Compression',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A solid brass sphere of volume $V = 0.50\\text{ m}^3$ ($B = 6.1 \\times 10^{10}\\text{ Pa}$) is lowered into the deep ocean where gauge pressure reaches $\\Delta P = 2.0 \\times 10^7\\text{ Pa}$. Find the magnitude of its volume decrease $|\\Delta V|$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>Serway &amp; Jewett &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$V = 0.50\\text{ m}^3$</div>
+<div class="flux-sol-given-item">$\\Delta P = 2.0 \\times 10^7\\text{ Pa}$</div>
+<div class="flux-sol-given-item">$B = 6.1 \\times 10^{10}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$B = -\\Delta P/(\\Delta V/V) \\implies |\\Delta V| = V\\,\\Delta P / B$</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+|\\Delta V| &= \\frac{V\\,\\Delta P}{B} = \\frac{(0.50\\text{ m}^3)(2.0 \\times 10^7\\text{ Pa})}{6.1 \\times 10^{10}\\text{ Pa}} \\\\[6pt]
+           &= 1.64 \\times 10^{-4}\\text{ m}^3 = 164\\text{ cm}^3
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$|\\Delta V| = 1.64 \\times 10^{-4}\\text{ m}^3 = 164\\text{ cm}^3$</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-5',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 5: Elongation of a Heavy Uniform Rope Hanging Under Its Own Weight',
-    sourceBadge: 'JEE / NEET Integral Classic',
-    pyqTag: 'CBQ • Self-Weight Elongation ρgL² / 2Y',
-    content: `
-A uniform heavy metal wire of natural length **$L$**, cross-sectional area **$A$**, mass density **$\\rho$**, and Young's modulus **$Y$** hangs vertically from a rigid ceiling under **its own weight alone**. Derive the total downward elongation **$\\Delta L$** of the wire.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <p>Consider a thin strip $dx$ at distance $x$ above the free bottom end. Weight hanging below $x$ is $F(x) = \\rho A g x$, producing micro-extension $d(\\Delta L) = \\dfrac{F(x)\\,dx}{AY} = \\dfrac{\\rho g x\\,dx}{Y}$:</p>
-    $$\\Delta L = \\int_0^L \\frac{\\rho g}{Y}x\\,dx = \\mathbf{\\frac{\\rho g L^2}{2Y}} = \\frac{M g L}{2 A Y}$$
-    <p>*(Shortcut intuition: Total weight $Mg$ acts at midpoint $L/2$, stretching effectively only half the length!)*</p>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 5: Dimensional Scaling of Wire Elongation (2L, 2r)',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Scaling • ΔL ∝ L / r²',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A wire of length $L$ and radius $r$ stretches by $l$ under a tensile force $F$. Find the elongation $\\Delta L'$ of another wire of the exact same material with length $2L$ and radius $2r$ under the same force $F$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Since $F$ and $Y$ are identical: $\\Delta L = FL/(\\pi r^2 Y) \\implies \\Delta L \\propto L/r^2$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{\\Delta L'}{l} &= \\left(\\frac{L'}{L}\\right)\\left(\\frac{r}{r'}\\right)^2 = \\left(\\frac{2L}{L}\\right)\\left(\\frac{r}{2r}\\right)^2 \\\\[6pt]
+                    &= 2 \\times \\frac{1}{4} = \\frac{1}{2} \\implies \\Delta L' = \\frac{l}{2}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\Delta L' = l/2$</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-6',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 6: Scaling Wire Radius (r → 2r) and Length (L → L/2) — Elongation vs. Stress',
-    sourceBadge: 'NEET Dimensional Scaling',
-    pyqTag: 'CBQ • ΔL ∝ L / r² Scaling',
-    content: `
-A steel wire of length $L$ and radius $r$ stretches by **$\\Delta L = 4.0\\text{ mm}$** under load $F$. If another steel wire of the exact same material has **double the radius ($2r$)** and **half the length ($L/2$)** supporting the exact same load $F$, determine its new elongation **$\\Delta L'$** and compare the two wires' **tensile breaking stresses**.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Elongation Scaling ($\\Delta L = \\dfrac{F L}{\\pi r^2 Y} \\propto \\dfrac{L}{r^2}$):</strong>
-        $$\\frac{\\Delta L'}{\\Delta L} = \\left(\\frac{L/2}{L}\\right)\\left(\\frac{r}{2r}\\right)^2 = \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8} \\implies \\Delta L' = \\frac{4.0}{8} = \\mathbf{0.50\\text{ mm}}$$
-      </li>
-      <li><strong>Breaking Stress Comparison:</strong> Breaking stress $\\sigma_u$ depends purely on material (both are steel!), so their breaking stresses stay **identical ($1 : 1$)** — though the thicker wire withstands $4\\times$ larger breaking *force*!</li>
-    </ol>
-  </div>
+    cbqGroup: 'conceptual',
+    title: 'CBQ 6: Sudden Loading & 50% Heat Dissipation in a Stretched Wire',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Work–Energy Theorem • Elastic PE',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A mass $M$ is attached gently or suddenly to a light vertical wire, producing a final static elongation $\\Delta L$. Compare the loss in gravitational potential energy of the mass with the elastic potential energy stored in the wire, and show what happens to the difference.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Conceptual Proof</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Loss in gravitational PE $= Mg\\,\\Delta L$; &nbsp; Stored elastic PE $U = \\frac{1}{2}F\\,\\Delta L = \\frac{1}{2}Mg\\,\\Delta L$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta U_{\\text{grav}} &= Mg\\,\\Delta L \\\\[6pt]
+U_{\\text{elastic}} &= \\frac{1}{2}Mg\\,\\Delta L \\\\[6pt]
+E_{\\text{dissipated}} &= Mg\\,\\Delta L - \\frac{1}{2}Mg\\,\\Delta L = \\frac{1}{2}Mg\\,\\Delta L = 50\\%
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>Exactly <strong>50%</strong> of the lost gravitational PE is stored as elastic PE; the remaining <strong>50%</strong> is converted into heat and damped vibrations.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-7',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 7: Cutting vs. Doubling Diameter — Breaking Force vs. Breaking Stress Trap',
-    sourceBadge: 'CBSE / JEE Conceptual Trap',
-    pyqTag: 'CBQ • Breaking Force vs Breaking Stress',
-    content: `
-A steel cable can support a maximum safe load of **$800\\text{ N}$** without snapping:
-1. If the cable is cut neatly in **half** ($L \\to L/2$, same diameter), what maximum load can either half support now?
-2. Instead, if the cable is replaced with steel wire of **double the diameter** ($d \\to 2d$), what new maximum safe load can it carry?
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Cut in Half ($L \\to L/2$, $A$ unchanged):</strong> Maximum breaking force $F_{\\max} = \\sigma_u \\cdot A$ is completely **independent of wire length $L$**! Each half still holds exact **$800\\text{ N}$** (many students wrongly say $1600\\text{ N}$ or $400\\text{ N}$!).</li>
-      <li><strong>Double Diameter ($d \\to 2d \\implies A' = 4A$):</strong> $F_{\\max}' = \\sigma_u (4A) = 4 \\times 800 = \\mathbf{3200\\text{ N}}$.</li>
-    </ol>
-  </div>
+    cbqGroup: 'conceptual',
+    title: "CBQ 7: Poisson's Ratio & Fractional Volume Expansion of a Stretched Wire",
+    sourceBadge: 'NEET PYQ',
+    pyqTag: "Poisson's Ratio • Volume Strain",
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A metallic wire with Poisson's ratio $\\sigma = 0.30$ is stretched by a longitudinal strain $\\varepsilon = 2.0 \\times 10^{-3}$. Find its <strong>lateral strain</strong> and <strong>fractional volume increase $\\Delta V/V$</strong>, and state why $\\sigma = 0.50$ implies constant volume.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Lateral strain $= -\\sigma\\varepsilon$; &nbsp; For $V = \\pi r^2 L$, &nbsp; $\\Delta V/V = \\Delta L/L + 2(\\Delta r/r) = (1 - 2\\sigma)\\varepsilon$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{\\Delta r}{r} &= -\\sigma\\varepsilon = -(0.30)(2.0 \\times 10^{-3}) = -6.0 \\times 10^{-4} \\\\[6pt]
+\\frac{\\Delta V}{V} &= (1 - 2\\sigma)\\varepsilon = (1 - 0.60)(2.0 \\times 10^{-3}) = +8.0 \\times 10^{-4}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Lateral strain:</strong> $-6.0 \\times 10^{-4}$ &nbsp;|&nbsp; <strong>Volume strain:</strong> $+8.0 \\times 10^{-4}$ (at $\\sigma = 0.50$, $1 - 2\\sigma = 0 \\implies \\Delta V = 0$).</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-8',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 8: Elastic Energy Ratios — Same Applied Load vs. Same Elongation',
-    sourceBadge: 'JEE / NEET Two-Regime Ratio',
-    pyqTag: 'CBQ • Elastic Energy Conditioning',
-    content: `
-Two identical-dimension wires **A ($Y_A = 2.0\\times 10^{11}\\text{ Pa}$)** and **B ($Y_B = 1.0\\times 10^{11}\\text{ Pa}$)** are tested separately:
-1. When pulled by the **exact same force $F$**, find the ratio of stored elastic energies **$U_A : U_B$**.
-2. Conversely, when stretched to the **exact same extension $\\Delta L$**, find the new ratio **$U_A' : U_B'$**.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Same Load $F$:</strong> Use $U = \\dfrac{F^2 L}{2 Y A} \\propto \\dfrac{1}{Y}$:
-        $$\\frac{U_A}{U_B} = \\frac{Y_B}{Y_A} = \\mathbf{1 : 2} \\; (\\text{Softer wire B stretches } 2\\times \\text{ further and stores } 2\\times \\text{ energy!})$$
-      </li>
-      <li><strong>Same Elongation $\\Delta L$:</strong> Use $U = \\dfrac{Y A (\\Delta L)^2}{2 L} \\propto Y$:
-        $$\\frac{U_A'}{U_B'} = \\frac{Y_A}{Y_B} = \\mathbf{2 : 1} \\; (\\text{Stiffer wire A demands } 2\\times \\text{ force!})$$
-      </li>
-    </ol>
-  </div>
+    cbqGroup: 'conceptual',
+    title: "CBQ 8: Equivalent Young's Modulus & Energy Ratio in Series Wires",
+    sourceBadge: 'JEE Main',
+    pyqTag: 'Series Combination • Energy Ratio',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Two wires of equal length $L$ and equal area $A$, having Young's moduli $Y_1$ and $Y_2$, are joined end-to-end and stretched by a tension $F$. Derive <strong>(a)</strong> the effective Young's modulus $Y_{\\text{eff}}$ of the composite wire, and <strong>(b)</strong> the ratio of stored elastic energies $U_1/U_2$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>JEE Main &bull; Step-by-Step Derivation</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>In series, tension $F$ is identical: $\\Delta L_{\\text{total}} = \\Delta L_1 + \\Delta L_2$ with total length $2L$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{F(2L)}{A Y_{\\text{eff}}} &= \\frac{FL}{A Y_1} + \\frac{FL}{A Y_2} \\\\[6pt]
+\\implies \\frac{2}{Y_{\\text{eff}}} &= \\frac{1}{Y_1} + \\frac{1}{Y_2} = \\frac{Y_1 + Y_2}{Y_1 Y_2} \\implies Y_{\\text{eff}} = \\frac{2 Y_1 Y_2}{Y_1 + Y_2} \\\\[6pt]
+\\frac{U_1}{U_2} &= \\frac{F^2 L/(2 A Y_1)}{F^2 L/(2 A Y_2)} = \\frac{Y_2}{Y_1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $Y_{\\text{eff}} = \\dfrac{2 Y_1 Y_2}{Y_1 + Y_2}$ (harmonic mean) &nbsp;|&nbsp; <strong>(b)</strong> $U_1 / U_2 = Y_2 / Y_1$ (the softer wire stores more energy!).</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-9',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 9: Fractional Density Increase Under High Hydrostatic Pressure (Δρ / ρ = p / B)',
-    sourceBadge: 'NEET / JEE Bulk Modulus Density',
-    pyqTag: 'CBQ • Bulk Density Change',
-    content: `
-Water has surface density **$\\rho_0 = 1000\\text{ kg m}^{-3}$** and Bulk Modulus **$B = 2.0 \\times 10^9\\text{ Pa}$**. Find the percentage **increase in water density ($\\frac{\\Delta \\rho}{\\rho_0}$)** at an oceanic trench where hydrostatic pressure reaches **$p = 1.0 \\times 10^8\\text{ Pa}$** ($\\sim 1000\\text{ atm}$).
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <p>Since mass $m = \\rho V = \\text{constant}$, taking differentials yields $\\dfrac{\\Delta \\rho}{\\rho} = -\\dfrac{\\Delta V}{V} = +\\dfrac{p}{B}$:</p>
-    $$\\%\\,\\frac{\\Delta\\rho}{\\rho_0} = \\frac{1.0 \\times 10^8}{2.0 \\times 10^9} \\times 100\\% = \\mathbf{5.0\\%}$$
-    <p>Water density increases from $1000\\text{ kg m}^{-3}$ to **$1050\\text{ kg m}^{-3}$** at that extreme depth.</p>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 9: Elongation & Stress Profile of a Heavy Hanging Copper Wire',
+    sourceBadge: 'JEE Main',
+    pyqTag: 'Self-Weight Elongation • Stress Profile',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A uniform copper wire of length $L = 10\\text{ m}$, density $\\rho = 8.9 \\times 10^3\\text{ kg m}^{-3}$, and $Y = 1.1 \\times 10^{11}\\text{ Pa}$ hangs vertically under its own weight ($g = 10\\text{ m s}^{-2}$). Calculate its elongation $\\Delta L$ and identify where tensile stress is maximum and zero.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>JEE Main &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$L = 10\\text{ m},\\ g = 10\\text{ m s}^{-2}$</div>
+<div class="flux-sol-given-item">$\\rho = 8.9 \\times 10^3\\text{ kg m}^{-3},\\ Y = 1.1 \\times 10^{11}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Self-weight elongation: $\\Delta L = \\rho g L^2 / (2Y)$; &nbsp; Local stress $\\sigma(x) = \\rho g x$ ($x$ from bottom).</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta L &= \\frac{\\rho g L^2}{2Y} = \\frac{(8.9 \\times 10^3)(10)(10)^2}{2(1.1 \\times 10^{11})} \\\\[6pt]
+         &= \\frac{8.9 \\times 10^6}{2.2 \\times 10^{11}} = 4.05 \\times 10^{-5}\\text{ m} = 0.0405\\text{ mm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\Delta L = 0.0405\\text{ mm}$ &nbsp;|&nbsp; Stress is <strong>maximum at the top support</strong> ($\\rho g L$) and <strong>zero at the free lower end</strong>.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
   {
     id: 'xi-8-cbq-10',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'competitive',
-    title: 'CBQ 10: Thermal Stress in a Rigidly Clamped Brass Rod Heated by 50°C',
-    sourceBadge: 'JEE / CBSE Integrated Thermo–Solids',
-    pyqTag: 'CBQ • Clamped Thermal Stress',
-    content: `
-A brass rod of length **$2.0\\text{ m}$** and cross-section **$1.0\\text{ cm}^2$** is clamped tightly between two rigid steel pillars at **$20^\\circ\\text{C}$** and then heated uniformly to **$70^\\circ\\text{C}$**. Given $Y_{\\text{brass}} = 1.0 \\times 10^{11}\\text{ Pa}$ and linear thermal coefficient $\\alpha = 2.0 \\times 10^{-5}\\text{ K}^{-1}$, find **(1) Thermal Stress** and **(2) Compressive Force on each pillar**.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Thermal Stress ($\\sigma_{\\text{th}} = Y\\alpha\\Delta T$, with $\\Delta T = 70 - 20 = 50\\text{ K}$):</strong>
-        $$\\sigma_{\\text{th}} = (1.0 \\times 10^{11})(2.0 \\times 10^{-5})(50) = \\mathbf{1.0 \\times 10^8\\text{ Pa}}$$
-      </li>
-      <li><strong>Thrust Force on Each Pillar ($A = 1.0\\text{ cm}^2 = 10^{-4}\\text{ m}^2$):</strong>
-        $$F = \\sigma_{\\text{th}}\\,A = (1.0 \\times 10^8)(10^{-4}) = \\mathbf{10{,}000\\text{ N} \\; (10\\text{ kN})}$$
-      </li>
-    </ol>
-  </div>
+    cbqGroup: 'conceptual',
+    title: 'CBQ 10: Two-Material Stress–Strain Diagnostic (X vs. Y)',
+    sourceBadge: 'CBSE Graph-Based CBQ',
+    pyqTag: 'Stress–Strain Graph • Energy Density',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Analyze the stress–strain curves for materials <strong>X</strong> and <strong>Y</strong> drawn to identical scales. Identify: <strong>(i)</strong> higher $Y$, <strong>(ii)</strong> stronger material, <strong>(iii)</strong> more ductile material, and <strong>(iv)</strong> higher elastic energy density at identical elastic stress.</p>
+<figure class="c11-tikz-card" id="fig-cbq-10-xy">
+<svg class="c11-tikz-svg" viewBox="0 0 480 214" width="100%" role="img" aria-label="Stress-strain diagnostic comparing Material X (steep slope, high ultimate strength, snaps near peak) versus Material Y (gentler slope, wide plastic region before fracture)">
+<defs>
+<marker id="tk-c8-cbq10" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
+</marker>
+</defs>
+<line x1="64" y1="176" x2="416" y2="176" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-cbq10)"/>
+<line x1="70" y1="182" x2="70" y2="20" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-cbq10)"/>
+<text x="424" y="180" text-anchor="start" font-size="10.2" font-weight="700" class="tk-ink">Strain (ε)</text>
+<text x="70" y="14" text-anchor="middle" font-size="10.2" font-weight="700" class="tk-ink">Stress (σ)</text>
+<text x="61" y="189" text-anchor="end" font-size="9.5" font-weight="700" class="tk-ink">O</text>
+<!-- Material X: steep, high σ_u, breaks near D -->
+<path d="M 70 176 L 122 44 Q 134 32 152 36" fill="none" class="tk-vel" stroke-width="2.5"/>
+<circle cx="152" cy="36" r="3.6" class="tk-vel-f"/>
+<text x="160" y="39" text-anchor="start" font-size="10" font-weight="700" class="tk-vel-f">X (high σᵤ, brittle)</text>
+<!-- Material Y: gentler slope, wide plastic zone -->
+<path d="M 70 176 L 176 112 C 218 92 276 80 326 86 C 350 89 366 102 380 116" fill="none" class="tk-force" stroke-width="2.5"/>
+<circle cx="380" cy="116" r="3.6" class="tk-force-f"/>
+<text x="330" y="74" text-anchor="middle" font-size="10" font-weight="700" class="tk-force-f">Y (wide plastic zone)</text>
+<text x="242" y="203" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">Both curves drawn to identical stress and strain axes</text>
+</svg>
+</figure>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Graph CBQ &bull; Complete Diagnostic</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>
+<p><strong>(i) Higher $Y$:</strong> <strong>X</strong> (steeper linear slope).</p>
+<p><strong>(ii) Stronger:</strong> <strong>X</strong> (higher ultimate tensile stress $\\sigma_u$).</p>
+<p><strong>(iii) More ductile:</strong> <strong>Y</strong> (wide plastic deformation region between yield and fracture).</p>
+<p><strong>(iv) Higher elastic energy density at equal elastic stress $\\sigma$:</strong> <strong>Y</strong> — since $u = \\sigma^2/(2Y) \\propto 1/Y$, the softer material stores more energy per unit volume.</p>
+</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
+  },
+  {
+    id: 'xi-8-cbq-11',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'competitive',
+    cbqGroup: 'ar-case',
+    title: 'CBQ 11: Assertion–Reason — Elastic Fatigue in Bridges',
+    sourceBadge: 'CBSE Assertion–Reason',
+    pyqTag: 'Elastic Fatigue • Board Classic',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p><strong>Assertion (A):</strong> Bridges are declared unsafe after long use due to elastic fatigue.</p>
+<p><strong>Reason (R):</strong> Repeated alternating loading cycles gradually degrade internal restoring forces, causing temporary loss of elastic strength.</p>
+<p>Choose the correct option: <strong>(a)</strong> Both A and R true, R explains A; <strong>(b)</strong> Both true, R does not explain A; <strong>(c)</strong> A true, R false; <strong>(d)</strong> A false, R true.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE A–R &bull; Explanation &amp; Answer</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept:</div>
+<div><strong>Elastic fatigue</strong> is the loss of elastic strength suffered by a material subjected to repeated cyclic stresses—even when each cycle stays below the static yield point.</div>
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Option (a):</strong> Both A and R are true, and R is the correct explanation of A.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+  {
+    id: 'xi-8-cbq-12',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'competitive',
+    cbqGroup: 'ar-case',
+    title: 'CBQ 12: Case-Study — Bridge I-Girder & Crane Cable Design',
+    sourceBadge: 'CBSE Case Study (4 Marks)',
+    pyqTag: 'Beam Sag • I-Beam • Crane Safety',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Civil engineers use $\\delta = Wl^3/(4bd^3Y)$ for midspan sag of a loaded rectangular beam and $A = \\pi r^2 \\ge Mg/\\sigma_y$ to size steel crane cables safely.</p>
+<p>Answer: <strong>(i)</strong> By what factor does midspan sag decrease if girder depth $d$ is increased by $50\\%$? <strong>(ii)</strong> Why is steel removed near the central neutral axis in an I-beam? <strong>(iii)</strong> If the lifted crane load doubles, by what factor must the minimum cable radius scale?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Case Study &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\text{(i) } \\frac{\\delta}{\\delta'} &= \\left(\\frac{d'}{d}\\right)^3 = (1.5)^3 = 3.375 \\\\[6pt]
+\\text{(iii) } r_{\\min} &\\propto \\sqrt{M} \\implies \\frac{r'}{r} = \\sqrt{2} \\approx 1.414
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>
+<p><strong>(i)</strong> Sag decreases by a factor of <strong>$3.375$</strong> ($1.5^3$).</p>
+<p><strong>(ii)</strong> Bending stress nearly vanishes along the central neutral axis and peaks at the top (compression) and bottom (tension) flanges—removing core steel saves weight &amp; cost while preserving high depth $d$ and buckling resistance.</p>
+<p><strong>(iii)</strong> Minimum cable radius scales by <strong>$\\sqrt{2} \\approx 1.414$</strong>.</p>
+</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 ];

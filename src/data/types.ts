@@ -33,6 +33,7 @@ export interface PhysicsEntry {
   pyqTag?: string;
   blockType?: NoteBlockType;
   blockLabel?: string;
+  cbqGroup?: 'conceptual' | 'numerical' | 'ar-case';
   content: string;
   updatedAt?: string;
 }

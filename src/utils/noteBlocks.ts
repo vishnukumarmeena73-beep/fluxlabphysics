@@ -348,6 +348,33 @@ function extractBlockElement(el: HTMLElement): string {
     return `• ${lTxt} ${mTxt}\n`;
   }
 
+  if (el.classList.contains('flux-sol-given')) {
+    const title = el.querySelector('.flux-sol-kicker')?.textContent?.trim() || 'Given:';
+    const items = Array.from(el.querySelectorAll('.flux-sol-given-item')).map((row) =>
+      `• ${extractInlineNodeText(row).replace(/\s+/g, ' ').trim()}`,
+    );
+    return `${title}\n${items.join('\n')}\n`;
+  }
+
+  if (el.classList.contains('flux-sol-formula') || el.classList.contains('flux-sol-answer') || el.classList.contains('flux-sol-insight')) {
+    const kicker = el.querySelector('.flux-sol-kicker')?.textContent?.trim() || '';
+    const clone = el.cloneNode(true) as HTMLElement;
+    clone.querySelector('.flux-sol-kicker')?.remove();
+    const bodyTxt = extractInlineNodeText(clone).replace(/\s+/g, ' ').trim();
+    return `${kicker ? `${kicker} ` : ''}${bodyTxt}\n`;
+  }
+
+  if (el.classList.contains('flux-sol-drawer')) {
+    const body = el.querySelector('.flux-sol-body');
+    if (body instanceof HTMLElement) {
+      return `\nSolution:\n${Array.from(body.children)
+        .filter((c): c is HTMLElement => c instanceof HTMLElement)
+        .map(extractBlockElement)
+        .filter(Boolean)
+        .join('\n')}\n`;
+    }
+  }
+
   // Recurse into generic structural containers
   if (
     ['div', 'section', 'details'].includes(tag) &&
