@@ -216,12 +216,12 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
     sourceBadge: 'NCERT §8.1',
     pyqTag: 'Rigid vs. Deformable Solids • Spring–Ball Model',
     content: `<div id="intro-elasticity" class="scroll-mt-32 c11-notes-lines">
-<p>In mechanics, a <strong>rigid body</strong> is an idealized abstraction in which the distance between any two constituent particles stays strictly constant under any applied force. <strong>Real solids are not perfectly rigid</strong>: when compressed, stretched, or bent by external forces, they undergo measurable changes in length, volume, or shape.</p>
-
-<p><strong>Deforming Force:</strong> An external force applied to a solid body that alters its size, shape, or both.</p>
-<p><strong>Internal Restoring Force:</strong> When a solid is deformed, internal interatomic forces develop inside it that oppose the change and tend to restore the original configuration. In static equilibrium, the magnitude of the internal restoring force equals the applied deforming force ($F_{\\text{restoring}} = F_{\\text{applied}}$).</p>
-<p><strong>Elasticity:</strong> The property of a body by virtue of which it tends to regain its original size and shape once the deforming force is removed. Solids showing strong recovery—such as <em>steel</em>, <em>phosphor bronze</em>, and <em>quartz fibre</em>—are termed elastic bodies (quartz fibre is close to a perfectly elastic solid).</p>
-<p><strong>Plasticity:</strong> The property of a body by virtue of which it shows no tendency to recover its original configuration and retains permanent deformation after the deforming force is removed—for example, <em>putty</em>, <em>wet mud</em>, and <em>wax</em>.</p>
+<p><strong>Rigid Body:</strong> An ideal abstraction whose inter-particle distances remain fixed under any applied force.</p>
+<p><strong>Real Solids:</strong> Deform measurably in length, volume, or shape when stretched, compressed, or bent.</p>
+<p><strong>Deforming Force:</strong> An external force that alters a solid's size, shape, or both.</p>
+<p><strong>Internal Restoring Force:</strong> Interatomic force opposing deformation; in equilibrium, $F_{\\text{restoring}} = F_{\\text{applied}}$.</p>
+<p><strong>Elasticity:</strong> Tendency to regain original size and shape once the load is removed (e.g., <em>steel</em>, <em>phosphor bronze</em>, <em>quartz fibre</em>).</p>
+<p><strong>Plasticity:</strong> Tendency to retain permanent deformation after unloading (e.g., <em>putty</em>, <em>wet mud</em>, <em>wax</em>).</p>
 
 <h3>Microscopic Origin: The Spring–Ball Model of a Solid</h3>
 <p>In NCERT's <strong>spring–ball model</strong>, atoms inside a solid are modelled as spheres connected to nearest neighbours by tiny elastic springs:</p>
@@ -337,7 +337,7 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
     sourceBadge: 'NCERT §8.2',
     pyqTag: 'NCERT Fig. 8.1(b) • Longitudinal, Shearing & Hydraulic Modes',
     content: `<div id="stress-strain" class="scroll-mt-32 c11-notes-lines">
-<p>When a body is subjected to a deforming force, an internal restoring force develops across every cross-section to oppose deformation. <strong>Stress</strong> is defined as the internal restoring force developed per unit cross-sectional area of the deformed body. At mechanical equilibrium, the magnitude of the internal restoring force equals the applied deforming force $F$:</p>
+<p><strong>Stress</strong> is the internal restoring force per unit cross-sectional area developed inside a deformed body (in equilibrium, it equals applied force $F$ per unit area $A$):</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
@@ -358,14 +358,14 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 
 <div class="c11-law-box">
 <div class="c11-callout-kicker">Conceptual Insight &bull; Stress vs. Fluid Pressure</div>
-<p>Although stress has the exact same SI unit ($\\text{Pa}$) and dimensional formula ($[M L^{-1} T^{-2}]$) as pressure, they are physically distinct: <strong>fluid pressure</strong> is an isotropic scalar acting equally in all directions, whereas <strong>stress</strong> is a directional (tensor) internal response that depends on both the force direction and the orientation of the cross-sectional plane.</p>
+<p>Same SI unit ($\\text{Pa}$) and dimensions ($[M L^{-1} T^{-2}]$) as pressure, yet distinct: <strong>fluid pressure</strong> is isotropic, whereas <strong>stress</strong> is directional (tensor) and depends on plane orientation.</p>
 </div>
 
 <div class="c11-notes-lines">
-<p><strong>Strain ($\\varepsilon$):</strong> Strain measures the fractional deformation produced by stress. It is defined as the ratio of change in configuration to the original configuration. Because it is a ratio of two identical physical quantities, strain is completely <strong>unitless and dimensionless</strong> ($[M^0 L^0 T^0]$).</p>
+<p><strong>Strain ($\\varepsilon$):</strong> Fractional change in configuration (change in dimension divided by original dimension)—completely <strong>unitless and dimensionless</strong> ($[M^0 L^0 T^0]$).</p>
 
 <h3>8.2.1 Longitudinal Stress &amp; Longitudinal Strain</h3>
-<p>When a cylinder of original length $L$ and cross-sectional area $A$ is acted upon by two equal and opposite forces $F$ directed perpendicular (normal) to its ends, the body experiences a length change $\\Delta L$. If the body stretches ($+\\Delta L$), the restoring stress is called <strong>tensile stress</strong>; if it shortens ($-\\Delta L$), it is called <strong>compressive stress</strong>. Both are collectively termed longitudinal stress, paired with longitudinal strain $\\Delta L/L$:</p>
+<p>Normal forces $F$ acting perpendicular to the ends (area $A$) of a rod of length $L$ produce <strong>tensile stress</strong> ($+\\Delta L$) when stretched or <strong>compressive stress</strong> ($-\\Delta L$) when shortened:</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
@@ -387,7 +387,7 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 
 <div class="c11-notes-lines">
 <h3>8.2.2 Tangential (Shearing) Stress &amp; Shearing Strain</h3>
-<p>When two equal and opposite tangential forces $F_{\\parallel}$ act parallel to opposite faces (area $A$) of a block or cylinder of height $L$, opposite faces slide relative to each other by a small lateral displacement $\\Delta x$ without changing the body's volume. This tilts vertical edges through a small shear angle $\\theta$ (measured in radians), so $\\tan\\theta = \\Delta x/L \\approx \\theta$:</p>
+<p>Equal and opposite tangential forces $F_{\\parallel}$ on opposite faces (area $A$, separation $L$) shift the top face laterally by $\\Delta x$ at constant volume, tilting vertical edges by small angle $\\theta$ (radians):</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
@@ -409,7 +409,7 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 
 <div class="c11-notes-lines">
 <h3>8.2.3 Hydraulic (Volumetric) Stress &amp; Volume Strain</h3>
-<p>When a solid body of volume $V$ is immersed completely in a fluid subjected to uniform inward excess pressure $\\Delta P$ from every direction, the fluid compresses the solid isotropically from $V$ to $V - |\\Delta V|$ with <strong>no change in geometrical shape</strong>. The internal restoring force per unit area equals the excess fluid pressure $\\Delta P$, and the corresponding fractional volume change is $\\Delta V/V$:</p>
+<p>Uniform inward excess fluid pressure $\\Delta P$ compresses a solid of volume $V$ isotropically to $V - |\\Delta V|$ with <strong>no change in shape</strong>:</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
@@ -585,7 +585,7 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 
 <div class="c11-law-box">
 <div class="c11-callout-kicker">Important NCERT Caveat &bull; Empirical, Not Universal</div>
-<p>Hooke's law is an <strong>empirical law</strong> that describes most engineering solids accurately over small strains—it is <strong>not a universal law of nature</strong>. Certain materials, most notably vulcanised rubber and biological tissues such as the human aorta (<strong>elastomers</strong>), can stretch reversibly to large strains without displaying any linear stress–strain region.</p>
+<p>Hooke's law is an <strong>empirical law</strong>, not a universal law of nature—rubber and biological tissues (<strong>elastomers</strong>) recover reversibly over large strains with no linear region.</p>
 </div>
 
 <div class="c11-trap-box">
@@ -605,7 +605,7 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
     sourceBadge: 'NCERT §8.4',
     pyqTag: 'NCERT Figs. 8.2 & 8.3 • Ductile, Brittle & Elastomers',
     content: `<div id="stress-strain-curve" class="scroll-mt-32 c11-notes-lines">
-<p>The relationship between tensile stress and longitudinal strain for a given material is determined experimentally by stretching a uniform test wire or rod of standard dimensions under a gradually increasing load. Plotting the recorded stress $\\sigma$ against the corresponding strain $\\varepsilon$ produces the characteristic <strong>stress–strain curve</strong> shown below.</p>
+<p>Gradually loading a uniform test wire and plotting tensile stress $\\sigma$ against longitudinal strain $\\varepsilon$ produces the characteristic <strong>stress–strain curve</strong>:</p>
 </div>
 
 <figure class="c11-tikz-card" id="fig-8-2-stress-strain-curve">
@@ -676,13 +676,11 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 </figure>
 
 <div class="c11-notes-lines">
-<p><strong>Region $O \\to A$ (Proportional Limit):</strong> The curve is strictly linear, meaning Hooke's law is obeyed exactly and the constant slope equals Young's modulus ($Y$). If the load is removed anywhere along $OA$, the specimen retraces $A \\to O$ and regains its original length completely.</p>
-
-<p><strong>Region $A \\to B$ (Elastic Limit / Yield Point):</strong> Beyond $A$, stress and strain cease to be strictly proportional, yet the body still behaves elastically and recovers its original dimensions when unloaded. Point $B$ is the <strong>elastic limit</strong> (or <strong>yield point</strong>), and the stress corresponding to it is called the <strong>yield strength ($\\sigma_y$)</strong> of the material.</p>
-
-<p><strong>Region $B \\to D$ (Plastic Deformation &amp; Permanent Set):</strong> Once stress exceeds $\\sigma_y$, strain increases rapidly even for very small increments of stress. If the load is removed from a point $C$ in this plastic region, the body does not return to $O$; instead, it unloads along the dashed path $CO'$ parallel to $OA$, leaving a non-zero residual strain $OO'$ known as the <strong>permanent set</strong> (typically less than $1\\%$). Point $D$ represents the <strong>ultimate tensile strength ($\\sigma_u$)</strong>—the maximum nominal stress the material can withstand before failure begins.</p>
-
-<p><strong>Region $D \\to E$ (Necking &amp; Fracture):</strong> Beyond $D$, localized thinning (<em>necking</em>) reduces the effective cross-section of the wire, so the specimen continues to elongate rapidly under falling nominal stress until it finally snaps at the <strong>fracture point $E$</strong>.</p>
+<p><strong>$O \\to A$ (Proportional Limit):</strong> Linear; Hooke's law holds strictly with slope $Y$, and unloading retraces $A \\to O$.</p>
+<p><strong>$A \\to B$ (Elastic Limit / Yield Point):</strong> Non-linear yet still fully elastic; stress at $B$ is the <strong>yield strength ($\\sigma_y$)</strong>.</p>
+<p><strong>$B \\to C$ (Plastic Flow &amp; Permanent Set):</strong> Unloading from $C$ follows $CO' \\parallel OA$, leaving residual strain $OO' < 1\\%$ (<strong>permanent set</strong>).</p>
+<p><strong>$D$ (Ultimate Tensile Strength, $\\sigma_u$):</strong> Maximum nominal stress the specimen sustains before localized thinning begins.</p>
+<p><strong>$D \\to E$ (Necking &amp; Fracture):</strong> Localized necking drives rapid elongation under falling nominal stress until fracture at $E$.</p>
 </div>
 
 <div class="overflow-x-auto my-3">
@@ -895,7 +893,7 @@ $$Y = \\frac{MgL}{\\pi r^2 \\Delta L}$$
 <div class="c11-law-box">
 <div class="c11-callout-kicker">Key Physical Insights</div>
 <p><strong>Solids Only:</strong> A non-zero shear modulus exists strictly for solids. Ideal static liquids and gases cannot sustain a static tangential shear stress without flowing continuously, so $G = 0$ for fluids at rest.</p>
-<p><strong>Comparison with $Y$:</strong> For most isotropic metals, shearing a lattice plane is easier than stretching atomic bonds straight apart, so $G$ is significantly smaller than $Y$—empirically $G \\approx Y/3$ (for example, mild steel has $G \\approx 8.4 \\times 10^{10}\\text{ Pa}$ compared to $Y \\approx 2.0 \\times 10^{11}\\text{ Pa}$).</p>
+<p><strong>Comparison with $Y$:</strong> Shearing planes is easier than stretching bonds, so empirically $G \\approx Y/3$ (steel: $G \\approx 8.4 \\times 10^{10}\\text{ Pa}$ vs. $Y \\approx 2.0 \\times 10^{11}\\text{ Pa}$).</p>
 </div>`,
   },
 
