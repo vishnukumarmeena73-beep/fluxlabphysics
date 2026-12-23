@@ -1046,7 +1046,7 @@ Frequency of input AC voltage, $f_{\\text{in}} = 50\\text{ Hz}$ (so input time p
 - Consequently, two identical positive pulses are produced in each input period $T_{\\text{in}}$, so the output waveform repeats every **half period**:
   $$T_{\\text{out (FW)}} = \\frac{T_{\\text{in}}}{2} = 10\\text{ ms}$$
 - Hence, the fundamental output ripple frequency of a full-wave rectifier is **twice the input frequency**:
-  $$f_{\\text{out (FW)}} = \frac{1}{T_{\\text{out (FW)}}} = 2 f_{\\text{in}} = 2 \\times 50\\text{ Hz} = 100\\text{ Hz}$$
+  $$f_{\\text{out (FW)}} = \\frac{1}{T_{\\text{out (FW)}}} = 2 f_{\\text{in}} = 2 \\times 50\\text{ Hz} = 100\\text{ Hz}$$
 [/DERIVATION]
 
 [RESULT]

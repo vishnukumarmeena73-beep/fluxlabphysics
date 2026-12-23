@@ -468,7 +468,7 @@ Although $^{209}_{83}\\text{Bi}$ has a larger *total* binding energy ($1640.26\\
 [/DERIVATION]
 
 [RESULT]
-$$^{56}_{26}\\text{Fe}: \\Delta M = 0.5285\\text{ u}, \\; E_b = 492.26\\text{ MeV}, \\; E_{bn} = 8.79\\text{ MeV}; \\qquad ^{209}_{83}\\text{Bi}: \\Delta M = 1.7609\\text{ u}, \\; E_b = 1640.26\\text{ MeV}, \\; E_{bn} = 7.85\\text{ MeV}$$
+$$^{56}_{26}\\text{Fe}: \\Delta M = 0.5285\\text{ u}, \\; E_b = 492.26\\text{ MeV}, \\; E_{bn} = 8.79\\text{ MeV}; \\qquad {}^{209}_{83}\\text{Bi}: \\Delta M = 1.7609\\text{ u}, \\; E_b = 1640.26\\text{ MeV}, \\; E_{bn} = 7.85\\text{ MeV}$$
 [/RESULT]
 
 [TIP]

@@ -488,8 +488,8 @@ $$Q = \\left[(M_A + M_B) - (M_C + M_D)\\right] c^2 = K_{\\text{products}} - K_{\
 
 **2. Nuclear Fission of $^{235}_{92}\\text{U}$ (Hahn & Strassmann, 1939):**
 When a heavy $^{235}_{92}\\text{U}$ nucleus captures a slow **thermal neutron** (kinetic energy $\\approx 0.025\\text{ eV}$ at $300\\text{ K}$), it forms a highly excited unstable compound nucleus $^{236}_{92}\\text{U}^*$, which immediately splits into two intermediate-mass fragments plus $2$ or $3$ fast secondary neutrons (average $2.5$ neutrons per fission):
-$$^{235}_{92}\\text{U} + ^{1}_{0}n \\longrightarrow ^{236}_{92}\\text{U}^* \\longrightarrow ^{144}_{56}\\text{Ba} + ^{89}_{36}\\text{Kr} + 3\\,^{1}_{0}n + Q$$
-*(Another common branch produces $^{140}_{54}\\text{Xe} + ^{94}_{38}\\text{Sr} + 2\\,^{1}_{0}n$).*
+$$^{235}_{92}\\text{U} + ^{1}_{0}n \\longrightarrow ^{236}_{92}\\text{U}^* \\longrightarrow ^{144}_{56}\\text{Ba} + ^{89}_{36}\\text{Kr} + 3\\,{}^{1}_{0}n + Q$$
+*(Another common branch produces $^{140}_{54}\\text{Xe} + ^{94}_{38}\\text{Sr} + 2\\,{}^{1}_{0}n$).*
 - **Energy Released ($Q$-value):**
   - Initial mass: $M(^{235}\\text{U}) + m_n = 235.0439\\text{ u} + 1.0087\\text{ u} = 236.0526\\text{ u}$
   - Final mass of fragments + neutrons $\\approx 235.8376\\text{ u}$
@@ -517,12 +517,12 @@ e^+ + e^- &\\longrightarrow \\gamma + \\gamma + 1.02\\text{ MeV} \\qquad (\\time
 ^{3}_{2}\\text{He} + ^{3}_{2}\\text{He} &\\longrightarrow ^{4}_{2}\\text{He} + ^{1}_{1}\\text{H} + ^{1}_{1}\\text{H} + 12.86\\text{ MeV}
 \\end{aligned}$$
 **Net Overall Reaction of the $p\text{–}p$ Cycle:**
-$$4\\,^{1}_{1}\\text{H} + 2e^- \\longrightarrow ^{4}_{2}\\text{He} + 2\\nu + 6\\gamma + 26.7\\text{ MeV} \\quad (\\approx 6.67\\text{ MeV per nucleon})$$
+$$4\\,{}^{1}_{1}\\text{H} + 2e^- \\longrightarrow ^{4}_{2}\\text{He} + 2\\nu + 6\\gamma + 26.7\\text{ MeV} \\quad (\\approx 6.67\\text{ MeV per nucleon})$$
 [/DERIVATION]
 
 [RESULT]
 - **Fission of $^{235}_{92}\\text{U}$:** $Q \\approx 200\\text{ MeV}$ per nucleus ($\approx 0.85\\text{ MeV/nucleon}$)
-- **Solar $p\text{–}p$ Fusion:** $4\\,^{1}_{1}\\text{H} + 2e^- \\to ^{4}_{2}\\text{He} + 2\\nu + 6\\gamma + 26.7\\text{ MeV}$ ($\approx 6.67\\text{ MeV/nucleon}$)
+- **Solar $p\text{–}p$ Fusion:** $4\\,{}^{1}_{1}\\text{H} + 2e^- \\to ^{4}_{2}\\text{He} + 2\\nu + 6\\gamma + 26.7\\text{ MeV}$ ($\approx 6.67\\text{ MeV/nucleon}$)
 [/RESULT]
 
 [TIP]

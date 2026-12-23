@@ -811,7 +811,7 @@ $$\\sin i_c = \\frac{n_2}{n_1} = \\frac{1}{n_{12}}$$
 [DERIVATION]
 **1. Real vs. Apparent Depth ($h_2 = \\frac{h_1}{n}$):**
 Consider a point object $O$ at the bottom of a tank of water (refractive index $n_1 = n$) at real depth $AO = h_1$ below the air surface ($n_2 = 1$). A ray from $O$ incident at small angle $i$ refracts into air at angle $r > i$, appearing to diverge from virtual image $I$ at apparent depth $AI = h_2$.
-By Snell’s law for paraxial rays ($\sin i \approx \tan i = \frac{AB}{h_1}$ and $\sin r \approx \tan r = \frac{AB}{h_2}$):
+By Snell’s law for paraxial rays ($\\sin i \\approx \\tan i = \\frac{AB}{h_1}$ and $\\sin r \\approx \\tan r = \\frac{AB}{h_2}$):
 $$n \\sin i = 1 \\cdot \\sin r \\implies n\\left(\\frac{AB}{h_1}\\right) = \\frac{AB}{h_2} \\implies h_2 = \\frac{h_1}{n}$$
 $$\\text{Normal Shift } \\Delta h = h_1 - h_2 = h_1\\left(1 - \\frac{1}{n}\\right)$$
 

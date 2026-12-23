@@ -695,7 +695,7 @@ At balance ($I_g = 0$), nodes $B$ and $D$ are at the **same electric potential (
     title: 'NCERT Example 3.3 & 3.4 — Temperature Dependence of Resistance (Nichrome Heating Element & Platinum Thermometer)',
     sourceBadge: '',
     content: `[STATEMENT]
-**Part A (Example 3.3):** An electric toaster uses nichrome for its heating element. When a negligibly small current passes through it, its resistance at room temperature ($27.0^\\circ\\text{C}$) is found to be $75.3\\,\\Omega$. When the toaster is connected to a $230\\text{ V}$ supply, the current settles, after a few seconds, to a steady value of $2.68\\text{ A}$. What is the steady temperature of the nichrome element? ($\\alpha_{\\text{nichrome}} = 1.70 \\times 10^{-4}\\,^\\circ\\text{C}^{-1}$.)
+**Part A (Example 3.3):** An electric toaster uses nichrome for its heating element. When a negligibly small current passes through it, its resistance at room temperature ($27.0^\\circ\\text{C}$) is found to be $75.3\\,\\Omega$. When the toaster is connected to a $230\\text{ V}$ supply, the current settles, after a few seconds, to a steady value of $2.68\\text{ A}$. What is the steady temperature of the nichrome element? ($\\alpha_{\\text{nichrome}} = 1.70 \\times 10^{-4}\\,{}^\\circ\\text{C}^{-1}$.)
 
 **Part B (Example 3.4):** The resistance of the platinum wire of a platinum resistance thermometer at the ice point is $5\\,\\Omega$ and at steam point is $5.23\\,\\Omega$. When the thermometer is inserted in a hot bath, the resistance of the platinum wire is $5.795\\,\\Omega$. Calculate the temperature of the bath.
 [/STATEMENT]
@@ -721,7 +721,7 @@ At balance ($I_g = 0$), nodes $B$ and $D$ are at the **same electric potential (
 1. **Given Resistances:**
    - At ice point ($0^\\circ\\text{C}$): $R_0 = 5.00\\,\\Omega$
    - At steam point ($100^\\circ\\text{C}$): $R_{100} = 5.23\\,\\Omega$
-   - At unknown bath temperature ($t\\,^\\circ\\text{C}$): $R_t = 5.795\\,\\Omega$
+   - At unknown bath temperature ($t\\,{}^\\circ\\text{C}$): $R_t = 5.795\\,\\Omega$
 
 2. **Ratio Formula (Eliminating $R_0 \\alpha$):**
    Since $R_{100} - R_0 = R_0 \\alpha (100)$ and $R_t - R_0 = R_0 \\alpha (t)$:
@@ -943,7 +943,7 @@ $$I_{\\max} = 30\\text{ A}$$
     title: 'NCERT Exercise 3.3 — Temperature of a Heating Element from Resistance Change ($100\\,\\Omega$ to $117\\,\\Omega$)',
     sourceBadge: '',
     content: `[STATEMENT]
-At room temperature ($27.0^\\circ\\text{C}$) the resistance of a heating element is $100\\,\\Omega$. What is the temperature of the element if the resistance is found to be $117\\,\\Omega$, given that the temperature coefficient of the material of the resistor is $1.70 \\times 10^{-4}\\,^\\circ\\text{C}^{-1}$?
+At room temperature ($27.0^\\circ\\text{C}$) the resistance of a heating element is $100\\,\\Omega$. What is the temperature of the element if the resistance is found to be $117\\,\\Omega$, given that the temperature coefficient of the material of the resistor is $1.70 \\times 10^{-4}\\,{}^\\circ\\text{C}^{-1}$?
 [/STATEMENT]
 
 [DERIVATION]
@@ -951,7 +951,7 @@ At room temperature ($27.0^\\circ\\text{C}$) the resistance of a heating element
    - Initial temperature: $T_0 = 27.0^\\circ\\text{C}$
    - Resistance at $T_0$: $R_0 = 100\\,\\Omega$
    - Resistance at elevated temperature $T$: $R_T = 117\\,\\Omega$
-   - Temperature coefficient of resistance: $\\alpha = 1.70 \\times 10^{-4}\\,^\\circ\\text{C}^{-1}$
+   - Temperature coefficient of resistance: $\\alpha = 1.70 \\times 10^{-4}\\,{}^\\circ\\text{C}^{-1}$
 
 2. **Applying $R_T = R_0[1 + \\alpha(T - T_0)]$:**
    $$\\begin{aligned}
@@ -1192,7 +1192,7 @@ Consider **any** two conductors carrying charges $+Q$ and $-Q$ at potential diff
 1. **By Gauss's Law** over a closed surface $S$ enclosing the positive conductor:
    $$\\oint_S \\vec{E} \\cdot d\\vec{S} = \\frac{Q}{\\varepsilon} = \\frac{CV}{\\varepsilon}$$
 
-2. **By Microscopic Ohm's Law ($\vec{J} = \\sigma\vec{E} = \frac{1}{\rho}\vec{E}$):**
+2. **By Microscopic Ohm's Law ($\\vec{J} = \\sigma\\vec{E} = \\frac{1}{\\rho}\\vec{E}$):**
    Total steady current $I$ leaving the positive conductor through the same surface $S$ is:
    $$I = \\oint_S \\vec{J} \\cdot d\\vec{S} = \\frac{1}{\\rho} \\oint_S \\vec{E} \\cdot d\\vec{S}$$
 

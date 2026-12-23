@@ -187,7 +187,7 @@ export const CLASS11_CH8_MCQS: ChapterMcqItem[] = [
       A: 'It generally decreases because increased thermal vibrations weaken interatomic restoring forces',
       B: 'It increases linearly with absolute temperature $T$',
       C: 'It remains strictly constant at all temperatures below the melting point',
-      D: 'It drops instantaneously to zero at $100\\,^\\circ\\text{C}$',
+      D: 'It drops instantaneously to zero at $100^\\circ\\text{C}$',
     },
     correctAnswer: 'A',
     explanation:

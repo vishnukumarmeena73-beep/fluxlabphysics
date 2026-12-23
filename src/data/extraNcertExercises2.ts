@@ -444,11 +444,11 @@ Thus, **the speed of propagation in vacuum ($c = 3 \\times 10^8\\text{ m s}^{-1}
 **2. Comparison of Their Frequencies ($\\nu = c / \\lambda$) and Photon Energies ($E = h\\nu$):**
 Because $c = \\nu \\lambda$ is constant in vacuum, their frequencies and photon energies differ by many orders of magnitude:
 - **X-rays ($\\lambda_1 = 10^{-10}\\text{ m}$):**
-  $$\\nu_1 = \\frac{3 \\times 10^8}{10^{-10}} = 3.0 \\times 10^{18}\\text{ Hz} \\qquad (\\text{highest frequency & photon energy } E_1 \\approx 12.4\\text{ keV})$$
+  $$\\nu_1 = \\frac{3 \\times 10^8}{10^{-10}} = 3.0 \\times 10^{18}\\text{ Hz} \\qquad (\\text{highest frequency \\& photon energy } E_1 \\approx 12.4\\text{ keV})$$
 - **Visible Red Light ($\\lambda_2 = 6.8 \\times 10^{-7}\\text{ m}$):**
   $$\\nu_2 = \\frac{3 \\times 10^8}{6.8 \\times 10^{-7}} \\approx 4.41 \\times 10^{14}\\text{ Hz} \\qquad (E_2 \\approx 1.82\\text{ eV})$$
 - **Radio Waves ($\\lambda_3 = 500\\text{ m}$):**
-  $$\\nu_3 = \\frac{3 \\times 10^8}{500} = 6.0 \\times 10^5\\text{ Hz} = 600\\text{ kHz} \\qquad (\\text{lowest frequency & photon energy})$$
+  $$\\nu_3 = \\frac{3 \\times 10^8}{500} = 6.0 \\times 10^5\\text{ Hz} = 600\\text{ kHz} \\qquad (\\text{lowest frequency \\& photon energy})$$
 
 **3. Contrast Between Vacuum and a Material Medium (e.g., Glass or Water):**
 In vacuum, $c$ is independent of wavelength (non-dispersive). However, inside a material medium of refractive index $n(\\lambda)$, different wavelengths travel at **different speeds** $v(\\lambda) = \\frac{c}{n(\\lambda)}$, causing optical dispersion.

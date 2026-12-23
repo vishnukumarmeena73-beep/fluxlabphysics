@@ -2304,7 +2304,7 @@ export const CLASS11_FORMULA_SHEETS: Record<number, ChapterFormulaSheet> = {
       {
         quantity: 'Temperature Scale Conversion',
         formula: '$\\dfrac{t_C}{100} = \\dfrac{t_F - 32}{180} = \\dfrac{T - 273.15}{100}$',
-        siUnit: '$\\text{K}$ ($^\\circ\\text{C},\\,^\\circ\\text{F}$)',
+        siUnit: '$\\text{K}$ ($^\\circ\\text{C},\\,{}^\\circ\\text{F}$)',
         dimensions: '$[K^1]$',
       },
       {

@@ -224,7 +224,7 @@ $$W = F \\times s \\qquad \\Big| \\qquad 1\\text{ J} = 1\\text{ N m} \\qquad \\B
 [/DERIVATION]
 
 [RESULT]
-$$W = \\Delta E \\qquad (\\text{SI Unit of Energy & Work: } \\text{joule, } \\text{J})$$
+$$W = \\Delta E \\qquad (\\text{SI Unit of Energy \\& Work: } \\text{joule, } \\text{J})$$
 [/RESULT]`,
   },
 

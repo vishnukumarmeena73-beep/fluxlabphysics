@@ -654,7 +654,7 @@ A newly built rectangular school auditorium ($30\\text{ m}$ long, bare concrete 
 [/DERIVATION]
 
 [RESULT]
-$$t_{\\text{rear echo}} \\approx 0.176\\text{ s} > 0.1\\text{ s} \\qquad \\Big| \\qquad \\text{Fix: Porous acoustic panels, heavy drapes & cushioned seats}$$
+$$t_{\\text{rear echo}} \\approx 0.176\\text{ s} > 0.1\\text{ s} \\qquad \\Big| \\qquad \\text{Fix: Porous acoustic panels, heavy drapes \\& cushioned seats}$$
 [/RESULT]`,
   },
 

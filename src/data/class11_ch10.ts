@@ -899,7 +899,7 @@ A **$1000\\text{ cm}^3$** glass flask is filled cleanly to its brim with mercury
     sourceBadge: 'JEE / NEET Calorimetry Trap',
     pyqTag: 'CBQ • Partial Melting Equilibrium',
     content: `
-An insulated vessel mixes **$100\\text{ g}$ of ice at $0^\\circ\\text{C}$** with **$100\\text{ g}$ of water at $50^\\circ\\text{C}$**. Find the **final equilibrium temperature ($T_f$)** and **mass of ice left unmelted** ($L_f = 80\\text{ cal g}^{-1}, \\; s_w = 1\\text{ cal g}^{-1}\\,^\\circ\\text{C}^{-1}$).
+An insulated vessel mixes **$100\\text{ g}$ of ice at $0^\\circ\\text{C}$** with **$100\\text{ g}$ of water at $50^\\circ\\text{C}$**. Find the **final equilibrium temperature ($T_f$)** and **mass of ice left unmelted** ($L_f = 80\\text{ cal g}^{-1}, \\; s_w = 1\\text{ cal g}^{-1}\\,{}^\\circ\\text{C}^{-1}$).
 
 <details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
   <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>

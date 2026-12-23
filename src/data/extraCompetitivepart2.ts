@@ -407,7 +407,7 @@ $$\\frac{1}{\\lambda} - \\frac{1}{\\lambda_0} = \\frac{3}{2\\lambda} - \\frac{3}
 [/DERIVATION]
 
 [RESULT]
-$$h = \\frac{e(V_{01} - V_{02})\\lambda_1 \\lambda_2}{c(\\lambda_2 - \\lambda_1)}; \\qquad \\lambda_0 = \\frac{(V_{01} - V_{02})\\lambda_1 \\lambda_2}{V_{01}\\lambda_1 - V_{02}\\lambda_2}; \\qquad \\text{For } (\\lambda, 3V_0) \\text{ & } (2\\lambda, V_0): \\lambda_0 = 4\\lambda$$
+$$h = \\frac{e(V_{01} - V_{02})\\lambda_1 \\lambda_2}{c(\\lambda_2 - \\lambda_1)}; \\qquad \\lambda_0 = \\frac{(V_{01} - V_{02})\\lambda_1 \\lambda_2}{V_{01}\\lambda_1 - V_{02}\\lambda_2}; \\qquad \\text{For } (\\lambda, 3V_0) \\text{ \\& } (2\\lambda, V_0): \\lambda_0 = 4\\lambda$$
 [/RESULT]
 
 [TIP]

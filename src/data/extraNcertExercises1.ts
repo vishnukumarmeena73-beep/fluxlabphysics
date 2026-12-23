@@ -97,7 +97,7 @@ Since opposite charges attract and like charges repel:
 [/DERIVATION]
 
 [RESULT]
-$$\\text{(a) Particles } 1 \\text{ & } 2: \\text{Negative } (-); \\quad \\text{Particle } 3: \\text{Positive } (+). \\qquad \\text{(b) } |y| = \\frac{1}{2}\\left(\\frac{|q|E}{m}\\right)\\frac{x^2}{v_x^2} \\propto \\frac{|q|}{m} \\implies \\text{Particle } 3 \\text{ has maximum } \\frac{|q|}{m}$$
+$$\\text{(a) Particles } 1 \\text{ \\& } 2: \\text{Negative } (-); \\quad \\text{Particle } 3: \\text{Positive } (+). \\qquad \\text{(b) } |y| = \\frac{1}{2}\\left(\\frac{|q|E}{m}\\right)\\frac{x^2}{v_x^2} \\propto \\frac{|q|}{m} \\implies \\text{Particle } 3 \\text{ has maximum } \\frac{|q|}{m}$$
 [/RESULT]
 
 [TIP]
@@ -195,7 +195,7 @@ Let Plate 1 carry uniform surface charge density $+\\sigma$ and Plate 2 carry $-
 [/DERIVATION]
 
 [RESULT]
-$$\\text{(A) } \\lambda = 0.10\\text{ }\\mu\\text{C m}^{-1}; \\qquad \\text{(B) Outer regions (a) & (b): } E = 0; \\quad \\text{Between plates (c): } E = \\frac{\\sigma}{\\varepsilon_0} = 1.92 \\times 10^{-10}\\text{ N C}^{-1}$$
+$$\\text{(A) } \\lambda = 0.10\\text{ }\\mu\\text{C m}^{-1}; \\qquad \\text{(B) Outer regions (a) \\& (b): } E = 0; \\quad \\text{Between plates (c): } E = \\frac{\\sigma}{\\varepsilon_0} = 1.92 \\times 10^{-10}\\text{ N C}^{-1}$$
 [/RESULT]
 
 [TIP]

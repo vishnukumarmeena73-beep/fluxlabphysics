@@ -837,9 +837,9 @@ $$\\beta = \\frac{\\lambda D}{d}, \\qquad \\theta_0 = \\frac{\\beta}{D} = \\frac
 
 [TIP]
 **CBSE Rationalised Syllabus Note & Key Exam Pointers:**
-- **CBSE Syllabus Focus:** Per the latest rationalised CBSE syllabus, students must thoroughly master the **path difference conditions for constructive ($\Delta x = n\lambda$) and destructive ($\Delta x = (n - \frac{1}{2})\lambda$) interference** and the **final fringe width formula $\beta = \frac{\lambda D}{d}$** (and angular fringe width $\theta_0 = \frac{\lambda}{d}$) for board numericals and conceptual questions.
+- **CBSE Syllabus Focus:** Per the latest rationalised CBSE syllabus, students must thoroughly master the **path difference conditions for constructive ($\\Delta x = n\\lambda$) and destructive ($\\Delta x = (n - \\frac{1}{2})\\lambda$) interference** and the **final fringe width formula $\\beta = \\frac{\\lambda D}{d}$** (and angular fringe width $\\theta_0 = \\frac{\\lambda}{d}$) for board numericals and conceptual questions.
 - **Shape of YDSE Fringes:** On a planar screen perpendicular to the central axis, the locus $\Delta x = S_2 P - S_1 P = \text{constant}$ is a **hyperbola**, which appears as practically **straight parallel lines** near the center because $D \gg d$.
-- **White Light Source:** If monochromatic light is replaced by white light, the central fringe ($n = 0$) is **pure white** (since $\Delta x = 0$ for all wavelengths), flanked by a few coloured fringes with **violet closest to the center** ($\beta_{\text{violet}} < \beta_{\text{red}}$ since $\lambda_V < \lambda_R$).
+- **White Light Source:** If monochromatic light is replaced by white light, the central fringe ($n = 0$) is **pure white** (since $\\Delta x = 0$ for all wavelengths), flanked by a few coloured fringes with **violet closest to the center** ($\\beta_{\\text{violet}} < \\beta_{\\text{red}}$ since $\\lambda_V < \\lambda_R$).
 [/TIP]`,
   },
 

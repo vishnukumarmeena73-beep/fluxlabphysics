@@ -1159,7 +1159,7 @@ Notice that in both cases the product $\\varepsilon \\times t = B l_1 l_2 = B A 
 1. **Maximum (Peak) Induced EMF ($\varepsilon_0$):**
    $$A = \\pi r^2 = 3.1416 \\times (0.08)^2 = 2.011 \\times 10^{-2}\\text{ m}^2$$
    $$\\varepsilon_0 = N B A \\omega = 20 \\times (3.0 \\times 10^{-2}\\text{ T}) \\times (2.011 \\times 10^{-2}\\text{ m}^2) \\times 50\\text{ rad s}^{-1} = 0.603\\text{ V}$$
-2. **Average Induced EMF Over a Full Cycle ($\langle\varepsilon\rangle$):**
+2. **Average Induced EMF Over a Full Cycle ($\\langle\\varepsilon\\rangle$):**
    Since $\\langle\\sin(\\omega t)\\rangle = 0$ over a complete period $T$:
    $$\\langle\\varepsilon\\rangle_{\\text{full cycle}} = 0\\text{ V}$$
 3. **Maximum Current ($I_0$) and Average Joule Power Loss ($\langle P \rangle$):**

@@ -971,7 +971,10 @@ function decodeHtmlEntitiesInMath(tex: string): string {
 function renderLatexWithKatex(tex: string, displayMode: boolean): string {
   const decoded = decodeHtmlEntitiesInMath(String(tex || '').trim());
   let cleaned = balanceBracesInMath(healBareCommandsInsideMath(healCorruptedLatex(decoded)));
-  cleaned = cleaned.replace(/^\$+|\$+$/g, '').trim();
+  cleaned = cleaned
+    .replace(/^\$+|\$+$/g, '')
+    .replace(/(\\[,;:! ]|\\quad|\\qquad)\s*\^/g, '$1{}^')
+    .trim();
   if (!cleaned) return '';
   if (typeof window !== 'undefined' && window.katex && typeof window.katex.renderToString === 'function') {
     try {
