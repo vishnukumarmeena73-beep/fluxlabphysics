@@ -1,5 +1,6 @@
 import type { PhysicsEntry, PrebuiltDiagram } from './types';
 import { renderCh10DiagramHtml } from '../components/Ch10ThermalDiagrams';
+import { renderCh10ProblemDiagramHtml } from '../components/Ch10ProblemDiagrams';
 
 export const CLASS11_CH10_DRIVE_LINK =
   'https://drive.google.com/drive/folders/1-fluxlab-class11-ch10-thermal-matter';
@@ -1136,423 +1137,1074 @@ ${renderCh10DiagramHtml('fig_10_7_newtons_cooling')}`,
   },
 
   /* ==========================================================================
-     2. WORKED NCERT EXAMPLES & EXERCISES (6 Step-by-Step Solved Problems)
+     2. SELECTED NCERT EXAMPLES (6 — Phase 4 Role-Model Blueprint)
      ========================================================================== */
   {
     id: 'xi-10-ex-1',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'examples',
-    title: 'NCERT Example 10.1: Fitting a Hot Iron Ring onto a Wooden Wheel Rim',
-    sourceBadge: 'NCERT Ch 10 Example (Linear Expansion)',
-    pyqTag: 'NCERT Solved Example • Thermal Expansion Fitting',
-    content: `
-[STATEMENT]
-A blacksmith fixes an iron ring on the rim of the wooden wheel of a horse cart. The diameter of the rim and the iron ring are **$5.243\\text{ m}$** and **$5.231\\text{ m}$** respectively at **$27^\\circ\\text{C}$**. To what **temperature** should the ring be heated so as to fit the rim of the wheel? (Given $\\alpha_{\\text{iron}} = 1.20 \\times 10^{-5}\\text{ K}^{-1}$).
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Required Diameter Increase ($\\Delta d = d_2 - d_1$):**
-   $$\\Delta d = 5.243 - 5.231 = 0.012\\text{ m}$$
-2. **Apply Linear Thermal Expansion ($\\Delta d = d_1\\,\\alpha_{\\text{iron}}\\,\\Delta T$):**
-   Notice circumference and diameter both scale identically as a linear dimension ($\\Delta d / d_1 = \\alpha\\Delta T$):
-   $$\\Delta T = T_2 - T_1 = \\frac{\\Delta d}{d_1\\,\\alpha_{\\text{iron}}} = \\frac{0.012}{5.231 \\times 1.20 \\times 10^{-5}} = \\frac{0.012}{6.277 \\times 10^{-5}} = 191.2^\\circ\\text{C}$$
-3. **Final Heating Temperature:**
-   $$T_2 = 27^\\circ\\text{C} + 191^\\circ\\text{C} = \\mathbf{218^\\circ\\text{C}}$$
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{T_2 \\approx 218^\\circ\\text{C}}$$
-[\/RESULT]
-    `,
+    title: 'NCERT Example 10.2: Blacksmith Fitting an Iron Ring on a Wooden Rim',
+    sourceBadge: 'NCERT Example 10.2',
+    pyqTag: 'Linear Thermal Expansion • Shrink Fitting',
+    questionDiagram: renderCh10ProblemDiagramHtml('ex102_q'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>At $27^\\circ\\text{C}$, the diameters of a wooden cart wheel rim and an iron ring are $d_2 = 5.243\\text{ m}$ and $d_1 = 5.231\\text{ m}$ respectively.</p>
+<p>To what temperature must the iron ring be heated so as to fit snugly onto the rim? (Given $\\alpha_l = 1.20 \\times 10^{-5}\\text{ K}^{-1}$.) </p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 10.2 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$d_1 = 5.231\\text{ m}$ (iron ring at $T_1 = 27^\\circ\\text{C}$)</div>
+<div class="flux-sol-given-item">$d_2 = 5.243\\text{ m}$ (wooden rim)</div>
+<div class="flux-sol-given-item">$\\Delta d = d_2 - d_1 = 0.012\\text{ m}$</div>
+<div class="flux-sol-given-item">$\\alpha_l = 1.20 \\times 10^{-5}\\text{ K}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Linear expansion applies equally to circumference and diameter: $\\Delta d = d_1\\,\\alpha_l\\,\\Delta T$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta T &= \\frac{\\Delta d}{d_1\\,\\alpha_l} \\\\[6pt]
+         &= \\frac{0.012\\text{ m}}{(5.231\\text{ m})(1.20 \\times 10^{-5}\\text{ K}^{-1})} \\\\[6pt]
+         &= \\frac{0.012}{6.2772 \\times 10^{-5}} = 191.2^\\circ\\text{C} \\\\[6pt]
+T_2      &= T_1 + \\Delta T = 27^\\circ\\text{C} + 191.2^\\circ\\text{C} = 218.2^\\circ\\text{C}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Required Temperature:</strong> $T_2 = \\mathbf{218^\\circ\\text{C}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Temperature interval $\\Delta T$ is identical in $^\\circ\\text{C}$ and $\\text{K}$.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
+
   {
     id: 'xi-10-ex-2',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'examples',
-    title: 'NCERT Example 10.2: Specific Heat of an Aluminium Sphere by Calorimetry',
-    sourceBadge: 'NCERT Ch 10 Example (Calorimetry)',
-    pyqTag: 'NCERT Solved Example • Method of Mixtures',
-    content: `
-[STATEMENT]
-A sphere of **$0.047\\text{ kg}$ aluminium** is placed for sufficient time in a vessel containing boiling water so that the sphere is at **$100^\\circ\\text{C}$**. It is then immediately transferred into a **$0.14\\text{ kg}$ copper calorimeter** containing **$0.25\\text{ kg}$ of water at $20^\\circ\\text{C}$**. The temperature of water rises and attains a steady state at **$23^\\circ\\text{C}$**. Calculate the **specific heat capacity of aluminium** ($s_{\\text{Cu}} = 386\\text{ J kg}^{-1}\\text{ K}^{-1}$, $s_{\\text{water}} = 4.18 \\times 10^3\\text{ J kg}^{-1}\\text{ K}^{-1}$).
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Heat Lost by Hot Aluminium Sphere ($T_1 = 100^\\circ\\text{C} \\to T_f = 23^\\circ\\text{C}$):**
-   $$Q_{\\text{lost}} = m_{\\text{Al}}\\,s_{\\text{Al}}\\,\\Delta T_{\\text{Al}} = (0.047)\\,s_{\\text{Al}}\\,(100 - 23) = 3.619\\,s_{\\text{Al}}$$
-2. **Heat Gained by Water + Copper Calorimeter ($20^\\circ\\text{C} \\to 23^\\circ\\text{C}, \\; \\Delta T = 3.0\\text{ K}$):**
-   $$Q_{\\text{water}} = (0.25)(4180)(3.0) = 3135\\text{ J}$$
-   $$Q_{\\text{Cu}} = (0.14)(386)(3.0) = 162.12\\text{ J}$$
-   $$Q_{\\text{gain}} = 3135 + 162.12 = 3297.12\\text{ J}$$
-3. **Equate $Q_{\\text{lost}} = Q_{\\text{gain}}$:**
-   $$s_{\\text{Al}} = \\frac{3297.12}{3.619} = 911.06\\text{ J kg}^{-1}\\text{ K}^{-1} = \\mathbf{0.911\\text{ kJ kg}^{-1}\\text{ K}^{-1}}$$
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{s_{\\text{Al}} \\approx 0.911\\text{ kJ kg}^{-1}\\text{ K}^{-1} \\; (911\\text{ J kg}^{-1}\\text{ K}^{-1})}$$
-[\/RESULT]
-    `,
+    title: 'NCERT Example 10.3: Aluminium Sphere in a Copper Calorimeter',
+    sourceBadge: 'NCERT Example 10.3',
+    pyqTag: 'Calorimetry • Unknown Specific Heat',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A $0.047\\text{ kg}$ aluminium sphere at $100^\\circ\\text{C}$ is transferred into a $0.14\\text{ kg}$ copper calorimeter containing $0.25\\text{ kg}$ of water at $20^\\circ\\text{C}$.</p>
+<p>The steady equilibrium temperature is $23^\\circ\\text{C}$. Find the specific heat capacity $s_{\\text{Al}}$ of aluminium ($s_w = 4.18 \\times 10^3\\text{ J kg}^{-1}\\text{ K}^{-1}$, $s_{\\text{Cu}} = 386\\text{ J kg}^{-1}\\text{ K}^{-1}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 10.3 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m_{\\text{Al}} = 0.047\\text{ kg},\\ T_1 = 100^\\circ\\text{C}$</div>
+<div class="flux-sol-given-item">$m_w = 0.25\\text{ kg},\\ s_w = 4180\\text{ J kg}^{-1}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$m_c = 0.14\\text{ kg},\\ s_c = 386\\text{ J kg}^{-1}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$T_2 = 20^\\circ\\text{C},\\ T_f = 23^\\circ\\text{C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Principle of calorimetry: $m_{\\text{Al}} s_{\\text{Al}} (T_1 - T_f) = (m_w s_w + m_c s_c)(T_f - T_2)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+Q_{\\text{gained}} &= (m_w s_w + m_c s_c)(T_f - T_2) \\\\[6pt]
+                  &= (0.25 \\times 4180 + 0.14 \\times 386)(23 - 20) \\\\[6pt]
+                  &= (1045 + 54.04) \\times 3 = 3297.12\\text{ J} \\\\[6pt]
+Q_{\\text{lost}}   &= 0.047 \\times s_{\\text{Al}} \\times (100 - 23) = 3.619\\,s_{\\text{Al}} \\\\[6pt]
+s_{\\text{Al}}     &= \\frac{3297.12\\text{ J}}{3.619\\text{ kg K}} = 911.1\\text{ J kg}^{-1}\\text{ K}^{-1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$s_{\\text{Al}} = \\mathbf{911\\text{ J kg}^{-1}\\text{ K}^{-1}}$ ($0.911\\text{ kJ kg}^{-1}\\text{ K}^{-1}$) &nbsp;&bull;&nbsp; <em>Insight:</em> Never omit the copper calorimeter's heat gain ($162.1\\text{ J}$)!</div>
+</div>
+</div>
+</details>
+</div>`,
   },
+
   {
     id: 'xi-10-ex-3',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'examples',
-    title: 'NCERT Example 10.3: Determining Latent Heat of Fusion of Ice in a Mixture',
-    sourceBadge: 'NCERT Ch 10 Example (Phase Change)',
-    pyqTag: 'NCERT Solved Example • Latent Heat of Fusion',
-    content: `
-[STATEMENT]
-When **$0.15\\text{ kg}$ of ice at $0^\\circ\\text{C}$** is mixed with **$0.30\\text{ kg}$ of water at $50^\\circ\\text{C}$** in a thermally insulated container, the resulting steady temperature is **$6.7^\\circ\\text{C}$**. Calculate the **heat of fusion ($L_f$) of ice** ($s_{\\text{water}} = 4186\\text{ J kg}^{-1}\\text{ K}^{-1}$).
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Heat Lost by $0.30\\text{ kg}$ Warm Water ($50^\\circ\\text{C} \\to 6.7^\\circ\\text{C}$):**
-   $$Q_{\\text{lost}} = (0.30)(4186)(50.0 - 6.7) = 0.30 \\times 4186 \\times 43.3 = 54{,}376\\text{ J}$$
-2. **Two-Stage Heat Absorbed by $0.15\\text{ kg}$ Ice:**
-   - Stage 1 (Melting at constant $0^\\circ\\text{C}$): $Q_1 = m_{\\text{ice}} L_f = 0.15\\,L_f$.
-   - Stage 2 (Warming melted water from $0^\\circ\\text{C}$ to $6.7^\\circ\\text{C}$): $Q_2 = (0.15)(4186)(6.7 - 0) = 4{,}207\\text{ J}$.
-3. **Apply Energy Conservation ($Q_1 + Q_2 = Q_{\\text{lost}}$):**
-   $$0.15\\,L_f + 4207 = 54{,}376 \\implies 0.15\\,L_f = 50{,}169$$
-   $$L_f = \\frac{50{,}169}{0.15} = \\mathbf{3.34 \\times 10^5\\text{ J kg}^{-1}}$$
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{L_f = 3.34 \\times 10^5\\text{ J kg}^{-1}}$$
-[\/RESULT]
-    `,
+    title: 'NCERT Example 10.4: Mixing Ice & Warm Water (Latent Heat of Fusion)',
+    sourceBadge: 'NCERT Example 10.4',
+    pyqTag: 'Latent Heat of Fusion • Calorimetry',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>When $0.15\\text{ kg}$ of ice at $0^\\circ\\text{C}$ is mixed with $0.30\\text{ kg}$ of water at $50^\\circ\\text{C}$ in an insulated container, the final equilibrium temperature is $6.7^\\circ\\text{C}$.</p>
+<p>Compute the latent heat of fusion $L_f$ of ice ($s_w = 4186\\text{ J kg}^{-1}\\text{ K}^{-1}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 10.4 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m_{\\text{ice}} = 0.15\\text{ kg}$ at $0^\\circ\\text{C}$</div>
+<div class="flux-sol-given-item">$m_w = 0.30\\text{ kg}$ at $50^\\circ\\text{C}$</div>
+<div class="flux-sol-given-item">$T_f = 6.7^\\circ\\text{C}$</div>
+<div class="flux-sol-given-item">$s_w = 4186\\text{ J kg}^{-1}\\text{ K}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$Q_{\\text{lost (warm water)}} = m_{\\text{ice}} L_f + m_{\\text{ice}} s_w (T_f - 0^\\circ\\text{C})$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+Q_{\\text{lost}}   &= 0.30 \\times 4186 \\times (50 - 6.7) = 54376.1\\text{ J} \\\\[6pt]
+Q_{\\text{warm}}   &= 0.15 \\times 4186 \\times (6.7 - 0) = 4206.9\\text{ J} \\\\[6pt]
+0.15\\,L_f        &= 54376.1 - 4206.9 = 50169.2\\text{ J} \\\\[6pt]
+L_f               &= \\frac{50169.2\\text{ J}}{0.15\\text{ kg}} = 3.345 \\times 10^5\\text{ J kg}^{-1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$L_f = \\mathbf{3.34 \\times 10^5\\text{ J kg}^{-1}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Include the sensible heat needed to warm the melted ice from $0^\\circ\\text{C}$ to $6.7^\\circ\\text{C}$.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
+
   {
     id: 'xi-10-ex-4',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'examples',
-    title: 'NCERT Example 10.4: Steady-State Junction Temperature of a Welded Steel–Copper Bar',
-    sourceBadge: 'NCERT Ch 10 Example (Composite Conduction)',
-    pyqTag: 'NCERT Solved Example • Composite Series Rod',
-    content: `
-[STATEMENT]
-What is the **temperature of the steel–copper junction ($T_J$)** in steady state for a composite bar welded end-to-end? Length of steel rod **$L_1 = 15.0\\text{ cm}$**, length of copper rod **$L_2 = 10.0\\text{ cm}$**, temperature of furnace end **$T_1 = 300^\\circ\\text{C}$**, temperature of ice-bath end **$T_2 = 0^\\circ\\text{C}$**, and cross-sectional area of steel is **double** that of copper (**$A_1 = 2 A_2$**). Given $K_{\\text{steel}} = 50.2\\text{ W m}^{-1}\\text{ K}^{-1}$ and $K_{\\text{Cu}} = 385\\text{ W m}^{-1}\\text{ K}^{-1}$.
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Steady-State Heat Current Equality ($H_{\\text{steel}} = H_{\\text{copper}}$):**
-   Since no heat leaks out through the insulated side walls:
-   $$\\frac{K_1 A_1 (T_1 - T_J)}{L_1} = \\frac{K_2 A_2 (T_J - T_2)}{L_2}$$
-2. **Substitute $A_1 = 2 A_2$, $T_1 = 300^\\circ\\text{C}$, $T_2 = 0^\\circ\\text{C}$, $L_1 = 0.15\\text{ m}$, $L_2 = 0.10\\text{ m}$:**
-   $$\\frac{(50.2)(2 A_2)(300 - T_J)}{0.15} = \\frac{(385)(A_2)(T_J - 0)}{0.10}$$
-   Cancel $A_2$ on both sides:
-   $$669.33\\,(300 - T_J) = 3850\\,T_J \\implies 300 - T_J = 5.752\\,T_J$$
-3. **Solve for $T_J$:**
-   $$6.752\\,T_J = 300 \\implies T_J = \\frac{300}{6.752} = \\mathbf{44.4^\\circ\\text{C}}$$
-   *(Notice $T_J = 44.4^\\circ\\text{C}$ sits very close to $0^\\circ\\text{C}$ because Copper conducts nearly $8\\times$ faster than Steel!)*
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{T_J = 44.4^\\circ\\text{C}}$$
-[\/RESULT]
-    `,
+    title: 'NCERT Example 10.5: Multi-Stage Heating (3 kg Ice to Steam)',
+    sourceBadge: 'NCERT Example 10.5',
+    pyqTag: '4-Stage Heating • Sensible + Latent Heat',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Calculate the total heat required to convert $3.0\\text{ kg}$ of ice at $-12^\\circ\\text{C}$ into steam at $100^\\circ\\text{C}$ at $1\\text{ atm}$.</p>
+<p>Given $s_{\\text{ice}} = 2100\\text{ J kg}^{-1}\\text{ K}^{-1}$, $s_w = 4186\\text{ J kg}^{-1}\\text{ K}^{-1}$, $L_f = 3.35 \\times 10^5\\text{ J kg}^{-1}$, and $L_v = 2.256 \\times 10^6\\text{ J kg}^{-1}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 10.5 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m = 3.0\\text{ kg}$</div>
+<div class="flux-sol-given-item">$T_i = -12^\\circ\\text{C},\\ T_f = 100^\\circ\\text{C}$</div>
+<div class="flux-sol-given-item">$L_f = 3.35 \\times 10^5\\text{ J kg}^{-1}$</div>
+<div class="flux-sol-given-item">$L_v = 2.256 \\times 10^6\\text{ J kg}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Sum the four sequential stages: $Q_{\\text{total}} = Q_1 + Q_2 + Q_3 + Q_4$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+Q_1 &= m s_{\\text{ice}} \\Delta T_1 = 3.0 \\times 2100 \\times 12 = 75.6\\text{ kJ} && \\text{(ice: } -12^\\circ\\text{C} \\to 0^\\circ\\text{C) } \\\\[6pt]
+Q_2 &= m L_f = 3.0 \\times 3.35 \\times 10^5 = 1005.0\\text{ kJ} && \\text{(melting at } 0^\\circ\\text{C) } \\\\[6pt]
+Q_3 &= m s_w \\Delta T_2 = 3.0 \\times 4186 \\times 100 = 1255.8\\text{ kJ} && \\text{(water: } 0^\\circ\\text{C} \\to 100^\\circ\\text{C) } \\\\[6pt]
+Q_4 &= m L_v = 3.0 \\times 2.256 \\times 10^6 = 6768.0\\text{ kJ} && \\text{(boiling at } 100^\\circ\\text{C) } \\\\[6pt]
+Q_{\\text{total}} &= 75.6 + 1005.0 + 1255.8 + 6768.0 = 9104.4\\text{ kJ}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$Q_{\\text{total}} = \\mathbf{9.1 \\times 10^6\\text{ J}}$ ($9104\\text{ kJ}$) &nbsp;&bull;&nbsp; <em>Insight:</em> Vaporisation ($Q_4$) alone consumes <strong>$74\\%$</strong> of the total energy!</div>
+</div>
+</div>
+</details>
+</div>`,
   },
+
+  {
+    id: 'xi-10-ex-5',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'examples',
+    title: 'NCERT Example 10.6: Steady-State Steel–Copper Junction',
+    sourceBadge: 'NCERT Example 10.6',
+    pyqTag: 'Composite Rod Conduction • Junction T',
+    questionDiagram: renderCh10ProblemDiagramHtml('ex106_q'),
+    solutionDiagram: renderCh10ProblemDiagramHtml('ex106_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A steel rod ($L_1 = 15.0\\text{ cm}$, $K_1 = 50.2\\text{ W m}^{-1}\\text{ K}^{-1}$) and a copper rod ($L_2 = 10.0\\text{ cm}$, $K_2 = 385\\text{ W m}^{-1}\\text{ K}^{-1}$) are joined end-to-end inside an insulating sleeve between a $300^\\circ\\text{C}$ furnace and a $0^\\circ\\text{C}$ ice box.</p>
+<p>If the steel rod has twice the cross-sectional area of the copper rod ($A_1 = 2A_2$), find the steady-state junction temperature $T$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 10.6 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$L_1 = 0.15\\text{ m},\\ K_1 = 50.2\\text{ W m}^{-1}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$L_2 = 0.10\\text{ m},\\ K_2 = 385\\text{ W m}^{-1}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$A_1 = 2A,\\ A_2 = A$</div>
+<div class="flux-sol-given-item">$T_1 = 300^\\circ\\text{C},\\ T_2 = 0^\\circ\\text{C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>In steady state with insulated sides, heat current is identical through both rods: $H_1 = H_2$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{K_1 A_1 (300 - T)}{L_1} &= \\frac{K_2 A_2 (T - 0)}{L_2} \\\\[6pt]
+\\frac{50.2(2A)(300 - T)}{0.15} &= \\frac{385(A)\\,T}{0.10} \\\\[6pt]
+669.33(300 - T) &= 3850\\,T \\\\[6pt]
+200800 &= 4519.33\\,T \\\\[6pt]
+T &= \\frac{200800}{4519.33} = 44.43^\\circ\\text{C}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Junction Temperature:</strong> $T = \\mathbf{44.4^\\circ\\text{C}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Steel has much higher thermal resistance, so $85\\%$ of the drop occurs across steel.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  {
+    id: 'xi-10-ex-6',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'examples',
+    title: "NCERT Example 10.8: Newton's Law of Cooling (Hot Pan)",
+    sourceBadge: 'NCERT Example 10.8',
+    pyqTag: "Newton's Law of Cooling • Average Form",
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A pan filled with hot food cools from $94^\\circ\\text{C}$ to $86^\\circ\\text{C}$ in $2\\text{ min}$ when the room temperature is $20^\\circ\\text{C}$.</p>
+<p>How long will it take to cool from $71^\\circ\\text{C}$ to $69^\\circ\\text{C}$ under identical conditions?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 10.8 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Stage 1: $94^\\circ\\text{C} \\to 86^\\circ\\text{C}$ in $2\\text{ min}$</div>
+<div class="flux-sol-given-item">Stage 2: $71^\\circ\\text{C} \\to 69^\\circ\\text{C}$ in $t$</div>
+<div class="flux-sol-given-item">$T_s = 20^\\circ\\text{C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Average-temperature form: $(T_1 - T_2)/t = K\\,[(T_1 + T_2)/2 - T_s]$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{94 - 86}{2} &= K\\left(\\frac{94 + 86}{2} - 20\\right) \\implies 4 = 70\\,K \\implies K = \\frac{2}{35}\\text{ min}^{-1} \\\\[6pt]
+\\frac{71 - 69}{t} &= \\left(\\frac{2}{35}\\right)\\left(\\frac{71 + 69}{2} - 20\\right) = \\left(\\frac{2}{35}\\right)(50) = \\frac{20}{7} \\\\[6pt]
+t &= \\frac{2 \\times 7}{20} = 0.7\\text{ min} = 0.7 \\times 60\\text{ s} = 42\\text{ s}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$t = \\mathbf{42\\text{ s}}$ ($0.7\\text{ min}$) &nbsp;&bull;&nbsp; <em>Insight:</em> Cooling rate scales with excess temperature above the room, so convert $0.7\\text{ min}$ cleanly to seconds.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  /* ==========================================================================
+     3. SELECTED NCERT EXERCISES (8 — Highest-Yield Latest NCERT Ch 10)
+     ========================================================================== */
   {
     id: 'xi-10-exc-1',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'exercises',
-    title: 'NCERT Exercise 10.1: Ice Remaining in a Cubical Thermocole Icebox After 6 Hours',
-    sourceBadge: 'NCERT Ch 10 Exercise (Conduction & Fusion)',
-    pyqTag: 'NCERT Exercise • Icebox Heat Leak',
-    content: `
-[STATEMENT]
-A thermocole icebox is a cheap and efficient method for storing small quantities of cooked food in summer. A cubical icebox of side **$30\\text{ cm}$** has a wall thickness of **$5.0\\text{ cm}$**. If **$4.0\\text{ kg}$ of ice** is put in the box, estimate the **amount of ice remaining after $6\\text{ h}$** if the outside temperature is **$45^\\circ\\text{C}$** ($K_{\\text{thermocole}} = 0.01\\text{ J s}^{-1}\\text{ m}^{-1}\\text{ K}^{-1}$, $L_f = 335 \\times 10^3\\text{ J kg}^{-1}$).
-[\/STATEMENT]
-
-[DERIVATION]
-1. **Total Conducting Surface Area (6 Square Faces of Cube):**
-   $$A = 6 l^2 = 6 \\times (0.30\\text{ m})^2 = 0.54\\text{ m}^2$$
-   Wall thickness $d = 5.0\\text{ cm} = 0.05\\text{ m}$, time $t = 6 \\times 3600 = 21{,}600\\text{ s}$, temperature difference $\\Delta T = 45 - 0 = 45\\text{ K}$.
-2. **Total Heat Conducted Into Box in $6\\text{ h}$:**
-   $$Q = \\frac{K\\,A\\,\\Delta T\\,t}{d} = \\frac{(0.01)(0.54)(45)(21{,}600)}{0.05} = 104{,}976\\text{ J}$$
-3. **Mass of Ice Melted & Mass Remaining:**
-   $$m_{\\text{melted}} = \\frac{Q}{L_f} = \\frac{104{,}976}{335 \\times 10^3} = 0.313\\text{ kg}$$
-   $$m_{\\text{remaining}} = 4.0 - 0.313 = \\mathbf{3.687\\text{ kg}}$$
-[\/DERIVATION]
-
-[RESULT]
-$$\\mathbf{m_{\\text{remaining}} \\approx 3.687\\text{ kg}}$$
-[\/RESULT]
-    `,
+    title: 'NCERT Ex. 10.5: Steel Tape Calibration Trap on a Hot Day',
+    sourceBadge: 'NCERT Ex. 10.5',
+    pyqTag: 'Linear Expansion • Measurement Trap',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A steel tape $1\\text{ m}$ long is correctly calibrated at $27.0^\\circ\\text{C}$. The length of a steel rod measured by this tape is found to be $63.0\\text{ cm}$ on a hot day at $45.0^\\circ\\text{C}$ ($\\alpha_{\\text{steel}} = 1.20 \\times 10^{-5}\\text{ K}^{-1}$).</p>
+<p>Find <strong>(a)</strong> the actual length of the steel rod on that hot day, and <strong>(b)</strong> the length of the same steel rod at $27.0^\\circ\\text{C}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 10.5 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$l_0 = 63.0\\text{ cm}$ (measured reading)</div>
+<div class="flux-sol-given-item">$\\Delta T = 45.0 - 27.0 = 18.0^\\circ\\text{C}$</div>
+<div class="flux-sol-given-item">$\\alpha_{\\text{steel}} = 1.20 \\times 10^{-5}\\text{ K}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>On a hot day, each $1\\text{ cm}$ mark on the expanded tape actually spans $(1 + \\alpha\\,\\Delta T)\\text{ cm}$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+l_{\\text{actual}}(45^\\circ\\text{C}) &= l_0\\,(1 + \\alpha\\,\\Delta T) \\\\[6pt]
+&= 63.0\\,[1 + (1.20 \\times 10^{-5})(18.0)] \\\\[6pt]
+&= 63.0 \\times 1.000216 = 63.0136\\text{ cm} \\approx 63.014\\text{ cm} \\\\[6pt]
+l_{\\text{rod}}(27^\\circ\\text{C}) &= \\frac{l_{\\text{actual}}(45^\\circ\\text{C})}{1 + \\alpha\\,\\Delta T} = 63.0\\text{ cm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $\\mathbf{63.014\\text{ cm}}$ &nbsp;|&nbsp; <strong>(b)</strong> $\\mathbf{63.0\\text{ cm}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Because rod and tape are both steel, they expand and contract identically!</div>
+</div>
+</div>
+</details>
+</div>`,
   },
+
   {
     id: 'xi-10-exc-2',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'exercises',
-    title: "NCERT Exercise 10.2: Wien's Law Solar Surface Temperature & Stefan's T⁴ Sphere Scaling",
-    sourceBadge: 'NCERT Ch 10 Exercise (Thermal Radiation)',
-    pyqTag: "NCERT Exercise • Wien's Displacement & Stefan's Power",
-    content: `
-[STATEMENT]
-1. Light emitted from the Sun has its intensity peak at wavelength **$\\lambda_m = 4753\\text{ \\AA}$**. Estimate the **surface temperature ($T$)** of the Sun given Wien's constant $b = 2.898 \\times 10^{-3}\\text{ m K}$.
-2. A spherical blackbody of radius $r$ at absolute temperature $T$ radiates power $P_1$. If its **radius is halved ($r/2$)** and its **absolute temperature is doubled ($2T$)**, find the ratio **$P_2 / P_1$**.
-[\/STATEMENT]
+    title: 'NCERT Ex. 10.6: Cooling a Steel Shaft with Dry Ice (Shrink Fitting)',
+    sourceBadge: 'NCERT Ex. 10.6',
+    pyqTag: 'Thermal Contraction • Dry Ice',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A large steel wheel is to be fitted onto a shaft of the same material. At $27^\\circ\\text{C}$, the outer diameter of the shaft is $8.70\\text{ cm}$ and the diameter of the central hole in the wheel is $8.69\\text{ cm}$.</p>
+<p>The shaft is cooled using dry ice. At what temperature will the shaft just slip into the wheel? ($\\alpha_{\\text{steel}} = 1.20 \\times 10^{-5}\\text{ K}^{-1}$.) </p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 10.6 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$d_1 = 8.70\\text{ cm},\\ d_2 = 8.69\\text{ cm}$</div>
+<div class="flux-sol-given-item">$\\Delta d = -0.01\\text{ cm}$</div>
+<div class="flux-sol-given-item">$T_1 = 27^\\circ\\text{C},\\ \\alpha = 1.20 \\times 10^{-5}\\text{ K}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Thermal contraction obeys $\\Delta d = d_1\\,\\alpha\\,\\Delta T$ with $\\Delta d < 0$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta T &= \\frac{\\Delta d}{d_1\\,\\alpha} = \\frac{-0.01\\text{ cm}}{(8.70\\text{ cm})(1.20 \\times 10^{-5}\\text{ K}^{-1})} \\\\[6pt]
+         &= \\frac{-0.01}{1.044 \\times 10^{-4}} = -95.79^\\circ\\text{C} \\\\[6pt]
+T_2      &= 27^\\circ\\text{C} - 95.8^\\circ\\text{C} = -68.8^\\circ\\text{C}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$T_2 = \\mathbf{-68.8^\\circ\\text{C}}$ ($\\approx -69^\\circ\\text{C}$) &nbsp;&bull;&nbsp; <em>Insight:</em> Dry ice sublimes at $-78.5^\\circ\\text{C}$, easily cold enough for this fit!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[DERIVATION]
-1. **Part 1 — Wien's Displacement Law ($\\lambda_m = 4753 \\times 10^{-10}\\text{ m} = 4.753 \\times 10^{-7}\\text{ m}$):**
-   $$T = \\frac{b}{\\lambda_m} = \\frac{2.898 \\times 10^{-3}}{4.753 \\times 10^{-7}} = \\mathbf{6097\\text{ K}}$$
-2. **Part 2 — Stefan–Boltzmann Law ($P = \\sigma A T^4 = \\sigma (4\\pi r^2) T^4$):**
-   Since surface area scales as $r^2$ ($A_2 / A_1 = (1/2)^2 = 1/4$) while $T^4$ scales as $2^4 = 16$:
-   $$\\frac{P_2}{P_1} = \\left(\\frac{r_2}{r_1}\\right)^2 \\left(\\frac{T_2}{T_1}\\right)^4 = \\left(\\frac{1}{2}\\right)^2 (2)^4 = \\frac{1}{4} \\times 16 = \\mathbf{4}$$
-[\/DERIVATION]
+  {
+    id: 'xi-10-exc-3',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'exercises',
+    title: 'NCERT Ex. 10.7: Hole Drilled in a Copper Sheet (Cavity Expansion)',
+    sourceBadge: 'NCERT Ex. 10.7',
+    pyqTag: 'Cavity Expansion Rule • Board Classic',
+    questionDiagram: renderCh10ProblemDiagramHtml('exc107_q'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A hole is drilled in a copper sheet. The diameter of the hole is $d = 4.24\\text{ cm}$ at $27.0^\\circ\\text{C}$.</p>
+<p>What is the change in the diameter of the hole when the sheet is heated to $227^\\circ\\text{C}$? ($\\alpha_{\\text{Cu}} = 1.70 \\times 10^{-5}\\text{ K}^{-1}$.) </p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 10.7 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$d = 4.24\\text{ cm}$</div>
+<div class="flux-sol-given-item">$\\Delta T = 227 - 27.0 = 200^\\circ\\text{C}$</div>
+<div class="flux-sol-given-item">$\\alpha_{\\text{Cu}} = 1.70 \\times 10^{-5}\\text{ K}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>A cavity in a solid expands like a solid disc of the same material: $\\Delta d = d\\,\\alpha_{\\text{Cu}}\\,\\Delta T$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta d &= d\\,\\alpha_{\\text{Cu}}\\,\\Delta T \\\\[6pt]
+         &= (4.24\\text{ cm})(1.70 \\times 10^{-5}\\text{ K}^{-1})(200\\text{ K}) \\\\[6pt]
+         &= 0.01442\\text{ cm} = 1.44 \\times 10^{-2}\\text{ cm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Increase in Diameter:</strong> $\\Delta d = \\mathbf{1.44 \\times 10^{-2}\\text{ cm}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> A heated hole <strong>always expands</strong>—never shrinks!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[RESULT]
-* **Solar Surface Temperature:** $\\mathbf{6097\\text{ K}}$ | **Radiated Power Ratio:** $\\mathbf{P_2 : P_1 = 4 : 1}$
-[\/RESULT]
-    `,
+  {
+    id: 'xi-10-exc-4',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'exercises',
+    title: 'NCERT Ex. 10.8: Clamped Brass Wire Cooled to −39 °C',
+    sourceBadge: 'NCERT Ex. 10.8',
+    pyqTag: 'Thermal Stress & Tension • Length-Independent',
+    questionDiagram: renderCh10ProblemDiagramHtml('exc108_q'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A brass wire $1.8\\text{ m}$ long at $27^\\circ\\text{C}$ is held taut with little tension between two rigid supports.</p>
+<p>If the wire is cooled to $-39^\\circ\\text{C}$, what is the tension developed in it if its diameter is $2.0\\text{ mm}$? ($\\alpha_{\\text{brass}} = 2.0 \\times 10^{-5}\\text{ K}^{-1}$, $Y_{\\text{brass}} = 0.91 \\times 10^{11}\\text{ Pa}$.) </p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 10.8 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$r = d/2 = 1.0 \\times 10^{-3}\\text{ m}$</div>
+<div class="flux-sol-given-item">$|\\Delta T| = 27 - (-39) = 66\\text{ K}$</div>
+<div class="flux-sol-given-item">$\\alpha = 2.0 \\times 10^{-5}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$Y = 0.91 \\times 10^{11}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Thermal tension $F = Y A \\alpha |\\Delta T|$, completely independent of wire length $L$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+A &= \\pi r^2 = \\pi(1.0 \\times 10^{-3}\\text{ m})^2 = 3.142 \\times 10^{-6}\\text{ m}^2 \\\\[6pt]
+F &= Y A \\alpha |\\Delta T| \\\\[6pt]
+  &= (0.91 \\times 10^{11}\\text{ Pa})(3.142 \\times 10^{-6}\\text{ m}^2)(2.0 \\times 10^{-5}\\text{ K}^{-1})(66\\text{ K}) \\\\[6pt]
+  &= 377.4\\text{ N}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Thermal Tension:</strong> $F = \\mathbf{377\\text{ N}}$ ($\\approx 3.8 \\times 10^2\\text{ N}$) &nbsp;&bull;&nbsp; <em>Insight:</em> Wire length $1.8\\text{ m}$ cancels out completely!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  {
+    id: 'xi-10-exc-5',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'exercises',
+    title: 'NCERT Ex. 10.12: 10 kW Drilling Machine Heating an Aluminium Block',
+    sourceBadge: 'NCERT Ex. 10.12',
+    pyqTag: 'Mechanical Work to Heat • Specific Heat',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A $10\\text{ kW}$ drilling machine is used to drill a bore in a small aluminium block of mass $8.0\\text{ kg}$.</p>
+<p>How much is the rise in temperature of the block in $2.5\\text{ min}$, assuming $50\\%$ of power is used up in heating the machine itself or lost to surroundings? ($s_{\\text{Al}} = 910\\text{ J kg}^{-1}\\text{ K}^{-1}$.) </p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 10.12 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$P = 10\\text{ kW} = 1.0 \\times 10^4\\text{ W}$</div>
+<div class="flux-sol-given-item">$t = 2.5\\text{ min} = 150\\text{ s}$</div>
+<div class="flux-sol-given-item">$m = 8.0\\text{ kg},\\ s_{\\text{Al}} = 910\\text{ J kg}^{-1}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">Efficiency to block $= 50\\%$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Effective heat $Q = 0.50\\,P t = m s_{\\text{Al}}\\,\\Delta T$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+Q &= 0.50 \\times (1.0 \\times 10^4\\text{ W})(150\\text{ s}) = 7.5 \\times 10^5\\text{ J} \\\\[6pt]
+\\Delta T &= \\frac{Q}{m s_{\\text{Al}}} = \\frac{7.5 \\times 10^5\\text{ J}}{(8.0\\text{ kg})(910\\text{ J kg}^{-1}\\text{ K}^{-1})} = 103.0^\\circ\\text{C}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\Delta T = \\mathbf{103^\\circ\\text{C}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Always convert drilling time from minutes to seconds before multiplying by watts.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  {
+    id: 'xi-10-exc-6',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'exercises',
+    title: 'NCERT Ex. 10.13: Red-Hot Copper Block Melting a Large Ice Block',
+    sourceBadge: 'NCERT Ex. 10.13',
+    pyqTag: 'Calorimetry • Latent Heat of Fusion',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A copper block of mass $2.5\\text{ kg}$ is heated in a furnace to $500^\\circ\\text{C}$ and then placed on a large ice block at $0^\\circ\\text{C}$.</p>
+<p>What is the maximum amount of ice that can melt? ($s_{\\text{Cu}} = 390\\text{ J kg}^{-1}\\text{ K}^{-1}$, $L_f = 3.35 \\times 10^5\\text{ J kg}^{-1}$.) </p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 10.13 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m_{\\text{Cu}} = 2.5\\text{ kg},\\ \\Delta T = 500^\\circ\\text{C}$</div>
+<div class="flux-sol-given-item">$s_{\\text{Cu}} = 390\\text{ J kg}^{-1}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$L_f = 3.35 \\times 10^5\\text{ J kg}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Maximum ice melts when copper cools completely to $0^\\circ\\text{C}$: $m_{\\text{ice}} L_f = m_{\\text{Cu}} s_{\\text{Cu}} \\Delta T$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+Q_{\\text{lost}} &= (2.5\\text{ kg})(390\\text{ J kg}^{-1}\\text{ K}^{-1})(500\\text{ K}) = 4.875 \\times 10^5\\text{ J} \\\\[6pt]
+m_{\\text{ice}} &= \\frac{Q_{\\text{lost}}}{L_f} = \\frac{4.875 \\times 10^5\\text{ J}}{3.35 \\times 10^5\\text{ J kg}^{-1}} = 1.455\\text{ kg}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$m_{\\text{ice}} = \\mathbf{1.46\\text{ kg}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> A "large" ice block stays locked at $0^\\circ\\text{C}$ throughout melting.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  {
+    id: 'xi-10-exc-7',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'exercises',
+    title: 'NCERT Ex. 10.18: Brass Boiler on a Gas Stove (Conduction + Boiling)',
+    sourceBadge: 'NCERT Ex. 10.18',
+    pyqTag: 'Fourier Conduction • Vaporisation Rate',
+    questionDiagram: renderCh10ProblemDiagramHtml('exc1018_q'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A brass boiler has a base area of $0.15\\text{ m}^2$ and thickness $1.0\\text{ cm}$. It boils water at the rate of $6.0\\text{ kg min}^{-1}$ when placed on a gas stove.</p>
+<p>Estimate the temperature $T_1$ of the part of the flame in contact with the boiler ($K_{\\text{brass}} = 109\\text{ W m}^{-1}\\text{ K}^{-1}$, $L_v = 2.256 \\times 10^6\\text{ J kg}^{-1}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 10.18 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$A = 0.15\\text{ m}^2,\\ L = 1.0 \\times 10^{-2}\\text{ m}$</div>
+<div class="flux-sol-given-item">$dm/dt = 6.0 / 60 = 0.10\\text{ kg s}^{-1}$</div>
+<div class="flux-sol-given-item">$K = 109\\text{ W m}^{-1}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$L_v = 2.256 \\times 10^6\\text{ J kg}^{-1},\\ T_2 = 100^\\circ\\text{C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Conducted heat current powers boiling: $H = (dm/dt) L_v = K A (T_1 - T_2) / L$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+H &= (0.10\\text{ kg s}^{-1})(2.256 \\times 10^6\\text{ J kg}^{-1}) = 2.256 \\times 10^5\\text{ W} \\\\[6pt]
+T_1 - 100 &= \\frac{H L}{K A} = \\frac{(2.256 \\times 10^5\\text{ W})(0.01\\text{ m})}{(109\\text{ W m}^{-1}\\text{ K}^{-1})(0.15\\text{ m}^2)} = 138.0^\\circ\\text{C} \\\\[6pt]
+T_1 &= 100^\\circ\\text{C} + 138.0^\\circ\\text{C} = 238^\\circ\\text{C}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Flame Contact Temperature:</strong> $T_1 = \\mathbf{238^\\circ\\text{C}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Convert boiling rate to $\\text{kg s}^{-1}$ so $H$ is directly in watts!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  {
+    id: 'xi-10-exc-8',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'exercises',
+    title: "NCERT Ex. 10.20: Body Cooling Under Newton's Law",
+    sourceBadge: 'NCERT Ex. 10.20',
+    pyqTag: "Newton's Law of Cooling • Two-Stage",
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A body cools from $80^\\circ\\text{C}$ to $50^\\circ\\text{C}$ in $5\\text{ min}$ when the surrounding temperature is $20^\\circ\\text{C}$.</p>
+<p>Calculate the time it takes to cool from $60^\\circ\\text{C}$ to $30^\\circ\\text{C}$ under the same conditions.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 10.20 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Stage 1: $80^\\circ\\text{C} \\to 50^\\circ\\text{C}$ in $5\\text{ min}$</div>
+<div class="flux-sol-given-item">Stage 2: $60^\\circ\\text{C} \\to 30^\\circ\\text{C}$ in $t$</div>
+<div class="flux-sol-given-item">$T_s = 20^\\circ\\text{C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Average-temperature form: $(T_1 - T_2)/t = K\\,[(T_1 + T_2)/2 - T_s]$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{80 - 50}{5} &= K\\left(\\frac{80 + 50}{2} - 20\\right) \\implies 6 = 45\\,K \\implies K = \\frac{2}{15}\\text{ min}^{-1} \\\\[6pt]
+\\frac{60 - 30}{t} &= \\left(\\frac{2}{15}\\right)\\left(\\frac{60 + 30}{2} - 20\\right) = \\left(\\frac{2}{15}\\right)(25) = \\frac{10}{3} \\\\[6pt]
+t &= \\frac{30 \\times 3}{10} = 9\\text{ min}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$t = \\mathbf{9\\text{ min}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Same $30^\\circ\\text{C}$ drop takes longer near room temperature because average excess drops from $45^\\circ\\text{C}$ to $25^\\circ\\text{C}$.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   /* ==========================================================================
-     3. HIGH-YIELD COMPETENCY & JEE/NEET EDGE QUESTIONS (10 CBQs)
+     4. ★ CBQ (12 — HRW, Serway–Jewett, NEET, JEE Main & CBSE Formats)
      ========================================================================== */
   {
     id: 'xi-10-cbq-1',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 1 (Assertion–Reason): Heating a Metal Plate Containing a Circular Hole',
-    sourceBadge: 'CBSE / JEE Thermal Expansion Trap',
-    pyqTag: 'CBQ • Cavity / Hole Expansion',
-    content: `
-**Assertion (A):** When a uniform flat brass plate containing a circular punched hole is heated uniformly, the diameter of the hole **increases**.  
-**Reason (R):** Thermal expansion expands the distance between every pair of atoms in the plate proportionally ($l' = l(1 + \\alpha\\Delta T)$), just like photographic enlargement.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Answer & Reasoning</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <p><strong>Correct Option: Both (A) and (R) are true, and (R) is the correct explanation of (A).</strong></p>
-    <p>Every circle drawn on a solid brass sheet — including the rim bounding a circular cavity — expands outward linearly with radius $R' = R(1 + \\alpha\\Delta T)$. The hole NEVER shrinks upon heating!</p>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 1: Pendulum Clock Thermal Drift in Summer',
+    sourceBadge: 'Halliday–Resnick–Walker',
+    pyqTag: 'Linear Expansion • Time Error',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A brass pendulum clock keeps accurate time at $20^\\circ\\text{C}$. If room temperature rises to $40^\\circ\\text{C}$ ($\\alpha = 2.0 \\times 10^{-5}\\text{ K}^{-1}$), prove that the clock runs <strong>slow</strong> and calculate the time lost per day ($86400\\text{ s}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>HRW &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\Delta T = 40 - 20 = 20\\text{ K}$</div>
+<div class="flux-sol-given-item">$\\alpha = 2.0 \\times 10^{-5}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$t_{\\text{day}} = 86400\\text{ s}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Since $T = 2\\pi\\sqrt{L/g} \\propto L^{1/2}$, binomial approximation gives $\\Delta T / T = \\frac{1}{2}(\\Delta L / L) = \\frac{1}{2}\\alpha\\,\\Delta T$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{\\Delta T_{\\text{period}}}{T_{\\text{period}}} &= \\frac{1}{2}\\,\\alpha\\,\\Delta T = \\frac{1}{2}(2.0 \\times 10^{-5})(20) = 2.0 \\times 10^{-4} \\\\[6pt]
+\\Delta t &= 2.0 \\times 10^{-4} \\times 86400\\text{ s} = 17.28\\text{ s day}^{-1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>Longer $L$ increases period $T$, so the clock runs <strong>slow</strong> and loses $\\mathbf{17.28\\text{ s per day}}$.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-2',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 2 (Assertion–Reason): Aquatic Survival Below Frozen Winter Lakes',
-    sourceBadge: 'CBSE Competency Biology–Physics Link',
-    pyqTag: 'CBQ • Water Anomaly at 4°C',
-    content: `
-**Assertion (A):** In polar winter regions, lakes freeze slowly from the **top surface downward**, keeping deeper water liquid at **$4^\\circ\\text{C}$** where aquatic life survives.  
-**Reason (R):** Water has its **maximum density at $4^\\circ\\text{C}$** and turns less dense as it cools further from $4^\\circ\\text{C}$ down to $0^\\circ\\text{C}$ (and still lighter as ice at $0.917\\text{ g cm}^{-3}$).
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Answer & Reasoning</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <p><strong>Correct Option: Both (A) and (R) are true, and (R) is the correct explanation of (A).</strong></p>
-    <p>Denser $4^\\circ\\text{C}$ water settles at the lake floor, while cooler $0^\\circ\\text{C}\\text{–}3^\\circ\\text{C}$ water and floating ice stay on top as a poor-conducting insulating lid!</p>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 2: Partial Melting Trap (100 g Ice + 100 g Warm Water)',
+    sourceBadge: 'Halliday–Resnick–Walker',
+    pyqTag: 'Phase-Budget Trap • Equilibrium T',
+    solutionDiagram: renderCh10ProblemDiagramHtml('cbq2_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>$100\\text{ g}$ of ice at $0^\\circ\\text{C}$ is mixed with $100\\text{ g}$ of water at $40^\\circ\\text{C}$ in an insulated vessel ($s_w = 1\\text{ cal g}^{-1}\\text{ K}^{-1}$, $L_f = 80\\text{ cal g}^{-1}$).</p>
+<p>Find the final equilibrium temperature and the exact masses of ice and liquid water present.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>HRW &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Always compare max heat available from water cooling to $0^\\circ\\text{C}$ against heat needed to melt all ice!</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+Q_{\\text{avail}} &= m_w s_w \\Delta T = 100 \\times 1 \\times 40 = 4000\\text{ cal} \\\\[6pt]
+Q_{\\text{melt,all}} &= m_{\\text{ice}} L_f = 100 \\times 80 = 8000\\text{ cal} \\\\[6pt]
+m_{\\text{melted}} &= \\frac{Q_{\\text{avail}}}{L_f} = \\frac{4000\\text{ cal}}{80\\text{ cal g}^{-1}} = 50\\text{ g}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>Since $Q_{\\text{avail}} < Q_{\\text{melt,all}}$, equilibrium locks at $\\mathbf{0^\\circ\\text{C}}$ with <strong>$50\\text{ g}$ ice + $150\\text{ g}$ liquid water</strong>.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-3',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 3 (Assertion–Reason): Why 100°C Steam Causes Far Severer Burns Than 100°C Boiling Water',
-    sourceBadge: 'CBSE Board Favorite',
-    pyqTag: 'CBQ • Latent Heat of Vaporization',
-    content: `
-**Assertion (A):** Burns caused by dry saturated steam at $100^\\circ\\text{C}$ are much more severe than burns caused by an equal mass of boiling liquid water at $100^\\circ\\text{C}$.  
-**Reason (R):** Upon condensing onto skin at $100^\\circ\\text{C}$, each kilogram of steam releases an extra **$2.26 \\times 10^6\\text{ J}$** of latent heat of vaporization before cooling down.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Answer & Reasoning</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <p><strong>Correct Option: Both (A) and (R) are true, and (R) is the correct explanation of (A).</strong></p>
-    <p>Cooling $1\\text{ g}$ of liquid water from $100^\\circ\\text{C}$ to skin temperature ($37^\\circ\\text{C}$) releases $63\\text{ cal}$, whereas $1\\text{ g}$ of steam condensing first adds $540\\text{ cal}$ — nearly $9.6\\times$ total heat trauma!</p>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 3: Concrete Highway Expansion Joint & Thermal Stress',
+    sourceBadge: 'Serway & Jewett',
+    pyqTag: 'Expansion Gap • Compressive Stress',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Concrete highway slabs ($L = 25\\text{ m}$, $\\alpha = 1.2 \\times 10^{-5}\\text{ K}^{-1}$, $Y = 2.0 \\times 10^{10}\\text{ Pa}$) are laid end-to-end at $15^\\circ\\text{C}$ and experience summer temperatures up to $55^\\circ\\text{C}$.</p>
+<p>Calculate <strong>(a)</strong> the minimum expansion gap needed between slabs, and <strong>(b)</strong> the compressive stress if no gap is left.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>Serway &amp; Jewett &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$L = 25\\text{ m},\\ \\Delta T = 55 - 15 = 40\\text{ K}$</div>
+<div class="flux-sol-given-item">$\\alpha = 1.2 \\times 10^{-5}\\text{ K}^{-1}$</div>
+<div class="flux-sol-given-item">$Y = 2.0 \\times 10^{10}\\text{ Pa}$</div>
+</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta L &= L\\,\\alpha\\,\\Delta T = (25\\text{ m})(1.2 \\times 10^{-5}\\text{ K}^{-1})(40\\text{ K}) = 0.012\\text{ m} = 1.2\\text{ cm} \\\\[6pt]
+\\sigma &= Y\\,\\alpha\\,\\Delta T = (2.0 \\times 10^{10}\\text{ Pa})(1.2 \\times 10^{-5}\\text{ K}^{-1})(40\\text{ K}) = 9.6 \\times 10^6\\text{ Pa}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> Minimum Gap: $\\mathbf{1.2\\text{ cm}}$ &nbsp;|&nbsp; <strong>(b)</strong> Compressive Stress: $\\mathbf{9.6\\text{ MPa}}$.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-4',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 4 (Case-Study): Heating Curve Analysis — Extracting Specific Heats & Latent Heats',
-    sourceBadge: 'CBSE Case Study Graph',
-    pyqTag: 'CBQ • Heating Curve Slope vs. Plateau',
-    content: `
-A solid sample of mass $m$ is heated uniformly by a constant-power heater ($P = \\frac{dQ}{dt} = \\text{constant}$), tracing a temperature-vs-time curve with:
-- Solid warming slope $m_{\\text{slope}, s}$ from $T_0$ to melting temperature $T_m$,
-- Flat horizontal melting plateau lasting time $\\Delta t_f$,
-- Liquid warming slope $m_{\\text{slope}, l}$ from $T_m$ to boiling temperature $T_b$,
-- Flat horizontal boiling plateau lasting time $\\Delta t_v$ ($\\Delta t_v = 5\\,\\Delta t_f$).
-1. Which phase has a **higher specific heat capacity**: the solid ($s_{\\text{solid}}$) or the liquid ($s_{\\text{liquid}}$) if **$m_{\\text{slope}, s} > m_{\\text{slope}, l}$**?
-2. Compute the **ratio $L_v / L_f$**.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Slope Inversion Rule ($P = m s \\frac{\\Delta T}{\\Delta t} \\implies s = \\dfrac{P}{m \\cdot \\text{slope}}$):</strong>
-        A <em>steeper</em> warming line means temperature climbs fast per unit heat — hence <strong>lower</strong> specific heat! Because $m_{\\text{slope}, s} > m_{\\text{slope}, l}$, **Liquid specific heat $s_{\\text{liquid}} > s_{\\text{solid}}$**.
-      </li>
-      <li><strong>Latent Heat Ratio From Plateau Widths ($P\\Delta t = m L$):</strong>
-        $$\\frac{L_v}{L_f} = \\frac{\\Delta t_v}{\\Delta t_f} = \\mathbf{5}$$
-      </li>
-    </ol>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 4: Stellar Peak Wavelength & Luminosity Comparison',
+    sourceBadge: 'Serway & Jewett',
+    pyqTag: "Wien's Law • Stefan–Boltzmann Ratio",
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Two blackbody stars $A$ ($T_A = 6000\\text{ K}$, radius $R_A$) and $B$ ($T_B = 3000\\text{ K}$, radius $R_B = 4R_A$) radiate into space.</p>
+<p>Find <strong>(i)</strong> the peak wavelength ratio $\\lambda_{m,A} : \\lambda_{m,B}$, and <strong>(ii)</strong> the total radiated power (luminosity) ratio $P_A : P_B$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>Serway &amp; Jewett &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Wien's law: $\\lambda_m \\propto 1/T$. Stefan–Boltzmann power: $P = 4\\pi R^2 \\sigma T^4 \\propto R^2 T^4$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{\\lambda_{m,A}}{\\lambda_{m,B}} &= \\frac{T_B}{T_A} = \\frac{3000}{6000} = \\frac{1}{2} \\\\[6pt]
+\\frac{P_A}{P_B} &= \\left(\\frac{R_A}{R_B}\\right)^2 \\left(\\frac{T_A}{T_B}\\right)^4 = \\left(\\frac{1}{4}\\right)^2 (2)^4 = \\frac{1}{16} \\times 16 = 1
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(i)</strong> $\\lambda_{m,A} : \\lambda_{m,B} = \\mathbf{1 : 2}$ &nbsp;|&nbsp; <strong>(ii)</strong> $P_A : P_B = \\mathbf{1 : 1}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Huge cool red giants can match a hotter compact star's luminosity!</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-5',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: "CBQ 5 (Graph-Based): Ranking Star Temperatures & Luminosities From Blackbody Spectra",
-    sourceBadge: 'CBSE Competency Astronomy Link',
-    pyqTag: "CBQ • Wien's Shift & Stefan T⁴ Area",
-    content: `
-Three spherical stars **A, B, and C** of identical radius have blackbody emission peaks measured at **$\\lambda_{mA} = 350\\text{ nm}$ (Violet–UV)**, **$\\lambda_{mB} = 500\\text{ nm}$ (Green)**, and **$\\lambda_{mC} = 700\\text{ nm}$ (Red)**.
-1. Rank their **surface temperatures ($T_A, T_B, T_C$)** in decreasing order.
-2. Compute the ratio of **total radiant powers $P_A : P_C$**.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Wien's Inverse Ranking ($T \\propto 1/\\lambda_m$):</strong> Shorter peak wavelength means hotter star $\\implies \\mathbf{T_A > T_B > T_C}$.</li>
-      <li><strong>Stefan Power Ratio ($P \\propto T^4 \\propto 1/\\lambda_m^4$):</strong>
-        $$\\frac{T_A}{T_C} = \\frac{\\lambda_{mC}}{\\lambda_{mA}} = \\frac{700}{350} = 2 \\implies \\frac{P_A}{P_C} = 2^4 = \\mathbf{16 : 1}$$
-      </li>
-    </ol>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 5: Constant Length Difference at All Temperatures',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Linear Expansion • Classic Algebra',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A brass rod ($\\alpha_1 = 2.0 \\times 10^{-5}\\text{ K}^{-1}$) and a steel rod ($\\alpha_2 = 1.2 \\times 10^{-5}\\text{ K}^{-1}$) maintain a constant length difference of $10\\text{ cm}$ at every temperature. Find their lengths.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>For $(L_2 - L_1)$ to stay constant for every $\\Delta T$, we require $\\Delta L_1 = \\Delta L_2 \\implies L_1\\alpha_1 = L_2\\alpha_2$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+L_1(2.0 \\times 10^{-5}) &= L_2(1.2 \\times 10^{-5}) \\implies \\frac{L_2}{L_1} = \\frac{2.0}{1.2} = \\frac{5}{3} \\\\[6pt]
+L_2 - L_1 &= 10\\text{ cm} \\implies \\frac{5}{3}L_1 - L_1 = 10\\text{ cm} \\\\[6pt]
+\\frac{2}{3}L_1 &= 10\\text{ cm} \\implies L_1 = 15\\text{ cm},\\qquad L_2 = 25\\text{ cm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$L_{\\text{brass}} = \\mathbf{15\\text{ cm}}$, &nbsp; $L_{\\text{steel}} = \\mathbf{25\\text{ cm}}$.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-6',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 6: Pendulum Clock Time Lost Per Day in Hot Summer ($\\Delta t = \\frac{1}{2}\\alpha\\Delta T\\cdot 86400$)',
-    sourceBadge: 'JEE Main / NEET Precision Expansion',
-    pyqTag: 'CBQ • Thermal Pendulum Drift',
-    content: `
-A brass pendulum clock keeps exact time at **$20^\\circ\\text{C}$** ($86{,}400\\text{ s/day}$). During a summer heatwave at **$40^\\circ\\text{C}$**, the brass rod expands ($\\alpha_{\\text{brass}} = 2.0 \\times 10^{-5}\\text{ K}^{-1}$). Does the clock **run fast or slow**, and by how many **seconds per day**?
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <p>Since $T = 2\\pi\\sqrt{L/g} \\implies \\frac{\\Delta T_{\\text{period}}}{T} = \\frac{1}{2}\\frac{\\Delta L}{L} = \\frac{1}{2}\\alpha\\Delta\\theta$, lengthening increases period — so the clock ticks **SLOW (loses time)**!</p>
-    $$\\Delta t_{\\text{lost/day}} = \\frac{1}{2}\\alpha\\,\\Delta\\theta \\times 86{,}400 = \\frac{1}{2}(2.0 \\times 10^{-5})(20)(86{,}400) = \\mathbf{17.28\\text{ s/day}}$$
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 6: Series vs. Parallel Heat Current Ratio',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Composite Rods • Thermal Resistance',
+    questionDiagram: renderCh10ProblemDiagramHtml('cbq6_q'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Two identical rods (each length $L$, area $A$) of thermal conductivities $K$ and $3K$ are connected first in <strong>series</strong> and then in <strong>parallel</strong> across the same temperature difference $\\Delta T$. Find $H_{\\text{series}} : H_{\\text{parallel}}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+R_1 &= \\frac{L}{KA},\\qquad R_2 = \\frac{L}{3KA} = \\frac{R_1}{3} \\\\[6pt]
+R_{\\text{series}} &= R_1 + \\frac{R_1}{3} = \\frac{4R_1}{3} \\implies H_{\\text{series}} = \\frac{3\\,\\Delta T}{4R_1} \\\\[6pt]
+\\frac{1}{R_{\\text{parallel}}} &= \\frac{1}{R_1} + \\frac{3}{R_1} = \\frac{4}{R_1} \\implies H_{\\text{parallel}} = \\frac{4\\,\\Delta T}{R_1} \\\\[6pt]
+\\frac{H_{\\text{series}}}{H_{\\text{parallel}}} &= \\frac{3/4}{4} = \\frac{3}{16}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$H_{\\text{series}} : H_{\\text{parallel}} = \\mathbf{3 : 16}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Parallel paths multiply heat current dramatically over series.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-7',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 7: Apparent Liquid Expansion & Glass Flask Overflow ($\\gamma_{\\text{app}} = \\gamma_L - 3\\alpha_g$)',
-    sourceBadge: 'JEE / NEET Container Expansion',
-    pyqTag: 'CBQ • Liquid Overflow Calculation',
-    content: `
-A **$1000\\text{ cm}^3$** glass flask is filled cleanly to its brim with mercury at **$20^\\circ\\text{C}$**. When heated uniformly to **$100^\\circ\\text{C}$**, how much mercury **overflows**? (Given $\\gamma_{\\text{Hg}} = 1.80 \\times 10^{-4}\\text{ K}^{-1}$ and $\\alpha_{\\text{glass}} = 0.90 \\times 10^{-5}\\text{ K}^{-1}$).
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <p>Both mercury AND the glass cavity expand! Apparent volume coefficient $\\gamma_{\\text{app}} = \\gamma_{\\text{Hg}} - 3\\alpha_{\\text{glass}}$:</p>
-    $$\\gamma_{\\text{app}} = 1.80 \\times 10^{-4} - 3(0.09 \\times 10^{-4}) = 1.53 \\times 10^{-4}\\text{ K}^{-1}$$
-    $$V_{\\text{overflow}} = V_0\\,\\gamma_{\\text{app}}\\,\\Delta T = (1000)(1.53 \\times 10^{-4})(80) = \\mathbf{12.24\\text{ cm}^3}$$
-  </div>
+    cbqGroup: 'numerical',
+    title: "CBQ 7: Wien's Law & Radiative Flux of a Blue Star",
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Blackbody Spectrum • Power Scaling',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The Sun ($T_{\\text{Sun}} = 5800\\text{ K}$) emits maximum spectral intensity at $\\lambda_m = 500\\text{ nm}$. A blue-white star peaks at $250\\text{ nm}$. Find <strong>(a)</strong> the star's surface temperature, and <strong>(b)</strong> its surface flux ratio $E_{\\text{star}} / E_{\\text{Sun}}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+T_{\\text{star}} &= T_{\\text{Sun}} \\left(\\frac{\\lambda_{m,\\text{Sun}}}{\\lambda_{m,\\text{star}}}\\right) = 5800 \\times \\frac{500}{250} = 11600\\text{ K} \\\\[6pt]
+\\frac{E_{\\text{star}}}{E_{\\text{Sun}}} &= \\left(\\frac{T_{\\text{star}}}{T_{\\text{Sun}}}\\right)^4 = 2^4 = 16
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $T_{\\text{star}} = \\mathbf{11600\\text{ K}}$ &nbsp;|&nbsp; <strong>(b)</strong> $E_{\\text{star}}/E_{\\text{Sun}} = \\mathbf{16}$.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-8',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 8: Ice + Warm Water Phase Equilibrium Trap (100 g Ice at 0°C + 100 g Water at 50°C)',
-    sourceBadge: 'JEE / NEET Calorimetry Trap',
-    pyqTag: 'CBQ • Partial Melting Equilibrium',
-    content: `
-An insulated vessel mixes **$100\\text{ g}$ of ice at $0^\\circ\\text{C}$** with **$100\\text{ g}$ of water at $50^\\circ\\text{C}$**. Find the **final equilibrium temperature ($T_f$)** and **mass of ice left unmelted** ($L_f = 80\\text{ cal g}^{-1}, \\; s_w = 1\\text{ cal g}^{-1}\\,{}^\\circ\\text{C}^{-1}$).
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Compare Heat Available vs. Heat Required to Melt ALL Ice:</strong>
-        - Max heat water can shed before dropping to $0^\\circ\\text{C}$: $Q_{\\text{avail}} = 100 \\times 1 \\times 50 = 5000\\text{ cal}$.
-        - Heat needed to melt all $100\\text{ g}$ ice: $Q_{\\text{melt,all}} = 100 \\times 80 = 8000\\text{ cal}$.
-      </li>
-      <li><strong>Result ($Q_{\\text{avail}} < Q_{\\text{melt,all}}$):</strong> Only partial melting happens! Final temperature locks at **$T_f = \\mathbf{0^\\circ\\text{C}}$**, melting $m_{\\text{melted}} = \\frac{5000}{80} = 62.5\\text{ g}$ and leaving **$100 - 62.5 = \\mathbf{37.5\\text{ g}}$ unmelted ice**!</li>
-    </ol>
-  </div>
+    cbqGroup: 'numerical',
+    title: 'CBQ 8: Three-Rod Thermal Y-Junction (Steady-State Node)',
+    sourceBadge: 'JEE Main',
+    pyqTag: 'Steady-State Node • Current Conservation',
+    questionDiagram: renderCh10ProblemDiagramHtml('cbq8_q'),
+    solutionDiagram: renderCh10ProblemDiagramHtml('cbq8_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Three identical rods (each length $L$, area $A$, conductivity $K$) meet at an insulated central junction $O$. Their outer ends are maintained at $90^\\circ\\text{C}$, $90^\\circ\\text{C}$, and $0^\\circ\\text{C}$. Find the steady-state temperature $T_O$ of junction $O$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>JEE Main &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Apply steady-state heat-current conservation (Kirchhoff's nodal law): $H_1 + H_2 = H_3$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{KA(90 - T_O)}{L} + \\frac{KA(90 - T_O)}{L} &= \\frac{KA(T_O - 0)}{L} \\\\[6pt]
+(90 - T_O) + (90 - T_O) &= T_O \\\\[6pt]
+180 &= 3\\,T_O \\implies T_O = 60^\\circ\\text{C}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Junction Temperature:</strong> $T_O = \\mathbf{60^\\circ\\text{C}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Identical rods make $T_O$ the simple arithmetic mean of the three end temperatures!</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-9',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 9: Series vs. Parallel Composite Conductivities ($K_s : K_p$) & Three-Rod Y-Junction',
-    sourceBadge: 'JEE Main Conduction Circuits',
-    pyqTag: 'CBQ • Series/Parallel Conductivities & Node Current',
-    content: `
-1. Two identical square slabs of thermal conductivities **$K$ and $3K$** carry the same temperature difference $\\Delta T$. Find the ratio of heat currents in **Series ($H_s$)** to **Parallel ($H_p$)** configurations *(each slab area $A$, thickness $L$ in both setups between fixed $T_1, T_2$)*.
-2. Three identical metal rods form a Y-junction with their outer ends maintained at **$100^\\circ\\text{C}, 50^\\circ\\text{C}$**, and **$0^\\circ\\text{C}$**. Find the steady-state **junction temperature ($T_J$)**.
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Heat Current Ratio ($R_{\\text{th}} = L/(KA)$):</strong>
-        Let $R = \\frac{L}{KA}$ and $\\frac{L}{3KA} = R/3$.
-        - Series total length $2L$: $R_s = R + R/3 = \\frac{4}{3}R \\implies H_s = \\frac{\\Delta T}{(4/3)R} = \\frac{3}{4}\\frac{\\Delta T}{R}$.
-        - Parallel ($2A$ total): $\\frac{1}{R_p} = \\frac{1}{R} + \\frac{3}{R} = \\frac{4}{R} \\implies H_p = \\frac{4\\,\\Delta T}{R}$.
-        Thus **$H_s / H_p = \\frac{3/4}{4} = \\mathbf{3 : 16}$**! *(And for effective conductivities across normalized thickness: $K_s = \\frac{2(K)(3K)}{4K} = 1.5K$, $K_p = \\frac{K + 3K}{2} = 2K \\implies K_s : K_p = \\mathbf{3 : 4}$!)*
-      </li>
-      <li><strong>Kirchhoff Thermal Current Node Balance ($H_1 + H_2 + H_3 = 0$):</strong>
-        Since all rods have equal $L/(KA)$, $(100 - T_J) + (50 - T_J) + (0 - T_J) = 0 \\implies 3T_J = 150 \\implies \\mathbf{T_J = 50^\\circ\\text{C}}$.
-      </li>
-    </ol>
-  </div>
+    cbqGroup: 'conceptual',
+    title: 'CBQ 9: Solid vs. Hollow Copper Spheres Cooling',
+    sourceBadge: 'JEE Main',
+    pyqTag: 'Radiation Loss vs. Cooling Rate',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A solid copper sphere and a hollow copper sphere of identical outer radius $R$ are heated to the same temperature $T_0$ and placed in identical surroundings at $T_s$.</p>
+<p>Compare <strong>(i)</strong> their initial rate of heat loss ($dQ/dt$), and <strong>(ii)</strong> their initial rate of cooling ($|dT/dt|$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>JEE Main &bull; Conceptual Proof</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\left|\\frac{dQ}{dt}\\right| &= e\\sigma A(T_0^4 - T_s^4) = 4\\pi R^2 e\\sigma(T_0^4 - T_s^4) && \\text{(identical } R, e, T_0, T_s\\text{)} \\\\[6pt]
+\\left|\\frac{dT}{dt}\\right| &= \\frac{1}{ms}\\left|\\frac{dQ}{dt}\\right| \\propto \\frac{1}{m} && \\text{(since } m_{\\text{hollow}} < m_{\\text{solid}}\\text{)}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(i)</strong> Initial rate of heat loss is <strong>identical ($1 : 1$)</strong>. &nbsp;|&nbsp; <strong>(ii)</strong> The <strong>hollow sphere cools faster</strong> because of its smaller mass and heat capacity.</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
   },
+
   {
     id: 'xi-10-cbq-10',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'competitive',
-    title: 'CBQ 10: Bimetallic Thermostat Strip & Clamped Railway Track Stress',
-    sourceBadge: 'CBSE Applications (Expansion)',
-    pyqTag: 'CBQ • Bimetallic Strip & Thermal Stress',
-    content: `
-1. A flat bimetallic strip made by riveting **Brass ($\\alpha_B = 1.9 \\times 10^{-5}\\text{ K}^{-1}$)** onto **Invar/Steel ($\\alpha_S = 1.2 \\times 10^{-5}\\text{ K}^{-1}$)** is straight at room temperature. Which side forms the **outer convex arc** when heated?
-2. Why are small expansion gaps left between steel rails laid at $20^\\circ\\text{C}$ if summer peak reaches $50^\\circ\\text{C}$ ($Y = 2.0\\times 10^{11}\\text{ Pa}$, $\\alpha = 1.2\\times 10^{-5}\\text{ K}^{-1}$)?
-
-<details class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
-  <summary class="font-bold text-indigo-700 dark:text-cyan-400">Show Step-by-Step Solution & Answer</summary>
-  <div class="mt-2 space-y-2 text-sm">
-    <ol>
-      <li><strong>Bimetallic Bending:</strong> Because Brass expands more than Steel ($\\alpha_B > \\alpha_S$), the Brass strip grows longer and takes the **outer (convex) curve** while Steel stays on the inner concave arc — making thermostats open/close electrical contacts automatically!</li>
-      <li><strong>Suppressed Thermal Stress:</strong> Without gaps, rail constraints generate huge compressive stress $\\sigma_{\\text{th}} = Y\\alpha\\Delta T = (2.0\\times 10^{11})(1.2\\times 10^{-5})(30) = \\mathbf{7.2 \\times 10^7\\text{ Pa}}$ ($72\\text{ MPa}$!), buckling the railway tracks!</li>
-    </ol>
-  </div>
+    cbqGroup: 'conceptual',
+    title: 'CBQ 10: Two-Substance Heating Curve Diagnostic (P vs. Q)',
+    sourceBadge: 'CBSE Graph-Based CBQ',
+    pyqTag: 'Heating Curve • Slope & Plateau Analysis',
+    questionDiagram: renderCh10ProblemDiagramHtml('cbq10_q'),
+    solutionDiagram: renderCh10ProblemDiagramHtml('cbq10_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Equal masses ($1\\text{ kg}$) of <strong>Substance P</strong> and <strong>Substance Q</strong> are heated from the solid state to the liquid state at identical scales. From the graph, identify:</p>
+<p><strong>(i)</strong> higher solid specific heat, <strong>(ii)</strong> higher melting point, <strong>(iii)</strong> greater latent heat of fusion, and <strong>(iv)</strong> why temperature remains constant along the horizontal segments.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Graph CBQ &bull; Complete Diagnostic</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>
+<p><strong>(i) Higher solid specific heat:</strong> <strong>Q</strong> (gentler solid slope; since slope $= 1/(ms)$, smaller slope means larger $s$).</p>
+<p><strong>(ii) Higher melting point:</strong> <strong>Q</strong> (its horizontal plateau lies at a higher temperature $T$).</p>
+<p><strong>(iii) Greater latent heat of fusion:</strong> <strong>Q</strong> (its horizontal plateau is visibly wider: $Q_Q > Q_P \\implies L_{f,Q} > L_{f,P}$).</p>
+<p><strong>(iv) Constant plateau temperature:</strong> Supplied heat breaks intermolecular bonds, increasing <strong>potential energy</strong> rather than average molecular kinetic energy.</p>
+</div>
+</div>
+</div>
 </details>
-    `,
+</div>`,
+  },
+
+  {
+    id: 'xi-10-cbq-11',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'competitive',
+    cbqGroup: 'ar-case',
+    title: 'CBQ 11: Assertion–Reason — Frozen Lake & Aquatic Life',
+    sourceBadge: 'CBSE Assertion–Reason',
+    pyqTag: 'Anomalous Water • Board Classic',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p><strong>Assertion (A):</strong> In freezing winter climates, water at the bottom of a deep frozen lake stays liquid at $4^\\circ\\text{C}$ even when surface ice is below $0^\\circ\\text{C}$.</p>
+<p><strong>Reason (R):</strong> Water has maximum density at $4^\\circ\\text{C}$ and ice is a poor thermal conductor.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Assertion–Reason &bull; Verified Answer</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>Both A and R are true, and R is the correct explanation of A.</strong> Denser $4^\\circ\\text{C}$ water sinks to the lake bed while colder water rises to freeze into an insulating surface ice cap that prevents deeper freezing.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  {
+    id: 'xi-10-cbq-12',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'competitive',
+    cbqGroup: 'ar-case',
+    title: 'CBQ 12: Case-Study — Dewar Flask, Altitude Cooking & Kettle',
+    sourceBadge: 'CBSE Case Study',
+    pyqTag: 'Radiation • Boiling Point • Heating Time',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p><strong>(i)</strong> Explain how evacuated glass walls, silvered inner surfaces, and cork/plastic supports suppress heat loss in a Dewar (thermos) flask.</p>
+<p><strong>(ii)</strong> Why does water boil below $100^\\circ\\text{C}$ on high mountains, and how does a pressure cooker overcome this?</p>
+<p><strong>(iii)</strong> A $2.0\\text{ kW}$ immersion heater ($84\\%$ efficient) heats $1.0\\text{ kg}$ of water from $20^\\circ\\text{C}$ to $100^\\circ\\text{C}$ ($s_w = 4200\\text{ J kg}^{-1}\\text{ K}^{-1}$). Calculate the time required.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Case Study &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+Q &= m s_w \\Delta T = (1.0\\text{ kg})(4200\\text{ J kg}^{-1}\\text{ K}^{-1})(80\\text{ K}) = 3.36 \\times 10^5\\text{ J} \\\\[6pt]
+P_{\\text{eff}} &= 0.84 \\times 2000\\text{ W} = 1680\\text{ W} \\\\[6pt]
+t &= \\frac{Q}{P_{\\text{eff}}} = \\frac{3.36 \\times 10^5\\text{ J}}{1680\\text{ W}} = 200\\text{ s}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>
+<p><strong>(i)</strong> Vacuum blocks <strong>conduction &amp; convection</strong>; silvered faces minimize <strong>radiation</strong>; cork/plastic supports cut neck/base conduction.</p>
+<p><strong>(ii)</strong> Lower mountain pressure lowers the boiling point below $100^\\circ\\text{C}$; a pressure cooker traps steam above $1\\text{ atm}$, raising boiling point to $\\sim 120^\\circ\\text{C}$.</p>
+<p><strong>(iii)</strong> Time Required: $t = \\mathbf{200\\text{ s}}$ ($3\\text{ min } 20\\text{ s}$).</p>
+</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 ];
