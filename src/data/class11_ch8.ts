@@ -224,12 +224,14 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 <p><strong>Plasticity:</strong> The property of a body by virtue of which it shows no tendency to recover its original configuration and retains permanent deformation after the deforming force is removed—for example, <em>putty</em>, <em>wet mud</em>, and <em>wax</em>.</p>
 
 <h3>Microscopic Origin: The Spring–Ball Model of a Solid</h3>
-<p>The elastic behaviour of solids arises from interatomic (or intermolecular) forces. In NCERT's <strong>spring–ball model</strong>, atoms inside a crystal lattice are represented by rigid spheres connected to their nearest neighbours by tiny elastic springs, sitting at a stable equilibrium separation $r_0$ where the net force between adjacent atoms is zero.</p>
-<p>When a stretching force pulls atoms farther apart ($r &gt; r_0$), the springs extend and exert an <strong>attractive restoring force</strong> trying to draw them back to $r_0$. When a compressive force pushes atoms closer ($r &lt; r_0$), the springs compress and exert a <strong>strong repulsive restoring force</strong> pushing them back toward $r_0$. Once the external load is removed, these microscopic restoring forces snap the lattice smoothly back to equilibrium.</p>
+<p>In NCERT's <strong>spring–ball model</strong>, atoms inside a solid are modelled as spheres connected to nearest neighbours by tiny elastic springs:</p>
+<p><strong>Equilibrium ($r = r_0$):</strong> Atoms sit at stable separation $r_0$, where net interatomic force is zero.</p>
+<p><strong>Under Tension ($r > r_0$):</strong> Stretching pulls atoms apart, invoking an <strong>attractive restoring force</strong> back toward $r_0$.</p>
+<p><strong>Under Compression ($r < r_0$):</strong> Pushing atoms closer invokes a <strong>strong repulsive restoring force</strong> back toward $r_0$.</p>
 </div>
 
 <figure class="c11-tikz-card" id="fig-8-1a-spring-ball">
-<svg class="c11-tikz-svg" viewBox="0 0 560 220" width="100%" role="img" aria-label="NCERT Fig. 8.1(a): 3D Spring-Ball cubic lattice model of a solid showing atoms at equilibrium spacing r0 connected by elastic springs, alongside comparison panels for r greater than r0 (attraction) and r less than r0 (repulsion)">
+<svg class="c11-tikz-svg" viewBox="0 0 600 222" width="100%" role="img" aria-label="NCERT Fig. 8.1(a): 3D Spring-Ball cubic lattice model of a solid showing atoms at equilibrium spacing r0 connected by elastic springs, alongside comparison panels for r greater than r0 (attraction) and r less than r0 (repulsion)">
 <defs>
 <marker id="tk-c8-sb-f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
 <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-force-f"/>
@@ -249,11 +251,11 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 </radialGradient>
 </defs>
 
-<!-- Divider -->
-<line x1="292" y1="16" x2="292" y2="204" class="tk-geom-dashed" stroke-width="1"/>
+<!-- Divider (generous whitespace after spring label) -->
+<line x1="308" y1="16" x2="308" y2="206" class="tk-geom-dashed" stroke-width="1"/>
 
 <!-- Left Panel: 3D Cubic Spring-Ball Lattice -->
-<text x="148" y="24" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">3D Spring–Ball Lattice (Equilibrium r₀)</text>
+<text x="150" y="24" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">3D Spring–Ball Lattice (Equilibrium r₀)</text>
 
 <!-- Back face springs (depth offset +48, -32) -->
 <polyline points="116,48 124,42 132,54 140,42 148,54 156,42 164,54 172,42 180,54 188,42 196,48" fill="none" class="tk-muted" stroke="currentColor" stroke-width="1.25" opacity="0.7"/>
@@ -292,34 +294,35 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 <!-- Equilibrium spacing r0 dimension line -->
 <line x1="68" y1="186" x2="148" y2="186" class="tk-vel" stroke-width="1.3" marker-start="url(#tk-c8-sb-v)" marker-end="url(#tk-c8-sb-v)"/>
 <text x="108" y="201" text-anchor="middle" font-size="10" font-weight="700" font-style="italic" class="tk-vel-f">r₀ (F<tspan dy="2" font-size="7.2" font-style="normal">net</tspan><tspan dy="-2"> = 0)</tspan></text>
-<text x="234" y="96" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">Atoms = spheres</text>
-<text x="234" y="110" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">Interatomic bonds</text>
-<text x="234" y="122" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">= elastic springs</text>
+<!-- Clearly separated legend label with open gap from right grey spring (x=202) and divider (x=308) -->
+<text x="218" y="96" text-anchor="start" font-size="8.3" font-weight="600" class="tk-muted">Atoms = spheres</text>
+<text x="218" y="110" text-anchor="start" font-size="8.3" font-weight="600" class="tk-muted">Interatomic bonds</text>
+<text x="218" y="123" text-anchor="start" font-size="8.3" font-weight="600" class="tk-muted">= elastic springs</text>
 
 <!-- Right Panel: Stretching vs Compression -->
-<text x="428" y="24" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">Origin of Restoring Force</text>
+<text x="454" y="24" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">Origin of Restoring Force</text>
 
 <!-- Case 1: Stretched (r > r0) -->
-<text x="428" y="54" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-vel-f">Stretched: r &gt; r₀ (Attractive restoring force)</text>
-<polyline points="354,82 366,76 378,88 390,76 402,88 414,76 426,88 438,76 450,88 462,76 474,88 486,76 498,82" fill="none" class="tk-vel" stroke-width="1.6"/>
-<circle cx="348" cy="82" r="10.5" fill="url(#tk-c8-atom-front)"/>
-<circle cx="504" cy="82" r="10.5" fill="url(#tk-c8-atom-front)"/>
+<text x="454" y="54" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-vel-f">Stretched: r &gt; r₀ (Attractive restoring force)</text>
+<polyline points="380,82 392,76 404,88 416,76 428,88 440,76 452,88 464,76 476,88 488,76 500,88 512,76 524,82" fill="none" class="tk-vel" stroke-width="1.6"/>
+<circle cx="374" cy="82" r="10.5" fill="url(#tk-c8-atom-front)"/>
+<circle cx="530" cy="82" r="10.5" fill="url(#tk-c8-atom-front)"/>
 <!-- Inward attractive arrows -->
-<line x1="364" y1="103" x2="394" y2="103" class="tk-force" stroke-width="1.6" marker-end="url(#tk-c8-sb-f)"/>
-<line x1="490" y1="103" x2="460" y2="103" class="tk-force" stroke-width="1.6" marker-end="url(#tk-c8-sb-f)"/>
-<text x="427" y="106" text-anchor="middle" font-size="8.5" font-weight="700" class="tk-force-f">pulls back</text>
+<line x1="390" y1="103" x2="420" y2="103" class="tk-force" stroke-width="1.6" marker-end="url(#tk-c8-sb-f)"/>
+<line x1="516" y1="103" x2="486" y2="103" class="tk-force" stroke-width="1.6" marker-end="url(#tk-c8-sb-f)"/>
+<text x="453" y="106" text-anchor="middle" font-size="8.5" font-weight="700" class="tk-force-f">pulls back</text>
 
 <!-- Case 2: Compressed (r < r0) -->
-<text x="428" y="140" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-force-f">Compressed: r &lt; r₀ (Repulsive restoring force)</text>
-<polyline points="400,168 404,160 409,176 414,160 419,176 424,160 429,176 434,160 439,176 444,160 449,176 454,168" fill="none" class="tk-force" stroke-width="1.7"/>
-<circle cx="394" cy="168" r="10.5" fill="url(#tk-c8-atom-front)"/>
-<circle cx="460" cy="168" r="10.5" fill="url(#tk-c8-atom-front)"/>
+<text x="454" y="140" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-force-f">Compressed: r &lt; r₀ (Repulsive restoring force)</text>
+<polyline points="426,168 430,160 435,176 440,160 445,176 450,160 455,176 460,160 465,176 470,160 475,176 480,168" fill="none" class="tk-force" stroke-width="1.7"/>
+<circle cx="420" cy="168" r="10.5" fill="url(#tk-c8-atom-front)"/>
+<circle cx="486" cy="168" r="10.5" fill="url(#tk-c8-atom-front)"/>
 <!-- Outward repulsive arrows -->
-<line x1="382" y1="168" x2="352" y2="168" class="tk-force" stroke-width="1.6" marker-end="url(#tk-c8-sb-f)"/>
-<line x1="472" y1="168" x2="502" y2="168" class="tk-force" stroke-width="1.6" marker-end="url(#tk-c8-sb-f)"/>
-<text x="427" y="196" text-anchor="middle" font-size="8.5" font-weight="700" class="tk-muted">pushes back to r₀</text>
+<line x1="408" y1="168" x2="378" y2="168" class="tk-force" stroke-width="1.6" marker-end="url(#tk-c8-sb-f)"/>
+<line x1="498" y1="168" x2="528" y2="168" class="tk-force" stroke-width="1.6" marker-end="url(#tk-c8-sb-f)"/>
+<text x="453" y="196" text-anchor="middle" font-size="8.5" font-weight="700" class="tk-muted">pushes back to r₀</text>
 </svg>
-<figcaption><strong>Fig. 8.1(a) (NCERT):</strong> Spring–ball model of a crystalline solid. Atoms sit at equilibrium separation $r_0$ where net force vanishes; pulling them apart ($r &gt; r_0$) invokes attraction, whereas pushing them closer ($r &lt; r_0$) invokes strong repulsion.</figcaption>
+<figcaption><strong>Fig. 8.1(a) (NCERT):</strong> Spring–ball model of a crystalline solid. Atoms sit at equilibrium separation $r_0$ where net force vanishes; pulling them apart ($r > r_0$) invokes attraction, whereas pushing them closer ($r < r_0$) invokes strong repulsion.</figcaption>
 </figure>`,
   },
 
@@ -833,12 +836,26 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 
 <div class="c11-law-box">
 <div class="c11-callout-kicker">CBSE Conceptual Highlight &bull; Why Steel Is More Elastic Than Rubber</div>
-<p>In physics, <strong>elasticity</strong> measures <em>resistance to deformation and prompt recovery</em>, not stretchiness. For identical load $F$, original length $L$, and cross-sectional area $A$, the elongation is $\\Delta L = FL/(AY)$. Because steel stretches far less than rubber under the same load ($\\Delta L_{\\text{steel}} \\ll \\Delta L_{\\text{rubber}}$), it follows immediately that <strong>$Y_{\\text{steel}} &gt; Y_{\\text{rubber}}$</strong>—steel is far more elastic than rubber.</p>
+<p><strong>Elasticity</strong> measures <em>resistance to deformation and prompt recovery</em>, not stretchiness. For identical $F$, $L$, and $A$, elongation $\\Delta L = FL/(AY)$, so $\\Delta L_{\\text{steel}} \\ll \\Delta L_{\\text{rubber}} \\implies$ <strong>$Y_{\\text{steel}} > Y_{\\text{rubber}}$</strong>.</p>
 </div>
 
 <div class="c11-notes-lines">
 <h3>Experimental Determination (NCERT Twin-Wire Reference Method)</h3>
-<p>In the laboratory, two identical long wires of the same material are suspended side by side from a common rigid support: a <strong>reference wire</strong> carrying a constant tension weight and a main scale, and an <strong>experimental wire</strong> carrying a slotted load pan and a vernier scale. Using the reference wire automatically compensates for thermal expansion and any slight yielding of the rigid support. If a load mass $M$ stretches the wire of radius $r$ and length $L$ by $\\Delta L$, Young's modulus is obtained directly as $Y = MgL/(\\pi r^2 \\Delta L)$.</p>
+<p><strong>Setup:</strong> Two identical long wires hang side by side from a common rigid support—a <strong>reference wire</strong> (constant dead weight + main scale) and an <strong>experimental wire</strong> (slotted load pan + vernier scale).</p>
+<p><strong>Why Two Wires?</strong> Any thermal expansion or slight yielding of the support affects both wires equally and cancels out automatically.</p>
+<p><strong>Working Formula:</strong></p>
+</div>
+
+$$Y = \\frac{MgL}{\\pi r^2 \\Delta L}$$
+
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$M$</dt><dd class="flux-where-desc">Added slotted load mass <span class="flux-where-unit">(kg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$r$</dt><dd class="flux-where-desc">Uniform wire radius <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$L$</dt><dd class="flux-where-desc">Original wire length <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta L$</dt><dd class="flux-where-desc">Measured vernier extension <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
 </div>`,
   },
 
@@ -914,8 +931,8 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 </div>
 
 <div class="c11-notes-lines">
-<p><strong>Physical Meaning of the Negative Sign:</strong> An increase in uniform pressure ($\\Delta P &gt; 0$) always compresses the body and reduces its volume ($\\Delta V &lt; 0$). The explicit minus sign guarantees that $B$ is always a <strong>positive</strong> quantity for every stable substance.</p>
-<p><strong>Compressibility ($k$):</strong> Defined as the reciprocal of the bulk modulus, compressibility measures the fractional decrease in volume per unit increase in applied pressure:</p>
+<p><strong>Physical Meaning of the Negative Sign:</strong> Raising pressure ($\\Delta P > 0$) always reduces volume ($\\Delta V < 0$); the minus sign keeps $B$ <strong>positive</strong> for every stable substance.</p>
+<p><strong>Compressibility ($k$):</strong> Reciprocal of bulk modulus—fractional volume decrease per unit pressure increase:</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
@@ -937,7 +954,8 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 
 <div class="c11-law-box">
 <div class="c11-callout-kicker">Solids vs. Liquids vs. Gases Ordering</div>
-<p>Because atoms are tightly bound in solids, moderately close in liquids, and far apart in gases, the bulk modulus follows <strong>$B_{\\text{solids}} &gt; B_{\\text{liquids}} \\gg B_{\\text{gases}}$</strong>. Consequently, compressibility follows the reverse hierarchy: <strong>$k_{\\text{solids}} &lt; k_{\\text{liquids}} \\ll k_{\\text{gases}}$</strong>—gases are roughly a million times more compressible than solids.</p>
+<p><strong>Bulk Modulus:</strong> $B_{\\text{solids}} > B_{\\text{liquids}} \\gg B_{\\text{gases}}$ (tightly bound solids resist compression most).</p>
+<p><strong>Compressibility:</strong> $k_{\\text{solids}} < k_{\\text{liquids}} \\ll k_{\\text{gases}}$ (gases are ~$10^6\\times$ more compressible than solids).</p>
 </div>`,
   },
 
@@ -952,8 +970,7 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
     sourceBadge: 'NCERT §8.5.4',
     pyqTag: 'Lateral vs. Longitudinal Strain • Elastic Constants',
     content: `<div id="poissons-ratio" class="scroll-mt-32 c11-notes-lines">
-<p>When a cylindrical wire of original length $L$ and diameter $d$ is stretched along its length by an elongation $\\Delta L$, it simultaneously becomes slightly thinner—its diameter contracts by $\\Delta d &lt; 0$. The fractional change perpendicular to the load ($-\\Delta d/d$) is called <strong>lateral strain</strong>, while $\\Delta L/L$ is the <strong>longitudinal strain</strong>.</p>
-<p>Within the proportional limit, Siméon Poisson showed that the ratio of lateral strain to longitudinal strain is a constant characteristic of the material, known as <strong>Poisson's ratio ($\\sigma$)</strong>:</p>
+<p>Stretching a wire of length $L$ and diameter $d$ by $\\Delta L$ causes lateral contraction $\\Delta d < 0$. The ratio of lateral strain ($-\\Delta d/d$) to longitudinal strain ($\\Delta L/L$) defines <strong>Poisson's ratio ($\\sigma$)</strong>:</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
@@ -973,11 +990,9 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
 </div>
 
 <div class="c11-notes-lines">
-<p>The negative sign ensures that $\\sigma$ is positive for ordinary solids that narrow when stretched ($\\Delta L &gt; 0$ implies $\\Delta d &lt; 0$). The theoretical elastic limits for an isotropic solid are <strong>$-1 &lt; \\sigma \\le 0.5$</strong>. Most practical engineering metals lie in the narrow range <strong>$0.28$ to $0.30$</strong> (steel $\\approx 0.28\\text{–}0.30$, aluminium alloy $\\approx 0.33$), whereas nearly incompressible rubber approaches $\\sigma \\approx 0.50$.</p>
-<p>For reference in isotropic solids, the three elastic moduli and Poisson's ratio are linked by the exact relations:</p>
-</div>
-
-$$Y = 2G(1 + \\sigma) = 3B(1 - 2\\sigma)$$`,
+<p><strong>Theoretical Bounds:</strong> For any isotropic elastic solid, <strong>$-1 < \\sigma \\le 0.5$</strong> (negative sign ensures $\\sigma > 0$ when $\\Delta L > 0$ and $\\Delta d < 0$).</p>
+<p><strong>Typical Values:</strong> Engineering metals sit at <strong>$0.28\\text{–}0.30$</strong> (steel), aluminium alloy $\\approx 0.33$, and nearly incompressible rubber approaches $0.50$. For reference: $Y = 2G(1 + \\sigma) = 3B(1 - 2\\sigma)$.</p>
+</div>`,
   },
 
   {
@@ -996,7 +1011,12 @@ $$Y = 2G(1 + \\sigma) = 3B(1 - 2\\sigma)$$`,
 <div class="flux-flowing-deriv-head">
 <span class="flux-flowing-deriv-kicker">Derivation A &bull; Elastic Potential Energy ($U$) &amp; Energy Density ($u$)</span>
 </div>
-<p>Consider a uniform wire of natural length $L$, cross-sectional area $A$, and Young's modulus $Y$ stretched quasi-statically within the proportional limit to a final elongation $\\Delta L$. At any intermediate extension $x$, the internal restoring tension opposing the pull follows Hooke's law as $F(x) = (YA/L)x$.</p>
+<p>Consider a uniform wire of natural length $L$, area $A$, and Young's modulus $Y$ stretched quasi-statically by a final elongation $\\Delta L$. At any intermediate stretch $x$, Young's modulus relates the internal restoring force $F(x)$ to $x$:</p>
+
+$$\\begin{aligned}
+Y &= \\frac{\\text{Tensile stress}}{\\text{Longitudinal strain}} = \\frac{F(x)/A}{x/L} \\\\[6pt]
+\\implies F(x) &= \\frac{YA}{L}\\,x
+\\end{aligned}$$
 
 <figure class="c11-tikz-card" id="fig-8-3b-work-integral">
 <svg class="c11-tikz-svg" viewBox="0 0 490 220" width="100%" role="img" aria-label="Stretched wire of length L with elemental extension dx alongside linear force-extension graph F(x) showing stored elastic potential energy U equal to the shaded triangular area ½FΔL">
@@ -1051,20 +1071,31 @@ $$Y = 2G(1 + \\sigma) = 3B(1 - 2\\sigma)$$`,
 <figcaption><strong>Schematic:</strong> Integrating elemental work $dW = F(x)\\,dx = (YA/L)x\\,dx$ from $x = 0$ to $x = \\Delta L$ equals the shaded right triangle area $U = \\frac{1}{2}F\\,\\Delta L$.</figcaption>
 </figure>
 
-<p>The infinitesimal work done by the external pulling agent in producing an additional small extension $dx$ is $dW = F(x)\\,dx$. Integrating smoothly from $x = 0$ to the final elongation $x = \\Delta L$ gives the total work stored inside the wire as elastic potential energy $U$:</p>
+<p>The infinitesimal work done in producing an additional small stretch $dx$ is:</p>
+
+$$dW = F(x)\\,dx = \\frac{YA}{L}\\,x\\,dx$$
+
+<p>Integrating from $x = 0$ to the final elongation $x = \\Delta L$ gives the total work stored as elastic potential energy $U$:</p>
 
 $$\\begin{aligned}
-U = W &= \\int_0^{\\Delta L} F(x)\\,dx \\\\[6pt]
-      &= \\int_0^{\\Delta L} \\frac{YA}{L}\\,x\\,dx \\\\[6pt]
-      &= \\frac{YA}{L}\\left[\\frac{x^2}{2}\\right]_0^{\\Delta L} \\\\[6pt]
-      &= \\frac{1}{2}\\left(\\frac{YA\\,\\Delta L}{L}\\right)\\Delta L = \\frac{1}{2}\\,F\\,\\Delta L
+U = W &= \\int_0^{\\Delta L} \\frac{YA}{L}\\,x\\,dx \\\\[6pt]
+      &= \\frac{YA}{L} \\int_0^{\\Delta L} x\\,dx && \\text{(pull out constant } YA/L\\text{)} \\\\[6pt]
+      &= \\frac{YA}{L}\\left[\\frac{x^2}{2}\\right]_0^{\\Delta L} && \\text{(power rule)} \\\\[6pt]
+      &= \\frac{YA}{L}\\left(\\frac{(\\Delta L)^2}{2} - 0\\right) && \\text{(substitute limits)} \\\\[6pt]
+      &= \\frac{1}{2}\\left(\\frac{YA\\,\\Delta L}{L}\\right)\\Delta L = \\frac{1}{2}\\,F\\,\\Delta L && \\text{(since } F = YA\\,\\Delta L/L\\text{)}
 \\end{aligned}$$
 
-<p>Dividing this total stored energy $U$ by the wire's volume $V = AL$ defines the <strong>elastic potential energy density ($u$)</strong>, i.e., energy stored per unit volume:</p>
+<p>Dividing total stored energy $U$ by the wire volume $V = AL$ yields the <strong>elastic energy density ($u$)</strong>:</p>
+
+$$\\begin{aligned}
+u = \\frac{U}{AL} &= \\frac{1}{2}\\left(\\frac{F}{A}\\right)\\left(\\frac{\\Delta L}{L}\\right) \\\\[6pt]
+                 &= \\frac{1}{2}\\,\\sigma\\,\\varepsilon \\\\[6pt]
+                 &= \\frac{1}{2}\\,Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y} && \\text{(using } \\sigma = Y\\varepsilon\\text{)}
+\\end{aligned}$$
 
 <div class="flux-key-eq-wrap select-text">
 <div class="flux-key-eq-card">
-<div class="flux-key-eq-math">$$u = \\frac{U}{AL} = \\frac{1}{2}\\left(\\frac{F}{A}\\right)\\left(\\frac{\\Delta L}{L}\\right) = \\frac{1}{2}\\,\\sigma\\,\\varepsilon = \\frac{1}{2}\\,Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}$$</div>
+<div class="flux-key-eq-math">$$u = \\frac{U}{AL} = \\frac{1}{2}\\,\\sigma\\,\\varepsilon = \\frac{1}{2}\\,Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}$$</div>
 <span class="flux-key-eq-num" aria-label="Equation (8.11)">(8.11)</span>
 </div>
 <div class="flux-key-eq-meta">U: J, [M L² T⁻²] &middot; u: J m⁻³, [M L⁻¹ T⁻²]</div>
@@ -1087,14 +1118,26 @@ U = W &= \\int_0^{\\Delta L} F(x)\\,dx \\\\[6pt]
 <div class="flux-flowing-deriv-head">
 <span class="flux-flowing-deriv-kicker">Derivation B &bull; Elongation of a Uniform Hanging Rod Under Its Own Weight</span>
 </div>
-<p>Consider a uniform rod of mass $M$, natural length $L$, cross-sectional area $A$, density $\\rho = M/(AL)$, and Young's modulus $Y$ suspended vertically from a rigid ceiling. An infinitesimal slice of thickness $dx$ located at distance $x$ above the free bottom end supports the weight of the segment hanging below it, namely $F(x) = (Mg/L)x$.</p>
-<p>This local tension stretches the slice $dx$ by $d(\\Delta L) = F(x)\\,dx/(AY)$. Integrating all infinitesimal elongations continuously from the free bottom end ($x = 0$) to the rigid support ($x = L$) gives the total self-weight elongation:</p>
+<p>Consider a uniform rod of mass $M$, length $L$, area $A$, and density $\\rho = M/(AL)$ hanging vertically from a rigid ceiling. An infinitesimal slice $dx$ at distance $x$ above the free bottom end supports the weight of the segment below it:</p>
 
 $$\\begin{aligned}
-\\Delta L &= \\int_0^L \\frac{F(x)}{AY}\\,dx \\\\[6pt]
-         &= \\frac{Mg}{AYL}\\int_0^L x\\,dx \\\\[6pt]
-         &= \\frac{Mg}{AYL}\\left[\\frac{x^2}{2}\\right]_0^L \\\\[6pt]
-         &= \\frac{MgL}{2AY} = \\frac{\\rho g L^2}{2Y}
+\\lambda &= \\frac{M}{L} && \\text{(mass per unit length)} \\\\[6pt]
+m(x) &= \\lambda x = \\frac{M}{L}\\,x && \\text{(mass hanging below } x\\text{)} \\\\[6pt]
+F(x) &= m(x)\\,g = \\frac{Mg}{L}\\,x && \\text{(local tensile force)}
+\\end{aligned}$$
+
+<p>This tension stretches the slice $dx$ by the infinitesimal elongation:</p>
+
+$$d(\\Delta L) = \\frac{F(x)\\,dx}{AY} = \\frac{Mg}{AYL}\\,x\\,dx$$
+
+<p>Integrating continuously from the free bottom end ($x = 0$) to the rigid support ($x = L$):</p>
+
+$$\\begin{aligned}
+\\Delta L &= \\int_0^L \\frac{Mg}{AYL}\\,x\\,dx \\\\[6pt]
+         &= \\frac{Mg}{AYL} \\int_0^L x\\,dx && \\text{(pull out constant } Mg/(AYL)\\text{)} \\\\[6pt]
+         &= \\frac{Mg}{AYL}\\left[\\frac{x^2}{2}\\right]_0^L && \\text{(power rule)} \\\\[6pt]
+         &= \\frac{MgL}{2AY} \\\\[6pt]
+         &= \\frac{(\\rho AL)gL}{2AY} = \\frac{\\rho g L^2}{2Y} && \\text{(substitute } M = \\rho AL\\text{)}
 \\end{aligned}$$
 
 <div class="flux-key-eq-wrap select-text">
@@ -1142,7 +1185,11 @@ $$\\begin{aligned}
 
 <div class="flux-key-eq-wrap select-text">
 <div class="flux-key-eq-card">
-<div class="flux-key-eq-math">$$A = \\pi r^2 \\ge \\frac{Mg}{\\sigma_y}$$</div>
+<div class="flux-key-eq-math">$$\\begin{aligned}
+\\sigma = \\frac{Mg}{\\pi r^2} &\\le \\sigma_y \\\\[6pt]
+\\implies A &\\ge \\frac{Mg}{\\sigma_y} \\\\[6pt]
+\\implies r &\\ge \\sqrt{\\frac{Mg}{\\pi \\sigma_y}}
+\\end{aligned}$$</div>
 <span class="flux-key-eq-num" aria-label="Equation (8.13)">(8.13)</span>
 </div>
 <div class="flux-key-eq-meta">Minimum Safe Area &amp; Radius &middot; SI Unit of A: m²</div>
@@ -1157,7 +1204,8 @@ $$\\begin{aligned}
 </div>
 
 <div class="c11-notes-lines">
-<p>For NCERT's classic benchmark of lifting $M = 10^4\\text{ kg}$ (about $10\\text{ tonnes}$) using mild steel ($\\sigma_y \\approx 3 \\times 10^8\\text{ Pa}$), the bare minimum radius is $r \\approx 1\\text{ cm}$. Applying a practical <strong>factor of safety of $10$</strong> against dynamic shock loads raises the design radius to <strong>$r \\approx 3\\text{ cm}$</strong> ($6\\text{ cm}$ diameter). Because a solid steel rod $6\\text{ cm}$ thick is rigid and impossible to wind around pulleys, engineers <strong>braid many thin steel wires together</strong>—achieving the same load-bearing area while preserving flexibility and ease of manufacture.</p>
+<p><strong>Safety Factor (NCERT Benchmark):</strong> Lifting $M = 10^4\\text{ kg}$ with mild steel ($\\sigma_y \\approx 3 \\times 10^8\\text{ Pa}$) gives minimum $r \\approx 1\\text{ cm}$; a safety factor of $10$ raises this to <strong>$r \\approx 3\\text{ cm}$</strong> ($6\\text{ cm}$ diameter).</p>
+<p><strong>Why Braided Wires?</strong> A solid $6\\text{ cm}$ steel rod is too rigid to wind over pulleys—braiding thin steel wires keeps the same area while preserving flexibility.</p>
 
 <h3>8.6.2 Bending (Sag) of Bridges &amp; I-Shaped Girders</h3>
 <p>A uniform rectangular bar of span length $l$, breadth $b$, depth $d$, and Young's modulus $Y$ supported at both ends and loaded centrally with weight $W$ bends downward at its midpoint by sag $\\delta$:</p>
@@ -1238,17 +1286,21 @@ $$\\begin{aligned}
 </figure>
 
 <div class="c11-notes-lines">
-<p>Because $\\delta \\propto 1/d^3$, increasing the vertical depth $d$ suppresses sag far more powerfully than increasing breadth $b$: doubling $d$ cuts sag by a factor of <strong>$8$</strong> ($2^3$), whereas doubling $b$ merely halves it. However, an overly deep and narrow rectangular bar becomes prone to sideways <strong>buckling</strong> under heavy load. Since internal bending stress peaks at the top surface (<em>compression</em>) and bottom surface (<em>tension</em>) while nearly vanishing along the central <em>neutral axis</em>, engineers adopt an <strong>I-shaped cross-section</strong>—removing lightly stressed core steel while concentrating material in broad outer flanges. This maximizes load capacity, prevents buckling, and saves both dead weight and cost.</p>
+<p><strong>Depth vs. Breadth ($\\delta \\propto 1/d^3$):</strong> Doubling depth $d$ reduces sag by a factor of <strong>$8$ ($2^3$)</strong>, whereas doubling breadth $b$ only halves it.</p>
+<p><strong>Buckling Trade-Off:</strong> Making a rectangular bar too deep and narrow causes sideways <strong>buckling</strong> under heavy load.</p>
+<p><strong>Why an I-Shaped Cross-Section?</strong> Bending stress peaks at the top (<strong>compression</strong>) and bottom (<strong>tension</strong>) surfaces and nearly vanishes along the central <strong>neutral axis</strong>—removing lightly stressed core steel and concentrating it in broad flanges maximizes strength, prevents buckling, and cuts weight &amp; cost.</p>
 
 <h3>8.6.3 Maximum Height of a Mountain on Earth</h3>
-<p>Consider a mountain of height $h$ formed of crustal rock with typical density $\\rho \\approx 3 \\times 10^3\\text{ kg m}^{-3}$ and elastic shear limit $\\sigma_{\\text{shear}} \\approx 3 \\times 10^8\\text{ Pa}$. At the base of the mountain, the vertical weight pressure of the overlying rock column is $h\\rho g$, which produces an oblique shearing stress of comparable magnitude inside the base rock. For the mountain not to collapse by flowing plastically outward under its own weight, this base stress must not exceed the elastic shear limit ($h\\rho g \\le \\sigma_{\\text{shear}}$):</p>
+<p><strong>Base Stress Condition:</strong> A mountain of height $h$ and crustal rock density $\\rho \\approx 3 \\times 10^3\\text{ kg m}^{-3}$ exerts vertical pressure $h\\rho g$ at its base, generating an oblique shearing stress of comparable magnitude.</p>
+<p><strong>Stability Limit:</strong> To prevent the base rock from flowing plastically outward, this stress must not exceed the elastic shear limit $\\sigma_{\\text{shear}} \\approx 3 \\times 10^8\\text{ Pa}$.</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
 <div class="flux-key-eq-card">
 <div class="flux-key-eq-math">$$\\begin{aligned}
 h\\rho g &\\le \\sigma_{\\text{shear}} \\\\[6pt]
-h_{\\max} &\\approx \\frac{\\sigma_{\\text{shear}}}{\\rho g} \\approx \\frac{3 \\times 10^8}{(3 \\times 10^3)(10)} = 10^4\\text{ m} = 10\\text{ km}
+\\implies h_{\\max} &= \\frac{\\sigma_{\\text{shear}}}{\\rho g} \\\\[6pt]
+h_{\\max} &\\approx \\frac{3 \\times 10^8\\text{ Pa}}{(3 \\times 10^3\\text{ kg m}^{-3})(10\\text{ m s}^{-2})} = 10^4\\text{ m} = 10\\text{ km}
 \\end{aligned}$$</div>
 <span class="flux-key-eq-num" aria-label="Equation (8.15)">(8.15)</span>
 </div>

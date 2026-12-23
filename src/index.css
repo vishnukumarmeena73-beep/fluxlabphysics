@@ -1830,11 +1830,19 @@ svg.diag-svg text {
 }
 
 .physics-prose.class10-editorial-note.c11-editorial-note h3:not(.not-prose *),
-.physics-prose.class10-editorial-note.c11-editorial-note h4:not(.not-prose *),
-.physics-prose.c11-editorial-note h3:not(.not-prose *),
-.physics-prose.c11-editorial-note h4:not(.not-prose *) {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+.physics-prose.c11-editorial-note h3:not(.not-prose *) {
+  font-family: 'Source Serif 4', Georgia, serif;
   letter-spacing: -0.015em;
+  border-left: none !important;
+  padding-left: 0 !important;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.physics-prose.class10-editorial-note.c11-editorial-note h4:not(.not-prose *),
+.physics-prose.c11-editorial-note h4:not(.not-prose *) {
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.06em;
   border-left: none !important;
   padding-left: 0 !important;
   margin-top: 0.35rem;

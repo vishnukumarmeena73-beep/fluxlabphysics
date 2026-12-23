@@ -955,8 +955,16 @@ function balanceBracesInMath(tex: string): string {
   return out;
 }
 
+function decodeHtmlEntitiesInMath(tex: string): string {
+  return tex
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
 function renderLatexWithKatex(tex: string, displayMode: boolean): string {
-  let cleaned = balanceBracesInMath(healBareCommandsInsideMath(healCorruptedLatex(String(tex || '').trim())));
+  const decoded = decodeHtmlEntitiesInMath(String(tex || '').trim());
+  let cleaned = balanceBracesInMath(healBareCommandsInsideMath(healCorruptedLatex(decoded)));
   cleaned = cleaned.replace(/^\$+|\$+$/g, '').trim();
   if (!cleaned) return '';
   if (typeof window !== 'undefined' && window.katex && typeof window.katex.renderToString === 'function') {

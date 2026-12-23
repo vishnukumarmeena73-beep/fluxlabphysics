@@ -2711,7 +2711,13 @@
           if (s.includes('class="katex') || s.includes('katex-html')) return s;
 
           const renderWithKatex = (expr, displayMode) => {
-            let clean = String(expr || '').trim().replace(/^\$+|\$+$/g, '').trim();
+            let clean = String(expr || '')
+              .trim()
+              .replace(/&lt;/g, '<')
+              .replace(/&gt;/g, '>')
+              .replace(/&amp;/g, '&')
+              .replace(/^\$+|\$+$/g, '')
+              .trim();
             if (!clean) return '';
             clean = clean.replace(/\\text\{([^{}]*?)&([^{}]*?)\}/g, '\\text{$1\\&$2}');
             if (typeof window !== 'undefined' && window.katex && typeof window.katex.renderToString === 'function') {
