@@ -189,6 +189,171 @@ export const CH10_THERMAL_DIAGRAMS: Record<string, Ch10DiagramEntry> = {
       <text x="508" y="259" text-anchor="middle" font-size="9.1" font-weight="600" font-family="Inter, sans-serif" fill="#64748b">Aquatic life survives safely in liquid water at 4 °C</text>
     </svg>`,
   },
+
+  fig_10_3_heating_curve: {
+    caption:
+      '<strong>Figure 10.3 (NCERT):</strong> Heating and phase-change curve for 1 kg of pure water from −20 °C to 120 °C at 1 atm. The boiling plateau (L<sub>v</sub> = 22.6 × 10⁵ J kg⁻¹) is approximately 6.8× wider than the melting plateau (L<sub>f</sub> = 3.33 × 10⁵ J kg⁻¹), and ice warms steeper than liquid water because s<sub>ice</sub> &lt; s<sub>water</sub>.',
+    svg: `<svg class="w-full max-w-[660px] mx-auto h-auto block" viewBox="0 0 660 302" role="img" aria-label="Proportional 5-segment heating and phase change curve of water from minus 20 to 120 degrees Celsius with melting and boiling plateaus">
+      <!-- Title -->
+      <text x="330" y="22" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Heating &amp; Phase-Change Curve of Water (T vs. Heat Q, 1 atm)</text>
+
+      <!-- Horizontal dashed guide lines at 0 °C (y=211) and 100 °C (y=79) -->
+      <line x1="68" y1="211" x2="612" y2="211" stroke="#0284c7" stroke-width="1" stroke-dasharray="4 4" opacity="0.32"/>
+      <line x1="68" y1="79" x2="612" y2="79" stroke="#e11d48" stroke-width="1" stroke-dasharray="4 4" opacity="0.32"/>
+
+      <!-- Zero-overhang axes strictly from (68, 240) -->
+      <line x1="68" y1="240" x2="616" y2="240" class="d8-ink-s" stroke-width="1.8"/>
+      <polygon points="616,235.5 626,240 616,244.5" class="d8-ink-f"/>
+      <line x1="68" y1="240" x2="68" y2="42" class="d8-ink-s" stroke-width="1.8"/>
+      <polygon points="63.5,42 68,32 72.5,42" class="d8-ink-f"/>
+
+      <!-- Axis Labels -->
+      <text x="342" y="286" text-anchor="middle" font-size="11" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">Heat Supplied Q (proportional scale →)</text>
+      <text x="18" y="142" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f" transform="rotate(-90 18 142)">Temperature T (°C)</text>
+
+      <!-- Y-axis Ticks: -20 (238), 0 (211), 50 (145), 100 (79), 120 (52) -->
+      <g font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="end">
+        <line x1="64" y1="238" x2="68" y2="238" class="d8-ink-s" stroke-width="1.2"/>
+        <text x="60" y="241" class="d8-ink-f">−20</text>
+        <line x1="64" y1="211" x2="68" y2="211" stroke="#0284c7" stroke-width="1.3"/>
+        <text x="60" y="214" fill="#0284c7">0</text>
+        <line x1="64" y1="145" x2="68" y2="145" class="d8-ink-s" stroke-width="1.2"/>
+        <text x="60" y="148" class="d8-ink-f">50</text>
+        <line x1="64" y1="79" x2="68" y2="79" stroke="#e11d48" stroke-width="1.3"/>
+        <text x="60" y="82" fill="#e11d48">100</text>
+        <line x1="64" y1="52" x2="68" y2="52" class="d8-ink-s" stroke-width="1.2"/>
+        <text x="60" y="55" class="d8-ink-f">120</text>
+      </g>
+
+      <!-- Subtle vertical drop lines marking plateau boundaries -->
+      <line x1="80" y1="211" x2="80" y2="240" stroke="#0d9488" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <line x1="136" y1="211" x2="136" y2="240" stroke="#0d9488" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <line x1="206" y1="79" x2="206" y2="240" stroke="#d97706" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+      <line x1="586" y1="79" x2="586" y2="240" stroke="#d97706" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+
+      <!-- 5-Segment Proportional Heating Curve -->
+      <!-- 1. Ice warming: (68,238) -> (80,211) [dx=12, steep slope] -->
+      <line x1="68" y1="238" x2="80" y2="211" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- 2. Melting plateau: (80,211) -> (136,211) [dx=56] -->
+      <line x1="80" y1="211" x2="136" y2="211" stroke="#0d9488" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- 3. Liquid warming: (136,211) -> (206,79) [dx=70, gentler than ice] -->
+      <line x1="136" y1="211" x2="206" y2="79" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- 4. Boiling plateau: (206,79) -> (586,79) [dx=380 ≈ 6.79 × 56!] -->
+      <line x1="206" y1="79" x2="586" y2="79" stroke="#d97706" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- 5. Steam warming: (586,79) -> (600,52) [dx=14] -->
+      <line x1="586" y1="79" x2="600" y2="52" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/>
+
+      <!-- Glowing transition vertex markers -->
+      <circle cx="80" cy="211" r="4" fill="#0d9488" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="136" cy="211" r="4" fill="#0d9488" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="206" cy="79" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="586" cy="79" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+
+      <!-- Clean Non-Overlapping Labels with Proper SVG Subscripts -->
+      <text x="88" y="232" font-size="9.4" font-weight="700" font-family="Inter, sans-serif" fill="#0284c7">Ice</text>
+
+      <!-- Melting plateau label cleanly below -->
+      <text x="108" y="257" text-anchor="middle" font-size="9.4" font-weight="700" font-family="Inter, sans-serif" fill="#0d9488">Q = mL<tspan baselineShift="sub" fontSize="7.4">f</tspan></text>
+      <text x="108" y="198" text-anchor="middle" font-size="9" font-weight="700" font-family="Inter, sans-serif" fill="#0d9488">Ice + Water (0 °C)</text>
+
+      <!-- Liquid warming label rotated neatly beside segment -->
+      <text x="163" y="146" text-anchor="middle" font-size="9.4" font-weight="700" font-family="Inter, sans-serif" fill="#0284c7" transform="rotate(-62 163 146)">Liquid Water</text>
+
+      <!-- Boiling plateau label cleanly above + width comparison bracket below -->
+      <text x="396" y="66" text-anchor="middle" font-size="10.2" font-weight="800" font-family="Inter, sans-serif" fill="#d97706">Water + Steam (100 °C): Q = mL<tspan baselineShift="sub" fontSize="8">v</tspan></text>
+      <line x1="210" y1="252" x2="582" y2="252" stroke="#d97706" stroke-width="1.4"/>
+      <line x1="210" y1="247" x2="210" y2="257" stroke="#d97706" stroke-width="1.4"/>
+      <line x1="582" y1="247" x2="582" y2="257" stroke="#d97706" stroke-width="1.4"/>
+      <text x="396" y="266" text-anchor="middle" font-size="9.3" font-weight="700" font-family="Inter, sans-serif" fill="#d97706">Boiling plateau (~6.8× wider than melting)</text>
+
+      <!-- Steam label cleanly left of top-right rise -->
+      <text x="582" y="51" text-anchor="end" font-size="9.8" font-weight="800" font-family="Inter, sans-serif" fill="#e11d48">Steam</text>
+    </svg>`,
+  },
+
+  fig_10_4_phase_diagram: {
+    caption:
+      '<strong>Figure 10.4 (NCERT):</strong> Schematic P–T phase diagram of water (not to linear pressure scale). Notice that the fusion curve slopes slightly leftward (negative slope), showing that higher pressure lowers the melting point of ice (regelation). All three curves meet at the unique Triple Point (0.01 °C, 0.006 atm).',
+    svg: `<svg class="w-full max-w-[640px] mx-auto h-auto block" viewBox="0 0 640 302" role="img" aria-label="Phase diagram of water plotting pressure vs temperature with solid, liquid, vapour regions, negative-slope fusion curve, vaporization curve, sublimation curve, and triple point">
+      <!-- Title -->
+      <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Phase Diagram of Water (Pressure P vs. Temperature T)</text>
+
+      <!-- Shaded Phase Regions (strictly bounded inside axes x:74..588, y:44..248) -->
+      <!-- SOLID (Ice) region -->
+      <path d="M 74 44 L 218 44 Q 236 118 258 198 Q 168 224 84 248 L 74 248 Z" fill="#bae6fd" opacity="0.32"/>
+      <!-- LIQUID (Water) region -->
+      <path d="M 218 44 L 560 44 Q 512 88 468 118 Q 372 172 258 198 Q 236 118 218 44 Z" fill="#38bdf8" opacity="0.22"/>
+      <!-- VAPOUR (Steam) region -->
+      <path d="M 84 248 Q 168 224 258 198 Q 372 172 468 118 Q 512 88 560 44 L 588 44 L 588 248 Z" fill="#fed7aa" opacity="0.28"/>
+
+      <!-- Zero-overhang axes strictly from O(74, 248) -->
+      <line x1="74" y1="248" x2="594" y2="248" class="d8-ink-s" stroke-width="1.8"/>
+      <polygon points="594,243.5 604,248 594,252.5" class="d8-ink-f"/>
+      <line x1="74" y1="248" x2="74" y2="42" class="d8-ink-s" stroke-width="1.8"/>
+      <polygon points="69.5,42 74,32 78.5,42" class="d8-ink-f"/>
+
+      <!-- Axis Titles -->
+      <text x="336" y="288" text-anchor="middle" font-size="11" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">Temperature T (°C) →</text>
+      <text x="20" y="148" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f" transform="rotate(-90 20 148)">Pressure P (atm)</text>
+
+      <!-- Horizontal 1 atm reference line (y = 118) -->
+      <line x1="74" y1="118" x2="578" y2="118" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.65"/>
+      <text x="68" y="122" text-anchor="end" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" class="d8-ink-f">1.0</text>
+      <text x="68" y="201" text-anchor="end" font-size="8.6" font-weight="700" font-family="JetBrains Mono, monospace" fill="#dc2626">0.006</text>
+
+      <!-- Vertical drops for Normal M.P. (0 °C at x=236) and Normal B.P. (100 °C at x=468) -->
+      <line x1="236" y1="118" x2="236" y2="248" stroke="#0284c7" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.55"/>
+      <line x1="468" y1="118" x2="468" y2="248" stroke="#ea580c" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.55"/>
+      <line x1="258" y1="198" x2="258" y2="248" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.55"/>
+      <line x1="74" y1="198" x2="258" y2="198" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.45"/>
+
+      <!-- X-axis Temperature Ticks -->
+      <text x="233" y="263" text-anchor="end" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0284c7">0 °C</text>
+      <text x="266" y="263" text-anchor="start" font-size="8.6" font-weight="700" font-family="JetBrains Mono, monospace" fill="#dc2626">0.01 °C</text>
+      <text x="468" y="263" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#ea580c">100 °C</text>
+
+      <!-- Three Equilibrium Phase Boundary Curves -->
+      <!-- Sublimation curve -->
+      <path d="M 84 248 Q 168 224 258 198" fill="none" stroke="#6366f1" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Fusion curve (NEGATIVE slope — tilts leftward!) -->
+      <path d="M 258 198 Q 236 118 218 44" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Vaporisation curve -->
+      <path d="M 258 198 Q 372 172 468 118 Q 512 88 560 44" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- Region Labels -->
+      <text x="148" y="138" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" fill="#0369a1" opacity="0.9">SOLID</text>
+      <text x="148" y="153" text-anchor="middle" font-size="10" font-weight="600" font-family="Inter, sans-serif" fill="#0369a1">(Ice)</text>
+
+      <text x="352" y="96" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" fill="#0284c7" opacity="0.9">LIQUID</text>
+      <text x="352" y="111" text-anchor="middle" font-size="10" font-weight="600" font-family="Inter, sans-serif" fill="#0284c7">(Water)</text>
+
+      <text x="488" y="210" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" fill="#c2410c" opacity="0.9">VAPOUR</text>
+      <text x="488" y="225" text-anchor="middle" font-size="10" font-weight="600" font-family="Inter, sans-serif" fill="#c2410c">(Steam)</text>
+
+      <!-- Curve Name Labels -->
+      <text x="150" y="222" text-anchor="middle" font-size="8.8" font-weight="700" font-family="Inter, sans-serif" fill="#4f46e5" transform="rotate(-16 150 222)">Sublimation curve</text>
+      <text x="404" y="162" text-anchor="middle" font-size="8.8" font-weight="700" font-family="Inter, sans-serif" fill="#c2410c" transform="rotate(-25 404 162)">Vaporisation curve</text>
+
+      <!-- Normal M.P. & B.P. Markers at 1 atm -->
+      <circle cx="236" cy="118" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.3"/>
+      <text x="246" y="112" font-size="8.4" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">Normal M.P.</text>
+
+      <circle cx="468" cy="118" r="4.2" fill="#ea580c" stroke="#ffffff" stroke-width="1.3"/>
+      <text x="478" y="112" font-size="8.4" font-weight="700" font-family="Inter, sans-serif" fill="#c2410c">Normal B.P.</text>
+
+      <!-- Glowing Triple Point Marker -->
+      <circle cx="258" cy="198" r="8.5" fill="#dc2626" opacity="0.2"/>
+      <circle cx="258" cy="198" r="4.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="272" y="190" width="122" height="22" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1"/>
+      <text x="333" y="204" text-anchor="middle" font-size="8.8" font-weight="800" font-family="Inter, sans-serif" fill="#b91c1c">Triple Point (0.01 °C)</text>
+
+      <!-- Negative-slope Regelation Callout pointing to Fusion Curve -->
+      <line x1="210" y1="68" x2="223" y2="75" stroke="#0284c7" stroke-width="1.2"/>
+      <rect x="84" y="49" width="126" height="36" rx="7" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
+      <text x="147" y="64" text-anchor="middle" font-size="8.3" font-weight="800" font-family="Inter, sans-serif" fill="#1d4ed8">Negative slope →</text>
+      <text x="147" y="76" text-anchor="middle" font-size="8" font-weight="600" font-family="Inter, sans-serif" fill="#1e40af">↑P lowers M.P. (Regelation)</text>
+    </svg>`,
+  },
 };
 
 export function renderCh10DiagramHtml(id: keyof typeof CH10_THERMAL_DIAGRAMS): string {

@@ -563,16 +563,108 @@ $$\\begin{aligned}
     blockType: 'definition',
     blockLabel: 'DEFINITION & PHYSICAL LAW',
     title: '10.6 Specific Heat Capacity (Interactive Studio)',
-    sourceBadge: 'NCERT §10.6 · Phase 2 Rebuild Pending',
-    pyqTag: 'NCERT Ch 10 • Specific & Molar Heat Capacity',
-    content: `[STATEMENT]
-- **Specific &amp; Molar Heat Capacity:** Heat needed to raise temperature without phase change ($S = ms$ is heat capacity):
-$$s = \\frac{\\Delta Q}{m\\,\\Delta T} \\;\\;(\\text{water: } 4186\\text{ J kg}^{-1}\\text{ K}^{-1}) \\qquad C = \\frac{\\Delta Q}{\\mu\\,\\Delta T} \\;\\;(C_p > C_v\\text{ for gases})$$
-[/STATEMENT]
+    sourceBadge: 'NCERT §10.6',
+    pyqTag: 'NCERT Table 10.3 • Eqs. (10.10)–(10.12) • Cp > Cv',
+    content: `<div id="ch10-specific-heat" class="scroll-mt-32 c11-notes-lines">
+<h3>10.6.1 Heat Capacity ($S$) vs. Specific Heat Capacity ($s$)</h3>
+<p><strong>Heat Capacity ($S$):</strong> Total heat required to raise the temperature of a <strong>given body</strong> by $1\\text{ K}$ (or $1^\\circ\\text{C}$); depends on both mass and nature of the substance.</p>
+</div>
 
-[DERIVATION]
-* **Water's High Specific Heat ($4186\\text{ J kg}^{-1}\\text{ K}^{-1}$):** Highest among common liquids — absorbs huge heat with small $\\Delta T$, moderating coastal climates and powering engine radiators.
-[/DERIVATION]`,
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$S = \\frac{\\Delta Q}{\\Delta T}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.10)">(10.10)</span>
+</div>
+<div class="flux-key-eq-meta">Heat Capacity &middot; SI Unit: J K⁻¹ &middot; Dimensions: [M L² T⁻² K⁻¹]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$S$</dt><dd class="flux-where-desc">Heat capacity of the body <span class="flux-where-unit">(J K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta Q$</dt><dd class="flux-where-desc">Heat absorbed or rejected <span class="flux-where-unit">(J)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta T$</dt><dd class="flux-where-desc">Corresponding temperature change <span class="flux-where-unit">(K or °C)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Specific Heat Capacity ($s$):</strong> Heat required to raise the temperature of <strong>unit mass ($1\\text{ kg}$)</strong> of a substance by $1\\text{ K}$—an intrinsic material property independent of mass.</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$s = \\frac{S}{m} = \\frac{1}{m}\\frac{\\Delta Q}{\\Delta T} \\implies \\Delta Q = m\\,s\\,\\Delta T$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.11)">(10.11)</span>
+</div>
+<div class="flux-key-eq-meta">Specific Heat Capacity &middot; SI Unit: J kg⁻¹ K⁻¹ &middot; Dimensions: [L² T⁻² K⁻¹]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$s$</dt><dd class="flux-where-desc">Specific heat capacity <span class="flux-where-unit">(J kg⁻¹ K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m$</dt><dd class="flux-where-desc">Mass of the substance <span class="flux-where-unit">(kg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta Q$</dt><dd class="flux-where-desc">Sensible heat transferred <span class="flux-where-unit">(J)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta T$</dt><dd class="flux-where-desc">Temperature rise or fall <span class="flux-where-unit">(K)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">NCERT Standard Definition &bull; One Calorie</div>
+<p><strong>1 calorie</strong> is the amount of heat required to raise the temperature of $1\\text{ g}$ of pure water from $14.5^\\circ\\text{C}$ to $15.5^\\circ\\text{C}$ at $1\\text{ atm}$ ($1\\text{ cal} = 4.186\\text{ J}$).</p>
+</div>
+
+<div class="c11-notes-lines">
+<h3>10.6.2 Molar Specific Heat Capacity ($C$, $C_p$, and $C_v$)</h3>
+<p><strong>Molar Specific Heat Capacity ($C$):</strong> Heat needed to raise the temperature of <strong>one mole ($\\mu = 1\\text{ mol}$)</strong> of a substance by $1\\text{ K}$ ($C = M s$, where $M$ is molar mass).</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$C = \\frac{1}{\\mu}\\frac{\\Delta Q}{\\Delta T}, \\qquad C_p - C_v = R \\quad (\\text{ideal gas})$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.12)">(10.12)</span>
+</div>
+<div class="flux-key-eq-meta">Molar Specific Heat &middot; SI Unit: J mol⁻¹ K⁻¹ &middot; R = 8.31 J mol⁻¹ K⁻¹</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$C$</dt><dd class="flux-where-desc">Molar specific heat capacity <span class="flux-where-unit">(J mol⁻¹ K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\mu$</dt><dd class="flux-where-desc">Number of moles <span class="flux-where-unit">(mol)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$C_p,\\ C_v$</dt><dd class="flux-where-desc">Molar specific heats at constant $P$ and constant $V$ <span class="flux-where-unit">(J mol⁻¹ K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$R$</dt><dd class="flux-where-desc">Universal gas constant <span class="flux-where-unit">(8.31 J mol⁻¹ K⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Why $C_p > C_v$ for Gases:</strong> At constant volume, all supplied heat raises internal energy; at constant pressure, extra heat performs expansion work $P\\,\\Delta V$, so $C_p > C_v$.</p>
+
+<h3>10.6.3 NCERT Material Values &amp; Water's High Specific Heat</h3>
+</div>
+
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Substance (NCERT Table 10.3)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Specific Heat $s$ (J kg⁻¹ K⁻¹)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Key Comparison</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-semibold">Water</td><td class="px-3 py-2 font-mono">$4186$</td><td class="px-3 py-2">Highest among common liquids</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Ice</td><td class="px-3 py-2 font-mono">$2100$</td><td class="px-3 py-2">About half that of liquid water</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Aluminium</td><td class="px-3 py-2 font-mono">$900$</td><td class="px-3 py-2">High for a light metal</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Iron</td><td class="px-3 py-2 font-mono">$450$</td><td class="px-3 py-2">Common structural metal</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Copper</td><td class="px-3 py-2 font-mono">$386.4$</td><td class="px-3 py-2">Ideal for calorimeter vessels</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Mercury</td><td class="px-3 py-2 font-mono">$140$</td><td class="px-3 py-2">Fast thermal response in thermometers</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Lead</td><td class="px-3 py-2 font-mono">$127.7$</td><td class="px-3 py-2">Very low heat capacity</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">CBSE Conceptual Highlight &bull; Applications of Water's High Specific Heat</div>
+<p><strong>Automobile Radiators &amp; Hot-Water Bags:</strong> Water absorbs or releases large quantities of heat with only a small temperature change. &nbsp;&bull;&nbsp; <strong>Moderate Coastal Climates:</strong> Land heats and cools much faster than seawater ($s_{\\text{land}} \\ll s_{\\text{water}}$), keeping coastal cities milder than inland deserts.</p>
+</div>`,
   },
 
   {
@@ -580,18 +672,84 @@ $$s = \\frac{\\Delta Q}{m\\,\\Delta T} \\;\\;(\\text{water: } 4186\\text{ J kg}^
     classLevel: 'XI',
     chapterNum: 10,
     category: 'derivations',
-    blockType: 'definition',
-    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    blockType: 'derivation',
+    blockLabel: 'DERIVATION',
     title: '10.7 Calorimetry',
-    sourceBadge: 'NCERT §10.7 · Phase 2 Rebuild Pending',
-    pyqTag: 'NCERT Ch 10 • Principle of Calorimetry',
-    content: `[STATEMENT]
-- **Principle of Calorimetry:** In an isolated calorimeter mixture, **Heat Lost by Hot Body = Heat Gained by Cold Body** ($\\sum Q_{\\text{lost}} = \\sum Q_{\\text{gained}}$).
-[/STATEMENT]
+    sourceBadge: 'NCERT §10.7',
+    pyqTag: 'Conservation of Energy • Eqs. (10.13)–(10.14)',
+    content: `<div id="ch10-calorimetry" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Calorimetry:</strong> Experimental measurement of heat exchange in an isolated system using a calibrated vessel called a <strong>calorimeter</strong>.</p>
+<p><strong>Copper Calorimeter Construction:</strong> A thin copper vessel (low heat capacity, rapid thermal equilibration) fitted with a stirrer rests on insulating wool inside an outer jacket to block conduction, convection, and radiation losses.</p>
+</div>
 
-[RESULT]
-$$Q_{\\text{sensible}} = m s\\,\\Delta T \\qquad \\sum Q_{\\text{lost}} = \\sum Q_{\\text{gained}}$$
-[/RESULT]`,
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Principle of Calorimetry &bull; Conservation of Energy</div>
+<p>In an isolated system with no phase change or external heat loss, <strong>heat lost by the hotter body equals heat gained by the colder body</strong>:</p>
+$$\\Delta Q_{\\text{lost}} = \\Delta Q_{\\text{gained}}$$
+</div>
+
+<section class="flux-flowing-deriv mt-3" id="deriv-ch10-mixing-tf">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation A &bull; Equilibrium Temperature ($T_f$) of Two Mixed Bodies</span>
+</div>
+<p>Mix a hotter body ($m_1, s_1, T_1$) with a colder body ($m_2, s_2, T_2$, where $T_1 > T_f > T_2$). Equating heat lost by body $1$ to heat gained by body $2$:</p>
+
+$$\\begin{aligned}
+\\Delta Q_{\\text{lost}} &= \\Delta Q_{\\text{gained}} \\\\[6pt]
+m_1 s_1 (T_1 - T_f) &= m_2 s_2 (T_f - T_2) \\\\[6pt]
+m_1 s_1 T_1 - m_1 s_1 T_f &= m_2 s_2 T_f - m_2 s_2 T_2 \\\\[6pt]
+m_1 s_1 T_1 + m_2 s_2 T_2 &= (m_1 s_1 + m_2 s_2)\\,T_f \\\\[6pt]
+T_f &= \\frac{m_1 s_1 T_1 + m_2 s_2 T_2}{m_1 s_1 + m_2 s_2}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$T_f = \\frac{m_1 s_1 T_1 + m_2 s_2 T_2}{m_1 s_1 + m_2 s_2}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.13)">(10.13)</span>
+</div>
+<div class="flux-key-eq-meta">Equilibrium Mixture Temperature &middot; No Phase Change &middot; SI Unit: K (or °C)</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$T_f$</dt><dd class="flux-where-desc">Common final equilibrium temperature <span class="flux-where-unit">(K or °C)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m_1,\\ m_2$</dt><dd class="flux-where-desc">Masses of hot &amp; cold bodies <span class="flux-where-unit">(kg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$s_1,\\ s_2$</dt><dd class="flux-where-desc">Specific heat capacities <span class="flux-where-unit">(J kg⁻¹ K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$T_1,\\ T_2$</dt><dd class="flux-where-desc">Initial temperatures ($T_1 > T_2$) <span class="flux-where-unit">(K or °C)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<section class="flux-flowing-deriv mt-4" id="deriv-ch10-unknown-s1">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation B &bull; Measuring Unknown Specific Heat ($s_1$) Using a Copper Calorimeter</span>
+</div>
+<p>Drop a hot solid ($m_1, s_1, T_1$) into water ($m_w, s_w$) inside a copper calorimeter ($m_c, s_c$) initially at temperature $T_2$. Equating heat lost to heat gained at equilibrium $T_f$:</p>
+
+$$\\begin{aligned}
+m_1 s_1 (T_1 - T_f) &= (m_w s_w + m_c s_c)(T_f - T_2) \\\\[6pt]
+s_1 &= \\frac{(m_w s_w + m_c s_c)(T_f - T_2)}{m_1 (T_1 - T_f)}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$s_1 = \\frac{(m_w s_w + m_c s_c)(T_f - T_2)}{m_1 (T_1 - T_f)}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.14)">(10.14)</span>
+</div>
+<div class="flux-key-eq-meta">Calorimeter Method &middot; Water Equivalent: W = m<sub>c</sub>s<sub>c</sub> / s<sub>w</sub> (kg)</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$m_c,\\ s_c$</dt><dd class="flux-where-desc">Mass <span class="flux-where-unit">(kg)</span> &amp; specific heat <span class="flux-where-unit">(J kg⁻¹ K⁻¹)</span> of calorimeter</dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m_w,\\ s_w$</dt><dd class="flux-where-desc">Mass <span class="flux-where-unit">(kg)</span> &amp; specific heat <span class="flux-where-unit">(J kg⁻¹ K⁻¹)</span> of water</dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Water Equivalent ($W$):</strong> Defined as $W = m_c s_c / s_w$—the mass of water that absorbs the same heat as the calorimeter for the same temperature rise, letting you replace $(m_w s_w + m_c s_c)$ with $(m_w + W)\\,s_w$.</p>
+</div>`,
   },
 
   {
@@ -602,21 +760,57 @@ $$Q_{\\text{sensible}} = m s\\,\\Delta T \\qquad \\sum Q_{\\text{lost}} = \\sum 
     blockType: 'concept',
     blockLabel: 'CONCEPT & CURVE ANALYSIS',
     title: '10.8 Change of State & Latent Heat',
-    sourceBadge: 'NCERT §10.8 · Phase 2 Rebuild Pending',
-    pyqTag: 'NCERT Ch 10 • Phase Transitions & Latent Heat',
-    content: `[STATEMENT]
-- **Latent Heat (Phase Change at Constant $T$):** Breaks/forms intermolecular bonds cleanly with zero temperature rise:
-$$Q = m L \\qquad (L_f\\text{ ice} = 3.35 \\times 10^5\\text{ J kg}^{-1} = 80\\text{ cal g}^{-1},\\;\\; L_v\\text{ steam} = 2.26 \\times 10^6\\text{ J kg}^{-1} = 540\\text{ cal g}^{-1})$$
-[/STATEMENT]
+    sourceBadge: 'NCERT §10.8',
+    pyqTag: 'NCERT Figs. 10.3–10.4 • Eq. (10.15) • Regelation',
+    content: `<div id="ch10-change-of-state" class="scroll-mt-32 c11-notes-lines">
+<h3>10.8.1 Phase Transitions &amp; Constant-Temperature Plateaus</h3>
+<p><strong>Melting (Fusion):</strong> Solid $\\to$ liquid at the <strong>melting point</strong> (ice at $1\\text{ atm}$: $0^\\circ\\text{C}$); solid and liquid coexist in equilibrium at constant $T$.</p>
+<p><strong>Vaporisation (Boiling):</strong> Liquid $\\to$ vapour throughout the bulk at the <strong>boiling point</strong> (water at $1\\text{ atm}$: $100^\\circ\\text{C}$).</p>
+<p><strong>Sublimation:</strong> Direct solid $\\to$ vapour transition skipping the liquid phase (dry ice $\\text{CO}_2$, iodine, camphor, $\\text{NH}_4\\text{Cl}$).</p>
+<p><strong>Why Temperature Stays Constant:</strong> Supplied heat goes entirely into <strong>increasing intermolecular potential energy</strong> (breaking rigid bonds), NOT into average molecular kinetic energy.</p>
 
-[DERIVATION]
-* **Why $100^\\circ\\text{C}$ Steam Burns Worse Than $100^\\circ\\text{C}$ Water:** Condensing steam releases an extra **$2.26 \\times 10^6\\text{ J kg}^{-1}$ ($540\\text{ cal g}^{-1}$)** of latent heat before cooling below $100^\\circ\\text{C}$.
-* **Pressure Effects on Phase Change:** Raising pressure **lowers** the melting point of ice (**Regelation** — skaters &amp; weighted wire) and **raises** the boiling point of water (**pressure cooker** $\\sim 120^\\circ\\text{C}$).
-[/DERIVATION]
+<h3>10.8.2 Effect of Pressure: Regelation &amp; Cooking</h3>
+<p><strong>Regelation (Weighted Wire Activity):</strong> Increased pressure beneath a weighted wire <strong>lowers ice's melting point below $0^\\circ\\text{C}$</strong>; ice melts beneath the wire and refreezes above at $1\\text{ atm}$, letting the wire pass through cleanly (also aids ice skating).</p>
+<p><strong>Boiling Point vs. Pressure:</strong> Raising pressure raises the boiling point; lowering pressure lowers it—<strong>mountains</strong> boil below $100^\\circ\\text{C}$ (slow cooking), while a <strong>pressure cooker</strong> boils near $\\sim 120^\\circ\\text{C}$ (fast cooking).</p>
+<p><strong>Triple Point of Water:</strong> Unique equilibrium ($T_{\\text{tr}} = 273.16\\text{ K} = 0.01^\\circ\\text{C}$, $P_{\\text{tr}} = 611\\text{ Pa} \\approx 0.006\\text{ atm}$) where solid ice, liquid water, and vapour coexist simultaneously.</p>
 
-[TIP]
-**Board Tip:** In **ice + water mixing problems**, always check total heat available to cool water to $0^\\circ\\text{C}$ against $m_{\\text{ice}} L_f$ — if insufficient, equilibrium locks strictly at **$0^\\circ\\text{C}$** with partial ice unmelted.
-[/TIP]`,
+<h3>10.8.3 Latent Heat ($L$, $L_f$, and $L_v$)</h3>
+<p><strong>Definition:</strong> Heat energy absorbed or released per unit mass during an isothermal change of state at constant pressure.</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$Q = mL \\implies L = \\frac{Q}{m}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.15)">(10.15)</span>
+</div>
+<div class="flux-key-eq-meta">Specific Latent Heat &middot; SI Unit: J kg⁻¹ &middot; Dimensions: [L² T⁻²]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$Q$</dt><dd class="flux-where-desc">Latent heat absorbed or released <span class="flux-where-unit">(J)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m$</dt><dd class="flux-where-desc">Mass undergoing phase change <span class="flux-where-unit">(kg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$L$</dt><dd class="flux-where-desc">Specific latent heat ($L_f$ fusion, $L_v$ vaporisation) <span class="flux-where-unit">(J kg⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Latent Heat of Fusion ($L_f$, at $0^\\circ\\text{C}$, $1\\text{ atm}$):</strong> $L_f = 3.33 \\times 10^5\\text{ J kg}^{-1}$ ($80\\text{ cal g}^{-1}$) for ice $\\leftrightarrow$ water (NCERT Table 10.5).</p>
+<p><strong>Latent Heat of Vaporisation ($L_v$, at $100^\\circ\\text{C}$, $1\\text{ atm}$):</strong> $L_v = 2.26 \\times 10^6\\text{ J kg}^{-1}$ ($22.6 \\times 10^5\\text{ J kg}^{-1} \\approx 540\\text{ cal g}^{-1}$) for water $\\leftrightarrow$ steam.</p>
+</div>
+
+<div class="c11-trap-box">
+<div class="c11-callout-kicker">CBSE Conceptual Classic &bull; Steam Burns vs. Boiling-Water Burns</div>
+<p>Each kilogram of steam at $100^\\circ\\text{C}$ condensing on skin releases an extra <strong>$2.26 \\times 10^6\\text{ J}$ ($540\\text{ cal g}^{-1}$)</strong> of latent heat of vaporisation <em>before</em> cooling below $100^\\circ\\text{C}$—causing far severer burns than boiling water at $100^\\circ\\text{C}$.</p>
+</div>
+
+<div class="c11-notes-lines">
+<h3>10.8.4 Textbook Visual Plates (Heating Curve &amp; Phase Diagram)</h3>
+</div>
+
+${renderCh10DiagramHtml('fig_10_3_heating_curve')}
+
+${renderCh10DiagramHtml('fig_10_4_phase_diagram')}`,
   },
 
   {
@@ -680,7 +874,7 @@ $$-\\frac{dQ}{dt} = k\\,(T - T_s)$$
     title: 'Formula Sheet: Complete Ch 10 Symbols, Formulas & SI Units',
     sourceBadge: 'NCERT §10.1–10.10 · Master Reference',
     pyqTag: 'Complete Ch 10 Quick Revision (Strict Final Item)',
-    content: `<p>Quick-revision formula sheet for <strong>Class XI Chapter 10 (Thermal Properties of Matter)</strong>. Sections <strong>10.1–10.5</strong> reflect our finalized Phase 1 equations <code>(10.1)–(10.9)</code>; Sections 10.6–10.10 will expand in Phases 2 &amp; 3.</p>
+    content: `<p>Quick-revision formula sheet for <strong>Class XI Chapter 10 (Thermal Properties of Matter)</strong>. Sections <strong>10.1–10.8</strong> reflect finalized equations <code>(10.1)–(10.15)</code>; Sections 10.9–10.10 will expand in Phase 3.</p>
 
 <div class="overflow-x-auto my-2">
 <table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
@@ -701,7 +895,10 @@ $$-\\frac{dQ}{dt} = k\\,(T - T_s)$$
 <tr><td class="px-3 py-2 font-mono">10.5.2</td><td class="px-3 py-2 font-semibold">Isotropic Ratio (10.6)</td><td class="px-3 py-2">$\\alpha_l : \\alpha_a : \\alpha_V = 1 : 2 : 3$</td><td class="px-3 py-2">Unitless ratio</td><td class="px-3 py-2">$[M^0 L^0 T^0]$</td></tr>
 <tr><td class="px-3 py-2 font-mono">10.5.3</td><td class="px-3 py-2 font-semibold">Ideal Gas Expansion &amp; Density (10.7–10.8)</td><td class="px-3 py-2">$\\alpha_V = \\dfrac{1}{T},\\ \\dfrac{\\Delta\\rho}{\\rho} = -\\alpha_V\\Delta T$</td><td class="px-3 py-2">$\\text{K}^{-1}$</td><td class="px-3 py-2">$[K^{-1}]$</td></tr>
 <tr><td class="px-3 py-2 font-mono">10.5.5</td><td class="px-3 py-2 font-semibold">Thermal Stress &amp; Force (10.9)</td><td class="px-3 py-2">$\\sigma = Y\\alpha_l\\Delta T,\\ F = YA\\alpha_l\\Delta T$</td><td class="px-3 py-2">$\\text{Pa},\\ \\text{N}$</td><td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.6–10.8</td><td class="px-3 py-2 font-semibold">Sensible &amp; Latent Heat</td><td class="px-3 py-2">$Q = ms\\Delta T,\\ Q = mL$</td><td class="px-3 py-2">$\\text{J}$</td><td class="px-3 py-2">$[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.6</td><td class="px-3 py-2 font-semibold">Heat &amp; Specific Heat Capacity (10.10–10.11)</td><td class="px-3 py-2">$S = \\dfrac{\\Delta Q}{\\Delta T},\\ s = \\dfrac{\\Delta Q}{m\\,\\Delta T}$</td><td class="px-3 py-2">$\\text{J K}^{-1},\\ \\text{J kg}^{-1}\\text{ K}^{-1}$</td><td class="px-3 py-2">$[L^2 T^{-2} K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.6.2</td><td class="px-3 py-2 font-semibold">Molar Heat &amp; Mayer's Law (10.12)</td><td class="px-3 py-2">$C = \\dfrac{\\Delta Q}{\\mu\\,\\Delta T},\\ C_p - C_v = R$</td><td class="px-3 py-2">$\\text{J mol}^{-1}\\text{ K}^{-1}$</td><td class="px-3 py-2">$[M L^2 T^{-2} K^{-1} \\text{mol}^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.7</td><td class="px-3 py-2 font-semibold">Calorimetry Mixing (10.13–10.14)</td><td class="px-3 py-2">$T_f = \\dfrac{m_1 s_1 T_1 + m_2 s_2 T_2}{m_1 s_1 + m_2 s_2}$</td><td class="px-3 py-2">$\\text{K}$ (or °C)</td><td class="px-3 py-2">$[K]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.8.3</td><td class="px-3 py-2 font-semibold">Specific Latent Heat (10.15)</td><td class="px-3 py-2">$Q = mL \\implies L = \\dfrac{Q}{m}$</td><td class="px-3 py-2">$\\text{J kg}^{-1}$</td><td class="px-3 py-2">$[L^2 T^{-2}]$</td></tr>
 <tr><td class="px-3 py-2 font-mono">10.9</td><td class="px-3 py-2 font-semibold">Conduction, Wien &amp; Stefan</td><td class="px-3 py-2">$H = \\dfrac{KA\\Delta T}{L},\\ \\lambda_m T = b,\\ H = e\\sigma A T^4$</td><td class="px-3 py-2">$\\text{W},\\ \\text{m}\\cdot\\text{K}$</td><td class="px-3 py-2">$[M L^2 T^{-3}]$</td></tr>
 <tr><td class="px-3 py-2 font-mono">10.10</td><td class="px-3 py-2 font-semibold">Newton's Law of Cooling</td><td class="px-3 py-2">$-\\dfrac{dQ}{dt} = k(T - T_s)$</td><td class="px-3 py-2">$\\text{W}$</td><td class="px-3 py-2">$[M L^2 T^{-3}]$</td></tr>
 </tbody>
