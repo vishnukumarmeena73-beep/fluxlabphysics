@@ -1,5 +1,6 @@
 import { PhysicsEntry, PrebuiltDiagram } from './types';
 import { renderCh11DiagramHtml } from '../components/Ch11DualNatureDiagrams';
+import { renderCh11ProblemDiagramHtml } from '../components/Ch11ProblemDiagrams';
 import {
   SCI_FONT_SANS,
   SCI_FONT_SERIF,
@@ -915,50 +916,51 @@ ${renderCh11DiagramHtml('fig_11_6_debroglie_vs_inv_sqrt_v')}`,
   },
 
   /* ========================================================================
-     2. SELECTED NCERT SOLVED EXAMPLES (4 EXAMPLES)
+     2. SELECTED NCERT EXAMPLES (3 — Rationalized 2026–27 NCERT)
      ======================================================================== */
   {
     id: 'xii-11-ex-1',
     classLevel: 'XII',
     chapterNum: 11,
     category: 'examples',
-    title: 'NCERT Example 11.1: Photon Energy & Number of Photons Emitted per Second by a Laser',
-    sourceBadge: 'NCERT Solved Example 11.1',
-    content: `[STATEMENT]
-Monochromatic light of frequency $6.0 \\times 10^{14}\\text{ Hz}$ is produced by a laser. The power emitted is $2.0 \\times 10^{-3}\\text{ W}$.
-(a) What is the energy of a photon in the light beam?
-(b) How many photons per second, on the average, are emitted by the source?
-[/STATEMENT]
-
-[DERIVATION]
-**Given Data:**
-- Frequency of laser light, $\\nu = 6.0 \\times 10^{14}\\text{ Hz}$
-- Emitted radiant power, $P = 2.0 \\times 10^{-3}\\text{ W} = 2.0 \\times 10^{-3}\\text{ J s}^{-1}$
-- Planck's constant, $h = 6.63 \\times 10^{-34}\\text{ J s}$
-
----
-
-**Part (a): Energy of Each Photon ($E$)**
-$$E = h\\nu = (6.63 \\times 10^{-34}\\text{ J s}) \\times (6.0 \\times 10^{14}\\text{ s}^{-1})$$
-$$E = 3.98 \\times 10^{-19}\\text{ J}$$
-*(In electron-volts: $E = \\frac{3.98 \\times 10^{-19}}{1.6 \\times 10^{-19}} \\approx 2.49\\text{ eV}$).*
-
----
-
-**Part (b): Average Number of Photons Emitted per Second ($N$)**
-If $N$ is the average number of photons emitted per second, the total energy emitted per second (power $P$) is $P = N E$. Therefore:
-$$N = \\frac{P}{E} = \\frac{2.0 \\times 10^{-3}\\text{ J s}^{-1}}{3.98 \\times 10^{-19}\\text{ J}}$$
-$$N \\approx 5.0 \\times 10^{15}\\text{ photons per second}$$
-[/DERIVATION]
-
-[RESULT]
-**(a) Energy of a photon:** $E = 3.98 \\times 10^{-19}\\text{ J} \\approx 2.49\\text{ eV}$
-**(b) Number of photons emitted per second:** $N = 5.0 \\times 10^{15}\\text{ photons s}^{-1}$
-[/RESULT]
-
-[TIP]
-**Unit Consistency Check:** When dividing power $P$ (in Watts $= \\text{J s}^{-1}$) by photon energy $E$, always ensure $E$ is expressed in **Joules ($\\text{J}$)**, not in $\\text{eV}$, so that $\\frac{\\text{J s}^{-1}}{\\text{J}} = \\text{s}^{-1}$.
-[/TIP]`,
+    title: 'NCERT Example 11.1: Monochromatic Laser Photon Energy & Emission Rate',
+    sourceBadge: 'NCERT Example 11.1',
+    pyqTag: 'Photon Energy • Emission Rate',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Monochromatic light of frequency $\\nu = 6.0 \\times 10^{14}\\text{ Hz}$ is produced by a laser emitting power $P = 2.0 \\times 10^{-3}\\text{ W}$.</p>
+<p>Find <strong>(a)</strong> the energy of each photon in the beam, and <strong>(b)</strong> the average number of photons emitted per second.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 11.1 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\nu = 6.0 \\times 10^{14}\\text{ Hz}$</div>
+<div class="flux-sol-given-item">$P = 2.0 \\times 10^{-3}\\text{ W} = 2.0 \\times 10^{-3}\\text{ J s}^{-1}$</div>
+<div class="flux-sol-given-item">$h = 6.63 \\times 10^{-34}\\text{ J s}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Each photon carries energy $E = h\\nu$, and total emitted power equals $P = N E$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E &= h\\nu = (6.63 \\times 10^{-34}\\text{ J s})(6.0 \\times 10^{14}\\text{ s}^{-1}) \\\\[6pt]
+  &= 3.98 \\times 10^{-19}\\text{ J} \\\\[8pt]
+N &= \\frac{P}{E} = \\frac{2.0 \\times 10^{-3}\\text{ J s}^{-1}}{3.98 \\times 10^{-19}\\text{ J}} \\\\[6pt]
+  &= 5.0 \\times 10^{15}\\text{ photons s}^{-1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $E = \\mathbf{3.98 \\times 10^{-19}\\text{ J}}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $N = \\mathbf{5.0 \\times 10^{15}\\text{ photons s}^{-1}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Always convert $E$ to joules (never eV) before dividing into watts.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -966,50 +968,47 @@ $$N \\approx 5.0 \\times 10^{15}\\text{ photons per second}$$
     classLevel: 'XII',
     chapterNum: 11,
     category: 'examples',
-    title: 'NCERT Example 11.2: Threshold Frequency & Incident Wavelength for Caesium Photoemission',
-    sourceBadge: 'NCERT Solved Example 11.2',
-    content: `[STATEMENT]
-The work function of caesium is $2.14\\text{ eV}$. Find:
-(a) the threshold frequency for caesium, and
-(b) the wavelength of the incident light if the photocurrent is brought to zero by a stopping potential of $0.60\\text{ V}$.
-[/STATEMENT]
-
-[DERIVATION]
-**Given Data:**
-- Work function of caesium, $\\phi_0 = 2.14\\text{ eV} = 2.14 \\times 1.6 \\times 10^{-19}\\text{ J} = 3.424 \\times 10^{-19}\\text{ J}$
-- Stopping potential, $V_0 = 0.60\\text{ V}$
-- Planck's constant, $h = 6.63 \\times 10^{-34}\\text{ J s}$
-- Speed of light, $c = 3 \\times 10^8\\text{ m s}^{-1}$
-
----
-
-**Part (a): Threshold Frequency ($\\nu_0$) for Caesium**
-At the threshold frequency $\\nu_0$, $h\\nu_0 = \\phi_0$:
-$$\\nu_0 = \\frac{\\phi_0}{h} = \\frac{3.424 \\times 10^{-19}\\text{ J}}{6.63 \\times 10^{-34}\\text{ J s}} \\approx 5.16 \\times 10^{14}\\text{ Hz}$$
-
----
-
-**Part (b): Wavelength ($\\lambda$) of the Incident Light**
-By Einstein's photoelectric equation:
-$$e V_0 = h\\nu - \\phi_0 = \\frac{hc}{\\lambda} - \\phi_0 \\implies \\frac{hc}{\\lambda} = e V_0 + \\phi_0$$
-In electron-volts, since $V_0 = 0.60\\text{ V}$, the maximum kinetic energy is $e V_0 = 0.60\\text{ eV}$. Thus, the total photon energy is:
-$$E = e V_0 + \\phi_0 = 0.60\\text{ eV} + 2.14\\text{ eV} = 2.74\\text{ eV}$$
-Converting $E$ into Joules:
-$$E = 2.74 \\times 1.6 \\times 10^{-19}\\text{ J} = 4.384 \\times 10^{-19}\\text{ J}$$
-Solving for the wavelength $\\lambda$:
-$$\\lambda = \\frac{hc}{E} = \\frac{(6.63 \\times 10^{-34}\\text{ J s}) \\times (3 \\times 10^8\\text{ m s}^{-1})}{4.384 \\times 10^{-19}\\text{ J}} = \\frac{1.989 \\times 10^{-25}}{4.384 \\times 10^{-19}} \\approx 4.54 \\times 10^{-7}\\text{ m} = 454\\text{ nm}$$
-[/DERIVATION]
-
-[RESULT]
-**(a) Threshold frequency:** $\\nu_0 = 5.16 \\times 10^{14}\\text{ Hz}$
-**(b) Wavelength of incident light:** $\\lambda = 454\\text{ nm}$ (blue visible light)
-[/RESULT]
-
-[TIP]
-**Fast Competitive Verification Using $hc = 1242\\text{ eV}\\cdot\\text{nm}$:**
-$$E = eV_0 + \\phi_0 = 0.60 + 2.14 = 2.74\\text{ eV} \\implies \\lambda = \\frac{1242\\text{ eV}\\cdot\\text{nm}}{2.74\\text{ eV}} \\approx 453.3\\text{ nm}$$
-This confirms your full SI calculation in 5 seconds!
-[/TIP]`,
+    title: 'NCERT Example 11.2: Caesium Threshold Frequency & Incident Wavelength',
+    sourceBadge: 'NCERT Example 11.2',
+    pyqTag: 'Threshold Frequency • Stopping Potential',
+    solutionDiagram: renderCh11ProblemDiagramHtml('ex112_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The work function of caesium is $\\phi_0 = 2.14\\text{ eV}$.</p>
+<p>Find <strong>(a)</strong> the threshold frequency $\\nu_0$ for caesium, and <strong>(b)</strong> the wavelength $\\lambda$ of incident light if the photocurrent is brought to zero by a stopping potential $V_0 = 0.60\\text{ V}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 11.2 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\phi_0 = 2.14\\text{ eV} = 3.424 \\times 10^{-19}\\text{ J}$</div>
+<div class="flux-sol-given-item">$V_0 = 0.60\\text{ V} \\implies eV_0 = 0.60\\text{ eV}$</div>
+<div class="flux-sol-given-item">$h = 6.63 \\times 10^{-34}\\text{ J s}$</div>
+<div class="flux-sol-given-item">$c = 3.0 \\times 10^8\\text{ m s}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Threshold satisfies $\\phi_0 = h\\nu_0$; Einstein's equation gives $hc/\\lambda = \\phi_0 + eV_0$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\nu_0 &= \\frac{\\phi_0}{h} = \\frac{2.14 \\times 1.6 \\times 10^{-19}\\text{ J}}{6.63 \\times 10^{-34}\\text{ J s}} \\\\[6pt]
+      &= 5.16 \\times 10^{14}\\text{ Hz} \\\\[8pt]
+E     &= \\phi_0 + eV_0 = 2.14 + 0.60 = 2.74\\text{ eV} = 4.384 \\times 10^{-19}\\text{ J} \\\\[6pt]
+\\lambda &= \\frac{hc}{E} = \\frac{(6.63 \\times 10^{-34})(3.0 \\times 10^8)}{4.384 \\times 10^{-19}} \\\\[6pt]
+        &= 4.54 \\times 10^{-7}\\text{ m} = 454\\text{ nm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $\\nu_0 = \\mathbf{5.16 \\times 10^{14}\\text{ Hz}}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\lambda = \\mathbf{454\\text{ nm}}$ (blue visible light) &nbsp;&bull;&nbsp; <em>Insight:</em> Shortcut check: $1242 / 2.74 \\approx 453\\text{ nm}$.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1017,145 +1016,91 @@ This confirms your full SI calculation in 5 seconds!
     classLevel: 'XII',
     chapterNum: 11,
     category: 'examples',
-    title: 'NCERT Example 11.3: Visible Spectrum Photon Energies & Matching Photosensitive Alkali Metals',
-    sourceBadge: 'NCERT Solved Example 11.3',
-    content: `[STATEMENT]
-The wavelength of light in the visible region is about $390\\text{ nm}$ for violet colour and about $760\\text{ nm}$ for red colour.
-(a) What are the energies of photons in $(\\text{eV})$ at the (i) violet end and (ii) red end of the visible spectrum?
-(b) From which of the photosensitive materials with work functions listed below—Caesium ($2.14\\text{ eV}$), Potassium ($2.30\\text{ eV}$), and Sodium ($2.75\\text{ eV}$)—can a photoelectric device be constructed that operates with visible light?
-[/STATEMENT]
-
-[DERIVATION]
-**Given Data:**
-- Violet wavelength, $\\lambda_V = 390\\text{ nm} = 3.90 \\times 10^{-7}\\text{ m}$
-- Red wavelength, $\\lambda_R = 760\\text{ nm} = 7.60 \\times 10^{-7}\\text{ m}$
-- $h = 6.63 \\times 10^{-34}\\text{ J s}$, $c = 3 \\times 10^8\\text{ m s}^{-1}$, $1\\text{ eV} = 1.6 \\times 10^{-19}\\text{ J}$
-
----
-
-**Part (a): Photon Energies at the Ends of the Visible Spectrum**
-1. **At the Violet End ($\\lambda_V = 390\\text{ nm}$):**
-   $$E_V = \\frac{hc}{\\lambda_V \\times e} = \\frac{6.63 \\times 10^{-34} \\times 3 \\times 10^8}{(3.90 \\times 10^{-7}) \\times (1.6 \\times 10^{-19})} = \\frac{19.89 \\times 10^{-26}}{6.24 \\times 10^{-26}} \\approx 3.19\\text{ eV}$$
-2. **At the Red End ($\\lambda_R = 760\\text{ nm}$):**
-   $$E_R = \\frac{hc}{\\lambda_R \\times e} = \\frac{6.63 \\times 10^{-34} \\times 3 \\times 10^8}{(7.60 \\times 10^{-7}) \\times (1.6 \\times 10^{-19})} = \\frac{19.89 \\times 10^{-26}}{12.16 \\times 10^{-26}} \\approx 1.64\\text{ eV}$$
-Thus, photons of visible light span an energy range from **$1.64\\text{ eV}$ (red) to $3.19\\text{ eV}$ (violet)**.
-
----
-
-**Part (b): Operating Photosensitive Alkali Metals Under Visible Light**
-For a photoelectric cell to respond to visible light, the incident photon energy $E$ must exceed the work function $\\phi_0$ ($E > \\phi_0$):
-- Since the maximum photon energy in visible light is $E_V = 3.19\\text{ eV}$, **all three alkali metals**—Caesium ($\\phi_0 = 2.14\\text{ eV}$), Potassium ($\\phi_0 = 2.30\\text{ eV}$), and Sodium ($\\phi_0 = 2.75\\text{ eV}$)—have $\\phi_0 < 3.19\\text{ eV}$ and **will operate with visible light**:
-  - **Sodium ($2.75\\text{ eV}$):** Responds only to blue-violet light ($E > 2.75\\text{ eV}$, $\\lambda < 451\\text{ nm}$), but not to yellow-green or red light.
-  - **Potassium ($2.30\\text{ eV}$):** Responds to green, blue, and violet light ($\\lambda < 540\\text{ nm}$).
-  - **Caesium ($2.14\\text{ eV}$):** Has the lowest work function and responds over the widest portion of the visible spectrum (yellow-green to violet, $\\lambda < 580\\text{ nm}$).
-[/DERIVATION]
-
-[RESULT]
-**(a)** $E_{\\text{violet}} = 3.19\\text{ eV}$, $E_{\\text{red}} = 1.64\\text{ eV}$
-**(b)** **All three metals (Cs, K, Na)** operate with visible light (with **Caesium** operating over the broadest visible range).
-[/RESULT]
-
-[TIP]
-**Why Non-Alkali Metals Require Ultraviolet Light:** Most heavy transition metals like Zinc ($\\phi_0 = 4.33\\text{ eV}$), Copper ($\\phi_0 = 4.65\\text{ eV}$), and Platinum ($\\phi_0 = 5.65\\text{ eV}$) have work functions larger than $3.19\\text{ eV}$, so they only exhibit photoelectric emission under **ultraviolet (UV) radiation**.
-[/TIP]`,
-  },
-
-  {
-    id: 'xii-11-ex-4',
-    classLevel: 'XII',
-    chapterNum: 11,
-    category: 'examples',
-    title: 'NCERT Example 11.4 / 11.6: de Broglie Wavelength of Subatomic vs. Macroscopic Particles',
-    sourceBadge: 'NCERT Solved Example 11.4 & 11.6',
-    content: `[STATEMENT]
-(a) (**Example 11.4**) What is the de Broglie wavelength associated with (i) an electron moving with a speed of $5.4 \\times 10^6\\text{ m s}^{-1}$, and (ii) a ball of mass $150\\text{ g}$ travelling at $30.0\\text{ m s}^{-1}$?
-(b) (**Example 11.6**) A particle is moving three times as fast as an electron. The ratio of the de Broglie wavelength of the particle to that of the electron is $1.813 \\times 10^{-4}$. Calculate the particle's mass and identify the particle.
-[/STATEMENT]
-
-[DERIVATION]
-**Part (a): de Broglie Wavelength of an Electron vs. a Cricket Ball**
-1. **For the Electron ($m_e = 9.11 \\times 10^{-31}\\text{ kg}, v_e = 5.4 \\times 10^6\\text{ m s}^{-1}$):**
-   $$p_e = m_e v_e = (9.11 \\times 10^{-31}\\text{ kg}) \\times (5.4 \\times 10^6\\text{ m s}^{-1}) = 4.92 \\times 10^{-24}\\text{ kg m s}^{-1}$$
-   $$\\lambda_e = \\frac{h}{p_e} = \\frac{6.63 \\times 10^{-34}\\text{ J s}}{4.92 \\times 10^{-24}\\text{ kg m s}^{-1}} = 1.35 \\times 10^{-10}\\text{ m} = 0.135\\text{ nm}$$
-2. **For the Ball ($m_b = 150\\text{ g} = 0.150\\text{ kg}, v_b = 30.0\\text{ m s}^{-1}$):**
-   $$p_b = m_b v_b = 0.150 \\times 30.0 = 4.50\\text{ kg m s}^{-1}$$
-   $$\\lambda_b = \\frac{h}{p_b} = \\frac{6.63 \\times 10^{-34}\\text{ J s}}{4.50\\text{ kg m s}^{-1}} = 1.47 \\times 10^{-34}\\text{ m}$$
-
----
-
-**Part (b): Mass & Identification of the Unknown Subatomic Particle**
-**Given:**
-- Speed ratio, $\\frac{v_p}{v_e} = 3$
-- Wavelength ratio, $\\frac{\\lambda_p}{\\lambda_e} = 1.813 \\times 10^{-4}$
-
-From de Broglie's formula $\\lambda = \\frac{h}{mv}$, mass is inversely proportional to $(\\lambda v)$:
-$$\\frac{\\lambda_p}{\\lambda_e} = \\frac{m_e v_e}{m_p v_p} \\implies m_p = m_e \\left(\\frac{v_e}{v_p}\\right) \\left(\\frac{\\lambda_e}{\\lambda_p}\\right)$$
-Substituting the given ratios and $m_e = 9.11 \\times 10^{-31}\\text{ kg}$:
-$$m_p = \\frac{9.11 \\times 10^{-31}\\text{ kg}}{3 \\times (1.813 \\times 10^{-4})} = \\frac{9.11 \\times 10^{-31}}{5.439 \\times 10^{-4}} \\approx 1.675 \\times 10^{-27}\\text{ kg}$$
-This mass ($1.675 \\times 10^{-27}\\text{ kg}$) matches the rest mass of a **neutron** or a **proton**!
-[/DERIVATION]
-
-[RESULT]
-**(a)** $\\lambda_{\\text{electron}} = 0.135\\text{ nm}$, $\\lambda_{\\text{ball}} = 1.47 \\times 10^{-34}\\text{ m}$
-**(b)** $m_p = 1.675 \\times 10^{-27}\\text{ kg}$ (**Neutron** or **Proton**)
-[/RESULT]
-
-[TIP]
-**Mass Ratio to Memorise:** The proton/neutron-to-electron mass ratio is $\\frac{m_p}{m_e} \\approx 1836$. Whenever a problem involves a mass ratio near $1836$ (or its reciprocal $\\frac{1}{1836} \\approx 5.45 \\times 10^{-4}$), the unknown particle is a **proton or neutron**.
-[/TIP]`,
+    title: 'NCERT Example 11.3: de Broglie Wavelength — Electron vs. Macroscopic Ball',
+    sourceBadge: 'NCERT Example 11.3',
+    pyqTag: 'de Broglie Wavelength • Quantum vs. Classical',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Calculate the de Broglie wavelength associated with <strong>(a)</strong> an electron moving at $v = 5.4 \\times 10^6\\text{ m s}^{-1}$, and <strong>(b)</strong> a ball of mass $m = 150\\text{ g}$ travelling at $v = 30.0\\text{ m s}^{-1}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 11.3 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m_e = 9.11 \\times 10^{-31}\\text{ kg},\\ v_e = 5.4 \\times 10^6\\text{ m s}^{-1}$</div>
+<div class="flux-sol-given-item">$m_b = 0.150\\text{ kg},\\ v_b = 30.0\\text{ m s}^{-1}$</div>
+<div class="flux-sol-given-item">$h = 6.63 \\times 10^{-34}\\text{ J s}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>de Broglie matter-wave wavelength: $\\lambda = h/p = h/(mv)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+p_e &= m_e v_e = (9.11 \\times 10^{-31})(5.4 \\times 10^6) = 4.92 \\times 10^{-24}\\text{ kg m s}^{-1} \\\\[6pt]
+\\lambda_e &= \\frac{6.63 \\times 10^{-34}}{4.92 \\times 10^{-24}} = 1.35 \\times 10^{-10}\\text{ m} = 0.135\\text{ nm} \\\\[8pt]
+p_b &= m_b v_b = (0.150)(30.0) = 4.50\\text{ kg m s}^{-1} \\\\[6pt]
+\\lambda_b &= \\frac{6.63 \\times 10^{-34}}{4.50} = 1.47 \\times 10^{-34}\\text{ m}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $\\lambda_e = \\mathbf{0.135\\text{ nm}}$ (diffraction observable) &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\lambda_b = \\mathbf{1.47 \\times 10^{-34}\\text{ m}}$ (far smaller than a proton — unobservable).</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   /* ========================================================================
-     3. SELECTED NCERT EXERCISES (4 EXERCISES)
+     3. SELECTED NCERT EXERCISES (8 — Rationalized 2026–27 NCERT Numbering)
      ======================================================================== */
   {
     id: 'xii-11-exc-1',
     classLevel: 'XII',
     chapterNum: 11,
     category: 'exercises',
-    title: 'NCERT Exercise 11.1 / 11.2: 30 kV X-Ray Cut-Off Wavelength & Caesium Photoelectron Speed',
-    sourceBadge: 'NCERT Back Exercise 11.1 & 11.2',
-    content: `[STATEMENT]
-(a) (**Exercise 11.1**) Find the (i) maximum frequency, and (ii) minimum wavelength of X-rays produced by $30\\text{ kV}$ electrons.
-(b) (**Exercise 11.2**) The work function of caesium metal is $2.14\\text{ eV}$. When light of frequency $6 \\times 10^{14}\\text{ Hz}$ is incident on the metal surface, photoemission of electrons occurs. What is the:
-(i) maximum kinetic energy of the emitted electrons,
-(ii) Stopping potential, and
-(iii) maximum speed of the emitted photoelectrons?
-[/STATEMENT]
-
-[DERIVATION]
-**Part (a): Maximum Frequency & Minimum Wavelength of 30 kV X-Rays (Duane–Hunt Law)**
-When an electron accelerated through $V = 30\\text{ kV} = 3.0 \\times 10^4\\text{ V}$ converts **all** of its kinetic energy $K = eV$ into a single bremsstrahlung X-ray photon of energy $h\\nu_{\\text{max}} = \\frac{hc}{\\lambda_{\\text{min}}}$:
-1. **Maximum Frequency ($\\nu_{\\text{max}}$):**
-   $$\\nu_{\\text{max}} = \\frac{e V}{h} = \\frac{(1.6 \\times 10^{-19}\\text{ C}) \\times (3.0 \\times 10^4\\text{ V})}{6.63 \\times 10^{-34}\\text{ J s}} \\approx 7.24 \\times 10^{18}\\text{ Hz}$$
-2. **Minimum Wavelength ($\\lambda_{\\text{min}}$):**
-   $$\\lambda_{\\text{min}} = \\frac{c}{\\nu_{\\text{max}}} = \\frac{3 \\times 10^8\\text{ m s}^{-1}}{7.24 \\times 10^{18}\\text{ s}^{-1}} \\approx 4.14 \\times 10^{-11}\\text{ m} = 0.0414\\text{ nm}$$
-
----
-
-**Part (b): Caesium Photoemission Analysis ($\\phi_0 = 2.14\\text{ eV}, \\nu = 6 \\times 10^{14}\\text{ Hz}$)**
-1. **Incident Photon Energy ($E = h\\nu$):**
-   $$E = \\frac{(6.63 \\times 10^{-34}\\text{ J s}) \\times (6 \\times 10^{14}\\text{ Hz})}{1.6 \\times 10^{-19}\\text{ J/eV}} = \\frac{3.978 \\times 10^{-19}}{1.6 \\times 10^{-19}} \\approx 2.486\\text{ eV}$$
-2. **(i) Maximum Kinetic Energy ($K_{\\text{max}}$):**
-   $$K_{\\text{max}} = h\\nu - \\phi_0 = 2.486\\text{ eV} - 2.14\\text{ eV} \\approx 0.346\\text{ eV} \\approx 0.34\\text{ eV}$$
-   In Joules:
-   $$K_{\\text{max}} = 0.346 \\times 1.6 \\times 10^{-19}\\text{ J} \\approx 5.54 \\times 10^{-20}\\text{ J}$$
-3. **(ii) Stopping Potential ($V_0$):**
-   Since $e V_0 = K_{\\text{max}} = 0.34\\text{ eV}$:
-   $$V_0 = 0.34\\text{ V}$$
-4. **(iii) Maximum Speed of Emitted Photoelectrons ($v_{\\text{max}}$):**
-   $$\\frac{1}{2} m_e v_{\\text{max}}^2 = K_{\\text{max}} \\implies v_{\\text{max}} = \\sqrt{\\frac{2 K_{\\text{max}}}{m_e}}$$
-   $$v_{\\text{max}} = \\sqrt{\\frac{2 \\times 5.54 \\times 10^{-20}\\text{ J}}{9.11 \\times 10^{-31}\\text{ kg}}} = \\sqrt{1.216 \\times 10^{11}} \\approx 3.49 \\times 10^5\\text{ m s}^{-1} = 349\\text{ km s}^{-1}$$
-[/DERIVATION]
-
-[RESULT]
-**(a)** $\\nu_{\\text{max}} = 7.24 \\times 10^{18}\\text{ Hz}$, $\\lambda_{\\text{min}} = 0.0414\\text{ nm}$
-**(b)** (i) $K_{\\text{max}} = 0.34\\text{ eV}$, (ii) $V_0 = 0.34\\text{ V}$, (iii) $v_{\\text{max}} \\approx 346\\text{–}349\\text{ km s}^{-1}$
-[/RESULT]
-
-[TIP]
-**Inverse Photoelectric Effect (X-Ray Production):** Notice that continuous X-ray generation in a Coolidge tube ($eV = h\\nu_{\\text{max}}$) is the exact inverse of the photoelectric effect: kinetic energy of fast electrons is converted into high-energy X-ray photons!
-[/TIP]`,
+    title: 'NCERT Ex. 11.1: X-Rays Produced by 30 kV Electrons',
+    sourceBadge: 'NCERT Exercise 11.1',
+    pyqTag: 'Inverse Photoelectric Limit • Duane–Hunt',
+    questionDiagram: renderCh11ProblemDiagramHtml('exc111_q'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Find the <strong>(a)</strong> maximum frequency, and <strong>(b)</strong> minimum wavelength of X-rays produced by electrons accelerated through $V = 30\\text{ kV}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 11.1 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$V = 30\\text{ kV} = 3.0 \\times 10^4\\text{ V}$</div>
+<div class="flux-sol-given-item">$e = 1.6 \\times 10^{-19}\\text{ C}$</div>
+<div class="flux-sol-given-item">$h = 6.63 \\times 10^{-34}\\text{ J s}$</div>
+<div class="flux-sol-given-item">$c = 3.0 \\times 10^8\\text{ m s}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Maximum X-ray energy occurs when all kinetic energy converts to one photon: $h\\nu_{\\max} = eV$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+eV &= (1.6 \\times 10^{-19}\\text{ C})(3.0 \\times 10^4\\text{ V}) = 4.8 \\times 10^{-15}\\text{ J} \\\\[6pt]
+\\nu_{\\max} &= \\frac{eV}{h} = \\frac{4.8 \\times 10^{-15}}{6.63 \\times 10^{-34}} = 7.24 \\times 10^{18}\\text{ Hz} \\\\[6pt]
+\\lambda_{\\min} &= \\frac{c}{\\nu_{\\max}} = \\frac{3.0 \\times 10^8}{7.24 \\times 10^{18}} = 4.14 \\times 10^{-11}\\text{ m} = 0.0414\\text{ nm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $\\nu_{\\max} = \\mathbf{7.24 \\times 10^{18}\\text{ Hz}}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\lambda_{\\min} = \\mathbf{0.0414\\text{ nm}}$ ($4.14 \\times 10^{-11}\\text{ m}$) &nbsp;&bull;&nbsp; <em>Insight:</em> X-ray cut-off depends solely on accelerating voltage $V$.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1163,40 +1108,45 @@ When an electron accelerated through $V = 30\\text{ kV} = 3.0 \\times 10^4\\text
     classLevel: 'XII',
     chapterNum: 11,
     category: 'exercises',
-    title: 'NCERT Exercise 11.5: Solar Photon Flux Incident on the Surface of the Earth',
-    sourceBadge: 'NCERT Back Exercise 11.5',
-    content: `[STATEMENT]
-The energy flux of sunlight reaching the surface of the Earth is $1.388 \\times 10^3\\text{ W m}^{-2}$. How many photons (nearly) per square metre are incident on the Earth per second? Assume that the photons in the sunlight have an average wavelength of $550\\text{ nm}$.
-[/STATEMENT]
-
-[DERIVATION]
-**Given Data:**
-- Solar energy flux (Intensity), $I = 1.388 \\times 10^3\\text{ W m}^{-2} = 1.388 \\times 10^3\\text{ J m}^{-2}\\text{ s}^{-1}$
-- Average wavelength of sunlight, $\\lambda = 550\\text{ nm} = 5.50 \\times 10^{-7}\\text{ m}$
-- Planck's constant, $h = 6.63 \\times 10^{-34}\\text{ J s}$
-- Speed of light, $c = 3 \\times 10^8\\text{ m s}^{-1}$
-
----
-
-**Step 1: Energy of a Single Average Solar Photon ($E$)**
-$$E = \\frac{h c}{\\lambda} = \\frac{(6.63 \\times 10^{-34}\\text{ J s}) \\times (3 \\times 10^8\\text{ m s}^{-1})}{5.50 \\times 10^{-7}\\text{ m}}$$
-$$E = \\frac{1.989 \\times 10^{-25}}{5.50 \\times 10^{-7}} \\approx 3.616 \\times 10^{-19}\\text{ J}$$
-
----
-
-**Step 2: Number of Photons Incident per Square Metre per Second ($\\Phi_{\\text{photon}}$)**
-Dividing the energy flux $I$ by the energy $E$ of one photon:
-$$\\Phi_{\\text{photon}} = \\frac{I}{E} = \\frac{1.388 \\times 10^3\\text{ J m}^{-2}\\text{ s}^{-1}}{3.616 \\times 10^{-19}\\text{ J}}$$
-$$\\Phi_{\\text{photon}} \\approx 3.84 \\times 10^{21}\\text{ photons m}^{-2}\\text{ s}^{-1}$$
-[/DERIVATION]
-
-[RESULT]
-$$\\Phi_{\\text{photon}} \\approx 3.84 \\times 10^{21}\\text{ photons m}^{-2}\\text{ s}^{-1}$$
-[/RESULT]
-
-[TIP]
-**Why Sunlight Appears Continuous:** Because nearly $4 \\times 10^{21}$ photons strike every square metre every second, the discrete quantum graininess of light is completely imperceptible to macroscopic detectors and the human eye under ordinary illumination.
-[/TIP]`,
+    title: 'NCERT Ex. 11.2: Caesium Photoemission (Kₘₐₓ, V₀ & vₘₐₓ)',
+    sourceBadge: 'NCERT Exercise 11.2',
+    pyqTag: 'Einstein Equation • Electron Speed',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The work function of caesium metal is $\\phi_0 = 2.14\\text{ eV}$. When light of frequency $\\nu = 6.0 \\times 10^{14}\\text{ Hz}$ illuminates the surface, photoemission occurs.</p>
+<p>Find <strong>(a)</strong> maximum kinetic energy $K_{\\max}$, <strong>(b)</strong> stopping potential $V_0$, and <strong>(c)</strong> maximum speed $v_{\\max}$ of the emitted photoelectrons.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 11.2 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\phi_0 = 2.14\\text{ eV}$</div>
+<div class="flux-sol-given-item">$\\nu = 6.0 \\times 10^{14}\\text{ Hz}$</div>
+<div class="flux-sol-given-item">$m_e = 9.11 \\times 10^{-31}\\text{ kg}$</div>
+<div class="flux-sol-given-item">$h = 6.63 \\times 10^{-34}\\text{ J s}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$K_{\\max} = h\\nu - \\phi_0 = eV_0$ and $v_{\\max} = \\sqrt{2 K_{\\max} / m_e}$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E &= h\\nu = (6.63 \\times 10^{-34})(6.0 \\times 10^{14}) = 3.978 \\times 10^{-19}\\text{ J} = 2.486\\text{ eV} \\\\[6pt]
+K_{\\max} &= E - \\phi_0 = 2.486 - 2.14 = 0.346\\text{ eV} \\approx 0.345\\text{ eV} = 5.54 \\times 10^{-20}\\text{ J} \\\\[6pt]
+V_0 &= \\frac{K_{\\max}}{e} = 0.345\\text{ V} \\\\[6pt]
+v_{\\max} &= \\sqrt{\\frac{2(5.54 \\times 10^{-20})}{9.11 \\times 10^{-31}}} = \\sqrt{1.216 \\times 10^{11}} = 3.48 \\times 10^5\\text{ m s}^{-1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $K_{\\max} = \\mathbf{0.346\\text{ eV}}$ ($\\approx 0.345\\text{ eV}$) &nbsp;&bull;&nbsp; <strong>(b)</strong> $V_0 = \\mathbf{0.345\\text{ V}}$ &nbsp;&bull;&nbsp; <strong>(c)</strong> $v_{\\max} = \\mathbf{3.48 \\times 10^5\\text{ m s}^{-1}}$ ($348\\text{ km s}^{-1}$).</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1204,38 +1154,44 @@ $$\\Phi_{\\text{photon}} \\approx 3.84 \\times 10^{21}\\text{ photons m}^{-2}\\t
     classLevel: 'XII',
     chapterNum: 11,
     category: 'exercises',
-    title: "NCERT Exercise 11.6: Determining Planck's Constant from Cut-Off Voltage vs. Frequency Slope",
-    sourceBadge: 'NCERT Back Exercise 11.6',
-    content: `[STATEMENT]
-In an experiment on the photoelectric effect, the slope of the cut-off voltage versus frequency of incident light is found to be $4.12 \\times 10^{-15}\\text{ V s}$. Calculate the value of Planck's constant.
-[/STATEMENT]
-
-[DERIVATION]
-**Given Data:**
-- Experimental slope of stopping potential ($V_0$) vs. frequency ($\\nu$) graph:
-  $$\\text{Slope} = \\frac{\\Delta V_0}{\\Delta \\nu} = 4.12 \\times 10^{-15}\\text{ V s}$$
-- Magnitude of electronic charge, $e = 1.60 \\times 10^{-19}\\text{ C}$
-
----
-
-**Step-by-Step Calculation:**
-From Einstein's photoelectric equation:
-$$e V_0 = h\\nu - \\phi_0 \\implies V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e}$$
-Comparing with $y = mx + c$, the slope of the $V_0\\text{–}\\nu$ line is:
-$$\\text{Slope} = \\frac{h}{e}$$
-Multiplying both sides by the elementary charge $e$:
-$$h = e \\times \\text{Slope} = (1.60 \\times 10^{-19}\\text{ C}) \\times (4.12 \\times 10^{-15}\\text{ V s})$$
-Since $1\\text{ C}\\cdot\\text{V} = 1\\text{ J}$:
-$$h = 6.592 \\times 10^{-34}\\text{ J s}$$
-[/DERIVATION]
-
-[RESULT]
-$$h = 6.592 \\times 10^{-34}\\text{ J s}$$
-[/RESULT]
-
-[TIP]
-**Millikan's Nobel Prize (1923):** Robert Millikan spent ten years trying to *disprove* Einstein's linear equation, only to measure the slope $\\frac{h}{e} \\approx 4.12 \\times 10^{-15}\\text{ V s}$ with $0.5\\%$ precision—providing the most direct experimental confirmation of Einstein's photon equation and Planck's constant $h$.
-[/TIP]`,
+    title: 'NCERT Ex. 11.4: Helium–Neon Laser (Momentum, Flux & H-Atom Speed)',
+    sourceBadge: 'NCERT Exercise 11.4',
+    pyqTag: 'Photon Momentum • Emission Rate',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A helium–neon laser emits monochromatic light of wavelength $\\lambda = 632.8\\text{ nm}$ at power $P = 9.42\\text{ mW}$.</p>
+<p>Find <strong>(a)</strong> energy and momentum of each photon, <strong>(b)</strong> photons arriving per second on a target, and <strong>(c)</strong> how fast a hydrogen atom ($m_{\\text{H}} = 1.66 \\times 10^{-27}\\text{ kg}$) must travel to match a photon's momentum.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 11.4 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\lambda = 632.8\\text{ nm} = 6.328 \\times 10^{-7}\\text{ m}$</div>
+<div class="flux-sol-given-item">$P = 9.42\\text{ mW} = 9.42 \\times 10^{-3}\\text{ W}$</div>
+<div class="flux-sol-given-item">$m_{\\text{H}} = 1.66 \\times 10^{-27}\\text{ kg}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$E = hc/\\lambda$, $p = h/\\lambda$, $N = P/E$, and $v_{\\text{H}} = p/m_{\\text{H}}$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E &= \\frac{hc}{\\lambda} = \\frac{(6.63 \\times 10^{-34})(3.0 \\times 10^8)}{6.328 \\times 10^{-7}} = 3.14 \\times 10^{-19}\\text{ J} \\\\[6pt]
+p &= \\frac{h}{\\lambda} = \\frac{6.63 \\times 10^{-34}}{6.328 \\times 10^{-7}} = 1.05 \\times 10^{-27}\\text{ kg m s}^{-1} \\\\[6pt]
+N &= \\frac{P}{E} = \\frac{9.42 \\times 10^{-3}}{3.14 \\times 10^{-19}} = 3.0 \\times 10^{16}\\text{ photons s}^{-1} \\\\[6pt]
+v_{\\text{H}} &= \\frac{p}{m_{\\text{H}}} = \\frac{1.05 \\times 10^{-27}}{1.66 \\times 10^{-27}} = 0.63\\text{ m s}^{-1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $E = \\mathbf{3.14 \\times 10^{-19}\\text{ J}}$, $p = \\mathbf{1.05 \\times 10^{-27}\\text{ kg m s}^{-1}}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $N = \\mathbf{3.0 \\times 10^{16}\\text{ s}^{-1}}$ &nbsp;&bull;&nbsp; <strong>(c)</strong> $v_{\\text{H}} = \\mathbf{0.63\\text{ m s}^{-1}}$.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1243,164 +1199,662 @@ $$h = 6.592 \\times 10^{-34}\\text{ J s}$$
     classLevel: 'XII',
     chapterNum: 11,
     category: 'exercises',
-    title: 'NCERT Exercise 11.9 / 11.11: Threshold Test for Emission & de Broglie Wavelength of Photoelectrons',
-    sourceBadge: 'NCERT Back Exercise 11.9 & 11.11',
-    content: `[STATEMENT]
-(a) (**Exercise 11.9**) The work function of a certain metal is $4.2\\text{ eV}$. Will this metal give photoelectric emission for incident radiation of wavelength $330\\text{ nm}$?
-(b) (**Exercise 11.11**) Monoenergetic light of wavelength $488\\text{ nm}$ is produced by an argon laser, which is used in the photoelectric effect. When light from this spectral line is incident on the emitter, the stopping (cut-off) potential of photoelectrons is $0.38\\text{ V}$. Find the work function of the material from which the emitter is made, and also find the **de Broglie wavelength** of the fastest emitted photoelectrons.
-[/STATEMENT]
+    title: "NCERT Ex. 11.5: Determining Planck's Constant from Millikan's Slope",
+    sourceBadge: 'NCERT Exercise 11.5',
+    pyqTag: 'Millikan Graph • Universal Slope h/e',
+    questionDiagram: renderCh11ProblemDiagramHtml('exc115_q'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>In a photoelectric experiment, the slope of the cut-off voltage ($V_0$) versus incident frequency ($\\nu$) graph is measured to be $4.12 \\times 10^{-15}\\text{ V s}$.</p>
+<p>Calculate the experimental value of Planck's constant $h$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 11.5 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Slope $= \\Delta V_0 / \\Delta \\nu = 4.12 \\times 10^{-15}\\text{ V s}$</div>
+<div class="flux-sol-given-item">$e = 1.6 \\times 10^{-19}\\text{ C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>From $V_0 = (h/e)\\nu - \\phi_0/e$, the universal slope equals $h/e$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\text{Slope} &= \\frac{h}{e} \\\\[6pt]
+h &= e \\times \\text{Slope} \\\\[6pt]
+  &= (1.6 \\times 10^{-19}\\text{ C})(4.12 \\times 10^{-15}\\text{ V s}) = 6.59 \\times 10^{-34}\\text{ J s}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$h = \\mathbf{6.59 \\times 10^{-34}\\text{ J s}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Since $1\\text{ C}\\cdot\\text{V} = 1\\text{ J}$, the unit resolves straight to $\\text{J s}$.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[DERIVATION]
-**Part (a): Testing Whether $\\lambda = 330\\text{ nm}$ Causes Photoemission from $\\phi_0 = 4.2\\text{ eV}$**
-Let us calculate the energy $E$ (in $\\text{eV}$) of an incident photon of wavelength $\\lambda = 330\\text{ nm} = 3.30 \\times 10^{-7}\\text{ m}$:
-$$E = \\frac{h c}{\\lambda \\cdot e} = \\frac{(6.63 \\times 10^{-34}) \\times (3 \\times 10^8)}{(3.30 \\times 10^{-7}) \\times (1.6 \\times 10^{-19})} = \\frac{19.89}{5.28} \\approx 3.767\\text{ eV}$$
-Comparing the incident photon energy $E$ with the work function $\\phi_0$:
-$$E = 3.77\\text{ eV} < \\phi_0 = 4.2\\text{ eV}$$
-Since the incident photon energy is **less than the work function** (equivalently, $\\lambda = 330\\text{ nm} > \\lambda_0 = 295.7\\text{ nm}$), **no photoelectric emission will take place**.
+  {
+    id: 'xii-11-exc-5',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'exercises',
+    title: 'NCERT Ex. 11.6: Cut-Off Voltage from Threshold Frequency',
+    sourceBadge: 'NCERT Exercise 11.6',
+    pyqTag: 'Stopping Potential • Linear Relation',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The threshold frequency for a certain metal is $\\nu_0 = 3.3 \\times 10^{14}\\text{ Hz}$. If light of frequency $\\nu = 8.2 \\times 10^{14}\\text{ Hz}$ falls on the metal, predict the cut-off voltage $V_0$ for photoelectric emission.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 11.6 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\nu_0 = 3.3 \\times 10^{14}\\text{ Hz}$</div>
+<div class="flux-sol-given-item">$\\nu = 8.2 \\times 10^{14}\\text{ Hz}$</div>
+<div class="flux-sol-given-item">$h = 6.626 \\times 10^{-34}\\text{ J s},\\ e = 1.602 \\times 10^{-19}\\text{ C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$eV_0 = h(\\nu - \\nu_0) \\implies V_0 = h(\\nu - \\nu_0)/e$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\nu - \\nu_0 &= (8.2 - 3.3) \\times 10^{14} = 4.9 \\times 10^{14}\\text{ Hz} \\\\[6pt]
+V_0 &= \\frac{h(\\nu - \\nu_0)}{e} = \\frac{(6.626 \\times 10^{-34})(4.9 \\times 10^{14})}{1.602 \\times 10^{-19}} \\\\[6pt]
+    &= 2.03\\text{ V}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$V_0 = \\mathbf{2.03\\text{ V}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> A positive $V_0$ confirms $\\nu &gt; \\nu_0$, so photoemission definitely occurs.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
----
+  {
+    id: 'xii-11-exc-6',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'exercises',
+    title: 'NCERT Ex. 11.7: Threshold Rejection Check (4.2 eV Metal at 330 nm)',
+    sourceBadge: 'NCERT Exercise 11.7',
+    pyqTag: 'Threshold Test • Conceptual Trap',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The work function of a certain metal is $\\phi_0 = 4.2\\text{ eV}$. Will this metal give photoelectric emission for incident radiation of wavelength $\\lambda = 330\\text{ nm}$?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 11.7 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\phi_0 = 4.2\\text{ eV}$</div>
+<div class="flux-sol-given-item">$\\lambda = 330\\text{ nm} = 3.30 \\times 10^{-7}\\text{ m}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Photoemission occurs if and only if incident photon energy satisfies $E = hc/\\lambda \\ge \\phi_0$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E &= \\frac{hc}{\\lambda e} = \\frac{(6.626 \\times 10^{-34})(3.0 \\times 10^8)}{(330 \\times 10^{-9})(1.602 \\times 10^{-19})} \\\\[6pt]
+  &= 3.76\\text{ eV} &lt; \\phi_0 = 4.2\\text{ eV}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>No photoelectric emission occurs</strong> regardless of light intensity, because $E = \\mathbf{3.76\\text{ eV}} &lt; 4.2\\text{ eV}$.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-**Part (b): Work Function & de Broglie Wavelength for Argon Laser ($\\lambda = 488\\text{ nm}, V_0 = 0.38\\text{ V}$)**
-1. **Incident Photon Energy ($E$):**
-   $$E = \\frac{hc}{\\lambda \\cdot e} = \\frac{19.89 \\times 10^{-26}}{(4.88 \\times 10^{-7}) \\times (1.6 \\times 10^{-19})} \\approx 2.547\\text{ eV}$$
-2. **Work Function ($\\phi_0$):**
-   Since $e V_0 = 0.38\\text{ eV}$, Einstein's equation gives:
-   $$\\phi_0 = E - e V_0 = 2.547\\text{ eV} - 0.38\\text{ eV} \\approx 2.17\\text{ eV}$$
-3. **de Broglie Wavelength ($\\lambda_e$) of the Fastest Photoelectrons:**
-   The fastest photoelectrons have kinetic energy $K_{\\text{max}} = e V_0$, where $V_0 = 0.38\\text{ V}$. Using the electron de Broglie formula $\\lambda_e = \\frac{1.227}{\\sqrt{V_0}}\\text{ nm}$:
-   $$\\lambda_e = \\frac{1.227}{\\sqrt{0.38}}\\text{ nm} = \\frac{1.227}{0.6164}\\text{ nm} \\approx 1.99\\text{ nm}$$
-[/DERIVATION]
+  {
+    id: 'xii-11-exc-7',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'exercises',
+    title: 'NCERT Ex. 11.8: Threshold Frequency from Maximum Photoelectron Speed',
+    sourceBadge: 'NCERT Exercise 11.8',
+    pyqTag: 'Einstein Equation • Reverse Calculation',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Light of frequency $\\nu = 7.21 \\times 10^{14}\\text{ Hz}$ is incident on a metal surface. Electrons with maximum speed $v_{\\max} = 6.0 \\times 10^5\\text{ m s}^{-1}$ are ejected.</p>
+<p>Find the threshold frequency $\\nu_0$ for photoemission of electrons.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 11.8 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\nu = 7.21 \\times 10^{14}\\text{ Hz}$</div>
+<div class="flux-sol-given-item">$v_{\\max} = 6.0 \\times 10^5\\text{ m s}^{-1}$</div>
+<div class="flux-sol-given-item">$m_e = 9.11 \\times 10^{-31}\\text{ kg},\\ h = 6.626 \\times 10^{-34}\\text{ J s}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$K_{\\max} = (1/2)\\,m_e v_{\\max}^2 = h(\\nu - \\nu_0) \\implies \\nu_0 = \\nu - K_{\\max}/h$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+K_{\\max} &= \\frac{1}{2}(9.11 \\times 10^{-31})(6.0 \\times 10^5)^2 = 1.64 \\times 10^{-19}\\text{ J} \\\\[6pt]
+\\frac{K_{\\max}}{h} &= \\frac{1.64 \\times 10^{-19}}{6.626 \\times 10^{-34}} = 2.475 \\times 10^{14}\\text{ Hz} \\\\[6pt]
+\\nu_0 &= (7.21 - 2.475) \\times 10^{14} = 4.74 \\times 10^{14}\\text{ Hz}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\nu_0 = \\mathbf{4.74 \\times 10^{14}\\text{ Hz}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Corresponds to a work function of about $1.96\\text{ eV}$ (low-threshold alkali emitter).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[RESULT]
-**(a)** **No photoelectric emission** (since $E = 3.77\\text{ eV} < \\phi_0 = 4.2\\text{ eV}$).
-**(b)** Work function $\\phi_0 = 2.17\\text{ eV}$; de Broglie wavelength of fastest photoelectrons $\\lambda_e = 1.99\\text{ nm}$.
-[/RESULT]
-
-[TIP]
-**Hybrid Photoelectric + de Broglie Formula:** Because the maximum kinetic energy of photoelectrons is $K_{\\text{max}} = e V_0 = h\\nu - \\phi_0$, the minimum de Broglie wavelength of the ejected photoelectrons is always:
-$$\\lambda_{e,\\text{min}} = \\frac{h}{\\sqrt{2 m_e K_{\\text{max}}}} = \\frac{h}{\\sqrt{2 m_e e V_0}} = \\frac{1.227}{\\sqrt{V_0}}\\text{ nm}$$
-[/TIP]`,
+  {
+    id: 'xii-11-exc-8',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'exercises',
+    title: 'NCERT Ex. 11.9: Argon Laser Emitter Work Function',
+    sourceBadge: 'NCERT Exercise 11.9',
+    pyqTag: 'Work Function • Material Identification',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Light of wavelength $\\lambda = 488\\text{ nm}$ produced by an argon laser is incident on a photoelectric emitter. The stopping potential is measured to be $V_0 = 0.38\\text{ V}$.</p>
+<p>Find the work function $\\phi_0$ of the emitter material.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 11.9 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\lambda = 488\\text{ nm} = 4.88 \\times 10^{-7}\\text{ m}$</div>
+<div class="flux-sol-given-item">$V_0 = 0.38\\text{ V} \\implies eV_0 = 0.38\\text{ eV}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$\\phi_0 = E - eV_0 = hc/\\lambda - eV_0$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E &= \\frac{hc}{\\lambda e} = \\frac{(6.626 \\times 10^{-34})(3.0 \\times 10^8)}{(488 \\times 10^{-9})(1.602 \\times 10^{-19})} = 2.54\\text{ eV} \\\\[6pt]
+\\phi_0 &= E - eV_0 = 2.54 - 0.38 = 2.16\\text{ eV}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\phi_0 = \\mathbf{2.16\\text{ eV}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Very close to <strong>Caesium</strong> ($2.14\\text{ eV}$ in NCERT Table 11.1).</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   /* ========================================================================
-     4. REFERENCE & COMPETITIVE EDGE PROBLEMS (2 PROBLEMS)
+     4. ★ CBQ (12 — HRW, Serway–Jewett, NEET, JEE Main & CBSE Formats)
      ======================================================================== */
   {
-    id: 'xii-11-comp-1',
+    id: 'xii-11-cbq-1',
     classLevel: 'XII',
     chapterNum: 11,
     category: 'competitive',
-    title: 'Halliday, Resnick & Walker: Radiation Force, Photon Momentum & Quantum Efficiency in a Photocell',
-    sourceBadge: 'Halliday, Resnick & Walker — Ch. 38',
-    content: `[STATEMENT]
-(*Adapted from Halliday, Resnick & Walker, Fundamentals of Physics*)
-A parallel monochromatic beam of light of wavelength $\\lambda = 400\\text{ nm}$ and intensity $I = 300\\text{ W m}^{-2}$ is incident normally on a flat photosensitive cathode of surface area $A = 2.0\\text{ cm}^2$. Assume that $80\\%$ of the incident photons are absorbed by the cathode while the remaining $20\\%$ are reflected back normally, and that the **quantum efficiency** of photoelectric emission is $\\eta = 2.5\\%$ (i.e., $2.5\\%$ of the *absorbed* photons eject one photoelectron each).
-(a) Derive and calculate the **total radiation force** $F_{\\text{rad}}$ exerted by the light beam on the cathode.
-(b) Calculate the **saturation photoelectric current** $i_{\\text{sat}}$ collected by the anode.
-[/STATEMENT]
-
-[DERIVATION]
-**Given Data:**
-- Wavelength, $\\lambda = 400\\text{ nm} = 4.0 \\times 10^{-7}\\text{ m}$
-- Incident power on cathode of area $A = 2.0 \\times 10^{-4}\\text{ m}^2$:
-  $$P = I A = (300\\text{ W m}^{-2}) \\times (2.0 \\times 10^{-4}\\text{ m}^2) = 0.060\\text{ W}$$
-- Absorption fraction $\\alpha = 0.80$, reflection fraction $r = 0.20$
-- Quantum efficiency of absorbed photons, $\\eta = 2.5\\% = 0.025$
-
----
-
-**Part (a): Derivation & Calculation of Radiation Force ($F_{\\text{rad}}$)**
-Let $N$ be the total number of photons striking the surface per second, where each photon carries momentum $p = \\frac{h}{\\lambda} = \\frac{E}{c}$:
-- For the **absorbed fraction ($\\alpha N$ photons/s)**, momentum changes from $+p$ to $0$, so $\\Delta p_{\\text{abs}} = p$:
-  $$F_{\\text{abs}} = (\\alpha N) p = \\alpha \\frac{N E}{c} = \\alpha \\frac{P}{c}$$
-- For the **reflected fraction ($r N$ photons/s)**, momentum reverses from $+p$ to $-p$, so the momentum transferred to the plate per photon is $\\Delta p_{\\text{ref}} = 2p$:
-  $$F_{\\text{ref}} = (r N)(2p) = 2 r \\frac{P}{c}$$
-
-Adding the two contributions (with $\\alpha + r = 1 \\implies \\alpha + 2r = 1 + r$):
-$$F_{\\text{rad}} = (\\alpha + 2r)\\frac{P}{c} = (1 + r)\\frac{I A}{c} \\quad \\text{--- (Equation 1)}$$
-Substituting $r = 0.20$, $P = 0.060\\text{ W}$, and $c = 3.0 \\times 10^8\\text{ m s}^{-1}$:
-$$F_{\\text{rad}} = (1 + 0.20) \\times \\frac{0.060\\text{ W}}{3.0 \\times 10^8\\text{ m s}^{-1}} = 1.20 \\times 2.0 \\times 10^{-10}\\text{ N} = 2.4 \\times 10^{-10}\\text{ N}$$
-
----
-
-**Part (b): Saturation Photoelectric Current ($i_{\\text{sat}}$)**
-1. **Number of Incident Photons per Second ($N$):**
-   $$N = \\frac{P \\lambda}{h c} = \\frac{0.060 \\times 4.0 \\times 10^{-7}}{(6.63 \\times 10^{-34}) \\times (3.0 \\times 10^8)} = \\frac{2.4 \\times 10^{-8}}{1.989 \\times 10^{-25}} \\approx 1.207 \\times 10^{17}\\text{ photons s}^{-1}$$
-2. **Number of Photoelectrons Emitted per Second ($n_e$):**
-   Since $\\alpha = 0.80$ of photons are absorbed and $\\eta = 0.025$ of absorbed photons eject an electron:
-   $$n_e = \\eta (\\alpha N) = 0.025 \\times 0.80 \\times (1.207 \\times 10^{17}) = 0.020 \\times 1.207 \\times 10^{17} = 2.413 \\times 10^{15}\\text{ electrons s}^{-1}$$
-3. **Saturation Photocurrent ($i_{\\text{sat}}$):**
-   $$i_{\\text{sat}} = n_e e = (2.413 \\times 10^{15}\\text{ s}^{-1}) \\times (1.60 \\times 10^{-19}\\text{ C}) \\approx 3.86 \\times 10^{-4}\\text{ A} = 0.386\\text{ mA}$$
-[/DERIVATION]
-
-[RESULT]
-$$F_{\\text{rad}} = (1 + r)\\frac{I A}{c} = 2.4 \\times 10^{-10}\\text{ N}, \\qquad i_{\\text{sat}} = \\eta \\alpha \\left(\\frac{P\\lambda}{hc}\\right) e = 0.386\\text{ mA}$$
-[/RESULT]
-
-[TIP]
-**Radiation Pressure Extremes:**
-- **Perfectly Absorbing Black Surface ($r = 0$):** $F = \\frac{P}{c}$ and radiation pressure $P_{\\text{rad}} = \\frac{I}{c}$.
-- **Perfectly Reflecting Mirror ($r = 1$):** $F = \\frac{2P}{c}$ and radiation pressure $P_{\\text{rad}} = \\frac{2I}{c}$.
-[/TIP]`,
+    cbqGroup: 'numerical',
+    title: 'CBQ 1: Two-Wavelength Measurement of h & φ₀',
+    sourceBadge: 'Halliday–Resnick–Walker',
+    pyqTag: 'Simultaneous Einstein Equations',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Monochromatic light of wavelength $\\lambda_1 = 400\\text{ nm}$ produces stopping potential $V_{01} = 1.00\\text{ V}$, while $\\lambda_2 = 248\\text{ nm}$ yields $V_{02} = 2.90\\text{ V}$ on the same metal surface.</p>
+<p>Find <strong>(a)</strong> Planck's constant $h$, and <strong>(b)</strong> the work function $\\phi_0$ of the metal in $\\text{eV}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>HRW &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Subtract Einstein's equations for both wavelengths to eliminate $\\phi_0$: $e(V_{02} - V_{01}) = hc(1/\\lambda_2 - 1/\\lambda_1)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{1}{\\lambda_2} - \\frac{1}{\\lambda_1} &= \\left(\\frac{1}{248} - \\frac{1}{400}\\right) \\times 10^9 = 1.532 \\times 10^6\\text{ m}^{-1} \\\\[6pt]
+h &= \\frac{e(V_{02} - V_{01})}{c(1/\\lambda_2 - 1/\\lambda_1)} = \\frac{(1.602 \\times 10^{-19})(1.90)}{(3.0 \\times 10^8)(1.532 \\times 10^6)} = 6.62 \\times 10^{-34}\\text{ J s} \\\\[8pt]
+E_1 &= \\frac{1240}{400} = 3.10\\text{ eV} \\\\[6pt]
+\\phi_0 &= E_1 - eV_{01} = 3.10 - 1.00 = 2.10\\text{ eV}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $h = \\mathbf{6.62 \\times 10^{-34}\\text{ J s}}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\phi_0 = \\mathbf{2.10\\text{ eV}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Eliminating $\\phi_0$ avoids needing the threshold wavelength directly.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
-    id: 'xii-11-comp-2',
+    id: 'xii-11-cbq-2',
     classLevel: 'XII',
     chapterNum: 11,
     category: 'competitive',
-    title: 'Serway & Jewett: Ratio of de Broglie Wavelengths ($\\lambda_e : \\lambda_p : \\lambda_\\alpha$) Under Three Regimes',
-    sourceBadge: 'Serway & Jewett — Ch. 40',
-    content: `[STATEMENT]
-(*Adapted from Serway & Jewett, Physics for Scientists and Engineers*)
-Compare the de Broglie wavelengths $\\lambda_e : \\lambda_p : \\lambda_\\alpha$ of an **electron** (mass $m_e$, charge $-e$), a **proton** (mass $m_p$, charge $+e$), and an **alpha particle** (mass $m_\\alpha = 4 m_p$, charge $q_\\alpha = +2e$) under three distinct experimental conditions:
-(a) When all three particles move with the **same speed ($v$)**.
-(b) When all three particles have the **same kinetic energy ($K$)**.
-(c) When all three particles are accelerated from rest through the **same potential difference ($V$)**.
-[/STATEMENT]
+    cbqGroup: 'numerical',
+    title: 'CBQ 2: Laser Radiation Force on a Reflecting Mirror',
+    sourceBadge: 'Halliday–Resnick–Walker',
+    pyqTag: 'Photon Momentum • Radiation Force',
+    questionDiagram: renderCh11ProblemDiagramHtml('cbq2_q'),
+    solutionDiagram: renderCh11ProblemDiagramHtml('cbq2_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A $10\\text{ mW}$ monochromatic laser beam ($\\lambda = 620\\text{ nm}$) strikes a perfectly reflecting flat silvered mirror normally.</p>
+<p>Calculate <strong>(a)</strong> the photon arrival rate $N$, and <strong>(b)</strong> the steady radiation force $F$ exerted on the mirror.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>HRW &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Normal reflection reverses photon momentum ($+h/\\lambda \\to -h/\\lambda$), so each photon transfers impulse $\\Delta p = 2h/\\lambda$ and $F = N\\,\\Delta p = 2P/c$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+N &= \\frac{P\\lambda}{hc} = \\frac{(10 \\times 10^{-3})(620 \\times 10^{-9})}{(6.626 \\times 10^{-34})(3.0 \\times 10^8)} = 3.12 \\times 10^{16}\\text{ s}^{-1} \\\\[6pt]
+F &= \\frac{2P}{c} = \\frac{2(10 \\times 10^{-3}\\text{ W})}{3.0 \\times 10^8\\text{ m s}^{-1}} = 6.67 \\times 10^{-11}\\text{ N}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $N = \\mathbf{3.12 \\times 10^{16}\\text{ s}^{-1}}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $F = \\mathbf{6.67 \\times 10^{-11}\\text{ N}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> For a perfectly absorbing black plate, $F = P/c$ (half as large).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[DERIVATION]
-Let us summarize the mass and charge ratios of the three particles:
-- **Masses:** $m_e : m_p : m_\\alpha = m_e : m_p : 4 m_p$ (where $\\frac{m_p}{m_e} \\approx 1836$)
-- **Charge magnitudes:** $|q_e| : |q_p| : |q_\\alpha| = e : e : 2e = 1 : 1 : 2$
+  {
+    id: 'xii-11-cbq-3',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'numerical',
+    title: 'CBQ 3: Moving a Point Source Closer (Inverse-Square Intensity Trap)',
+    sourceBadge: 'Serway & Jewett',
+    pyqTag: 'Inverse-Square Law • Stopping Potential',
+    questionDiagram: renderCh11ProblemDiagramHtml('cbq3_q'),
+    solutionDiagram: renderCh11ProblemDiagramHtml('cbq3_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A point lamp ($h\\nu &gt; \\phi_0$) placed at distance $d = 1.0\\text{ m}$ from a photocell produces saturation current $I_s = 18\\text{ }\\mu\\text{A}$ and stopping potential $V_0 = 1.2\\text{ V}$.</p>
+<p>If the lamp is moved closer to $d' = 0.5\\text{ m}$, find the new saturation current $I_s'$ and stopping potential $V_0'$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>Serway &amp; Jewett &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Intensity of a point source obeys $I \\propto 1/d^2$ ($I_s \\propto I$), whereas $V_0$ depends strictly on frequency $\\nu$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{I_s'}{I_s} &= \\frac{I'}{I} = \\left(\\frac{d}{d'}\\right)^2 = \\left(\\frac{1.0}{0.5}\\right)^2 = 4 \\\\[6pt]
+I_s' &= 4 \\times 18\\text{ }\\mu\\text{A} = 72\\text{ }\\mu\\text{A} \\\\[6pt]
+V_0' &= V_0 = 1.2\\text{ V} && \\text{(unchanged since } \\nu \\text{ is unchanged)}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$I_s' = \\mathbf{72\\text{ }\\mu\\text{A}}$ and $V_0' = \\mathbf{1.2\\text{ V}}$ (strictly unchanged).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
----
+  {
+    id: 'xii-11-cbq-4',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'conceptual',
+    title: 'CBQ 4: X-Ray Photon vs. Electron of Identical Wavelength (0.10 nm)',
+    sourceBadge: 'Serway & Jewett',
+    pyqTag: 'Wave–Particle Comparison',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Compare the linear momentum and energy of an X-ray photon and a non-relativistic electron that both share the exact same wavelength $\\lambda = 0.10\\text{ nm}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>Serway &amp; Jewett &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Both obey $p = h/\\lambda$, while $E_{\\text{ph}} = hc/\\lambda$ and $K_e = p^2/(2m_e)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+p &= \\frac{h}{\\lambda} = \\frac{6.626 \\times 10^{-34}}{0.10 \\times 10^{-9}} = 6.63 \\times 10^{-24}\\text{ kg m s}^{-1} && \\text{(identical } 1:1\\text{)} \\\\[6pt]
+E_{\\text{ph}} &= \\frac{1240\\text{ eV nm}}{0.10\\text{ nm}} = 12.4\\text{ keV} \\\\[6pt]
+K_e &= \\frac{p^2}{2m_e} = \\frac{(6.626 \\times 10^{-24})^2}{2(9.11 \\times 10^{-31})} = 2.41 \\times 10^{-17}\\text{ J} = 150.4\\text{ eV}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>Momenta are <strong>identical</strong> ($\\mathbf{6.63 \\times 10^{-24}\\text{ kg m s}^{-1}}$), while $E_{\\text{ph}} = \\mathbf{12.4\\text{ keV}}$ vs. $K_e = \\mathbf{150.4\\text{ eV}}$ (photon carries $\\sim 82\\times$ more energy).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-**Case (a): Moving with the Same Speed ($v = \\text{constant}$)**
-Using $\\lambda = \\frac{h}{m v}$, for constant $v$ we have $\\lambda \\propto \\frac{1}{m}$:
-$$\\lambda_e : \\lambda_p : \\lambda_\\alpha = \\frac{1}{m_e} : \\frac{1}{m_p} : \\frac{1}{4 m_p}$$
-Between proton and alpha particle specifically:
-$$\\frac{\\lambda_p}{\\lambda_\\alpha} = \\frac{m_\\alpha}{m_p} = \\frac{4}{1} \\implies \\lambda_e > \\lambda_p > \\lambda_\\alpha \\quad (\\text{with } \\lambda_p : \\lambda_\\alpha = 4 : 1)$$
+  {
+    id: 'xii-11-cbq-5',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'conceptual',
+    title: 'CBQ 5: Doubling Incident Frequency — Stopping Potential Trap',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Algebraic Proof • Classic Trap',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Light of frequency $\\nu$ produces stopping potential $V_0$ on a metal of work function $\\phi_0$. If the incident frequency is doubled to $2\\nu$, prove that the new stopping potential $V_0'$ is <strong>strictly greater than $2V_0$</strong>.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Because $V_0$ is linear in $\\nu$ with a negative intercept ($-\\phi_0/e$), it is NOT directly proportional to $\\nu$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+eV_0 &= h\\nu - \\phi_0 \\implies h\\nu = eV_0 + \\phi_0 \\\\[6pt]
+eV_0' &= h(2\\nu) - \\phi_0 = 2(eV_0 + \\phi_0) - \\phi_0 \\\\[6pt]
+eV_0' &= 2eV_0 + \\phi_0 \\implies V_0' = 2V_0 + \\frac{\\phi_0}{e} &gt; 2V_0
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$V_0' = \\mathbf{2V_0 + \\phi_0/e &gt; 2V_0}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Work function is paid only once, so the entire extra $h\\nu$ goes to kinetic energy.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
----
+  {
+    id: 'xii-11-cbq-6',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'conceptual',
+    title: 'CBQ 6: Proton & Alpha Particle Accelerated Through Equal Potential V',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'de Broglie Ratio • Equal V',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A proton ($m_p, e$) and an alpha particle ($m_\\alpha = 4m_p, q_\\alpha = 2e$) are accelerated from rest through the same potential difference $V$.</p>
+<p>Find the ratios <strong>(a)</strong> $K_p : K_\\alpha$, and <strong>(b)</strong> $\\lambda_p : \\lambda_\\alpha$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$K = qV$ and $\\lambda = h/\\sqrt{2mqV} \\propto 1/\\sqrt{mq}$ at constant $V$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{K_p}{K_\\alpha} &= \\frac{eV}{2eV} = \\frac{1}{2} \\\\[6pt]
+\\frac{\\lambda_p}{\\lambda_\\alpha} &= \\sqrt{\\frac{m_\\alpha q_\\alpha}{m_p q_p}} = \\sqrt{\\frac{(4m_p)(2e)}{m_p e}} = \\sqrt{8} = 2\\sqrt{2}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $K_p : K_\\alpha = \\mathbf{1 : 2}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\lambda_p : \\lambda_\\alpha = \\mathbf{2\\sqrt{2} : 1}$ ($\\approx 2.83 : 1$).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-**Case (b): Having the Same Kinetic Energy ($K = \\text{constant}$)**
-Using $\\lambda = \\frac{h}{\\sqrt{2 m K}}$, for constant $K$ we have $\\lambda \\propto \\frac{1}{\\sqrt{m}}$:
-$$\\lambda_e : \\lambda_p : \\lambda_\\alpha = \\frac{1}{\\sqrt{m_e}} : \\frac{1}{\\sqrt{m_p}} : \\frac{1}{\\sqrt{4 m_p}} = \\sqrt{\\frac{m_p}{m_e}} : 1 : \\frac{1}{2}$$
-Between proton and alpha particle specifically:
-$$\\frac{\\lambda_p}{\\lambda_\\alpha} = \\sqrt{\\frac{m_\\alpha}{m_p}} = \\sqrt{4} = 2 : 1 \\implies \\lambda_e > \\lambda_p > \\lambda_\\alpha \\quad (\\text{with } \\lambda_p : \\lambda_\\alpha = 2 : 1)$$
+  {
+    id: 'xii-11-cbq-7',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'conceptual',
+    title: 'CBQ 7: Equal Kinetic Energy — e⁻, Proton & Alpha de Broglie Order',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'de Broglie Ratio • Equal K',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>An electron ($m_e$), a proton ($m_p \\approx 1836\\,m_e$), and an alpha particle ($4m_p$) all possess the exact same kinetic energy $K$.</p>
+<p>Arrange their de Broglie wavelengths in decreasing order and find $\\lambda_p / \\lambda_\\alpha$ and $\\lambda_e / \\lambda_p$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>At constant kinetic energy $K$, $\\lambda = h/\\sqrt{2mK} \\propto 1/\\sqrt{m}$ (charge plays no role).</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+m_e &lt; m_p &lt; m_\\alpha \\implies \\lambda_e &gt; \\lambda_p &gt; \\lambda_\\alpha \\\\[6pt]
+\\frac{\\lambda_p}{\\lambda_\\alpha} &= \\sqrt{\\frac{4m_p}{m_p}} = 2 \\\\[6pt]
+\\frac{\\lambda_e}{\\lambda_p} &= \\sqrt{\\frac{m_p}{m_e}} = \\sqrt{1836} \\approx 42.8
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\mathbf{\\lambda_e &gt; \\lambda_p &gt; \\lambda_\\alpha}$, with $\\lambda_p / \\lambda_\\alpha = \\mathbf{2 : 1}$ and $\\lambda_e / \\lambda_p \\approx \\mathbf{42.8 : 1}$.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
----
+  {
+    id: 'xii-11-cbq-8',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'numerical',
+    title: 'CBQ 8: Quantum Efficiency & Saturation Photocurrent',
+    sourceBadge: 'JEE Main',
+    pyqTag: 'Quantum Yield • Photocurrent',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>UV light ($\\lambda = 310\\text{ nm}$, power $P = 2.0\\text{ mW}$) illuminates a caesium cathode ($\\phi_0 = 2.14\\text{ eV}$). If only $0.5\\%$ of incident photons eject photoelectrons, compute the saturation photocurrent $I_s$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>JEE Main &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\lambda = 310\\text{ nm} = 3.10 \\times 10^{-7}\\text{ m}$</div>
+<div class="flux-sol-given-item">$P = 2.0 \\times 10^{-3}\\text{ W}$</div>
+<div class="flux-sol-given-item">Quantum efficiency $\\eta = 0.5\\% = 0.005$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>First verify $E &gt; \\phi_0$; then $N_e = \\eta N_{\\text{ph}}$ and $I_s = N_e e$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E &= \\frac{hc}{\\lambda} = \\frac{(6.626 \\times 10^{-34})(3.0 \\times 10^8)}{3.10 \\times 10^{-7}} = 6.412 \\times 10^{-19}\\text{ J} = 4.00\\text{ eV} &gt; 2.14\\text{ eV} \\\\[6pt]
+N_{\\text{ph}} &= \\frac{P}{E} = \\frac{2.0 \\times 10^{-3}}{6.412 \\times 10^{-19}} = 3.12 \\times 10^{15}\\text{ s}^{-1} \\\\[6pt]
+N_e &= 0.005 \\times 3.12 \\times 10^{15} = 1.56 \\times 10^{13}\\text{ s}^{-1} \\\\[6pt]
+I_s &= N_e e = (1.56 \\times 10^{13})(1.602 \\times 10^{-19}) = 2.50 \\times 10^{-6}\\text{ A} = 2.50\\text{ }\\mu\\text{A}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$I_s = \\mathbf{2.50\\text{ }\\mu\\text{A}}$ &nbsp;&bull;&nbsp; <em>Insight:</em> Always check $E &gt; \\phi_0$ first — if $E &lt; \\phi_0$, the answer is $0\\text{ A}$ immediately!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-**Case (c): Accelerated Through the Same Potential Difference ($V = \\text{constant}$)**
-Using $\\lambda = \\frac{h}{\\sqrt{2 m q V}}$, for constant $V$ we have $\\lambda \\propto \\frac{1}{\\sqrt{m q}}$:
-$$\\lambda_e : \\lambda_p : \\lambda_\\alpha = \\frac{1}{\\sqrt{m_e e}} : \\frac{1}{\\sqrt{m_p e}} : \\frac{1}{\\sqrt{(4 m_p)(2e)}} = \\sqrt{\\frac{m_p}{m_e}} : 1 : \\frac{1}{2\\sqrt{2}}$$
-Between proton and alpha particle specifically:
-$$\\frac{\\lambda_p}{\\lambda_\\alpha} = \\sqrt{\\frac{m_\\alpha q_\\alpha}{m_p q_p}} = \\sqrt{\\frac{(4 m_p)(2e)}{m_p e}} = \\sqrt{8} = 2\\sqrt{2} : 1$$
-And the numerical de Broglie wavelength formulas for a proton and an $\\alpha$-particle accelerated through $V$ volts are:
-$$\\lambda_p = \\frac{0.0286}{\\sqrt{V}}\\text{ nm} = \\frac{0.286}{\\sqrt{V}}\\,\\text{\\AA}, \\qquad \\lambda_\\alpha = \\frac{0.0101}{\\sqrt{V}}\\text{ nm} = \\frac{0.101}{\\sqrt{V}}\\,\\text{\\AA}$$
-[/DERIVATION]
+  {
+    id: 'xii-11-cbq-9',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'numerical',
+    title: 'CBQ 9: Thermal Neutrons at Room Temperature (300 K)',
+    sourceBadge: 'JEE Main',
+    pyqTag: 'Thermal de Broglie • Crystal Diffraction',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Compute the de Broglie wavelength of a thermal neutron ($m_n = 1.675 \\times 10^{-27}\\text{ kg}$) in equilibrium at room temperature $T = 300\\text{ K}$ ($k_B = 1.38 \\times 10^{-23}\\text{ J K}^{-1}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>JEE Main &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Average kinetic energy is $K = (3/2)\\,k_B T$, giving $\\lambda = h/\\sqrt{3 m_n k_B T}$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+p &= \\sqrt{3 m_n k_B T} = \\sqrt{3(1.675 \\times 10^{-27})(1.38 \\times 10^{-23})(300)} \\\\[6pt]
+  &= 4.56 \\times 10^{-24}\\text{ kg m s}^{-1} \\\\[6pt]
+\\lambda &= \\frac{h}{p} = \\frac{6.626 \\times 10^{-34}}{4.56 \\times 10^{-24}} = 1.45 \\times 10^{-10}\\text{ m} = 0.145\\text{ nm} = 1.45\\text{ Å}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\lambda = \\mathbf{0.145\\text{ nm}}$ ($1.45\\text{ Å}$) &nbsp;&bull;&nbsp; <em>Insight:</em> Matches crystal lattice spacing with zero electromagnetic deflection — ideal for neutron diffraction!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[RESULT]
-| Condition Held Constant | Scaling Law | Ratio $\\lambda_p : \\lambda_\\alpha$ | Overall Ordering |
-| :--- | :--- | :--- | :--- |
-| **(a) Same Speed ($v$)** | $\\lambda \\propto \\frac{1}{m}$ | $4 : 1$ | $\\lambda_e > \\lambda_p > \\lambda_\\alpha$ |
-| **(b) Same Kinetic Energy ($K$)** | $\\lambda \\propto \\frac{1}{\\sqrt{m}}$ | $2 : 1$ | $\\lambda_e > \\lambda_p > \\lambda_\\alpha$ |
-| **(c) Same Potential ($V$)** | $\\lambda \\propto \\frac{1}{\\sqrt{mq}}$ | $2\\sqrt{2} : 1$ | $\\lambda_e > \\lambda_p > \\lambda_\\alpha$ |
-[/RESULT]
+  {
+    id: 'xii-11-cbq-10',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'conceptual',
+    title: 'CBQ 10: Two-Metal V₀ vs. ν Diagnostic (Metal P vs. Metal Q)',
+    sourceBadge: 'CBSE Graph-Based CBQ',
+    pyqTag: 'Millikan Diagnostic • 4 Sub-Parts',
+    questionDiagram: renderCh11ProblemDiagramHtml('cbq10_q'),
+    solutionDiagram: renderCh11ProblemDiagramHtml('cbq10_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The stopping potential ($V_0$) versus frequency ($\\nu$) lines for two unknown metals <strong>P</strong> and <strong>Q</strong> are plotted on identical scales, intersecting the frequency axis at $5.0 \\times 10^{14}\\text{ Hz}$ and $8.0 \\times 10^{14}\\text{ Hz}$ respectively.</p>
+<p>Answer: <strong>(i)</strong> Why are both lines strictly parallel? <strong>(ii)</strong> Which metal has the greater work function? <strong>(iii)</strong> Calculate $\\phi_{0P}$ in $\\text{eV}$. <strong>(iv)</strong> Which metal emits electrons for $6.5 \\times 10^{14}\\text{ Hz}$ light?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Graph Diagnostic &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+<p><strong>(i) Parallel Lines:</strong> From $V_0 = (h/e)\\nu - \\phi_0/e$, both share the universal slope $h/e$, independent of the metal.</p>
+<p><strong>(ii) Greater Work Function:</strong> Since $\\phi_0 = h\\nu_0$ and $\\nu_{0Q} &gt; \\nu_{0P}$ ($8.0 &gt; 5.0$), <strong>Metal Q</strong> has the greater work function.</p>
+$$\\begin{aligned}
+\\text{(iii) } \\phi_{0P} &= \\frac{h\\nu_{0P}}{e} = \\frac{(6.626 \\times 10^{-34})(5.0 \\times 10^{14})}{1.602 \\times 10^{-19}} = 2.07\\text{ eV}
+\\end{aligned}$$
+<p><strong>(iv) Illumination at $6.5 \\times 10^{14}\\text{ Hz}$:</strong> Since $5.0 &lt; 6.5 &lt; 8.0$, the frequency exceeds $\\nu_{0P}$ but stays below $\\nu_{0Q}$ — <strong>only Metal P</strong> emits photoelectrons.</p>
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(i)</strong> Universal slope $h/e$ &nbsp;&bull;&nbsp; <strong>(ii)</strong> <strong>Metal Q</strong> &nbsp;&bull;&nbsp; <strong>(iii)</strong> $\\phi_{0P} = \\mathbf{2.07\\text{ eV}}$ &nbsp;&bull;&nbsp; <strong>(iv)</strong> <strong>Only Metal P</strong>.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[TIP]
-**What if a Neutron ($q = 0$) is Accelerated Through Potential $V$?** Trick question frequently asked in competitive exams! Since a neutron is electrically neutral ($q = 0$), an electric potential difference $V$ exerts **zero force** on it, so its speed and de Broglie wavelength $\\lambda_n = \\frac{h}{m_n v}$ remain **completely unchanged**!
-[/TIP]`,
+  {
+    id: 'xii-11-cbq-11',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'ar-case',
+    title: 'CBQ 11: Assertion–Reason — Wave Theory Failure & Instantaneous Emission',
+    sourceBadge: 'CBSE Assertion–Reason',
+    pyqTag: 'Wave Theory Time-Lag Argument',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p><strong>Assertion (A):</strong> Classical wave theory cannot explain the instantaneous ejection of photoelectrons even under very dim light above threshold frequency.</p>
+<p><strong>Reason (R):</strong> In the wave picture, energy spreads continuously across the entire wavefront, requiring each electron a long time lag to accumulate energy equal to $\\phi_0$.</p>
+<p>Select the correct option: <strong>(a)</strong> Both A and R are true, and R is the correct explanation of A &nbsp;|&nbsp; <strong>(b)</strong> Both A and R are true, but R is not the correct explanation &nbsp;|&nbsp; <strong>(c)</strong> A is true, R is false &nbsp;|&nbsp; <strong>(d)</strong> A is false, R is true.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Assertion–Reason &bull; Verified Answer</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept:</div>
+<div>Wave energy is distributed continuously over the wavefront area; a single atomic cross-section ($\\sim 10^{-20}\\text{ m}^2$) intercepts only a tiny power under dim light, predicting hours of delay — contradicting the observed $&lt; 10^{-9}\\text{ s}$ emission.</div>
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a) Both A and R are true, and R is the correct explanation of A.</strong></div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  {
+    id: 'xii-11-cbq-12',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'competitive',
+    cbqGroup: 'ar-case',
+    title: 'CBQ 12: Case Study — Particle Accelerators & λ vs. 1/√V Plot',
+    sourceBadge: 'CBSE Case-Study CBQ',
+    pyqTag: '3 Sub-Parts • Slope Analysis',
+    questionDiagram: renderCh11ProblemDiagramHtml('cbq12_q'),
+    solutionDiagram: renderCh11ProblemDiagramHtml('cbq12_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Two charged particles <strong>A</strong> and <strong>B</strong> are accelerated from rest through a variable potential difference $V$, and their de Broglie wavelength $\\lambda$ is plotted against $1/\\sqrt{V}$.</p>
+<p>Answer: <strong>(i)</strong> If both carry equal charge $+e$, which has the larger mass? <strong>(ii)</strong> If <strong>A</strong> is a proton and <strong>B</strong> is an $\\alpha$-particle, find $\\text{slope}_A / \\text{slope}_B$. <strong>(iii)</strong> Find $\\lambda_e$ for an electron accelerated through $V = 400\\text{ V}$.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Case Study &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Since $\\lambda = [h/\\sqrt{2mq}]\\,(1/\\sqrt{V})$, slope $= h/\\sqrt{2mq}$ — smaller $mq$ yields a steeper line.</div>
+</div>
+<div class="flux-sol-steps">
+<p><strong>(i) Larger Mass (Equal Charge $+e$):</strong> <strong>Particle B</strong> has the gentler slope, so $m_B &gt; m_A$.</p>
+$$\\begin{aligned}
+\\text{(ii) } \\frac{\\text{slope}_A}{\\text{slope}_B} &= \\sqrt{\\frac{m_\\alpha q_\\alpha}{m_p q_p}} = \\sqrt{\\frac{(4m_p)(2e)}{m_p e}} = 2\\sqrt{2} \\\\[6pt]
+\\text{(iii) } \\lambda_e &= \\frac{1.227}{\\sqrt{400}}\\text{ nm} = \\frac{1.227}{20}\\text{ nm} = 0.0614\\text{ nm} = 0.614\\text{ Å}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(i)</strong> <strong>Particle B</strong> &nbsp;&bull;&nbsp; <strong>(ii)</strong> $\\mathbf{2\\sqrt{2}}$ ($\\approx 2.83$) &nbsp;&bull;&nbsp; <strong>(iii)</strong> $\\lambda_e = \\mathbf{0.0614\\text{ nm}}$ ($0.614\\text{ Å}$).</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 ];
