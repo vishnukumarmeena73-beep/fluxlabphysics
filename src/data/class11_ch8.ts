@@ -84,15 +84,15 @@ export const CLASS11_CH8_DIAGRAMS: Record<string, PrebuiltDiagram> = {
     caption:
       'Figure 8.2: Typical Stress–Strain curve for a ductile metal showing Proportional Limit (A), Yield Point (B, σ_y), Plastic Permanent Set (O′), Ultimate Tensile Strength (D, σ_u), Fracture Point (E), and shaded Elastic Energy Density (½σε).',
     svg: `
-      <svg viewBox="0 0 680 296" class="w-full h-auto max-w-[680px] mx-auto select-none" role="img" aria-label="Typical tensile stress versus strain curve for a metal showing proportional limit A, yield point B, permanent set O prime, ultimate tensile strength D, and fracture point E">
+      <svg viewBox="0 0 725 296" class="w-full h-auto max-w-[725px] mx-auto select-none" role="img" aria-label="Typical tensile stress versus strain curve for a metal showing proportional limit A, yield point B, permanent set O prime, ultimate tensile strength D, and fracture point E">
         <defs>
           <marker id="xi11-c8-ss-ax" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
             <polygon points="0,0 7,2.5 0,5" fill="#334155" />
           </marker>
         </defs>
 
-        <rect width="680" height="296" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-        <text x="340" y="25" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Stress–Strain Curve for a Metal (Elastic Limit, Yield, Permanent Set &amp; Fracture)</text>
+        <rect width="725" height="296" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="362.5" y="25" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">Stress–Strain Curve for a Metal (Elastic Limit, Yield, Permanent Set &amp; Fracture)</text>
 
         <!-- Axes Origin at O(84, 244) -->
         <line x1="76" y1="244" x2="634" y2="244" stroke="#334155" stroke-width="1.8" marker-end="url(#xi11-c8-ss-ax)" />
@@ -211,22 +211,44 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
     chapterNum: 8,
     category: 'derivations',
     blockType: 'definition',
-    blockLabel: 'KEY DEFINITION & LAW',
-    title: '8.1 Elasticity, Plasticity, Stress & Strain',
-    sourceBadge: 'NCERT §8.1–8.2',
-    pyqTag: 'Key Definitions • NCERT Fig. 8.1 • Stress & Strain Classification',
-    content: `<div id="stress-strain" class="scroll-mt-32 c11-notes-lines">
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: '8.1 Introduction (Elasticity & Plasticity)',
+    sourceBadge: 'NCERT §8.1',
+    pyqTag: 'Deforming Force • Restoring Force • Elasticity vs. Plasticity',
+    content: `<div class="c11-notes-lines">
 <p><strong>Deforming Force:</strong> An external force that changes the size, shape, or both of a real solid body.</p>
 <p><strong>Restoring Force:</strong> Internal interatomic force developed inside a deformed body opposing deformation and tending to restore its original configuration ($F_{\\text{restoring}} = F_{\\text{applied}}$ in static equilibrium).</p>
 <p><strong>Elastic Body &amp; Elasticity:</strong> A body that regains its original size and shape completely once the deforming force is removed (e.g., steel, quartz).</p>
 <p><strong>Plastic Body &amp; Plasticity:</strong> A body that shows no tendency to recover and retains permanent deformation after the deforming force is removed (e.g., putty, wet clay).</p>
-<p><strong>Stress ($\\sigma$):</strong> Internal restoring force per unit cross-sectional area:</p>
+</div>`,
+  },
+
+  {
+    id: 'xi-8-not-2',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'derivations',
+    blockType: 'table',
+    blockLabel: 'COMPARISON & DATA TABLE',
+    title: '8.2 Stress and Strain',
+    sourceBadge: 'NCERT §8.2',
+    pyqTag: 'NCERT Fig. 8.1 • Tensile, Shear & Hydraulic Modes',
+    content: `<div id="stress-strain" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Stress ($\\sigma$):</strong> Internal restoring force per unit cross-sectional area of a deformed solid:</p>
 </div>
 
-$$\\sigma = \\frac{F}{A} \\qquad (\\text{SI Unit: } \\text{N m}^{-2} \\text{ or Pa}; \\quad \\text{Dimensions: } [M L^{-1} T^{-2}])$$
+<div class="flux-final-eq-box">
+<div class="flux-final-eq-math">$$\\sigma = \\frac{F}{A}$$</div>
+</div>
 
-<div class="c11-notes-lines">
-<p><strong>Strain ($\\varepsilon$):</strong> Fractional change in a geometric dimension produced by stress — strictly <strong>dimensionless</strong> ($[M^0 L^0 T^0]$) with no SI unit.</p>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma$</dt><dd class="flux-where-desc">Stress <span class="flux-where-unit">(N m⁻² or Pa, $[ML^{-1}T^{-2}]$)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$F$</dt><dd class="flux-where-desc">Internal restoring force <span class="flux-where-unit">(N)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$A$</dt><dd class="flux-where-desc">Cross-sectional area <span class="flux-where-unit">(m²)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\varepsilon$</dt><dd class="flux-where-desc">Strain — fractional change in dimension <span class="flux-where-unit">(dimensionless)</span></dd></div>
+</dl>
 </div>
 
 <figure class="c11-tikz-card" id="fig-8-1-stress-strain">
@@ -363,13 +385,13 @@ $$\\sigma = \\frac{F}{A} \\qquad (\\text{SI Unit: } \\text{N m}^{-2} \\text{ or 
   },
 
   {
-    id: 'xi-8-not-2',
+    id: 'xi-8-not-4',
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
     blockType: 'definition',
-    blockLabel: 'KEY DEFINITION & LAW',
-    title: "8.2 Hooke's Law",
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: "8.3 Hooke's Law",
     sourceBadge: 'NCERT §8.3',
     pyqTag: 'Proportional Limit & Modulus of Elasticity',
     content: `<div id="hookes-law" class="scroll-mt-32 c11-law-box">
@@ -377,12 +399,18 @@ $$\\sigma = \\frac{F}{A} \\qquad (\\text{SI Unit: } \\text{N m}^{-2} \\text{ or 
 <p><strong>Hooke's Law:</strong> Within the <strong>proportional limit</strong> (for small deformations), stress is directly proportional to strain.</p>
 </div>
 
-$$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text{Strain}} = k \\quad (\\text{Modulus of Elasticity})$$
+<div class="flux-final-eq-box">
+<div class="flux-final-eq-math">$$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text{Strain}} = k$$</div>
+</div>
 
-<div class="c11-notes-lines">
-<p><strong>Modulus of Elasticity ($k$):</strong> Constant of proportionality depending strictly on the <strong>nature of the material</strong> and temperature — independent of wire length $L$ or cross-sectional area $A$.</p>
-<p><strong>Units &amp; Dimensions:</strong> Since strain is dimensionless, $k$ shares the SI unit ($\\text{N m}^{-2}$ or $\\text{Pa}$) and dimensions ($[M L^{-1} T^{-2}]$) of stress.</p>
-<p><strong>Empirical Scope &amp; Exceptions:</strong> Hooke's law is an <strong>empirical law</strong> valid for most materials (metals, glass) up to the proportional limit. Substances such as <strong>rubber and elastomers</strong> (e.g., human aorta) show non-linear stress–strain behaviour and do <strong>not</strong> obey Hooke's law.</p>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$k$</dt><dd class="flux-where-desc">Modulus of elasticity <span class="flux-where-unit">(N m⁻² or Pa, $[ML^{-1}T^{-2}]$)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma$</dt><dd class="flux-where-desc">Applied / restoring stress <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\varepsilon$</dt><dd class="flux-where-desc">Corresponding strain <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">Scope</dt><dd class="flux-where-desc">Empirical law; elastomers violate linearity</dd></div>
+</dl>
 </div>
 
 <div class="c11-trap-box">
@@ -398,13 +426,13 @@ $$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text
     category: 'derivations',
     blockType: 'concept',
     blockLabel: 'CONCEPT & CURVE ANALYSIS',
-    title: '8.3 Stress–Strain Curve & Classification of Materials',
+    title: '8.4 Stress–Strain Curve',
     sourceBadge: 'NCERT §8.4',
     pyqTag: 'NCERT Figs. 8.2 & 8.3 • Ductile vs. Brittle vs. Elastomers',
     content: `<div id="stress-strain-curve" class="scroll-mt-32"></div>
 
 <figure class="c11-tikz-card" id="fig-8-2-stress-strain-curve">
-<svg class="c11-tikz-svg" viewBox="0 0 490 286" width="100%" role="img" aria-label="NCERT Fig. 8.2 stress-strain curve for a metal showing proportional limit A, yield point B (σ_y), plastic point C unloading parallel to OA to O prime with permanent set OO prime < 1%, ultimate tensile strength D (σ_u), fracture E, and shaded elastic vs plastic regions">
+<svg class="c11-tikz-svg" viewBox="0 0 545 286" width="100%" role="img" aria-label="NCERT Fig. 8.2 stress-strain curve for a metal showing proportional limit A, yield point B (σ_y), plastic point C unloading parallel to OA to O prime with permanent set OO prime < 1%, ultimate tensile strength D (σ_u), fracture E, and shaded elastic vs plastic regions">
 <defs>
 <marker id="tk-c8-82-v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
 <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
@@ -418,7 +446,7 @@ $$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text
 <!-- Axes -->
 <line x1="60" y1="220" x2="444" y2="220" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-82-v)"/>
 <line x1="66" y1="226" x2="66" y2="24" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-82-v)"/>
-<text x="450" y="224" text-anchor="start" font-size="10.5" font-weight="700" class="tk-ink">Strain</text>
+<text x="452" y="224" text-anchor="start" font-size="10.5" font-weight="700" class="tk-ink">Strain (ε)</text>
 <text x="66" y="16" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">Stress</text>
 <text x="58" y="233" text-anchor="end" font-size="10" font-weight="700" class="tk-ink">O</text>
 
@@ -543,10 +571,10 @@ $$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
-    blockType: 'comparison',
-    blockLabel: 'CLASSIFICATION & COMPARISON',
-    title: "8.4 Moduli of Elasticity & Poisson's Ratio",
-    sourceBadge: 'NCERT §8.5 (Consolidated)',
+    blockType: 'table',
+    blockLabel: 'COMPARISON & DATA TABLE',
+    title: '8.5 Elastic Moduli',
+    sourceBadge: 'NCERT §8.5.1–8.5.4',
     pyqTag: 'Y, G, B, k & σ • Steel vs. Rubber • Solids Lab',
     content: `<div id="elastic-moduli" class="scroll-mt-32 c11-notes-lines">
 <p><strong>Moduli of Elasticity:</strong> Within the elastic limit, the ratio of stress to corresponding strain characterizes material stiffness (SI unit: $\\text{N m}^{-2}$ or $\\text{Pa}$; Dimensions: $[M L^{-1} T^{-2}]$).</p>
@@ -598,7 +626,7 @@ $$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text
 </div>
 
 <div class="c11-notes-lines">
-<h3>8.4.1 Young's Modulus ($Y$)</h3>
+<h3>8.5.1 Young's Modulus ($Y$)</h3>
 <p>Ratio of longitudinal (tensile or compressive) stress to longitudinal strain: $Y = \\dfrac{FL}{A\\,\\Delta L}$. Typical NCERT values: steel $2.0 \\times 10^{11}\\text{ Pa}$, copper $1.1 \\times 10^{11}\\text{ Pa}$, aluminium $7.0 \\times 10^{10}\\text{ Pa}$.</p>
 </div>
 
@@ -608,13 +636,13 @@ $$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text
 </div>
 
 <div class="c11-notes-lines">
-<h3>8.4.2 Shear Modulus ($G$)</h3>
+<h3>8.5.2 Shear Modulus ($G$)</h3>
 <p>Ratio of tangential shearing stress ($F/A$) to shearing strain ($\\theta \\approx \\Delta x / L$): $G = \\dfrac{F}{A\\theta}$. Non-zero for <strong>solids only</strong> ($G = 0$ for ideal static fluids). Empirically, $G \\approx Y/3$ for most metals.</p>
 
-<h3>8.4.3 Bulk Modulus ($B$) &amp; Compressibility ($k$)</h3>
+<h3>8.5.3 Bulk Modulus ($B$) &amp; Compressibility ($k$)</h3>
 <p>Ratio of excess hydraulic pressure $\\Delta P$ to volumetric strain $\\Delta V / V$: $B = -\\dfrac{\\Delta P}{\\Delta V / V}$, and compressibility $k = \\dfrac{1}{B}$. The minus sign ensures $B \\gt 0$ because increasing pressure ($\\Delta P \\gt 0$) reduces volume ($\\Delta V \\lt 0$).</p>
 
-<h3>8.4.4 Poisson's Ratio ($\\sigma$)</h3>
+<h3>8.5.4 Poisson's Ratio ($\\sigma$)</h3>
 <p>Ratio of lateral strain to longitudinal strain: $\\sigma = -\\dfrac{\\Delta d / d}{\\Delta L / L}$ (dimensionless; minus sign accounts for lateral contraction when length increases). For most metals, $0.2 \\lt \\sigma \\lt 0.4$ (theoretical range $-1 \\lt \\sigma \\le 0.5$).</p>
 </div>
 
@@ -630,17 +658,19 @@ $$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text
     chapterNum: 8,
     category: 'derivations',
     blockType: 'derivation',
-    blockLabel: 'STEP-BY-STEP DERIVATION',
-    title: '8.5 Elastic Potential Energy in a Stretched Wire & Self-Weight Elongation',
-    sourceBadge: 'NCERT §8.5.5 · Board Derivations',
-    pyqTag: 'Calculus Integration • Strain Energy & Self-Weight',
+    blockLabel: 'DERIVATION',
+    title: '8.5.5 Elastic Potential Energy',
+    sourceBadge: 'NCERT §8.5.5 · Flowing Derivation',
+    pyqTag: 'Strain Energy Density & Self-Weight Elongation',
     content: `<div id="elastic-potential-energy" class="scroll-mt-32"></div>
 
-<section class="c11-inline-deriv" id="deriv-ch8-elastic-pe">
-<div class="c11-inline-deriv-header">
-<span class="c11-deriv-kicker">Derivation 1 &bull; Elastic Potential Energy ($U$) &amp; Energy Density ($u$)</span>
+<section class="flux-flowing-deriv" id="deriv-ch8-elastic-pe">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Elastic Potential Energy &amp; Energy Density</span>
 </div>
-<p><em>Consider stretching a wire of natural length $L$, cross-sectional area $A$, and Young's modulus $Y$ slowly up to final extension $l$.</em></p>
+<p>Consider a uniform wire of natural length $L$, cross-sectional area $A$, and Young's modulus $Y$ stretched slowly within the proportional limit to a final extension $l$. At an intermediate elongation $x$, the restoring force opposing the stretch obeys Hooke's law:</p>
+
+$$F = \\frac{YA}{L}\\,x$$
 
 <figure class="c11-tikz-card" id="fig-8-4-elastic-pe">
 <svg class="c11-tikz-svg" viewBox="0 0 480 220" width="100%" role="img" aria-label="Stretched wire of length L with extension dl alongside linear force-extension F(l) triangle showing stored elastic potential energy U = Area = ½FΔL">
@@ -695,38 +725,56 @@ $$\\text{Stress} \\propto \\text{Strain} \\implies \\frac{\\text{Stress}}{\\text
 <figcaption><strong>Fig. 8.4:</strong> Integrating elemental work $dW = F(l)\\,dl = (YA/L)l\\,dl$ from $0$ to $\\Delta L$ gives the triangular area $U = \\frac{1}{2}F\\,\\Delta L$.</figcaption>
 </figure>
 
-<div class="c11-decl-block">
-<div class="c11-decl-row"><span class="c11-decl-label">Step 1 — Instantaneous restoring force at extension $x$:</span><span class="c11-decl-math">$F = \\dfrac{YA}{L}\\,x$</span></div>
-<div class="c11-decl-row"><span class="c11-decl-label">Step 2 — Infinitesimal work for additional extension $dx$:</span><span class="c11-decl-math">$dW = F\\,dx = \\dfrac{YA}{L}\\,x\\,dx$</span></div>
+<p>The infinitesimal work done by the external agent in producing an additional small extension $dx$ is $dW = F\\,dx = \\dfrac{YA}{L}\\,x\\,dx$. Integrating smoothly from $x = 0$ to the final elongation $x = l$, we obtain the total work stored as elastic potential energy $U$:</p>
+
+$$W = \\int_0^{l} \\frac{YA}{L}\\,x\\,dx = \\frac{YA}{L}\\left[\\frac{x^2}{2}\\right]_0^l = \\frac{1}{2}\\frac{YA}{L}\\,l^2 = \\frac{1}{2}Fl$$
+
+<p>Dividing this stored energy by the volume of the wire ($V = AL$) yields the elastic potential energy per unit volume, or energy density $u$:</p>
+
+<div class="flux-final-eq-box">
+<div class="flux-final-eq-math">$$u = \\frac{U}{AL} = \\frac{1}{2}\\left(\\frac{F}{A}\\right)\\left(\\frac{l}{L}\\right) = \\frac{1}{2}\\sigma\\varepsilon = \\frac{1}{2}Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}$$</div>
 </div>
 
-<p><strong>Step 3 — Integrate from $x = 0$ to final extension $x = l$:</strong></p>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$U$</dt><dd class="flux-where-desc">Total stored elastic potential energy <span class="flux-where-unit">(J)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$u$</dt><dd class="flux-where-desc">Elastic energy density <span class="flux-where-unit">(J m⁻³)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$Y$</dt><dd class="flux-where-desc">Young's modulus <span class="flux-where-unit">(N m⁻² or Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma$</dt><dd class="flux-where-desc">Tensile stress $F/A$ <span class="flux-where-unit">(N m⁻² or Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\varepsilon$</dt><dd class="flux-where-desc">Longitudinal strain $l/L$ <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$l, L$</dt><dd class="flux-where-desc">Extension and natural length <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
 
-$$W = \\int_0^{l} \\frac{YA}{L}\\,x\\,dx = \\frac{YA}{L}\\left[\\frac{x^2}{2}\\right]_0^l = \\frac{1}{2}\\frac{YA}{L}\\,l^2 = \\boxed{\\frac{1}{2}Fl}$$
-
-<p><strong>Step 4 — Elastic Energy Density ($u$, dividing by wire volume $V = AL$):</strong></p>
-
-$$u = \\frac{U}{AL} = \\frac{1}{2}\\left(\\frac{F}{A}\\right)\\left(\\frac{l}{L}\\right) = \\boxed{\\frac{1}{2} \\times \\text{Stress} \\times \\text{Strain} = \\frac{1}{2}Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}}$$
-
-<p><strong>Graphical Meaning:</strong> Within the proportional limit $O \\to A$, the elastic energy density $u$ equals the <strong>area of the triangle under the stress–strain curve</strong> ($\\frac{1}{2}\\sigma\\varepsilon$).</p>
+<p>Geometrically, within the proportional limit $O \\to A$, the energy density $u$ equals the area of the triangle under the stress–strain curve ($\\frac{1}{2}\\sigma\\varepsilon$).</p>
 </section>
 
-<section class="c11-inline-deriv mt-5" id="deriv-ch8-self-weight">
-<div class="c11-inline-deriv-header">
-<span class="c11-deriv-kicker">Derivation 2 &bull; Elongation of a Uniform Wire Under Its Own Weight</span>
+<section class="flux-flowing-deriv mt-5" id="deriv-ch8-self-weight">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Elongation of a Uniform Wire Under Its Own Weight</span>
 </div>
-<p><em>Consider a uniform vertical wire of mass $M$, length $L$, cross-sectional area $A$, density $\\rho = M/(AL)$, and Young's modulus $Y$ hanging freely from a rigid support.</em></p>
+<p>Consider a uniform vertical wire of mass $M$, length $L$, cross-sectional area $A$, density $\\rho = M/(AL)$, and Young's modulus $Y$ hanging freely from a rigid ceiling. An infinitesimal slice of thickness $dx$ located at distance $x$ above the free bottom end supports the weight of the segment hanging below it:</p>
 
-<div class="c11-decl-block">
-<div class="c11-decl-row"><span class="c11-decl-label">Step 1 — Weight supported by element $dx$ at distance $x$ from free bottom end:</span><span class="c11-decl-math">$F(x) = \\dfrac{Mg}{L}\\,x$</span></div>
-<div class="c11-decl-row"><span class="c11-decl-label">Step 2 — Extension of infinitesimal element $dx$:</span><span class="c11-decl-math">$d(\\Delta L) = \\dfrac{F(x)\\,dx}{AY} = \\dfrac{Mg}{AYL}\\,x\\,dx$</span></div>
+$$F(x) = \\frac{Mg}{L}\\,x$$
+
+<p>This tension stretches the slice $dx$ by $d(\\Delta L) = \\dfrac{F(x)\\,dx}{AY} = \\dfrac{Mg}{AYL}\\,x\\,dx$. Integrating all slice extensions from the free lower end ($x = 0$) to the rigid support ($x = L$), we obtain the total self-weight elongation:</p>
+
+<div class="flux-final-eq-box">
+<div class="flux-final-eq-math">$$\\Delta L = \\int_0^L \\frac{Mg}{AYL}\\,x\\,dx = \\frac{Mg}{AYL}\\left[\\frac{x^2}{2}\\right]_0^L = \\frac{MgL}{2AY} = \\frac{\\rho g L^2}{2Y}$$</div>
 </div>
 
-<p><strong>Step 3 — Integrate from bottom end ($x = 0$) to top support ($x = L$):</strong></p>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta L$</dt><dd class="flux-where-desc">Total self-weight elongation <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$M, \\rho$</dt><dd class="flux-where-desc">Total mass <span class="flux-where-unit">(kg)</span> &amp; density <span class="flux-where-unit">(kg m⁻³)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$L, A$</dt><dd class="flux-where-desc">Length <span class="flux-where-unit">(m)</span> &amp; cross-sectional area <span class="flux-where-unit">(m²)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$g, Y$</dt><dd class="flux-where-desc">Gravity <span class="flux-where-unit">(m s⁻²)</span> &amp; Young's modulus <span class="flux-where-unit">(Pa)</span></dd></div>
+</dl>
+</div>
 
-$$\\Delta L = \\int_0^L \\frac{Mg}{AYL}\\,x\\,dx = \\frac{Mg}{AYL}\\left[\\frac{x^2}{2}\\right]_0^L = \\boxed{\\frac{MgL}{2AY} = \\frac{\\rho g L^2}{2Y}}$$
-
-<p><em>Notice this is exactly <strong>half</strong> the extension produced if the entire mass $M$ were concentrated as a point load at the free bottom tip ($MgL / AY$).</em></p>
+<p>Thus a hanging rod elongates under its own weight by exactly half the amount produced if its entire mass $M$ were concentrated as a point load at the free end.</p>
 </section>
 
 <div class="c11-trap-box">
@@ -740,8 +788,8 @@ $$\\Delta L = \\int_0^L \\frac{Mg}{AYL}\\,x\\,dx = \\frac{Mg}{AYL}\\left[\\frac{
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
-    blockType: 'applications',
-    blockLabel: 'APPLICATIONS & EXAM NOTES',
+    blockType: 'application',
+    blockLabel: 'ENGINEERING APPLICATIONS & INSIGHTS',
     title: '8.6 Applications of Elastic Behaviour of Materials',
     sourceBadge: 'NCERT §8.6',
     pyqTag: 'NCERT Fig. 8.5 • Crane Rope, I-Girders, Pillars & Mountains',
@@ -837,8 +885,8 @@ $$h\\rho g \\approx \\sigma_{\\text{shear}} \\implies \\boxed{h \\approx \\frac{
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
-    blockType: 'formula',
-    blockLabel: 'FORMULA & DIMENSIONAL SUMMARY',
+    blockType: 'symbols',
+    blockLabel: 'SYMBOLS & PHYSICAL QUANTITIES',
     title: 'Formula Sheet: Complete Ch 8 Formulas, SI Units & Dimensions',
     sourceBadge: 'NCERT §8.1–8.6 · Complete Summary',
     pyqTag: 'High-Yield Formula & Dimensional Reference',

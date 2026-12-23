@@ -1,12 +1,15 @@
 import type { NoteBlockType, PhysicsEntry } from '../data/types';
 
 export const NOTE_BLOCK_LABELS: Record<NoteBlockType, string> = {
-  derivation: 'STEP-BY-STEP DERIVATION',
+  derivation: 'DERIVATION',
   concept: 'CONCEPT & CURVE ANALYSIS',
-  comparison: 'CLASSIFICATION & COMPARISON',
-  definition: 'KEY DEFINITION & LAW',
-  formula: 'FORMULA & DIMENSIONAL SUMMARY',
-  applications: 'APPLICATIONS & EXAM NOTES',
+  table: 'COMPARISON & DATA TABLE',
+  comparison: 'COMPARISON & DATA TABLE',
+  definition: 'DEFINITION & PHYSICAL LAW',
+  symbols: 'SYMBOLS & PHYSICAL QUANTITIES',
+  formula: 'SYMBOLS & PHYSICAL QUANTITIES',
+  application: 'ENGINEERING APPLICATIONS & INSIGHTS',
+  applications: 'ENGINEERING APPLICATIONS & INSIGHTS',
 };
 
 export interface ResolveBlockLabelOptions {
@@ -290,6 +293,23 @@ function extractBlockElement(el: HTMLElement): string {
 
   if (el.classList.contains('katex-display')) {
     return `${extractInlineNodeText(el).trim()}\n`;
+  }
+
+  if (el.classList.contains('flux-where-legend')) {
+    const title = el.querySelector('.flux-where-title')?.textContent?.trim() || 'Where:';
+    const items = Array.from(el.querySelectorAll('.flux-where-item')).map((row) => {
+      const sym = row.querySelector('.flux-where-sym');
+      const desc = row.querySelector('.flux-where-desc');
+      const sTxt = sym ? extractInlineNodeText(sym).replace(/\s+/g, ' ').trim() : '';
+      const dTxt = desc ? extractInlineNodeText(desc).replace(/\s+/g, ' ').trim() : '';
+      return `• ${sTxt} — ${dTxt}`;
+    });
+    return `${title}\n${items.join('\n')}\n`;
+  }
+
+  if (el.classList.contains('flux-final-eq-box')) {
+    const math = el.querySelector('.flux-final-eq-math') || el;
+    return `⇒ ${extractInlineNodeText(math).replace(/\s+/g, ' ').trim()}\n`;
   }
 
   if (el.classList.contains('c11-decl-row')) {

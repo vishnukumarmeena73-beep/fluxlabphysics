@@ -133,55 +133,64 @@
    Class X Chapter Notes — Modern Editorial Study-Guide Typography Scope
    ========================================================================== */
 :root {
-  --c10-note-size: 0.98rem;
-  --c10-note-lh: 1.78;
+  --c10-note-size: 1.0625rem;
+  --c10-note-lh: 1.82;
 }
 
 html[data-note-font-size='compact'] {
-  --c10-note-size: 0.9rem;
-  --c10-note-lh: 1.66;
+  --c10-note-size: 0.95rem;
+  --c10-note-lh: 1.72;
 }
 
 html[data-note-font-size='default'] {
-  --c10-note-size: 0.98rem;
-  --c10-note-lh: 1.78;
+  --c10-note-size: 1.0625rem;
+  --c10-note-lh: 1.82;
 }
 
 html[data-note-font-size='large'] {
-  --c10-note-size: 1.1rem;
-  --c10-note-lh: 1.85;
+  --c10-note-size: 1.1875rem;
+  --c10-note-lh: 1.88;
 }
 
 .physics-prose.class10-editorial-note {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: var(--c10-note-size, 0.98rem);
-  line-height: var(--c10-note-lh, 1.78);
-  color: #334155;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: var(--c10-note-size, 1.0625rem);
+  line-height: var(--c10-note-lh, 1.82);
+  color: #1e293b;
+  user-select: text;
 }
 
 .dark .physics-prose.class10-editorial-note {
   color: #e2e8f0 !important;
 }
 
-.physics-prose.class10-editorial-note p:not(.not-prose *) {
-  margin-bottom: 0.95rem;
-}
-
-.physics-prose.class10-editorial-note p:not(.not-prose *):last-child {
-  margin-bottom: 0;
+.physics-prose.class10-editorial-note p:not(.not-prose *),
+.physics-prose.class10-editorial-note .c11-notes-lines > p {
+  max-width: 74ch;
 }
 
 .physics-prose.class10-editorial-note h3:not(.not-prose *),
 .physics-prose.class10-editorial-note h4:not(.not-prose *) {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-family: 'Source Serif 4', Georgia, serif;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: #0f172a;
-  border-left: 3px solid #6366f1;
+  border-left: 3px solid #4f46e5;
   padding-left: 0.75rem;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
-  line-height: 1.35;
+  line-height: 1.32;
+}
+
+.physics-prose.class10-editorial-note .katex:not(.katex-display > .katex):not(.not-prose *) {
+  font-size: 1.04em;
+}
+
+.physics-prose.class10-editorial-note .katex-display:not(.not-prose *) {
+  font-size: 1.12em;
+  margin: 1.15rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .dark .physics-prose.class10-editorial-note h3:not(.not-prose *),
@@ -197,6 +206,227 @@ html[data-note-font-size='large'] {
 
 .dark .physics-prose.class10-editorial-note strong:not(.not-prose *) {
   color: #ffffff !important;
+}
+
+.physics-prose.class10-editorial-note p:not(.not-prose *) {
+  margin-bottom: 0.95rem;
+}
+
+.physics-prose.class10-editorial-note p:not(.not-prose *):last-child {
+  margin-bottom: 0;
+}
+
+.physics-prose.class10-editorial-note .c10-table-wrap,
+.physics-prose.class10-editorial-note table,
+.physics-prose.class10-editorial-note .c10-lead-badge,
+.physics-prose.class10-editorial-note .c11-callout-kicker,
+.card-block-type-pill,
+#class11-outline-sidebar-slot {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Gold-Standard Textbook System: FlowingDerivation, Final Eq Box & Where Legend
+   ========================================================================== */
+#student-cards-feed article > h2 {
+  font-family: 'Source Serif 4', Georgia, serif !important;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+.dark #student-cards-feed article > h2 {
+  color: #f8fafc;
+}
+
+.physics-prose .flux-flowing-deriv {
+  margin: 1.15rem 0;
+  padding: 1.25rem 1.4rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e7e5e0;
+  border-left: 2.5px solid #2563eb;
+  background-color: #fbfaf7;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: var(--c10-note-size, 1.0625rem);
+  line-height: var(--c10-note-lh, 1.82);
+  color: #1e293b;
+  user-select: text;
+}
+.dark .physics-prose .flux-flowing-deriv {
+  border-color: #1e293b;
+  border-left-color: #60a5fa;
+  background-color: rgba(15, 23, 42, 0.62);
+  color: #e2e8f0;
+}
+.physics-prose .flux-flowing-deriv-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+.physics-prose .flux-flowing-deriv-kicker {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+}
+.dark .physics-prose .flux-flowing-deriv-kicker {
+  color: #60a5fa;
+}
+.physics-prose .flux-flowing-deriv-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.05em;
+  font-weight: 700;
+  margin: 0 !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #0f172a;
+}
+.dark .physics-prose .flux-flowing-deriv-title {
+  color: #f8fafc;
+}
+/* Ensure zero bullets and zero numbered circles ever appear inside flowing derivations */
+.physics-prose .flux-flowing-deriv ol,
+.physics-prose .flux-flowing-deriv ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+.physics-prose .flux-flowing-deriv ol > li::before,
+.physics-prose .flux-flowing-deriv ul > li::before {
+  content: none !important;
+  display: none !important;
+}
+.physics-prose .flux-flowing-deriv ol > li,
+.physics-prose .flux-flowing-deriv ul > li {
+  padding-left: 0 !important;
+}
+.physics-prose .flux-flowing-deriv p {
+  max-width: 74ch;
+  margin-bottom: 0.7rem;
+}
+.physics-prose .flux-flowing-deriv .katex-display {
+  background: transparent !important;
+  border: none !important;
+  padding: 0.45rem 0.25rem !important;
+  margin: 1.05rem 0 !important;
+  font-size: 1.12em;
+  overflow-x: auto;
+}
+
+.physics-prose .flux-final-eq-box {
+  margin: 1.05rem 0 0.85rem 0;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #93c5fd;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  text-align: center;
+  overflow-x: auto;
+}
+.dark .physics-prose .flux-final-eq-box {
+  border-color: rgba(96, 165, 250, 0.42);
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.34) 0%, rgba(15, 23, 42, 0.7) 100%);
+}
+.physics-prose .flux-final-eq-box .katex-display {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.physics-prose .flux-where-legend {
+  margin: 0.85rem 0 0.25rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #334155;
+  user-select: text;
+}
+.dark .physics-prose .flux-where-legend {
+  border-color: #334155;
+  background-color: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+}
+.physics-prose .flux-where-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 0.4rem;
+}
+.dark .physics-prose .flux-where-title {
+  color: #94a3b8;
+}
+.physics-prose .flux-where-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.32rem 1.25rem;
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .physics-prose .flux-where-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.physics-prose .flux-where-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.physics-prose .flux-where-sym {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.dark .physics-prose .flux-where-sym {
+  color: #f8fafc;
+}
+.physics-prose .flux-where-desc {
+  margin: 0;
+  color: #334155;
+}
+.dark .physics-prose .flux-where-desc {
+  color: #cbd5e1;
+}
+.physics-prose .flux-where-unit {
+  color: #64748b;
+  font-size: 0.78rem;
+}
+.dark .physics-prose .flux-where-unit {
+  color: #94a3b8;
+}
+
+/* Tailored semantic borders on Definition / Concept / Application boxes */
+.physics-prose .c11-law-box {
+  border-left: 3px solid #4f46e5 !important;
+}
+.dark .physics-prose .c11-law-box {
+  border-left-color: #818cf8 !important;
+}
+
+/* Clean Print / Handout styles for Source Serif 4 notes */
+@media print {
+  .physics-prose.class10-editorial-note,
+  .physics-prose .flux-flowing-deriv {
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+  }
+  .physics-prose .flux-final-eq-box,
+  .physics-prose .flux-where-legend {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
 }
 
 /* Formula Spotlight Cards for Display Math */

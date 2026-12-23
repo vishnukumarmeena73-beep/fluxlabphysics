@@ -15,9 +15,12 @@ export type ContentCategory =
 export type NoteBlockType =
   | 'derivation'
   | 'concept'
+  | 'table'
   | 'comparison'
   | 'definition'
+  | 'symbols'
   | 'formula'
+  | 'application'
   | 'applications';
 
 export interface PhysicsEntry {
