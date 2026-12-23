@@ -1,163 +1,286 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-type ThermalTab = 'heating' | 'transfer';
-type Tab2SubMode = 'conduction' | 'blackbody';
-type SlabMatKey = 'copper' | 'aluminium' | 'brass' | 'steel' | 'glass';
+type ThermalTab = 'heating' | 'blackbody';
+type SpectrumScale = 'perceptual' | 'linear';
 
-const SLAB_MATERIALS: Record<SlabMatKey, { name: string; k: number; short: string }> = {
-  copper: { name: 'Copper (385)', k: 385, short: 'Copper' },
-  aluminium: { name: 'Aluminium (205)', k: 205, short: 'Al' },
-  brass: { name: 'Brass (109)', k: 109, short: 'Brass' },
-  steel: { name: 'Steel (50)', k: 50, short: 'Steel' },
-  glass: { name: 'Glass (0.8)', k: 0.8, short: 'Glass' },
-};
+// Exact NCERT / SI thermodynamic constants per kg of pure H2O (−20°C → 130°C)
+const C_ICE = 2.1; // kJ kg⁻¹ K⁻¹
+const Q_ICE_WARM = C_ICE * 20; // 42.0 kJ/kg
+const Q_MELT = 334.0; // L_f = 334 kJ/kg
+const C_WATER = 4.186; // kJ kg⁻¹ K⁻¹
+const Q_WATER_WARM = C_WATER * 100; // 418.6 kJ/kg
+const Q_BOIL = 2260.0; // L_v = 2260 kJ/kg
+const C_STEAM = 2.0; // kJ kg⁻¹ K⁻¹
+const Q_STEAM_WARM = C_STEAM * 30; // 60.0 kJ/kg
+const Q_PER_KG_TOTAL = Q_ICE_WARM + Q_MELT + Q_WATER_WARM + Q_BOIL + Q_STEAM_WARM; // 3114.6 kJ/kg
 
-// Heating curve thermodynamic constants per kg of pure H2O (-20°C -> 130°C)
-const Q_ICE_WARM = 2.1 * 20; // 42 kJ/kg
-const Q_MELT = 333.0; // kJ/kg
-const Q_WATER_WARM = 4.186 * 100; // 418.6 kJ/kg
-const Q_BOIL = 2260.0; // kJ/kg
-const Q_STEAM_WARM = 2.0 * 30; // 60 kJ/kg
-const Q_PER_KG_TOTAL = Q_ICE_WARM + Q_MELT + Q_WATER_WARM + Q_BOIL + Q_STEAM_WARM; // 3113.6 kJ/kg
+// Exact phase transition cumulative energy fractions
+const F_MELT_START = Q_ICE_WARM / Q_PER_KG_TOTAL;
+const F_MELT_END = (Q_ICE_WARM + Q_MELT) / Q_PER_KG_TOTAL;
+const F_BOIL_START = (Q_ICE_WARM + Q_MELT + Q_WATER_WARM) / Q_PER_KG_TOTAL;
+const F_BOIL_END = (Q_ICE_WARM + Q_MELT + Q_WATER_WARM + Q_BOIL) / Q_PER_KG_TOTAL;
+
+// Radiation constants
+const WIEN_B_NM_K = 2.897772e6; // nm·K
+const HCB_NM_K = 1.438777e7; // hc / k_B in nm·K
+const STEFAN_SIGMA = 5.670374e-8; // W m⁻² K⁻⁴
+const T_SUN = 5800; // K
+
+type PhaseKey = 'ice' | 'melting' | 'water' | 'boiling' | 'steam';
 
 interface HeatingState {
+  phaseKey: PhaseKey;
   tempC: number;
   phase: 'Solid Ice' | 'Melting (0°C)' | 'Liquid Water' | 'Boiling (100°C)' | 'Superheated Steam';
   isLatent: boolean;
   meltFraction: number; // 0..1
   vaporFraction: number; // 0..1
-  regimeBanner: string;
+  accentColor: string;
 }
+
+const PHASE_COLORS: Record<PhaseKey, string> = {
+  ice: '#7dd3fc',
+  melting: '#2dd4bf',
+  water: '#38bdf8',
+  boiling: '#fb923c',
+  steam: '#fb7185',
+};
 
 function evalHeatingAtFraction(fracRaw: number): HeatingState {
   const frac = Math.max(0, Math.min(1, fracRaw));
   const qPerKg = frac * Q_PER_KG_TOTAL;
 
   if (qPerKg <= Q_ICE_WARM) {
-    const tempC = -20 + (qPerKg / Q_ICE_WARM) * 20;
     return {
-      tempC,
+      phaseKey: 'ice',
+      tempC: -20 + (qPerKg / Q_ICE_WARM) * 20,
       phase: 'Solid Ice',
       isLatent: false,
       meltFraction: 0,
       vaporFraction: 0,
-      regimeBanner: 'SENSIBLE HEAT: mcΔT — TEMP RISING',
+      accentColor: PHASE_COLORS.ice,
     };
   }
   if (qPerKg <= Q_ICE_WARM + Q_MELT) {
-    const mf = (qPerKg - Q_ICE_WARM) / Q_MELT;
     return {
+      phaseKey: 'melting',
       tempC: 0,
       phase: 'Melting (0°C)',
       isLatent: true,
-      meltFraction: mf,
+      meltFraction: (qPerKg - Q_ICE_WARM) / Q_MELT,
       vaporFraction: 0,
-      regimeBanner: 'LATENT HEAT (L_f): TEMP LOCKED AT 0°C!',
+      accentColor: PHASE_COLORS.melting,
     };
   }
   const qAfterMelt = Q_ICE_WARM + Q_MELT;
   if (qPerKg <= qAfterMelt + Q_WATER_WARM) {
-    const tempC = ((qPerKg - qAfterMelt) / Q_WATER_WARM) * 100;
     return {
-      tempC,
+      phaseKey: 'water',
+      tempC: ((qPerKg - qAfterMelt) / Q_WATER_WARM) * 100,
       phase: 'Liquid Water',
       isLatent: false,
       meltFraction: 1,
       vaporFraction: 0,
-      regimeBanner: 'SENSIBLE HEAT: mcΔT — TEMP RISING',
+      accentColor: PHASE_COLORS.water,
     };
   }
   const qAfterWarm = qAfterMelt + Q_WATER_WARM;
   if (qPerKg <= qAfterWarm + Q_BOIL) {
-    const vf = (qPerKg - qAfterWarm) / Q_BOIL;
     return {
+      phaseKey: 'boiling',
       tempC: 100,
       phase: 'Boiling (100°C)',
       isLatent: true,
       meltFraction: 1,
-      vaporFraction: vf,
-      regimeBanner: 'LATENT HEAT (L_v): TEMP LOCKED AT 100°C!',
+      vaporFraction: (qPerKg - qAfterWarm) / Q_BOIL,
+      accentColor: PHASE_COLORS.boiling,
     };
   }
   const qAfterBoil = qAfterWarm + Q_BOIL;
-  const tempC = 100 + ((qPerKg - qAfterBoil) / Q_STEAM_WARM) * 30;
   return {
-    tempC,
+    phaseKey: 'steam',
+    tempC: Math.min(130, 100 + ((qPerKg - qAfterBoil) / Q_STEAM_WARM) * 30),
     phase: 'Superheated Steam',
     isLatent: false,
     meltFraction: 1,
     vaporFraction: 1,
-    regimeBanner: 'SENSIBLE HEAT: mcΔT — STEAM WARMING',
+    accentColor: PHASE_COLORS.steam,
   };
 }
 
-function getBlackbodyColor(tempK: number): { core: string; glow: string; label: string } {
-  if (tempK <= 2600) {
-    return { core: '#fb7185', glow: '#e11d48', label: 'Deep Cherry / Near-IR Glow' };
+function renderRegimePillContent(hs: HeatingState): React.ReactNode {
+  switch (hs.phaseKey) {
+    case 'ice':
+      return (
+        <>
+          Sensible Heat: Q = m c<sub>ice</sub> ΔT — Ice Warming
+        </>
+      );
+    case 'melting':
+      return (
+        <>
+          Latent Heat: Q = m L<sub>f</sub> — Melting Locked at 0°C
+        </>
+      );
+    case 'water':
+      return (
+        <>
+          Sensible Heat: Q = m c<sub>w</sub> ΔT — Liquid Water Warming
+        </>
+      );
+    case 'boiling':
+      return (
+        <>
+          Latent Heat: Q = m L<sub>v</sub> — Boiling Locked at 100°C
+        </>
+      );
+    case 'steam':
+      return (
+        <>
+          Sensible Heat: Q = m c<sub>steam</sub> ΔT — Steam Warming
+        </>
+      );
   }
-  if (tempK <= 3800) {
-    return { core: '#fdba74', glow: '#f97316', label: 'Warm Orange-Red Giant' };
-  }
-  if (tempK <= 5200) {
-    return { core: '#fde047', glow: '#eab308', label: 'Golden Yellow Photosphere' };
-  }
-  if (tempK <= 6800) {
-    return { core: '#fef9c3', glow: '#fef08a', label: 'Solar White Peak' };
-  }
-  return { core: '#e0f2fe', glow: '#38bdf8', label: 'Electric Blue-White Star' };
 }
 
-function tempToSlabHex(tempC: number, tMin: number, tMax: number): string {
-  const ratio = Math.max(0, Math.min(1, (tempC - tMin) / Math.max(1, tMax - tMin)));
-  // Interpolate smoothly cold cyan (#0284c7) -> warm amber (#f59e0b) -> hot crimson (#ef4444)
-  if (ratio < 0.5) {
-    const t = ratio * 2;
-    const r = Math.round(2 + t * (245 - 2));
-    const g = Math.round(132 + t * (158 - 132));
-    const b = Math.round(199 + t * (11 - 199));
-    return `rgb(${r},${g},${b})`;
+/**
+ * Tanner Helland Planckian-locus blackbody color approximation (1500 K → 9500 K)
+ * tuned for vivid cherry-red at 1500 K, warm tungsten orange at 2800 K,
+ * solar yellow-white at 5800 K, and electric blue-white at 9500 K.
+ */
+function kelvinToBlackbodyRgb(tempK: number): {
+  r: number;
+  g: number;
+  b: number;
+  hex: string;
+  coreHex: string;
+  label: string;
+  spectralClass: string;
+} {
+  const t = Math.max(1500, Math.min(10000, tempK)) / 100;
+  let r: number;
+  let g: number;
+  let b: number;
+
+  if (t <= 66) {
+    r = 255;
+    g = 99.4708025861 * Math.log(t) - 161.1195681661;
+    b = t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+  } else {
+    r = 329.698727446 * Math.pow(t - 60, -0.1332047592);
+    g = 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+    b = 255;
   }
-  const t = (ratio - 0.5) * 2;
-  const r = Math.round(245 + t * (239 - 245));
-  const g = Math.round(158 + t * (68 - 158));
-  const b = Math.round(11 + t * (68 - 11));
-  return `rgb(${r},${g},${b})`;
+
+  // Deepen very cool ember tones (1500–2200 K) for realistic cherry-red look
+  if (tempK < 2200) {
+    const f = Math.max(0, (tempK - 1500) / 700);
+    r = Math.round(185 + 70 * f);
+    g = Math.round(28 + Math.max(0, g - 28) * (0.28 + 0.72 * f));
+    b = Math.round(20 * f);
+  } else {
+    r = Math.round(Math.max(0, Math.min(255, r)));
+    g = Math.round(Math.max(0, Math.min(255, g)));
+    b = Math.round(Math.max(0, Math.min(255, b)));
+  }
+
+  // Slightly push cool high-T blue-white brilliance
+  if (tempK >= 7000) {
+    const bf = Math.min(1, (tempK - 7000) / 2500);
+    r = Math.round(r * (1 - 0.14 * bf));
+    g = Math.round(g * (1 - 0.04 * bf));
+    b = 255;
+  }
+
+  const toHex = (n: number) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0');
+  const hex = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  const coreHex = `#${toHex(Math.round(r + (255 - r) * 0.65))}${toHex(
+    Math.round(g + (255 - g) * 0.65),
+  )}${toHex(Math.round(b + (255 - b) * 0.65))}`;
+
+  let label = 'Dim Cherry-Red Ember';
+  let spectralClass = 'Near-IR Peak';
+  if (tempK >= 7500) {
+    label = 'Blazing Electric Blue-White';
+    spectralClass = 'Class A / B (UV–Blue)';
+  } else if (tempK >= 6200) {
+    label = 'Brilliant Blue-White Star';
+    spectralClass = 'Class F (White–Blue)';
+  } else if (tempK >= 5200) {
+    label = 'Solar Yellow-White Peak';
+    spectralClass = 'Class G (Visible Peak)';
+  } else if (tempK >= 4000) {
+    label = 'Warm Amber-Gold Radiator';
+    spectralClass = 'Class K (Yellow–Orange)';
+  } else if (tempK >= 3000) {
+    label = 'Orange-Red Giant';
+    spectralClass = 'Class M (Orange–IR)';
+  } else if (tempK >= 2200) {
+    label = 'Warm Tungsten Glow';
+    spectralClass = 'Deep Red / Near-IR';
+  }
+
+  return { r, g, b, hex, coreHex, label, spectralClass };
+}
+
+function planckSpectralRadiance(nm: number, tempK: number): number {
+  const x = HCB_NM_K / (nm * tempK);
+  if (x > 80) return 0;
+  // Return B_lambda proportional to 1 / (lambda^5 * (exp(x) - 1)), scaled so values stay comfortable
+  const um = nm / 1000;
+  return 1 / (Math.pow(um, 5) * (Math.exp(x) - 1));
+}
+
+function formatKelvin(tempC: number): string {
+  // +1e-9 prevents IEEE-754 403.14999999999998 rounding down to 403.1 instead of 403.2
+  return (tempC + 273.15 + 1e-9).toFixed(1);
 }
 
 export const Class11ThermalSim: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ThermalTab>('heating');
 
-  // === TAB 1: PHASE-CHANGE HEATING CURVE ===
+  // Tab 1 state: Phase-Change Heating Curve
   const [massKg, setMassKg] = useState<number>(0.5);
   const [powerW, setPowerW] = useState<number>(1200);
-  const [heatFrac, setHeatFrac] = useState<number>(0.0); // 0..1 across -20C..130C
+  const [heatFrac, setHeatFrac] = useState<number>(0.0);
   const [isHeating, setIsHeating] = useState<boolean>(false);
 
-  const heatingWrapRef = useRef<HTMLDivElement | null>(null);
-  const heatingCanvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  // === TAB 2: CONDUCTION & BLACKBODY ===
-  const [t2Sub, setT2Sub] = useState<Tab2SubMode>('conduction');
-
-  // Sub-Mode A: Composite Slab
-  const [mat1Key, setMat1Key] = useState<SlabMatKey>('copper');
-  const [mat2Key, setMat2Key] = useState<SlabMatKey>('glass');
-  const [l1Cm, setL1Cm] = useState<number>(15);
-  const [l2Cm, setL2Cm] = useState<number>(10);
-  const [t1HotC, setT1HotC] = useState<number>(200);
-  const [t2ColdC, setT2ColdC] = useState<number>(20);
-
-  // Sub-Mode B: Blackbody Radiation
+  // Tab 2 state: Blackbody Radiation
   const [bbTempK, setBbTempK] = useState<number>(5800);
+  const [spectrumScale, setSpectrumScale] = useState<SpectrumScale>('perceptual');
 
-  const transferWrapRef = useRef<HTMLDivElement | null>(null);
-  const transferCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  // Animation clock (for live bubbles, ice vibration, steam wisps, burner pulse, photosphere shimmer)
+  const [animTime, setAnimTime] = useState<number>(0);
 
   const prefersReducedMotion = useMemo(
     () =>
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    [],
+  );
+
+  // Deterministic particle seeds
+  const bubbleSeeds = useMemo(
+    () =>
+      Array.from({ length: 22 }, (_, i) => ({
+        xSeed: ((i * 37 + 11) % 88 + 6) / 100,
+        phase: (i * 0.173) % 1,
+        speed: 0.48 + ((i * 19) % 45) / 55,
+        r: 2.0 + (i % 4) * 1.15,
+      })),
+    [],
+  );
+
+  const steamSeeds = useMemo(
+    () =>
+      Array.from({ length: 20 }, (_, i) => ({
+        xSeed: ((i * 43 + 7) % 84 + 8) / 100,
+        yPhase: (i * 0.219) % 1,
+        drift: ((i % 2 === 0 ? 1 : -1) * (4 + (i % 5) * 2.2)),
+        speed: 0.34 + ((i * 23) % 40) / 70,
+        r: 4.5 + (i % 4) * 2.6,
+      })),
     [],
   );
 
@@ -168,809 +291,270 @@ export const Class11ThermalSim: React.FC = () => {
   const elapsedSec = (currentQKJ * 1000) / powerW;
   const tempKelvin = hState.tempC + 273.15;
 
-  // Derived Composite Slab Telemetry (Area A = 0.01 m^2)
-  const SLAB_AREA_M2 = 0.01;
-  const k1 = SLAB_MATERIALS[mat1Key].k;
-  const k2 = SLAB_MATERIALS[mat2Key].k;
-  const rTh1 = (l1Cm / 100) / (k1 * SLAB_AREA_M2);
-  const rTh2 = (l2Cm / 100) / (k2 * SLAB_AREA_M2);
-  const rThTotal = rTh1 + rTh2;
-  const heatCurrentW = Math.max(0, (t1HotC - t2ColdC) / rThTotal);
-  const tJunctionC = t1HotC - heatCurrentW * rTh1;
-  const kEqSeries = ((l1Cm + l2Cm) / 100) / ((l1Cm / 100) / k1 + (l2Cm / 100) / k2);
-
-  // Derived Blackbody Telemetry
-  const WIEN_B = 2.898e-3; // m K
-  const lambdaPeakNm = (WIEN_B / bbTempK) * 1e9;
-  const stefanRatioSun = Math.pow(bbTempK / 5800, 4);
-  const stefanFluxMWm2 = (5.67e-8 * Math.pow(bbTempK, 4)) / 1e6;
-  const bbAppearance = getBlackbodyColor(bbTempK);
-
-  // Animation particles for Tab 1 (bubbles / steam molecules)
-  const bubbleSeeds = useMemo(
-    () =>
-      Array.from({ length: 24 }, (_, i) => ({
-        xSeed: ((i * 37) % 100) / 100,
-        ySeed: ((i * 61) % 100) / 100,
-        speed: 0.55 + ((i * 19) % 50) / 60,
-        r: 2.2 + (i % 3) * 1.1,
-      })),
-    [],
-  );
-
-  // Heating RAF loop
-  const heatingParamsRef = useRef({
-    heatFrac,
-    isHeating,
-    massKg,
-    powerW,
-    hState,
-    currentQKJ,
-    totalQMaxKJ,
-  });
-  heatingParamsRef.current = {
-    heatFrac,
-    isHeating,
-    massKg,
-    powerW,
-    hState,
-    currentQKJ,
-    totalQMaxKJ,
-  };
+  // Heating sweep RAF loop
+  const heatLoopRef = useRef({ heatFrac, massKg, powerW });
+  heatLoopRef.current = { heatFrac, massKg, powerW };
 
   useEffect(() => {
     if (activeTab !== 'heating' || !isHeating) return;
-
     if (prefersReducedMotion) {
-      setHeatFrac(1.0);
+      setHeatFrac(1);
       setIsHeating(false);
       return;
     }
 
     let rafId = 0;
     let lastTs = performance.now();
-    let localFrac = heatingParamsRef.current.heatFrac;
+    let localFrac = heatLoopRef.current.heatFrac;
 
-    const stepHeat = (now: number) => {
+    const step = (now: number) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
       lastTs = now;
-      // Normalize animation speed nicely around P / (m * 3113.6) accelerated by 120x wall-time factor so full sweep completes in ~9–15s
-      const p = heatingParamsRef.current;
-      const dFrac = (dt * (p.powerW / 1000) * 140) / (p.massKg * Q_PER_KG_TOTAL);
-      localFrac = Math.min(1.0, localFrac + dFrac);
+      const p = heatLoopRef.current;
+      const dFrac = (dt * (p.powerW / 1000) * 145) / (p.massKg * Q_PER_KG_TOTAL);
+      localFrac = Math.min(1, localFrac + dFrac);
       setHeatFrac(localFrac);
-      if (localFrac >= 1.0) {
+      if (localFrac >= 1) {
         setIsHeating(false);
         return;
       }
-      if (heatingParamsRef.current.isHeating) {
-        rafId = requestAnimationFrame(stepHeat);
-      }
+      rafId = requestAnimationFrame(step);
     };
 
-    rafId = requestAnimationFrame(stepHeat);
+    rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
   }, [activeTab, isHeating, prefersReducedMotion]);
 
-  // Tab 1 Continuous Canvas Draw (Bubbles / Vibrating Ice + Heating Curve)
+  // Subtle ambient animation clock (keeps boiling bubbles, steam molecules, burner glow, and star corona alive)
   useEffect(() => {
-    if (activeTab !== 'heating') return;
-    const wrap = heatingWrapRef.current;
-    const canvas = heatingCanvasRef.current;
-    if (!wrap || !canvas) return;
+    if (prefersReducedMotion) return;
+    const needsAnim =
+      activeTab === 'blackbody' ||
+      isHeating ||
+      hState.phaseKey === 'boiling' ||
+      hState.phaseKey === 'steam' ||
+      hState.tempC > 65;
+    if (!needsAnim) return;
 
     let rafId = 0;
-    let clockSec = 0;
-    let lastTs = performance.now();
-
-    const drawHeating = () => {
-      const rect = wrap.getBoundingClientRect();
-      const cssW = Math.max(220, Math.floor(rect.width));
-      const isCompact = cssW < 560;
-      const cssH = isCompact ? 550 : 390;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
-        canvas.width = Math.floor(cssW * dpr);
-        canvas.height = Math.floor(cssH * dpr);
-        canvas.style.width = `${cssW}px`;
-        canvas.style.height = `${cssH}px`;
-      }
-
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const cur = heatingParamsRef.current;
-      const hs = cur.hState;
-
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.fillStyle = '#070c18';
-      ctx.fillRect(0, 0, cssW, cssH);
-
-      const leftRect = isCompact
-        ? { x: 8, y: 8, w: cssW - 16, h: 255 }
-        : { x: 12, y: 12, w: Math.floor((cssW - 36) * 0.40), h: cssH - 24 };
-      const rightRect = isCompact
-        ? { x: 8, y: 273, w: cssW - 16, h: 269 }
-        : { x: leftRect.x + leftRect.w + 12, y: 12, w: cssW - 36 - leftRect.w, h: cssH - 24 };
-
-      // === LEFT PANEL: BEAKER + INDUCTION COIL + THERMOMETER ===
-      ctx.fillStyle = '#0b1222';
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.roundRect(leftRect.x, leftRect.y, leftRect.w, leftRect.h, 12);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = isCompact ? '700 9px Inter, system-ui, sans-serif' : '700 10px Inter, system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('CALORIMETER BEAKER', leftRect.x + 12, leftRect.y + 18);
-
-      const bkW = Math.min(126, leftRect.w * 0.50);
-      const bkH = leftRect.h * 0.56;
-      const bkX = leftRect.x + leftRect.w * 0.14;
-      const bkY = leftRect.y + 40;
-      const coilY = bkY + bkH + 10;
-
-      // Induction burner heating coil under beaker
-      const heatAlpha = cur.isHeating ? 0.7 + 0.3 * Math.sin(clockSec * 5) : 0.28 + 0.45 * cur.heatFrac;
-      ctx.fillStyle = `rgba(249,115,22,${heatAlpha.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.roundRect(bkX - 4, coilY, bkW + 8, 12, 6);
-      ctx.fill();
-      ctx.strokeStyle = '#fb923c';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      // Liquid water fill level inside beaker (grows as ice melts 0->1, drops as liquid boils 1->0)
-      const liquidHeightFrac = hs.meltFraction * (1 - hs.vaporFraction * 0.85);
-      if (liquidHeightFrac > 0.02) {
-        const liqH = (bkH - 14) * liquidHeightFrac * 0.72;
-        const warmTint = Math.max(0, Math.min(1, hs.tempC / 100));
-        ctx.fillStyle = `rgba(${Math.round(14 + warmTint * 42)}, ${Math.round(116 + warmTint * 40)}, ${Math.round(180 + (1 - warmTint) * 60)}, 0.52)`;
-        ctx.fillRect(bkX + 2, bkY + bkH - liqH, bkW - 4, liqH);
-      }
-
-      // Crystalline ice blocks when meltFraction < 1
-      if (hs.meltFraction < 0.98) {
-        const iceScale = 1 - hs.meltFraction * 0.78;
-        const vib = cur.isHeating && !prefersReducedMotion ? Math.sin(clockSec * 22) * 1.4 : 0;
-        ctx.fillStyle = '#bae6fd';
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 1.4;
-        const blockS = 22 * iceScale;
-        const floatY =
-          hs.meltFraction < 0.05
-            ? bkY + bkH - blockS - 4
-            : bkY + bkH - (bkH - 14) * liquidHeightFrac * 0.72 - blockS * 0.5;
-        for (const ox of [-16, 12]) {
-          ctx.beginPath();
-          ctx.roundRect(bkX + bkW * 0.5 + ox - blockS / 2 + vib, floatY, blockS, blockS, 4);
-          ctx.fill();
-          ctx.stroke();
-        }
-      }
-
-      // Boiling bubbles or energetic steam particles
-      if (hs.tempC >= 40) {
-        const bubbleCount = hs.phase === 'Boiling (100°C)' ? 18 : hs.phase === 'Superheated Steam' ? 22 : 6;
-        for (let i = 0; i < bubbleCount; i++) {
-          const b = bubbleSeeds[i % bubbleSeeds.length];
-          const phaseOffset = prefersReducedMotion ? 0 : clockSec * b.speed;
-          const uY = (b.ySeed + phaseOffset) % 1;
-          const px = bkX + 10 + b.xSeed * (bkW - 20);
-          if (hs.phase === 'Superheated Steam') {
-            const py = bkY + bkH - uY * (bkH + 14);
-            ctx.fillStyle = 'rgba(253, 230, 138, 0.75)';
-            ctx.beginPath();
-            ctx.arc(px + Math.sin(clockSec * 4 + i) * 5, py, b.r * 0.9, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            const liqTop = bkY + bkH - Math.max(20, (bkH - 14) * liquidHeightFrac * 0.72);
-            const py = bkY + bkH - uY * (bkY + bkH - liqTop);
-            ctx.strokeStyle = 'rgba(224,242,254,0.8)';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.arc(px, py, b.r, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Beaker glass walls
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(bkX, bkY);
-      ctx.lineTo(bkX, bkY + bkH);
-      ctx.lineTo(bkX + bkW, bkY + bkH);
-      ctx.lineTo(bkX + bkW, bkY);
-      ctx.stroke();
-
-      // Digital + Mercury Thermometer right of beaker
-      const thX = leftRect.x + leftRect.w * 0.78;
-      const thTop = leftRect.y + 42;
-      const thH = bkH - 10;
-      ctx.fillStyle = '#0f172a';
-      ctx.strokeStyle = '#475569';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.roundRect(thX - 5, thTop, 10, thH, 5);
-      ctx.fill();
-      ctx.stroke();
-
-      const tNorm = Math.max(0.05, Math.min(1, (hs.tempC + 20) / 150));
-      const mercH = tNorm * (thH - 8);
-      ctx.fillStyle = hs.tempC >= 100 ? '#ef4444' : hs.tempC > 0 ? '#f59e0b' : '#38bdf8';
-      ctx.beginPath();
-      ctx.roundRect(thX - 3, thTop + thH - 4 - mercH, 6, mercH, 3);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(thX, thTop + thH + 4, 8, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '800 10px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${hs.tempC.toFixed(1)}°C`, thX, thTop - 8);
-
-      // Phase label bottom of left card
-      ctx.fillStyle = hs.isLatent ? '#fbbf24' : '#67e8f9';
-      ctx.font = '800 9.5px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(hs.phase.toUpperCase(), leftRect.x + leftRect.w * 0.5, leftRect.y + leftRect.h - 10);
-
-      // === RIGHT PANEL: LIVE CALIBRATED T vs Q CURVE ===
-      ctx.fillStyle = '#0b1222';
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.roundRect(rightRect.x, rightRect.y, rightRect.w, rightRect.h, 12);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = isCompact ? '700 8.5px Inter, system-ui, sans-serif' : '700 10px Inter, system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(
-        isCompact ? 'HEATING CURVE T vs HEAT Q' : 'CALIBRATED HEATING CURVE: TEMPERATURE T vs. HEAT SUPPLIED Q',
-        rightRect.x + 12,
-        rightRect.y + 18,
-      );
-
-      const gx = rightRect.x + (isCompact ? 40 : 48);
-      const gy = rightRect.y + 42;
-      const gw = rightRect.w - (isCompact ? 56 : 68);
-      const gh = rightRect.h - 76;
-
-      const fToX = (f: number) => gx + f * gw;
-      const tToY = (tc: number) => gy + gh - ((tc + 20) / 150) * gh;
-
-      // Dashed 0 C & 100 C guides
-      for (const refT of [0, 100]) {
-        const ry = tToY(refT);
-        ctx.strokeStyle = refT === 100 ? 'rgba(244,63,94,0.28)' : 'rgba(56,189,248,0.28)';
-        ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(gx, ry);
-        ctx.lineTo(gx + gw, ry);
-        ctx.stroke();
-      }
-      ctx.setLineDash([]);
-
-      // Axes
-      ctx.strokeStyle = '#64748b';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(gx, gy);
-      ctx.lineTo(gx, gy + gh);
-      ctx.lineTo(gx + gw, gy + gh);
-      ctx.stroke();
-
-      // Ghost reference curve (all 5 exact segments)
-      const curveNodes = [0, Q_ICE_WARM, Q_ICE_WARM + Q_MELT, Q_ICE_WARM + Q_MELT + Q_WATER_WARM, Q_ICE_WARM + Q_MELT + Q_WATER_WARM + Q_BOIL, Q_PER_KG_TOTAL].map(
-        (q) => q / Q_PER_KG_TOTAL,
-      );
-      const curveTemps = [-20, 0, 0, 100, 100, 130];
-
-      ctx.strokeStyle = 'rgba(148,163,184,0.25)';
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      curveNodes.forEach((f, idx) => {
-        const px = fToX(f);
-        const py = tToY(curveTemps[idx]);
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      });
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Traced live polyline up to cur.heatFrac
-      ctx.strokeStyle = hs.isLatent ? '#f59e0b' : '#22d3ee';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(fToX(0), tToY(-20));
-      for (let i = 1; i < curveNodes.length; i++) {
-        const fNode = curveNodes[i];
-        if (cur.heatFrac >= fNode) {
-          ctx.lineTo(fToX(fNode), tToY(curveTemps[i]));
-        } else {
-          ctx.lineTo(fToX(cur.heatFrac), tToY(hs.tempC));
-          break;
-        }
-      }
-      ctx.stroke();
-
-      // Active glowing tracking dot
-      const dotX = fToX(cur.heatFrac);
-      const dotY = tToY(hs.tempC);
-      ctx.fillStyle = hs.isLatent ? '#fbbf24' : '#22d3ee';
-      ctx.beginPath();
-      ctx.arc(dotX, dotY, 4.8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-
-      // Dynamic regime pill inside plot top-right
-      ctx.fillStyle = hs.isLatent ? 'rgba(245,158,11,0.18)' : 'rgba(34,211,238,0.15)';
-      ctx.strokeStyle = hs.isLatent ? '#f59e0b' : '#22d3ee';
-      ctx.lineWidth = 1;
-      const pillW = Math.min(gw - 8, isCompact ? 186 : 246);
-      ctx.beginPath();
-      ctx.roundRect(gx + gw - pillW, rightRect.y + 28, pillW, 20, 6);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = hs.isLatent ? '#fde68a' : '#67e8f9';
-      ctx.font = isCompact ? '700 8px "JetBrains Mono", monospace' : '700 8.8px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(hs.regimeBanner, gx + gw - pillW * 0.5, rightRect.y + 41);
-
-      // Axis ticks
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 8.5px "JetBrains Mono", monospace';
-      ctx.textAlign = 'right';
-      for (const tv of [-20, 0, 50, 100, 130]) {
-        ctx.fillText(`${tv}°`, gx - 5, tToY(tv) + 3);
-      }
-      ctx.textAlign = 'center';
-      ctx.fillText('0', gx, gy + gh + 13);
-      ctx.fillText(`${(cur.totalQMaxKJ * 0.5).toFixed(0)}`, fToX(0.5), gy + gh + 13);
-      ctx.fillText(`${cur.totalQMaxKJ.toFixed(0)} kJ`, fToX(1.0) - 8, gy + gh + 13);
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '700 9px Inter, system-ui, sans-serif';
-      ctx.fillText('Total Heat Supplied Q (kJ)', gx + gw * 0.5, rightRect.y + rightRect.h - 6);
-
-      ctx.restore();
-    };
-
-    const loop = (now: number) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
-      lastTs = now;
-      clockSec += dt;
-      drawHeating();
-      if (!prefersReducedMotion) rafId = requestAnimationFrame(loop);
-    };
-
-    const ro = new ResizeObserver(drawHeating);
-    ro.observe(wrap);
-    drawHeating();
-    if (!prefersReducedMotion) rafId = requestAnimationFrame(loop);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      ro.disconnect();
-    };
-  }, [activeTab, prefersReducedMotion, bubbleSeeds, massKg, powerW, heatFrac, isHeating]);
-
-  // =========================================================================
-  // TAB 2 CANVAS DRAW (COMPOSITE SLAB CONDUCTION OR BLACKBODY SPECTRUM)
-  // =========================================================================
-  useEffect(() => {
-    if (activeTab !== 'transfer') return;
-    const wrap = transferWrapRef.current;
-    const canvas = transferCanvasRef.current;
-    if (!wrap || !canvas) return;
-
-    let rafId = 0;
-    let clockSec = 0;
-    let lastTs = performance.now();
-
-    const drawTab2 = () => {
-      const rect = wrap.getBoundingClientRect();
-      const cssW = Math.max(220, Math.floor(rect.width));
-      const isCompact = cssW < 560;
-      const cssH = isCompact ? 530 : 390;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
-        canvas.width = Math.floor(cssW * dpr);
-        canvas.height = Math.floor(cssH * dpr);
-        canvas.style.width = `${cssW}px`;
-        canvas.style.height = `${cssH}px`;
-      }
-
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.fillStyle = '#070c18';
-      ctx.fillRect(0, 0, cssW, cssH);
-
-      if (t2Sub === 'conduction') {
-        const pad = isCompact ? 8 : 12;
-        ctx.fillStyle = '#0b1222';
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(pad, pad, cssW - pad * 2, cssH - pad * 2, 12);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = isCompact ? '700 8.5px Inter, system-ui, sans-serif' : '700 10px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(
-          isCompact ? 'SERIES COMPOSITE SLABS (H = ΔT / R_eq)' : 'STEADY-STATE COMPOSITE SLABS IN SERIES & TEMPERATURE PROFILE T(x)',
-          pad + 12,
-          pad + 18,
-        );
-
-        const totalL = l1Cm + l2Cm;
-        const slabX0 = pad + (isCompact ? 34 : 52);
-        const slabW = cssW - pad * 2 - (isCompact ? 62 : 96);
-        const slab1W = (l1Cm / totalL) * slabW;
-        const slab2W = (l2Cm / totalL) * slabW;
-        const slabY = pad + 42;
-        const slabH = isCompact ? 88 : 96;
-
-        // Slab 1 gradient (T1 -> T_J)
-        const g1 = ctx.createLinearGradient(slabX0, 0, slabX0 + slab1W, 0);
-        g1.addColorStop(0, tempToSlabHex(t1HotC, t2ColdC, t1HotC));
-        g1.addColorStop(1, tempToSlabHex(tJunctionC, t2ColdC, t1HotC));
-        ctx.fillStyle = g1;
-        ctx.fillRect(slabX0, slabY, slab1W, slabH);
-
-        // Slab 2 gradient (T_J -> T2)
-        const g2 = ctx.createLinearGradient(slabX0 + slab1W, 0, slabX0 + slabW, 0);
-        g2.addColorStop(0, tempToSlabHex(tJunctionC, t2ColdC, t1HotC));
-        g2.addColorStop(1, tempToSlabHex(t2ColdC, t2ColdC, t1HotC));
-        ctx.fillStyle = g2;
-        ctx.fillRect(slabX0 + slab1W, slabY, slab2W, slabH);
-
-        // Slab borders + wall caps
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 1.6;
-        ctx.strokeRect(slabX0, slabY, slab1W, slabH);
-        ctx.strokeRect(slabX0 + slab1W, slabY, slab2W, slabH);
-
-        // Animated heat flux chevrons moving left -> right
-        const chevronPhase = prefersReducedMotion ? 0.5 : (clockSec * 0.4) % 1;
-        ctx.fillStyle = 'rgba(255,255,255,0.88)';
-        for (let k = 0; k < 4; k++) {
-          const ux = (k / 4 + chevronPhase) % 1;
-          const ax = slabX0 + 14 + ux * (slabW - 28);
-          const ay = slabY + slabH * 0.5;
-          ctx.beginPath();
-          ctx.moveTo(ax - 5, ay - 6);
-          ctx.lineTo(ax + 4, ay);
-          ctx.lineTo(ax - 5, ay + 6);
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        // Labels above slabs (pinned to outer edges so uneven L1/L2 widths never collide)
-        ctx.fillStyle = '#fca5a5';
-        ctx.font = isCompact ? '800 8.5px Inter, system-ui, sans-serif' : '800 9.5px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(`1: ${SLAB_MATERIALS[mat1Key].short} (K₁=${k1})`, slabX0, slabY - 6);
-        ctx.fillStyle = '#7dd3fc';
-        ctx.textAlign = 'right';
-        ctx.fillText(`2: ${SLAB_MATERIALS[mat2Key].short} (K₂=${k2})`, slabX0 + slabW, slabY - 6);
-
-        // End wall temperature labels
-        ctx.fillStyle = '#fca5a5';
-        ctx.font = '700 9px "JetBrains Mono", monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText(`${t1HotC}°`, slabX0 - 6, slabY + slabH * 0.5 + 3);
-        ctx.fillStyle = '#7dd3fc';
-        ctx.textAlign = 'left';
-        ctx.fillText(`${t2ColdC}°`, slabX0 + slabW + 6, slabY + slabH * 0.5 + 3);
-
-        // === BOTTOM VIEW: PIECEWISE LINEAR TEMPERATURE PROFILE T(x) ===
-        const gx = slabX0;
-        const gw = slabW;
-        const gy = slabY + slabH + 34;
-        const gh = cssH - pad - 36 - gy;
-
-        const tRange = Math.max(20, t1HotC - t2ColdC);
-        const tempToPy = (tc: number) => gy + gh - ((tc - t2ColdC) / tRange) * gh;
-
-        // Gridlines
-        ctx.strokeStyle = 'rgba(148,163,184,0.14)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(gx, gy);
-        ctx.lineTo(gx, gy + gh);
-        ctx.lineTo(gx + gw, gy + gh);
-        ctx.stroke();
-
-        // Junction dashed vertical drop
-        const jx = gx + slab1W;
-        const py1 = tempToPy(t1HotC);
-        const pyJ = tempToPy(tJunctionC);
-        const py2 = tempToPy(t2ColdC);
-
-        ctx.strokeStyle = 'rgba(167,139,250,0.45)';
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(jx, slabY + slabH);
-        ctx.lineTo(jx, gy + gh);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Profile polyline
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(gx, py1);
-        ctx.lineTo(jx, pyJ);
-        ctx.lineTo(gx + gw, py2);
-        ctx.stroke();
-
-        // Kink point at T_J
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath();
-        ctx.arc(jx, pyJ, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-
-        ctx.fillStyle = '#fde68a';
-        ctx.font = '800 9.5px "JetBrains Mono", monospace';
-        ctx.textAlign = jx > gx + gw * 0.72 ? 'right' : 'left';
-        ctx.fillText(`T_J = ${tJunctionC.toFixed(1)}°C`, jx + (jx > gx + gw * 0.72 ? -8 : 8), Math.max(gy + 12, pyJ - 8));
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = isCompact ? '700 8.5px Inter, system-ui, sans-serif' : '700 9px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(
-          isCompact ? 'Position x (Steeper = Lower K)' : 'Position x Across Composite Slabs (Steeper Slope = Lower Conductivity K)',
-          gx + gw * 0.5,
-          cssH - pad - 10,
-        );
-      } else {
-        // === SUB-MODE B: BLACKBODY SPECTRUM (WIEN & STEFAN) ===
-        const leftRect = isCompact
-          ? { x: 8, y: 8, w: cssW - 16, h: 215 }
-          : { x: 12, y: 12, w: Math.floor((cssW - 36) * 0.36), h: cssH - 24 };
-        const rightRect = isCompact
-          ? { x: 8, y: 233, w: cssW - 16, h: 289 }
-          : { x: leftRect.x + leftRect.w + 12, y: 12, w: cssW - 36 - leftRect.w, h: cssH - 24 };
-
-        // Left: Glowing Radiating Star / Blackbody Sphere
-        ctx.fillStyle = '#0b1222';
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(leftRect.x, leftRect.y, leftRect.w, leftRect.h, 12);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = isCompact ? '700 9px Inter, system-ui, sans-serif' : '700 10px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('BLACKBODY PHOTOSPHERE', leftRect.x + 12, leftRect.y + 18);
-
-        const starCx = leftRect.x + leftRect.w * 0.5;
-        const starCy = leftRect.y + leftRect.h * 0.52;
-        const starR = isCompact ? 42 : 54;
-
-        // Soft outer corona
-        const corona = ctx.createRadialGradient(starCx, starCy, starR * 0.6, starCx, starCy, starR * 1.9);
-        corona.addColorStop(0, bbAppearance.glow);
-        corona.addColorStop(0.55, `${bbAppearance.glow}44`);
-        corona.addColorStop(1, 'rgba(7,12,24,0)');
-        ctx.fillStyle = corona;
-        ctx.beginPath();
-        ctx.arc(starCx, starCy, starR * 1.9, 0, Math.PI * 2);
-        ctx.fill();
-
-        const starCoreGrad = ctx.createRadialGradient(starCx - starR * 0.25, starCy - starR * 0.25, 4, starCx, starCy, starR);
-        starCoreGrad.addColorStop(0, '#ffffff');
-        starCoreGrad.addColorStop(0.55, bbAppearance.core);
-        starCoreGrad.addColorStop(1, bbAppearance.glow);
-        ctx.fillStyle = starCoreGrad;
-        ctx.beginPath();
-        ctx.arc(starCx, starCy, starR, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = '800 11px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`T = ${bbTempK} K`, starCx, leftRect.y + leftRect.h - 24);
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '600 9px Inter, system-ui, sans-serif';
-        ctx.fillText(bbAppearance.label, starCx, leftRect.y + leftRect.h - 10);
-
-        // Right: Live Planck Spectrum + Visible Light VIBGYOR Band
-        ctx.fillStyle = '#0b1222';
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(rightRect.x, rightRect.y, rightRect.w, rightRect.h, 12);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = isCompact ? '700 8.5px Inter, system-ui, sans-serif' : '700 10px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(
-          isCompact ? 'PLANCK SPECTRUM & WIEN λ_m' : 'BLACKBODY SPECTRAL INTENSITY & WIEN PEAK SHIFT (λ_m = b / T)',
-          rightRect.x + 12,
-          rightRect.y + 18,
-        );
-
-        const gx = rightRect.x + 36;
-        const gy = rightRect.y + 42;
-        const gw = rightRect.w - 54;
-        const gh = rightRect.h - 78;
-
-        const MIN_NM = 150;
-        const MAX_NM = 2000;
-        const nmToX = (nm: number) => gx + ((nm - MIN_NM) / (MAX_NM - MIN_NM)) * gw;
-
-        // Visible VIBGYOR rainbow vertical band (380..750 nm)
-        const vX1 = nmToX(380);
-        const vX2 = nmToX(750);
-        const visGrad = ctx.createLinearGradient(vX1, 0, vX2, 0);
-        visGrad.addColorStop(0, 'rgba(139,92,246,0.28)');
-        visGrad.addColorStop(0.28, 'rgba(59,130,246,0.28)');
-        visGrad.addColorStop(0.55, 'rgba(16,185,129,0.28)');
-        visGrad.addColorStop(0.78, 'rgba(234,179,8,0.28)');
-        visGrad.addColorStop(1, 'rgba(239,68,68,0.28)');
-        ctx.fillStyle = visGrad;
-        ctx.fillRect(vX1, gy, vX2 - vX1, gh);
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '700 8px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('VIS', (vX1 + vX2) * 0.5, gy + 11);
-
-        // Axes
-        ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(gx, gy);
-        ctx.lineTo(gx, gy + gh);
-        ctx.lineTo(gx + gw, gy + gh);
-        ctx.stroke();
-
-        // Exact dimensionless Planck spectral shape B_lambda(nm, T) normalized cleanly to its peak height scaled subtly by (T/10000)^0.45
-        // Peak occurs cleanly at x = hc / (lambda * kB * T) = 4.96511423 -> hc/kB = 1.4388e7 nm*K
-        const HCB_NM_K = 1.4388e7;
-        const planckVal = (nm: number, T: number) => {
-          const x = HCB_NM_K / (nm * T);
-          if (x > 60) return 0;
-          return 1 / (Math.pow(nm, 5) * (Math.exp(x) - 1));
-        };
-        const peakVal = planckVal(lambdaPeakNm, bbTempK);
-        const heightGain = 0.28 + 0.66 * Math.pow((bbTempK - 2000) / 8000, 0.55);
-
-        ctx.strokeStyle = bbAppearance.core;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        const samples = 110;
-        for (let i = 0; i <= samples; i++) {
-          const nm = MIN_NM + ((MAX_NM - MIN_NM) * i) / samples;
-          const normI = (planckVal(nm, bbTempK) / peakVal) * heightGain;
-          const px = nmToX(nm);
-          const py = gy + gh - normI * gh;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-
-        // Vertical Wien Peak Marker line
-        const peakX = Math.max(gx, Math.min(gx + gw, nmToX(lambdaPeakNm)));
-        const peakY = gy + gh - heightGain * gh;
-        ctx.strokeStyle = '#fde047';
-        ctx.setLineDash([4, 3]);
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(peakX, peakY);
-        ctx.lineTo(peakX, gy + gh);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath();
-        ctx.arc(peakX, peakY, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#fde68a';
-        ctx.font = '800 9.5px "JetBrains Mono", monospace';
-        ctx.textAlign = peakX > gx + gw * 0.62 ? 'right' : 'left';
-        ctx.fillText(`λ_m = ${lambdaPeakNm.toFixed(0)} nm`, peakX + (peakX > gx + gw * 0.62 ? -8 : 8), Math.max(gy + 20, peakY + 4));
-
-        // Ticks
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '600 8.5px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        for (const nmTick of [400, 800, 1200, 1600]) {
-          ctx.fillText(`${nmTick}`, nmToX(nmTick), gy + gh + 13);
-        }
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '700 9px Inter, system-ui, sans-serif';
-        ctx.fillText('Wavelength λ (nm)', gx + gw * 0.5, rightRect.y + rightRect.h - 6);
-      }
-
-      ctx.restore();
-    };
+    let startTs = performance.now();
+    let prevDraw = 0;
 
     const tick = (now: number) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
-      lastTs = now;
-      clockSec += dt;
-      drawTab2();
-      if (!prefersReducedMotion && t2Sub === 'conduction') {
-        rafId = requestAnimationFrame(tick);
+      if (now - prevDraw >= 33) {
+        prevDraw = now;
+        setAnimTime((now - startTs) / 1000);
       }
-    };
-
-    const ro = new ResizeObserver(drawTab2);
-    ro.observe(wrap);
-    drawTab2();
-    if (!prefersReducedMotion && t2Sub === 'conduction') {
       rafId = requestAnimationFrame(tick);
-    }
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      ro.disconnect();
     };
-  }, [
-    activeTab,
-    t2Sub,
-    prefersReducedMotion,
-    mat1Key,
-    mat2Key,
-    l1Cm,
-    l2Cm,
-    t1HotC,
-    t2ColdC,
-    k1,
-    k2,
-    tJunctionC,
-    bbTempK,
-    lambdaPeakNm,
-    bbAppearance,
-  ]);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [activeTab, isHeating, hState.phaseKey, hState.tempC, prefersReducedMotion]);
+
+  // Heating Curve Chart Geometry (viewBox 0 0 560 286)
+  const chartGeom = useMemo(() => {
+    const gx = 54;
+    const gy = 26;
+    const gw = 482;
+    const gh = 212;
+    const fToX = (f: number) => gx + f * gw;
+    const tToY = (tc: number) => gy + gh - ((tc + 20) / 150) * gh;
+
+    const nodes = [
+      { f: 0, t: -20, phase: 'ice' as PhaseKey },
+      { f: F_MELT_START, t: 0, phase: 'ice' as PhaseKey },
+      { f: F_MELT_END, t: 0, phase: 'melting' as PhaseKey },
+      { f: F_BOIL_START, t: 100, phase: 'water' as PhaseKey },
+      { f: F_BOIL_END, t: 100, phase: 'boiling' as PhaseKey },
+      { f: 1, t: 130, phase: 'steam' as PhaseKey },
+    ];
+
+    const fullPathD = nodes
+      .map((n, i) => `${i === 0 ? 'M' : 'L'} ${fToX(n.f).toFixed(1)} ${tToY(n.t).toFixed(1)}`)
+      .join(' ');
+
+    return { gx, gy, gw, gh, fToX, tToY, nodes, fullPathD };
+  }, []);
+
+  // Active color-coded segments for Heating Curve
+  const activeSegments = useMemo(() => {
+    const segDefs: Array<{ f0: number; t0: number; f1: number; t1: number; color: string }> = [
+      { f0: 0, t0: -20, f1: F_MELT_START, t1: 0, color: PHASE_COLORS.ice },
+      { f0: F_MELT_START, t0: 0, f1: F_MELT_END, t1: 0, color: PHASE_COLORS.melting },
+      { f0: F_MELT_END, t0: 0, f1: F_BOIL_START, t1: 100, color: PHASE_COLORS.water },
+      { f0: F_BOIL_START, t0: 100, f1: F_BOIL_END, t1: 100, color: PHASE_COLORS.boiling },
+      { f0: F_BOIL_END, t0: 100, f1: 1, t1: 130, color: PHASE_COLORS.steam },
+    ];
+
+    return segDefs
+      .filter((s) => heatFrac > s.f0)
+      .map((s) => {
+        const u = Math.min(1, (heatFrac - s.f0) / Math.max(1e-9, s.f1 - s.f0));
+        const fEnd = s.f0 + (s.f1 - s.f0) * u;
+        const tEnd = s.t0 + (s.t1 - s.t0) * u;
+        return {
+          x1: chartGeom.fToX(s.f0),
+          y1: chartGeom.tToY(s.t0),
+          x2: chartGeom.fToX(fEnd),
+          y2: chartGeom.tToY(tEnd),
+          color: s.color,
+        };
+      });
+  }, [heatFrac, chartGeom]);
+
+  const activeAreaPath = useMemo(() => {
+    if (activeSegments.length === 0) return '';
+    const base = chartGeom.gy + chartGeom.gh;
+    const pts = [`M ${activeSegments[0].x1.toFixed(1)} ${base.toFixed(1)}`];
+    pts.push(`L ${activeSegments[0].x1.toFixed(1)} ${activeSegments[0].y1.toFixed(1)}`);
+    for (const seg of activeSegments) {
+      pts.push(`L ${seg.x2.toFixed(1)} ${seg.y2.toFixed(1)}`);
+    }
+    const last = activeSegments[activeSegments.length - 1];
+    pts.push(`L ${last.x2.toFixed(1)} ${base.toFixed(1)} Z`);
+    return pts.join(' ');
+  }, [activeSegments, chartGeom]);
+
+  // Derived Blackbody Telemetry & Spectrum Curves
+  const lambdaPeakNm = WIEN_B_NM_K / bbTempK;
+  const stefanRatioSun = Math.pow(bbTempK / T_SUN, 4);
+  const stefanFluxMWm2 = (STEFAN_SIGMA * Math.pow(bbTempK, 4)) / 1e6;
+  const bbAppearance = kelvinToBlackbodyRgb(bbTempK);
+
+  // Normalized visual brightness factor (0.20 at 1500 K → 1.00 at 9500 K)
+  const brightnessNorm = Math.max(0, Math.min(1, Math.pow((bbTempK - 1200) / (9500 - 1200), 0.72)));
+
+  // Spectrum SVG geometry (viewBox 0 0 560 302)
+  const specGeom = useMemo(() => {
+    const gx = 54;
+    const gy = 30;
+    const gw = 482;
+    const gh = 222;
+    const MIN_NM = 150;
+    const MAX_NM = 2150;
+    const nmToX = (nm: number) => gx + ((nm - MIN_NM) / (MAX_NM - MIN_NM)) * gw;
+
+    const maxPeakRef = planckSpectralRadiance(WIEN_B_NM_K / 9500, 9500);
+    const valToY = (raw: number, mode: SpectrumScale) => {
+      const ratio = Math.max(0, raw / maxPeakRef);
+      const scaled = mode === 'linear' ? ratio : Math.pow(ratio, 0.3);
+      return gy + gh - Math.min(0.96, scaled * 0.94) * gh;
+    };
+
+    const buildCurve = (T: number, mode: SpectrumScale) => {
+      const samples = 130;
+      const pts: string[] = [];
+      for (let i = 0; i <= samples; i++) {
+        const nm = MIN_NM + ((MAX_NM - MIN_NM) * i) / samples;
+        const x = nmToX(nm);
+        const y = valToY(planckSpectralRadiance(nm, T), mode);
+        pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+      return pts.join(' ');
+    };
+
+    // Wien locus connecting true peaks across 2500 K → 9500 K
+    const buildWienLocus = (mode: SpectrumScale) => {
+      const pts: string[] = [];
+      const steps = 40;
+      for (let i = 0; i <= steps; i++) {
+        const T = 2000 + (7500 * i) / steps;
+        const lm = WIEN_B_NM_K / T;
+        if (lm < MIN_NM || lm > MAX_NM) continue;
+        const x = nmToX(lm);
+        const y = valToY(planckSpectralRadiance(lm, T), mode);
+        pts.push(`${pts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+      return pts.join(' ');
+    };
+
+    return { gx, gy, gw, gh, MIN_NM, MAX_NM, nmToX, valToY, buildCurve, buildWienLocus };
+  }, []);
+
+  const liveCurveD = useMemo(
+    () => specGeom.buildCurve(bbTempK, spectrumScale),
+    [specGeom, bbTempK, spectrumScale],
+  );
+  const liveAreaD = useMemo(() => {
+    const baseY = specGeom.gy + specGeom.gh;
+    return `${liveCurveD} L ${specGeom.nmToX(specGeom.MAX_NM).toFixed(1)} ${baseY} L ${specGeom.nmToX(
+      specGeom.MIN_NM,
+    ).toFixed(1)} ${baseY} Z`;
+  }, [liveCurveD, specGeom]);
+
+  const refCurves = useMemo(
+    () =>
+      [3500, 5800, 9500].map((T) => ({
+        T,
+        color: kelvinToBlackbodyRgb(T).hex,
+        d: specGeom.buildCurve(T, spectrumScale),
+        px: specGeom.nmToX(WIEN_B_NM_K / T),
+        py: specGeom.valToY(planckSpectralRadiance(WIEN_B_NM_K / T, T), spectrumScale),
+      })),
+    [specGeom, spectrumScale],
+  );
+
+  const wienLocusD = useMemo(
+    () => specGeom.buildWienLocus(spectrumScale),
+    [specGeom, spectrumScale],
+  );
+
+  const livePeakX = Math.max(
+    specGeom.gx,
+    Math.min(specGeom.gx + specGeom.gw, specGeom.nmToX(lambdaPeakNm)),
+  );
+  const livePeakY = specGeom.valToY(planckSpectralRadiance(lambdaPeakNm, bbTempK), spectrumScale);
+
+  // Vessel physical levels (strictly 0 liquid water during ice warming & superheated steam!)
+  const vesselX = 68;
+  const vesselY = 48;
+  const vesselW = 136;
+  const vesselH = 188;
+  const vesselBottom = vesselY + vesselH;
+  const maxWaterH = 114;
+
+  // Water rises 0 → maxWaterH during melting, stays full during water warming, drops cleanly to 0 during boiling!
+  const liquidFrac =
+    hState.phaseKey === 'ice'
+      ? 0
+      : hState.phaseKey === 'melting'
+        ? hState.meltFraction
+        : hState.phaseKey === 'water'
+          ? 1
+          : hState.phaseKey === 'boiling'
+            ? Math.max(0, 1 - hState.vaporFraction)
+            : 0;
+  const liqH = liquidFrac * maxWaterH;
+  const liqTopY = vesselBottom - liqH;
+
+  // Burner glow intensity
+  const burnerGlow = isHeating
+    ? 0.72 + 0.28 * Math.sin(animTime * 6.5)
+    : hState.phaseKey === 'boiling' || hState.phaseKey === 'steam'
+      ? 0.56
+      : 0.22 + 0.35 * heatFrac;
+
+  // Steam particle speed scales with sqrt(T_K)
+  const speedFactor = Math.sqrt(tempKelvin / 373.15);
 
   return (
     <div className="my-4 rounded-2xl border border-slate-800 bg-[#0b1120] text-slate-100 shadow-2xl overflow-hidden">
-      {/* Studio Top Header */}
-      <div className="px-4 sm:px-6 py-3.5 border-b border-slate-800 bg-slate-950/75 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      {/* Clean Single-Row Studio Header with 2-Tab Pill Toggle */}
+      <div className="px-4 sm:px-6 py-3.5 border-b border-slate-800 bg-slate-950/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
             <h4 className="text-sm sm:text-base font-bold !text-white tracking-tight">
-              Phase-Change Heating Curve, Composite Slab Conduction &amp; Blackbody Radiation Studio
+              Phase-Change Heating Curve &amp; Blackbody Radiation Studio
             </h4>
           </div>
           <p className="text-[11px] text-slate-400 mt-0.5">
-            Class XI NCERT Ch 10 • Heating Curve (−20°C → 130°C), Series Slab T(x) Profile &amp; Wien–Stefan Spectra
+            Class XI NCERT Ch 10 &middot; Heating Curve (−20°C → 130°C) &amp; Wien–Stefan Blackbody Spectra
           </p>
         </div>
 
-        {/* Main 2-Tab Switcher */}
-        <div className="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800 text-xs font-semibold shrink-0">
+        {/* Single Clean 2-Tab Pill Toggle */}
+        <div className="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800 text-xs font-semibold shrink-0 self-start lg:self-auto">
           <button
             type="button"
             onClick={() => setActiveTab('heating')}
@@ -984,20 +568,20 @@ export const Class11ThermalSim: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('transfer')}
+            onClick={() => setActiveTab('blackbody')}
             className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              activeTab === 'transfer'
+              activeTab === 'blackbody'
                 ? 'bg-amber-400 text-slate-950 font-bold shadow-sm'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            Conduction &amp; Blackbody
+            Blackbody Radiation (Wien &amp; Stefan)
           </button>
         </div>
       </div>
 
       {/* =====================================================================
-          TAB 1: PHASE-CHANGE HEATING CURVE
+          TAB 1: REALISTIC PHASE-CHANGE HEATING CURVE (−20°C → 130°C)
          ===================================================================== */}
       {activeTab === 'heating' && (
         <div className="p-4 sm:p-5 space-y-4">
@@ -1007,7 +591,7 @@ export const Class11ThermalSim: React.FC = () => {
               type="button"
               onClick={() => {
                 setIsHeating(false);
-                setHeatFrac(0.0);
+                setHeatFrac(0);
               }}
               className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/15 border border-sky-400/40 text-sky-200 hover:bg-sky-500/25 cursor-pointer"
             >
@@ -1019,9 +603,19 @@ export const Class11ThermalSim: React.FC = () => {
                 setIsHeating(false);
                 setHeatFrac((Q_ICE_WARM + Q_MELT * 0.5) / Q_PER_KG_TOTAL);
               }}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/25 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-500/15 border border-teal-400/40 text-teal-200 hover:bg-teal-500/25 cursor-pointer"
             >
-              Jump to Melting Plateau (0°C)
+              Melting Plateau (0°C)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsHeating(false);
+                setHeatFrac((Q_ICE_WARM + Q_MELT + Q_WATER_WARM * 0.6) / Q_PER_KG_TOTAL);
+              }}
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-500/15 border border-blue-400/40 text-blue-200 hover:bg-blue-500/25 cursor-pointer"
+            >
+              Warming Water (60°C)
             </button>
             <button
               type="button"
@@ -1029,19 +623,19 @@ export const Class11ThermalSim: React.FC = () => {
                 setIsHeating(false);
                 setHeatFrac((Q_ICE_WARM + Q_MELT + Q_WATER_WARM + Q_BOIL * 0.45) / Q_PER_KG_TOTAL);
               }}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 border border-rose-400/40 text-rose-200 hover:bg-rose-500/25 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-500/15 border border-orange-400/40 text-orange-200 hover:bg-orange-500/25 cursor-pointer"
             >
-              Jump to Boiling Plateau (100°C)
+              Boiling Plateau (100°C)
             </button>
             <button
               type="button"
               onClick={() => {
                 setIsHeating(false);
-                setHeatFrac((Q_ICE_WARM + Q_MELT + Q_WATER_WARM + Q_BOIL + 40) / Q_PER_KG_TOTAL);
+                setHeatFrac(1.0);
               }}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 border border-amber-400/40 text-amber-200 hover:bg-amber-500/25 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 border border-rose-400/40 text-rose-200 hover:bg-rose-500/25 cursor-pointer"
             >
-              Superheated Steam (120°C)
+              Superheated Steam (130°C)
             </button>
           </div>
 
@@ -1088,7 +682,7 @@ export const Class11ThermalSim: React.FC = () => {
                 type="range"
                 min={0}
                 max={100}
-                step={0.5}
+                step={0.25}
                 value={heatFrac * 100}
                 aria-label="Heat progress percentage"
                 onChange={(e) => {
@@ -1102,12 +696,12 @@ export const Class11ThermalSim: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  if (heatFrac >= 0.995) setHeatFrac(0);
+                  if (heatFrac >= 0.998) setHeatFrac(0);
                   setIsHeating((v) => !v);
                 }}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer"
               >
-                {isHeating ? 'Pause Heating' : 'Heat / Pause'}
+                {isHeating ? 'Pause Heating' : heatFrac >= 0.998 ? 'Replay Heating' : 'Start Heating'}
               </button>
               <button
                 type="button"
@@ -1122,9 +716,632 @@ export const Class11ThermalSim: React.FC = () => {
             </div>
           </div>
 
-          {/* Canvas */}
-          <div ref={heatingWrapRef} className="w-full rounded-xl overflow-hidden border border-slate-800 bg-[#070c18]">
-            <canvas ref={heatingCanvasRef} className="block w-full" />
+          {/* Two-Column Interactive Stage: Realistic Vessel + Calibrated Heating Curve */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+            {/* LEFT PANEL: BOROSILICATE CALORIMETER VESSEL & GRADUATED THERMOMETER */}
+            <div className="lg:col-span-5 rounded-xl border border-slate-800 bg-[#070c18] p-3 flex flex-col">
+              <div className="flex items-center justify-between mb-1.5 px-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Borosilicate Calorimeter
+                </span>
+                <span
+                  className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full border"
+                  style={{
+                    color: hState.accentColor,
+                    borderColor: `${hState.accentColor}66`,
+                    backgroundColor: `${hState.accentColor}18`,
+                  }}
+                >
+                  {hState.phase}
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 320 302"
+                className="w-full h-auto max-h-[302px] mx-auto block select-none"
+                role="img"
+                aria-label={`Calorimeter vessel currently showing ${hState.phase} at ${hState.tempC.toFixed(1)} degrees Celsius`}
+              >
+                <defs>
+                  <linearGradient id="t10-glass-shine" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#e2e8f0" stopOpacity="0.24" />
+                    <stop offset="12%" stopColor="#94a3b8" stopOpacity="0.06" />
+                    <stop offset="86%" stopColor="#94a3b8" stopOpacity="0.03" />
+                    <stop offset="100%" stopColor="#e2e8f0" stopOpacity="0.2" />
+                  </linearGradient>
+                  <linearGradient id="t10-water-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop
+                      offset="0%"
+                      stopColor={hState.tempC >= 80 ? '#38bdf8' : '#22d3ee'}
+                      stopOpacity="0.62"
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor={hState.tempC >= 80 ? '#0369a1' : '#0c4a6e'}
+                      stopOpacity="0.82"
+                    />
+                  </linearGradient>
+                  <linearGradient id="t10-ice-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#f0f9ff" stopOpacity="0.95" />
+                    <stop offset="55%" stopColor="#bae6fd" stopOpacity="0.82" />
+                    <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.68" />
+                  </linearGradient>
+                  <radialGradient id="t10-burner-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#fef08a" stopOpacity={burnerGlow} />
+                    <stop offset="45%" stopColor="#f97316" stopOpacity={burnerGlow * 0.85} />
+                    <stop offset="100%" stopColor="#dc2626" stopOpacity="0" />
+                  </radialGradient>
+                  <clipPath id="t10-vessel-clip">
+                    <rect x={vesselX + 2} y={vesselY + 2} width={vesselW - 4} height={vesselH - 2} rx="4" />
+                  </clipPath>
+                </defs>
+
+                {/* Radiant Burner Halo beneath vessel */}
+                <ellipse
+                  cx={vesselX + vesselW / 2}
+                  cy={vesselBottom + 24}
+                  rx={84}
+                  ry={22}
+                  fill="url(#t10-burner-glow)"
+                />
+
+                {/* Heating shimmer waves above coil during high power / boiling / steam */}
+                {(isHeating || hState.tempC >= 80) && (
+                  <g stroke="#fb923c" strokeWidth="1.4" fill="none" opacity={burnerGlow * 0.65}>
+                    {[0, 1, 2].map((i) => {
+                      const wx = vesselX + 34 + i * 34;
+                      const shift = Math.sin(animTime * 7 + i * 1.9) * 3;
+                      return (
+                        <path
+                          key={i}
+                          d={`M ${wx} ${vesselBottom + 14} Q ${wx + shift} ${vesselBottom + 8} ${wx - shift} ${vesselBottom + 2}`}
+                        />
+                      );
+                    })}
+                  </g>
+                )}
+
+                {/* Glass vessel subtle tint */}
+                <rect
+                  x={vesselX}
+                  y={vesselY}
+                  width={vesselW}
+                  height={vesselH}
+                  rx="6"
+                  fill="url(#t10-glass-shine)"
+                />
+
+                {/* Clipped vessel interior */}
+                <g clipPath="url(#t10-vessel-clip)">
+                  {/* Steam wisps / energetic vapor molecules (appear > 70°C, dense during boiling, ONLY content in superheated steam) */}
+                  {(hState.tempC > 70 || hState.phaseKey === 'boiling' || hState.phaseKey === 'steam') && (
+                    <g>
+                      {steamSeeds.map((s, idx) => {
+                        const isSteamOnly = hState.phaseKey === 'steam';
+                        const isBoiling = hState.phaseKey === 'boiling';
+                        const activeCount = isSteamOnly ? 20 : isBoiling ? 16 : 6;
+                        if (idx >= activeCount) return null;
+
+                        const tCycle = (s.yPhase + animTime * s.speed * speedFactor) % 1;
+                        const px =
+                          vesselX +
+                          s.xSeed * vesselW +
+                          Math.sin(animTime * (isSteamOnly ? 5.2 : 2.6) + idx) * s.drift;
+                        const topY = vesselY + 12;
+                        const startY = isSteamOnly ? vesselBottom - 8 : Math.min(vesselBottom - 10, liqTopY - 2);
+                        const py = startY - tCycle * Math.max(24, startY - topY);
+
+                        if (isSteamOnly) {
+                          // Energetic fast-moving superheated vapour molecules
+                          return (
+                            <g key={idx}>
+                              <circle
+                                cx={px}
+                                cy={py}
+                                r={3.2}
+                                fill="#fda4af"
+                                opacity={0.35 + 0.45 * (1 - Math.abs(tCycle - 0.5) * 2)}
+                              />
+                              <circle cx={px} cy={py} r={1.4} fill="#fff1f2" opacity={0.9} />
+                            </g>
+                          );
+                        }
+                        return (
+                          <circle
+                            key={idx}
+                            cx={px}
+                            cy={py}
+                            r={s.r * (0.7 + tCycle * 0.7)}
+                            fill="#e0f2fe"
+                            opacity={(isBoiling ? 0.24 : 0.13) * (1 - tCycle * 0.85)}
+                          />
+                        );
+                      })}
+                    </g>
+                  )}
+
+                  {/* Liquid Water Layer with Curved Meniscus */}
+                  {liqH > 1.5 && (
+                    <g>
+                      <path
+                        d={`M ${vesselX} ${liqTopY} Q ${vesselX + vesselW * 0.5} ${liqTopY + 5} ${vesselX + vesselW} ${liqTopY} L ${vesselX + vesselW} ${vesselBottom} L ${vesselX} ${vesselBottom} Z`}
+                        fill="url(#t10-water-grad)"
+                      />
+                      {/* Bright curved meniscus rim */}
+                      <path
+                        d={`M ${vesselX + 2} ${liqTopY} Q ${vesselX + vesselW * 0.5} ${liqTopY + 5.5} ${vesselX + vesselW - 2} ${liqTopY}`}
+                        fill="none"
+                        stroke="#bae6fd"
+                        strokeWidth="1.8"
+                        opacity="0.82"
+                      />
+                      {/* Gentle convection currents while warming liquid (0 < T < 95) */}
+                      {hState.phaseKey === 'water' && hState.tempC > 12 && liqH > 40 && (
+                        <g stroke="#bae6fd" strokeWidth="1.1" strokeDasharray="4 4" fill="none" opacity="0.35">
+                          <path
+                            d={`M ${vesselX + 34} ${vesselBottom - 10} C ${vesselX + 18} ${liqTopY + liqH * 0.4}, ${vesselX + 46} ${liqTopY + 18}, ${vesselX + 66} ${liqTopY + 14}`}
+                          />
+                          <path
+                            d={`M ${vesselX + vesselW - 34} ${vesselBottom - 10} C ${vesselX + vesselW - 18} ${liqTopY + liqH * 0.4}, ${vesselX + vesselW - 46} ${liqTopY + 18}, ${vesselX + vesselW - 66} ${liqTopY + 14}`}
+                          />
+                        </g>
+                      )}
+                    </g>
+                  )}
+
+                  {/* Nucleate Boiling Bubbles rising from heated bottom */}
+                  {(hState.phaseKey === 'boiling' || (hState.phaseKey === 'water' && hState.tempC >= 72)) &&
+                    liqH > 8 && (
+                      <g>
+                        {bubbleSeeds.map((b, idx) => {
+                          const maxB = hState.phaseKey === 'boiling' ? 20 : 6;
+                          if (idx >= maxB) return null;
+                          const u = (b.phase + animTime * b.speed * (hState.phaseKey === 'boiling' ? 1.55 : 0.7)) % 1;
+                          const bx = vesselX + b.xSeed * vesselW + Math.sin(animTime * 5 + idx) * 2.5;
+                          const by = vesselBottom - 4 - u * Math.max(8, liqH - 4);
+                          return (
+                            <circle
+                              key={idx}
+                              cx={bx}
+                              cy={by}
+                              r={b.r * (0.65 + u * 0.55)}
+                              fill="rgba(224,242,254,0.22)"
+                              stroke="#e0f2fe"
+                              strokeWidth="1.15"
+                              opacity={0.92 - u * 0.2}
+                            />
+                          );
+                        })}
+                      </g>
+                    )}
+
+                  {/* Translucent Frosted Ice Blocks (vibrate as T → 0, visibly shrink & float during melting) */}
+                  {hState.meltFraction < 0.995 && (
+                    <g>
+                      {[
+                        { ox: -30, rot: -8, base: 34, lift: 0 },
+                        { ox: 4, rot: 5, base: 38, lift: 3 },
+                        { ox: 34, rot: -5, base: 30, lift: 1 },
+                      ].map((cube, idx) => {
+                        const scale = Math.max(0.08, 1 - hState.meltFraction * 0.88);
+                        const s = cube.base * scale;
+                        const vibAmp =
+                          hState.phaseKey === 'ice'
+                            ? 0.4 + ((hState.tempC + 20) / 20) * 1.4
+                            : 0.9;
+                        const vib =
+                          !prefersReducedMotion && (isHeating || hState.phaseKey === 'melting')
+                            ? Math.sin(animTime * 22 + idx * 2.3) * vibAmp
+                            : 0;
+                        const cx = vesselX + vesselW / 2 + cube.ox + vib;
+                        const floatY =
+                          hState.phaseKey === 'ice'
+                            ? vesselBottom - s / 2 - 4 - cube.lift
+                            : liqTopY + s * 0.14 - cube.lift * 0.3;
+                        return (
+                          <g
+                            key={idx}
+                            transform={`translate(${cx.toFixed(1)}, ${floatY.toFixed(1)}) rotate(${cube.rot})`}
+                          >
+                            <rect
+                              x={-s / 2}
+                              y={-s / 2}
+                              width={s}
+                              height={s}
+                              rx={5 * scale}
+                              fill="url(#t10-ice-grad)"
+                              stroke="#7dd3fc"
+                              strokeWidth="1.4"
+                            />
+                            {/* Frosted specular highlight line */}
+                            <line
+                              x1={-s * 0.3}
+                              y1={-s * 0.25}
+                              x2={s * 0.22}
+                              y2={-s * 0.25}
+                              stroke="#ffffff"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              opacity="0.7"
+                            />
+                          </g>
+                        );
+                      })}
+                    </g>
+                  )}
+
+                  {/* Subtle glass left highlight reflection */}
+                  <rect x={vesselX + 9} y={vesselY + 12} width="5" height={vesselH - 28} rx="2.5" fill="#ffffff" opacity="0.16" />
+                </g>
+
+                {/* Vented Piston / Cap (containment cue for boiling & superheated steam) */}
+                <g opacity={hState.phaseKey === 'boiling' || hState.phaseKey === 'steam' ? 0.95 : 0.45}>
+                  <rect x={vesselX - 6} y={vesselY - 8} width={vesselW + 12} height="9" rx="3" fill="#334155" stroke="#94a3b8" strokeWidth="1.2" />
+                  <rect x={vesselX + vesselW / 2 - 14} y={vesselY - 14} width="28" height="6" rx="2" fill="#475569" stroke="#94a3b8" strokeWidth="1" />
+                </g>
+
+                {/* Outer Borosilicate Vessel Rim & Walls */}
+                <path
+                  d={`M ${vesselX - 4} ${vesselY} L ${vesselX} ${vesselY} L ${vesselX} ${vesselBottom} Q ${vesselX + vesselW / 2} ${vesselBottom + 3} ${vesselX + vesselW} ${vesselBottom} L ${vesselX + vesselW} ${vesselY} L ${vesselX + vesselW + 4} ${vesselY}`}
+                  fill="none"
+                  stroke="#94a3b8"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+
+                {/* Volumetric mL gradations on glass wall */}
+                {[0.25, 0.5, 0.75].map((f, i) => {
+                  const gyTick = vesselBottom - f * maxWaterH;
+                  return (
+                    <line
+                      key={i}
+                      x1={vesselX + 4}
+                      y1={gyTick}
+                      x2={vesselX + (i === 1 ? 15 : 10)}
+                      y2={gyTick}
+                      stroke="#cbd5e1"
+                      strokeWidth="1"
+                      opacity="0.4"
+                    />
+                  );
+                })}
+
+                {/* Glowing Induction / Burner Heating Coil */}
+                <g>
+                  <rect
+                    x={vesselX - 8}
+                    y={vesselBottom + 15}
+                    width={vesselW + 16}
+                    height="14"
+                    rx="7"
+                    fill="#1e293b"
+                    stroke="#475569"
+                    strokeWidth="1.2"
+                  />
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <rect
+                      key={i}
+                      x={vesselX + 6 + i * 26}
+                      y={vesselBottom + 18.5}
+                      width="18"
+                      height="7"
+                      rx="3.5"
+                      fill="#f97316"
+                      opacity={burnerGlow}
+                    />
+                  ))}
+                  <text
+                    x={vesselX + vesselW / 2}
+                    y={vesselBottom + 44}
+                    textAnchor="middle"
+                    fontSize="9.5"
+                    fontWeight="700"
+                    fontFamily="Inter, sans-serif"
+                    fill={isHeating ? '#fdba74' : '#94a3b8'}
+                  >
+                    {isHeating ? `Heating Active (${powerW} W)` : `Burner Ready (${powerW} W)`}
+                  </text>
+                </g>
+
+                {/* Graduated Mercury/Alcohol Thermometer on Right */}
+                {(() => {
+                  const thX = 252;
+                  const thTop = 50;
+                  const thH = 166;
+                  const thBottom = thTop + thH;
+                  const tFrac = Math.max(0.02, Math.min(1, (hState.tempC + 20) / 150));
+                  const fillH = tFrac * (thH - 8);
+                  const colColor =
+                    hState.tempC >= 100 ? '#ef4444' : hState.tempC > 0 ? '#f97316' : '#38bdf8';
+
+                  return (
+                    <g>
+                      {/* Readout above thermometer */}
+                      <text
+                        x={thX}
+                        y={28}
+                        textAnchor="middle"
+                        fontSize="11.5"
+                        fontWeight="800"
+                        fontFamily="JetBrains Mono, monospace"
+                        fill="#f8fafc"
+                      >
+                        {hState.tempC.toFixed(1)}°C
+                      </text>
+                      <text
+                        x={thX}
+                        y={41}
+                        textAnchor="middle"
+                        fontSize="9"
+                        fontWeight="600"
+                        fontFamily="JetBrains Mono, monospace"
+                        fill="#94a3b8"
+                      >
+                        {formatKelvin(hState.tempC)} K
+                      </text>
+
+                      {/* Glass tube */}
+                      <rect
+                        x={thX - 6}
+                        y={thTop}
+                        width="12"
+                        height={thH + 6}
+                        rx="6"
+                        fill="#0f172a"
+                        stroke="#64748b"
+                        strokeWidth="1.5"
+                      />
+                      {/* Mercury column */}
+                      <rect
+                        x={thX - 3.2}
+                        y={thBottom - fillH}
+                        width="6.4"
+                        height={fillH + 8}
+                        rx="3.2"
+                        fill={colColor}
+                      />
+                      {/* Thermometer bulb */}
+                      <circle cx={thX} cy={thBottom + 10} r="10" fill={colColor} stroke="#94a3b8" strokeWidth="1.3" />
+                      <circle cx={thX - 3} cy={thBottom + 7} r="2.6" fill="#ffffff" opacity="0.55" />
+
+                      {/* Crisp Graduated Tick Marks */}
+                      {[-20, 0, 50, 100, 130].map((tv) => {
+                        const ty = thBottom - ((tv + 20) / 150) * (thH - 8);
+                        return (
+                          <g key={tv}>
+                            <line
+                              x1={thX + 7}
+                              y1={ty}
+                              x2={thX + 14}
+                              y2={ty}
+                              stroke={tv === 100 ? '#fb7185' : tv === 0 ? '#38bdf8' : '#94a3b8'}
+                              strokeWidth="1.3"
+                            />
+                            <text
+                              x={thX + 18}
+                              y={ty + 3}
+                              fontSize="8.8"
+                              fontWeight="700"
+                              fontFamily="JetBrains Mono, monospace"
+                              fill={tv === 100 ? '#fda4af' : tv === 0 ? '#7dd3fc' : '#94a3b8'}
+                            >
+                              {tv}°
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </g>
+                  );
+                })()}
+              </svg>
+            </div>
+
+            {/* RIGHT PANEL: CALIBRATED HEATING CURVE (HEADER STRIP SEPARATE FROM SVG → ZERO OVERLAP) */}
+            <div className="lg:col-span-7 rounded-xl border border-slate-800 bg-[#070c18] p-3 flex flex-col">
+              {/* Dedicated Header Strip Above SVG — NEVER overlaps 130°C dot */}
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2 px-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Calibrated Heating Curve (T vs. Heat Q)
+                </span>
+                <span
+                  className="text-[10.5px] font-bold font-mono px-2.5 py-1 rounded-lg border self-start sm:self-auto"
+                  style={{
+                    color: hState.accentColor,
+                    borderColor: `${hState.accentColor}66`,
+                    backgroundColor: `${hState.accentColor}16`,
+                  }}
+                >
+                  {renderRegimePillContent(hState)}
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 560 286"
+                className="w-full h-auto mx-auto block select-none"
+                role="img"
+                aria-label="5-stage heating curve of water from minus 20 to 130 degrees Celsius with melting and boiling plateaus"
+              >
+                <defs>
+                  <linearGradient id="t10-curve-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor={hState.accentColor} stopOpacity="0.28" />
+                    <stop offset="100%" stopColor={hState.accentColor} stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+
+                {/* Subtle Horizontal Guide Lines at 0°C and 100°C */}
+                {[0, 100].map((refT) => (
+                  <line
+                    key={refT}
+                    x1={chartGeom.gx}
+                    y1={chartGeom.tToY(refT)}
+                    x2={chartGeom.gx + chartGeom.gw}
+                    y2={chartGeom.tToY(refT)}
+                    stroke={refT === 100 ? '#fb7185' : '#38bdf8'}
+                    strokeOpacity="0.28"
+                    strokeDasharray="4 4"
+                    strokeWidth="1"
+                  />
+                ))}
+
+                {/* Axes */}
+                <line
+                  x1={chartGeom.gx}
+                  y1={chartGeom.gy}
+                  x2={chartGeom.gx}
+                  y2={chartGeom.gy + chartGeom.gh}
+                  stroke="#64748b"
+                  strokeWidth="1.6"
+                />
+                <line
+                  x1={chartGeom.gx}
+                  y1={chartGeom.gy + chartGeom.gh}
+                  x2={chartGeom.gx + chartGeom.gw}
+                  y2={chartGeom.gy + chartGeom.gh}
+                  stroke="#64748b"
+                  strokeWidth="1.6"
+                />
+
+                {/* Faint 5-Segment Full Theoretical Reference Curve */}
+                <path
+                  d={chartGeom.fullPathD}
+                  fill="none"
+                  stroke="#94a3b8"
+                  strokeOpacity="0.25"
+                  strokeWidth="2.2"
+                  strokeDasharray="5 4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+
+                {/* Subtle shaded glow under traced active curve */}
+                {activeAreaPath && <path d={activeAreaPath} fill="url(#t10-curve-fill)" />}
+
+                {/* Active Color-Coded Trace by Physical Phase */}
+                {activeSegments.map((seg, idx) => (
+                  <line
+                    key={idx}
+                    x1={seg.x1}
+                    y1={seg.y1}
+                    x2={seg.x2}
+                    y2={seg.y2}
+                    stroke={seg.color}
+                    strokeWidth="3.4"
+                    strokeLinecap="round"
+                  />
+                ))}
+
+                {/* Phase-transition Vertex Dots */}
+                {chartGeom.nodes.map((n, i) => {
+                  if (i === 0 || i === chartGeom.nodes.length - 1) return null;
+                  const reached = heatFrac >= n.f;
+                  return (
+                    <circle
+                      key={i}
+                      cx={chartGeom.fToX(n.f)}
+                      cy={chartGeom.tToY(n.t)}
+                      r={reached ? 3.8 : 2.6}
+                      fill={reached ? PHASE_COLORS[n.phase] : '#475569'}
+                      opacity={reached ? 1 : 0.45}
+                    />
+                  );
+                })}
+
+                {/* Clean Non-Overlapping Plateau Labels with Proper SVG Subscripts */}
+                <text
+                  x={(chartGeom.fToX(F_MELT_START) + chartGeom.fToX(F_MELT_END)) / 2 + 12}
+                  y={chartGeom.tToY(0) + 18}
+                  textAnchor="middle"
+                  fontSize="9.5"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill="#2dd4bf"
+                >
+                  Melting: Q = mL
+                  <tspan baselineShift="sub" fontSize="7.5">f</tspan>
+                </text>
+                <text
+                  x={(chartGeom.fToX(F_BOIL_START) + chartGeom.fToX(F_BOIL_END)) / 2}
+                  y={chartGeom.tToY(100) - 10}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill="#fb923c"
+                >
+                  Boiling: Q = mL
+                  <tspan baselineShift="sub" fontSize="8">v</tspan>
+                  {' (~6.8× wider than melting)'}
+                </text>
+
+                {/* Live Glowing Cursor Dot */}
+                <circle
+                  cx={chartGeom.fToX(heatFrac)}
+                  cy={chartGeom.tToY(hState.tempC)}
+                  r="9"
+                  fill={hState.accentColor}
+                  opacity="0.22"
+                />
+                <circle
+                  cx={chartGeom.fToX(heatFrac)}
+                  cy={chartGeom.tToY(hState.tempC)}
+                  r="5"
+                  fill={hState.accentColor}
+                  stroke="#ffffff"
+                  strokeWidth="1.6"
+                />
+
+                {/* Y-axis ticks & label */}
+                {[-20, 0, 50, 100, 130].map((tv) => (
+                  <text
+                    key={tv}
+                    x={chartGeom.gx - 8}
+                    y={chartGeom.tToY(tv) + 3.5}
+                    textAnchor="end"
+                    fontSize="9.5"
+                    fontWeight="600"
+                    fontFamily="JetBrains Mono, monospace"
+                    fill={tv === 100 ? '#fda4af' : tv === 0 ? '#7dd3fc' : '#94a3b8'}
+                  >
+                    {tv}°
+                  </text>
+                ))}
+                <text
+                  x={14}
+                  y={chartGeom.gy + chartGeom.gh / 2}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill="#cbd5e1"
+                  transform={`rotate(-90 14 ${chartGeom.gy + chartGeom.gh / 2})`}
+                >
+                  Temperature T (°C)
+                </text>
+
+                {/* X-axis ticks & label */}
+                <text x={chartGeom.gx} y={chartGeom.gy + chartGeom.gh + 17} textAnchor="middle" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fill="#94a3b8">
+                  0
+                </text>
+                <text x={chartGeom.fToX(0.5)} y={chartGeom.gy + chartGeom.gh + 17} textAnchor="middle" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fill="#94a3b8">
+                  {(totalQMaxKJ * 0.5).toFixed(0)} kJ
+                </text>
+                <text x={chartGeom.fToX(1)} y={chartGeom.gy + chartGeom.gh + 17} textAnchor="end" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fill="#94a3b8">
+                  {totalQMaxKJ.toFixed(0)} kJ
+                </text>
+                <text
+                  x={chartGeom.gx + chartGeom.gw / 2}
+                  y={274}
+                  textAnchor="middle"
+                  fontSize="10.2"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill="#cbd5e1"
+                >
+                  Total Heat Supplied Q (kJ)
+                </text>
+              </svg>
+            </div>
           </div>
 
           {/* 5 Telemetry Cards */}
@@ -1134,7 +1351,7 @@ export const Class11ThermalSim: React.FC = () => {
                 <span className="uppercase">Temperature</span> T
               </div>
               <div className="mt-1 text-xs sm:text-sm font-bold font-mono text-white">
-                {hState.tempC.toFixed(1)}°C ({tempKelvin.toFixed(1)} K)
+                {hState.tempC.toFixed(1)}°C ({formatKelvin(hState.tempC)} K)
               </div>
             </div>
             <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
@@ -1149,7 +1366,10 @@ export const Class11ThermalSim: React.FC = () => {
               <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
                 <span className="uppercase">Active Phase</span>
               </div>
-              <div className={`mt-1 text-xs sm:text-sm font-bold font-mono ${hState.isLatent ? 'text-amber-300' : 'text-emerald-300'}`}>
+              <div
+                className="mt-1 text-xs sm:text-sm font-bold font-mono"
+                style={{ color: hState.accentColor }}
+              >
                 {hState.phase}
               </div>
             </div>
@@ -1178,287 +1398,447 @@ export const Class11ThermalSim: React.FC = () => {
       )}
 
       {/* =====================================================================
-          TAB 2: COMPOSITE SLAB CONDUCTION & BLACKBODY SPECTRUM
+          TAB 2: LIVE BLACKBODY RADIATION (BRIGHTNESS + TALLER PEAK + WIEN SHIFT)
          ===================================================================== */}
-      {activeTab === 'transfer' && (
+      {activeTab === 'blackbody' && (
         <div className="p-4 sm:p-5 space-y-4">
-          {/* Sub-Mode Toggle */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800 text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() => setT2Sub('conduction')}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  t2Sub === 'conduction'
-                    ? 'bg-cyan-500 text-slate-950 font-bold'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Composite Slab Conduction
-              </button>
-              <button
-                type="button"
-                onClick={() => setT2Sub('blackbody')}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  t2Sub === 'blackbody'
-                    ? 'bg-rose-400 text-slate-950 font-bold'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Blackbody Spectrum (Wien &amp; Stefan)
-              </button>
+          {/* Presets + Temperature Slider */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 bg-slate-900/75 border border-slate-800 rounded-xl p-3 items-center">
+            <div className="lg:col-span-7 flex flex-wrap gap-1.5">
+              {[
+                { label: 'Dim Ember (1800 K)', val: 1800 },
+                { label: 'Tungsten (2800 K)', val: 2800 },
+                { label: 'Red Giant (3500 K)', val: 3500 },
+                { label: 'The Sun (5800 K)', val: 5800 },
+                { label: 'Blue Star Sirius (9500 K)', val: 9500 },
+              ].map((preset) => (
+                <button
+                  key={preset.val}
+                  type="button"
+                  onClick={() => setBbTempK(preset.val)}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+                    bbTempK === preset.val
+                      ? 'bg-amber-400/20 border-amber-400 text-amber-200'
+                      : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+            <div className="lg:col-span-5 space-y-1">
+              <div className="flex justify-between text-xs">
+                <span className="text-slate-300 font-semibold">Blackbody Temp T</span>
+                <span className="font-mono font-bold" style={{ color: bbAppearance.coreHex }}>
+                  {bbTempK} K ({(bbTempK - 273.15).toFixed(0)}°C)
+                </span>
+              </div>
+              <input
+                type="range"
+                min={1500}
+                max={9500}
+                step={100}
+                value={bbTempK}
+                aria-label="Blackbody temperature in Kelvin"
+                onChange={(e) => setBbTempK(Number(e.target.value))}
+                className="w-full accent-amber-400 cursor-pointer"
+              />
             </div>
           </div>
 
-          {t2Sub === 'conduction' ? (
-            <div className="space-y-3 bg-slate-900/75 border border-slate-800 rounded-xl p-3">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                {/* Slab 1 Controls */}
-                <div className="space-y-2 border border-slate-800 rounded-lg p-2.5 bg-slate-950/50">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-bold text-rose-300">Slab 1:</span>
-                    {(Object.keys(SLAB_MATERIALS) as SlabMatKey[]).map((mk) => (
-                      <button
-                        key={mk}
-                        type="button"
-                        onClick={() => setMat1Key(mk)}
-                        className={`px-2 py-1 rounded text-[11px] font-semibold border cursor-pointer ${
-                          mat1Key === mk
-                            ? 'bg-rose-500/20 border-rose-400 text-rose-200'
-                            : 'bg-slate-900 border-slate-700 text-slate-300'
-                        }`}
-                      >
-                        {SLAB_MATERIALS[mk].name}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Length L₁</span>
-                        <span className="font-mono text-cyan-300 font-bold">{l1Cm} cm</span>
-                      </div>
-                      <input
-                        type="range"
-                        min={5}
-                        max={25}
-                        step={1}
-                        value={l1Cm}
-                        aria-label="Slab 1 thickness L1 in cm"
-                        onChange={(e) => setL1Cm(Number(e.target.value))}
-                        className="w-full accent-cyan-400 cursor-pointer"
-                      />
-                    </div>
-                    <div>
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Hot Wall T₁</span>
-                        <span className="font-mono text-rose-300 font-bold">{t1HotC}°C</span>
-                      </div>
-                      <input
-                        type="range"
-                        min={100}
-                        max={400}
-                        step={10}
-                        value={t1HotC}
-                        aria-label="Hot wall temperature T1 in Celsius"
-                        onChange={(e) => setT1HotC(Number(e.target.value))}
-                        className="w-full accent-rose-400 cursor-pointer"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Slab 2 Controls */}
-                <div className="space-y-2 border border-slate-800 rounded-lg p-2.5 bg-slate-950/50">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-bold text-sky-300">Slab 2:</span>
-                    {(Object.keys(SLAB_MATERIALS) as SlabMatKey[]).map((mk) => (
-                      <button
-                        key={mk}
-                        type="button"
-                        onClick={() => setMat2Key(mk)}
-                        className={`px-2 py-1 rounded text-[11px] font-semibold border cursor-pointer ${
-                          mat2Key === mk
-                            ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-                            : 'bg-slate-900 border-slate-700 text-slate-300'
-                        }`}
-                      >
-                        {SLAB_MATERIALS[mk].name}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Length L₂</span>
-                        <span className="font-mono text-cyan-300 font-bold">{l2Cm} cm</span>
-                      </div>
-                      <input
-                        type="range"
-                        min={5}
-                        max={25}
-                        step={1}
-                        value={l2Cm}
-                        aria-label="Slab 2 thickness L2 in cm"
-                        onChange={(e) => setL2Cm(Number(e.target.value))}
-                        className="w-full accent-cyan-400 cursor-pointer"
-                      />
-                    </div>
-                    <div>
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Cold Wall T₂</span>
-                        <span className="font-mono text-sky-300 font-bold">{t2ColdC}°C</span>
-                      </div>
-                      <input
-                        type="range"
-                        min={0}
-                        max={80}
-                        step={5}
-                        value={t2ColdC}
-                        aria-label="Cold wall temperature T2 in Celsius"
-                        onChange={(e) => setT2ColdC(Number(e.target.value))}
-                        className="w-full accent-sky-400 cursor-pointer"
-                      />
-                    </div>
-                  </div>
-                </div>
+          {/* Live Two-Panel Blackbody Showcase */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+            {/* LEFT: LIVE BRIGHTNESS-SCALED BLACKBODY PHOTOSPHERE */}
+            <div className="lg:col-span-5 rounded-xl border border-slate-800 bg-[#070c18] p-3 flex flex-col">
+              <div className="flex items-center justify-between mb-1 px-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Live Blackbody Radiator
+                </span>
+                <span className="text-[10px] font-mono font-bold text-slate-300">
+                  Flux ∝ T⁴
+                </span>
               </div>
+
+              <svg
+                viewBox="0 0 300 286"
+                className="w-full h-auto max-h-[286px] mx-auto block select-none"
+                role="img"
+                aria-label={`Blackbody radiator glowing ${bbAppearance.label} at ${bbTempK} Kelvin`}
+              >
+                <defs>
+                  <radialGradient id="t10-bb-outer-bloom" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor={bbAppearance.hex} stopOpacity={0.25 + 0.65 * brightnessNorm} />
+                    <stop offset="45%" stopColor={bbAppearance.hex} stopOpacity={0.08 + 0.34 * brightnessNorm} />
+                    <stop offset="100%" stopColor="#070c18" stopOpacity="0" />
+                  </radialGradient>
+                  <radialGradient id="t10-bb-inner-corona" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor={bbAppearance.coreHex} stopOpacity={0.38 + 0.58 * brightnessNorm} />
+                    <stop offset="55%" stopColor={bbAppearance.hex} stopOpacity={0.2 + 0.45 * brightnessNorm} />
+                    <stop offset="100%" stopColor={bbAppearance.hex} stopOpacity="0" />
+                  </radialGradient>
+                  <radialGradient id="t10-bb-core" cx="38%" cy="35%" r="68%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity={0.28 + 0.72 * brightnessNorm} />
+                    <stop offset="48%" stopColor={bbAppearance.coreHex} stopOpacity={0.78 + 0.22 * brightnessNorm} />
+                    <stop offset="100%" stopColor={bbAppearance.hex} stopOpacity="1" />
+                  </radialGradient>
+                </defs>
+
+                {/* Deep space backdrop pulse */}
+                <circle
+                  cx={150}
+                  cy={126}
+                  r={72 + 54 * brightnessNorm + (prefersReducedMotion ? 0 : Math.sin(animTime * 2.4) * 3)}
+                  fill="url(#t10-bb-outer-bloom)"
+                />
+
+                {/* Diffraction sparkle rays at high luminance (T >= 5200 K) */}
+                {bbTempK >= 5200 && (
+                  <g
+                    stroke={bbAppearance.coreHex}
+                    strokeWidth={1.2 + brightnessNorm * 1.4}
+                    strokeLinecap="round"
+                    opacity={Math.min(0.6, ((bbTempK - 5200) / 4300) * 0.55)}
+                  >
+                    <line x1={150} y1={126 - (68 + 26 * brightnessNorm)} x2={150} y2={126 + (68 + 26 * brightnessNorm)} />
+                    <line x1={150 - (68 + 26 * brightnessNorm)} y1={126} x2={150 + (68 + 26 * brightnessNorm)} y2={126} />
+                  </g>
+                )}
+
+                {/* Mid Corona */}
+                <circle
+                  cx={150}
+                  cy={126}
+                  r={56 + 28 * brightnessNorm}
+                  fill="url(#t10-bb-inner-corona)"
+                />
+
+                {/* Glowing Photosphere Core */}
+                <circle
+                  cx={150}
+                  cy={126}
+                  r={46 + 10 * brightnessNorm}
+                  fill="url(#t10-bb-core)"
+                />
+
+                {/* Relative brightness bar underneath star */}
+                <rect x={44} y={222} width={212} height="6" rx="3" fill="#1e293b" />
+                <rect
+                  x={44}
+                  y={222}
+                  width={Math.max(12, 212 * brightnessNorm)}
+                  height="6"
+                  rx="3"
+                  fill={bbAppearance.hex}
+                />
+
+                <text
+                  x={150}
+                  y={246}
+                  textAnchor="middle"
+                  fontSize="13"
+                  fontWeight="800"
+                  fontFamily="JetBrains Mono, monospace"
+                  fill="#f8fafc"
+                >
+                  T = {bbTempK} K
+                </text>
+                <text
+                  x={150}
+                  y={263}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill={bbAppearance.coreHex}
+                >
+                  {bbAppearance.label}
+                </text>
+                <text
+                  x={150}
+                  y={278}
+                  textAnchor="middle"
+                  fontSize="9"
+                  fontWeight="600"
+                  fontFamily="JetBrains Mono, monospace"
+                  fill="#94a3b8"
+                >
+                  E / E
+                  <tspan baselineShift="sub" fontSize="7">Sun</tspan>
+                  {` = ${stefanRatioSun < 0.1 ? stefanRatioSun.toFixed(3) : stefanRatioSun.toFixed(2)}×`}
+                </text>
+              </svg>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 bg-slate-900/75 border border-slate-800 rounded-xl p-3 items-center">
-              <div className="lg:col-span-7 flex flex-wrap gap-1.5">
-                {[
-                  { label: 'Tungsten Bulb (2800 K)', val: 2800 },
-                  { label: 'Red Giant (3500 K)', val: 3500 },
-                  { label: 'The Sun (5800 K)', val: 5800 },
-                  { label: 'Blue Star Sirius (9500 K)', val: 9500 },
-                ].map((preset) => (
+
+            {/* RIGHT: LIVE PLANCK SPECTRUM WITH RISING PEAK & LEFTWARD WIEN SHIFT */}
+            <div className="lg:col-span-7 rounded-xl border border-slate-800 bg-[#070c18] p-3 flex flex-col">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 px-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Planck Spectrum &amp; Wien Peak Shift (λ<sub>m</sub> = b / T)
+                </span>
+                <div className="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-[10px] font-semibold">
                   <button
-                    key={preset.val}
                     type="button"
-                    onClick={() => setBbTempK(preset.val)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
-                      bbTempK === preset.val
-                        ? 'bg-rose-500/20 border-rose-400 text-rose-200'
-                        : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'
+                    onClick={() => setSpectrumScale('perceptual')}
+                    className={`px-2 py-0.5 rounded cursor-pointer ${
+                      spectrumScale === 'perceptual'
+                        ? 'bg-cyan-500 text-slate-950 font-bold'
+                        : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    {preset.label}
+                    Relative Scale
                   </button>
-                ))}
-              </div>
-              <div className="lg:col-span-5 space-y-1">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-300 font-semibold">Blackbody Temp T</span>
-                  <span className="font-mono text-amber-300 font-bold">{bbTempK} K</span>
+                  <button
+                    type="button"
+                    onClick={() => setSpectrumScale('linear')}
+                    className={`px-2 py-0.5 rounded cursor-pointer ${
+                      spectrumScale === 'linear'
+                        ? 'bg-amber-400 text-slate-950 font-bold'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Linear (T⁵ Peak)
+                  </button>
                 </div>
-                <input
-                  type="range"
-                  min={2000}
-                  max={10000}
-                  step={100}
-                  value={bbTempK}
-                  aria-label="Blackbody temperature in Kelvin"
-                  onChange={(e) => setBbTempK(Number(e.target.value))}
-                  className="w-full accent-amber-400 cursor-pointer"
-                />
               </div>
-            </div>
-          )}
 
-          {/* Tab 2 Shared Canvas */}
-          <div ref={transferWrapRef} className="w-full rounded-xl overflow-hidden border border-slate-800 bg-[#070c18]">
-            <canvas ref={transferCanvasRef} className="block w-full" />
+              <svg
+                viewBox="0 0 560 302"
+                className="w-full h-auto mx-auto block select-none"
+                role="img"
+                aria-label="Planck blackbody spectral radiance curve showing taller peaks and leftward Wien wavelength shift as temperature increases"
+              >
+                <defs>
+                  <linearGradient id="t10-vis-band" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.28" />
+                    <stop offset="28%" stopColor="#3b82f6" stopOpacity="0.28" />
+                    <stop offset="55%" stopColor="#10b981" stopOpacity="0.28" />
+                    <stop offset="78%" stopColor="#eab308" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#ef4444" stopOpacity="0.28" />
+                  </linearGradient>
+                  <linearGradient id="t10-live-bb-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor={bbAppearance.hex} stopOpacity={0.22 + 0.34 * brightnessNorm} />
+                    <stop offset="100%" stopColor={bbAppearance.hex} stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+
+                {/* Visible VIBGYOR vertical band (380–750 nm) */}
+                <rect
+                  x={specGeom.nmToX(380)}
+                  y={specGeom.gy}
+                  width={specGeom.nmToX(750) - specGeom.nmToX(380)}
+                  height={specGeom.gh}
+                  fill="url(#t10-vis-band)"
+                />
+                <text
+                  x={(specGeom.nmToX(380) + specGeom.nmToX(750)) / 2}
+                  y={specGeom.gy + 14}
+                  textAnchor="middle"
+                  fontSize="8.8"
+                  fontWeight="800"
+                  fontFamily="Inter, sans-serif"
+                  fill="#e2e8f0"
+                >
+                  VIS
+                </text>
+                <text
+                  x={specGeom.nmToX(265)}
+                  y={specGeom.gy + 14}
+                  textAnchor="middle"
+                  fontSize="8.5"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill="#a78bfa"
+                >
+                  UV
+                </text>
+                <text
+                  x={specGeom.nmToX(1450)}
+                  y={specGeom.gy + 14}
+                  textAnchor="middle"
+                  fontSize="8.5"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill="#fb7185"
+                >
+                  INFRARED (IR)
+                </text>
+
+                {/* Axes */}
+                <line
+                  x1={specGeom.gx}
+                  y1={specGeom.gy}
+                  x2={specGeom.gx}
+                  y2={specGeom.gy + specGeom.gh}
+                  stroke="#64748b"
+                  strokeWidth="1.6"
+                />
+                <line
+                  x1={specGeom.gx}
+                  y1={specGeom.gy + specGeom.gh}
+                  x2={specGeom.gx + specGeom.gw}
+                  y2={specGeom.gy + specGeom.gh}
+                  stroke="#64748b"
+                  strokeWidth="1.6"
+                />
+
+                {/* Faint strictly nested reference curves (3500 K, 5800 K, 9500 K) */}
+                {refCurves.map((rc) => (
+                  <g key={rc.T}>
+                    <path
+                      d={rc.d}
+                      fill="none"
+                      stroke={rc.color}
+                      strokeOpacity="0.28"
+                      strokeWidth="1.5"
+                      strokeDasharray="4 4"
+                    />
+                    <text
+                      x={Math.min(specGeom.gx + specGeom.gw - 38, rc.px + 6)}
+                      y={Math.max(specGeom.gy + 26, rc.py - 6)}
+                      fontSize="8.2"
+                      fontWeight="700"
+                      fontFamily="JetBrains Mono, monospace"
+                      fill={rc.color}
+                      opacity="0.7"
+                    >
+                      {rc.T} K
+                    </text>
+                  </g>
+                ))}
+
+                {/* Wien's Displacement Locus (λ_m T = b) */}
+                <path
+                  d={wienLocusD}
+                  fill="none"
+                  stroke="#fde047"
+                  strokeOpacity="0.45"
+                  strokeWidth="1.3"
+                  strokeDasharray="3 3"
+                />
+
+                {/* Live Glowing Area + Curve */}
+                <path d={liveAreaD} fill="url(#t10-live-bb-fill)" />
+                <path
+                  d={liveCurveD}
+                  fill="none"
+                  stroke={bbAppearance.coreHex}
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+
+                {/* Vertical Wien Peak Indicator */}
+                <line
+                  x1={livePeakX}
+                  y1={livePeakY}
+                  x2={livePeakX}
+                  y2={specGeom.gy + specGeom.gh}
+                  stroke="#fde047"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 3"
+                />
+                <circle cx={livePeakX} cy={livePeakY} r="9" fill="#fde047" opacity="0.22" />
+                <circle cx={livePeakX} cy={livePeakY} r="4.8" fill="#fde047" stroke="#0f172a" strokeWidth="1.4" />
+
+                {/* Clean Non-Overlapping Peak Badge */}
+                <text
+                  x={livePeakX > specGeom.gx + specGeom.gw * 0.62 ? livePeakX - 10 : livePeakX + 10}
+                  y={Math.max(specGeom.gy + 28, Math.min(specGeom.gy + specGeom.gh - 18, livePeakY + 4))}
+                  textAnchor={livePeakX > specGeom.gx + specGeom.gw * 0.62 ? 'end' : 'start'}
+                  fontSize="10"
+                  fontWeight="800"
+                  fontFamily="JetBrains Mono, monospace"
+                  fill="#fde68a"
+                >
+                  λ
+                  <tspan baselineShift="sub" fontSize="8">m</tspan>
+                  {` = ${lambdaPeakNm.toFixed(0)} nm`}
+                </text>
+
+                {/* X-axis ticks */}
+                {[400, 800, 1200, 1600, 2000].map((nmTick) => (
+                  <text
+                    key={nmTick}
+                    x={specGeom.nmToX(nmTick)}
+                    y={specGeom.gy + specGeom.gh + 17}
+                    textAnchor="middle"
+                    fontSize="9.2"
+                    fontFamily="JetBrains Mono, monospace"
+                    fill="#94a3b8"
+                  >
+                    {nmTick}
+                  </text>
+                ))}
+                <text
+                  x={specGeom.gx + specGeom.gw / 2}
+                  y={289}
+                  textAnchor="middle"
+                  fontSize="10.2"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill="#cbd5e1"
+                >
+                  Wavelength λ (nm)
+                </text>
+                <text
+                  x={15}
+                  y={specGeom.gy + specGeom.gh / 2}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  fill="#cbd5e1"
+                  transform={`rotate(-90 15 ${specGeom.gy + specGeom.gh / 2})`}
+                >
+                  Spectral Intensity E
+                  <tspan baselineShift="sub" fontSize="7.5">λ</tspan>
+                </text>
+              </svg>
+            </div>
           </div>
 
-          {/* 5 Telemetry Cards */}
-          {t2Sub === 'conduction' ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Junction Temp</span> T_J
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-bold font-mono text-amber-300">
-                  {tJunctionC.toFixed(1)}°C
-                </div>
+          {/* 5 Telemetry Cards (Proper HTML <sub>, zero raw underscores) */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
+              <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
+                <span className="uppercase">Peak Wavelength</span> λ<sub>m</sub>
               </div>
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Thermal Res</span> R_th1
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-bold font-mono text-rose-300">
-                  {rTh1.toFixed(2)} K/W
-                </div>
-              </div>
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Thermal Res</span> R_th2
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-bold font-mono text-sky-300">
-                  {rTh2.toFixed(2)} K/W
-                </div>
-              </div>
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Equivalent</span> K_eq
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-bold font-mono text-emerald-300">
-                  {kEqSeries.toFixed(2)} W/m·K
-                </div>
-              </div>
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 col-span-2 sm:col-span-1">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Heat Current</span> H
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-bold font-mono text-cyan-300">
-                  {heatCurrentW.toFixed(1)} W
-                </div>
+              <div className="mt-1 text-sm sm:text-base font-bold font-mono text-amber-300">
+                {lambdaPeakNm.toFixed(0)} nm
               </div>
             </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Peak Wavelength</span> λ_m
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-bold font-mono text-amber-300">
-                  {lambdaPeakNm.toFixed(0)} nm
-                </div>
+            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
+              <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
+                <span className="uppercase">Stefan</span> (T / T<sub>Sun</sub>)⁴
               </div>
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Stefan</span> (T/T_Sun)⁴
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-bold font-mono text-cyan-300">
-                  {stefanRatioSun.toFixed(2)}× Sun
-                </div>
-              </div>
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Emitted Flux</span> σT⁴
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-bold font-mono text-emerald-300">
-                  {stefanFluxMWm2.toFixed(2)} MW/m²
-                </div>
-              </div>
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Spectral Band</span>
-                </div>
-                <div className="mt-1 text-xs sm:text-sm font-bold font-mono text-white">
-                  {lambdaPeakNm < 380 ? 'Ultraviolet' : lambdaPeakNm <= 750 ? 'Visible' : 'Infrared'}
-                </div>
-              </div>
-              <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 col-span-2 sm:col-span-1">
-                <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
-                  <span className="uppercase">Appearance</span>
-                </div>
-                <div className="mt-1 text-xs font-bold font-mono text-sky-200">
-                  {bbAppearance.label}
-                </div>
+              <div className="mt-1 text-sm sm:text-base font-bold font-mono text-cyan-300">
+                {stefanRatioSun < 0.1 ? stefanRatioSun.toFixed(3) : stefanRatioSun.toFixed(2)}× Sun
               </div>
             </div>
-          )}
+            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
+              <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
+                <span className="uppercase">Emitted Flux</span> σT⁴
+              </div>
+              <div className="mt-1 text-sm sm:text-base font-bold font-mono text-emerald-300">
+                {stefanFluxMWm2.toFixed(2)} MW/m²
+              </div>
+            </div>
+            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
+              <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
+                <span className="uppercase">Spectral Band</span>
+              </div>
+              <div className="mt-1 text-xs sm:text-sm font-bold font-mono text-white">
+                {lambdaPeakNm < 380 ? 'Ultraviolet' : lambdaPeakNm <= 750 ? 'Visible' : 'Infrared'}
+              </div>
+            </div>
+            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 col-span-2 sm:col-span-1">
+              <div className="text-[10px] tracking-wider text-slate-400 font-semibold">
+                <span className="uppercase">Classification</span>
+              </div>
+              <div className="mt-1 text-xs font-bold font-mono" style={{ color: bbAppearance.coreHex }}>
+                {bbAppearance.spectralClass}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>
