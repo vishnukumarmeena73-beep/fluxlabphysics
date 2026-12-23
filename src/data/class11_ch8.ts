@@ -764,85 +764,220 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
     classLevel: 'XI',
     chapterNum: 8,
     category: 'derivations',
-    blockType: 'table',
-    blockLabel: 'COMPARISON & DATA TABLE',
-    title: '8.5 Elastic Moduli',
-    sourceBadge: 'NCERT §8.5.1–8.5.4',
-    pyqTag: 'Y, G, B, k & σ • Steel vs. Rubber • Solids Lab',
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: "8.5.1 Young's Modulus (Y)",
+    sourceBadge: 'NCERT §8.5.1',
+    pyqTag: 'NCERT Table 8.1 • Steel vs. Rubber • Solids Lab',
     content: `<div id="elastic-moduli" class="scroll-mt-32 c11-notes-lines">
-<p><strong>Moduli of Elasticity:</strong> Within the elastic limit, the ratio of stress to corresponding strain characterizes material stiffness (SI unit: $\\text{N m}^{-2}$ or $\\text{Pa}$; Dimensions: $[M L^{-1} T^{-2}]$).</p>
+<p>Within the proportional limit, the ratio of stress to its corresponding strain is a material constant called a <strong>modulus of elasticity</strong>. Each modulus depends solely on the nature of the material and its temperature, and is completely independent of the body's length or cross-sectional area.</p>
+<p><strong>Young's Modulus ($Y$)</strong> is defined as the ratio of longitudinal (tensile or compressive) stress to longitudinal strain within the proportional limit:</p>
 </div>
 
-<div class="overflow-x-auto my-2">
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$Y = \\frac{\\sigma}{\\varepsilon} = \\frac{F/A}{\\Delta L/L} = \\frac{FL}{A\\,\\Delta L}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.6)">(8.6)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: N m⁻² or pascal (Pa) &middot; Dimensions: [M L⁻¹ T⁻²]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$Y$</dt><dd class="flux-where-desc">Young's modulus (solids only) <span class="flux-where-unit">(N m⁻² or Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$F$</dt><dd class="flux-where-desc">Normal deforming / restoring force <span class="flux-where-unit">(N)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$L$</dt><dd class="flux-where-desc">Original unstressed length <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$A$</dt><dd class="flux-where-desc">Uniform cross-sectional area <span class="flux-where-unit">(m²)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta L$</dt><dd class="flux-where-desc">Change in length <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="overflow-x-auto my-3">
 <table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
 <thead>
 <tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Modulus / Ratio</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Formula</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">States &amp; NCERT Benchmark</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Solid Material (NCERT Table 8.1)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Young's Modulus $Y$ (Pa)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Relative Stiffness Note</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
 <tr>
-<td class="px-3 py-2 font-semibold">Young's Modulus ($Y$)</td>
-<td class="px-3 py-2">$Y = \\dfrac{FL}{A\\,\\Delta L}$</td>
-<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
-<td class="px-3 py-2"><strong>Solids only</strong> ($Y_{\\text{steel}} \\approx 2.0 \\times 10^{11}\\text{ Pa}$)</td>
+<td class="px-3 py-2 font-semibold">Steel</td>
+<td class="px-3 py-2 font-mono">$2.0 \\times 10^{11}$</td>
+<td class="px-3 py-2">High stiffness; structural cables &amp; girders</td>
 </tr>
 <tr>
-<td class="px-3 py-2 font-semibold">Shear Modulus ($G$)</td>
-<td class="px-3 py-2">$G = \\dfrac{F}{A\\,\\theta} = \\dfrac{FL}{A\\,\\Delta x}$</td>
-<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
-<td class="px-3 py-2"><strong>Solids only</strong> ($G \\approx Y/3$ for metals)</td>
+<td class="px-3 py-2 font-semibold">Copper</td>
+<td class="px-3 py-2 font-mono">$1.1 \\times 10^{11}$</td>
+<td class="px-3 py-2">Ductile electrical &amp; winding wire</td>
 </tr>
 <tr>
-<td class="px-3 py-2 font-semibold">Bulk Modulus ($B$)</td>
-<td class="px-3 py-2">$B = -\\dfrac{\\Delta P}{\\Delta V / V}$</td>
-<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
-<td class="px-3 py-2"><strong>Solids, liquids &amp; gases</strong> ($B_s \\gt B_l \\gg B_g$)</td>
+<td class="px-3 py-2 font-semibold">Aluminium</td>
+<td class="px-3 py-2 font-mono">$7.0 \\times 10^{10}$</td>
+<td class="px-3 py-2">Lightweight structural &amp; aerospace frames</td>
 </tr>
 <tr>
-<td class="px-3 py-2 font-semibold">Compressibility ($k$)</td>
-<td class="px-3 py-2">$k = \\dfrac{1}{B} = -\\dfrac{\\Delta V / V}{\\Delta P}$</td>
-<td class="px-3 py-2">$\\text{Pa}^{-1}$</td>
-<td class="px-3 py-2">Reciprocal of bulk modulus</td>
+<td class="px-3 py-2 font-semibold">Glass</td>
+<td class="px-3 py-2 font-mono">$6.5 \\times 10^{10}$</td>
+<td class="px-3 py-2">Stiff yet brittle (small plastic zone)</td>
 </tr>
 <tr>
-<td class="px-3 py-2 font-semibold">Poisson's Ratio ($\\sigma$)</td>
-<td class="px-3 py-2">$\\sigma = -\\dfrac{\\Delta d / d}{\\Delta L / L}$</td>
-<td class="px-3 py-2">Dimensionless</td>
-<td class="px-3 py-2">Steel $\\approx 0.28\\text{–}0.30$</td>
+<td class="px-3 py-2 font-semibold">Bone (tension)</td>
+<td class="px-3 py-2 font-mono">$9.4 \\times 10^{9}$</td>
+<td class="px-3 py-2">Composite biological solid</td>
 </tr>
 </tbody>
 </table>
 </div>
 
+<div class="c11-law-box">
+<div class="c11-callout-kicker">CBSE Conceptual Highlight &bull; Why Steel Is More Elastic Than Rubber</div>
+<p>In physics, <strong>elasticity</strong> measures <em>resistance to deformation and prompt recovery</em>, not stretchiness. For identical load $F$, original length $L$, and cross-sectional area $A$, the elongation is $\\Delta L = FL/(AY)$. Because steel stretches far less than rubber under the same load ($\\Delta L_{\\text{steel}} \\ll \\Delta L_{\\text{rubber}}$), it follows immediately that <strong>$Y_{\\text{steel}} &gt; Y_{\\text{rubber}}$</strong>—steel is far more elastic than rubber.</p>
+</div>
+
 <div class="c11-notes-lines">
-<h3>8.5.1 Young's Modulus ($Y$)</h3>
-<p>Ratio of longitudinal (tensile or compressive) stress to longitudinal strain: $Y = \\dfrac{FL}{A\\,\\Delta L}$. Typical NCERT values: steel $2.0 \\times 10^{11}\\text{ Pa}$, copper $1.1 \\times 10^{11}\\text{ Pa}$, aluminium $7.0 \\times 10^{10}\\text{ Pa}$.</p>
+<h3>Experimental Determination (NCERT Twin-Wire Reference Method)</h3>
+<p>In the laboratory, two identical long wires of the same material are suspended side by side from a common rigid support: a <strong>reference wire</strong> carrying a constant tension weight and a main scale, and an <strong>experimental wire</strong> carrying a slotted load pan and a vernier scale. Using the reference wire automatically compensates for thermal expansion and any slight yielding of the rigid support. If a load mass $M$ stretches the wire of radius $r$ and length $L$ by $\\Delta L$, Young's modulus is obtained directly as $Y = MgL/(\\pi r^2 \\Delta L)$.</p>
+</div>`,
+  },
+
+  {
+    id: 'xi-8-not-6',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: '8.5.2 Shear Modulus (Modulus of Rigidity, G)',
+    sourceBadge: 'NCERT §8.5.2',
+    pyqTag: 'Tangential Stress • Rigidity • Solids Only',
+    content: `<div id="shear-modulus" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Shear Modulus ($G$)</strong>—also known as the <strong>modulus of rigidity</strong>—is defined as the ratio of tangential shearing stress to the corresponding shearing strain within the elastic limit. It quantifies a solid's resistance to shape distortion at constant volume.</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$G = \\frac{\\sigma_s}{\\varepsilon_s} = \\frac{F_{\\parallel}/A}{\\Delta x/L} = \\frac{F_{\\parallel}}{A\\,\\theta}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.7)">(8.7)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: N m⁻² or pascal (Pa) &middot; Dimensions: [M L⁻¹ T⁻²]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$G$</dt><dd class="flux-where-desc">Shear modulus / modulus of rigidity <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$F_{\\parallel}$</dt><dd class="flux-where-desc">Tangential shearing force <span class="flux-where-unit">(N)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$A$</dt><dd class="flux-where-desc">Area of face parallel to applied force <span class="flux-where-unit">(m²)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta x$</dt><dd class="flux-where-desc">Lateral shift of top face relative to fixed base <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$L$</dt><dd class="flux-where-desc">Perpendicular height between opposite faces <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\theta$</dt><dd class="flux-where-desc">Shear angle, $\\theta \\approx \\Delta x/L$ <span class="flux-where-unit">(rad, dimensionless)</span></dd></div>
+</dl>
+</div>
 </div>
 
 <div class="c11-law-box">
-<div class="c11-callout-kicker">CBSE Conceptual Classic &bull; Why Steel Is More Elastic Than Rubber</div>
-<p>Elasticity measures <strong>resistance to deformation</strong> and prompt recovery, not stretchiness. For identical load $F$, length $L$, and area $A$, $\\Delta L = \\dfrac{FL}{AY} \\implies \\Delta L_{\\text{steel}} \\ll \\Delta L_{\\text{rubber}}$, so <strong>$Y_{\\text{steel}} \\gt Y_{\\text{rubber}}$</strong>.</p>
+<div class="c11-callout-kicker">Key Physical Insights</div>
+<p><strong>Solids Only:</strong> A non-zero shear modulus exists strictly for solids. Ideal static liquids and gases cannot sustain a static tangential shear stress without flowing continuously, so $G = 0$ for fluids at rest.</p>
+<p><strong>Comparison with $Y$:</strong> For most isotropic metals, shearing a lattice plane is easier than stretching atomic bonds straight apart, so $G$ is significantly smaller than $Y$—empirically $G \\approx Y/3$ (for example, mild steel has $G \\approx 8.4 \\times 10^{10}\\text{ Pa}$ compared to $Y \\approx 2.0 \\times 10^{11}\\text{ Pa}$).</p>
+</div>`,
+  },
+
+  {
+    id: 'xi-8-not-7',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: '8.5.3 Bulk Modulus (B) & Compressibility (k)',
+    sourceBadge: 'NCERT §8.5.3',
+    pyqTag: 'Hydraulic Compression • Solids, Liquids & Gases',
+    content: `<div id="bulk-modulus" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Bulk Modulus ($B$)</strong> is defined as the ratio of uniform hydraulic stress (excess pressure $\\Delta P$) to the resulting fractional volumetric strain within the elastic limit. Unlike $Y$ and $G$, bulk modulus applies to all three states of matter: solids, liquids, and gases.</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$B = -\\frac{\\Delta P}{\\Delta V / V} = -\\frac{V\\,\\Delta P}{\\Delta V}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.8)">(8.8)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: N m⁻² or pascal (Pa) &middot; Dimensions: [M L⁻¹ T⁻²]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$B$</dt><dd class="flux-where-desc">Bulk modulus <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta P$</dt><dd class="flux-where-desc">Increase in uniform hydraulic pressure <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$V$</dt><dd class="flux-where-desc">Original undeformed volume <span class="flux-where-unit">(m³)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta V$</dt><dd class="flux-where-desc">Resulting change in volume <span class="flux-where-unit">(m³)</span></dd></div>
+</dl>
+</div>
 </div>
 
 <div class="c11-notes-lines">
-<h3>8.5.2 Shear Modulus ($G$)</h3>
-<p>Ratio of tangential shearing stress ($F/A$) to shearing strain ($\\theta \\approx \\Delta x / L$): $G = \\dfrac{F}{A\\theta}$. Non-zero for <strong>solids only</strong> ($G = 0$ for ideal static fluids). Empirically, $G \\approx Y/3$ for most metals.</p>
-
-<h3>8.5.3 Bulk Modulus ($B$) &amp; Compressibility ($k$)</h3>
-<p>Ratio of excess hydraulic pressure $\\Delta P$ to volumetric strain $\\Delta V / V$: $B = -\\dfrac{\\Delta P}{\\Delta V / V}$, and compressibility $k = \\dfrac{1}{B}$. The minus sign ensures $B \\gt 0$ because increasing pressure ($\\Delta P \\gt 0$) reduces volume ($\\Delta V \\lt 0$).</p>
-
-<h3>8.5.4 Poisson's Ratio ($\\sigma$)</h3>
-<p>Ratio of lateral strain to longitudinal strain: $\\sigma = -\\dfrac{\\Delta d / d}{\\Delta L / L}$ (dimensionless; minus sign accounts for lateral contraction when length increases). For most metals, $0.2 \\lt \\sigma \\lt 0.4$ (theoretical range $-1 \\lt \\sigma \\le 0.5$).</p>
+<p><strong>Physical Meaning of the Negative Sign:</strong> An increase in uniform pressure ($\\Delta P &gt; 0$) always compresses the body and reduces its volume ($\\Delta V &lt; 0$). The explicit minus sign guarantees that $B$ is always a <strong>positive</strong> quantity for every stable substance.</p>
+<p><strong>Compressibility ($k$):</strong> Defined as the reciprocal of the bulk modulus, compressibility measures the fractional decrease in volume per unit increase in applied pressure:</p>
 </div>
 
-<div class="c11-trap-box">
-<div class="c11-callout-kicker">Exam Trap &bull; Intrinsic Constant</div>
-<p>$Y$, $G$, $B$, and $\\sigma$ are intrinsic material constants: halving a wire's length or doubling its radius changes elongation $\\Delta L$, <strong>never</strong> Young's modulus $Y$.</p>
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$k = \\frac{1}{B} = -\\frac{1}{\\Delta P}\\left(\\frac{\\Delta V}{V}\\right)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.9)">(8.9)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: Pa⁻¹ (or m² N⁻¹) &middot; Dimensions: [M⁻¹ L T²]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$k$</dt><dd class="flux-where-desc">Compressibility (reciprocal of $B$) <span class="flux-where-unit">(Pa⁻¹ or m² N⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$B$</dt><dd class="flux-where-desc">Bulk modulus <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta P$</dt><dd class="flux-where-desc">Uniform excess hydraulic pressure <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta V/V$</dt><dd class="flux-where-desc">Fractional volumetric strain <span class="flux-where-unit">(dimensionless)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Solids vs. Liquids vs. Gases Ordering</div>
+<p>Because atoms are tightly bound in solids, moderately close in liquids, and far apart in gases, the bulk modulus follows <strong>$B_{\\text{solids}} &gt; B_{\\text{liquids}} \\gg B_{\\text{gases}}$</strong>. Consequently, compressibility follows the reverse hierarchy: <strong>$k_{\\text{solids}} &lt; k_{\\text{liquids}} \\ll k_{\\text{gases}}$</strong>—gases are roughly a million times more compressible than solids.</p>
 </div>`,
+  },
+
+  {
+    id: 'xi-8-not-8',
+    classLevel: 'XI',
+    chapterNum: 8,
+    category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: "8.5.4 Poisson's Ratio (σ)",
+    sourceBadge: 'NCERT §8.5.4',
+    pyqTag: 'Lateral vs. Longitudinal Strain • Elastic Constants',
+    content: `<div id="poissons-ratio" class="scroll-mt-32 c11-notes-lines">
+<p>When a cylindrical wire of original length $L$ and diameter $d$ is stretched along its length by an elongation $\\Delta L$, it simultaneously becomes slightly thinner—its diameter contracts by $\\Delta d &lt; 0$. The fractional change perpendicular to the load ($-\\Delta d/d$) is called <strong>lateral strain</strong>, while $\\Delta L/L$ is the <strong>longitudinal strain</strong>.</p>
+<p>Within the proportional limit, Siméon Poisson showed that the ratio of lateral strain to longitudinal strain is a constant characteristic of the material, known as <strong>Poisson's ratio ($\\sigma$)</strong>:</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\sigma = \\frac{\\text{Lateral strain}}{\\text{Longitudinal strain}} = -\\frac{\\Delta d / d}{\\Delta L / L}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.10)">(8.10)</span>
+</div>
+<div class="flux-key-eq-meta">Pure Number (Dimensionless) &middot; SI Unit: None &middot; Dimensions: [M⁰ L⁰ T⁰]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma$</dt><dd class="flux-where-desc">Poisson's ratio (pure number) <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$d, \\Delta d$</dt><dd class="flux-where-desc">Original diameter and lateral contraction <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$L, \\Delta L$</dt><dd class="flux-where-desc">Original length and longitudinal elongation <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p>The negative sign ensures that $\\sigma$ is positive for ordinary solids that narrow when stretched ($\\Delta L &gt; 0$ implies $\\Delta d &lt; 0$). The theoretical elastic limits for an isotropic solid are <strong>$-1 &lt; \\sigma \\le 0.5$</strong>. Most practical engineering metals lie in the narrow range <strong>$0.28$ to $0.30$</strong> (steel $\\approx 0.28\\text{–}0.30$, aluminium alloy $\\approx 0.33$), whereas nearly incompressible rubber approaches $\\sigma \\approx 0.50$.</p>
+<p>For reference in isotropic solids, the three elastic moduli and Poisson's ratio are linked by the exact relations:</p>
+</div>
+
+$$Y = 2G(1 + \\sigma) = 3B(1 - 2\\sigma)$$`,
   },
 
   {
@@ -852,21 +987,19 @@ export const CLASS11_CH8_ENTRIES: PhysicsEntry[] = [
     category: 'derivations',
     blockType: 'derivation',
     blockLabel: 'DERIVATION',
-    title: '8.5.5 Elastic Potential Energy',
-    sourceBadge: 'NCERT §8.5.5 · Flowing Derivation',
+    title: '8.5.5 Elastic Potential Energy & Self-Weight Elongation',
+    sourceBadge: 'NCERT §8.5.5 · Flowing Derivations',
     pyqTag: 'Strain Energy Density & Self-Weight Elongation',
     content: `<div id="elastic-potential-energy" class="scroll-mt-32"></div>
 
 <section class="flux-flowing-deriv" id="deriv-ch8-elastic-pe">
 <div class="flux-flowing-deriv-head">
-<span class="flux-flowing-deriv-kicker">Derivation &bull; Elastic Potential Energy &amp; Energy Density</span>
+<span class="flux-flowing-deriv-kicker">Derivation A &bull; Elastic Potential Energy ($U$) &amp; Energy Density ($u$)</span>
 </div>
-<p>Consider a uniform wire of natural length $L$, cross-sectional area $A$, and Young's modulus $Y$ stretched slowly within the proportional limit to a final extension $l$. At an intermediate elongation $x$, the restoring force opposing the stretch obeys Hooke's law:</p>
+<p>Consider a uniform wire of natural length $L$, cross-sectional area $A$, and Young's modulus $Y$ stretched quasi-statically within the proportional limit to a final elongation $\\Delta L$. At any intermediate extension $x$, the internal restoring tension opposing the pull follows Hooke's law as $F(x) = (YA/L)x$.</p>
 
-$$F = \\frac{YA}{L}\\,x$$
-
-<figure class="c11-tikz-card" id="fig-8-4-elastic-pe">
-<svg class="c11-tikz-svg" viewBox="0 0 480 220" width="100%" role="img" aria-label="Stretched wire of length L with extension dl alongside linear force-extension F(l) triangle showing stored elastic potential energy U = Area = ½FΔL">
+<figure class="c11-tikz-card" id="fig-8-3b-work-integral">
+<svg class="c11-tikz-svg" viewBox="0 0 490 220" width="100%" role="img" aria-label="Stretched wire of length L with elemental extension dx alongside linear force-extension graph F(x) showing stored elastic potential energy U equal to the shaded triangular area ½FΔL">
 <defs>
 <marker id="tk-c8-84-f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
 <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-force-f"/>
@@ -890,102 +1023,103 @@ $$F = \\frac{YA}{L}\\,x$$
 <text x="49" y="161" text-anchor="end" font-size="10" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">ΔL</text>
 <text x="122" y="88" text-anchor="start" font-size="9.5" font-weight="600" class="tk-ink tk-halo">Area A</text>
 <line x1="110" y1="156" x2="128" y2="156" class="tk-geom-dashed" stroke-width="0.9"/>
-<text x="132" y="160" text-anchor="start" font-size="10" font-weight="700" font-style="italic" class="tk-ink tk-halo">dl</text>
+<text x="132" y="160" text-anchor="start" font-size="10" font-weight="700" font-style="italic" class="tk-ink tk-halo">dx</text>
 <line x1="98" y1="180" x2="98" y2="212" class="tk-force" stroke-width="1.7" marker-end="url(#tk-c8-84-f)"/>
 <text x="108" y="205" text-anchor="start" font-size="10.5" font-weight="700" font-style="italic" class="tk-force-f tk-halo">F</text>
 
-<!-- Right panel: F vs l -->
-<text x="338" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">Force vs. Extension Graph</text>
+<!-- Right panel: F vs x -->
+<text x="342" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">Force vs. Extension Graph</text>
 <polygon points="242,184 426,56 426,184" class="tk-film-tint"/>
 <polygon points="344,184 344,113 356,104.7 356,184" class="tk-film-stretch"/>
 <polygon points="344,184 344,113 356,104.7 356,184" class="tk-geom-dashed" stroke-width="1"/>
-<line x1="236" y1="184" x2="454" y2="184" class="tk-geom" stroke-width="1.45" marker-end="url(#tk-c8-84-v)"/>
+<line x1="236" y1="184" x2="458" y2="184" class="tk-geom" stroke-width="1.45" marker-end="url(#tk-c8-84-v)"/>
 <line x1="242" y1="190" x2="242" y2="34" class="tk-geom" stroke-width="1.45" marker-end="url(#tk-c8-84-v)"/>
 <line x1="242" y1="56" x2="426" y2="56" class="tk-geom-dashed" stroke-width="1"/>
 <line x1="426" y1="56" x2="426" y2="184" class="tk-geom-dashed" stroke-width="1"/>
 <line x1="242" y1="184" x2="426" y2="56" class="tk-vel" stroke-width="2.2"/>
 <circle cx="426" cy="56" r="3.4" class="tk-vel-f"/>
-<text x="458" y="188" text-anchor="start" font-size="10.5" font-weight="700" font-style="italic" class="tk-ink">l</text>
+<text x="464" y="188" text-anchor="start" font-size="10.5" font-weight="700" font-style="italic" class="tk-ink">x</text>
 <text x="234" y="197" text-anchor="end" font-size="9.5" font-weight="700" class="tk-ink">O</text>
 <text x="234" y="60" text-anchor="end" font-size="10.5" font-weight="700" font-style="italic" class="tk-ink">F</text>
-<text x="234" y="42" text-anchor="end" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink">F(l)</text>
-<text x="350" y="200" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink">l</text>
+<text x="234" y="42" text-anchor="end" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink">F(x)</text>
+<text x="350" y="200" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-ink">x</text>
 <text x="426" y="200" text-anchor="middle" font-size="10" font-weight="700" font-style="italic" class="tk-ink">ΔL</text>
-<text x="322" y="88" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-force-f tk-halo">dW = F(l) dl</text>
+<text x="322" y="88" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-force-f tk-halo">dW = F(x) dx</text>
 <text x="392" y="152" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-vel-f tk-halo">U = Area</text>
 <text x="392" y="166" text-anchor="middle" font-size="9.5" font-weight="700" class="tk-vel-f tk-halo">= ½ F ΔL</text>
 </svg>
-<figcaption><strong>Fig. 8.4:</strong> Integrating elemental work $dW = F(l)\\,dl = (YA/L)l\\,dl$ from $0$ to $\\Delta L$ gives the triangular area $U = \\frac{1}{2}F\\,\\Delta L$.</figcaption>
+<figcaption><strong>Schematic:</strong> Integrating elemental work $dW = F(x)\\,dx = (YA/L)x\\,dx$ from $x = 0$ to $x = \\Delta L$ equals the shaded right triangle area $U = \\frac{1}{2}F\\,\\Delta L$.</figcaption>
 </figure>
 
-<p>The infinitesimal work done by the external agent in producing an additional small extension $dx$ is $dW = F\\,dx = \\dfrac{YA}{L}\\,x\\,dx$. Integrating smoothly from $x = 0$ to the final elongation $x = l$, we obtain the total work stored as elastic potential energy $U$:</p>
+<p>The infinitesimal work done by the external pulling agent in producing an additional small extension $dx$ is $dW = F(x)\\,dx$. Integrating smoothly from $x = 0$ to the final elongation $x = \\Delta L$ gives the total work stored inside the wire as elastic potential energy $U$:</p>
 
 $$\\begin{aligned}
-W &= \\int_0^{l} \\frac{YA}{L}\\,x\\,dx \\\\[6pt]
-&= \\frac{YA}{L}\\left[\\frac{x^2}{2}\\right]_0^l = \\frac{1}{2}\\frac{YA}{L}\\,l^2 = \\frac{1}{2}Fl
+U = W &= \\int_0^{\\Delta L} F(x)\\,dx \\\\[6pt]
+      &= \\int_0^{\\Delta L} \\frac{YA}{L}\\,x\\,dx \\\\[6pt]
+      &= \\frac{YA}{L}\\left[\\frac{x^2}{2}\\right]_0^{\\Delta L} \\\\[6pt]
+      &= \\frac{1}{2}\\left(\\frac{YA\\,\\Delta L}{L}\\right)\\Delta L = \\frac{1}{2}\\,F\\,\\Delta L
 \\end{aligned}$$
 
-<p>Dividing this stored energy by the volume of the wire ($V = AL$) yields the elastic potential energy per unit volume, or energy density $u$:</p>
+<p>Dividing this total stored energy $U$ by the wire's volume $V = AL$ defines the <strong>elastic potential energy density ($u$)</strong>, i.e., energy stored per unit volume:</p>
 
 <div class="flux-key-eq-wrap select-text">
 <div class="flux-key-eq-card">
-<div class="flux-key-eq-math">$$\\begin{aligned}
-u = \\frac{U}{AL} &= \\frac{1}{2}\\left(\\frac{F}{A}\\right)\\left(\\frac{l}{L}\\right) \\\\[6pt]
-&= \\frac{1}{2}\\sigma\\varepsilon = \\frac{1}{2}Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}
-\\end{aligned}$$</div>
+<div class="flux-key-eq-math">$$u = \\frac{U}{AL} = \\frac{1}{2}\\left(\\frac{F}{A}\\right)\\left(\\frac{\\Delta L}{L}\\right) = \\frac{1}{2}\\,\\sigma\\,\\varepsilon = \\frac{1}{2}\\,Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.11)">(8.11)</span>
 </div>
-</div>
-
+<div class="flux-key-eq-meta">U: J, [M L² T⁻²] &middot; u: J m⁻³, [M L⁻¹ T⁻²]</div>
 <div class="flux-where-legend">
 <div class="flux-where-title">Where:</div>
 <dl class="flux-where-grid">
 <div class="flux-where-item"><dt class="flux-where-sym">$U$</dt><dd class="flux-where-desc">Total stored elastic potential energy <span class="flux-where-unit">(J)</span></dd></div>
-<div class="flux-where-item"><dt class="flux-where-sym">$u$</dt><dd class="flux-where-desc">Elastic energy density <span class="flux-where-unit">(J m⁻³)</span></dd></div>
-<div class="flux-where-item"><dt class="flux-where-sym">$Y$</dt><dd class="flux-where-desc">Young's modulus <span class="flux-where-unit">(N m⁻² or Pa)</span></dd></div>
-<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma$</dt><dd class="flux-where-desc">Tensile stress $F/A$ <span class="flux-where-unit">(N m⁻² or Pa)</span></dd></div>
-<div class="flux-where-item"><dt class="flux-where-sym">$\\varepsilon$</dt><dd class="flux-where-desc">Longitudinal strain $l/L$ <span class="flux-where-unit">(dimensionless)</span></dd></div>
-<div class="flux-where-item"><dt class="flux-where-sym">$l, L$</dt><dd class="flux-where-desc">Extension and natural length <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$u$</dt><dd class="flux-where-desc">Elastic energy density (per unit volume) <span class="flux-where-unit">(J m⁻³)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$F$</dt><dd class="flux-where-desc">Final stretching force <span class="flux-where-unit">(N)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma, \\varepsilon$</dt><dd class="flux-where-desc">Final tensile stress <span class="flux-where-unit">(Pa)</span> &amp; strain <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$Y$</dt><dd class="flux-where-desc">Young's modulus <span class="flux-where-unit">(Pa)</span></dd></div>
 </dl>
 </div>
+</div>
 
-<p>Geometrically, within the proportional limit $O \\to A$, the energy density $u$ equals the area of the triangle under the stress–strain curve ($\\frac{1}{2}\\sigma\\varepsilon$).</p>
+<p>Geometrically, within the proportional limit $O \\to A$, the energy density $u$ equals the <strong>area of the shaded triangle under the stress–strain curve</strong> shown in Fig. 8.2.</p>
 </section>
 
 <section class="flux-flowing-deriv mt-5" id="deriv-ch8-self-weight">
 <div class="flux-flowing-deriv-head">
-<span class="flux-flowing-deriv-kicker">Derivation &bull; Elongation of a Uniform Wire Under Its Own Weight</span>
+<span class="flux-flowing-deriv-kicker">Derivation B &bull; Elongation of a Uniform Hanging Rod Under Its Own Weight</span>
 </div>
-<p>Consider a uniform vertical wire of mass $M$, length $L$, cross-sectional area $A$, density $\\rho = M/(AL)$, and Young's modulus $Y$ hanging freely from a rigid ceiling. An infinitesimal slice of thickness $dx$ located at distance $x$ above the free bottom end supports the weight of the segment hanging below it:</p>
+<p>Consider a uniform rod of mass $M$, natural length $L$, cross-sectional area $A$, density $\\rho = M/(AL)$, and Young's modulus $Y$ suspended vertically from a rigid ceiling. An infinitesimal slice of thickness $dx$ located at distance $x$ above the free bottom end supports the weight of the segment hanging below it, namely $F(x) = (Mg/L)x$.</p>
+<p>This local tension stretches the slice $dx$ by $d(\\Delta L) = F(x)\\,dx/(AY)$. Integrating all infinitesimal elongations continuously from the free bottom end ($x = 0$) to the rigid support ($x = L$) gives the total self-weight elongation:</p>
 
-$$F(x) = \\frac{Mg}{L}\\,x$$
-
-<p>This tension stretches the slice $dx$ by $d(\\Delta L) = \\dfrac{F(x)\\,dx}{AY} = \\dfrac{Mg}{AYL}\\,x\\,dx$. Integrating all slice extensions from the free lower end ($x = 0$) to the rigid support ($x = L$), we obtain the total self-weight elongation:</p>
+$$\\begin{aligned}
+\\Delta L &= \\int_0^L \\frac{F(x)}{AY}\\,dx \\\\[6pt]
+         &= \\frac{Mg}{AYL}\\int_0^L x\\,dx \\\\[6pt]
+         &= \\frac{Mg}{AYL}\\left[\\frac{x^2}{2}\\right]_0^L \\\\[6pt]
+         &= \\frac{MgL}{2AY} = \\frac{\\rho g L^2}{2Y}
+\\end{aligned}$$
 
 <div class="flux-key-eq-wrap select-text">
 <div class="flux-key-eq-card">
-<div class="flux-key-eq-math">$$\\begin{aligned}
-\\Delta L &= \\int_0^L \\frac{Mg}{AYL}\\,x\\,dx = \\frac{Mg}{AYL}\\left[\\frac{x^2}{2}\\right]_0^L \\\\[6pt]
-&= \\frac{MgL}{2AY} = \\frac{\\rho g L^2}{2Y}
-\\end{aligned}$$</div>
+<div class="flux-key-eq-math">$$\\Delta L = \\frac{MgL}{2AY} = \\frac{\\rho g L^2}{2Y}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.12)">(8.12)</span>
 </div>
-</div>
-
+<div class="flux-key-eq-meta">SI Unit: m &middot; Dimensions: [L]</div>
 <div class="flux-where-legend">
 <div class="flux-where-title">Where:</div>
 <dl class="flux-where-grid">
 <div class="flux-where-item"><dt class="flux-where-sym">$\\Delta L$</dt><dd class="flux-where-desc">Total self-weight elongation <span class="flux-where-unit">(m)</span></dd></div>
 <div class="flux-where-item"><dt class="flux-where-sym">$M, \\rho$</dt><dd class="flux-where-desc">Total mass <span class="flux-where-unit">(kg)</span> &amp; density <span class="flux-where-unit">(kg m⁻³)</span></dd></div>
-<div class="flux-where-item"><dt class="flux-where-sym">$L, A$</dt><dd class="flux-where-desc">Length <span class="flux-where-unit">(m)</span> &amp; cross-sectional area <span class="flux-where-unit">(m²)</span></dd></div>
-<div class="flux-where-item"><dt class="flux-where-sym">$g, Y$</dt><dd class="flux-where-desc">Gravity <span class="flux-where-unit">(m s⁻²)</span> &amp; Young's modulus <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$L, A$</dt><dd class="flux-where-desc">Natural length <span class="flux-where-unit">(m)</span> &amp; cross-sectional area <span class="flux-where-unit">(m²)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$g, Y$</dt><dd class="flux-where-desc">Gravitational acceleration <span class="flux-where-unit">(m s⁻²)</span> &amp; Young's modulus <span class="flux-where-unit">(Pa)</span></dd></div>
 </dl>
 </div>
+</div>
 
-<p>Thus a hanging rod elongates under its own weight by exactly half the amount produced if its entire mass $M$ were concentrated as a point load at the free end.</p>
+<p>Thus, a uniform rod elongates under its own weight by exactly <strong>half</strong> the amount it would stretch if its entire mass $M$ were concentrated as a point load at its bottom end (effectively acting at its centre of mass, $L/2$).</p>
 </section>
 
 <div class="c11-trap-box">
 <div class="c11-callout-kicker">Exam Trap &bull; Constant Force vs. Constant Stretch</div>
-<p>Compare $U = \\dfrac{F^2 L}{2YA} = \\dfrac{YA(\\Delta L)^2}{2L}$ carefully: under the <strong>same load $F$</strong>, softer material stores more energy ($U \\propto 1/Y$); under the <strong>same stretch $\\Delta L$</strong>, stiffer material stores more energy ($U \\propto Y$).</p>
+<p>Compare $U = F^2 L/(2YA) = YA(\\Delta L)^2/(2L)$ carefully: under the <strong>same load $F$</strong>, a softer material stores more energy ($U \\propto 1/Y$); under the <strong>same stretch $\\Delta L$</strong>, a stiffer material stores more energy ($U \\propto Y$).</p>
 </div>`,
   },
 
@@ -998,30 +1132,56 @@ $$F(x) = \\frac{Mg}{L}\\,x$$
     blockLabel: 'ENGINEERING APPLICATIONS & INSIGHTS',
     title: '8.6 Applications of Elastic Behaviour of Materials',
     sourceBadge: 'NCERT §8.6',
-    pyqTag: 'NCERT Fig. 8.5 • Crane Rope, I-Girders, Pillars & Mountains',
+    pyqTag: 'NCERT Fig. 8.4 • Crane Rope, I-Girders & Mountains',
     content: `<div id="applications-elasticity" class="scroll-mt-32 c11-notes-lines">
-<p><strong>1. Metallic Crane Rope Design:</strong> To lift mass $M$ safely without permanent deformation, tensile stress $Mg / A$ must stay below the elastic yield strength $\\sigma_y$:</p>
+<p>Every structural engineering design—from crane cables to highway bridges—relies on keeping internal stresses well below the elastic yield strength $\\sigma_y$ so that members recover completely once loads are removed.</p>
+
+<h3>8.6.1 Metallic Crane Rope Design</h3>
+<p>To lift a maximum mass $M$ safely without permanent plastic deformation, the tensile stress $Mg/A$ in the crane cable must remain below the yield strength $\\sigma_y$ of steel:</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
 <div class="flux-key-eq-card">
-<div class="flux-key-eq-math">$$A \\ge \\frac{Mg}{\\sigma_y}$$</div>
+<div class="flux-key-eq-math">$$A = \\pi r^2 \\ge \\frac{Mg}{\\sigma_y}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.13)">(8.13)</span>
+</div>
+<div class="flux-key-eq-meta">Minimum Safe Area &amp; Radius &middot; SI Unit of A: m²</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$A, r$</dt><dd class="flux-where-desc">Cross-sectional area <span class="flux-where-unit">(m²)</span> &amp; minimum radius <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$M, g$</dt><dd class="flux-where-desc">Maximum lifted mass <span class="flux-where-unit">(kg)</span> &amp; gravity <span class="flux-where-unit">(m s⁻²)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma_y$</dt><dd class="flux-where-desc">Elastic yield strength of cable metal <span class="flux-where-unit">(Pa)</span></dd></div>
+</dl>
 </div>
 </div>
 
 <div class="c11-notes-lines">
-<p><strong>Safety Factor &amp; Braided Strands:</strong> Engineers apply a generous <em>factor of safety</em> (~10) to avoid dynamic shock failure, and braid many thin steel wires together instead of a single thick solid rod so the rope retains high strength <strong>and flexibility</strong> around pulleys.</p>
-<p><strong>2. Bending (Sag) of a Beam:</strong> A rectangular bar of length $l$, breadth $b$, depth $d$, and Young's modulus $Y$ loaded centrally with weight $W$ bends downward by sag $\\delta$:</p>
+<p>For NCERT's classic benchmark of lifting $M = 10^4\\text{ kg}$ (about $10\\text{ tonnes}$) using mild steel ($\\sigma_y \\approx 3 \\times 10^8\\text{ Pa}$), the bare minimum radius is $r \\approx 1\\text{ cm}$. Applying a practical <strong>factor of safety of $10$</strong> against dynamic shock loads raises the design radius to <strong>$r \\approx 3\\text{ cm}$</strong> ($6\\text{ cm}$ diameter). Because a solid steel rod $6\\text{ cm}$ thick is rigid and impossible to wind around pulleys, engineers <strong>braid many thin steel wires together</strong>—achieving the same load-bearing area while preserving flexibility and ease of manufacture.</p>
+
+<h3>8.6.2 Bending (Sag) of Bridges &amp; I-Shaped Girders</h3>
+<p>A uniform rectangular bar of span length $l$, breadth $b$, depth $d$, and Young's modulus $Y$ supported at both ends and loaded centrally with weight $W$ bends downward at its midpoint by sag $\\delta$:</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
 <div class="flux-key-eq-card">
 <div class="flux-key-eq-math">$$\\delta = \\frac{W l^3}{4 b d^3 Y}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.14)">(8.14)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: m &middot; Dimensions: [L]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\delta$</dt><dd class="flux-where-desc">Midspan downward sag <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$W$</dt><dd class="flux-where-desc">Central downward load <span class="flux-where-unit">(N)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$l, b, d$</dt><dd class="flux-where-desc">Span length, breadth &amp; vertical depth <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$Y$</dt><dd class="flux-where-desc">Young's modulus of beam material <span class="flux-where-unit">(Pa)</span></dd></div>
+</dl>
 </div>
 </div>
 
-<figure class="c11-tikz-card" id="fig-8-5-beam-ibeam">
-<svg class="c11-tikz-svg" viewBox="0 0 500 236" width="100%" role="img" aria-label="NCERT Fig. 8.5 showing (a) sag δ of a centrally loaded beam of span l, depth d, breadth b, and (b) I-shaped girder cross-section with top compression flange, neutral axis, and bottom tension flange">
+<figure class="c11-tikz-card" id="fig-8-4-beam-ibeam">
+<svg class="c11-tikz-svg" viewBox="0 0 530 238" width="100%" role="img" aria-label="NCERT Fig. 8.4 showing (a) simply supported beam of length l sagging by δ under central load W, and (b) I-shaped girder cross-section labelling top flange Compression, middle web Neutral Axis, and bottom flange Tension">
 <defs>
 <marker id="tk-c8-85-f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
 <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-force-f"/>
@@ -1031,7 +1191,7 @@ $$F(x) = \\frac{Mg}{L}\\,x$$
 </marker>
 </defs>
 
-<line x1="278" y1="12" x2="278" y2="224" class="tk-geom-dashed" stroke-width="0.95"/>
+<line x1="280" y1="12" x2="280" y2="226" class="tk-geom-dashed" stroke-width="0.95"/>
 <text x="142" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(a) Bending of Loaded Beam (l, b, d)</text>
 
 <!-- Supports -->
@@ -1060,44 +1220,51 @@ $$F(x) = \\frac{Mg}{L}\\,x$$
 <text x="142" y="200" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">2× depth d cuts sag 8× vs. 2× b (only 2×)</text>
 
 <!-- (b) I-Section Girder -->
-<text x="390" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(b) I-Section Girder</text>
-<path d="M 326 56 L 402 56 L 402 72 L 374 72 L 374 152 L 402 152 L 402 168 L 326 168 L 326 152 L 354 152 L 354 72 L 326 72 Z" class="tk-prism-side" stroke-width="1.35"/>
-<line x1="316" y1="112" x2="412" y2="112" class="tk-geom-dashed" stroke-width="1"/>
+<text x="404" y="22" text-anchor="middle" font-size="10.5" font-weight="700" class="tk-ink">(b) I-Section Girder</text>
+<path d="M 332 56 L 408 56 L 408 72 L 380 72 L 380 152 L 408 152 L 408 168 L 332 168 L 332 152 L 360 152 L 360 72 L 332 72 Z" class="tk-prism-side" stroke-width="1.35"/>
+<line x1="322" y1="112" x2="418" y2="112" class="tk-geom-dashed" stroke-width="1"/>
 <!-- Dimensions b and d -->
-<line x1="326" y1="43" x2="402" y2="43" class="tk-vel" stroke-width="1.2" marker-start="url(#tk-c8-85-v)" marker-end="url(#tk-c8-85-v)"/>
-<text x="364" y="37" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">b</text>
-<line x1="314" y1="59" x2="314" y2="165" class="tk-vel" stroke-width="1.2" marker-start="url(#tk-c8-85-v)" marker-end="url(#tk-c8-85-v)"/>
-<text x="307" y="115" text-anchor="end" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">d</text>
+<line x1="332" y1="43" x2="408" y2="43" class="tk-vel" stroke-width="1.2" marker-start="url(#tk-c8-85-v)" marker-end="url(#tk-c8-85-v)"/>
+<text x="370" y="37" text-anchor="middle" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">b</text>
+<line x1="320" y1="59" x2="320" y2="165" class="tk-vel" stroke-width="1.2" marker-start="url(#tk-c8-85-v)" marker-end="url(#tk-c8-85-v)"/>
+<text x="313" y="115" text-anchor="end" font-size="9.5" font-weight="700" font-style="italic" class="tk-vel-f tk-halo">d</text>
 <!-- Stress region callouts -->
-<text x="416" y="67" text-anchor="start" font-size="9" font-weight="700" class="tk-force-f">Compression</text>
-<text x="416" y="115" text-anchor="start" font-size="8.8" font-weight="600" class="tk-muted">Neutral Axis</text>
-<text x="416" y="163" text-anchor="start" font-size="9" font-weight="700" class="tk-vel-f">Tension</text>
-<text x="390" y="200" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">High load capacity &amp; resists buckling</text>
+<text x="424" y="67" text-anchor="start" font-size="9" font-weight="700" class="tk-force-f">Compression</text>
+<text x="424" y="115" text-anchor="start" font-size="8.8" font-weight="600" class="tk-muted">Neutral Axis</text>
+<text x="424" y="163" text-anchor="start" font-size="9" font-weight="700" class="tk-vel-f">Tension</text>
+<text x="404" y="200" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">High load capacity &amp; resists buckling</text>
 </svg>
-<figcaption><strong>Fig. 8.5 (NCERT):</strong> <em>(a)</em> Central beam sag $\\delta \\propto 1/(bd^3Y)$; <em>(b)</em> I-section concentrates steel in compressed top and stretched bottom flanges while saving material near the neutral axis.</figcaption>
+<figcaption><strong>Fig. 8.4 (NCERT):</strong> <em>(a)</em> Simply supported beam of span $l$ sagging by $\\delta$ under central load $W$; <em>(b)</em> I-shaped girder concentrating steel in the top compression flange and bottom tension flange around the lightly stressed central neutral axis.</figcaption>
 </figure>
 
-<div class="c11-decl-block">
-<div class="c11-decl-row"><span class="c11-decl-label">Why depth $d$ dominates stiffness:</span><span class="c11-decl-math">Because $\\delta \\propto 1/(b\\,d^3)$, doubling depth $d$ reduces sag by <strong>$8\\times$ ($2^3$)</strong> whereas doubling breadth $b$ only cuts sag by <strong>$2\\times$</strong>.</span></div>
-<div class="c11-decl-row"><span class="c11-decl-label">Why I-section girders are used:</span><span class="c11-decl-math">Stress peaks at the top (compression) and bottom (tension) flanges and nearly vanishes at the central neutral axis; removing lightly stressed core material keeps high depth $d$, lowers dead weight, and prevents sideways <strong>buckling</strong>.</span></div>
-<div class="c11-decl-row"><span class="c11-decl-label">Pillars &amp; Distributed Ends:</span><span class="c11-decl-math">Flared ends spread compressive load; hollow cylindrical pillars outperform solid pillars of equal mass against bending.</span></div>
-</div>
-
 <div class="c11-notes-lines">
-<p><strong>3. Maximum Height of a Mountain on Earth ($h$):</strong> Base rock experiences downward stress $h\\rho g$ balanced against elastic shear limit $\\sigma_{\\text{shear}}$ ($\\approx 3 \\times 10^8\\text{ N m}^{-2}$ for rock of $\\rho \\approx 3 \\times 10^3\\text{ kg m}^{-3}$):</p>
+<p>Because $\\delta \\propto 1/d^3$, increasing the vertical depth $d$ suppresses sag far more powerfully than increasing breadth $b$: doubling $d$ cuts sag by a factor of <strong>$8$</strong> ($2^3$), whereas doubling $b$ merely halves it. However, an overly deep and narrow rectangular bar becomes prone to sideways <strong>buckling</strong> under heavy load. Since internal bending stress peaks at the top surface (<em>compression</em>) and bottom surface (<em>tension</em>) while nearly vanishing along the central <em>neutral axis</em>, engineers adopt an <strong>I-shaped cross-section</strong>—removing lightly stressed core steel while concentrating material in broad outer flanges. This maximizes load capacity, prevents buckling, and saves both dead weight and cost.</p>
+
+<h3>8.6.3 Maximum Height of a Mountain on Earth</h3>
+<p>Consider a mountain of height $h$ formed of crustal rock with typical density $\\rho \\approx 3 \\times 10^3\\text{ kg m}^{-3}$ and elastic shear limit $\\sigma_{\\text{shear}} \\approx 3 \\times 10^8\\text{ Pa}$. At the base of the mountain, the vertical weight pressure of the overlying rock column is $h\\rho g$, which produces an oblique shearing stress of comparable magnitude inside the base rock. For the mountain not to collapse by flowing plastically outward under its own weight, this base stress must not exceed the elastic shear limit ($h\\rho g \\le \\sigma_{\\text{shear}}$):</p>
 </div>
 
 <div class="flux-key-eq-wrap select-text">
 <div class="flux-key-eq-card">
 <div class="flux-key-eq-math">$$\\begin{aligned}
-h\\rho g &\\approx \\sigma_{\\text{shear}} \\\\[6pt]
-h &\\approx \\frac{\\sigma_{\\text{shear}}}{\\rho g} \\approx \\frac{3 \\times 10^8}{(3 \\times 10^3)(10)} = 10^4\\text{ m} = 10\\text{ km}
+h\\rho g &\\le \\sigma_{\\text{shear}} \\\\[6pt]
+h_{\\max} &\\approx \\frac{\\sigma_{\\text{shear}}}{\\rho g} \\approx \\frac{3 \\times 10^8}{(3 \\times 10^3)(10)} = 10^4\\text{ m} = 10\\text{ km}
 \\end{aligned}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (8.15)">(8.15)</span>
+</div>
+<div class="flux-key-eq-meta">Upper Bound on Earth &middot; SI Unit: m</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$h_{\\max}$</dt><dd class="flux-where-desc">Maximum stable mountain height <span class="flux-where-unit">(m or km)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma_{\\text{shear}}$</dt><dd class="flux-where-desc">Elastic shear limit of rock <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\rho, g$</dt><dd class="flux-where-desc">Rock density <span class="flux-where-unit">(kg m⁻³)</span> &amp; gravity <span class="flux-where-unit">(m s⁻²)</span></dd></div>
+</dl>
 </div>
 </div>
 
 <div class="c11-notes-lines">
-<p><em>(Consistent with Mount Everest at $\\approx 8.85\\text{ km}$ — taller peaks would flow plastically outward under their own base shear stress.)</em></p>
+<p>This order-of-magnitude limit matches Earth's tallest peak, <strong>Mount Everest ($\\approx 8.85\\text{ km}$)</strong>, remarkably well—any mountain taller than about $10\\text{ km}$ would yield plastically at its base under its own weight.</p>
 </div>`,
   },
 
@@ -1108,81 +1275,201 @@ h &\\approx \\frac{\\sigma_{\\text{shear}}}{\\rho g} \\approx \\frac{3 \\times 1
     category: 'derivations',
     blockType: 'symbols',
     blockLabel: 'SYMBOLS & PHYSICAL QUANTITIES',
-    title: 'Formula Sheet: Complete Ch 8 Formulas, SI Units & Dimensions',
-    sourceBadge: 'NCERT §8.1–8.6 · Complete Summary',
-    pyqTag: 'High-Yield Formula & Dimensional Reference',
-    content: `<p>Quick revision sheet covering every rationalised formula, SI unit, and dimensional formula across <strong>Sections 8.1–8.6</strong>:</p>
+    title: 'Formula Sheet: Complete Ch 8 Symbols, Formulas & SI Units',
+    sourceBadge: 'NCERT §8.1–8.6 · Master Reference',
+    pyqTag: 'Final Revision Table & Symbol Glossary',
+    content: `<p>Complete quick-revision reference for <strong>Class XI Chapter 8 (Mechanical Properties of Solids)</strong> in exact NCERT sequence (§8.2–§8.6), followed by a 30-second symbol glossary.</p>
+
+<div class="c11-notes-lines">
+<h3>1. Master Formula Reference Table</h3>
+</div>
 
 <div class="overflow-x-auto my-2">
 <table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
 <thead>
 <tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Concept</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Key Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Sec.</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Quantity / Law</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Equation</th>
 <th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
 <th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Dimensions</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
 <tr>
-<td class="px-3 py-2 font-semibold">Tensile / Compressive Stress</td>
+<td class="px-3 py-2 font-mono">8.2</td>
+<td class="px-3 py-2 font-semibold">Normal Stress</td>
 <td class="px-3 py-2">$\\sigma = \\dfrac{F}{A}$</td>
-<td class="px-3 py-2">$\\text{N m}^{-2}$ or $\\text{Pa}$</td>
-<td class="px-3 py-2">$[ML^{-1}T^{-2}]$</td>
+<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
+<td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td>
 </tr>
 <tr>
+<td class="px-3 py-2 font-mono">8.2</td>
 <td class="px-3 py-2 font-semibold">Longitudinal / Shear / Volume Strain</td>
-<td class="px-3 py-2">$\\dfrac{\\Delta L}{L}, \\quad \\theta = \\dfrac{\\Delta x}{L}, \\quad \\dfrac{\\Delta V}{V}$</td>
+<td class="px-3 py-2">$\\dfrac{\\Delta L}{L},\\ \\theta = \\dfrac{\\Delta x}{L},\\ \\dfrac{\\Delta V}{V}$</td>
 <td class="px-3 py-2">Unitless</td>
-<td class="px-3 py-2">$[M^0L^0T^0]$</td>
+<td class="px-3 py-2">$[M^0 L^0 T^0]$</td>
 </tr>
 <tr>
+<td class="px-3 py-2 font-mono">8.3</td>
+<td class="px-3 py-2 font-semibold">Hooke's Law</td>
+<td class="px-3 py-2">$\\sigma = k\\,\\varepsilon$</td>
+<td class="px-3 py-2">$k:\\ \\text{Pa}$</td>
+<td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-mono">8.5.1</td>
 <td class="px-3 py-2 font-semibold">Young's Modulus ($Y$)</td>
 <td class="px-3 py-2">$Y = \\dfrac{FL}{A\\,\\Delta L}$</td>
-<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
-<td class="px-3 py-2">$[ML^{-1}T^{-2}]$</td>
+<td class="px-3 py-2">$\\text{Pa}$</td>
+<td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td>
 </tr>
 <tr>
+<td class="px-3 py-2 font-mono">8.5.2</td>
 <td class="px-3 py-2 font-semibold">Shear Modulus ($G$)</td>
-<td class="px-3 py-2">$G = \\dfrac{F}{A\\,\\theta} = \\dfrac{FL}{A\\,\\Delta x}$</td>
-<td class="px-3 py-2">$\\text{N m}^{-2}$ ($\\text{Pa}$)</td>
-<td class="px-3 py-2">$[ML^{-1}T^{-2}]$</td>
+<td class="px-3 py-2">$G = \\dfrac{F_{\\parallel}}{A\\,\\theta} = \\dfrac{F_{\\parallel}L}{A\\,\\Delta x}$</td>
+<td class="px-3 py-2">$\\text{Pa}$</td>
+<td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td>
 </tr>
 <tr>
-<td class="px-3 py-2 font-semibold">Bulk Modulus ($B$) &amp; Compressibility</td>
-<td class="px-3 py-2">$B = -\\dfrac{\\Delta P}{\\Delta V / V}, \\quad k = \\dfrac{1}{B}$</td>
-<td class="px-3 py-2">$B:\\ \\text{Pa}, \\quad k:\\ \\text{Pa}^{-1}$</td>
-<td class="px-3 py-2">$k:\\ [M^{-1}LT^{2}]$</td>
+<td class="px-3 py-2 font-mono">8.5.3</td>
+<td class="px-3 py-2 font-semibold">Bulk Modulus ($B$)</td>
+<td class="px-3 py-2">$B = -\\dfrac{\\Delta P}{\\Delta V / V}$</td>
+<td class="px-3 py-2">$\\text{Pa}$</td>
+<td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td>
 </tr>
 <tr>
+<td class="px-3 py-2 font-mono">8.5.3</td>
+<td class="px-3 py-2 font-semibold">Compressibility ($k$)</td>
+<td class="px-3 py-2">$k = \\dfrac{1}{B} = -\\dfrac{1}{\\Delta P}\\left(\\dfrac{\\Delta V}{V}\\right)$</td>
+<td class="px-3 py-2">$\\text{Pa}^{-1}$</td>
+<td class="px-3 py-2">$[M^{-1} L T^2]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-mono">8.5.4</td>
 <td class="px-3 py-2 font-semibold">Poisson's Ratio ($\\sigma$)</td>
-<td class="px-3 py-2">$\\sigma = \\dfrac{\\Delta d / d}{\\Delta L / L}$</td>
+<td class="px-3 py-2">$\\sigma = -\\dfrac{\\Delta d / d}{\\Delta L / L}$</td>
 <td class="px-3 py-2">Unitless</td>
-<td class="px-3 py-2">$[M^0L^0T^0]$</td>
+<td class="px-3 py-2">$[M^0 L^0 T^0]$</td>
 </tr>
 <tr>
+<td class="px-3 py-2 font-mono">8.5.5</td>
 <td class="px-3 py-2 font-semibold">Elastic Potential Energy ($U$)</td>
 <td class="px-3 py-2">$U = \\dfrac{1}{2}F\\,\\Delta L = \\dfrac{YA(\\Delta L)^2}{2L}$</td>
 <td class="px-3 py-2">$\\text{J}$</td>
-<td class="px-3 py-2">$[ML^2T^{-2}]$</td>
+<td class="px-3 py-2">$[M L^2 T^{-2}]$</td>
 </tr>
 <tr>
+<td class="px-3 py-2 font-mono">8.5.5</td>
 <td class="px-3 py-2 font-semibold">Elastic Energy Density ($u$)</td>
 <td class="px-3 py-2">$u = \\dfrac{1}{2}\\sigma\\varepsilon = \\dfrac{1}{2}Y\\varepsilon^2 = \\dfrac{\\sigma^2}{2Y}$</td>
 <td class="px-3 py-2">$\\text{J m}^{-3}$</td>
-<td class="px-3 py-2">$[ML^{-1}T^{-2}]$</td>
+<td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td>
 </tr>
 <tr>
+<td class="px-3 py-2 font-mono">8.5.5</td>
+<td class="px-3 py-2 font-semibold">Self-Weight Elongation ($\\Delta L$)</td>
+<td class="px-3 py-2">$\\Delta L = \\dfrac{MgL}{2AY} = \\dfrac{\\rho g L^2}{2Y}$</td>
+<td class="px-3 py-2">$\\text{m}$</td>
+<td class="px-3 py-2">$[L]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-mono">8.6.1</td>
+<td class="px-3 py-2 font-semibold">Crane Rope Minimum Area ($A$)</td>
+<td class="px-3 py-2">$A = \\pi r^2 \\ge \\dfrac{Mg}{\\sigma_y}$</td>
+<td class="px-3 py-2">$\\text{m}^2$</td>
+<td class="px-3 py-2">$[L^2]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-mono">8.6.2</td>
 <td class="px-3 py-2 font-semibold">Beam Midspan Sag ($\\delta$)</td>
 <td class="px-3 py-2">$\\delta = \\dfrac{W l^3}{4 b d^3 Y}$</td>
 <td class="px-3 py-2">$\\text{m}$</td>
 <td class="px-3 py-2">$[L]$</td>
 </tr>
 <tr>
-<td class="px-3 py-2 font-semibold">Max Mountain Height</td>
-<td class="px-3 py-2">$h \\approx \\dfrac{\\sigma_{\\text{shear}}}{\\rho g} \\approx 10\\text{ km}$</td>
+<td class="px-3 py-2 font-mono">8.6.3</td>
+<td class="px-3 py-2 font-semibold">Max Mountain Height ($h_{\\max}$)</td>
+<td class="px-3 py-2">$h_{\\max} \\approx \\dfrac{\\sigma_{\\text{shear}}}{\\rho g} \\approx 10\\text{ km}$</td>
 <td class="px-3 py-2">$\\text{m}$</td>
 <td class="px-3 py-2">$[L]$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="c11-notes-lines">
+<h3>2. Quick Symbol Glossary</h3>
+</div>
+
+<div class="overflow-x-auto my-2">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Symbol</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Meaning</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Symbol</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Meaning</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-3 py-2 font-semibold">$F, F_{\\parallel}$</td>
+<td class="px-3 py-2">Normal / tangential force</td>
+<td class="px-3 py-2">$\\text{N}$</td>
+<td class="px-3 py-2 font-semibold">$A, r, d$</td>
+<td class="px-3 py-2">Area, radius, diameter</td>
+<td class="px-3 py-2">$\\text{m}^2, \\text{m}$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">$L, \\Delta L$</td>
+<td class="px-3 py-2">Original length, elongation</td>
+<td class="px-3 py-2">$\\text{m}$</td>
+<td class="px-3 py-2 font-semibold">$\\Delta x, \\theta$</td>
+<td class="px-3 py-2">Shear shift, shear angle</td>
+<td class="px-3 py-2">$\\text{m}, \\text{rad}$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">$V, \\Delta V$</td>
+<td class="px-3 py-2">Volume, volume change</td>
+<td class="px-3 py-2">$\\text{m}^3$</td>
+<td class="px-3 py-2 font-semibold">$\\Delta P$</td>
+<td class="px-3 py-2">Excess hydraulic pressure</td>
+<td class="px-3 py-2">$\\text{Pa}$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">$\\sigma$</td>
+<td class="px-3 py-2">Stress (or Poisson's ratio in §8.5.4)</td>
+<td class="px-3 py-2">$\\text{Pa}$ (or unitless)</td>
+<td class="px-3 py-2 font-semibold">$\\varepsilon$</td>
+<td class="px-3 py-2">Strain (fractional deformation)</td>
+<td class="px-3 py-2">Unitless</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">$\\sigma_y, \\sigma_u$</td>
+<td class="px-3 py-2">Yield strength, ultimate tensile strength</td>
+<td class="px-3 py-2">$\\text{Pa}$</td>
+<td class="px-3 py-2 font-semibold">$Y, G, B$</td>
+<td class="px-3 py-2">Young's, shear &amp; bulk moduli</td>
+<td class="px-3 py-2">$\\text{Pa}$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">$k$</td>
+<td class="px-3 py-2">Compressibility ($1/B$)</td>
+<td class="px-3 py-2">$\\text{Pa}^{-1}$</td>
+<td class="px-3 py-2 font-semibold">$U, u$</td>
+<td class="px-3 py-2">Elastic energy &amp; energy density</td>
+<td class="px-3 py-2">$\\text{J}, \\text{J m}^{-3}$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">$M, \\rho, g$</td>
+<td class="px-3 py-2">Mass, density, gravity</td>
+<td class="px-3 py-2">$\\text{kg}, \\text{kg m}^{-3}, \\text{m s}^{-2}$</td>
+<td class="px-3 py-2 font-semibold">$W, l, b, d, \\delta$</td>
+<td class="px-3 py-2">Load, span, breadth, depth, sag</td>
+<td class="px-3 py-2">$\\text{N}, \\text{m}$</td>
 </tr>
 </tbody>
 </table>

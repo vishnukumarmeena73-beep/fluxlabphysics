@@ -125,6 +125,7 @@ export const Class11OutlineSidebar: React.FC<Class11OutlineSidebarProps> = ({
             <div className="border-t border-slate-200/80 dark:border-slate-800 px-2.5 py-2 space-y-1 max-h-72 overflow-y-auto bg-[#FAFAFA] dark:bg-[#0B111E]">
               {sections.map((section, idx) => {
                 const parsed = splitSectionHeading(section.title);
+                const isSubSection = Boolean(parsed.numBadge && /^\d+\.\d+\.\d+$/.test(parsed.numBadge));
                 const isActive = activeCategory === 'derivations' && activeSectionId === section.id;
                 return (
                   <button
@@ -135,7 +136,9 @@ export const Class11OutlineSidebar: React.FC<Class11OutlineSidebarProps> = ({
                       setMobileOpen(false);
                       onSelectSection(section.id);
                     }}
-                    className={`w-full text-left px-3 py-2 rounded-xl text-xs transition-colors flex items-start gap-2.5 cursor-pointer ${
+                    className={`w-full text-left py-2 pr-3 rounded-xl text-xs transition-colors flex items-start gap-2.5 cursor-pointer ${
+                      isSubSection ? 'pl-6' : 'pl-3'
+                    } ${
                       isActive
                         ? 'bg-blue-50 dark:bg-sky-950/60 text-blue-900 dark:text-sky-200 border border-blue-200 dark:border-sky-800/80 font-semibold'
                         : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 border border-transparent'
@@ -187,6 +190,7 @@ export const Class11OutlineSidebar: React.FC<Class11OutlineSidebarProps> = ({
         >
           {sections.map((section, idx) => {
             const parsed = splitSectionHeading(section.title);
+            const isSubSection = Boolean(parsed.numBadge && /^\d+\.\d+\.\d+$/.test(parsed.numBadge));
             const isActive = activeCategory === 'derivations' && activeSectionId === section.id;
             return (
               <button
@@ -195,7 +199,9 @@ export const Class11OutlineSidebar: React.FC<Class11OutlineSidebarProps> = ({
                 data-outline-id={section.id}
                 onClick={() => onSelectSection(section.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`w-full text-left px-2.5 py-2 rounded-xl text-xs transition-all flex items-start gap-2 cursor-pointer border-l-2 ${
+                className={`w-full text-left py-2 pr-2.5 rounded-xl text-xs transition-all flex items-start gap-2 cursor-pointer border-l-2 ${
+                  isSubSection ? 'pl-5' : 'pl-2.5'
+                } ${
                   isActive
                     ? 'bg-blue-50/90 dark:bg-sky-950/50 text-blue-950 dark:text-sky-100 border-l-blue-600 dark:border-l-sky-400 font-semibold shadow-2xs'
                     : 'text-slate-600 dark:text-slate-400 border-l-transparent hover:bg-slate-50 dark:hover:bg-slate-900/70 hover:text-slate-900 dark:hover:text-slate-200'
