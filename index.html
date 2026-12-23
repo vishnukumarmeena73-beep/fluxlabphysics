@@ -643,9 +643,9 @@
         <div id="sticky-filter-inner" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
           <div class="flex items-center justify-between gap-2.5 sm:gap-3">
             <div class="relative flex-1 min-w-0">
-              <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth tabular-nums pl-0.5 pr-6 sm:pr-1 py-0.5" style="-webkit-overflow-scrolling: touch;" id="category-tabs-container">
+              <div class="flex flex-nowrap justify-start items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth tabular-nums pl-0.5 pr-6 sm:pr-1 py-0.5" style="-webkit-overflow-scrolling: touch;" id="category-tabs-container">
                 <button type="button" data-cat="derivations" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-xs whitespace-nowrap shrink-0 dark:bg-white dark:text-slate-900 dark:border-white">
-                  Core Derivations <span class="ml-1 opacity-90 text-slate-200 dark:text-slate-700" id="tab-count-derivations">(0)</span>
+                  Chapter Notes <span class="ml-1 opacity-90 text-slate-200 dark:text-slate-700" id="tab-count-derivations">(0)</span>
                 </button>
                 <button type="button" data-cat="examples" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
                   Selected NCERT Examples <span class="ml-1 opacity-75" id="tab-count-examples">(0)</span>
@@ -654,7 +654,7 @@
                   Selected NCERT Exercises <span class="ml-1 opacity-75" id="tab-count-exercises">(0)</span>
                 </button>
                 <button type="button" data-cat="competitive" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
-                  ★ Reference &amp; Competitive Edge <span class="ml-1 opacity-75" id="tab-count-competitive">(0)</span>
+                  ★ CBQ <span class="ml-1 opacity-75" id="tab-count-competitive">(0)</span>
                 </button>
                 <button type="button" data-cat="mcq" class="cat-tab-btn hidden px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
                   MCQ Quiz <span class="ml-1 opacity-75" id="tab-count-mcq">(0)</span>
@@ -991,7 +991,7 @@
         return 'XII';
       }
 
-      const DB_KEY = 'physics_core_db_v42';
+      const DB_KEY = 'physics_core_db_v43';
       const PASSCODE = 'physics2026';
 
       /* ==========================================================================
@@ -2134,13 +2134,13 @@
           state.activeClass === 'Class X' ||
           state.activeClass === 'Class IX' ||
           state.activeClass === 'Class XI';
-        const derivationsNavLabel = isJuniorClass ? 'Chapter Notes' : 'Core Derivations';
-        const derivationsTabLabel = isJuniorClass ? 'Chapter Notes' : 'Core Derivations';
-        const derivationsCounterLabel = isJuniorClass ? 'Chapter Notes' : 'Derivations';
+        const derivationsNavLabel = 'Chapter Notes';
+        const derivationsTabLabel = 'Chapter Notes';
+        const derivationsCounterLabel = 'Chapter Notes';
 
-        const competitiveNavLabel = isJuniorClass ? 'CBQ' : 'Competitive Edge';
-        const competitiveTabLabel = isJuniorClass ? '★ CBQ' : '★ Reference &amp; Competitive Edge';
-        const competitiveCounterLabel = isJuniorClass ? 'CBQ' : 'Competitive Edge';
+        const competitiveNavLabel = 'CBQ';
+        const competitiveTabLabel = '★ CBQ';
+        const competitiveCounterLabel = 'CBQ';
 
         const displayClass = state.activeClass.startsWith('Class ') ? state.activeClass : `Class ${state.activeClass}`;
         el.headerClassBadge.textContent = displayClass;
@@ -2523,7 +2523,10 @@
 
           const focusBtnLabel = isCardFocused
             ? 'Exit Focus'
-            : (isJuniorClass ? (isDeriv ? 'Focus Note' : 'Focus Problem') : 'Focus Derivation');
+            : (isDeriv ? 'Focus Note' : 'Focus');
+          const focusBtnTitle = isCardFocused
+            ? 'Exit Focus View'
+            : (isDeriv ? 'Focus Note' : 'Focus Problem');
 
           card.dataset.classLevel = entry.classLevel;
           card.dataset.category = entry.category;
@@ -2540,30 +2543,48 @@
               })
             : (isDeriv ? 'CONCEPT & CURVE ANALYSIS' : 'STEP-BY-STEP SOLUTION');
 
-          card.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-bold text-slate-700 dark:text-slate-300">${escapeHtml(catMeta.label)}</span>
+          const cleanSourceText = entry.sourceBadge
+            ? String(entry.sourceBadge).replace(/^★\s*/, '').trim()
+            : '';
+          const quietTopicText = pyqTagText
+            ? String(pyqTagText).split('•')[0].trim()
+            : '';
+
+          const headerLeftHtml = isDeriv
+            ? `
                 <span class="card-block-type-pill inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/60">${escapeHtml(cardBlockLabel)}</span>
                 ${pyqBadgeHtml}
                 ${sourceBadgeHtml}
-                <span class="text-slate-400 dark:text-slate-500">&middot;</span>
-                <span class="font-mono text-slate-500 dark:text-slate-400 tabular-nums">Class ${entry.classLevel} &bull; Ch ${entry.chapterNum}</span>
+              `
+            : `
+                ${cleanSourceText
+                  ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50/90 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 whitespace-nowrap shrink-0">${escapeHtml(cleanSourceText)}</span>`
+                  : ''}
+                ${(cleanSourceText && quietTopicText) ? '<span class="text-slate-300 dark:text-slate-600 select-none">&middot;</span>' : ''}
+                ${quietTopicText
+                  ? `<span class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">${escapeHtml(quietTopicText)}</span>`
+                  : ''}
+              `;
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2.5">
+              <div class="flex items-center gap-1.5 min-w-0 ${isDeriv ? 'flex-wrap' : 'flex-nowrap overflow-hidden'}">
+                ${headerLeftHtml}
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-copy-id="${escapeHtml(entry.id)}" title="Copy clean formatted notes for Word, Google Docs, or WhatsApp" class="card-copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-copy-id="${escapeHtml(entry.id)}" title="Copy clean formatted notes for Word, Google Docs, or WhatsApp" class="card-copy-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200/80 dark:border-slate-700/80 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer">
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                     <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
                   </svg>
                   <span>Copy</span>
                 </button>
-                <button type="button" data-focus-id="${escapeHtml(entry.id)}" class="card-focus-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                <button type="button" data-focus-id="${escapeHtml(entry.id)}" title="${escapeHtml(focusBtnTitle)}" class="card-focus-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
                   isCardFocused
                     ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 shadow-xs'
-                    : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 cursor-pointer'
+                    : 'bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border-slate-200/80 dark:border-slate-700/80 cursor-pointer'
                 }">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     ${
                       isCardFocused
                         ? '<path stroke-linecap="round" stroke-linejoin="round" d="M9 9H4V4m11 5h5V4M9 15H4v5m11-5h5v5"/>'

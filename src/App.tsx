@@ -298,7 +298,7 @@ const CLASS11_CHAPTER_LABS: Record<number, Class11ChapterLabSpec> = {
   },
 };
 
-export const DB_STORAGE_KEY = 'physics_core_db_v42';
+export const DB_STORAGE_KEY = 'physics_core_db_v43';
 export const TOP25_STORAGE_KEY = 'physics_core_top25_revised';
 
 export {
@@ -926,6 +926,7 @@ function clearLegacyDbKeysOnce() {
     localStorage.removeItem('physics_core_db_v39');
     localStorage.removeItem('physics_core_db_v40');
     localStorage.removeItem('physics_core_db_v41');
+    localStorage.removeItem('physics_core_db_v42');
     }
   } catch (_) {
     // ignore initialization errors
@@ -2686,7 +2687,7 @@ export function updateDynamicCategoryLabels(overrideClass?: string): void {
   // 1. Top navigation bar tabs
   const derivationsNavBtn = document.querySelector<HTMLElement>('.header-cat-link[data-nav-cat="derivations"]');
   if (derivationsNavBtn) {
-    const target = isJunior ? 'Chapter Notes' : 'Core Derivations';
+    const target = 'Chapter Notes';
     if (derivationsNavBtn.textContent !== target) {
       derivationsNavBtn.textContent = target;
     }
@@ -2694,7 +2695,7 @@ export function updateDynamicCategoryLabels(overrideClass?: string): void {
 
   const competitiveNavBtn = document.querySelector<HTMLElement>('.header-cat-link[data-nav-cat="competitive"]');
   if (competitiveNavBtn) {
-    const target = isJunior ? 'CBQ' : 'Competitive Edge';
+    const target = 'CBQ';
     if (competitiveNavBtn.textContent !== target) {
       competitiveNavBtn.textContent = target;
     }
@@ -2703,7 +2704,7 @@ export function updateDynamicCategoryLabels(overrideClass?: string): void {
   // 2. Chapter "Filter High-Yield Content" filter pills
   const catDerivBtn = document.querySelector<HTMLElement>('.cat-tab-btn[data-cat="derivations"]');
   if (catDerivBtn) {
-    const label = isJunior ? 'Chapter Notes' : 'Core Derivations';
+    const label = 'Chapter Notes';
     const countEl = document.getElementById('tab-count-derivations');
     const countVal = countEl?.textContent?.replace(/[()]/g, '').trim() || '0';
     const isActive = catDerivBtn.classList.contains('bg-slate-900') || portalState?.activeCategory === 'derivations';
@@ -2719,7 +2720,7 @@ export function updateDynamicCategoryLabels(overrideClass?: string): void {
 
   const catCompBtn = document.querySelector<HTMLElement>('.cat-tab-btn[data-cat="competitive"]');
   if (catCompBtn) {
-    const label = isJunior ? '★ CBQ' : '★ Reference &amp; Competitive Edge';
+    const label = '★ CBQ';
     const countEl = document.getElementById('tab-count-competitive');
     const countVal = countEl?.textContent?.replace(/[()]/g, '').trim() || '0';
     const isActive = catCompBtn.classList.contains('bg-slate-900') || portalState?.activeCategory === 'competitive';
@@ -2741,9 +2742,7 @@ export function updateDynamicCategoryLabels(overrideClass?: string): void {
       if (rawText.includes('Derivations:') || rawText.includes('Chapter Notes:')) {
         const strong = span.querySelector('strong');
         const countVal = strong ? strong.textContent : '0';
-        const expected = isJunior
-          ? `Chapter Notes: <strong class="text-slate-900 dark:text-white font-bold">${countVal}</strong>`
-          : `Derivations: <strong class="text-slate-900 dark:text-white font-bold">${countVal}</strong>`;
+        const expected = `Chapter Notes: <strong class="text-slate-900 dark:text-white font-bold">${countVal}</strong>`;
         if (span.innerHTML !== expected) {
           span.innerHTML = expected;
         }
@@ -2751,9 +2750,7 @@ export function updateDynamicCategoryLabels(overrideClass?: string): void {
       if (rawText.includes('Competitive Edge:') || rawText.includes('CBQ:')) {
         const strong = span.querySelector('strong');
         const countVal = strong ? strong.textContent : '0';
-        const expected = isJunior
-          ? `CBQ: <strong class="text-slate-900 dark:text-white font-bold">${countVal}</strong>`
-          : `Competitive Edge: <strong class="text-slate-900 dark:text-white font-bold">${countVal}</strong>`;
+        const expected = `CBQ: <strong class="text-slate-900 dark:text-white font-bold">${countVal}</strong>`;
         if (span.innerHTML !== expected) {
           span.innerHTML = expected;
         }
@@ -2776,14 +2773,16 @@ export function updateDynamicCategoryLabels(overrideClass?: string): void {
       });
 
       // Update Focus button label
-      const focusBtnSpan = article.querySelector<HTMLElement>('.card-focus-btn span');
-      if (focusBtnSpan && focusBtnSpan.textContent !== 'Exit Focus') {
+      const focusBtn = article.querySelector<HTMLElement>('.card-focus-btn');
+      const focusBtnSpan = focusBtn?.querySelector<HTMLElement>('span');
+      if (focusBtn && focusBtnSpan && focusBtnSpan.textContent !== 'Exit Focus') {
         const cat = article.dataset.category || portalState?.activeCategory || 'derivations';
         const isDeriv = cat === 'derivations' || cat === 'Core Derivations';
-        const expected = isJunior ? (isDeriv ? 'Focus Note' : 'Focus Problem') : 'Focus Derivation';
+        const expected = isDeriv ? 'Focus Note' : 'Focus';
         if (focusBtnSpan.textContent !== expected) {
           focusBtnSpan.textContent = expected;
         }
+        focusBtn.setAttribute('title', isDeriv ? 'Focus Note' : 'Focus Problem');
       }
     });
 

@@ -1108,7 +1108,7 @@ eV &= (1.6 \\times 10^{-19}\\text{ C})(3.0 \\times 10^4\\text{ V}) = 4.8 \\times
     classLevel: 'XII',
     chapterNum: 11,
     category: 'exercises',
-    title: 'NCERT Ex. 11.2: Caesium Photoemission (Kₘₐₓ, V₀ & vₘₐₓ)',
+    title: 'NCERT Ex. 11.2: Caesium Photoemission ($K_{\\max}$, $V_0$ & $v_{\\max}$)',
     sourceBadge: 'NCERT Exercise 11.2',
     pyqTag: 'Einstein Equation • Electron Speed',
     content: `<div class="flux-prob-wrap">
@@ -1417,7 +1417,7 @@ E &= \\frac{hc}{\\lambda e} = \\frac{(6.626 \\times 10^{-34})(3.0 \\times 10^8)}
     chapterNum: 11,
     category: 'competitive',
     cbqGroup: 'numerical',
-    title: 'CBQ 1: Two-Wavelength Measurement of h & φ₀',
+    title: 'CBQ 1: Two-Wavelength Measurement of $h$ & $\\phi_0$',
     sourceBadge: 'Halliday–Resnick–Walker',
     pyqTag: 'Simultaneous Einstein Equations',
     content: `<div class="flux-prob-wrap">
@@ -1758,7 +1758,7 @@ p &= \\sqrt{3 m_n k_B T} = \\sqrt{3(1.675 \\times 10^{-27})(1.38 \\times 10^{-23
     chapterNum: 11,
     category: 'competitive',
     cbqGroup: 'conceptual',
-    title: 'CBQ 10: Two-Metal V₀ vs. ν Diagnostic (Metal P vs. Metal Q)',
+    title: 'CBQ 10: Two-Metal $V_0$ vs. $\\nu$ Diagnostic (Metal P vs. Metal Q)',
     sourceBadge: 'CBSE Graph-Based CBQ',
     pyqTag: 'Millikan Diagnostic • 4 Sub-Parts',
     questionDiagram: renderCh11ProblemDiagramHtml('cbq10_q'),
