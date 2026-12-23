@@ -1,4 +1,5 @@
 import type { PhysicsEntry, PrebuiltDiagram } from './types';
+import { renderCh10DiagramHtml } from '../components/Ch10ThermalDiagrams';
 
 export const CLASS11_CH10_DRIVE_LINK =
   'https://drive.google.com/drive/folders/1-fluxlab-class11-ch10-thermal-matter';
@@ -186,366 +187,526 @@ export const CLASS11_CH10_DIAGRAMS: Record<string, PrebuiltDiagram> = {
 
 export const CLASS11_CH10_ENTRIES: PhysicsEntry[] = [
   /* ==========================================================================
-     1. CHAPTER NOTES (5 High-Yield Short-Notes Cards)
+     1. CHAPTER NOTES (Exact Rationalized NCERT 2026–27 Outline — Phase 1/5)
      ========================================================================== */
   {
     id: 'xi-10-not-1',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'derivations',
-    title: '10.1 Temperature Scales & Ideal Gas Thermometry',
-    sourceBadge: 'NCERT Ch 10 §10.1–10.4',
-    pyqTag: 'NCERT Ch 10 • Temperature Scales & Absolute Zero',
-    content: `[STATEMENT]
-- **Heat vs. Temperature:** **Heat ($Q$, unit $\\text{J}$; $1\\text{ cal} = 4.186\\text{ J}$)** is thermal energy in transit due to $\\Delta T$; **Temperature ($T$, unit $\\text{K}$)** measures average molecular kinetic energy and determines the direction of heat flow.
-- **Scale Conversion Spotlight:**
-$$\\frac{T_C}{5} = \\frac{T_F - 32}{9} = \\frac{T_K - 273.15}{5} \\qquad \\left(\\Delta T_C = \\Delta T_K = \\frac{5}{9}\\Delta T_F\\right)$$
-[/STATEMENT]
+    blockType: 'concept',
+    blockLabel: 'CONCEPT OVERVIEW',
+    title: '10.1 Introduction',
+    sourceBadge: 'NCERT §10.1',
+    pyqTag: 'Role-Model Edition • Phase 1 of 5',
+    content: `<div id="ch10-intro" class="scroll-mt-32 c11-notes-lines">
+<p>Thermal properties govern how matter responds to heating and cooling—from fitting iron rims tightly onto wooden cart wheels to driving sea breezes and coastal climates.</p>
+<p>In this chapter we quantify <strong>temperature and heat</strong>, <strong>thermal expansion and stress</strong>, <strong>specific and latent heat</strong>, <strong>heat transfer</strong>, and <strong>Newton's law of cooling</strong>.</p>
+</div>
 
-[DERIVATION]
-* **Absolute Zero:** Universal minimum temperature **$0\\text{ K} = -273.15^\\circ\\text{C}$**, where extrapolated $P\\text{–}T$ curves of all low-density ideal gases converge to zero pressure ($PV = \\mu RT$).
-* **Triple Point of Water:** Standard calibration fixed point at **$273.16\\text{ K}$ ($0.01^\\circ\\text{C}$)** where solid ice, liquid water, and water vapour coexist stably.
-* **Celsius–Fahrenheit Coincidence:** Solving $T_C = \\frac{5}{9}(T_F - 32)$ with $T_C = T_F$ gives exact equality at **$-40^\\circ\\text{C} = -40^\\circ\\text{F}$**.
-[/DERIVATION]
-
-[RESULT]
-$$\\frac{T_C}{5} = \\frac{T_F - 32}{9} = \\frac{T_K - 273.15}{5} \\qquad \\text{Absolute Zero } = -273.15^\\circ\\text{C} = 0\\text{ K}$$
-[/RESULT]
-
-[TIP]
-**Exam Trap:** Temperature *intervals* do **not** add $32$ or $273.15$ — a $10\\text{ K}$ rise equals exact $10^\\circ\\text{C}$ and $18^\\circ\\text{F}$ ($\\Delta T_F = \\frac{9}{5}\\Delta T_C$).
-[/TIP]`,
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Chapter Roadmap &bull; Latest Rationalized NCERT (2026–27)</div>
+<p><strong>§10.1–10.5 (Rebuilt):</strong> Temperature, scales, absolute zero, expansion ratios, anomalous water, and thermal stress. &nbsp;&bull;&nbsp; <strong>§10.6–10.10:</strong> Specific heat, calorimetry, phase change, heat transfer, and Newton's law of cooling.</p>
+</div>`,
   },
+
   {
     id: 'xi-10-not-2',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'derivations',
-    title: '10.2 Thermal Expansion, Thermal Stress & Anomalous Water',
-    sourceBadge: 'NCERT Ch 10 §10.5',
-    pyqTag: 'NCERT Ch 10 • Thermal Expansion, Stress & Water Anomaly',
-    content: `[STATEMENT]
-- **Expansion Formula Spotlights ($\\text{K}^{-1}$):**
-$$\\text{Linear: } \\Delta L = \\alpha L\\Delta T \\qquad \\text{Area: } \\Delta A = \\beta A\\Delta T \\qquad \\text{Volume: } \\Delta V = \\gamma V\\Delta T$$
-- **Isotropic Solid Ratio:** **$\\alpha : \\beta : \\gamma = 1 : 2 : 3$** ($\\beta = 2\\alpha_l,\\; \\gamma = 3\\alpha_l$).
-- **Ideal Gas at Constant $P$:** Differentiating $PV = \\mu RT$ at fixed $P$ gives **$\\gamma = \\dfrac{1}{T}$**.
-[/STATEMENT]
-
-[DIAGRAM:XI11_CH10_ANOMALOUS_WATER]
-
-[DERIVATION]
-<details class="flux-derivation-box" id="deriv-ch10-expansion-ratio">
-<summary><span class="flux-deriv-summary-left"><span class="flux-deriv-pill">Derivation</span> <strong>Expansion Coefficient Ratio $\\alpha_l : \\beta : \\gamma = 1 : 2 : 3$ (Binomial &amp; Geometric Proof)</strong></span><span class="flux-deriv-chevron" aria-hidden="true">▾</span></summary>
-<div class="flux-derivation-body">
-<div class="flux-deriv-diagram-frame">
-<svg class="flux-deriv-svg" viewBox="0 0 540 235" width="100%" role="img" aria-label="Isotropic square area expansion delta A equals 2 l0 delta l and 3D cube volume expansion delta V equals 3 l0 squared delta l">
-<rect x="6" y="6" width="240" height="223" rx="10" class="ds-panel"/>
-<rect x="256" y="6" width="278" height="223" rx="10" class="ds-panel"/>
-<text x="126" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">2D Square: ΔA ≈ 2 l₀ Δl</text>
-<rect x="52" y="68" width="104" height="104" class="ds-sky-f" fill-opacity="0.45"/>
-<rect x="52" y="68" width="104" height="104" fill="none" class="ds-sky-s" stroke-width="1.8"/>
-<rect x="156" y="68" width="24" height="104" class="ds-amber-f" fill-opacity="0.5"/>
-<rect x="156" y="68" width="24" height="104" fill="none" class="ds-amber-s" stroke-width="1.4"/>
-<rect x="52" y="44" width="104" height="24" class="ds-amber-f" fill-opacity="0.5"/>
-<rect x="52" y="44" width="104" height="24" fill="none" class="ds-amber-s" stroke-width="1.4"/>
-<rect x="156" y="44" width="24" height="24" class="ds-rose-f" fill-opacity="0.4"/>
-<rect x="156" y="44" width="24" height="24" fill="none" class="ds-rose-s" stroke-width="1.3" stroke-dasharray="3 2"/>
-<text x="104" y="124" text-anchor="middle" font-size="12" font-weight="700" class="ds-ink">A₀ = l₀²</text>
-<text x="104" y="60" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">l₀ Δl</text>
-<text x="187" y="124" text-anchor="start" font-size="11" font-weight="700" class="ds-ink">l₀ Δl</text>
-<text x="187" y="59" text-anchor="start" font-size="10.5" font-weight="600" class="ds-ink">(Δl)² ≈ 0</text>
-<text x="104" y="191" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">l₀</text>
-<text x="168" y="191" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">Δl</text>
-<text x="36" y="124" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">l₀</text>
-<text x="36" y="59" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">Δl</text>
-<text x="395" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">3D Cube: ΔV ≈ 3 l₀² Δl</text>
-<polygon points="395,60 449,91 395,122 341,91" class="ds-sky-f" fill-opacity="0.45"/>
-<polygon points="341,91 395,122 395,184 341,153" class="ds-sky-f" fill-opacity="0.35"/>
-<polygon points="395,122 449,91 449,153 395,184" class="ds-sky-f" fill-opacity="0.55"/>
-<polygon points="395,60 449,91 395,122 341,91" fill="none" class="ds-sky-s" stroke-width="1.5"/>
-<polygon points="341,91 395,122 395,184 341,153" fill="none" class="ds-sky-s" stroke-width="1.5"/>
-<polygon points="395,122 449,91 449,153 395,184" fill="none" class="ds-sky-s" stroke-width="1.5"/>
-<polygon points="395,46 449,77 395,108 341,77" class="ds-amber-f" fill-opacity="0.45"/>
-<polygon points="341,77 395,108 395,122 341,91" class="ds-amber-f" fill-opacity="0.35"/>
-<polygon points="395,108 449,77 449,91 395,122" class="ds-amber-f" fill-opacity="0.5"/>
-<polygon points="395,46 449,77 395,108 341,77" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<polygon points="341,77 395,108 395,122 341,91" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<polygon points="395,108 449,77 449,91 395,122" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<polygon points="329,98 383,129 383,191 329,160" class="ds-amber-f" fill-opacity="0.45"/>
-<polygon points="341,91 395,122 383,129 329,98" class="ds-amber-f" fill-opacity="0.3"/>
-<polygon points="395,122 383,129 383,191 395,184" class="ds-amber-f" fill-opacity="0.5"/>
-<polygon points="329,98 383,129 383,191 329,160" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<polygon points="341,91 395,122 383,129 329,98" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<polygon points="395,122 383,129 383,191 395,184" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<polygon points="407,129 461,98 461,160 407,191" class="ds-amber-f" fill-opacity="0.45"/>
-<polygon points="395,122 449,91 461,98 407,129" class="ds-amber-f" fill-opacity="0.3"/>
-<polygon points="395,122 407,129 407,191 395,184" class="ds-amber-f" fill-opacity="0.5"/>
-<polygon points="407,129 461,98 461,160 407,191" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<polygon points="395,122 449,91 461,98 407,129" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<polygon points="395,122 407,129 407,191 395,184" fill="none" class="ds-amber-s" stroke-width="1.3"/>
-<text x="395" y="81" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink ds-label">l₀² Δl</text>
-<text x="356" y="148" text-anchor="middle" font-size="10.5" font-weight="700" class="ds-ink ds-label">l₀² Δl</text>
-<text x="434" y="148" text-anchor="middle" font-size="10.5" font-weight="700" class="ds-ink ds-label">l₀² Δl</text>
-<text x="395" y="213" text-anchor="middle" font-size="10.5" font-weight="600" class="ds-ink">3 outer slabs = 3(l₀² Δl); edge/corner terms ≈ 0</text>
-</svg>
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: '10.2 Temperature and Heat',
+    sourceBadge: 'NCERT §10.2',
+    pyqTag: 'SI Units • Dimensions • Heat vs. Temperature',
+    content: `<div id="ch10-temp-heat" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Temperature ($T$):</strong> Relative measure of the degree of hotness or coldness of a body; determines the <strong>direction of spontaneous heat flow</strong> (from higher $T$ to lower $T$ until thermal equilibrium is reached). SI unit: kelvin ($\\text{K}$).</p>
+<p><strong>Heat ($Q$):</strong> Form of energy <strong>in transit</strong> between a system and its surroundings solely due to a temperature difference. SI unit: joule ($\\text{J}$); Dimensions: $[M L^2 T^{-2}]$ ($1\\text{ cal} = 4.186\\text{ J}$).</p>
 </div>
-<h4 class="flux-deriv-subhead">Zero-Skipped-Step Binomial &amp; Geometric Proof</h4>
-<ol class="flux-deriv-steps">
-<li>Consider an isotropic solid cube of initial edge $l_0$, face area $A_0 = l_0^2$, and volume $V_0 = l_0^3$. Upon heating by $\\Delta T$, each edge expands identically:
-$$l = l_0(1 + \\alpha_l\\,\\Delta T) \\qquad \\text{with } \\Delta l = l_0\\,\\alpha_l\\,\\Delta T$$</li>
-<li><strong>Area Expansion ($\\beta = 2\\alpha_l$):</strong> Square $l = l_0(1 + \\alpha_l\\,\\Delta T)$ using $(1 + x)^2 = 1 + 2x + x^2$:
-$$A = l^2 = l_0^2(1 + \\alpha_l\\,\\Delta T)^2 = A_0\\left[1 + 2\\alpha_l\\,\\Delta T + (\\alpha_l\\,\\Delta T)^2\\right]$$</li>
-<li>Drop the second-order small term <em>(since $\\alpha_l \\sim 10^{-5}\\text{ K}^{-1} \\implies (\\alpha_l\\Delta T)^2 \\ll \\alpha_l\\Delta T$, matching the neglected corner $(\\Delta l)^2$)</em>:
-$$A \\approx A_0(1 + 2\\alpha_l\\,\\Delta T) \\implies \\Delta A = A - A_0 = 2\\,A_0\\,\\alpha_l\\,\\Delta T$$
-Compare with defining equation $\\Delta A = \\beta\\,A_0\\,\\Delta T$ <em>(dividing both sides by $A_0\\Delta T$)</em>:
-$$\\beta = 2\\alpha_l$$</li>
-<li><strong>Volume Expansion ($\\gamma = 3\\alpha_l$):</strong> Cube $l = l_0(1 + \\alpha_l\\,\\Delta T)$ using $(1 + x)^3 = 1 + 3x + 3x^2 + x^3$:
-$$V = l^3 = l_0^3(1 + \\alpha_l\\,\\Delta T)^3 = V_0\\left[1 + 3\\alpha_l\\,\\Delta T + 3(\\alpha_l\\,\\Delta T)^2 + (\\alpha_l\\,\\Delta T)^3\\right]$$</li>
-<li>Drop higher-order terms in $(\\alpha_l\\Delta T)^2$ and $(\\alpha_l\\Delta T)^3$ <em>(omitting the tiny edge prisms $3l_0(\\Delta l)^2$ and corner cube $(\\Delta l)^3$)</em>:
-$$V \\approx V_0(1 + 3\\alpha_l\\,\\Delta T) \\implies \\Delta V = V - V_0 = 3\\,V_0\\,\\alpha_l\\,\\Delta T$$
-Compare with defining equation $\\Delta V = \\gamma\\,V_0\\,\\Delta T$ <em>(dividing both sides by $V_0\\Delta T$)</em>:
-$$\\gamma = 3\\alpha_l$$</li>
-<li>Divide the three coefficients by $\\alpha_l$ to obtain the universal isotropic ratio:
-$$\\alpha_l : \\beta : \\gamma = \\alpha_l : 2\\alpha_l : 3\\alpha_l = 1 : 2 : 3$$</li>
-</ol>
-</div>
-</details>
 
-<details class="flux-derivation-box" id="deriv-ch10-ideal-gas-gamma">
-<summary><span class="flux-deriv-summary-left"><span class="flux-deriv-pill">Derivation</span> <strong>Isobaric Volume Expansion Coefficient of an Ideal Gas ($\\gamma = 1/T$)</strong></span><span class="flux-deriv-chevron" aria-hidden="true">▾</span></summary>
-<div class="flux-derivation-body">
-<div class="flux-deriv-diagram-frame">
-<svg class="flux-deriv-svg" viewBox="0 0 540 235" width="100%" role="img" aria-label="Isobaric piston-cylinder gas expansion and hyperbolic curve gamma equals 1/T vs absolute temperature T">
-<defs>
-<marker id="deriv-ch10-gas-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8 z" class="ds-axis-f"/></marker>
-</defs>
-<rect x="6" y="6" width="236" height="223" rx="10" class="ds-panel"/>
-<rect x="250" y="6" width="284" height="223" rx="10" class="ds-panel"/>
-<text x="124" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">Isobaric Gas Cylinder (P const.)</text>
-<rect x="76" y="132" width="88" height="66" class="ds-sky-f" fill-opacity="0.32"/>
-<rect x="76" y="94" width="88" height="38" class="ds-amber-f" fill-opacity="0.44"/>
-<polyline points="76,54 76,198 164,198 164,54" fill="none" class="ds-ink-s" stroke-width="2.2"/>
-<rect x="76" y="124" width="88" height="8" class="ds-muted" fill-opacity="0.25" stroke-width="1.3"/>
-<rect x="76" y="86" width="88" height="8" fill="none" class="ds-indigo-s" stroke-width="1.4" stroke-dasharray="3 2"/>
-<line x1="120" y1="50" x2="120" y2="83" class="ds-rose-s" stroke-width="2" marker-end="url(#deriv-ch10-gas-arr)"/>
-<text x="120" y="44" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">P = const.</text>
-<text x="120" y="170" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">V, T</text>
-<text x="120" y="117" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">ΔV</text>
-<line x1="176" y1="130" x2="176" y2="96" class="ds-axis" stroke-width="1.3" marker-end="url(#deriv-ch10-gas-arr)"/>
-<text x="184" y="116" text-anchor="start" font-size="11" font-weight="700" class="ds-ink">+ΔT</text>
-<text x="124" y="216" text-anchor="middle" font-size="10.5" font-weight="600" class="ds-ink">Heating expands V → V + ΔV</text>
-<text x="392" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">Hyperbolic Law γ(T) = 1/T</text>
-<line x1="295" y1="198" x2="508" y2="198" class="ds-axis" stroke-width="1.5" marker-end="url(#deriv-ch10-gas-arr)"/>
-<line x1="295" y1="198" x2="295" y2="42" class="ds-axis" stroke-width="1.5" marker-end="url(#deriv-ch10-gas-arr)"/>
-<polyline points="327,54.3 335,83 345,106 355,121.3 370,136.7 390,149.6 415,159.7 445,167.3 475,172.4 500,175.6" fill="none" class="ds-indigo-s" stroke-width="2.4" stroke-linecap="round"/>
-<line x1="360" y1="127" x2="360" y2="198" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="295" y1="127" x2="360" y2="127" class="ds-muted" stroke-width="1" stroke-dasharray="3 3"/>
-<circle cx="360" cy="127" r="3.6" class="ds-amber-f" stroke="currentColor" stroke-width="1"/>
-<text x="302" y="40" text-anchor="start" font-size="11" font-weight="700" class="ds-ink">γ (K⁻¹)</text>
-<text x="278" y="131" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">γ₀</text>
-<text x="360" y="214" text-anchor="middle" font-size="10.5" font-weight="700" class="ds-ink">273 K</text>
-<text x="492" y="214" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">T (K)</text>
-<line x1="402" y1="98" x2="366" y2="123" class="ds-axis" stroke-width="1.2" marker-end="url(#deriv-ch10-gas-arr)"/>
-<text x="448" y="84" text-anchor="middle" font-size="10.5" font-weight="700" class="ds-ink">STP (273.15 K):</text>
-<text x="448" y="99" text-anchor="middle" font-size="10.5" font-weight="700" class="ds-ink">γ = 3.66×10⁻³ K⁻¹</text>
-<text x="456" y="152" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink ds-label">γ = 1 / T</text>
-</svg>
-</div>
-<h4 class="flux-deriv-subhead">Zero-Skipped-Step Isobaric Ideal Gas Proof</h4>
-<ol class="flux-deriv-steps">
-<li>Start from the <strong>Ideal Gas Equation of State</strong> for $\\mu$ moles at absolute temperature $T$ (in kelvin):
-$$P V = \\mu R T$$</li>
-<li>Increase temperature by $\\Delta T$ at constant pressure ($P = \\text{constant}$), causing volume to expand from $V$ to $V + \\Delta V$:
-$$P(V + \\Delta V) = \\mu R(T + \\Delta T) \\implies P V + P\\,\\Delta V = \\mu R T + \\mu R\\,\\Delta T$$</li>
-<li>Subtract initial state $P V = \\mu R T$ from both sides <em>(equivalently, take isobaric differentials with $dP = 0$)</em>:
-$$P\\,\\Delta V = \\mu R\\,\\Delta T$$</li>
-<li>Divide the left-hand side by $P V$ and the right-hand side by $\\mu R T$ <em>(permissible since $P V = \\mu R T$)</em>:
-$$\\frac{P\\,\\Delta V}{P V} = \\frac{\\mu R\\,\\Delta T}{\\mu R T} \\implies \\frac{\\Delta V}{V} = \\frac{\\Delta T}{T}$$</li>
-<li>Divide both sides by $\\Delta T$ to match the defining equation $\\gamma = \\frac{1}{V}\\frac{\\Delta V}{\\Delta T}$ at constant pressure:
-$$\\gamma_{\\text{ideal gas}} = \\frac{1}{V}\\frac{\\Delta V}{\\Delta T} = \\frac{1}{T}$$</li>
-<li>Evaluate at standard temperature $T = 273.15\\text{ K}$ <em>(verifying Charles's / Gay-Lussac's gas expansion coefficient)</em>:
-$$\\gamma_{\\text{STP}} = \\frac{1}{273.15\\text{ K}} \\approx 3.66 \\times 10^{-3}\\text{ K}^{-1}$$</li>
-</ol>
-</div>
-</details>
-
-* **Density Drop on Heating:** Expanding volume lowers density linearly: $\\rho' \\approx \\rho(1 - \\gamma\\Delta T)$.
-* **Thermal Stress (Clamped Rod):** Preventing expansion produces compressive stress $\\sigma_{\\text{th}} = Y\\alpha\\Delta T$ and thrust $F = YA\\alpha\\Delta T$ (**independent of rod length $L$**!).
-* **Anomalous Expansion of Water:** Water **contracts** from $0^\\circ\\text{C} \\to 4^\\circ\\text{C}$ and reaches **maximum density ($1000\\text{ kg m}^{-3}$) at $4^\\circ\\text{C}$** — so surface ice floats on winter lakes and insulates $4^\\circ\\text{C}$ liquid water below for aquatic life.
-[/DERIVATION]
-
-[RESULT]
-$$\\alpha : \\beta : \\gamma = 1 : 2 : 3 \\qquad \\gamma_{\\text{gas}} = \\frac{1}{T} \\qquad \\sigma_{\\text{th}} = Y\\alpha\\Delta T \\qquad \\rho_{\\text{max}}(4^\\circ\\text{C}) = 1000\\text{ kg m}^{-3}$$
-[/RESULT]
-
-[TIP]
-**Exam Trap:** Heating a uniform metal plate containing a drilled hole **always EXPANDS the hole** ($\\Delta r = r\\alpha\\Delta T$) just like a solid metal disc of the same radius.
-[/TIP]`,
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Property</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Heat ($Q$)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Temperature ($T$)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-3 py-2 font-semibold">Physical Nature</td>
+<td class="px-3 py-2">Energy transferred due to $\\Delta T$ (energy in transit)</td>
+<td class="px-3 py-2">Thermal state measuring degree of hotness</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Cause &amp; Effect</td>
+<td class="px-3 py-2"><strong>Cause</strong> that changes a body's temperature or phase</td>
+<td class="px-3 py-2"><strong>Determines direction</strong> of net heat flow</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">SI Unit</td>
+<td class="px-3 py-2">joule ($\\text{J}$) &nbsp;<span class="text-slate-500">($1\\text{ cal} = 4.186\\text{ J}$)</span></td>
+<td class="px-3 py-2">kelvin ($\\text{K}$) &nbsp;<span class="text-slate-500">(also °C, °F)</span></td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Dimensions</td>
+<td class="px-3 py-2 font-mono">$[M L^2 T^{-2}]$</td>
+<td class="px-3 py-2 font-mono">$[K]$</td>
+</tr>
+<tr>
+<td class="px-3 py-2 font-semibold">Instrument</td>
+<td class="px-3 py-2">Calorimeter</td>
+<td class="px-3 py-2">Thermometer</td>
+</tr>
+</tbody>
+</table>
+</div>`,
   },
+
   {
     id: 'xi-10-not-3',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'derivations',
-    title: '10.3 Specific Heat Capacity, Calorimetry & Change of State (Interactive Studio)',
-    sourceBadge: 'NCERT Ch 10 §10.6–10.8 (Interactive Studio)',
-    pyqTag: 'NCERT Ch 10 • Specific Heat, Calorimetry & Latent Heat',
-    content: `[STATEMENT]
-- **Specific &amp; Molar Heat Capacity:** Heat needed to raise temperature without phase change ($S = ms$ is heat capacity):
-$$s = \\frac{\\Delta Q}{m\\,\\Delta T} \\;\\;(\\text{water: } 4186\\text{ J kg}^{-1}\\text{ K}^{-1}) \\qquad C = \\frac{\\Delta Q}{\\mu\\,\\Delta T} \\;\\;(C_p > C_v\\text{ for gases})$$
-- **Principle of Calorimetry:** In an isolated calorimeter mixture, **Heat Lost by Hot Body = Heat Gained by Cold Body** ($\\sum Q_{\\text{lost}} = \\sum Q_{\\text{gained}}$).
-- **Latent Heat (Phase Change at Constant $T$):** Breaks/forms intermolecular bonds cleanly with zero temperature rise:
-$$Q = m L \\qquad (L_f\\text{ ice} = 3.35 \\times 10^5\\text{ J kg}^{-1} = 80\\text{ cal g}^{-1},\\;\\; L_v\\text{ steam} = 2.26 \\times 10^6\\text{ J kg}^{-1} = 540\\text{ cal g}^{-1})$$
-[/STATEMENT]
+    blockType: 'derivation',
+    blockLabel: 'DERIVATION',
+    title: '10.3 Measurement of Temperature & Temperature Scales',
+    sourceBadge: 'NCERT §10.3',
+    pyqTag: 'Fixed Points • Linear Scale Conversion • Eq. (10.1)',
+    content: `<div id="ch10-scales" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Thermometric Property:</strong> A physical property that varies reproducibly with temperature—such as the linear volume expansion of mercury or alcohol inside a liquid-in-glass thermometer.</p>
+<p><strong>Two Fixed Reference Points (at 1 atm):</strong> The <strong>ice point</strong> ($0^\\circ\\text{C} = 32^\\circ\\text{F} = 273.15\\text{ K}$) and the <strong>steam point</strong> ($100^\\circ\\text{C} = 212^\\circ\\text{F} = 373.15\\text{ K}$).</p>
+</div>
 
-[DERIVATION]
-* **Water's High Specific Heat ($4186\\text{ J kg}^{-1}\\text{ K}^{-1}$):** Highest among common liquids — absorbs huge heat with small $\\Delta T$, moderating coastal climates and powering engine radiators.
-* **Why $100^\\circ\\text{C}$ Steam Burns Worse Than $100^\\circ\\text{C}$ Water:** Condensing steam releases an extra **$2.26 \\times 10^6\\text{ J kg}^{-1}$ ($540\\text{ cal g}^{-1}$)** of latent heat before cooling below $100^\\circ\\text{C}$.
-* **Pressure Effects on Phase Change:** Raising pressure **lowers** the melting point of ice (**Regelation** — skaters &amp; weighted wire) and **raises** the boiling point of water (**pressure cooker** $\\sim 120^\\circ\\text{C}$).
-[/DERIVATION]
+<section class="flux-flowing-deriv mt-3" id="deriv-ch10-scale-conversion">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Linear Conversion Between Celsius ($t_C$) and Fahrenheit ($t_F$)</span>
+</div>
+<p>Both scales divide the exact same ice-to-steam interval into equal steps—$100$ divisions on Celsius and $180$ divisions on Fahrenheit—so their fractional readings above the ice point must match:</p>
 
-[RESULT]
-$$Q_{\\text{sensible}} = m s\\,\\Delta T \\qquad Q_{\\text{phase}} = m L \\; (\\Delta T = 0) \\qquad \\sum Q_{\\text{lost}} = \\sum Q_{\\text{gained}}$$
-[/RESULT]
+$$\\begin{aligned}
+\\frac{t_F - 32}{212 - 32} &= \\frac{t_C - 0}{100 - 0} \\\\[6pt]
+\\frac{t_F - 32}{180} &= \\frac{t_C}{100} \\\\[6pt]
+t_F &= \\frac{9}{5}\\,t_C + 32 && \\text{(multiply by } 180 \\text{ and add } 32\\text{)}
+\\end{aligned}$$
+</section>
 
-[TIP]
-**Board Tip:** In **ice + water mixing problems**, always check total heat available to cool water to $0^\\circ\\text{C}$ against $m_{\\text{ice}} L_f$ — if insufficient, equilibrium locks strictly at **$0^\\circ\\text{C}$** with partial ice unmelted.
-[/TIP]`,
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$t_F = \\frac{9}{5}\\,t_C + 32, \\qquad T = t_C + 273.15$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.1)">(10.1)</span>
+</div>
+<div class="flux-key-eq-meta">Scale Conversions &middot; Ice Point: 0 °C = 32 °F = 273.15 K</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$t_C$</dt><dd class="flux-where-desc">Celsius temperature <span class="flux-where-unit">(°C)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$t_F$</dt><dd class="flux-where-desc">Fahrenheit temperature <span class="flux-where-unit">(°F)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$T$</dt><dd class="flux-where-desc">Absolute Kelvin temperature <span class="flux-where-unit">(K)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-trap-box">
+<div class="c11-callout-kicker">Exam Trap &bull; Temperature Intervals &amp; Coincidence Point</div>
+<p>For a <em>change</em> in temperature, offsets cancel: $\\Delta T\\text{ (in K)} = \\Delta t_C\\text{ (in }^\\circ\\text{C)}$ and $\\Delta t_F = (9/5)\\,\\Delta t_C$. The two scales coincide identically at <strong>$-40^\\circ\\text{C} = -40^\\circ\\text{F}$</strong>.</p>
+</div>`,
   },
+
   {
     id: 'xi-10-not-4',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'derivations',
-    title: '10.4 Heat Transfer: Conduction, Composite Slabs & Convection',
-    sourceBadge: 'NCERT Ch 10 §10.9.1–10.9.2',
-    pyqTag: 'NCERT Ch 10 • Conduction, Thermal Resistance & Convection',
-    content: `[STATEMENT]
-- **Steady-State Conduction (Fourier's Law) &amp; Thermal Resistance ($R_{\\text{th}}$):**
-$$H = \\frac{dQ}{dt} = \\frac{K A(T_1 - T_2)}{L} = \\frac{T_1 - T_2}{R_{\\text{th}}}, \\qquad R_{\\text{th}} = \\frac{L}{K A}$$
-[/STATEMENT]
-
-[DIAGRAM:XI11_CH10_COMPOSITE_CONDUCTION]
-
-[DERIVATION]
-| Mode | Mechanism | Medium &amp; Speed | Key Example |
-| :--- | :--- | :--- | :--- |
-| **Conduction** | Lattice / electron collisions without matter flow | Solids (slowest) | Metal spoon handle warming |
-| **Convection** | Buoyancy-driven bulk fluid circulation | Fluids (liquids &amp; gases) | Sea/land breezes &amp; trade winds |
-| **Radiation** | Transverse electromagnetic waves | **No medium needed** ($c = 3\\times 10^8\\text{ m s}^{-1}$) | Solar heat reaching Earth |
-
-* **Composite Slabs (Electricity Analogy):**
-  * **Series ($H$ same):** $R_{\\text{eq}} = R_1 + R_2 \\implies K_{\\text{eq}} = \\dfrac{L_1 + L_2}{\\frac{L_1}{K_1} + \\frac{L_2}{K_2}}$ (equal $L$: **$K_s = \\dfrac{2K_1K_2}{K_1+K_2}$**).
-  * **Parallel ($\\Delta T$ same):** $\\dfrac{1}{R_{\\text{eq}}} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2} \\implies K_{\\text{eq}} = \\dfrac{K_1 A_1 + K_2 A_2}{A_1 + A_2}$ (equal $A$: **$K_p = \\dfrac{K_1+K_2}{2}$**).
-
-<details class="flux-derivation-box" id="deriv-ch10-composite-slabs">
-<summary><span class="flux-deriv-summary-left"><span class="flux-deriv-pill">Derivation</span> <strong>Composite Slabs in Series &amp; Parallel ($K_s, K_p$, Resistance $R_H$ &amp; $T_j$)</strong></span><span class="flux-deriv-chevron" aria-hidden="true">▾</span></summary>
-<div class="flux-derivation-body">
-<div class="flux-deriv-diagram-frame">
-<svg class="flux-deriv-svg" viewBox="0 0 540 245" width="100%" role="img" aria-label="Steady heat conduction through composite slabs in series with junction temperature Tj and in parallel sharing temperature drop">
-<defs>
-<marker id="deriv-ch10-slab-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8 z" class="ds-rose-f"/></marker>
-<marker id="deriv-ch10-slab-darr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8 z" class="ds-axis-f"/></marker>
-</defs>
-<rect x="6" y="6" width="260" height="233" rx="10" class="ds-panel"/>
-<rect x="274" y="6" width="260" height="233" rx="10" class="ds-panel"/>
-<text x="136" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">Series Slabs: H₁ = H₂ = H</text>
-<rect x="38" y="68" width="10" height="80" class="ds-rose-f" fill-opacity="0.7"/>
-<rect x="48" y="68" width="86" height="80" class="ds-amber-f" fill-opacity="0.32"/>
-<rect x="48" y="68" width="86" height="80" fill="none" class="ds-ink-s" stroke-width="1.6"/>
-<rect x="134" y="68" width="86" height="80" class="ds-sky-f" fill-opacity="0.32"/>
-<rect x="134" y="68" width="86" height="80" fill="none" class="ds-ink-s" stroke-width="1.6"/>
-<rect x="220" y="68" width="10" height="80" class="ds-indigo-f" fill-opacity="0.7"/>
-<line x1="134" y1="56" x2="134" y2="156" class="ds-muted" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="26" y="112" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">T₁</text>
-<text x="134" y="50" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">T_j</text>
-<text x="244" y="112" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">T₂</text>
-<text x="91" y="112" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">K₁, L₁</text>
-<text x="177" y="112" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">K₂, L₂</text>
-<line x1="66" y1="170" x2="204" y2="170" class="ds-rose-s" stroke-width="2.2" marker-end="url(#deriv-ch10-slab-arr)"/>
-<text x="136" y="188" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">H flows through both (Area A)</text>
-<text x="136" y="214" text-anchor="middle" font-size="10.5" font-weight="600" class="ds-ink">R_s = R₁ + R₂; K_s = 2K₁K₂/(K₁+K₂)</text>
-<text x="404" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">Parallel Slabs: H = H₁ + H₂</text>
-<rect x="312" y="64" width="10" height="102" class="ds-rose-f" fill-opacity="0.7"/>
-<rect x="322" y="64" width="164" height="48" class="ds-amber-f" fill-opacity="0.32"/>
-<rect x="322" y="64" width="164" height="48" fill="none" class="ds-ink-s" stroke-width="1.6"/>
-<rect x="322" y="118" width="164" height="48" class="ds-sky-f" fill-opacity="0.32"/>
-<rect x="322" y="118" width="164" height="48" fill="none" class="ds-ink-s" stroke-width="1.6"/>
-<rect x="486" y="64" width="10" height="102" class="ds-indigo-f" fill-opacity="0.7"/>
-<text x="298" y="119" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">T₁</text>
-<text x="510" y="119" text-anchor="middle" font-size="11.5" font-weight="700" class="ds-ink">T₂</text>
-<text x="404" y="83" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">K₁, A₁</text>
-<line x1="354" y1="99" x2="454" y2="99" class="ds-rose-s" stroke-width="1.8" marker-end="url(#deriv-ch10-slab-arr)"/>
-<text x="466" y="103" text-anchor="start" font-size="10.5" font-weight="700" class="ds-ink">H₁</text>
-<text x="404" y="137" text-anchor="middle" font-size="11" font-weight="700" class="ds-ink">K₂, A₂</text>
-<line x1="354" y1="153" x2="454" y2="153" class="ds-rose-s" stroke-width="1.8" marker-end="url(#deriv-ch10-slab-arr)"/>
-<text x="466" y="157" text-anchor="start" font-size="10.5" font-weight="700" class="ds-ink">H₂</text>
-<line x1="324" y1="181" x2="484" y2="181" class="ds-axis" stroke-width="1.2" marker-start="url(#deriv-ch10-slab-darr)" marker-end="url(#deriv-ch10-slab-darr)"/>
-<text x="404" y="197" text-anchor="middle" font-size="10.5" font-weight="700" class="ds-ink">Common length L, ΔT = T₁ − T₂</text>
-<text x="404" y="216" text-anchor="middle" font-size="10.5" font-weight="600" class="ds-ink">K_p = (K₁A₁ + K₂A₂) / (A₁ + A₂)</text>
-</svg>
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: '10.4 Ideal-Gas Equation & Absolute Temperature',
+    sourceBadge: 'NCERT §10.4',
+    pyqTag: 'NCERT Fig. 10.1 • Absolute Zero • Triple Point of Water',
+    content: `<div id="ch10-ideal-gas" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Boyle's Law (fixed $T$):</strong> Gas pressure varies inversely with volume, so $PV = \\text{constant}$.</p>
+<p><strong>Charles' Law (fixed $P$):</strong> Gas volume varies directly with absolute temperature, so $V / T = \\text{constant}$. Combining both laws gives the <strong>ideal-gas equation</strong>:</p>
 </div>
-<h4 class="flux-deriv-subhead">Zero-Skipped-Step Thermal Resistance &amp; Junction Algebra</h4>
-<ol class="flux-deriv-steps">
-<li>Rewrite Fourier's steady-state heat conduction equation in <strong>Thermal Ohm's Law</strong> form <em>(defining thermal resistance $R_H = \\frac{L}{K A}$)</em>:
-$$H = \\frac{dQ}{dt} = \\frac{K A\\,\\Delta T}{L} = \\frac{\\Delta T}{R_H} \\implies \\Delta T = H\\,R_H$$</li>
-<li><strong>Series Combination (equal cross-section $A$):</strong> In steady state, identical heat current $H$ flows through both slabs while total temperature drop adds:
-$$T_1 - T_2 = (T_1 - T_j) + (T_j - T_2) = H R_1 + H R_2 = H(R_1 + R_2) \\implies R_s = R_1 + R_2$$</li>
-<li>Substitute $R_s = \\frac{L_1 + L_2}{K_s A}$, $R_1 = \\frac{L_1}{K_1 A}$, $R_2 = \\frac{L_2}{K_2 A}$ and multiply every term by $A$:
-$$\\frac{L_1 + L_2}{K_s} = \\frac{L_1}{K_1} + \\frac{L_2}{K_2} = \\frac{L_1 K_2 + L_2 K_1}{K_1 K_2} \\implies K_s = \\frac{K_1 K_2 (L_1 + L_2)}{L_1 K_2 + L_2 K_1}$$
-<em>(When $L_1 = L_2 = L$, simplifying $\\frac{2L}{L}$ yields the harmonic mean $K_s = \\frac{2K_1 K_2}{K_1 + K_2}$.)</em></li>
-<li><strong>Junction Temperature ($T_j$):</strong> Equating series heat currents $H_1 = H_2$ across the common interface:
-$$\\frac{K_1 A(T_1 - T_j)}{L_1} = \\frac{K_2 A(T_j - T_2)}{L_2} \\implies \\frac{T_1 - T_j}{R_1} = \\frac{T_j - T_2}{R_2}$$
-Cross-multiplying ($R_2 T_1 - R_2 T_j = R_1 T_j - R_1 T_2$) and isolating $T_j$:
-$$T_j(R_1 + R_2) = R_2 T_1 + R_1 T_2 \\implies T_j = \\frac{R_2 T_1 + R_1 T_2}{R_1 + R_2} = \\frac{(K_1/L_1)T_1 + (K_2/L_2)T_2}{(K_1/L_1) + (K_2/L_2)}$$</li>
-<li><strong>Parallel Combination (common length $L$ and drop $\\Delta T$):</strong> Both slabs share endpoints $T_1, T_2$, while total heat current splits ($H = H_1 + H_2$):
-$$\\frac{\\Delta T}{R_p} = \\frac{\\Delta T}{R_1} + \\frac{\\Delta T}{R_2} \\implies \\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2}$$</li>
-<li>Substitute $\\frac{1}{R_p} = \\frac{K_p(A_1 + A_2)}{L}$, $\\frac{1}{R_1} = \\frac{K_1 A_1}{L}$, $\\frac{1}{R_2} = \\frac{K_2 A_2}{L}$ and multiply through by $L$:
-$$K_p(A_1 + A_2) = K_1 A_1 + K_2 A_2 \\implies K_p = \\frac{K_1 A_1 + K_2 A_2}{A_1 + A_2}$$
-<em>(When $A_1 = A_2 = A$, canceling $A$ yields the arithmetic mean $K_p = \\frac{K_1 + K_2}{2}$.)</em></li>
-</ol>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$PV = \\mu R T$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.2)">(10.2)</span>
 </div>
-</details>
-[/DERIVATION]
+<div class="flux-key-eq-meta">Ideal-Gas Equation &middot; R = 8.31 J mol⁻¹ K⁻¹</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$P$</dt><dd class="flux-where-desc">Gas pressure <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$V$</dt><dd class="flux-where-desc">Gas volume <span class="flux-where-unit">(m³)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\mu$</dt><dd class="flux-where-desc">Amount of gas (number of moles) <span class="flux-where-unit">(mol)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$R$</dt><dd class="flux-where-desc">Universal gas constant <span class="flux-where-unit">(8.31 J mol⁻¹ K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$T$</dt><dd class="flux-where-desc">Absolute temperature <span class="flux-where-unit">(K)</span></dd></div>
+</dl>
+</div>
+</div>
 
-[RESULT]
-$$H = \\frac{T_1 - T_2}{R_{\\text{th}}}, \\quad R_{\\text{th}} = \\frac{L}{KA} \\qquad K_s = \\frac{2K_1K_2}{K_1+K_2} \\qquad K_p = \\frac{K_1+K_2}{2}$$
-[/RESULT]
+<div class="c11-notes-lines">
+<p><strong>Absolute Zero ($-273.15^\\circ\\text{C} = 0\\text{ K}$):</strong> At constant volume, low-density gases obey linear $P \\propto T$ curves that all extrapolate backward to zero pressure at the exact same universal temperature.</p>
+<p><strong>Triple Point of Water ($273.16\\text{ K}$ at $611\\text{ Pa}$):</strong> Unique, pressure-independent equilibrium state where ice, liquid water, and water vapour coexist simultaneously—used to calibrate Kelvin thermometers:</p>
+</div>
 
-[TIP]
-**Board Tip:** In steady-state series slabs ($H$ fixed), the **larger temperature drop** always develops across the slab with **higher thermal resistance ($R_{\\text{th}} = L/KA$)** (poorer conductor).
-[/TIP]`,
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$T = 273.16\\left(\\frac{P}{P_{\\text{tr}}}\\right)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.3)">(10.3)</span>
+</div>
+<div class="flux-key-eq-meta">Constant-Volume Gas Thermometer &middot; SI Unit: K</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$P$</dt><dd class="flux-where-desc">Gas pressure at unknown temperature $T$ <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$P_{\\text{tr}}$</dt><dd class="flux-where-desc">Gas pressure at triple point of water <span class="flux-where-unit">(Pa)</span></dd></div>
+</dl>
+</div>
+</div>
+
+${renderCh10DiagramHtml('fig_10_1_gas_thermometer')}`,
   },
+
   {
     id: 'xi-10-not-5',
     classLevel: 'XI',
     chapterNum: 10,
     category: 'derivations',
-    title: "10.5 Thermal Radiation, Blackbody, Wien's & Stefan–Boltzmann Laws",
-    sourceBadge: 'NCERT Ch 10 §10.9.3–10.9.4',
-    pyqTag: "NCERT Ch 10 • Blackbody Radiation, Wien's & Stefan's Laws",
+    blockType: 'derivation',
+    blockLabel: 'DERIVATION',
+    title: '10.5 Thermal Expansion & Thermal Stress',
+    sourceBadge: 'NCERT §10.5',
+    pyqTag: 'NCERT Fig. 10.2 • Eqs. (10.4)–(10.9) • Anomalous Water',
+    content: `<div id="ch10-thermal-expansion" class="scroll-mt-32 c11-notes-lines">
+<h3>10.5.1 Linear, Area (Superficial) &amp; Volume (Cubical) Expansion</h3>
+<p><strong>Microscopic Origin:</strong> Heating excites asymmetric anharmonic atomic vibrations, increasing the average interatomic separation so solids, liquids, and gases generally expand.</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{\\Delta l}{l} = \\alpha_l\\,\\Delta T \\implies l' = l(1 + \\alpha_l\\,\\Delta T)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.4)">(10.4)</span>
+</div>
+<div class="flux-key-eq-meta">Linear Expansion &middot; SI Unit of αₗ: K⁻¹ (or °C⁻¹) &middot; Dimensions: [K⁻¹]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\alpha_l$</dt><dd class="flux-where-desc">Coefficient of linear expansion <span class="flux-where-unit">(K⁻¹ or °C⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$l,\\ \\Delta l$</dt><dd class="flux-where-desc">Original length &amp; change in length <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta T$</dt><dd class="flux-where-desc">Temperature change <span class="flux-where-unit">(K or °C)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{\\Delta A}{A} = \\alpha_a\\,\\Delta T, \\qquad \\frac{\\Delta V}{V} = \\alpha_V\\,\\Delta T$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.5)">(10.5)</span>
+</div>
+<div class="flux-key-eq-meta">Area &amp; Volume Expansion &middot; SI Unit: K⁻¹ &middot; Dimensions: [K⁻¹]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\alpha_a$</dt><dd class="flux-where-desc">Coefficient of area (superficial) expansion <span class="flux-where-unit">(K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\alpha_V$</dt><dd class="flux-where-desc">Coefficient of volume (cubical) expansion <span class="flux-where-unit">(K⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-trap-box">
+<div class="c11-callout-kicker">NCERT Rule &bull; Expansion of a Cavity or Hole</div>
+<p>A circular hole or cavity inside a heated solid plate expands at the <strong>exact same rate</strong> as if it were filled with solid material ($\\Delta d = d\\,\\alpha_l\\,\\Delta T$)—just like a photographic enlargement.</p>
+</div>
+
+<div class="c11-notes-lines">
+<h3>10.5.2 Relation Between $\\alpha_l$, $\\alpha_a$, and $\\alpha_V$</h3>
+</div>
+
+<section class="flux-flowing-deriv" id="deriv-ch10-alpha-ratios">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation A &bull; Isotropic Solid Ratio $\\alpha_l : \\alpha_a : \\alpha_V = 1 : 2 : 3$</span>
+</div>
+<p>Consider an isotropic cube of side $l$ (face area $A = l^2$, volume $V = l^3$) heated by $\\Delta T$ so each edge expands to $l' = l(1 + \\alpha_l\\,\\Delta T)$.</p>
+<p>Squaring the expanded edge length gives the new face area $A'$:</p>
+
+$$\\begin{aligned}
+A' &= (l')^2 = l^2(1 + \\alpha_l\\,\\Delta T)^2 \\\\[6pt]
+   &= A\\left(1 + 2\\alpha_l\\,\\Delta T + \\alpha_l^2(\\Delta T)^2\\right) \\\\[6pt]
+   &\\approx A(1 + 2\\alpha_l\\,\\Delta T) && \\text{(neglecting tiny } \\alpha_l^2(\\Delta T)^2 \\text{ term)} \\\\[6pt]
+\\implies \\frac{\\Delta A}{A} &= 2\\alpha_l\\,\\Delta T \\implies \\alpha_a = 2\\alpha_l
+\\end{aligned}$$
+
+<p>Similarly, cubing the expanded edge length gives the new volume $V'$:</p>
+
+$$\\begin{aligned}
+V' &= (l')^3 = l^3(1 + \\alpha_l\\,\\Delta T)^3 \\\\[6pt]
+   &= V\\left(1 + 3\\alpha_l\\,\\Delta T + 3\\alpha_l^2(\\Delta T)^2 + \\alpha_l^3(\\Delta T)^3\\right) \\\\[6pt]
+   &\\approx V(1 + 3\\alpha_l\\,\\Delta T) && \\text{(neglecting higher-order terms in } \\alpha_l\\,\\Delta T\\text{)} \\\\[6pt]
+\\implies \\frac{\\Delta V}{V} &= 3\\alpha_l\\,\\Delta T \\implies \\alpha_V = 3\\alpha_l
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\alpha_l : \\alpha_a : \\alpha_V = 1 : 2 : 3 \\qquad (\\alpha_a = 2\\alpha_l,\\; \\alpha_V = 3\\alpha_l)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.6)">(10.6)</span>
+</div>
+<div class="flux-key-eq-meta">Valid for Isotropic Solids &middot; αₗ ∼ 10⁻⁵ K⁻¹ for Metals</div>
+</div>
+
+<div class="c11-notes-lines">
+<h3>10.5.3 Volume Expansion of an Ideal Gas &amp; Density Variation</h3>
+</div>
+
+<section class="flux-flowing-deriv" id="deriv-ch10-gas-density">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation B &bull; Ideal-Gas Coefficient ($\\alpha_V = 1/T$) &amp; Fractional Density Change</span>
+</div>
+<p>For an ideal gas obeying $PV = \\mu RT$ at fixed pressure $P$, raising temperature by $\\Delta T$ produces $P\\,\\Delta V = \\mu R\\,\\Delta T$. Dividing by $PV = \\mu RT$ yields:</p>
+
+$$\\begin{aligned}
+\\frac{P\\,\\Delta V}{PV} &= \\frac{\\mu R\\,\\Delta T}{\\mu RT} \\\\[6pt]
+\\frac{\\Delta V}{V} &= \\frac{\\Delta T}{T} \\\\[6pt]
+\\implies \\alpha_V &= \\frac{\\Delta V}{V\\,\\Delta T} = \\frac{1}{T}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\alpha_V = \\frac{1}{T}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.7)">(10.7)</span>
+</div>
+<div class="flux-key-eq-meta">Ideal Gas at Constant Pressure &middot; At 0 °C (273.15 K): αᵥ ≈ 3.66 × 10⁻³ K⁻¹ (≫ metals)</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Density Drop on Heating:</strong> Since total mass $m = \\rho V$ remains conserved, expanding volume lowers density to $\\rho' = m / [V(1 + \\alpha_V\\,\\Delta T)] \\approx \\rho(1 - \\alpha_V\\,\\Delta T)$:</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{\\Delta\\rho}{\\rho} = -\\alpha_V\\,\\Delta T$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.8)">(10.8)</span>
+</div>
+<div class="flux-key-eq-meta">Fractional Density Change &middot; SI Unit of ρ: kg m⁻³</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\rho,\\ \\Delta\\rho$</dt><dd class="flux-where-desc">Original density &amp; change in density <span class="flux-where-unit">(kg m⁻³)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\alpha_V$</dt><dd class="flux-where-desc">Coefficient of volume expansion <span class="flux-where-unit">(K⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<h3>10.5.4 Anomalous Expansion of Water ($0^\\circ\\text{C} \\to 4^\\circ\\text{C}$)</h3>
+<p>Unlike most liquids, water <strong>contracts</strong> when heated from $0^\\circ\\text{C}$ to $4^\\circ\\text{C}$—reaching <strong>minimum volume and maximum density ($\\rho_{\\max} = 1000\\text{ kg m}^{-3}$) at $4^\\circ\\text{C}$</strong>—before expanding normally above $4^\\circ\\text{C}$.</p>
+<p><strong>Ecological Significance:</strong> In freezing winters, denser $4^\\circ\\text{C}$ water sinks to the lake bed while colder $0^\\circ\\text{C}$ water rises and freezes into an insulating surface ice cap, keeping aquatic life safe below.</p>
+</div>
+
+${renderCh10DiagramHtml('fig_10_2_anomalous_water')}
+
+<div class="c11-notes-lines">
+<h3>10.5.5 Thermal Stress &amp; Thermal Strain</h3>
+</div>
+
+<section class="flux-flowing-deriv" id="deriv-ch10-thermal-stress">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation C &bull; Clamped Rod Under Temperature Change $\\Delta T$</span>
+</div>
+<p>When a rod of length $l$, cross-sectional area $A$, Young's modulus $Y$, and linear expansion coefficient $\\alpha_l$ is clamped rigidly between fixed walls, its free expansion $\\Delta l = l\\,\\alpha_l\\,\\Delta T$ is prevented.</p>
+<p>The rigid supports exert an opposing force generating compressive strain $\\varepsilon = \\Delta l / l$ and proportional thermal stress $\\sigma = Y\\varepsilon$:</p>
+
+$$\\begin{aligned}
+\\text{Thermal strain } \\varepsilon &= \\frac{\\Delta l}{l} = \\alpha_l\\,\\Delta T \\\\[6pt]
+\\text{Thermal stress } \\sigma &= Y \\times \\text{Thermal strain} = Y\\,\\alpha_l\\,\\Delta T \\\\[6pt]
+\\text{Thermal force } F &= \\sigma\\,A = Y\\,A\\,\\alpha_l\\,\\Delta T && \\text{(independent of rod length } l\\text{)}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\sigma_{\\text{thermal}} = Y\\,\\alpha_l\\,\\Delta T, \\qquad F_{\\text{thermal}} = Y\\,A\\,\\alpha_l\\,\\Delta T$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.9)">(10.9)</span>
+</div>
+<div class="flux-key-eq-meta">σ_thermal: Pa, [M L⁻¹ T⁻²] &middot; F_thermal: N, [M L T⁻²]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma_{\\text{thermal}}$</dt><dd class="flux-where-desc">Thermal stress in clamped rod <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$Y$</dt><dd class="flux-where-desc">Young's modulus of the rod material <span class="flux-where-unit">(Pa)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$A$</dt><dd class="flux-where-desc">Cross-sectional area <span class="flux-where-unit">(m²)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\alpha_l,\\ \\Delta T$</dt><dd class="flux-where-desc">Linear coefficient <span class="flux-where-unit">(K⁻¹)</span> &amp; temperature change <span class="flux-where-unit">(K)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Practical Applications &bull; Designing for Expansion</div>
+<p><strong>Expansion Gaps:</strong> Small gaps left between steel railway tracks and bridge deck joints allow safe summer expansion without buckling. &nbsp;&bull;&nbsp; <strong>Bimetallic Strips:</strong> Bonded strips of unequal $\\alpha_l$ (brass + steel) bend smoothly when heated, acting as thermostat switches.</p>
+</div>`,
+  },
+
+  /* ==========================================================================
+     PLACEHOLDER SECTIONS (Phase 2: §10.6–10.8 · Phase 3: §10.9–10.10 & FS)
+     Preserves existing Chapter 10 notes cleanly in exact NCERT sequence.
+     ========================================================================== */
+  {
+    id: 'xi-10-not-6',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: '10.6 Specific Heat Capacity (Interactive Studio)',
+    sourceBadge: 'NCERT §10.6 · Phase 2 Rebuild Pending',
+    pyqTag: 'NCERT Ch 10 • Specific & Molar Heat Capacity',
     content: `[STATEMENT]
-- **Ideal Blackbody:** Absorbs **$100\\%$ of incident radiation** ($a = 1, e = 1$) and serves as the best possible thermal emitter at any given temperature (spectrum depends **ONLY on $T$**).
-- **Wien's Displacement Law:** Peak emission wavelength shifts shorter as temperature rises (red $\\to$ white $\\to$ blue stars):
-$$\\lambda_m\\,T = b = 2.9 \\times 10^{-3}\\text{ m}\\cdot\\text{K}$$
-- **Stefan–Boltzmann Law:** Total radiant power emitted $\\propto T^4$ ($\\sigma = 5.67 \\times 10^{-8}\\text{ W m}^{-2}\\text{ K}^{-4}$):
-$$H = e\\sigma A T^4 \\qquad H_{\\text{net}} = e\\sigma A(T^4 - T_s^4)$$
+- **Specific &amp; Molar Heat Capacity:** Heat needed to raise temperature without phase change ($S = ms$ is heat capacity):
+$$s = \\frac{\\Delta Q}{m\\,\\Delta T} \\;\\;(\\text{water: } 4186\\text{ J kg}^{-1}\\text{ K}^{-1}) \\qquad C = \\frac{\\Delta Q}{\\mu\\,\\Delta T} \\;\\;(C_p > C_v\\text{ for gases})$$
 [/STATEMENT]
+
+[DERIVATION]
+* **Water's High Specific Heat ($4186\\text{ J kg}^{-1}\\text{ K}^{-1}$):** Highest among common liquids — absorbs huge heat with small $\\Delta T$, moderating coastal climates and powering engine radiators.
+[/DERIVATION]`,
+  },
+
+  {
+    id: 'xi-10-not-7',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: '10.7 Calorimetry',
+    sourceBadge: 'NCERT §10.7 · Phase 2 Rebuild Pending',
+    pyqTag: 'NCERT Ch 10 • Principle of Calorimetry',
+    content: `[STATEMENT]
+- **Principle of Calorimetry:** In an isolated calorimeter mixture, **Heat Lost by Hot Body = Heat Gained by Cold Body** ($\\sum Q_{\\text{lost}} = \\sum Q_{\\text{gained}}$).
+[/STATEMENT]
+
+[RESULT]
+$$Q_{\\text{sensible}} = m s\\,\\Delta T \\qquad \\sum Q_{\\text{lost}} = \\sum Q_{\\text{gained}}$$
+[/RESULT]`,
+  },
+
+  {
+    id: 'xi-10-not-8',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'derivations',
+    blockType: 'concept',
+    blockLabel: 'CONCEPT & CURVE ANALYSIS',
+    title: '10.8 Change of State & Latent Heat',
+    sourceBadge: 'NCERT §10.8 · Phase 2 Rebuild Pending',
+    pyqTag: 'NCERT Ch 10 • Phase Transitions & Latent Heat',
+    content: `[STATEMENT]
+- **Latent Heat (Phase Change at Constant $T$):** Breaks/forms intermolecular bonds cleanly with zero temperature rise:
+$$Q = m L \\qquad (L_f\\text{ ice} = 3.35 \\times 10^5\\text{ J kg}^{-1} = 80\\text{ cal g}^{-1},\\;\\; L_v\\text{ steam} = 2.26 \\times 10^6\\text{ J kg}^{-1} = 540\\text{ cal g}^{-1})$$
+[/STATEMENT]
+
+[DERIVATION]
+* **Why $100^\\circ\\text{C}$ Steam Burns Worse Than $100^\\circ\\text{C}$ Water:** Condensing steam releases an extra **$2.26 \\times 10^6\\text{ J kg}^{-1}$ ($540\\text{ cal g}^{-1}$)** of latent heat before cooling below $100^\\circ\\text{C}$.
+* **Pressure Effects on Phase Change:** Raising pressure **lowers** the melting point of ice (**Regelation** — skaters &amp; weighted wire) and **raises** the boiling point of water (**pressure cooker** $\\sim 120^\\circ\\text{C}$).
+[/DERIVATION]
+
+[TIP]
+**Board Tip:** In **ice + water mixing problems**, always check total heat available to cool water to $0^\\circ\\text{C}$ against $m_{\\text{ice}} L_f$ — if insufficient, equilibrium locks strictly at **$0^\\circ\\text{C}$** with partial ice unmelted.
+[/TIP]`,
+  },
+
+  {
+    id: 'xi-10-not-9',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'derivations',
+    blockType: 'concept',
+    blockLabel: 'CONCEPT & CURVE ANALYSIS',
+    title: '10.9 Heat Transfer (Conduction, Convection & Radiation)',
+    sourceBadge: 'NCERT §10.9 · Phase 3 Rebuild Pending',
+    pyqTag: 'NCERT Ch 10 • Conduction, Convection, Wien & Stefan Laws',
+    content: `[STATEMENT]
+- **Steady-State Conduction (Fourier's Law) &amp; Thermal Resistance ($R_{\\text{th}}$):**
+$$H = \\frac{dQ}{dt} = \\frac{K A(T_1 - T_2)}{L} = \\frac{T_1 - T_2}{R_{\\text{th}}}, \\qquad R_{\\text{th}} = \\frac{L}{K A}$$
+- **Wien's Displacement Law &amp; Stefan–Boltzmann Law:**
+$$\\lambda_m\\,T = b = 2.9 \\times 10^{-3}\\text{ m}\\cdot\\text{K} \\qquad H = e\\sigma A T^4 \\qquad H_{\\text{net}} = e\\sigma A(T^4 - T_s^4)$$
+[/STATEMENT]
+
+[DIAGRAM:XI11_CH10_COMPOSITE_CONDUCTION]
 
 [DIAGRAM:XI11_CH10_BLACKBODY_WIEN]
 
 [DERIVATION]
-* **Dewar / Thermos Flask Loss Prevention:** Evacuated double wall blocks **conduction &amp; convection**, while mirror-silvered faces ($e \\approx 0$) reflect **radiation** back inside.
-* **Star &amp; Furnace Color Hierarchy:** Cooler glowing bodies peak in red/IR ($\\lambda_m$ long); hotter bodies shift sharply toward blue/UV ($\\lambda_m \\propto 1/T$).
+* **Composite Slabs:** Series ($H$ same): **$K_s = \\dfrac{2K_1K_2}{K_1+K_2}$** (equal $L$); Parallel ($\\Delta T$ same): **$K_p = \\dfrac{K_1+K_2}{2}$** (equal $A$).
+* **Ideal Blackbody:** Absorbs **$100\\%$ of incident radiation** ($a = 1, e = 1$). Dewar flasks block conduction &amp; convection with vacuum and radiation with silvered walls.
 [/DERIVATION]
-
-[RESULT]
-$$\\lambda_m T = 2.9 \\times 10^{-3}\\text{ m}\\cdot\\text{K} \\qquad H = e\\sigma A T^4 \\qquad H_{\\text{net}} = e\\sigma A(T^4 - T_s^4)$$
-[/RESULT]
 
 [TIP]
 **Exam Trap:** Always substitute **$T$ in kelvin** in both Wien's and Stefan's laws — doubling absolute temperature $T$ multiplies radiant power by **$2^4 = 16\\times$** and halves $\\lambda_m$!
 [/TIP]`,
+  },
+
+  {
+    id: 'xi-10-not-10',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'derivations',
+    blockType: 'derivation',
+    blockLabel: 'DERIVATION',
+    title: "10.10 Newton's Law of Cooling",
+    sourceBadge: 'NCERT §10.10 · Phase 3 Rebuild Pending',
+    pyqTag: 'NCERT Ch 10 • Exponential Cooling Curve',
+    content: `[STATEMENT]
+For small temperature excess $(T - T_s)$ above the surroundings, the rate of loss of heat is directly proportional to the excess temperature:
+$$-\\frac{dQ}{dt} = k\\,(T - T_s)$$
+[/STATEMENT]
+
+[TIP]
+**Phase 3 Preview:** Complete logarithmic integration derivation, linear $\\ln(T - T_s)$ vs. $t$ plot, and NCERT hot-water cooling curve diagram will be added in **Phase 3 of 5**.
+[/TIP]`,
+  },
+
+  {
+    id: 'xi-10-not-fs',
+    classLevel: 'XI',
+    chapterNum: 10,
+    category: 'derivations',
+    blockType: 'symbols',
+    blockLabel: 'SYMBOLS & PHYSICAL QUANTITIES',
+    title: 'Formula Sheet: Complete Ch 10 Symbols, Formulas & SI Units',
+    sourceBadge: 'NCERT §10.1–10.10 · Master Reference',
+    pyqTag: 'Complete Ch 10 Quick Revision (Strict Final Item)',
+    content: `<p>Quick-revision formula sheet for <strong>Class XI Chapter 10 (Thermal Properties of Matter)</strong>. Sections <strong>10.1–10.5</strong> reflect our finalized Phase 1 equations <code>(10.1)–(10.9)</code>; Sections 10.6–10.10 will expand in Phases 2 &amp; 3.</p>
+
+<div class="overflow-x-auto my-2">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Sec.</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Quantity / Law</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Equation</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Dimensions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-mono">10.3</td><td class="px-3 py-2 font-semibold">Scale Conversions (10.1)</td><td class="px-3 py-2">$t_F = \\dfrac{9}{5}t_C + 32,\\ T = t_C + 273.15$</td><td class="px-3 py-2">°C, °F, K</td><td class="px-3 py-2">$[K]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.4</td><td class="px-3 py-2 font-semibold">Ideal-Gas Equation (10.2)</td><td class="px-3 py-2">$PV = \\mu R T$</td><td class="px-3 py-2">$\\text{J}$ ($\\text{N}\\cdot\\text{m}$)</td><td class="px-3 py-2">$[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.4</td><td class="px-3 py-2 font-semibold">Gas Thermometer (10.3)</td><td class="px-3 py-2">$T = 273.16\\,(P/P_{\\text{tr}})$</td><td class="px-3 py-2">$\\text{K}$</td><td class="px-3 py-2">$[K]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.5.1</td><td class="px-3 py-2 font-semibold">Linear / Area / Volume (10.4–10.5)</td><td class="px-3 py-2">$\\dfrac{\\Delta l}{l}=\\alpha_l\\Delta T,\\ \\dfrac{\\Delta A}{A}=\\alpha_a\\Delta T,\\ \\dfrac{\\Delta V}{V}=\\alpha_V\\Delta T$</td><td class="px-3 py-2">$\\alpha:\\ \\text{K}^{-1}$</td><td class="px-3 py-2">$[K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.5.2</td><td class="px-3 py-2 font-semibold">Isotropic Ratio (10.6)</td><td class="px-3 py-2">$\\alpha_l : \\alpha_a : \\alpha_V = 1 : 2 : 3$</td><td class="px-3 py-2">Unitless ratio</td><td class="px-3 py-2">$[M^0 L^0 T^0]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.5.3</td><td class="px-3 py-2 font-semibold">Ideal Gas Expansion &amp; Density (10.7–10.8)</td><td class="px-3 py-2">$\\alpha_V = \\dfrac{1}{T},\\ \\dfrac{\\Delta\\rho}{\\rho} = -\\alpha_V\\Delta T$</td><td class="px-3 py-2">$\\text{K}^{-1}$</td><td class="px-3 py-2">$[K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.5.5</td><td class="px-3 py-2 font-semibold">Thermal Stress &amp; Force (10.9)</td><td class="px-3 py-2">$\\sigma = Y\\alpha_l\\Delta T,\\ F = YA\\alpha_l\\Delta T$</td><td class="px-3 py-2">$\\text{Pa},\\ \\text{N}$</td><td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.6–10.8</td><td class="px-3 py-2 font-semibold">Sensible &amp; Latent Heat</td><td class="px-3 py-2">$Q = ms\\Delta T,\\ Q = mL$</td><td class="px-3 py-2">$\\text{J}$</td><td class="px-3 py-2">$[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.9</td><td class="px-3 py-2 font-semibold">Conduction, Wien &amp; Stefan</td><td class="px-3 py-2">$H = \\dfrac{KA\\Delta T}{L},\\ \\lambda_m T = b,\\ H = e\\sigma A T^4$</td><td class="px-3 py-2">$\\text{W},\\ \\text{m}\\cdot\\text{K}$</td><td class="px-3 py-2">$[M L^2 T^{-3}]$</td></tr>
+<tr><td class="px-3 py-2 font-mono">10.10</td><td class="px-3 py-2 font-semibold">Newton's Law of Cooling</td><td class="px-3 py-2">$-\\dfrac{dQ}{dt} = k(T - T_s)$</td><td class="px-3 py-2">$\\text{W}$</td><td class="px-3 py-2">$[M L^2 T^{-3}]$</td></tr>
+</tbody>
+</table>
+</div>`,
   },
 
   /* ==========================================================================
