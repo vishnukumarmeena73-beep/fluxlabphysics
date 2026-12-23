@@ -244,8 +244,16 @@ function formatKelvin(tempC: number): string {
   return (tempC + 273.15 + 1e-9).toFixed(1);
 }
 
-export const Class11ThermalSim: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ThermalTab>('heating');
+export interface Class11ThermalSimProps {
+  initialTab?: ThermalTab;
+  hideHeader?: boolean;
+}
+
+export const Class11ThermalSim: React.FC<Class11ThermalSimProps> = ({
+  initialTab = 'heating',
+  hideHeader = false,
+}) => {
+  const [activeTab, setActiveTab] = useState<ThermalTab>(initialTab);
 
   // Tab 1 state: Phase-Change Heating Curve
   const [massKg, setMassKg] = useState<number>(0.5);
@@ -566,19 +574,25 @@ export const Class11ThermalSim: React.FC = () => {
 
   return (
     <div className="my-4 rounded-2xl border border-slate-800 bg-[#0b1120] text-slate-100 shadow-2xl overflow-hidden">
-      {/* Clean Single-Row Studio Header with 2-Tab Pill Toggle */}
-      <div className="px-4 sm:px-6 py-3.5 border-b border-slate-800 bg-slate-950/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
-            <h4 className="text-sm sm:text-base font-bold !text-white tracking-tight">
-              Phase-Change Heating Curve &amp; Blackbody Radiation Studio
-            </h4>
+      {/* Clean Single-Row Studio Header (collapses to compact 2-tab pill bar when wrapper supplies title) */}
+      <div
+        className={`px-4 sm:px-6 ${hideHeader ? 'py-2.5' : 'py-3.5'} border-b border-slate-800 bg-slate-950/80 flex flex-col lg:flex-row lg:items-center ${
+          hideHeader ? 'lg:justify-end' : 'lg:justify-between'
+        } gap-3`}
+      >
+        {!hideHeader && (
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
+              <h4 className="text-sm sm:text-base font-bold !text-white tracking-tight">
+                Phase-Change Heating Curve &amp; Blackbody Radiation Studio
+              </h4>
+            </div>
+            <p className="text-[11px] text-slate-400 mt-0.5">
+              Class XI NCERT Ch 10 &middot; Heating Curve (−20°C → 130°C) &amp; Wien–Stefan Blackbody Spectra
+            </p>
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">
-            Class XI NCERT Ch 10 &middot; Heating Curve (−20°C → 130°C) &amp; Wien–Stefan Blackbody Spectra
-          </p>
-        </div>
+        )}
 
         {/* Single Clean 2-Tab Pill Toggle */}
         <div className="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800 text-xs font-semibold shrink-0 self-start lg:self-auto">

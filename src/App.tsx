@@ -268,9 +268,9 @@ const CLASS11_CHAPTER_LABS: Record<number, Class11ChapterLabSpec> = {
   },
   10: {
     badge: 'Class XI Thermal Lab',
-    title: 'Phase-Change Heating Curve, Composite Slab Conduction & Blackbody Radiation Studio',
-    subtitle: 'Heat ice (−20°C) through melting & boiling plateaus to steam (130°C), map series conduction T(x) & track Wien–Stefan peaks',
-    renderSim: () => <LazyClass11ThermalSim />,
+    title: 'Phase-Change Heating Curve & Blackbody Radiation Studio',
+    subtitle: 'Heat ice (−20°C) through melting & boiling plateaus to steam (130°C) and explore live Wien–Stefan blackbody spectra.',
+    renderSim: () => <LazyClass11ThermalSim initialTab="heating" hideHeader={true} />,
   },
   11: {
     badge: 'Class XI Thermodynamics Lab',
@@ -2333,6 +2333,7 @@ const LAB_ROOTS_MAP = new WeakMap<HTMLElement, Root>();
 
 function mountInteractiveLabIfNeeded(entryId: string, targetElement: HTMLElement) {
   let contentToRender: React.ReactNode = null;
+  let mountAtBottom = false;
 
   if (entryId === 'x-1-not-2') {
     contentToRender = (
@@ -2520,14 +2521,26 @@ function mountInteractiveLabIfNeeded(entryId: string, targetElement: HTMLElement
         renderSim={() => <LazyClass11FluidsSim />}
       />
     );
-  } else if (entryId === 'xi-10-not-3') {
+  } else if (entryId === 'xi-10-not-8') {
+    mountAtBottom = true;
     contentToRender = (
       <LazyCollapsedLabDrawer
-        title="Phase-Change Heating Curve, Composite Slab Conduction & Blackbody Radiation Studio"
-        subtitle="Heat ice (−20°C) through melting & boiling plateaus to steam (130°C), map series conduction T(x) & track Wien–Stefan peaks"
+        title="Phase-Change Heating Curve & Blackbody Radiation Studio"
+        subtitle="Heat ice (−20°C) through melting & boiling plateaus to steam (130°C) and explore live Wien–Stefan blackbody spectra."
         labBadge="Class XI Thermal Lab"
         defaultExpanded={true}
-        renderSim={() => <LazyClass11ThermalSim />}
+        renderSim={() => <LazyClass11ThermalSim initialTab="heating" hideHeader={true} />}
+      />
+    );
+  } else if (entryId === 'xi-10-not-9') {
+    mountAtBottom = true;
+    contentToRender = (
+      <LazyCollapsedLabDrawer
+        title="Phase-Change Heating Curve & Blackbody Radiation Studio"
+        subtitle="Heat ice (−20°C) through melting & boiling plateaus to steam (130°C) and explore live Wien–Stefan blackbody spectra."
+        labBadge="Class XI Thermal Lab"
+        defaultExpanded={true}
+        renderSim={() => <LazyClass11ThermalSim initialTab="blackbody" hideHeader={true} />}
       />
     );
   } else if (entryId === 'xi-11-not-3') {
@@ -2608,11 +2621,15 @@ function mountInteractiveLabIfNeeded(entryId: string, targetElement: HTMLElement
   if (!labContainer) {
     labContainer = document.createElement('div');
     labContainer.className = 'interactive-lab-mount not-prose my-4';
-    const stmtBox = targetElement.querySelector('.tcb-statement');
-    if (stmtBox && stmtBox.nextSibling) {
-      targetElement.insertBefore(labContainer, stmtBox.nextSibling);
+    if (mountAtBottom) {
+      targetElement.appendChild(labContainer);
     } else {
-      targetElement.prepend(labContainer);
+      const stmtBox = targetElement.querySelector('.tcb-statement');
+      if (stmtBox && stmtBox.nextSibling) {
+        targetElement.insertBefore(labContainer, stmtBox.nextSibling);
+      } else {
+        targetElement.prepend(labContainer);
+      }
     }
   }
 

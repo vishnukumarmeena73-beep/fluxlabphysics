@@ -642,24 +642,27 @@
       <nav id="sticky-filter-bar" class="sticky top-16 z-20 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 mb-6 transition-colors shadow-2xs">
         <div id="sticky-filter-inner" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
           <div class="flex items-center justify-between gap-2.5 sm:gap-3">
-            <div class="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar tabular-nums px-0.5 py-0.5" id="category-tabs-container">
-              <button type="button" data-cat="derivations" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-xs whitespace-nowrap shrink-0 dark:bg-white dark:text-slate-900 dark:border-white">
-                Core Derivations <span class="ml-1 opacity-90 text-slate-200 dark:text-slate-700" id="tab-count-derivations">(0)</span>
-              </button>
-              <button type="button" data-cat="examples" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
-                Selected NCERT Examples <span class="ml-1 opacity-75" id="tab-count-examples">(0)</span>
-              </button>
-              <button type="button" data-cat="exercises" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
-                Selected NCERT Exercises <span class="ml-1 opacity-75" id="tab-count-exercises">(0)</span>
-              </button>
-              <button type="button" data-cat="competitive" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
-                ★ Reference &amp; Competitive Edge <span class="ml-1 opacity-75" id="tab-count-competitive">(0)</span>
-              </button>
-              <button type="button" data-cat="mcq" class="cat-tab-btn hidden px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
-                MCQ Quiz <span class="ml-1 opacity-75" id="tab-count-mcq">(0)</span>
-              </button>
+            <div class="relative flex-1 min-w-0">
+              <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth tabular-nums pl-0.5 pr-6 sm:pr-1 py-0.5" style="-webkit-overflow-scrolling: touch;" id="category-tabs-container">
+                <button type="button" data-cat="derivations" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-xs whitespace-nowrap shrink-0 dark:bg-white dark:text-slate-900 dark:border-white">
+                  Core Derivations <span class="ml-1 opacity-90 text-slate-200 dark:text-slate-700" id="tab-count-derivations">(0)</span>
+                </button>
+                <button type="button" data-cat="examples" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+                  Selected NCERT Examples <span class="ml-1 opacity-75" id="tab-count-examples">(0)</span>
+                </button>
+                <button type="button" data-cat="exercises" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+                  Selected NCERT Exercises <span class="ml-1 opacity-75" id="tab-count-exercises">(0)</span>
+                </button>
+                <button type="button" data-cat="competitive" class="cat-tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+                  ★ Reference &amp; Competitive Edge <span class="ml-1 opacity-75" id="tab-count-competitive">(0)</span>
+                </button>
+                <button type="button" data-cat="mcq" class="cat-tab-btn hidden px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
+                  MCQ Quiz <span class="ml-1 opacity-75" id="tab-count-mcq">(0)</span>
+                </button>
+              </div>
+              <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-7 bg-gradient-to-l from-white/95 dark:from-slate-900/95 to-transparent sm:hidden" aria-hidden="true"></div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 pl-1 border-l border-slate-200/70 dark:border-slate-800/80 sm:border-l-0 sm:pl-0">
               <div id="note-font-size-slot" class="shrink-0"></div>
               <button id="fullscreen-exit-pill-btn" type="button" title="Exit Full-Screen Reader (Esc)" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-900 dark:border-cyan-400 bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
