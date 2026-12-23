@@ -1051,6 +1051,10 @@ const CHAPTER_MCQ_LOADERS: Record<
     count: 20,
     load: () => import('./data/class11_ch8_mcqs').then((m) => m.CLASS11_CH8_MCQS),
   },
+  'XI-10': {
+    count: 20,
+    load: () => import('./data/class11_ch10_mcqs').then((m) => m.CLASS11_CH10_MCQS),
+  },
 };
 
 function getChapterMcqKey(classLevel: string, chapterNum: number): string {
