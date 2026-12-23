@@ -354,6 +354,221 @@ export const CH10_THERMAL_DIAGRAMS: Record<string, Ch10DiagramEntry> = {
       <text x="147" y="76" text-anchor="middle" font-size="8" font-weight="600" font-family="Inter, sans-serif" fill="#1e40af">↑P lowers M.P. (Regelation)</text>
     </svg>`,
   },
+
+  fig_10_5_composite_slab: {
+    caption:
+      '<strong>Figure 10.5 (NCERT):</strong> Steady-state heat conduction across two slabs in series (K<sub>1</sub> &gt; K<sub>2</sub>). Equal heat current H passes through both slabs, producing a gentler temperature drop across the better conductor (K<sub>1</sub>) and a steeper drop across the poorer conductor (K<sub>2</sub>).',
+    svg: `<svg class="w-full max-w-[640px] mx-auto h-auto block" viewBox="0 0 640 318" role="img" aria-label="Two slabs in series conducting heat current H from T1 to T2 with interface T and aligned piecewise-linear T vs x graph showing gentler slope in K1 and steeper slope in K2">
+      <defs>
+        <marker id="d10-f5-arr" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+          <polygon points="0,0 7,2.5 0,5" fill="#dc2626"/>
+        </marker>
+        <linearGradient id="d10-f5-s1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fda4af" stop-opacity="0.88"/>
+          <stop offset="100%" stop-color="#fcd34d" stop-opacity="0.72"/>
+        </linearGradient>
+        <linearGradient id="d10-f5-s2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.85"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Title -->
+      <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Composite Slab Conduction in Series &amp; T(x) Profile</text>
+
+      <!-- TOP PANEL: Joined Slabs (x:96..544, interface at x=316) -->
+      <rect x="76" y="48" width="20" height="78" rx="4" fill="#ef4444"/>
+      <text x="68" y="92" text-anchor="end" font-size="11" font-weight="800" font-family="Inter, sans-serif" fill="#dc2626">T<tspan baselineShift="sub" fontSize="8">1</tspan></text>
+
+      <rect x="96" y="48" width="220" height="78" fill="url(#d10-f5-s1)" stroke="#475569" stroke-width="1.5"/>
+      <text x="206" y="70" text-anchor="middle" font-size="10.5" font-weight="800" font-family="Inter, sans-serif" fill="#7c2d12">Slab 1 (K<tspan baselineShift="sub" fontSize="8">1</tspan>, L<tspan baselineShift="sub" fontSize="8">1</tspan>) — Better Conductor</text>
+
+      <rect x="316" y="48" width="228" height="78" fill="url(#d10-f5-s2)" stroke="#475569" stroke-width="1.5"/>
+      <text x="430" y="70" text-anchor="middle" font-size="10.5" font-weight="800" font-family="Inter, sans-serif" fill="#0c4a6e">Slab 2 (K<tspan baselineShift="sub" fontSize="8">2</tspan>, L<tspan baselineShift="sub" fontSize="8">2</tspan>) — Poorer Conductor</text>
+
+      <rect x="544" y="48" width="20" height="78" rx="4" fill="#0284c7"/>
+      <text x="572" y="92" text-anchor="start" font-size="11" font-weight="800" font-family="Inter, sans-serif" fill="#0284c7">T<tspan baselineShift="sub" fontSize="8">2</tspan></text>
+
+      <!-- Heat current arrows H -->
+      <line x1="138" y1="98" x2="274" y2="98" stroke="#dc2626" stroke-width="2.5" marker-end="url(#d10-f5-arr)"/>
+      <text x="206" y="92" text-anchor="middle" font-size="9.5" font-weight="800" font-family="Inter, sans-serif" fill="#991b1b">Heat Current H</text>
+      <line x1="362" y1="98" x2="498" y2="98" stroke="#dc2626" stroke-width="2.5" marker-end="url(#d10-f5-arr)"/>
+      <text x="430" y="92" text-anchor="middle" font-size="9.5" font-weight="800" font-family="Inter, sans-serif" fill="#991b1b">Same H</text>
+
+      <!-- Interface dashed vertical line down through graph -->
+      <line x1="316" y1="40" x2="316" y2="282" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="316" y="142" text-anchor="middle" font-size="9.8" font-weight="800" font-family="Inter, sans-serif" fill="#4f46e5">Interface Temp T</text>
+
+      <!-- BOTTOM PANEL: Aligned Piecewise-Linear Temperature Profile T(x) -->
+      <!-- Zero-overhang axes strictly from (96, 282) -->
+      <line x1="96" y1="282" x2="562" y2="282" class="d8-ink-s" stroke-width="1.7"/>
+      <polygon points="562,278 571,282 562,286" class="d8-ink-f"/>
+      <line x1="96" y1="282" x2="96" y2="156" class="d8-ink-s" stroke-width="1.7"/>
+      <polygon points="92,156 96,147 100,156" class="d8-ink-f"/>
+
+      <text x="86" y="158" text-anchor="end" font-size="9.8" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">T(x)</text>
+      <text x="576" y="286" text-anchor="start" font-size="9.8" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">x</text>
+
+      <!-- Piecewise T(x): (96, 172) -> (316, 202) [gentle] -> (544, 272) [steep] -->
+      <line x1="96" y1="172" x2="316" y2="202" stroke="#d97706" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="316" y1="202" x2="544" y2="272" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"/>
+
+      <!-- Guide ticks for T1, T, T2 -->
+      <line x1="96" y1="202" x2="316" y2="202" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+      <text x="88" y="176" text-anchor="end" font-size="9.6" font-weight="800" font-family="JetBrains Mono, monospace" fill="#dc2626">T<tspan baselineShift="sub" fontSize="7.4">1</tspan></text>
+      <text x="88" y="206" text-anchor="end" font-size="9.6" font-weight="800" font-family="JetBrains Mono, monospace" fill="#4f46e5">T</text>
+      <text x="88" y="276" text-anchor="end" font-size="9.6" font-weight="800" font-family="JetBrains Mono, monospace" fill="#0284c7">T<tspan baselineShift="sub" fontSize="7.4">2</tspan></text>
+
+      <!-- Vertex dots -->
+      <circle cx="96" cy="172" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="316" cy="202" r="4.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.4"/>
+      <circle cx="544" cy="272" r="4" fill="#0284c7" stroke="#ffffff" stroke-width="1.3"/>
+
+      <!-- Slope annotations -->
+      <text x="206" y="176" text-anchor="middle" font-size="8.9" font-weight="700" font-family="Inter, sans-serif" fill="#b45309">Gentle slope (high K<tspan baselineShift="sub" fontSize="7">1</tspan>)</text>
+      <text x="444" y="226" text-anchor="middle" font-size="8.9" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">Steeper slope (low K<tspan baselineShift="sub" fontSize="7">2</tspan>)</text>
+
+      <!-- Bottom dimension caption -->
+      <text x="206" y="298" text-anchor="middle" font-size="9.2" font-weight="700" font-family="JetBrains Mono, monospace" class="d8-ink-f">← L<tspan baselineShift="sub" fontSize="7.2">1</tspan> →</text>
+      <text x="430" y="298" text-anchor="middle" font-size="9.2" font-weight="700" font-family="JetBrains Mono, monospace" class="d8-ink-f">← L<tspan baselineShift="sub" fontSize="7.2">2</tspan> →</text>
+    </svg>`,
+  },
+
+  fig_10_6_blackbody_planck: {
+    caption:
+      '<strong>Figure 10.6 (NCERT):</strong> Exact Planck blackbody spectral intensity curves for 6000 K, 5000 K, and 4000 K (strictly non-crossing). As temperature increases, peak intensity rises steeply and λ<sub>m</sub> shifts leftward along the dashed Wien locus (λ<sub>m</sub>T = b).',
+    svg: `<svg class="w-full max-w-[640px] mx-auto h-auto block" viewBox="0 0 640 286" role="img" aria-label="Exact non-crossing Planck blackbody radiation spectra for 6000 K, 5000 K, and 4000 K with visible band and dashed Wien displacement locus">
+      <defs>
+        <linearGradient id="d10-f6-vis" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.24"/>
+          <stop offset="28%" stop-color="#3b82f6" stop-opacity="0.24"/>
+          <stop offset="56%" stop-color="#10b981" stop-opacity="0.24"/>
+          <stop offset="80%" stop-color="#eab308" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0.24"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Title -->
+      <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Blackbody Radiation Spectra &amp; Wien's Displacement Locus</text>
+
+      <!-- Visible VIBGYOR Band (400–700 nm -> x: 142.5..227.2) -->
+      <rect x="142.5" y="44" width="84.7" height="190" fill="url(#d10-f6-vis)"/>
+      <text x="184.8" y="57" text-anchor="middle" font-size="8.6" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">VIS</text>
+
+      <!-- Zero-overhang axes strictly from (72, 234) -->
+      <line x1="72" y1="234" x2="602" y2="234" class="d8-ink-s" stroke-width="1.8"/>
+      <polygon points="602,229.5 612,234 602,238.5" class="d8-ink-f"/>
+      <line x1="72" y1="234" x2="72" y2="42" class="d8-ink-s" stroke-width="1.8"/>
+      <polygon points="67.5,42 72,32 76.5,42" class="d8-ink-f"/>
+
+      <!-- Axis Labels -->
+      <text x="342" y="272" text-anchor="middle" font-size="10.8" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">Wavelength λ (nm) →</text>
+      <text x="20" y="140" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f" transform="rotate(-90 20 140)">Spectral Intensity E<tspan baselineShift="sub" fontSize="7.6">λ</tspan></text>
+
+      <!-- X-axis ticks: 400 (142.5), 700 (227.2), 1000 (311.8), 1500 (452.9), 2000 (594) -->
+      <g font-size="9.2" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle" class="d8-ink-f">
+        <line x1="142.5" y1="234" x2="142.5" y2="239" class="d8-ink-s" stroke-width="1.2"/>
+        <text x="142.5" y="251">400</text>
+        <line x1="227.2" y1="234" x2="227.2" y2="239" class="d8-ink-s" stroke-width="1.2"/>
+        <text x="227.2" y="251">700</text>
+        <line x1="311.8" y1="234" x2="311.8" y2="239" class="d8-ink-s" stroke-width="1.2"/>
+        <text x="311.8" y="251">1000</text>
+        <line x1="452.9" y1="234" x2="452.9" y2="239" class="d8-ink-s" stroke-width="1.2"/>
+        <text x="452.9" y="251">1500</text>
+        <line x1="594" y1="234" x2="594" y2="239" class="d8-ink-s" stroke-width="1.2"/>
+        <text x="594" y="251">2000</text>
+      </g>
+
+      <!-- Exact Planck Curves (strictly non-crossing!) -->
+      <!-- 6000 K (royal blue) -->
+      <path d="M 72.0,233.0 L 79.1,229.6 L 86.1,221.6 L 93.2,207.9 L 100.2,189.3 L 107.3,167.6 L 114.3,145.1 L 121.4,123.8 L 128.4,105.0 L 135.5,89.7 L 142.5,78.0 L 149.6,69.9 L 156.6,65.1 L 163.7,63.1 L 170.8,63.5 L 177.8,65.8 L 184.9,69.5 L 191.9,74.4 L 199.0,80.0 L 206.0,86.2 L 213.1,92.7 L 220.1,99.4 L 227.2,106.1 L 234.2,112.7 L 241.3,119.2 L 248.4,125.4 L 255.4,131.5 L 262.5,137.2 L 269.5,142.8 L 276.6,148.0 L 283.6,152.9 L 290.7,157.6 L 297.7,162.0 L 304.8,166.2 L 311.8,170.1 L 318.9,173.7 L 325.9,177.1 L 333.0,180.4 L 340.1,183.4 L 347.1,186.2 L 354.2,188.9 L 361.2,191.4 L 368.3,193.7 L 375.3,195.9 L 382.4,197.9 L 389.4,199.9 L 396.5,201.7 L 403.5,203.4 L 410.6,204.9 L 417.6,206.4 L 424.7,207.8 L 431.8,209.2 L 438.8,210.4 L 445.9,211.6 L 452.9,212.7 L 460.0,213.7 L 467.0,214.7 L 474.1,215.6 L 481.1,216.5 L 488.2,217.3 L 495.2,218.0 L 502.3,218.8 L 509.4,219.5 L 516.4,220.1 L 523.5,220.7 L 530.5,221.3 L 537.6,221.9 L 544.6,222.4 L 551.7,222.9 L 558.7,223.4 L 565.8,223.8 L 572.8,224.2 L 579.9,224.6 L 586.9,225.0 L 594.0,225.4" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- 5000 K (amber) -->
+      <path d="M 72.0,234.0 L 79.1,233.7 L 86.1,232.9 L 93.2,230.9 L 100.2,227.4 L 107.3,222.4 L 114.3,216.0 L 121.4,208.8 L 128.4,201.3 L 135.5,193.9 L 142.5,187.1 L 149.6,181.0 L 156.6,176.0 L 163.7,172.0 L 170.8,169.0 L 177.8,166.9 L 184.9,165.7 L 191.9,165.3 L 199.0,165.5 L 206.0,166.2 L 213.1,167.3 L 220.1,168.8 L 227.2,170.6 L 234.2,172.5 L 241.3,174.6 L 248.4,176.8 L 255.4,179.0 L 262.5,181.2 L 269.5,183.5 L 276.6,185.7 L 283.6,187.8 L 290.7,190.0 L 297.7,192.0 L 304.8,194.0 L 311.8,195.9 L 318.9,197.7 L 325.9,199.4 L 333.0,201.1 L 340.1,202.7 L 347.1,204.2 L 354.2,205.6 L 361.2,207.0 L 368.3,208.3 L 375.3,209.5 L 382.4,210.7 L 389.4,211.8 L 396.5,212.9 L 403.5,213.9 L 410.6,214.8 L 417.6,215.7 L 424.7,216.5 L 431.8,217.3 L 438.8,218.1 L 445.9,218.8 L 452.9,219.5 L 460.0,220.2 L 467.0,220.8 L 474.1,221.3 L 481.1,221.9 L 488.2,222.4 L 495.2,222.9 L 502.3,223.4 L 509.4,223.8 L 516.4,224.3 L 523.5,224.7 L 530.5,225.1 L 537.6,225.4 L 544.6,225.8 L 551.7,226.1 L 558.7,226.4 L 565.8,226.7 L 572.8,227.0 L 579.9,227.3 L 586.9,227.5 L 594.0,227.8" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+
+      <!-- 4000 K (crimson) -->
+      <path d="M 72.0,234.0 L 79.1,234.0 L 86.1,234.0 L 93.2,233.9 L 100.2,233.6 L 107.3,233.2 L 114.3,232.4 L 121.4,231.2 L 128.4,229.8 L 135.5,228.1 L 142.5,226.2 L 149.6,224.3 L 156.6,222.3 L 163.7,220.4 L 170.8,218.6 L 177.8,217.0 L 184.9,215.6 L 191.9,214.4 L 199.0,213.5 L 206.0,212.7 L 213.1,212.1 L 220.1,211.8 L 227.2,211.5 L 234.2,211.5 L 241.3,211.5 L 248.4,211.7 L 255.4,212.0 L 262.5,212.3 L 269.5,212.8 L 276.6,213.2 L 283.6,213.7 L 290.7,214.3 L 297.7,214.8 L 304.8,215.4 L 311.8,216.0 L 318.9,216.6 L 325.9,217.2 L 333.0,217.7 L 340.1,218.3 L 347.1,218.9 L 354.2,219.4 L 361.2,220.0 L 368.3,220.5 L 375.3,221.0 L 382.4,221.5 L 389.4,222.0 L 396.5,222.4 L 403.5,222.9 L 410.6,223.3 L 417.6,223.7 L 424.7,224.1 L 431.8,224.5 L 438.8,224.9 L 445.9,225.2 L 452.9,225.6 L 460.0,225.9 L 467.0,226.2 L 474.1,226.5 L 481.1,226.8 L 488.2,227.1 L 495.2,227.3 L 502.3,227.6 L 509.4,227.8 L 516.4,228.1 L 523.5,228.3 L 530.5,228.5 L 537.6,228.7 L 544.6,228.9 L 551.7,229.1 L 558.7,229.3 L 565.8,229.4 L 572.8,229.6 L 579.9,229.7 L 586.9,229.9 L 594.0,230.0" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+
+      <!-- Dashed Wien Displacement Locus connecting exact true peaks -->
+      <path d="M 165.9,63.0 L 168.3,76.8 L 170.6,89.7 L 173.1,101.7 L 175.7,112.9 L 178.3,123.3 L 181.1,133.0 L 183.9,142.0 L 186.9,150.4 L 190.0,158.1 L 193.2,165.3 L 196.5,171.9 L 200.0,178.0 L 203.6,183.6 L 207.4,188.7 L 211.4,193.4 L 215.5,197.7 L 219.8,201.7 L 224.4,205.3 L 229.1,208.5 L 234.1,211.5 L 239.3,214.2 L 244.8,216.6" fill="none" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+      <!-- Glowing True Peak Dots -->
+      <circle cx="165.9" cy="63.0" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+      <circle cx="193.2" cy="165.3" r="4.3" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+      <circle cx="234.1" cy="211.5" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+
+      <!-- Clean Non-Overlapping Labels -->
+      <text x="242" y="64" font-size="10" font-weight="800" font-family="Inter, sans-serif" fill="#0284c7">6000 K (λ<tspan baselineShift="sub" fontSize="7.6">m</tspan> = 483 nm)</text>
+      <text x="268" y="138" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#b45309">5000 K (λ<tspan baselineShift="sub" fontSize="7.4">m</tspan> = 580 nm)</text>
+      <text x="342" y="196" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#dc2626">4000 K (λ<tspan baselineShift="sub" fontSize="7.4">m</tspan> = 724 nm)</text>
+
+      <!-- Wien Locus annotation card -->
+      <rect x="392" y="54" width="184" height="36" rx="8" fill="#eef2ff" stroke="#818cf8" stroke-width="1"/>
+      <text x="484" y="69" text-anchor="middle" font-size="9.2" font-weight="800" font-family="Inter, sans-serif" fill="#3730a3">Wien's Locus: λ<tspan baselineShift="sub" fontSize="7.2">m</tspan>T = b</text>
+      <text x="484" y="82" text-anchor="middle" font-size="8.2" font-weight="600" font-family="Inter, sans-serif" fill="#4338ca">Higher T → shorter λ<tspan baselineShift="sub" fontSize="6.6">m</tspan> &amp; taller peak</text>
+    </svg>`,
+  },
+
+  fig_10_7_newtons_cooling: {
+    caption:
+      '<strong>Figure 10.7 (NCERT):</strong> Newton’s law of cooling — (a) Exponential temperature decay approaching the ambient asymptote T<sub>s</sub>; (b) Linearized plot of ln(T − T<sub>s</sub>) vs. time t yielding a straight line of negative slope −K.',
+    svg: `<svg class="w-full max-w-[680px] mx-auto h-auto block" viewBox="0 0 680 284" role="img" aria-label="Two-panel Newton law of cooling diagram: (a) decaying exponential T vs t approaching Ts, (b) straight line ln(T minus Ts) vs t with slope minus K">
+      <!-- PANEL (a): Cooling Curve T vs t -->
+      <rect x="12" y="12" width="320" height="260" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22" class="d8-ink"/>
+      <text x="172" y="34" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">(a) Cooling Curve: T vs. Time t</text>
+
+      <!-- Zero-overhang axes strictly from (62, 224) -->
+      <line x1="62" y1="224" x2="306" y2="224" class="d8-ink-s" stroke-width="1.7"/>
+      <polygon points="306,220 315,224 306,228" class="d8-ink-f"/>
+      <line x1="62" y1="224" x2="62" y2="56" class="d8-ink-s" stroke-width="1.7"/>
+      <polygon points="58,56 62,47 66,56" class="d8-ink-f"/>
+
+      <text x="54" y="60" text-anchor="end" font-size="9.6" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">T</text>
+      <text x="308" y="242" text-anchor="end" font-size="9.8" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">Time t →</text>
+
+      <!-- Ambient temperature asymptote Ts (y = 186) -->
+      <line x1="62" y1="186" x2="300" y2="186" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <text x="55" y="190" text-anchor="end" font-size="9.4" font-weight="800" font-family="JetBrains Mono, monospace" fill="#0284c7">T<tspan baselineShift="sub" fontSize="7.2">s</tspan></text>
+      <text x="296" y="178" text-anchor="end" font-size="8.4" font-weight="700" font-family="Inter, sans-serif" fill="#0284c7">Asymptote T = T<tspan baselineShift="sub" fontSize="6.8">s</tspan></text>
+
+      <!-- Exponential decay curve T(t) = 186 - 118 * exp(-t / 68) for t in 0..236 -->
+      <path d="M 62,68 C 90,126 140,164 202,176 C 242,182 272,184 300,185" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="62" cy="68" r="4.2" fill="#ea580c" stroke="#ffffff" stroke-width="1.3"/>
+      <text x="55" y="72" text-anchor="end" font-size="9.4" font-weight="800" font-family="JetBrains Mono, monospace" fill="#ea580c">T<tspan baselineShift="sub" fontSize="7.2">0</tspan></text>
+
+      <text x="190" y="114" text-anchor="middle" font-size="9" font-weight="700" font-family="Inter, sans-serif" fill="#c2410c">Steep drop initially,</text>
+      <text x="190" y="126" text-anchor="middle" font-size="9" font-weight="700" font-family="Inter, sans-serif" fill="#c2410c">slows as T → T<tspan baselineShift="sub" fontSize="7">s</tspan></text>
+      <text x="172" y="258" text-anchor="middle" font-size="8.9" font-weight="600" font-family="JetBrains Mono, monospace" fill="#64748b">T(t) = T<tspan baselineShift="sub" fontSize="7">s</tspan> + (T<tspan baselineShift="sub" fontSize="7">0</tspan> − T<tspan baselineShift="sub" fontSize="7">s</tspan>) e⁻ᴷᵗ</text>
+
+      <!-- PANEL (b): Verification Straight Line ln(T - Ts) vs t -->
+      <rect x="348" y="12" width="320" height="260" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22" class="d8-ink"/>
+      <text x="508" y="34" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">(b) Linearized Plot: ln(T − T<tspan baselineShift="sub" fontSize="8">s</tspan>) vs. t</text>
+
+      <!-- Zero-overhang axes strictly from (408, 224) -->
+      <line x1="408" y1="224" x2="642" y2="224" class="d8-ink-s" stroke-width="1.7"/>
+      <polygon points="642,220 651,224 642,228" class="d8-ink-f"/>
+      <line x1="408" y1="224" x2="408" y2="56" class="d8-ink-s" stroke-width="1.7"/>
+      <polygon points="404,56 408,47 412,56" class="d8-ink-f"/>
+
+      <text x="401" y="61" text-anchor="end" font-size="9" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">ln(T−T<tspan baselineShift="sub" fontSize="6.8">s</tspan>)</text>
+      <text x="644" y="242" text-anchor="end" font-size="9.8" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">Time t →</text>
+
+      <!-- Straight line y = 78 + 0.56 * (x - 408) -->
+      <line x1="408" y1="78" x2="634" y2="204.5" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="408" cy="78" r="4.2" fill="#4f46e5" stroke="#ffffff" stroke-width="1.3"/>
+
+      <!-- Y-intercept label -->
+      <text x="418" y="75" font-size="8.6" font-weight="700" font-family="JetBrains Mono, monospace" fill="#4f46e5">Intercept = ln(T<tspan baselineShift="sub" fontSize="6.6">0</tspan> − T<tspan baselineShift="sub" fontSize="6.6">s</tspan>)</text>
+
+      <!-- Slope triangle (490, 123.9) -> (570, 123.9) -> (570, 168.7) -->
+      <line x1="490" y1="123.9" x2="570" y2="123.9" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <line x1="570" y1="123.9" x2="570" y2="168.7" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <text x="530" y="117" text-anchor="middle" font-size="8.4" font-weight="700" font-family="Inter, sans-serif" fill="#0d9488">Δt</text>
+      <text x="577" y="149" text-anchor="start" font-size="8.6" font-weight="800" font-family="JetBrains Mono, monospace" fill="#0d9488">Slope = −K</text>
+
+      <text x="508" y="258" text-anchor="middle" font-size="8.9" font-weight="600" font-family="JetBrains Mono, monospace" fill="#64748b">ln(T − T<tspan baselineShift="sub" fontSize="7">s</tspan>) = −Kt + ln(T<tspan baselineShift="sub" fontSize="7">0</tspan> − T<tspan baselineShift="sub" fontSize="7">s</tspan>)</text>
+    </svg>`,
+  },
 };
 
 export function renderCh10DiagramHtml(id: keyof typeof CH10_THERMAL_DIAGRAMS): string {

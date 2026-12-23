@@ -818,30 +818,157 @@ ${renderCh10DiagramHtml('fig_10_4_phase_diagram')}`,
     classLevel: 'XI',
     chapterNum: 10,
     category: 'derivations',
-    blockType: 'concept',
-    blockLabel: 'CONCEPT & CURVE ANALYSIS',
+    blockType: 'derivation',
+    blockLabel: 'DERIVATION',
     title: '10.9 Heat Transfer (Conduction, Convection & Radiation)',
-    sourceBadge: 'NCERT §10.9 · Phase 3 Rebuild Pending',
-    pyqTag: 'NCERT Ch 10 • Conduction, Convection, Wien & Stefan Laws',
-    content: `[STATEMENT]
-- **Steady-State Conduction (Fourier's Law) &amp; Thermal Resistance ($R_{\\text{th}}$):**
-$$H = \\frac{dQ}{dt} = \\frac{K A(T_1 - T_2)}{L} = \\frac{T_1 - T_2}{R_{\\text{th}}}, \\qquad R_{\\text{th}} = \\frac{L}{K A}$$
-- **Wien's Displacement Law &amp; Stefan–Boltzmann Law:**
-$$\\lambda_m\\,T = b = 2.9 \\times 10^{-3}\\text{ m}\\cdot\\text{K} \\qquad H = e\\sigma A T^4 \\qquad H_{\\text{net}} = e\\sigma A(T^4 - T_s^4)$$
-[/STATEMENT]
+    sourceBadge: 'NCERT §10.9',
+    pyqTag: 'NCERT Figs. 10.5–10.6 • Eqs. (10.16)–(10.22)',
+    content: `<div id="ch10-heat-transfer" class="scroll-mt-32 c11-notes-lines">
+<h3>10.9.1 Conduction, Thermal Conductivity ($K$) &amp; Composite Slabs</h3>
+<p><strong>Mechanism:</strong> Heat transfers between adjacent parts of a solid due to a temperature difference without bulk motion of matter (lattice vibrations in insulators; free electrons plus lattice vibrations in metals).</p>
+<p><strong>Steady State:</strong> Every cross-section stays at constant temperature in time, so the heat current $H = dQ/dt$ is identical across every cross-section.</p>
+</div>
 
-[DIAGRAM:XI11_CH10_COMPOSITE_CONDUCTION]
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$H = \\frac{dQ}{dt} = K A\\,\\frac{T_1 - T_2}{L}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.16)">(10.16)</span>
+</div>
+<div class="flux-key-eq-meta">Fourier's Law &middot; K: W m⁻¹ K⁻¹ &middot; Dimensions of K: [M L T⁻³ K⁻¹]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$H$</dt><dd class="flux-where-desc">Steady-state heat current <span class="flux-where-unit">(W or J s⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$K$</dt><dd class="flux-where-desc">Coefficient of thermal conductivity <span class="flux-where-unit">(W m⁻¹ K⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$A,\\ L$</dt><dd class="flux-where-desc">Cross-sectional area <span class="flux-where-unit">(m²)</span> &amp; slab thickness <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$(T_1 - T_2)/L$</dt><dd class="flux-where-desc">Temperature gradient <span class="flux-where-unit">(K m⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
 
-[DIAGRAM:XI11_CH10_BLACKBODY_WIEN]
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$R_{\\text{th}} = \\frac{L}{K A} \\implies H = \\frac{T_1 - T_2}{R_{\\text{th}}}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.17)">(10.17)</span>
+</div>
+<div class="flux-key-eq-meta">Thermal Resistance &middot; SI Unit: K W⁻¹ &middot; Dimensions: [M⁻¹ L⁻² T³ K]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$R_{\\text{th}}$</dt><dd class="flux-where-desc">Thermal resistance (analogous to Ohm's law $I = \\Delta V / R$) <span class="flux-where-unit">(K W⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
 
-[DERIVATION]
-* **Composite Slabs:** Series ($H$ same): **$K_s = \\dfrac{2K_1K_2}{K_1+K_2}$** (equal $L$); Parallel ($\\Delta T$ same): **$K_p = \\dfrac{K_1+K_2}{2}$** (equal $A$).
-* **Ideal Blackbody:** Absorbs **$100\\%$ of incident radiation** ($a = 1, e = 1$). Dewar flasks block conduction &amp; convection with vacuum and radiation with silvered walls.
-[/DERIVATION]
+<section class="flux-flowing-deriv mt-3" id="deriv-ch10-series-slabs">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation A &bull; Two Slabs in Series: Interface Temperature ($T$) &amp; Equivalent Conductivity ($K_{\\text{eq}}$)</span>
+</div>
+<p>Join two slabs of equal area $A$, thicknesses $L_1, L_2$, and conductivities $K_1, K_2$ in series between fixed temperatures $T_1$ and $T_2$ ($T_1 > T > T_2$). In steady state, $H_1 = H_2 = H$:</p>
 
-[TIP]
-**Exam Trap:** Always substitute **$T$ in kelvin** in both Wien's and Stefan's laws — doubling absolute temperature $T$ multiplies radiant power by **$2^4 = 16\\times$** and halves $\\lambda_m$!
-[/TIP]`,
+$$\\begin{aligned}
+\\frac{K_1 A (T_1 - T)}{L_1} &= \\frac{K_2 A (T - T_2)}{L_2} \\\\[6pt]
+\\frac{K_1}{L_1} T_1 - \\frac{K_1}{L_1} T &= \\frac{K_2}{L_2} T - \\frac{K_2}{L_2} T_2 \\\\[6pt]
+\\left(\\frac{K_1}{L_1} + \\frac{K_2}{L_2}\\right) T &= \\frac{K_1}{L_1} T_1 + \\frac{K_2}{L_2} T_2 \\\\[6pt]
+T &= \\frac{K_1 L_2 T_1 + K_2 L_1 T_2}{K_1 L_2 + K_2 L_1}
+\\end{aligned}$$
+
+<p>Since total temperature drop adds across series resistances ($R_{\\text{eq}} = R_1 + R_2$), setting $R_{\\text{eq}} = (L_1 + L_2)/(K_{\\text{eq}} A)$ gives:</p>
+
+$$\\begin{aligned}
+\\frac{L_1 + L_2}{K_{\\text{eq}} A} &= \\frac{L_1}{K_1 A} + \\frac{L_2}{K_2 A} \\\\[6pt]
+K_{\\text{eq}} &= \\frac{L_1 + L_2}{(L_1/K_1) + (L_2/K_2)}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$R_{\\text{eq}} = R_1 + R_2, \\qquad K_{\\text{eq}} = \\frac{L_1 + L_2}{(L_1/K_1) + (L_2/K_2)} \\quad \\xrightarrow{L_1 = L_2} \\quad K_{\\text{eq}} = \\frac{2 K_1 K_2}{K_1 + K_2}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.18)">(10.18)</span>
+</div>
+<div class="flux-key-eq-meta">Series Composite Slab &middot; Equal-thickness limit is the harmonic mean</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{1}{R_{\\text{eq}}} = \\frac{1}{R_1} + \\frac{1}{R_2}, \\qquad K_{\\text{eq}} = \\frac{K_1 A_1 + K_2 A_2}{A_1 + A_2} \\quad \\xrightarrow{A_1 = A_2} \\quad K_{\\text{eq}} = \\frac{K_1 + K_2}{2}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.19)">(10.19)</span>
+</div>
+<div class="flux-key-eq-meta">Parallel Composite Slab (Same L, Same ΔT) &middot; Equal-area limit is the arithmetic mean</div>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Practical NCERT Applications &bull; Conduction</div>
+<p><strong>Copper-Bottom Pans:</strong> High $K_{\\text{Cu}}$ spreads stove heat evenly across stainless-steel cookware. &nbsp;&bull;&nbsp; <strong>Insulated Buildings &amp; Windows:</strong> Double-glazed glass and roof foam trap pockets of air, which has ultra-low $K$.</p>
+</div>
+
+${renderCh10DiagramHtml('fig_10_5_composite_slab')}
+
+<div class="c11-notes-lines">
+<h3>10.9.2 Convection</h3>
+<p><strong>Mechanism:</strong> Heat transfer in fluids (liquids and gases) accompanied by actual bulk transport of heated matter.</p>
+<p><strong>Natural (Free) Convection:</strong> Driven by gravity and buoyancy as warmer, less-dense fluid rises and cooler, denser fluid sinks—requires gravity to operate.</p>
+<p><strong>Sea Breeze (Day):</strong> Land warms faster than sea ($s_{\\text{land}} \\ll s_{\\text{water}}$); warm air rises over land and cool sea air flows inland.</p>
+<p><strong>Land Breeze (Night):</strong> Land cools faster than sea; warm air rises over sea and cool air drifts from land toward the sea.</p>
+<p><strong>Trade Winds:</strong> Equatorial air rises and spreads poleward while cooler polar surface air returns equatorward, deflected westward by Earth's rotation.</p>
+<p><strong>Forced Convection:</strong> Fluid circulation driven mechanically by a pump or fan (human blood circulation driven by the heart; automobile radiator water pump).</p>
+
+<h3>10.9.3 Radiation, Blackbody Laws &amp; Thermos Flask</h3>
+<p><strong>Thermal Radiation:</strong> Heat transfer via electromagnetic waves travelling at $c = 3 \\times 10^8\\text{ m s}^{-1}$; requires <strong>no material medium</strong> (how sunlight crosses space to Earth).</p>
+<p><strong>Ideal Blackbody:</strong> Absorbs $100\\%$ of incident radiation of all wavelengths ($e = 1$) and serves as the best possible thermal emitter at any temperature $T$.</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\lambda_m T = b$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.20)">(10.20)</span>
+</div>
+<div class="flux-key-eq-meta">Wien's Displacement Law &middot; b = 2.9 × 10⁻³ m K &middot; Dimensions of b: [L K]</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\lambda_m$</dt><dd class="flux-where-desc">Wavelength of peak spectral intensity <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$T$</dt><dd class="flux-where-desc">Absolute surface temperature <span class="flux-where-unit">(K)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$b$</dt><dd class="flux-where-desc">Wien's displacement constant <span class="flux-where-unit">(2.9 × 10⁻³ m K)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Colour Shift Insight:</strong> As $T$ rises, $\\lambda_m$ shifts shorter—so heated iron glows dull red $\\to$ orange $\\to$ white, and hot stars appear blue-white while cooler stars appear red.</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$H = e\\sigma A T^4$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.21)">(10.21)</span>
+</div>
+<div class="flux-key-eq-meta">Stefan–Boltzmann Law &middot; σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴ &middot; Dimensions of σ: [M T⁻³ K⁻⁴]</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$H_{\\text{net}} = e\\sigma A\\left(T^4 - T_s^4\\right)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.22)">(10.22)</span>
+</div>
+<div class="flux-key-eq-meta">Net Radiative Heat Loss &middot; SI Unit: W &middot; Always use T and T<sub>s</sub> in kelvin</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$H,\\ H_{\\text{net}}$</dt><dd class="flux-where-desc">Emitted &amp; net radiative power <span class="flux-where-unit">(W)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$e$</dt><dd class="flux-where-desc">Emissivity ($0 \\le e \\le 1$; $e = 1$ blackbody) <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\sigma$</dt><dd class="flux-where-desc">Stefan–Boltzmann constant <span class="flux-where-unit">(5.67 × 10⁻⁸ W m⁻² K⁻⁴)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$A,\\ T,\\ T_s$</dt><dd class="flux-where-desc">Area <span class="flux-where-unit">(m²)</span>, body &amp; ambient temps <span class="flux-where-unit">(K)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">NCERT Application &bull; Dewar (Thermos) Flask</div>
+<p><strong>Evacuated Double Glass Walls:</strong> Block conduction and convection. &nbsp;&bull;&nbsp; <strong>Silvered Inner Surfaces:</strong> Reflect thermal waves to minimize radiation. &nbsp;&bull;&nbsp; <strong>Insulating Stopper &amp; Rubber Pads:</strong> Cut conductive leakage at neck and base.</p>
+</div>
+
+${renderCh10DiagramHtml('fig_10_6_blackbody_planck')}`,
   },
 
   {
@@ -852,16 +979,77 @@ $$\\lambda_m\\,T = b = 2.9 \\times 10^{-3}\\text{ m}\\cdot\\text{K} \\qquad H = 
     blockType: 'derivation',
     blockLabel: 'DERIVATION',
     title: "10.10 Newton's Law of Cooling",
-    sourceBadge: 'NCERT §10.10 · Phase 3 Rebuild Pending',
-    pyqTag: 'NCERT Ch 10 • Exponential Cooling Curve',
-    content: `[STATEMENT]
-For small temperature excess $(T - T_s)$ above the surroundings, the rate of loss of heat is directly proportional to the excess temperature:
-$$-\\frac{dQ}{dt} = k\\,(T - T_s)$$
-[/STATEMENT]
+    sourceBadge: 'NCERT §10.10',
+    pyqTag: 'NCERT Fig. 10.7 • Eqs. (10.23)–(10.24) • Exact Log Derivation',
+    content: `<div id="ch10-newtons-cooling" class="scroll-mt-32 c11-law-box">
+<div class="c11-callout-kicker">Definition &amp; Physical Law &bull; Newton's Law of Cooling</div>
+<p>When the temperature difference between a hot body and its surroundings is small, the <strong>rate of loss of heat is directly proportional to the excess temperature</strong> $(T - T_s)$ above the surroundings.</p>
+</div>
 
-[TIP]
-**Phase 3 Preview:** Complete logarithmic integration derivation, linear $\\ln(T - T_s)$ vs. $t$ plot, and NCERT hot-water cooling curve diagram will be added in **Phase 3 of 5**.
-[/TIP]`,
+<section class="flux-flowing-deriv mt-3" id="deriv-ch10-newtons-cooling">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Exact Exponential Cooling &amp; Linearized Log Form</span>
+</div>
+<p>For a body of mass $m$ and specific heat $s$ at temperature $T$ in surroundings at constant temperature $T_s$, Newton's law states:</p>
+
+$$-\\frac{dQ}{dt} = k(T - T_s)$$
+
+<p>Substituting the infinitesimal heat lost $dQ = m s\\,dT$ in time $dt$ yields the differential equation for cooling:</p>
+
+$$\\begin{aligned}
+-m s\\,\\frac{dT}{dt} &= k(T - T_s) \\\\[6pt]
+\\frac{dT}{dt} &= -\\frac{k}{m s}(T - T_s) \\\\[6pt]
+\\frac{dT}{dt} &= -K(T - T_s) && \\left(\\text{setting } K = \\frac{k}{ms}\\right)
+\\end{aligned}$$
+
+<p>Separating variables and integrating from initial temperature $T_0$ at $t = 0$ to temperature $T$ at time $t$:</p>
+
+$$\\begin{aligned}
+\\frac{dT}{T - T_s} &= -K\\,dt \\\\[6pt]
+\\int_{T_0}^{T} \\frac{dT}{T - T_s} &= -K \\int_{0}^{t} dt \\\\[6pt]
+\\Big[\\ln(T - T_s)\\Big]_{T_0}^{T} &= -K t \\\\[6pt]
+\\ln(T - T_s) - \\ln(T_0 - T_s) &= -K t \\\\[6pt]
+\\ln\\left(\\frac{T - T_s}{T_0 - T_s}\\right) &= -K t \\\\[6pt]
+T(t) &= T_s + (T_0 - T_s)\\,e^{-Kt}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\ln(T - T_s) = -Kt + \\ln(T_0 - T_s) \\iff T(t) = T_s + (T_0 - T_s)\\,e^{-Kt}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.23)">(10.23)</span>
+</div>
+<div class="flux-key-eq-meta">Exact Cooling Law &middot; K = k / (ms) &middot; SI Unit of K: s⁻¹</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$T(t),\\ T_0$</dt><dd class="flux-where-desc">Temperature at time $t$ &amp; initial temperature <span class="flux-where-unit">(°C or K)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$T_s$</dt><dd class="flux-where-desc">Constant ambient temperature <span class="flux-where-unit">(°C or K)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$K$</dt><dd class="flux-where-desc">Cooling constant (depends on area, $e$, $m$, $s$) <span class="flux-where-unit">(s⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{T_1 - T_2}{t} = K\\left(\\frac{T_1 + T_2}{2} - T_s\\right)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (10.24)">(10.24)</span>
+</div>
+<div class="flux-key-eq-meta">NCERT Average-Temperature Form &middot; For short time interval t (s)</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$T_1,\\ T_2$</dt><dd class="flux-where-desc">Start &amp; end temperatures across interval $t$ <span class="flux-where-unit">(°C or K)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$(T_1 + T_2)/2$</dt><dd class="flux-where-desc">Average temperature during cooling <span class="flux-where-unit">(°C or K)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Link to Stefan–Boltzmann Law:</strong> Writing $T = T_s + \\Delta T$ with $\\Delta T \\ll T_s$, binomial expansion yields $T^4 - T_s^4 \\approx 4 T_s^3\\,\\Delta T$—proving Newton's law is the small-$\\Delta T$ limit of radiative and convective cooling.</p>
+</div>
+
+${renderCh10DiagramHtml('fig_10_7_newtons_cooling')}`,
   },
 
   {
@@ -873,34 +1061,75 @@ $$-\\frac{dQ}{dt} = k\\,(T - T_s)$$
     blockLabel: 'SYMBOLS & PHYSICAL QUANTITIES',
     title: 'Formula Sheet: Complete Ch 10 Symbols, Formulas & SI Units',
     sourceBadge: 'NCERT §10.1–10.10 · Master Reference',
-    pyqTag: 'Complete Ch 10 Quick Revision (Strict Final Item)',
-    content: `<p>Quick-revision formula sheet for <strong>Class XI Chapter 10 (Thermal Properties of Matter)</strong>. Sections <strong>10.1–10.8</strong> reflect finalized equations <code>(10.1)–(10.15)</code>; Sections 10.9–10.10 will expand in Phase 3.</p>
+    pyqTag: 'Final Revision Table & Symbol Glossary (Strict Final Item)',
+    content: `<p>Complete quick-revision reference for <strong>Class XI Chapter 10 (Thermal Properties of Matter)</strong> in exact rationalized NCERT sequence (§10.1–§10.10), followed by a 30-second symbol glossary.</p>
+
+<div class="c11-notes-lines">
+<h3>1. Master Chapter 10 Formula Table (Equations 10.1–10.24)</h3>
+</div>
 
 <div class="overflow-x-auto my-2">
 <table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
 <thead>
 <tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Sec.</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Quantity / Law</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Equation</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Dimensions</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Concept (Eq.)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit &amp; Dimensions</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-<tr><td class="px-3 py-2 font-mono">10.3</td><td class="px-3 py-2 font-semibold">Scale Conversions (10.1)</td><td class="px-3 py-2">$t_F = \\dfrac{9}{5}t_C + 32,\\ T = t_C + 273.15$</td><td class="px-3 py-2">°C, °F, K</td><td class="px-3 py-2">$[K]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.4</td><td class="px-3 py-2 font-semibold">Ideal-Gas Equation (10.2)</td><td class="px-3 py-2">$PV = \\mu R T$</td><td class="px-3 py-2">$\\text{J}$ ($\\text{N}\\cdot\\text{m}$)</td><td class="px-3 py-2">$[M L^2 T^{-2}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.4</td><td class="px-3 py-2 font-semibold">Gas Thermometer (10.3)</td><td class="px-3 py-2">$T = 273.16\\,(P/P_{\\text{tr}})$</td><td class="px-3 py-2">$\\text{K}$</td><td class="px-3 py-2">$[K]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.5.1</td><td class="px-3 py-2 font-semibold">Linear / Area / Volume (10.4–10.5)</td><td class="px-3 py-2">$\\dfrac{\\Delta l}{l}=\\alpha_l\\Delta T,\\ \\dfrac{\\Delta A}{A}=\\alpha_a\\Delta T,\\ \\dfrac{\\Delta V}{V}=\\alpha_V\\Delta T$</td><td class="px-3 py-2">$\\alpha:\\ \\text{K}^{-1}$</td><td class="px-3 py-2">$[K^{-1}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.5.2</td><td class="px-3 py-2 font-semibold">Isotropic Ratio (10.6)</td><td class="px-3 py-2">$\\alpha_l : \\alpha_a : \\alpha_V = 1 : 2 : 3$</td><td class="px-3 py-2">Unitless ratio</td><td class="px-3 py-2">$[M^0 L^0 T^0]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.5.3</td><td class="px-3 py-2 font-semibold">Ideal Gas Expansion &amp; Density (10.7–10.8)</td><td class="px-3 py-2">$\\alpha_V = \\dfrac{1}{T},\\ \\dfrac{\\Delta\\rho}{\\rho} = -\\alpha_V\\Delta T$</td><td class="px-3 py-2">$\\text{K}^{-1}$</td><td class="px-3 py-2">$[K^{-1}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.5.5</td><td class="px-3 py-2 font-semibold">Thermal Stress &amp; Force (10.9)</td><td class="px-3 py-2">$\\sigma = Y\\alpha_l\\Delta T,\\ F = YA\\alpha_l\\Delta T$</td><td class="px-3 py-2">$\\text{Pa},\\ \\text{N}$</td><td class="px-3 py-2">$[M L^{-1} T^{-2}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.6</td><td class="px-3 py-2 font-semibold">Heat &amp; Specific Heat Capacity (10.10–10.11)</td><td class="px-3 py-2">$S = \\dfrac{\\Delta Q}{\\Delta T},\\ s = \\dfrac{\\Delta Q}{m\\,\\Delta T}$</td><td class="px-3 py-2">$\\text{J K}^{-1},\\ \\text{J kg}^{-1}\\text{ K}^{-1}$</td><td class="px-3 py-2">$[L^2 T^{-2} K^{-1}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.6.2</td><td class="px-3 py-2 font-semibold">Molar Heat &amp; Mayer's Law (10.12)</td><td class="px-3 py-2">$C = \\dfrac{\\Delta Q}{\\mu\\,\\Delta T},\\ C_p - C_v = R$</td><td class="px-3 py-2">$\\text{J mol}^{-1}\\text{ K}^{-1}$</td><td class="px-3 py-2">$[M L^2 T^{-2} K^{-1} \\text{mol}^{-1}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.7</td><td class="px-3 py-2 font-semibold">Calorimetry Mixing (10.13–10.14)</td><td class="px-3 py-2">$T_f = \\dfrac{m_1 s_1 T_1 + m_2 s_2 T_2}{m_1 s_1 + m_2 s_2}$</td><td class="px-3 py-2">$\\text{K}$ (or °C)</td><td class="px-3 py-2">$[K]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.8.3</td><td class="px-3 py-2 font-semibold">Specific Latent Heat (10.15)</td><td class="px-3 py-2">$Q = mL \\implies L = \\dfrac{Q}{m}$</td><td class="px-3 py-2">$\\text{J kg}^{-1}$</td><td class="px-3 py-2">$[L^2 T^{-2}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.9</td><td class="px-3 py-2 font-semibold">Conduction, Wien &amp; Stefan</td><td class="px-3 py-2">$H = \\dfrac{KA\\Delta T}{L},\\ \\lambda_m T = b,\\ H = e\\sigma A T^4$</td><td class="px-3 py-2">$\\text{W},\\ \\text{m}\\cdot\\text{K}$</td><td class="px-3 py-2">$[M L^2 T^{-3}]$</td></tr>
-<tr><td class="px-3 py-2 font-mono">10.10</td><td class="px-3 py-2 font-semibold">Newton's Law of Cooling</td><td class="px-3 py-2">$-\\dfrac{dQ}{dt} = k(T - T_s)$</td><td class="px-3 py-2">$\\text{W}$</td><td class="px-3 py-2">$[M L^2 T^{-3}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Temperature Scales (10.1)</td><td class="px-3 py-2">$t_F = \\dfrac{9}{5}t_C + 32,\\quad T = t_C + 273.15$</td><td class="px-3 py-2">°C, °F, K &middot; $[K]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Ideal-Gas Equation (10.2)</td><td class="px-3 py-2">$PV = \\mu R T$</td><td class="px-3 py-2">$\\text{J}$ &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Gas Thermometer (10.3)</td><td class="px-3 py-2">$T = 273.16\\left(\\dfrac{P}{P_{\\text{tr}}}\\right)$</td><td class="px-3 py-2">$\\text{K}$ &middot; $[K]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Linear / Area / Volume Expansion (10.4–10.5)</td><td class="px-3 py-2">$\\dfrac{\\Delta l}{l} = \\alpha_l\\Delta T,\\ \\dfrac{\\Delta A}{A} = \\alpha_a\\Delta T,\\ \\dfrac{\\Delta V}{V} = \\alpha_V\\Delta T$</td><td class="px-3 py-2">$\\alpha:\\ \\text{K}^{-1}$ &middot; $[K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Isotropic Expansion Ratio (10.6)</td><td class="px-3 py-2">$\\alpha_l : \\alpha_a : \\alpha_V = 1 : 2 : 3$</td><td class="px-3 py-2">Unitless &middot; $[M^0 L^0 T^0]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Ideal-Gas Volume Coeff. (10.7)</td><td class="px-3 py-2">$\\alpha_V = \\dfrac{1}{T}$</td><td class="px-3 py-2">$\\text{K}^{-1}$ &middot; $[K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Density Variation (10.8)</td><td class="px-3 py-2">$\\dfrac{\\Delta\\rho}{\\rho} = -\\alpha_V\\Delta T$</td><td class="px-3 py-2">$\\rho:\\ \\text{kg m}^{-3}$ &middot; $[M L^{-3}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Thermal Stress &amp; Force (10.9)</td><td class="px-3 py-2">$\\sigma = Y\\alpha_l\\Delta T,\\quad F = YA\\alpha_l\\Delta T$</td><td class="px-3 py-2">$\\text{Pa},\\ \\text{N}$ &middot; $[M L^{-1} T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Heat &amp; Specific Heat Capacity (10.10–10.11)</td><td class="px-3 py-2">$S = \\dfrac{\\Delta Q}{\\Delta T},\\quad s = \\dfrac{\\Delta Q}{m\\,\\Delta T}$</td><td class="px-3 py-2">$\\text{J K}^{-1},\\ \\text{J kg}^{-1}\\text{ K}^{-1}$ &middot; $[L^2 T^{-2} K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Molar Heat &amp; Mayer's Relation (10.12)</td><td class="px-3 py-2">$C = \\dfrac{\\Delta Q}{\\mu\\,\\Delta T},\\quad C_p - C_v = R$</td><td class="px-3 py-2">$\\text{J mol}^{-1}\\text{ K}^{-1}$ &middot; $[M L^2 T^{-2} K^{-1} \\text{mol}^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Calorimetry Equilibrium (10.13)</td><td class="px-3 py-2">$T_f = \\dfrac{m_1 s_1 T_1 + m_2 s_2 T_2}{m_1 s_1 + m_2 s_2}$</td><td class="px-3 py-2">$\\text{K}$ (or °C) &middot; $[K]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Unknown Specific Heat (10.14)</td><td class="px-3 py-2">$s_1 = \\dfrac{(m_w s_w + m_c s_c)(T_f - T_2)}{m_1(T_1 - T_f)}$</td><td class="px-3 py-2">$\\text{J kg}^{-1}\\text{ K}^{-1}$ &middot; $[L^2 T^{-2} K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Specific Latent Heat (10.15)</td><td class="px-3 py-2">$Q = mL \\implies L = \\dfrac{Q}{m}$</td><td class="px-3 py-2">$\\text{J kg}^{-1}$ &middot; $[L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Fourier's Conduction Law (10.16)</td><td class="px-3 py-2">$H = \\dfrac{dQ}{dt} = KA\\dfrac{T_1 - T_2}{L}$</td><td class="px-3 py-2">$K:\\ \\text{W m}^{-1}\\text{ K}^{-1}$ &middot; $[M L T^{-3} K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Thermal Resistance (10.17)</td><td class="px-3 py-2">$R_{\\text{th}} = \\dfrac{L}{KA},\\quad H = \\dfrac{T_1 - T_2}{R_{\\text{th}}}$</td><td class="px-3 py-2">$\\text{K W}^{-1}$ &middot; $[M^{-1} L^{-2} T^3 K]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Series Composite Slabs (10.18)</td><td class="px-3 py-2">$R_{\\text{eq}} = R_1 + R_2,\\ K_{\\text{eq}} = \\dfrac{2K_1 K_2}{K_1 + K_2}\\;(L_1=L_2)$</td><td class="px-3 py-2">$\\text{W m}^{-1}\\text{ K}^{-1}$ &middot; $[M L T^{-3} K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Parallel Composite Slabs (10.19)</td><td class="px-3 py-2">$\\dfrac{1}{R_{\\text{eq}}} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2},\\ K_{\\text{eq}} = \\dfrac{K_1 + K_2}{2}\\;(A_1=A_2)$</td><td class="px-3 py-2">$\\text{W m}^{-1}\\text{ K}^{-1}$ &middot; $[M L T^{-3} K^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Wien's Displacement Law (10.20)</td><td class="px-3 py-2">$\\lambda_m T = b$</td><td class="px-3 py-2">$b:\\ \\text{m K}$ &middot; $[L K]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Stefan–Boltzmann Law (10.21–10.22)</td><td class="px-3 py-2">$H = e\\sigma A T^4,\\quad H_{\\text{net}} = e\\sigma A(T^4 - T_s^4)$</td><td class="px-3 py-2">$\\text{W}$ &middot; $[M L^2 T^{-3}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Newton's Cooling — Exact (10.23)</td><td class="px-3 py-2">$T(t) = T_s + (T_0 - T_s)\\,e^{-Kt}$</td><td class="px-3 py-2">$K:\\ \\text{s}^{-1}$ &middot; $[T^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Newton's Cooling — Average (10.24)</td><td class="px-3 py-2">$\\dfrac{T_1 - T_2}{t} = K\\left(\\dfrac{T_1 + T_2}{2} - T_s\\right)$</td><td class="px-3 py-2">$K:\\ \\text{s}^{-1}$ &middot; $[T^{-1}]$</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="c11-notes-lines">
+<h3>2. Quick Symbol &amp; Constant Glossary (§10.1–10.10)</h3>
+</div>
+
+<div class="overflow-x-auto my-2">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Symbol</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Physical Quantity</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit / Standard Value</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-1.5 font-mono">$t_C,\\ t_F,\\ T$</td><td class="px-3 py-1.5">Celsius, Fahrenheit &amp; Kelvin temperature</td><td class="px-3 py-1.5">°C, °F, K</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$P,\\ V,\\ \\mu$</td><td class="px-3 py-1.5">Gas pressure, volume &amp; number of moles</td><td class="px-3 py-1.5">Pa, m³, mol</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$R$</td><td class="px-3 py-1.5">Universal gas constant</td><td class="px-3 py-1.5">$8.31\\text{ J mol}^{-1}\\text{ K}^{-1}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$\\alpha_l,\\ \\alpha_a,\\ \\alpha_V$</td><td class="px-3 py-1.5">Linear, area &amp; volume expansion coefficients</td><td class="px-3 py-1.5">$\\text{K}^{-1}$ (or °C⁻¹)</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$Y$</td><td class="px-3 py-1.5">Young's modulus (in thermal stress)</td><td class="px-3 py-1.5">Pa ($\\text{N m}^{-2}$)</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$S,\\ s$</td><td class="px-3 py-1.5">Heat capacity &amp; specific heat capacity</td><td class="px-3 py-1.5">$\\text{J K}^{-1},\\ \\text{J kg}^{-1}\\text{ K}^{-1}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$C_p,\\ C_v$</td><td class="px-3 py-1.5">Molar specific heats (const. $P$, const. $V$)</td><td class="px-3 py-1.5">$\\text{J mol}^{-1}\\text{ K}^{-1}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$L_f,\\ L_v$</td><td class="px-3 py-1.5">Latent heat of fusion &amp; vaporisation (water)</td><td class="px-3 py-1.5">$3.33 \\times 10^5,\\ 2.26 \\times 10^6\\text{ J kg}^{-1}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$H,\\ K$</td><td class="px-3 py-1.5">Heat current &amp; thermal conductivity</td><td class="px-3 py-1.5">$\\text{W},\\ \\text{W m}^{-1}\\text{ K}^{-1}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$R_{\\text{th}}$</td><td class="px-3 py-1.5">Thermal resistance ($L / KA$)</td><td class="px-3 py-1.5">$\\text{K W}^{-1}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$\\lambda_m,\\ b$</td><td class="px-3 py-1.5">Peak wavelength &amp; Wien's constant</td><td class="px-3 py-1.5">m; $2.9 \\times 10^{-3}\\text{ m K}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$e,\\ \\sigma$</td><td class="px-3 py-1.5">Emissivity &amp; Stefan–Boltzmann constant</td><td class="px-3 py-1.5">unitless; $5.67 \\times 10^{-8}\\text{ W m}^{-2}\\text{ K}^{-4}$</td></tr>
+<tr><td class="px-3 py-1.5 font-mono">$T_s$</td><td class="px-3 py-1.5">Constant surrounding (ambient) temperature</td><td class="px-3 py-1.5">K (or °C)</td></tr>
 </tbody>
 </table>
 </div>`,

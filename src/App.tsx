@@ -298,7 +298,7 @@ const CLASS11_CHAPTER_LABS: Record<number, Class11ChapterLabSpec> = {
   },
 };
 
-export const DB_STORAGE_KEY = 'physics_core_db_v39';
+export const DB_STORAGE_KEY = 'physics_core_db_v40';
 export const TOP25_STORAGE_KEY = 'physics_core_top25_revised';
 
 export {
@@ -923,6 +923,7 @@ function clearLegacyDbKeysOnce() {
       localStorage.removeItem('physics_core_db_v36');
     localStorage.removeItem('physics_core_db_v37');
     localStorage.removeItem('physics_core_db_v38');
+    localStorage.removeItem('physics_core_db_v39');
     }
   } catch (_) {
     // ignore initialization errors
