@@ -762,6 +762,38 @@ html[data-note-font-size='large'] {
   font-family: 'Inter', system-ui, sans-serif;
 }
 
+/* Ch 8 NCERT Problem & FBD Diagram Plates (Adaptive Light/Dark) */
+.ch8-diag-plate {
+  margin: 1rem auto;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  max-width: 490px;
+}
+.dark .ch8-diag-plate {
+  border-color: #334155;
+  background-color: rgba(15, 23, 42, 0.72);
+}
+.ch8-diag-cap {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: #475569;
+}
+.dark .ch8-diag-cap {
+  color: #94a3b8;
+}
+.ch8-diag-plate .d8-ink { color: #1e293b; }
+.ch8-diag-plate .d8-ink-s { stroke: #1e293b; }
+.ch8-diag-plate .d8-ink-f { fill: #1e293b; }
+.dark .ch8-diag-plate .d8-ink { color: #cbd5e1; }
+.dark .ch8-diag-plate .d8-ink-s { stroke: #cbd5e1; }
+.dark .ch8-diag-plate .d8-ink-f { fill: #e2e8f0; }
+
 /* Formula Spotlight Cards for Display Math */
 .physics-prose.class10-editorial-note .katex-display:not(.not-prose *) {
   background: linear-gradient(to right, #f8fafc, #f1f5f9);

@@ -34,6 +34,8 @@ export interface PhysicsEntry {
   blockType?: NoteBlockType;
   blockLabel?: string;
   cbqGroup?: 'conceptual' | 'numerical' | 'ar-case';
+  questionDiagram?: string;
+  solutionDiagram?: string;
   content: string;
   updatedAt?: string;
 }

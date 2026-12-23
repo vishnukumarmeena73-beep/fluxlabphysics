@@ -296,7 +296,7 @@ const CLASS11_CHAPTER_LABS: Record<number, Class11ChapterLabSpec> = {
   },
 };
 
-export const DB_STORAGE_KEY = 'physics_core_db_v36';
+export const DB_STORAGE_KEY = 'physics_core_db_v37';
 export const TOP25_STORAGE_KEY = 'physics_core_top25_revised';
 
 export {
@@ -917,6 +917,7 @@ function clearLegacyDbKeysOnce() {
       localStorage.removeItem('physics_core_db_v33');
       localStorage.removeItem('physics_core_db_v34');
       localStorage.removeItem('physics_core_db_v35');
+      localStorage.removeItem('physics_core_db_v36');
     }
   } catch (_) {
     // ignore initialization errors
@@ -2052,6 +2053,33 @@ export function renderPhysicsContentIntoNode(
 
   targetElement.innerHTML = finalHtml;
   enhanceSvgVectorLabels(targetElement);
+
+  // Reusable dual-diagram slot architecture: questionDiagram (spoiler-free) + solutionDiagram (FBD / proof)
+  const qDiagHtml = entryContext && 'questionDiagram' in entryContext ? (entryContext as PhysicsEntry).questionDiagram : undefined;
+  const sDiagHtml = entryContext && 'solutionDiagram' in entryContext ? (entryContext as PhysicsEntry).solutionDiagram : undefined;
+  if (qDiagHtml) {
+    const stmtEl = targetElement.querySelector('.flux-prob-statement');
+    const mountTarget = stmtEl || targetElement;
+    mountTarget.querySelectorAll('.ch8-q-diag-slot').forEach((n) => n.remove());
+    const slot = document.createElement('div');
+    slot.className = 'ch8-q-diag-slot';
+    slot.innerHTML = qDiagHtml;
+    mountTarget.appendChild(slot);
+  }
+  if (sDiagHtml) {
+    const solBody = targetElement.querySelector('.flux-sol-body');
+    const mountTarget = solBody || targetElement;
+    mountTarget.querySelectorAll('.ch8-s-diag-slot').forEach((n) => n.remove());
+    const slot = document.createElement('div');
+    slot.className = 'ch8-s-diag-slot';
+    slot.innerHTML = sDiagHtml;
+    const ansEl = mountTarget.querySelector('.flux-sol-answer');
+    if (ansEl && ansEl.parentElement === mountTarget) {
+      mountTarget.insertBefore(slot, ansEl);
+    } else {
+      mountTarget.appendChild(slot);
+    }
+  }
 
   if (isClass10Note) {
     wrapClass10EditorialTables(targetElement);

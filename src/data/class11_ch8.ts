@@ -1,4 +1,5 @@
 import type { PhysicsEntry, PrebuiltDiagram } from './types';
+import { renderCh8DiagramHtml } from '../components/Ch8ProblemDiagrams';
 
 export const CLASS11_CH8_DRIVE_LINK =
   'https://drive.google.com/drive/folders/1-fluxlab-class11-ch8-mechanical-solids';
@@ -1582,6 +1583,7 @@ A &= \\pi r^2 = \\pi(1.0 \\times 10^{-2}\\text{ m})^2 = 3.142 \\times 10^{-4}\\t
     title: 'NCERT Example 8.2: Copper & Steel Wires Connected End-to-End (Series Load)',
     sourceBadge: 'NCERT Example 8.2',
     pyqTag: 'Series Composite Wire • Applied Load',
+    questionDiagram: renderCh8DiagramHtml('ex82_q'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>A copper wire of length $L_c = 2.2\\text{ m}$ and a steel wire of length $L_s = 1.6\\text{ m}$, both of diameter $d = 3.0\\text{ mm}$, are connected end-to-end in series.</p>
@@ -1676,6 +1678,8 @@ A &= \\pi(2.0 \\times 10^{-2}\\text{ m})^2 = 1.257 \\times 10^{-3}\\text{ m}^2 \
     title: 'NCERT Example 8.4: Square Lead Slab Under Tangential Shear Force',
     sourceBadge: 'NCERT Example 8.4',
     pyqTag: 'Shear Modulus • Area Trap',
+    questionDiagram: renderCh8DiagramHtml('ex84_q'),
+    solutionDiagram: renderCh8DiagramHtml('ex84_s'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>A square lead slab of side $L = 50\\text{ cm}$ and thickness $t = 10\\text{ cm}$ is bolted flat along one narrow edge.</p>
@@ -1812,33 +1816,12 @@ $$\\begin{aligned}
     title: 'NCERT Ex. 8.3 & 8.4: Stress–Strain Graph Comparison & Helical Coil Stretching',
     sourceBadge: 'NCERT Ex. 8.3 & 8.4',
     pyqTag: 'Graph Reading • True/False Conceptual Classic',
+    questionDiagram: renderCh8DiagramHtml('ex83_q'),
+    solutionDiagram: renderCh8DiagramHtml('ex83_s'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>From the two stress–strain curves <strong>A</strong> and <strong>B</strong> plotted to the same scale, compare <strong>(a)</strong> which material has the greater Young's modulus, and <strong>(b)</strong> which is stronger.</p>
 <p>Also state <strong>True or False</strong> with brief reasoning: <strong>(i)</strong> The Young's modulus of rubber is greater than that of steel. <strong>(ii)</strong> Stretching of a helical coil is determined by its shear modulus $G$.</p>
-<figure class="c11-tikz-card" id="fig-ex-8-3-ab">
-<svg class="c11-tikz-svg" viewBox="0 0 460 206" width="100%" role="img" aria-label="Stress-strain comparison of Material A (steeper slope and higher fracture point) versus Material B (gentler slope and lower fracture point)">
-<defs>
-<marker id="tk-c8-ex3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
-</marker>
-</defs>
-<line x1="64" y1="170" x2="404" y2="170" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-ex3)"/>
-<line x1="70" y1="176" x2="70" y2="20" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-ex3)"/>
-<text x="412" y="174" text-anchor="start" font-size="10.2" font-weight="700" class="tk-ink">Strain</text>
-<text x="70" y="14" text-anchor="middle" font-size="10.2" font-weight="700" class="tk-ink">Stress</text>
-<text x="61" y="182" text-anchor="end" font-size="9.5" font-weight="700" class="tk-ink">O</text>
-<!-- Material A: steeper initial slope, higher fracture stress -->
-<path d="M 70 170 L 142 54 Q 170 36 218 42" fill="none" class="tk-vel" stroke-width="2.5"/>
-<circle cx="218" cy="42" r="3.6" class="tk-vel-f"/>
-<text x="228" y="45" text-anchor="start" font-size="10" font-weight="700" class="tk-vel-f">Material A</text>
-<!-- Material B: gentler slope, lower fracture stress -->
-<path d="M 70 170 L 210 102 Q 260 88 320 98" fill="none" class="tk-force" stroke-width="2.5"/>
-<circle cx="320" cy="98" r="3.6" class="tk-force-f"/>
-<text x="330" y="102" text-anchor="start" font-size="10" font-weight="700" class="tk-force-f">Material B</text>
-<text x="240" y="196" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">Both curves drawn to the exact same stress and strain scales</text>
-</svg>
-</figure>
 </div>
 <details class="flux-sol-drawer">
 <summary>NCERT Ex. 8.3 &amp; 8.4 &bull; Complete Explanation</summary>
@@ -1868,6 +1851,8 @@ $$\\begin{aligned}
     title: 'NCERT Ex. 8.5: Vertical Steel & Brass Composite Wires Carrying 4 kg & 6 kg',
     sourceBadge: 'NCERT Ex. 8.5',
     pyqTag: 'Composite Wires • Cumulative Load Trap',
+    questionDiagram: renderCh8DiagramHtml('exc85_q'),
+    solutionDiagram: renderCh8DiagramHtml('exc85_s'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>Two wires of equal diameter $d = 0.25\\text{ cm}$ — steel (length $1.5\\text{ m}$) attached at the top carrying a $4.0\\text{ kg}$ mass at its bottom, and brass (length $1.0\\text{ m}$) hanging below the $4.0\\text{ kg}$ mass carrying a $6.0\\text{ kg}$ mass — hang vertically.</p>
@@ -1915,6 +1900,7 @@ $$\\begin{aligned}
     title: 'NCERT Ex. 8.6: Aluminium Cube Fixed to a Wall — Pure Shear Deflection',
     sourceBadge: 'NCERT Ex. 8.6',
     pyqTag: 'Shear Modulus • Deflection',
+    questionDiagram: renderCh8DiagramHtml('exc86_q'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>The edge of an aluminium cube is $L = 10\\text{ cm}$ long. One vertical face is firmly fixed to a wall, and a mass of $m = 100\\text{ kg}$ is hung from the opposite face.</p>
@@ -1957,6 +1943,7 @@ $$\\begin{aligned}
     title: 'NCERT Ex. 8.10: Rigid 15 kg Bar Supported by Two Copper & One Iron Wire',
     sourceBadge: 'NCERT Ex. 8.10',
     pyqTag: 'Equal Extension • Diameter Ratio',
+    questionDiagram: renderCh8DiagramHtml('exc810_q'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>A rigid bar of mass $15\\text{ kg}$ is supported symmetrically by three wires each $2.0\\text{ m}$ long: the two outer wires are copper and the middle wire is iron.</p>
@@ -1998,6 +1985,8 @@ $$\\begin{aligned}
     title: 'NCERT Ex. 8.11: Steel Wire Whirling a 14.5 kg Mass in a Vertical Circle',
     sourceBadge: 'NCERT Ex. 8.11',
     pyqTag: 'Circular Motion + Elasticity',
+    questionDiagram: renderCh8DiagramHtml('exc811_q'),
+    solutionDiagram: renderCh8DiagramHtml('exc811_s'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>A $14.5\\text{ kg}$ mass fastened to the end of a steel wire of unstretched length $L = 1.0\\text{ m}$ is whirled in a vertical circle with angular velocity $f = 2\\text{ rev s}^{-1}$.</p>
@@ -2136,6 +2125,8 @@ L_{\\max} &= \\frac{\\sigma_u}{\\rho g} = \\frac{4.0 \\times 10^8\\text{ Pa}}{(7
     title: 'CBQ 2: Punching a Circular Hole Through a Steel Sheet — Shear Trap',
     sourceBadge: 'Halliday–Resnick–Walker',
     pyqTag: 'Shear Strength • Cylindrical Wall Area',
+    questionDiagram: renderCh8DiagramHtml('cbq2_q'),
+    solutionDiagram: renderCh8DiagramHtml('cbq2_s'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>Find the minimum vertical force $F$ required to punch a circular hole of diameter $d = 2.0\\text{ cm}$ through a steel sheet of thickness $t = 5.0\\text{ mm}$ whose ultimate shear strength is $\\sigma_{s,\\max} = 3.5 \\times 10^8\\text{ Pa}$.</p>
@@ -2182,6 +2173,7 @@ F &= \\sigma_{s,\\max}\\,A = (3.5 \\times 10^8\\text{ Pa})(3.142 \\times 10^{-4}
     title: 'CBQ 3: Elongation of an Accelerating Elevator Steel Cable',
     sourceBadge: 'Serway & Jewett',
     pyqTag: "Dynamics + Young's Modulus",
+    solutionDiagram: renderCh8DiagramHtml('cbq3_s'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>A steel cable of radius $r = 1.0\\text{ cm}$ and length $L = 20\\text{ m}$ ($Y = 2.0 \\times 10^{11}\\text{ Pa}$) accelerates a $1200\\text{ kg}$ elevator upward at $a = 2.0\\text{ m s}^{-2}$ ($g = 10\\text{ m s}^{-2}$). Find the elongation $\\Delta L$ of the cable.</p>
@@ -2370,6 +2362,7 @@ $$\\begin{aligned}
     title: "CBQ 8: Equivalent Young's Modulus & Energy Ratio in Series Wires",
     sourceBadge: 'JEE Main',
     pyqTag: 'Series Combination • Energy Ratio',
+    questionDiagram: renderCh8DiagramHtml('cbq8_q'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>Two wires of equal length $L$ and equal area $A$, having Young's moduli $Y_1$ and $Y_2$, are joined end-to-end and stretched by a tension $F$. Derive <strong>(a)</strong> the effective Young's modulus $Y_{\\text{eff}}$ of the composite wire, and <strong>(b)</strong> the ratio of stored elastic energies $U_1/U_2$.</p>
@@ -2405,6 +2398,7 @@ $$\\begin{aligned}
     title: 'CBQ 9: Elongation & Stress Profile of a Heavy Hanging Copper Wire',
     sourceBadge: 'JEE Main',
     pyqTag: 'Self-Weight Elongation • Stress Profile',
+    solutionDiagram: renderCh8DiagramHtml('cbq9_s'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>A uniform copper wire of length $L = 10\\text{ m}$, density $\\rho = 8.9 \\times 10^3\\text{ kg m}^{-3}$, and $Y = 1.1 \\times 10^{11}\\text{ Pa}$ hangs vertically under its own weight ($g = 10\\text{ m s}^{-2}$). Calculate its elongation $\\Delta L$ and identify where tensile stress is maximum and zero.</p>
@@ -2446,32 +2440,11 @@ $$\\begin{aligned}
     title: 'CBQ 10: Two-Material Stress–Strain Diagnostic (X vs. Y)',
     sourceBadge: 'CBSE Graph-Based CBQ',
     pyqTag: 'Stress–Strain Graph • Energy Density',
+    questionDiagram: renderCh8DiagramHtml('cbq10_q'),
+    solutionDiagram: renderCh8DiagramHtml('cbq10_s'),
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
 <p>Analyze the stress–strain curves for materials <strong>X</strong> and <strong>Y</strong> drawn to identical scales. Identify: <strong>(i)</strong> higher $Y$, <strong>(ii)</strong> stronger material, <strong>(iii)</strong> more ductile material, and <strong>(iv)</strong> higher elastic energy density at identical elastic stress.</p>
-<figure class="c11-tikz-card" id="fig-cbq-10-xy">
-<svg class="c11-tikz-svg" viewBox="0 0 480 214" width="100%" role="img" aria-label="Stress-strain diagnostic comparing Material X (steep slope, high ultimate strength, snaps near peak) versus Material Y (gentler slope, wide plastic region before fracture)">
-<defs>
-<marker id="tk-c8-cbq10" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-<path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="tk-vel-f"/>
-</marker>
-</defs>
-<line x1="64" y1="176" x2="416" y2="176" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-cbq10)"/>
-<line x1="70" y1="182" x2="70" y2="20" class="tk-geom" stroke-width="1.5" marker-end="url(#tk-c8-cbq10)"/>
-<text x="424" y="180" text-anchor="start" font-size="10.2" font-weight="700" class="tk-ink">Strain (ε)</text>
-<text x="70" y="14" text-anchor="middle" font-size="10.2" font-weight="700" class="tk-ink">Stress (σ)</text>
-<text x="61" y="189" text-anchor="end" font-size="9.5" font-weight="700" class="tk-ink">O</text>
-<!-- Material X: steep, high σ_u, breaks near D -->
-<path d="M 70 176 L 122 44 Q 134 32 152 36" fill="none" class="tk-vel" stroke-width="2.5"/>
-<circle cx="152" cy="36" r="3.6" class="tk-vel-f"/>
-<text x="160" y="39" text-anchor="start" font-size="10" font-weight="700" class="tk-vel-f">X (high σᵤ, brittle)</text>
-<!-- Material Y: gentler slope, wide plastic zone -->
-<path d="M 70 176 L 176 112 C 218 92 276 80 326 86 C 350 89 366 102 380 116" fill="none" class="tk-force" stroke-width="2.5"/>
-<circle cx="380" cy="116" r="3.6" class="tk-force-f"/>
-<text x="330" y="74" text-anchor="middle" font-size="10" font-weight="700" class="tk-force-f">Y (wide plastic zone)</text>
-<text x="242" y="203" text-anchor="middle" font-size="8.6" font-weight="600" class="tk-muted">Both curves drawn to identical stress and strain axes</text>
-</svg>
-</figure>
 </div>
 <details class="flux-sol-drawer">
 <summary>CBSE Graph CBQ &bull; Complete Diagnostic</summary>
