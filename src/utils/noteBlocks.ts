@@ -295,6 +295,34 @@ function extractBlockElement(el: HTMLElement): string {
     return `${extractInlineNodeText(el).trim()}\n`;
   }
 
+  if (el.classList.contains('flux-key-eq-wrap')) {
+    const mathEl = el.querySelector('.flux-key-eq-math');
+    const numEl = el.querySelector('.flux-key-eq-num');
+    const metaEl = el.querySelector('.flux-key-eq-meta');
+    const legendEl = el.querySelector('.flux-where-legend');
+    const parts: string[] = [];
+    if (mathEl) {
+      const mTxt = extractInlineNodeText(mathEl).replace(/\s+/g, ' ').trim();
+      const numTxt = numEl?.textContent?.trim();
+      parts.push(numTxt ? `${mTxt}    ${numTxt}` : mTxt);
+    }
+    if (metaEl?.textContent?.trim()) {
+      parts.push(`[${metaEl.textContent.trim()}]`);
+    }
+    if (legendEl instanceof HTMLElement) {
+      parts.push(extractBlockElement(legendEl).trim());
+    }
+    return `${parts.join('\n')}\n`;
+  }
+
+  if (el.classList.contains('flux-key-eq-card')) {
+    const mathEl = el.querySelector('.flux-key-eq-math') || el;
+    const numEl = el.querySelector('.flux-key-eq-num');
+    const mTxt = extractInlineNodeText(mathEl).replace(/\s+/g, ' ').trim();
+    const numTxt = numEl?.textContent?.trim();
+    return `${numTxt ? `${mTxt}    ${numTxt}` : mTxt}\n`;
+  }
+
   if (el.classList.contains('flux-where-legend')) {
     const title = el.querySelector('.flux-where-title')?.textContent?.trim() || 'Where:';
     const items = Array.from(el.querySelectorAll('.flux-where-item')).map((row) => {

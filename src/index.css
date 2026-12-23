@@ -166,20 +166,85 @@ html[data-note-font-size='large'] {
 
 .physics-prose.class10-editorial-note p:not(.not-prose *),
 .physics-prose.class10-editorial-note .c11-notes-lines > p {
-  max-width: 74ch;
+  max-width: 780px;
 }
 
-.physics-prose.class10-editorial-note h3:not(.not-prose *),
-.physics-prose.class10-editorial-note h4:not(.not-prose *) {
-  font-family: 'Source Serif 4', Georgia, serif;
+/* Uniform 3-tier Textbook Heading Hierarchy (Source Serif 4 headings, Inter concept leads) */
+#student-cards-feed article > h2 {
+  font-family: 'Source Serif 4', Georgia, serif !important;
+  font-size: 1.65rem;
   font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  padding-bottom: 0.625rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.dark #student-cards-feed article > h2 {
+  color: #f8fafc;
+  border-bottom-color: #334155;
+}
+
+.physics-prose.class10-editorial-note {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.physics-prose.class10-editorial-note h2:not(.not-prose *) {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid #e2e8f0;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  color: #0f172a;
+  line-height: 1.28;
+}
+.dark .physics-prose.class10-editorial-note h2:not(.not-prose *) {
+  color: #f8fafc !important;
+  border-bottom-color: #334155;
+}
+
+.physics-prose.class10-editorial-note h3:not(.not-prose *) {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: #0f172a;
-  border-left: 3px solid #4f46e5;
-  padding-left: 0.75rem;
-  margin-top: 1.5rem;
+  border-left: none;
+  padding-left: 0;
+  margin-top: 1.75rem;
   margin-bottom: 0.75rem;
   line-height: 1.32;
+}
+.dark .physics-prose.class10-editorial-note h3:not(.not-prose *) {
+  color: #f1f5f9 !important;
+  border-left: none;
+}
+
+.physics-prose.class10-editorial-note h4:not(.not-prose *) {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4338ca;
+  border-left: none;
+  padding-left: 0;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+.dark .physics-prose.class10-editorial-note h4:not(.not-prose *) {
+  color: #818cf8 !important;
+  border-left: none;
 }
 
 .physics-prose.class10-editorial-note .katex:not(.katex-display > .katex):not(.not-prose *) {
@@ -188,7 +253,7 @@ html[data-note-font-size='large'] {
 
 .physics-prose.class10-editorial-note .katex-display:not(.not-prose *) {
   font-size: 1.12em;
-  margin: 1.15rem 0 !important;
+  margin: 1.25rem 0 !important;
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -227,15 +292,73 @@ html[data-note-font-size='large'] {
 }
 
 /* ==========================================================================
-   Gold-Standard Textbook System: FlowingDerivation, Final Eq Box & Where Legend
+   Gold-Standard Textbook System: KeyEquationCard, FlowingDerivation & Where Legend
    ========================================================================== */
-#student-cards-feed article > h2 {
-  font-family: 'Source Serif 4', Georgia, serif !important;
-  letter-spacing: -0.015em;
-  color: #0f172a;
+.physics-prose .flux-key-eq-wrap {
+  margin: 1.25rem 0;
+  max-width: 780px;
+  user-select: text;
 }
-.dark #student-cards-feed article > h2 {
-  color: #f8fafc;
+.physics-prose .flux-key-eq-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  background-color: rgba(248, 250, 252, 0.92);
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #4f46e5;
+  overflow-x: auto;
+}
+.dark .physics-prose .flux-key-eq-card {
+  background-color: rgba(30, 41, 59, 0.62);
+  border-color: #334155;
+  border-left-color: #818cf8;
+}
+.physics-prose .flux-key-eq-math {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.physics-prose .flux-key-eq-card .katex-display {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+.physics-prose .flux-key-eq-num {
+  flex: 0 0 auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.dark .physics-prose .flux-key-eq-num {
+  color: #94a3b8;
+}
+.physics-prose .flux-key-eq-meta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #4338ca;
+  background-color: #eef2ff;
+  border: 1px solid #c7d2fe;
+  font-variant-numeric: tabular-nums;
+}
+.dark .physics-prose .flux-key-eq-meta {
+  color: #c7d2fe;
+  background-color: rgba(49, 46, 129, 0.38);
+  border-color: rgba(129, 140, 248, 0.35);
 }
 
 .physics-prose .flux-flowing-deriv {
@@ -421,6 +544,8 @@ html[data-note-font-size='large'] {
     color: #0f172a !important;
     background: #ffffff !important;
   }
+  .physics-prose .flux-key-eq-wrap,
+  .physics-prose .flux-key-eq-card,
   .physics-prose .flux-final-eq-box,
   .physics-prose .flux-where-legend {
     background: #f8fafc !important;
