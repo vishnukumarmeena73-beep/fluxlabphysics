@@ -298,7 +298,7 @@ const CLASS11_CHAPTER_LABS: Record<number, Class11ChapterLabSpec> = {
   },
 };
 
-export const DB_STORAGE_KEY = 'physics_core_db_v41';
+export const DB_STORAGE_KEY = 'physics_core_db_v42';
 export const TOP25_STORAGE_KEY = 'physics_core_top25_revised';
 
 export {
@@ -925,6 +925,7 @@ function clearLegacyDbKeysOnce() {
     localStorage.removeItem('physics_core_db_v38');
     localStorage.removeItem('physics_core_db_v39');
     localStorage.removeItem('physics_core_db_v40');
+    localStorage.removeItem('physics_core_db_v41');
     }
   } catch (_) {
     // ignore initialization errors
@@ -1990,13 +1991,18 @@ export function renderPhysicsContentIntoNode(
 
   // Step E: Custom academic callouts with context-aware labels
   const isDerivNote = category === 'derivations' || category === 'Core Derivations';
+  const isClass12Ch11Note =
+    (classLevel === 'XII' || classLevel === 'Class XII') &&
+    ((entryContext && 'chapterNum' in entryContext && Number(entryContext.chapterNum) === 11) ||
+      Number(cardArticle?.dataset.chapter || portalState?.activeChapter) === 11);
   const isClass10Note =
     (classLevel === 'X' ||
       classLevel === 'Class X' ||
       classLevel === 'XI' ||
       classLevel === 'Class XI' ||
       classLevel === 'IX' ||
-      classLevel === 'Class IX') &&
+      classLevel === 'Class IX' ||
+      isClass12Ch11Note) &&
     isDerivNote;
 
   targetElement.classList.toggle('class10-editorial-note', isClass10Note);
@@ -2604,10 +2610,11 @@ function mountInteractiveLabIfNeeded(entryId: string, targetElement: HTMLElement
       />
     );
   } else if (entryId === 'xii-11-der-1') {
+    mountAtBottom = true;
     contentToRender = (
       <LazyCollapsedLabDrawer
         title="Photoelectric Effect & Stopping Potential Studio"
-        subtitle="Test Cs, Na & Zn cathodes with live quartz photo-tube particles, K_max vs ν slope = h & intensity-invariant −V₀"
+        subtitle="Test Cs, Na & Zn cathodes with live quartz photo-tube particles, Kₘₐₓ vs ν slope = h & intensity-invariant −V₀"
         labBadge="Class XII Dual Nature Lab"
         defaultExpanded={true}
         renderSim={() => <LazyClass12PhotoelectricSim />}

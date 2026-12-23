@@ -1,4 +1,5 @@
 import { PhysicsEntry, PrebuiltDiagram } from './types';
+import { renderCh11DiagramHtml } from '../components/Ch11DualNatureDiagrams';
 import {
   SCI_FONT_SANS,
   SCI_FONT_SERIF,
@@ -333,74 +334,190 @@ export const CLASS12_CH11_DIAGRAMS: Record<string, PrebuiltDiagram> = {
    ========================================================================== */
 export const CLASS12_CH11_ENTRIES: PhysicsEntry[] = [
   /* ========================================================================
-     1. CORE DERIVATIONS & GRAPHS (5 RATIONALIZED NCERT SYLLABUS ITEMS)
+     1. CHAPTER NOTES (Exact Rationalized NCERT 2026–27 Outline — Phase 1/4)
+        Strictly excludes the deleted Davisson–Germer Experiment.
      ======================================================================== */
+  {
+    id: 'xii-11-not-1',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'derivations',
+    blockType: 'concept',
+    blockLabel: 'CONCEPT OVERVIEW',
+    title: '11.1 Introduction (Discovery of the Electron)',
+    sourceBadge: 'NCERT §11.1',
+    pyqTag: 'Role-Model Edition • Phase 1 of 4',
+    content: `<div id="ch11-intro" class="scroll-mt-32 c11-notes-lines">
+<p>Studies of electric discharge through low-pressure gases revealed cathode rays and led to the discovery of the <strong>electron</strong>—the universal negatively charged constituent of all atoms.</p>
+<p><strong>Cathode Rays &amp; J. J. Thomson (1897):</strong> Measured the specific charge ($e/m$) of fast cathode-ray electrons moving at $0.1c$ to $0.2c$, proving $e/m$ is independent of cathode material or gas:</p>
+
+$$e/m = 1.76 \\times 10^{11}\\text{ C kg}^{-1}$$
+
+<p><strong>Millikan's Oil-Drop Experiment (1913):</strong> Proved electric charge is <strong>quantised</strong> in integral multiples of the elementary charge $e = 1.602 \\times 10^{-19}\\text{ C}$, yielding electron mass $m_e = 9.11 \\times 10^{-31}\\text{ kg}$.</p>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Chapter Roadmap &bull; Latest Rationalized NCERT (2026–27)</div>
+<p><strong>§11.1–11.4 (Rebuilt):</strong> Electron discovery, work function, photoelectric observations &amp; the four experimental laws. &nbsp;&bull;&nbsp; <strong>§11.5–11.8:</strong> Wave theory failure, Einstein's equation, photon model &amp; de Broglie matter waves (Davisson–Germer excluded).</p>
+</div>`,
+  },
+
+  {
+    id: 'xii-11-not-2',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'DEFINITION & PHYSICAL LAW',
+    title: '11.2 Electron Emission & Work Function',
+    sourceBadge: 'NCERT §11.2',
+    pyqTag: 'Work Function • eV • NCERT Table 11.1',
+    content: `<div id="ch11-emission" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Why Free Electrons Stay Trapped:</strong> Conduction electrons move freely inside a metal lattice, but pulling one outside leaves a positive surface charge that attracts it back—creating a <strong>surface energy barrier</strong>.</p>
+<p><strong>Work Function ($\\phi_0$):</strong> The <strong>minimum energy</strong> needed by an electron to just escape from a metal surface; depends on the <strong>nature of the metal</strong> and the <strong>condition of its surface</strong>.</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.1)">(11.1)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: joule (J) or eV &middot; Dimensions of $\\phi_0$: $[M L^2 T^{-2}]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$1\\text{ eV}$</dt><dd class="flux-where-desc">Kinetic energy gained by an electron accelerated through $1\\text{ V}$ <span class="flux-where-unit">(J)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\phi_0$</dt><dd class="flux-where-desc">Work function of the metal surface, usually quoted in eV <span class="flux-where-unit">(eV or J)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<h3>Work Functions of Selected Metals (NCERT Table 11.1 Excerpt)</h3>
+</div>
+
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Metal</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Work Function $\\phi_0$ (eV)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Key NCERT Note</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-semibold">Caesium (Cs)</td><td class="px-3 py-2 font-mono">$2.14$</td><td class="px-3 py-2"><strong>Lowest</strong> — ideal for visible-light photocells</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Potassium (K)</td><td class="px-3 py-2 font-mono">$2.30$</td><td class="px-3 py-2">Alkali metal — responds to visible light</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Sodium (Na)</td><td class="px-3 py-2 font-mono">$2.75$</td><td class="px-3 py-2">Alkali metal — responds to blue/violet &amp; UV</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Copper (Cu)</td><td class="px-3 py-2 font-mono">$4.65$</td><td class="px-3 py-2">Requires ultraviolet (UV) radiation</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Platinum (Pt)</td><td class="px-3 py-2 font-mono">$5.65$</td><td class="px-3 py-2"><strong>Highest</strong> — needs deep UV radiation</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="c11-notes-lines">
+<h3>Three Modes of Electron Emission</h3>
+<p><strong>Thermionic Emission:</strong> Heating a metal supplies thermal kinetic energy exceeding $\\phi_0$, letting electrons boil out of heated cathode filaments.</p>
+<p><strong>Field Emission:</strong> Applying an intense external electric field ($\\sim 10^8\\text{ V m}^{-1}$) pulls electrons out of the surface (e.g., spark plugs).</p>
+<p><strong>Photoelectric Emission:</strong> Illuminating a photosensitive surface with light of suitable frequency ($\\nu &gt; \\nu_0$) ejects <strong>photoelectrons</strong>.</p>
+</div>`,
+  },
+
+  {
+    id: 'xii-11-not-3',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'derivations',
+    blockType: 'concept',
+    blockLabel: 'CONCEPT & OBSERVATIONS',
+    title: '11.3 Photoelectric Effect (Hertz, Hallwachs & Lenard)',
+    sourceBadge: 'NCERT §11.3',
+    pyqTag: 'Threshold Frequency • Spectral Sensitivity',
+    content: `<div id="ch11-hertz" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Heinrich Hertz (1887):</strong> Observed that high-voltage sparks across a detector loop jumped more readily when the emitter plate was illuminated by <strong>ultraviolet (UV) light</strong>.</p>
+<p><strong>Hallwachs' Zinc-Plate Experiment (1888):</strong> UV light made a negatively charged zinc plate lose charge rapidly and an uncharged plate become positively charged—proving negative particles were ejected.</p>
+<p><strong>Philipp Lenard's Confirmation (1902):</strong> Showed that current flowed only while UV light illuminated the emitter inside an evacuated tube, confirming the ejected particles were <strong>electrons</strong>.</p>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Key Experimental Takeaways &bull; Threshold &amp; Spectral Sensitivity</div>
+<p><strong>Threshold Frequency ($\\nu_0$):</strong> Below a characteristic minimum frequency $\\nu_0$ of each metal, <strong>zero photoemission occurs regardless of light intensity</strong>.</p>
+<p><strong>Spectral Sensitivity:</strong> Alkali metals (Li, Na, K, Cs, Rb) respond even to <strong>visible light</strong>, whereas metals like Zn, Cd, and Mg respond only to <strong>UV radiation</strong>.</p>
+</div>`,
+  },
+
   {
     id: 'xii-11-der-1',
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
-    title: '11.1 Experimental Study of Photoelectric Effect & The Four Characteristic Graphs',
-    sourceBadge: 'CBSE Board / NCERT Core §11.3',
-    content: `[STATEMENT]
-Describe the **Lenard–Millikan experimental arrangement** for studying the photoelectric effect. Explain and sketch the four fundamental experimental graphs showing the variation of:
-1. Photoelectric current ($i_p$) with **intensity of radiation** ($I$).
-2. Photoelectric current ($i_p$) with **collector plate potential** ($V$) for different intensities ($I_3 > I_2 > I_1$) at constant frequency.
-3. Photoelectric current ($i_p$) with **collector plate potential** ($V$) for different incident frequencies ($\\nu_3 > \\nu_2 > \\nu_1$) at constant intensity.
-4. **Stopping potential** ($V_0$) with **frequency** ($\\nu$) of incident radiation.
-[/STATEMENT]
+    blockType: 'concept',
+    blockLabel: 'EXPERIMENTAL ANALYSIS & LAWS',
+    title: '11.4 Experimental Study of Photoelectric Effect',
+    sourceBadge: 'NCERT §11.4',
+    pyqTag: 'CBSE 3M • 4 Core Graphs • Eq. (11.2)',
+    content: `<div id="ch11-experiment" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Apparatus Overview:</strong> An evacuated quartz tube houses photosensitive emitter <em>C</em> and collector <em>A</em>, illuminated by monochromatic light through quartz window <em>W</em>.</p>
+<p>A <strong>commutator</strong> reverses collector polarity, a potential divider tunes voltage $V$, voltmeter $V$ reads potential, and microammeter $\\mu\\text{A}$ measures photocurrent $I_p$.</p>
+</div>
 
-[DIAGRAM:PHOTOELECTRIC_FOUR_GRAPHS]
+${renderCh11DiagramHtml('fig_11_1_photoelectric_setup')}
 
-[DERIVATION]
-**1. Experimental Setup (Lenard & Millikan Arrangement):**
-The apparatus consists of an evacuated glass or quartz tube housing:
-- A photosensitive **emitter plate $C$** (cathode) illuminated by monochromatic ultraviolet/visible light of frequency $\\nu$ and intensity $I$ entering through a quartz window $W$.
-- A metal **collector plate $A$** (anode) whose electric potential $V$ relative to emitter $C$ can be varied smoothly (and reversed using a commutator) via a potential divider battery arrangement.
-- A voltmeter ($V$) to measure collector potential and a sensitive **microammeter ($\\mu\\text{A}$)** to measure the photoelectric current $i_p$.
+<div class="c11-notes-lines">
+<h3>11.4.1 Effect of Intensity of Light on Photocurrent</h3>
+<p>At fixed frequency ($\\nu &gt; \\nu_0$) and fixed accelerating potential ($+V$), photocurrent ($I_p$) increases <strong>strictly linearly</strong> with incident light intensity ($I$).</p>
+<p><strong>Physical Meaning:</strong> The number of photoelectrons emitted per second is directly proportional to the intensity of incident light.</p>
+</div>
 
----
+${renderCh11DiagramHtml('fig_11_2_current_vs_intensity')}
 
-**2. Graph (a): Effect of Intensity of Light on Photocurrent (at Fixed $\\nu > \\nu_0$ and Fixed Accelerating Potential $V$):**
-- Keeping the incident frequency $\\nu$ (above threshold $\\nu_0$) and accelerating collector potential $V$ fixed, the intensity $I$ of incident light is varied.
-- The resulting graph of photoelectric current $i_p$ versus intensity $I$ is a **straight line passing through the origin**:
-  $$i_p \\propto I$$
-- **Physical Conclusion:** Since photoelectric current is directly proportional to the number of photoelectrons emitted per second, the **rate of emission of photoelectrons is directly proportional to the intensity of incident radiation** (number of incident photons per second).
+<div class="c11-notes-lines">
+<h3>11.4.2 Effect of Collector Potential &amp; Stopping Potential ($V_0$)</h3>
+<p><strong>Positive Potential ($V &gt; 0$):</strong> Photocurrent rises with $+V$ and levels off at a maximum <strong>saturation current</strong> when every emitted electron reaches collector <em>A</em>.</p>
+<p><strong>Retarding Potential ($V &lt; 0$):</strong> Making <em>A</em> negative repels photoelectrons; current falls smoothly to zero at a sharp cut-off voltage <strong>$-V_0$</strong>, the <strong>stopping potential ($V_0$)</strong>.</p>
+</div>
 
----
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$K_{\\max} = \\frac{1}{2} m v_{\\max}^2 = e V_0$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (11.2)">(11.2)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: J or eV &middot; Dimensions of $K_{\\max}$: $[M L^2 T^{-2}]$ &middot; $V_0$: V</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$K_{\\max}$</dt><dd class="flux-where-desc">Maximum kinetic energy of emitted photoelectrons <span class="flux-where-unit">(J or eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m$</dt><dd class="flux-where-desc">Mass of an electron, $9.11 \\times 10^{-31}$ <span class="flux-where-unit">(kg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$v_{\\max}$</dt><dd class="flux-where-desc">Maximum speed of ejected photoelectrons <span class="flux-where-unit">(m s⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$e$</dt><dd class="flux-where-desc">Magnitude of electronic charge, $1.602 \\times 10^{-19}$ <span class="flux-where-unit">(C)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$V_0$</dt><dd class="flux-where-desc">Stopping (cut-off) potential <span class="flux-where-unit">(V)</span></dd></div>
+</dl>
+</div>
+</div>
 
-**3. Graph (b): Effect of Potential on Photocurrent for Different Intensities ($I_3 > I_2 > I_1$ at Fixed Frequency $\\nu$):**
-- When collector $A$ is maintained at a positive (accelerating) potential $V$, $i_p$ increases with $V$ until all emitted photoelectrons reach $A$, attaining a maximum **saturation current** ($i_{\\text{sat}} \\propto I$).
-- When the polarity of $A$ is reversed to a negative (retarding) potential $-V$, only energetic electrons overcome the repulsion. At a specific minimum negative potential called the **cut-off or stopping potential ($-V_0$)**, even the fastest photoelectrons (maximum kinetic energy $K_{\\text{max}}$) are repelled back and the photocurrent drops to **zero**:
-  $$K_{\\text{max}} = \\frac{1}{2} m v_{\\text{max}}^2 = e V_0 \\quad \\text{--- (Equation 1)}$$
-- **Key Observation:** For a given frequency $\\nu$, curves for different intensities $I_1, I_2, I_3$ have different saturation currents ($i_{\\text{sat},3} > i_{\\text{sat},2} > i_{\\text{sat},1}$) but converge to the **exact same stopping potential $-V_0$**. Thus, $K_{\\text{max}}$ and $V_0$ are **completely independent of the intensity of light**.
+<div class="c11-notes-lines">
+<p><strong>Crucial CBSE Finding (Varying Intensity $I_3 &gt; I_2 &gt; I_1$):</strong> Higher intensity raises saturation current proportionally, yet <strong>all curves meet at the exact same $-V_0$</strong>—proving $K_{\\max}$ is <strong>independent of intensity</strong>.</p>
+</div>
 
----
+${renderCh11DiagramHtml('fig_11_3_current_vs_potential_intensity')}
 
-**4. Graph (c): Effect of Frequency of Incident Radiation on Stopping Potential ($\\nu_3 > \\nu_2 > \\nu_1$ at Fixed Intensity):**
-- Keeping the incident beam adjusted to produce the same saturation current, monochromatic radiations of different frequencies $\\nu_3 > \\nu_2 > \\nu_1$ (all $> \\nu_0$) are used.
-- The saturation current remains identical, but the retarding stopping potentials become progressively more negative in the order:
-  $$V_{03} > V_{02} > V_{01} \\quad \\text{for} \\quad \\nu_3 > \\nu_2 > \\nu_1$$
-- **Key Observation:** Higher incident frequency $\\nu$ imparts a larger maximum kinetic energy $K_{\\text{max}} = eV_0$ to the photoelectrons, requiring a larger retarding potential $V_0$ to stop them.
+<div class="c11-notes-lines">
+<h3>11.4.3 Effect of Frequency on Stopping Potential</h3>
+<p>Increasing incident frequency ($\\nu_3 &gt; \\nu_2 &gt; \\nu_1$) while keeping saturation current fixed makes the stopping potential <strong>more negative</strong> ($|V_{03}| &gt; |V_{02}| &gt; |V_{01}|$).</p>
+<p><strong>Physical Meaning:</strong> Higher-frequency photons impart greater maximum kinetic energy ($K_{\\max} = eV_0$), while saturation current remains constant for equal photon flux.</p>
+</div>
 
----
+${renderCh11DiagramHtml('fig_11_4_current_vs_potential_frequency')}
 
-**5. Graph (d): Variation of Stopping Potential ($V_0$) with Frequency ($\\nu$):**
-- Plotting stopping potential $V_0$ against frequency $\\nu$ yields a **straight line** that intersects the frequency axis at a minimum cut-off frequency $\\nu_0$, called the **threshold frequency**:
-  - Below $\\nu_0$ ($\\nu < \\nu_0$), **no photoelectric emission occurs** regardless of how intense the light is.
-  - Above $\\nu_0$, $V_0$ increases linearly with $\\nu$ with a universal slope $\\frac{h}{e}$.
-  - Moreover, photoelectric emission is **instantaneous** (time lag $< 10^{-9}\\text{ s}$) as soon as light of $\\nu > \\nu_0$ strikes the emitter.
-[/DERIVATION]
-
-[RESULT]
-$$i_{\\text{sat}} \\propto \\text{Intensity } I \\text{ (at fixed } \\nu\\text{)}, \\qquad K_{\\text{max}} = \\frac{1}{2}m v_{\\text{max}}^2 = e V_0 \\text{ (depends linearly on } \\nu,\\text{ independent of } I\\text{)}$$
-[/RESULT]
-
-[TIP]
-**High-Scoring Board Exam Distinction:**
-- **Intensity ($I$)** controls **how many** photons arrive per second $\\implies$ controls **saturation current ($i_{\\text{sat}}$)**.
-- **Frequency ($\\nu$)** controls **how energetic** each individual photon is ($E = h\\nu$) $\\implies$ controls **maximum kinetic energy ($K_{\\text{max}}$)** and **stopping potential ($V_0$)**.
-[/TIP]`,
+<div class="c11-law-box">
+<div class="c11-callout-kicker">11.4.4 Summary &bull; Four Experimental Laws of Photoelectric Emission</div>
+<ol class="list-decimal pl-5 space-y-1.5 mt-1.5">
+<li>For a given photosensitive material and $\\nu &gt; \\nu_0$, <strong>photocurrent is directly proportional to intensity</strong> of incident light.</li>
+<li>There exists a material-specific <strong>threshold frequency $\\nu_0$</strong> below which no photoemission occurs, however intense the light.</li>
+<li>Above $\\nu_0$, <strong>stopping potential $V_0$ (and $K_{\\max}$) increases linearly with frequency $\\nu$</strong> and is completely <strong>independent of intensity</strong>.</li>
+<li>Photoelectric emission is an <strong>instantaneous process</strong> (time lag $&lt; 10^{-9}\\text{ s}$), even for extremely dim light.</li>
+</ol>
+</div>`,
   },
 
   {
@@ -408,14 +525,14 @@ $$i_{\\text{sat}} \\propto \\text{Intensity } I \\text{ (at fixed } \\nu\\text{)
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
-    title: '11.2 Failure of Classical Wave Theory to Explain the Photoelectric Effect',
-    sourceBadge: 'CBSE Board / NCERT Core §11.4',
+    title: '11.5 Photoelectric Effect and Wave Theory of Light',
+    sourceBadge: 'CBSE Board / NCERT Core §11.5 (Phase 2)',
     content: `[STATEMENT]
 Explain in detail the **three fundamental reasons** why the classical electromagnetic wave theory of light fails to explain the experimental observations of the photoelectric effect (intensity independence of $K_{\\text{max}}$, existence of threshold frequency $\\nu_0$, and instantaneous emission without time lag).
 [/STATEMENT]
 
 [DERIVATION]
-According to the classical electromagnetic wave picture, light consists of continuous electric and magnetic field waves ($\vec{E}$ and $\vec{B}$) that distribute energy smoothly and uniformly over the entire wavefront. When this continuous wave strikes a metal surface, free electrons absorb energy continuously from the oscillating electric field $\vec{E}$. This classical model leads to **three direct contradictions** with experiment:
+According to the classical electromagnetic wave picture, light consists of continuous electric and magnetic field waves ($\\vec{E}$ and $\\vec{B}$) that distribute energy smoothly and uniformly over the entire wavefront. When this continuous wave strikes a metal surface, free electrons absorb energy continuously from the oscillating electric field $\\vec{E}$. This classical model leads to **three direct contradictions** with experiment:
 
 ---
 
@@ -454,12 +571,12 @@ According to the classical electromagnetic wave picture, light consists of conti
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
-    title: "11.3 Einstein's Photoelectric Equation & Determination of Planck's Constant ($h$) and Work Function ($\\phi_0$)",
-    sourceBadge: 'CBSE Board / NCERT Core §11.5',
+    title: "11.6 Einstein's Photoelectric Equation",
+    sourceBadge: 'CBSE Board / NCERT Core §11.6 (Phase 2)',
     content: `[STATEMENT]
 State **Einstein's quantum explanation** of the photoelectric effect (1905) and derive **Einstein's Photoelectric Equation**:
 $$K_{\\text{max}} = \\frac{1}{2}m v_{\\text{max}}^2 = h\\nu - \\phi_0 = h(\\nu - \\nu_0) = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{\\lambda_0}\\right)$$
-Show how Einstein's equation explains all experimental laws of photoelectric emission, and demonstrate how Planck's constant $h$ and the work function $\\phi_0$ are determined from the slope and intercepts of the $V_0\text{–}\\nu$ graph.
+Show how Einstein's equation explains all experimental laws of photoelectric emission, and demonstrate how Planck's constant $h$ and the work function $\\phi_0$ are determined from the slope and intercepts of the $V_0\\text{–}\\nu$ graph.
 [/STATEMENT]
 
 [DIAGRAM:EINSTEIN_MILLIKAN_SLOPE_GRAPH]
@@ -471,7 +588,7 @@ $$E = h\\nu = \\frac{hc}{\\lambda}$$
 where $h = 6.626 \\times 10^{-34}\\text{ J s}$ is Planck's constant.
 
 In the photoelectric process, a single incident photon interacts with a **single free electron** in a one-to-one elastic/absorption event. The absorbed energy $h\\nu$ is used in two ways:
-1. A minimum energy called the **work function ($\phi_0$)** is required to overcome the surface potential barrier without suffering internal collisions.
+1. A minimum energy called the **work function ($\\phi_0$)** is required to overcome the surface potential barrier without suffering internal collisions.
 2. The remaining energy appears as the **maximum kinetic energy ($K_{\\text{max}}$)** of the ejected photoelectron (for electrons lying right at the top of the Fermi surface that suffer no internal energy loss):
    $$K_{\\text{max}} = \\frac{1}{2} m v_{\\text{max}}^2 = h\\nu - \\phi_0 \\quad \\text{--- (Equation 1: Einstein's Photoelectric Equation)}$$
 *(Electrons originating deeper inside the metal lose part of their kinetic energy in internal collisions before escaping, and therefore emerge with kinetic energies $K < K_{\\text{max}}$).*
@@ -494,13 +611,13 @@ $$K_{\\text{max}} = h(\\nu - \\nu_0) = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{
 
 ---
 
-**4. Determination of $h$ and $\\phi_0$ from the $V_0\text{–}\\nu$ Graph (Millikan's Verification):**
+**4. Determination of $h$ and $\\phi_0$ from the $V_0\\text{–}\\nu$ Graph (Millikan's Verification):**
 Since $K_{\\text{max}} = e V_0$, where $V_0$ is the stopping potential, Equation (1) becomes:
 $$e V_0 = h\\nu - \\phi_0 \\implies V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e} \\quad \\text{--- (Equation 4)}$$
 Comparing Equation (4) with the standard straight-line equation $y = m x + c$:
-- **Slope of the $V_0\text{–}\\nu$ Line:**
+- **Slope of the $V_0\\text{–}\\nu$ Line:**
   $$m = \\tan\\theta = \\frac{\\Delta V_0}{\\Delta \\nu} = \\frac{h}{e} \\implies h = e \\times (\\text{Slope})$$
-  Note that the slope $\\frac{h}{e}$ is a **universal constant independent of the nature of the metal**, so $V_0\text{–}\\nu$ lines for all metals are parallel!
+  Note that the slope $\\frac{h}{e}$ is a **universal constant independent of the nature of the metal**, so $V_0\\text{–}\\nu$ lines for all metals are parallel!
 - **$y$-Intercept (on the $V_0$ axis):**
   $$c = -\\frac{\\phi_0}{e} \\implies \\phi_0 = e \\times |y\\text{-intercept}|$$
 - **$x$-Intercept (on the $\\nu$ axis):** Setting $V_0 = 0$ gives the threshold frequency $\\nu_0 = \\frac{\\phi_0}{h}$.
@@ -523,8 +640,8 @@ $$V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e} \\implies \\text{Sl
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
-    title: '11.4 Particle Nature of Light — The Photon (Energy, Momentum & Intensity Photon Flux)',
-    sourceBadge: 'CBSE Board / NCERT Core §11.6',
+    title: '11.7 Particle Nature of Light: The Photon',
+    sourceBadge: 'CBSE Board / NCERT Core §11.7 (Phase 2)',
     content: `[STATEMENT]
 Summarize the fundamental quantum properties of a **photon** (rest mass, energy, linear momentum, and neutrality) and derive the expression for the **number of photons emitted per second** ($N = \\frac{P\\lambda}{hc}$) by a monochromatic source of power $P$ and wavelength $\\lambda$.
 [/STATEMENT]
@@ -568,8 +685,8 @@ $$m_0 = 0, \\qquad E = h\\nu = \\frac{hc}{\\lambda}, \\qquad p = \\frac{E}{c} = 
     classLevel: 'XII',
     chapterNum: 11,
     category: 'derivations',
-    title: '11.5 Wave Nature of Matter — de Broglie Hypothesis & Wavelength of an Accelerated Electron',
-    sourceBadge: 'CBSE Board / NCERT Core §11.7',
+    title: '11.8 Wave Nature of Matter (de Broglie Hypothesis)',
+    sourceBadge: 'CBSE Board / NCERT Core §11.8 (Phase 2)',
     content: `[STATEMENT]
 State **de Broglie's hypothesis** of matter waves and derive the de Broglie wavelength $\\lambda$ of a material particle of mass $m$ in terms of:
 1. Linear momentum $p$ and velocity $v$: $\\lambda = \\frac{h}{p} = \\frac{h}{mv}$.
@@ -615,7 +732,7 @@ $$\\lambda_e = \\frac{6.626 \\times 10^{-34}}{\\sqrt{2 \\times (9.11 \\times 10^
 $$\\lambda_e = \\frac{6.626 \\times 10^{-34}}{5.403 \\times 10^{-25} \\sqrt{V}} = \\frac{1.227 \\times 10^{-9}}{\\sqrt{V}}\\text{ m}$$
 Expressing in nanometres ($1\\text{ nm} = 10^{-9}\\text{ m}$) and Angstroms ($1\\,\\text{\\AA} = 10^{-10}\\text{ m}$):
 $$\\lambda_e = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \\frac{12.27}{\\sqrt{V}}\\,\\text{\\AA} \\quad \\text{--- (Equation 4)}$$
-*(For example, an electron accelerated through $V = 100\\text{ V}$ has $\\lambda_e = \\frac{1.227}{\\sqrt{100}} = 0.1227\\text{ nm} = 1.227\\,\\text{\\AA}$, which is comparable to X-ray wavelengths and interatomic crystal spacing, enabling electron diffraction as verified by Davisson and Germer in 1927).*
+*(For example, an electron accelerated through $V = 100\\text{ V}$ has $\\lambda_e = \\frac{1.227}{\\sqrt{100}} = 0.1227\\text{ nm} = 1.227\\,\\text{\\AA}$, which is comparable to X-ray wavelengths and interatomic crystal spacing.)*
 [/DERIVATION]
 
 [RESULT]
@@ -624,8 +741,43 @@ $$\\text{For an electron: } \\lambda_e = \\frac{1.227}{\\sqrt{V}}\\text{ nm} = \
 [/RESULT]
 
 [TIP]
-**Why Macroscopic Objects Show No Observable Wave Behaviour:** Since $h = 6.63 \\times 10^{-34}\\text{ J s}$ is extraordinarily small, a宏观 cricket ball of mass $m = 0.15\\text{ kg}$ moving at $v = 30\\text{ m s}^{-1}$ has $\\lambda = \\frac{h}{mv} \\approx 1.47 \\times 10^{-34}\\text{ m}$, which is $10^{19}$ times smaller than an atomic nucleus and impossible to diffract! For subatomic electrons ($m_e = 9.11 \\times 10^{-31}\\text{ kg}$), however, $\\lambda \\sim 10^{-10}\\text{ m}$ is readily measurable.
+**Why Macroscopic Objects Show No Observable Wave Behaviour:** Since $h = 6.63 \\times 10^{-34}\\text{ J s}$ is extraordinarily small, a cricket ball of mass $m = 0.15\\text{ kg}$ moving at $v = 30\\text{ m s}^{-1}$ has $\\lambda = \\frac{h}{mv} \\approx 1.47 \\times 10^{-34}\\text{ m}$, which is $10^{19}$ times smaller than an atomic nucleus and impossible to diffract! For subatomic electrons ($m_e = 9.11 \\times 10^{-31}\\text{ kg}$), however, $\\lambda \\sim 10^{-10}\\text{ m}$ is readily measurable.
 [/TIP]`,
+  },
+
+  {
+    id: 'xii-11-not-fs',
+    classLevel: 'XII',
+    chapterNum: 11,
+    category: 'derivations',
+    blockType: 'symbols',
+    blockLabel: 'SYMBOLS & PHYSICAL QUANTITIES',
+    title: 'Formula Sheet: Complete Ch 11 Symbols, Formulas & SI Units',
+    sourceBadge: 'NCERT §11.1–11.8 · Master Reference',
+    pyqTag: 'Final Revision Table & Symbol Glossary (Strict Final Item)',
+    content: `<p>Quick-revision summary for <strong>Class XII Chapter 11 (Dual Nature of Radiation and Matter)</strong> in exact rationalized NCERT 2026–27 sequence (§11.1–§11.8, excluding Davisson–Germer).</p>
+
+<div class="overflow-x-auto my-2">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Concept (Eq.)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit &amp; Dimensions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-semibold">Specific Charge of Electron</td><td class="px-3 py-2">$e/m = 1.76 \\times 10^{11}$</td><td class="px-3 py-2">$\\text{C kg}^{-1}$ &middot; $[M^{-1} T A]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Electron-Volt (11.1)</td><td class="px-3 py-2">$1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$</td><td class="px-3 py-2">$\\text{J}$ &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Stopping Potential &amp; $K_{\\max}$ (11.2)</td><td class="px-3 py-2">$K_{\\max} = \\dfrac{1}{2} m v_{\\max}^2 = e V_0$</td><td class="px-3 py-2">$\\text{J}$ (or eV) &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Einstein's Photoelectric Equation</td><td class="px-3 py-2">$K_{\\max} = h\\nu - \\phi_0 = h(\\nu - \\nu_0)$</td><td class="px-3 py-2">$\\text{J}$ (or eV) &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Work Function &amp; Threshold</td><td class="px-3 py-2">$\\phi_0 = h\\nu_0 = \\dfrac{hc}{\\lambda_0}$</td><td class="px-3 py-2">$\\text{J}$ (or eV) &middot; $[M L^2 T^{-2}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Photon Energy &amp; Momentum</td><td class="px-3 py-2">$E = h\\nu = \\dfrac{hc}{\\lambda},\\quad p = \\dfrac{h}{\\lambda}$</td><td class="px-3 py-2">$\\text{J},\\ \\text{kg m s}^{-1}$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">de Broglie Wavelength</td><td class="px-3 py-2">$\\lambda = \\dfrac{h}{p} = \\dfrac{h}{\\sqrt{2mK}} = \\dfrac{h}{\\sqrt{2mqV}}$</td><td class="px-3 py-2">$\\text{m}$ &middot; $[L]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Accelerated Electron Wavelength</td><td class="px-3 py-2">$\\lambda_e = \\dfrac{1.227}{\\sqrt{V}}\\text{ nm}$</td><td class="px-3 py-2">$\\text{nm}$ &middot; $[L]$</td></tr>
+</tbody>
+</table>
+</div>`,
   },
 
   /* ========================================================================
@@ -758,7 +910,7 @@ Thus, photons of visible light span an energy range from **$1.64\\text{ eV}$ (re
 
 **Part (b): Operating Photosensitive Alkali Metals Under Visible Light**
 For a photoelectric cell to respond to visible light, the incident photon energy $E$ must exceed the work function $\\phi_0$ ($E > \\phi_0$):
-- Since the maximum photon energy in visible light is $E_V = 3.19\\text{ eV}$, **all three alkali metals**—Caesium ($\phi_0 = 2.14\\text{ eV}$), Potassium ($\phi_0 = 2.30\\text{ eV}$), and Sodium ($\phi_0 = 2.75\\text{ eV}$)—have $\\phi_0 < 3.19\\text{ eV}$ and **will operate with visible light**:
+- Since the maximum photon energy in visible light is $E_V = 3.19\\text{ eV}$, **all three alkali metals**—Caesium ($\\phi_0 = 2.14\\text{ eV}$), Potassium ($\\phi_0 = 2.30\\text{ eV}$), and Sodium ($\\phi_0 = 2.75\\text{ eV}$)—have $\\phi_0 < 3.19\\text{ eV}$ and **will operate with visible light**:
   - **Sodium ($2.75\\text{ eV}$):** Responds only to blue-violet light ($E > 2.75\\text{ eV}$, $\\lambda < 451\\text{ nm}$), but not to yellow-green or red light.
   - **Potassium ($2.30\\text{ eV}$):** Responds to green, blue, and violet light ($\\lambda < 540\\text{ nm}$).
   - **Caesium ($2.14\\text{ eV}$):** Has the lowest work function and responds over the widest portion of the visible spectrum (yellow-green to violet, $\\lambda < 580\\text{ nm}$).
@@ -770,7 +922,7 @@ For a photoelectric cell to respond to visible light, the incident photon energy
 [/RESULT]
 
 [TIP]
-**Why Non-Alkali Metals Require Ultraviolet Light:** Most heavy transition metals like Zinc ($\phi_0 = 4.33\\text{ eV}$), Copper ($\phi_0 = 4.65\\text{ eV}$), and Platinum ($\phi_0 = 5.65\\text{ eV}$) have work functions larger than $3.19\\text{ eV}$, so they only exhibit photoelectric emission under **ultraviolet (UV) radiation**.
+**Why Non-Alkali Metals Require Ultraviolet Light:** Most heavy transition metals like Zinc ($\\phi_0 = 4.33\\text{ eV}$), Copper ($\\phi_0 = 4.65\\text{ eV}$), and Platinum ($\\phi_0 = 5.65\\text{ eV}$) have work functions larger than $3.19\\text{ eV}$, so they only exhibit photoelectric emission under **ultraviolet (UV) radiation**.
 [/TIP]`,
   },
 
@@ -935,7 +1087,7 @@ In an experiment on the photoelectric effect, the slope of the cut-off voltage v
 **Step-by-Step Calculation:**
 From Einstein's photoelectric equation:
 $$e V_0 = h\\nu - \\phi_0 \\implies V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e}$$
-Comparing with $y = mx + c$, the slope of the $V_0\text{–}\\nu$ line is:
+Comparing with $y = mx + c$, the slope of the $V_0\\text{–}\\nu$ line is:
 $$\\text{Slope} = \\frac{h}{e}$$
 Multiplying both sides by the elementary charge $e$:
 $$h = e \\times \\text{Slope} = (1.60 \\times 10^{-19}\\text{ C}) \\times (4.12 \\times 10^{-15}\\text{ V s})$$
