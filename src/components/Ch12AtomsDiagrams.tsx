@@ -37,7 +37,67 @@ function buildRutherfordLogCurve(x0: number, x1: number, yTop: number, yBot: num
   return { path: pts.join(' '), dots };
 }
 
+/** Generates an inward logarithmic/Archimedean spiral for classical Rutherford collapse (Fig 12.4a). */
+function buildClassicalSpiral(cx: number, cy: number, rStart: number, rEnd: number, turns: number, steps = 160): string {
+  const pts: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const th = t * turns * 2 * Math.PI - Math.PI / 2;
+    const r = rStart + (rEnd - rStart) * Math.pow(t, 0.85);
+    const x = cx + r * Math.cos(th);
+    const y = cy + r * Math.sin(th);
+    pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+/** Generates a small wavy EM radiation arrow radiating outward from (x1,y1) to (x2,y2). */
+function buildWavyRay(x1: number, y1: number, x2: number, y2: number, amp = 2.6, cycles = 2.5, steps = 28): string {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const dist = Math.hypot(dx, dy) || 1;
+  const nx = -dy / dist;
+  const ny = dx / dist;
+  const pts: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const env = t > 0.8 ? (1 - t) / 0.2 : 1;
+    const w = amp * env * Math.sin(t * cycles * 2 * Math.PI);
+    pts.push(`${i === 0 ? 'M' : 'L'} ${(x1 + dx * t + nx * w).toFixed(1)} ${(y1 + dy * t + ny * w).toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+/** Generates a closed or open radial de Broglie matter wave r(theta) = R + amp * sin(n * theta). */
+function buildRadialDeBroglieWave(
+  cx: number,
+  cy: number,
+  r: number,
+  amp: number,
+  n: number,
+  thStart = 0,
+  thEnd = 2 * Math.PI,
+  samples = 180
+): string {
+  const pts: string[] = [];
+  for (let i = 0; i <= samples; i++) {
+    const th = thStart + (i / samples) * (thEnd - thStart);
+    const rr = r + amp * Math.sin(n * th);
+    const x = cx + rr * Math.cos(th);
+    const y = cy + rr * Math.sin(th);
+    pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return thStart === 0 && Math.abs(thEnd - 2 * Math.PI) < 1e-6 && Number.isInteger(n)
+    ? `${pts.join(' ')} Z`
+    : pts.join(' ');
+}
+
 const rCurve = buildRutherfordLogCurve(388, 594, 58, 210);
+const classicalSpiral = buildClassicalSpiral(163, 146, 80, 15, 2.75);
+const bohrPhotonRay = buildWavyRay(518, 118, 566, 78, 3.2, 3.0);
+const standingWaveN4 = buildRadialDeBroglieWave(163, 144, 64, 11.5, 4, 0, 2 * Math.PI, 180);
+const nonIntegerTurn1 = buildRadialDeBroglieWave(477, 144, 64, 11.5, 3.5, 0, 2 * Math.PI, 180);
+const nonIntegerTurn2 = buildRadialDeBroglieWave(477, 144, 64, 11.5, 3.5, 2 * Math.PI, 3.1 * Math.PI, 110);
 
 /** Converts hydrogen Balmer visible wavelength (400–700 nm) to exact SVG x coordinate. */
 const specX = (nm: number): number => 58 + ((nm - 400) / 300) * 520;
@@ -288,6 +348,234 @@ export const CH12_ATOMS_DIAGRAMS: Record<string, Ch12DiagramEntry> = {
         })
         .join('\n      ')}
       <text x="318" y="239" text-anchor="middle" font-size="9.4" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">Wavelength λ (nm)</text>
+    </svg>`,
+  },
+
+  fig_12_4_classical_spiral_vs_bohr: {
+    caption:
+      '<strong>Figure 12.4 (NCERT):</strong> <strong>(a)</strong> Classical Rutherford prediction: an accelerating orbiting electron radiates continuously and spirals into the nucleus in ~10<sup>−8</sup> s. <strong>(b)</strong> Bohr model: stationary orbits (<em>n</em> = 1, 2, 3, …) radiate zero energy; a single photon <em>hν</em> = <em>E</em><sub>2</sub> − <em>E</em><sub>1</sub> is emitted only during an inward transition.',
+    svg: `<svg class="w-full max-w-[640px] mx-auto h-auto block" viewBox="0 0 640 288" role="img" aria-label="Two-panel comparison of Rutherford classical inward spiral collapse with continuous radiation versus Bohr quantised stationary orbits emitting a single photon during transition">
+      <defs>
+        <marker id="d12b-arr-r" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#ea580c"/>
+        </marker>
+        <marker id="d12b-arr-e" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#059669"/>
+        </marker>
+        <marker id="d12b-arr-b" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#0284c7"/>
+        </marker>
+        <marker id="d12b-arr-a" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#d97706"/>
+        </marker>
+      </defs>
+
+      <!-- PANEL (a): CLASSICAL RUTHERFORD SPIRAL -->
+      <rect x="12" y="12" width="302" height="264" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22" class="d8-ink"/>
+      <text x="163" y="32" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">(a) Rutherford Classical Prediction</text>
+
+      <!-- Inward spiral -->
+      <path d="${classicalSpiral}" fill="none" stroke="#ea580c" stroke-width="2.1" stroke-linecap="round"/>
+
+      <!-- Continuous outward wavy radiation rays -->
+      <path d="${buildWavyRay(222, 92, 268, 60, 2.4, 2.2)}" fill="none" stroke="#ef4444" stroke-width="1.5" marker-end="url(#d12b-arr-r)"/>
+      <path d="${buildWavyRay(86, 178, 42, 200, 2.4, 2.2)}" fill="none" stroke="#ef4444" stroke-width="1.5" marker-end="url(#d12b-arr-r)"/>
+      <path d="${buildWavyRay(210, 198, 256, 224, 2.4, 2.2)}" fill="none" stroke="#ef4444" stroke-width="1.5" marker-end="url(#d12b-arr-r)"/>
+      <text x="266" y="54" text-anchor="middle" font-size="7.9" font-weight="700" font-family="Inter, sans-serif" fill="#dc2626">Continuous EM</text>
+      <text x="266" y="64" text-anchor="middle" font-size="7.7" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">radiation</text>
+
+      <!-- Electron starting dot -->
+      <circle cx="163" cy="66" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="152" y="62" text-anchor="end" font-size="8.6" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">e⁻</text>
+
+      <!-- Central Nucleus (+Ze) -->
+      <circle cx="163" cy="146" r="15" fill="#e11d48" opacity="0.18"/>
+      <circle cx="163" cy="146" r="10.5" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>
+      <text x="163" y="149.5" text-anchor="middle" font-size="8.5" font-weight="800" font-family="Inter, sans-serif" fill="#ffffff">+Ze</text>
+
+      <!-- Bottom status pill -->
+      <rect x="44" y="240" width="238" height="24" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1"/>
+      <text x="163" y="255.5" text-anchor="middle" font-size="8.7" font-weight="700" font-family="Inter, sans-serif" fill="#b91c1c">Unstable: collapses in ~10⁻⁸ s</text>
+
+      <!-- PANEL (b): BOHR QUANTUM MODEL -->
+      <rect x="326" y="12" width="302" height="264" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22" class="d8-ink"/>
+      <text x="477" y="32" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">(b) Bohr Quantised Stationary Orbits</text>
+
+      <!-- Concentric stationary orbits (schematic radial spacing) -->
+      <circle cx="477" cy="146" r="82" fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-dasharray="4 3"/>
+      <circle cx="477" cy="146" r="56" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+      <circle cx="477" cy="146" r="30" fill="none" stroke="#059669" stroke-width="1.8"/>
+
+      <!-- Orbit Labels placed cleanly with small pill backdrops (zero circle crossing) -->
+      <rect x="336" y="137" width="54" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.7"/>
+      <text x="363" y="148" text-anchor="middle" font-size="7.7" font-weight="700" font-family="Inter, sans-serif" fill="#475569">n = 3 (9a<tspan baseline-shift="sub" font-size="5.6">0</tspan>)</text>
+      <rect x="394" y="189" width="54" height="16" rx="4" fill="#eff6ff" fill-opacity="0.94" stroke="#93c5fd" stroke-width="0.7"/>
+      <text x="421" y="200" text-anchor="middle" font-size="7.7" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">n = 2 (4a<tspan baseline-shift="sub" font-size="5.6">0</tspan>)</text>
+      <rect x="453" y="169" width="48" height="15" rx="4" fill="#ecfdf5" fill-opacity="0.94" stroke="#6ee7b7" stroke-width="0.7"/>
+      <text x="477" y="179.5" text-anchor="middle" font-size="7.5" font-weight="800" font-family="Inter, sans-serif" fill="#047857">n = 1 (a<tspan baseline-shift="sub" font-size="5.5">0</tspan>)</text>
+
+      <!-- Central Nucleus (+e) -->
+      <circle cx="477" cy="146" r="10.5" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>
+      <text x="477" y="149.5" text-anchor="middle" font-size="8.6" font-weight="800" font-family="Inter, sans-serif" fill="#ffffff">+e</text>
+
+      <!-- Electron on n=2 jumping inward to n=1 -->
+      <circle cx="516.6" cy="106.4" r="4.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+      <line x1="513" y1="110" x2="500.5" y2="122.5" stroke="#059669" stroke-width="2" marker-end="url(#d12b-arr-e)"/>
+      <circle cx="498.2" cy="124.8" r="3.8" fill="#059669" opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+
+      <!-- Emitted single photon arrow -->
+      <path d="${bohrPhotonRay}" fill="none" stroke="#d97706" stroke-width="2.1" marker-end="url(#d12b-arr-a)"/>
+      <rect x="526" y="49" width="90" height="21" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+      <text x="571" y="62.5" text-anchor="middle" font-size="8.4" font-weight="800" font-family="Inter, sans-serif" fill="#b45309">hν = E<tspan baseline-shift="sub" font-size="6">2</tspan> − E<tspan baseline-shift="sub" font-size="6">1</tspan></text>
+
+      <!-- Note: zero loss in orbit -->
+      <text x="477" y="54" text-anchor="middle" font-size="7.6" font-weight="600" font-family="Inter, sans-serif" fill="#64748b">Orbits not to scale</text>
+
+      <!-- Bottom status pill -->
+      <rect x="358" y="240" width="238" height="24" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
+      <text x="477" y="255.5" text-anchor="middle" font-size="8.7" font-weight="700" font-family="Inter, sans-serif" fill="#047857">Zero radiation inside stationary orbits</text>
+    </svg>`,
+  },
+
+  fig_12_5_hydrogen_energy_levels: {
+    caption:
+      '<strong>Figure 12.5 (NCERT):</strong> Quantised energy-level diagram of the hydrogen atom (not linearly scaled at top levels to keep <em>n</em> = 3, 4, 5 legible) showing the downward transitions that produce the <strong>Lyman (UV)</strong>, <strong>Balmer (Visible)</strong>, and <strong>Paschen (IR)</strong> spectral series.',
+    svg: `<svg class="w-full max-w-[640px] mx-auto h-auto block" viewBox="0 0 640 326" role="img" aria-label="Hydrogen atom energy level diagram from n=1 (-13.6 eV) to n=infinity (0 eV) showing Lyman UV, Balmer Visible, and Paschen IR downward transition bundles">
+      <defs>
+        <marker id="d12e-ly" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#7c3aed"/>
+        </marker>
+        <marker id="d12e-ba-r" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#ef4444"/>
+        </marker>
+        <marker id="d12e-ba-c" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#0891b2"/>
+        </marker>
+        <marker id="d12e-ba-i" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#4f46e5"/>
+        </marker>
+        <marker id="d12e-pa" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#ea580c"/>
+        </marker>
+      </defs>
+
+      <text x="320" y="21" text-anchor="middle" font-size="12.6" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Hydrogen Energy-Level Diagram &amp; Spectral Series</text>
+
+      <!-- Horizontal Energy Levels (x: 96 .. 510) -->
+      <!-- n = infinity (y = 44) -->
+      <line x1="96" y1="44" x2="510" y2="44" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3"/>
+      <text x="86" y="48" text-anchor="end" font-size="9.5" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">n = ∞</text>
+      <text x="518" y="48" text-anchor="start" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace" class="d8-ink-f">0.00 eV (Free)</text>
+
+      <!-- n = 5 (y = 74) -->
+      <line x1="96" y1="74" x2="510" y2="74" class="d8-ink-s" stroke-width="1.4"/>
+      <text x="86" y="78" text-anchor="end" font-size="9.2" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">n = 5</text>
+      <text x="518" y="78" text-anchor="start" font-size="8.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">−0.54 eV</text>
+
+      <!-- n = 4 (y = 98) -->
+      <line x1="96" y1="98" x2="510" y2="98" class="d8-ink-s" stroke-width="1.5"/>
+      <text x="86" y="102" text-anchor="end" font-size="9.2" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">n = 4</text>
+      <text x="518" y="102" text-anchor="start" font-size="8.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">−0.85 eV</text>
+
+      <!-- n = 3 (y = 130) -->
+      <line x1="96" y1="130" x2="510" y2="130" class="d8-ink-s" stroke-width="1.7"/>
+      <text x="86" y="134" text-anchor="end" font-size="9.2" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">n = 3</text>
+      <text x="518" y="134" text-anchor="start" font-size="8.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">−1.51 eV</text>
+
+      <!-- n = 2 (y = 182) -->
+      <line x1="96" y1="182" x2="510" y2="182" class="d8-ink-s" stroke-width="1.9"/>
+      <text x="86" y="186" text-anchor="end" font-size="9.4" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">n = 2</text>
+      <text x="518" y="186" text-anchor="start" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace" class="d8-ink-f">−3.40 eV (1st exc.)</text>
+
+      <!-- n = 1 (y = 276) -->
+      <line x1="96" y1="276" x2="510" y2="276" class="d8-ink-s" stroke-width="2.4"/>
+      <text x="86" y="280" text-anchor="end" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">n = 1</text>
+      <text x="518" y="280" text-anchor="start" font-size="9" font-weight="800" font-family="JetBrains Mono, monospace" class="d8-ink-f">−13.6 eV (Ground)</text>
+
+      <!-- LYMAN SERIES (UV) landing on n = 1 (y = 276) -->
+      <line x1="130" y1="182" x2="130" y2="271" stroke="#7c3aed" stroke-width="2.1" marker-end="url(#d12e-ly)"/>
+      <line x1="152" y1="130" x2="152" y2="271" stroke="#7c3aed" stroke-width="1.9" marker-end="url(#d12e-ly)"/>
+      <line x1="174" y1="98" x2="174" y2="271" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#d12e-ly)"/>
+      <line x1="196" y1="74" x2="196" y2="271" stroke="#7c3aed" stroke-width="1.7" marker-end="url(#d12e-ly)"/>
+      <line x1="218" y1="44" x2="218" y2="271" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#d12e-ly)"/>
+      <rect x="116" y="286" width="116" height="22" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.1"/>
+      <text x="174" y="300.5" text-anchor="middle" font-size="8.9" font-weight="800" font-family="Inter, sans-serif" fill="#6d28d9">Lyman Series (UV)</text>
+
+      <!-- BALMER SERIES (Visible) landing on n = 2 (y = 182) -->
+      <line x1="278" y1="130" x2="278" y2="177" stroke="#ef4444" stroke-width="2.3" marker-end="url(#d12e-ba-r)"/>
+      <line x1="302" y1="98" x2="302" y2="177" stroke="#0891b2" stroke-width="2.1" marker-end="url(#d12e-ba-c)"/>
+      <line x1="326" y1="74" x2="326" y2="177" stroke="#4f46e5" stroke-width="1.9" marker-end="url(#d12e-ba-i)"/>
+      <line x1="350" y1="44" x2="350" y2="177" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#d12e-ba-i)"/>
+      <!-- Tiny spectral line tags cleanly above n = 2 -->
+      <text x="278" y="195" text-anchor="middle" font-size="7.7" font-weight="800" font-family="Inter, sans-serif" fill="#dc2626">H<tspan baseline-shift="sub" font-size="5.6">α</tspan></text>
+      <text x="302" y="195" text-anchor="middle" font-size="7.7" font-weight="800" font-family="Inter, sans-serif" fill="#0891b2">H<tspan baseline-shift="sub" font-size="5.6">β</tspan></text>
+      <text x="326" y="195" text-anchor="middle" font-size="7.7" font-weight="800" font-family="Inter, sans-serif" fill="#4338ca">H<tspan baseline-shift="sub" font-size="5.6">γ</tspan></text>
+      <rect x="260" y="206" width="112" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+      <text x="316" y="220.5" text-anchor="middle" font-size="8.7" font-weight="800" font-family="Inter, sans-serif" fill="#1d4ed8">Balmer (Visible)</text>
+
+      <!-- PASCHEN SERIES (IR) landing on n = 3 (y = 130) -->
+      <line x1="414" y1="98" x2="414" y2="125" stroke="#ea580c" stroke-width="2.1" marker-end="url(#d12e-pa)"/>
+      <line x1="440" y1="74" x2="440" y2="125" stroke="#ea580c" stroke-width="1.9" marker-end="url(#d12e-pa)"/>
+      <line x1="466" y1="44" x2="466" y2="125" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#d12e-pa)"/>
+      <rect x="394" y="142" width="94" height="22" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.1"/>
+      <text x="441" y="156.5" text-anchor="middle" font-size="8.7" font-weight="800" font-family="Inter, sans-serif" fill="#c2410c">Paschen (IR)</text>
+
+      <!-- Footnote -->
+      <text x="320" y="319" text-anchor="middle" font-size="8" font-weight="600" font-family="Inter, sans-serif" fill="#64748b">Brackett (n<tspan baseline-shift="sub" font-size="6">f</tspan> = 4) and Pfund (n<tspan baseline-shift="sub" font-size="6">f</tspan> = 5) lie further in the Infrared · Dashed arrows mark series limits (n<tspan baseline-shift="sub" font-size="6">i</tspan> = ∞)</text>
+    </svg>`,
+  },
+
+  fig_12_6_de_broglie_standing_waves: {
+    caption:
+      '<strong>Figure 12.6 (NCERT):</strong> de Broglie’s standing-wave justification of Bohr’s second postulate. <strong>(a)</strong> Allowed stationary orbit (<em>n</em> = 4, 2<em>πr</em><sub>4</sub> = 4<em>λ</em>): the closed electron wave joins strictly in phase. <strong>(b)</strong> Forbidden orbit (<em>n</em> = 3.5): successive turns arrive out of phase and destroy the wave by self-interference.',
+    svg: `<svg class="w-full max-w-[640px] mx-auto h-auto block" viewBox="0 0 640 288" role="img" aria-label="Two-panel de Broglie standing matter wave diagram comparing an allowed n=4 closed circular orbit with a forbidden n=3.5 mismatched self-cancelling wave">
+      <!-- PANEL (a): ALLOWED ORBIT n = 4 -->
+      <rect x="12" y="12" width="302" height="264" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22" class="d8-ink"/>
+      <text x="163" y="32" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">(a) Allowed Orbit: n = 4 (2πr<tspan baseline-shift="sub" font-size="7.6">4</tspan> = 4λ)</text>
+
+      <!-- Reference Bohr circle -->
+      <circle cx="163" cy="144" r="64" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+      <!-- Exact closed n = 4 standing wave -->
+      <path d="${standingWaveN4}" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Phase join dot at theta = 0 (227, 144) -->
+      <circle cx="227" cy="144" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.4"/>
+      <text x="236" y="141" text-anchor="start" font-size="7.6" font-weight="800" font-family="Inter, sans-serif" fill="#047857">In-phase</text>
+      <text x="236" y="151" text-anchor="start" font-size="7.6" font-weight="700" font-family="Inter, sans-serif" fill="#047857">closure</text>
+
+      <!-- Central Nucleus -->
+      <circle cx="163" cy="144" r="9" fill="#e11d48" stroke="#ffffff" stroke-width="1.3"/>
+      <text x="163" y="147.2" text-anchor="middle" font-size="8" font-weight="800" font-family="Inter, sans-serif" fill="#ffffff">+e</text>
+
+      <!-- Bottom status pill -->
+      <rect x="44" y="240" width="238" height="24" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
+      <text x="163" y="255.5" text-anchor="middle" font-size="8.7" font-weight="700" font-family="Inter, sans-serif" fill="#047857">Constructive Standing Wave ✓</text>
+
+      <!-- PANEL (b): FORBIDDEN ORBIT n = 3.5 -->
+      <rect x="326" y="12" width="302" height="264" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22" class="d8-ink"/>
+      <text x="477" y="32" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">(b) Forbidden Orbit: Non-integer n = 3.5</text>
+
+      <!-- Reference circle -->
+      <circle cx="477" cy="144" r="64" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+      <!-- First turn solid rose -->
+      <path d="${nonIntegerTurn1}" fill="none" stroke="#e11d48" stroke-width="2.3" stroke-linecap="round"/>
+      <!-- Second turn dashed amber showing destructive phase mismatch -->
+      <path d="${nonIntegerTurn2}" fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-dasharray="4 3" stroke-linecap="round"/>
+
+      <!-- Mismatch ring at theta = 0 (541, 144) -->
+      <circle cx="541" cy="144" r="8" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+      <text x="553" y="141" text-anchor="start" font-size="7.6" font-weight="800" font-family="Inter, sans-serif" fill="#b91c1c">Phase</text>
+      <text x="553" y="151" text-anchor="start" font-size="7.6" font-weight="700" font-family="Inter, sans-serif" fill="#b91c1c">mismatch</text>
+
+      <!-- Central Nucleus -->
+      <circle cx="477" cy="144" r="9" fill="#e11d48" stroke="#ffffff" stroke-width="1.3"/>
+      <text x="477" y="147.2" text-anchor="middle" font-size="8" font-weight="800" font-family="Inter, sans-serif" fill="#ffffff">+e</text>
+
+      <!-- Bottom status pill -->
+      <rect x="358" y="240" width="238" height="24" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1"/>
+      <text x="477" y="255.5" text-anchor="middle" font-size="8.7" font-weight="700" font-family="Inter, sans-serif" fill="#b91c1c">Destructive Self-Interference ✗</text>
     </svg>`,
   },
 };

@@ -530,64 +530,202 @@ ${renderCh12DiagramHtml('fig_12_3_hydrogen_emission_absorption')}
     classLevel: 'XII',
     chapterNum: 12,
     category: 'derivations',
-    title: '12.4 Bohr Model of the Hydrogen Atom (Radius, Velocity & Energy — Phase 2)',
-    sourceBadge: 'NCERT §12.4 (Phase 2)',
-    content: `[STATEMENT]
-State **Niels Bohr's three postulates** (1913) for the hydrogen atom. Combining Coulomb's law with Bohr's angular momentum quantisation condition, derive the expressions for:
-1. The orbital velocity $v_n$ of an electron in the $n^{\\text{th}}$ stationary orbit:
-   $$v_n = \\frac{Z e^2}{2\\varepsilon_0 n h} = \\left(\\frac{c}{137}\\right)\\frac{Z}{n} \\propto \\frac{Z}{n}$$
-2. The radius $r_n$ of the $n^{\\text{th}}$ stationary orbit:
-   $$r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} = a_0 \\frac{n^2}{Z} \\propto \\frac{n^2}{Z}$$
-where $a_0 = 0.529\\text{ Å}$ is the **Bohr radius**.
-[/STATEMENT]
+    blockType: 'derivation',
+    blockLabel: 'POSTULATES & DERIVATIONS',
+    title: '12.4 Bohr Model of the Hydrogen Atom',
+    sourceBadge: 'NCERT §12.4',
+    pyqTag: 'CBSE 5M • Eq. (12.7)–(12.12) • Fig. 12.4',
+    content: `<div id="ch12-bohr" class="scroll-mt-32 c11-notes-lines">
+<h3>12.4.1 Failure of Rutherford's Classical Model</h3>
+<p><strong>Radiative Instability:</strong> By Maxwell's classical theory, an accelerating orbiting electron must continuously radiate EM waves and spiral into the nucleus in $\\sim 10^{-8}\\text{ s}$—yet real atoms remain completely stable.</p>
+<p><strong>Continuous vs. Discrete Spectrum:</strong> As the classical electron spirals inward with rising revolution frequency, it should emit a <strong>continuous spectrum</strong>, contradicting sharp observed <strong>discrete line spectra</strong>.</p>
 
-[DIAGRAM:BOHR_ORBITS_QUANTISATION]
+<h3>12.4.2 Bohr's Three Postulates (1913)</h3>
+<p><strong>First Postulate (Stationary Orbits):</strong> An electron can revolve in certain stable circular orbits without radiating energy, despite experiencing continuous centripetal acceleration.</p>
+<p><strong>Second Postulate (Quantisation of Angular Momentum):</strong> The electron occupies only those orbits whose orbital angular momentum $L$ is an integral multiple of $h/(2\\pi)$:</p>
+</div>
 
-[DERIVATION]
-**1. Bohr's Three Postulates (1913):**
-To resolve the classical instability of Rutherford's model, Niels Bohr combined classical mechanics with Planck–Einstein quantum ideas in three postulates:
-1. **Postulate I (Stationary Orbits):** An electron in an atom can revolve in certain stable, discrete circular orbits—called **stationary orbits**—without radiating electromagnetic energy, contrary to classical electromagnetic theory.
-2. **Postulate II (Quantisation of Angular Momentum):** The electron revolves around the nucleus only in those orbits for which the magnitude of its orbital angular momentum $L$ is an integral multiple of $\\frac{h}{2\\pi}$ ($= \\hbar$):
-   $$L = m v_n r_n = \\frac{n h}{2\\pi} \\qquad (n = 1, 2, 3, \\dots) \\quad \\text{--- (Equation 1)}$$
-   where $n$ is called the **principal quantum number**.
-3. **Postulate III (Frequency Condition for Radiative Transitions):** An electron emits or absorbs radiation only when it makes a transition (quantum jump) from one stationary orbit of initial energy $E_i$ to another stationary orbit of lower energy $E_f$ ($E_i > E_f$). The frequency $\\nu$ of the emitted photon is given by:
-   $$h\\nu = E_i - E_f \\quad \\text{--- (Equation 2)}$$
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$L = m v_n r_n = \\frac{n h}{2\\pi} \\qquad (n = 1, 2, 3, \\dots)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.7)">(12.7)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: J s (or kg m² s⁻¹) &middot; Dimensions: $[M L^2 T^{-1}]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$L$</dt><dd class="flux-where-desc">Orbital angular momentum <span class="flux-where-unit">(J s or kg m² s⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$n$</dt><dd class="flux-where-desc">Principal quantum number ($1, 2, 3, \\dots$) <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$h$</dt><dd class="flux-where-desc">Planck's constant, $6.626 \\times 10^{-34}$ <span class="flux-where-unit">(J s)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$r_n,\\ v_n$</dt><dd class="flux-where-desc">Radius and speed in $n$-th stationary state <span class="flux-where-unit">(m, m s⁻¹)</span></dd></div>
+</dl>
+</div>
+</div>
 
----
+<div class="c11-notes-lines">
+<p><strong>Third Postulate (Frequency Condition for Transitions):</strong> An electron emits or absorbs a photon only when jumping from one stationary orbit ($E_i$) to another ($E_f$):</p>
+</div>
 
-**2. Derivation of Orbital Velocity ($v_n$):**
-Consider a hydrogen-like single-electron ion (atomic number $Z$, nuclear charge $+Ze$, e.g., $\\text{H}$ has $Z=1$, $\\text{He}^+$ has $Z=2$, $\\text{Li}^{2+}$ has $Z=3$). For an electron in the $n^{\\text{th}}$ circular orbit of radius $r_n$ and speed $v_n$, the centripetal force is provided by Coulomb attraction:
-$$\\frac{m v_n^2}{r_n} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{Z e^2}{r_n^2} \\implies m v_n^2 r_n = \\frac{Z e^2}{4\\pi\\varepsilon_0} \\quad \\text{--- (Equation 3)}$$
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$h\\nu = E_i - E_f \\qquad (E_i &gt; E_f)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.8)">(12.8)</span>
+</div>
+<div class="flux-key-eq-meta">Bohr Frequency Condition &middot; SI Unit of $h\\nu$: J (or eV) &middot; $\\nu$: Hz</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\nu$</dt><dd class="flux-where-desc">Frequency of the emitted photon <span class="flux-where-unit">(Hz)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$E_i,\\ E_f$</dt><dd class="flux-where-desc">Initial higher and final lower state energies <span class="flux-where-unit">(J or eV)</span></dd></div>
+</dl>
+</div>
+</div>
 
-Dividing Equation (3) by Bohr's quantisation condition $m v_n r_n = \\frac{n h}{2\\pi}$ (Equation 1) eliminates $m$ and $r_n$ in a single step:
-$$\\frac{m v_n^2 r_n}{m v_n r_n} = \\frac{Z e^2 / (4\\pi\\varepsilon_0)}{n h / (2\\pi)}$$
-$$v_n = \\frac{Z e^2}{2 \\varepsilon_0 n h} \\quad \\text{--- (Equation 4)}$$
-For the ground state ($n = 1$) of hydrogen ($Z = 1$), substituting $e, \\varepsilon_0, h$ gives:
-$$v_1 = \\frac{e^2}{2\\varepsilon_0 h} \\approx 2.188 \\times 10^6\\text{ m s}^{-1} \\approx \\frac{c}{137}$$
-Hence, in general:
-$$v_n = v_1 \\frac{Z}{n} = \\left(2.19 \\times 10^6\\text{ m s}^{-1}\\right)\\frac{Z}{n} \\implies v_n \\propto \\frac{Z}{n}$$
+${renderCh12DiagramHtml('fig_12_4_classical_spiral_vs_bohr')}
 
----
+<div class="c11-notes-lines">
+<h3>12.4.3 Expression for Radius ($r_n$) and Speed ($v_n$) of the $n$-th Orbit</h3>
+</div>
 
-**3. Derivation of Bohr Orbit Radius ($r_n$):**
-From Equation (1), $r_n = \\frac{n h}{2\\pi m v_n}$. Substituting $v_n$ from Equation (4):
-$$r_n = \\frac{n h}{2\\pi m} \\left(\\frac{2 \\varepsilon_0 n h}{Z e^2}\\right) = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} \\quad \\text{--- (Equation 5)}$$
-For the innermost orbit ($n = 1$) of hydrogen ($Z = 1$), the radius is called the **Bohr radius ($a_0$)**:
-$$a_0 = r_1 = \\frac{\\varepsilon_0 h^2}{\\pi m e^2} = 5.29 \\times 10^{-11}\\text{ m} = 0.529\\text{ Å}$$
-Therefore, the radius of the $n^{\\text{th}}$ stationary orbit is:
-$$r_n = a_0 \\frac{n^2}{Z} = \\left(0.529\\text{ Å}\\right)\\frac{n^2}{Z} \\implies r_n \\propto \\frac{n^2}{Z}$$
-For hydrogen ($Z = 1$), the orbit radii are in the ratio $r_1 : r_2 : r_3 : r_4 = 1 : 4 : 9 : 16$.
-[/DERIVATION]
+<section class="flux-flowing-deriv mt-3" id="deriv-ch12-bohr-radius-speed">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Quantised Orbit Radius ($r_n$) &amp; Speed ($v_n$)</span>
+</div>
+<p>For hydrogen ($Z = 1$), Coulomb attraction supplies the centripetal force, while Bohr's second postulate quantises angular momentum:</p>
 
-[RESULT]
-$$v_n = \\frac{Z e^2}{2\\varepsilon_0 n h} = \\left(2.19 \\times 10^6\\text{ m s}^{-1}\\right)\\frac{Z}{n}, \\qquad r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} = (0.529\\text{ Å})\\frac{n^2}{Z}$$
-[/RESULT]
+$$\\begin{aligned}
+\\frac{m v_n^2}{r_n} &= \\frac{1}{4\\pi\\varepsilon_0}\\frac{e^2}{r_n^2} \\implies m v_n^2 r_n = \\frac{e^2}{4\\pi\\varepsilon_0} \\qquad \\text{(i)} \\\\[6pt]
+m v_n r_n &= \\frac{n h}{2\\pi} \\implies v_n = \\frac{n h}{2\\pi m r_n} \\qquad \\text{(ii)}
+\\end{aligned}$$
 
-[TIP]
-**Fine-Structure Constant ($\\alpha = \\frac{1}{137}$):** Notice that the ratio of the electron's speed in the first Bohr orbit of hydrogen to the speed of light in vacuum is a fundamental dimensionless constant of nature:
-$$\\alpha = \\frac{v_1}{c} = \\frac{e^2}{2\\varepsilon_0 h c} \\approx \\frac{1}{137}$$
-Because $v_1 \\approx 0.0073 c \\ll c$, the non-relativistic treatment of the hydrogen electron is highly accurate!
-[/TIP]`,
+<p>Substituting $v_n$ from (ii) into (i) isolates the quantised orbit radius $r_n$:</p>
+
+$$\\begin{aligned}
+m \\left(\\frac{n^2 h^2}{4\\pi^2 m^2 r_n^2}\\right) r_n &= \\frac{e^2}{4\\pi\\varepsilon_0} \\\\[6pt]
+\\frac{n^2 h^2}{4\\pi^2 m r_n} &= \\frac{e^2}{4\\pi\\varepsilon_0} \\\\[6pt]
+r_n &= \\frac{\\varepsilon_0 h^2}{\\pi m e^2}\\,n^2 = n^2 a_0
+\\end{aligned}$$
+
+<p>Substituting $r_n$ back into (ii) yields the quantised orbital speed $v_n$:</p>
+
+$$\\begin{aligned}
+v_n &= \\frac{n h}{2\\pi m}\\left(\\frac{\\pi m e^2}{\\varepsilon_0 h^2 n^2}\\right) \\\\[6pt]
+    &= \\frac{e^2}{2\\varepsilon_0 h}\\,\\frac{1}{n}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$r_n = \\frac{\\varepsilon_0 h^2}{\\pi m e^2}\\,n^2 = n^2 a_0, \\qquad a_0 = 5.29 \\times 10^{-11}\\text{ m} = 0.529\\text{ Å}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.9)">(12.9)</span>
+</div>
+<div class="flux-key-eq-meta">Radius of $n$-th Orbit &amp; Bohr Radius &middot; SI Unit: m &middot; Dimensions: $[L]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$a_0$</dt><dd class="flux-where-desc">Bohr radius ($n = 1$ ground-state orbit of H) <span class="flux-where-unit">(0.529 Å)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\varepsilon_0$</dt><dd class="flux-where-desc">Free-space permittivity, $8.854 \\times 10^{-12}$ <span class="flux-where-unit">(C² N⁻¹ m⁻²)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m$</dt><dd class="flux-where-desc">Electron mass, $9.11 \\times 10^{-31}$ <span class="flux-where-unit">(kg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$e$</dt><dd class="flux-where-desc">Elementary charge, $1.602 \\times 10^{-19}$ <span class="flux-where-unit">(C)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$v_n = \\frac{e^2}{2\\varepsilon_0 h}\\,\\frac{1}{n} = \\frac{2.19 \\times 10^6}{n}\\text{ m s}^{-1} \\approx \\frac{c}{137\\,n}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.10)">(12.10)</span>
+</div>
+<div class="flux-key-eq-meta">Orbital Speed in $n$-th Orbit &middot; SI Unit: m s⁻¹ &middot; Dimensions: $[L T^{-1}]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\alpha = v_1 / c$</dt><dd class="flux-where-desc">Fine-structure constant, $e^2/(2\\varepsilon_0 h c) \\approx 1/137$ <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$v_1 \\ll c$</dt><dd class="flux-where-desc">Confirms non-relativistic mechanics is valid for hydrogen <span class="flux-where-unit">(≈ 0.73% of c)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<h3>12.4.4 Expression for Total Energy ($E_n$) of the $n$-th Orbit</h3>
+</div>
+
+<section class="flux-flowing-deriv mt-3" id="deriv-ch12-bohr-energy">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Total Mechanical Energy ($E_n$)</span>
+</div>
+<p>From Section 12.2.4, the total energy of a bound electron in circular orbit $r_n$ is $E_n = K_n + U_n = -e^2/(8\\pi\\varepsilon_0 r_n)$. Substituting $r_n = \\varepsilon_0 h^2 n^2 / (\\pi m e^2)$:</p>
+
+$$\\begin{aligned}
+E_n &= -\\frac{e^2}{8\\pi\\varepsilon_0}\\left(\\frac{\\pi m e^2}{\\varepsilon_0 h^2 n^2}\\right) \\\\[6pt]
+    &= -\\frac{m e^4}{8\\varepsilon_0^2 h^2}\\,\\frac{1}{n^2}
+\\end{aligned}$$
+
+<p>Inserting SI constants ($m, e, \\varepsilon_0, h$) gives $E_1 = -2.18 \\times 10^{-18}\\text{ J}$. Dividing by $1.602 \\times 10^{-19}\\text{ J eV}^{-1}$ converts directly to electron-volts:</p>
+
+$$E_n = -\\frac{13.6}{n^2}\\text{ eV}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$E_n = -\\frac{m e^4}{8\\varepsilon_0^2 h^2}\\,\\frac{1}{n^2} = -\\frac{13.6}{n^2}\\text{ eV}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.11)">(12.11)</span>
+</div>
+<div class="flux-key-eq-meta">Total Energy in $n$-th State (Hydrogen) &middot; SI Unit: J (or eV) &middot; Dimensions: $[M L^2 T^{-2}]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$E_n$</dt><dd class="flux-where-desc">Total binding energy; negative sign means a <strong>bound system</strong> <span class="flux-where-unit">(eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$E_\\infty = 0$</dt><dd class="flux-where-desc">Free electron at rest far from the proton ($r \\to \\infty$) <span class="flux-where-unit">(eV)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$r_n \\propto n^2, \\qquad v_n \\propto \\frac{1}{n}, \\qquad E_n \\propto \\frac{1}{n^2}, \\qquad K_n = -E_n, \\qquad U_n = 2E_n$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.12)">(12.12)</span>
+</div>
+<div class="flux-key-eq-meta">High-Yield Scaling &amp; Energy Ratios &middot; CBSE Exam Reference</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">H-like ion ($Z$)</dt><dd class="flux-where-desc">$r_n = a_0 n^2 / Z$, $v_n = v_1 Z / n$, $E_n = -13.6\\,Z^2 / n^2$ <span class="flux-where-unit">(eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$K_n,\\ U_n$</dt><dd class="flux-where-desc">Orbital kinetic energy ($&gt;0$) and potential energy ($&lt;0$) <span class="flux-where-unit">(eV)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<h3>12.4.5 Energy Levels, Excitation &amp; Ionisation of Hydrogen</h3>
+<p>Successive energy levels crowd closer together as $n$ rises, converging toward the free-electron continuum at $E_\\infty = 0\\text{ eV}$.</p>
+</div>
+
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Level ($n$)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">State Name</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Energy $E_n$ (eV)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Key Note</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-mono">$n = 1$</td><td class="px-3 py-2 font-semibold">Ground State</td><td class="px-3 py-2 font-mono">$-13.60$</td><td class="px-3 py-2">Lowest, most stable state ($r_1 = a_0$)</td></tr>
+<tr><td class="px-3 py-2 font-mono">$n = 2$</td><td class="px-3 py-2 font-semibold">1st Excited State</td><td class="px-3 py-2 font-mono">$-3.40$</td><td class="px-3 py-2">$10.2\\text{ eV}$ above ground</td></tr>
+<tr><td class="px-3 py-2 font-mono">$n = 3$</td><td class="px-3 py-2 font-semibold">2nd Excited State</td><td class="px-3 py-2 font-mono">$-1.51$</td><td class="px-3 py-2">$12.09\\text{ eV}$ above ground</td></tr>
+<tr><td class="px-3 py-2 font-mono">$n = 4$</td><td class="px-3 py-2 font-semibold">3rd Excited State</td><td class="px-3 py-2 font-mono">$-0.85$</td><td class="px-3 py-2">$12.75\\text{ eV}$ above ground</td></tr>
+<tr><td class="px-3 py-2 font-mono">$n = 5$</td><td class="px-3 py-2 font-semibold">4th Excited State</td><td class="px-3 py-2 font-mono">$-0.54$</td><td class="px-3 py-2">$13.06\\text{ eV}$ above ground</td></tr>
+<tr><td class="px-3 py-2 font-mono">$n = \\infty$</td><td class="px-3 py-2 font-semibold">Ionised State</td><td class="px-3 py-2 font-mono">$0.00$</td><td class="px-3 py-2">Electron completely freed</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Excitation Energy &amp; Potential:</strong> Minimum energy needed to lift a ground-state ($n = 1$) electron to a higher bound orbit—<strong>first excitation energy</strong> ($1 \\to 2$) is <strong>$10.2\\text{ eV}$</strong> ($10.2\\text{ V}$); <strong>second</strong> ($1 \\to 3$) is <strong>$12.09\\text{ eV}$</strong>.</p>
+<p><strong>Ionisation Energy &amp; Potential:</strong> Minimum energy to completely remove the ground-state electron to $n = \\infty$ ($E_\\infty = 0$)—equal to <strong>$13.6\\text{ eV}$</strong> (ionisation potential $= 13.6\\text{ V}$).</p>
+</div>`,
   },
 
   {
@@ -595,52 +733,62 @@ Because $v_1 \\approx 0.0073 c \\ll c$, the non-relativistic treatment of the hy
     classLevel: 'XII',
     chapterNum: 12,
     category: 'derivations',
-    title: '12.5 The Line Spectra of the Hydrogen Atom (Qualitative — Phase 2)',
-    sourceBadge: 'NCERT §12.5 (Phase 2)',
-    content: `[STATEMENT]
-Using Bohr's third postulate ($h\\nu = E_i - E_f$) and the quantised energy expression $E_n = -\\frac{m Z^2 e^4}{8\\varepsilon_0^2 n^2 h^2}$, derive the **Rydberg formula** for the wave number $\\bar{\\nu} = \\frac{1}{\\lambda}$ of emitted spectral lines:
-$$\\bar{\\nu} = \\frac{1}{\\lambda} = R Z^2 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right), \\qquad R = \\frac{m e^4}{8\\varepsilon_0^2 c h^3} = 1.097 \\times 10^7\\text{ m}^{-1}$$
-Tabulate the five spectral series of the hydrogen atom (**Lyman, Balmer, Paschen, Brackett, and Pfund**) along with their electromagnetic regions, longest wavelength ($\\lambda_{\\text{max}}$), and shortest wavelength ($\\lambda_{\\text{min}}$, series limit).
-[/STATEMENT]
+    blockType: 'concept',
+    blockLabel: 'QUALITATIVE ANALYSIS',
+    title: '12.5 The Line Spectra of the Hydrogen Atom (Qualitative)',
+    sourceBadge: 'NCERT §12.5 (Qualitative)',
+    pyqTag: 'Rationalized CBSE (042) • Eq. (12.13) • Fig. 12.5',
+    content: `<div id="ch12-line-spectra" class="scroll-mt-32 c11-notes-lines">
+<p>Per the rationalized CBSE (042) syllabus, hydrogen's spectral series are treated <strong>qualitatively</strong> using Bohr's third postulate—explaining discrete emission and absorption lines without empirical Rydberg derivations.</p>
 
-[DERIVATION]
-**1. Derivation of the Rydberg Formula & Rydberg Constant ($R$):**
-Suppose an electron in a hydrogen-like atom makes a downward radiative transition from a higher initial energy state $n_i$ to a lower final energy state $n_f$ ($n_i > n_f$). By Bohr's frequency condition:
-$$h\\nu = \\frac{hc}{\\lambda} = E_{n_i} - E_{n_f}$$
-Substituting $E_n = -\\frac{m Z^2 e^4}{8\\varepsilon_0^2 n^2 h^2}$:
-$$\\frac{hc}{\\lambda} = -\\frac{m Z^2 e^4}{8\\varepsilon_0^2 n_i^2 h^2} - \\left(-\\frac{m Z^2 e^4}{8\\varepsilon_0^2 n_f^2 h^2}\\right) = \\frac{m Z^2 e^4}{8\\varepsilon_0^2 h^2}\\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right)$$
+<p><strong>Origin of Discrete Emission Lines:</strong> At room temperature, almost all hydrogen atoms occupy the ground state ($n = 1$). When excited by discharge or heat, electrons jump to higher levels ($n_i$) and emit discrete photons upon dropping to lower levels ($n_f$):</p>
+</div>
 
-Dividing both sides by $hc$ yields the **wave number** $\\bar{\\nu} = \\frac{1}{\\lambda}$ (number of waves per unit length):
-$$\\bar{\\nu} = \\frac{1}{\\lambda} = \\left(\\frac{m e^4}{8 \\varepsilon_0^2 c h^3}\\right) Z^2 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right) = R Z^2 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right) \\quad \\text{--- (Equation 1)}$$
-where $R$ is the theoretical **Rydberg constant**:
-$$R = \\frac{m e^4}{8 \\varepsilon_0^2 c h^3} = 1.097 \\times 10^7\\text{ m}^{-1} \\quad \\left(\\text{with } \\frac{1}{R} \\approx 91.16\\text{ nm} = 911.6\\text{ Å}\\right)$$
-*(This remarkable agreement between Bohr's theoretical value of $R$ from fundamental constants $m, e, \\varepsilon_0, c, h$ and Balmer's empirical spectroscopic value was the crowning triumph of Bohr's model).*
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\Delta E = E_{n_i} - E_{n_f} = h\\nu = \\frac{hc}{\\lambda}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.13)">(12.13)</span>
+</div>
+<div class="flux-key-eq-meta">Transition Photon Energy &amp; Wavelength &middot; SI Unit of $\\Delta E$: J (or eV) &middot; $\\lambda$: m</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$\\Delta E$</dt><dd class="flux-where-desc">Energy gap between upper state $n_i$ and lower state $n_f$ <span class="flux-where-unit">(J or eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\lambda$</dt><dd class="flux-where-desc">Emitted or absorbed spectral line wavelength <span class="flux-where-unit">(m or nm)</span></dd></div>
+</dl>
+</div>
+</div>
 
----
+<div class="c11-notes-lines">
+<p><strong>Origin of Absorption Lines:</strong> When white light passes through cool hydrogen gas, atoms absorb <em>only</em> those exact photon energies ($h\\nu = E_{n_i} - E_1$) matching upward jumps—leaving dark lines at the exact emission wavelengths.</p>
+<h3>Qualitative Overview of Hydrogen Spectral Series</h3>
+</div>
 
-**2. The Five Spectral Series of Hydrogen ($Z = 1$):**
-Each spectral series corresponds to transitions from higher states $n_i = n_f + 1, n_f + 2, \\dots, \\infty$ terminating on a specific lower state $n_f$:
-- **Longest Wavelength ($\\lambda_{\\text{max}}$, First Line / $\\alpha$-line):** Minimum energy jump, which occurs from the immediately adjacent level **$n_i = n_f + 1 \\to n_f$**.
-- **Shortest Wavelength ($\\lambda_{\\text{min}}$, Series Limit):** Maximum energy jump, which occurs from **$n_i = \\infty \\to n_f$**, giving $\\lambda_{\\text{min}} = \\frac{n_f^2}{R}$.
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Series</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Lower Level ($n_f$)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Upper Levels ($n_i$)</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">EM Region</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-semibold">Lyman</td><td class="px-3 py-2 font-mono">$n_f = 1$</td><td class="px-3 py-2 font-mono">$2, 3, 4, \\dots$</td><td class="px-3 py-2"><strong>Ultraviolet (UV)</strong> — largest energy gaps</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Balmer</td><td class="px-3 py-2 font-mono">$n_f = 2$</td><td class="px-3 py-2 font-mono">$3, 4, 5, \\dots$</td><td class="px-3 py-2"><strong>Visible</strong> ($H_\\alpha$ red $3 \\to 2$, $H_\\beta$ cyan $4 \\to 2$, $H_\\gamma$ blue $5 \\to 2$, $H_\\delta$ violet $6 \\to 2$)</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Paschen</td><td class="px-3 py-2 font-mono">$n_f = 3$</td><td class="px-3 py-2 font-mono">$4, 5, 6, \\dots$</td><td class="px-3 py-2"><strong>Infrared (IR)</strong></td></tr>
+<tr><td class="px-3 py-2 font-semibold">Brackett</td><td class="px-3 py-2 font-mono">$n_f = 4$</td><td class="px-3 py-2 font-mono">$5, 6, 7, \\dots$</td><td class="px-3 py-2"><strong>Infrared (IR)</strong></td></tr>
+<tr><td class="px-3 py-2 font-semibold">Pfund</td><td class="px-3 py-2 font-mono">$n_f = 5$</td><td class="px-3 py-2 font-mono">$6, 7, 8, \\dots$</td><td class="px-3 py-2"><strong>Far-Infrared (IR)</strong></td></tr>
+</tbody>
+</table>
+</div>
 
-| Spectral Series | Final State ($n_f$) | Initial States ($n_i$) | EM Spectrum Region | First Line ($\\lambda_{\\text{max}}, n_i = n_f+1$) | Series Limit ($\\lambda_{\\text{min}}, n_i = \\infty$) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Lyman Series** | $n_f = 1$ | $2, 3, 4, \\dots$ | **Ultraviolet (UV)** | $\\frac{4}{3R} = 121.5\\text{ nm}$ | $\\frac{1}{R} = 91.2\\text{ nm}$ |
-| **2. Balmer Series** | $n_f = 2$ | $3, 4, 5, \\dots$ | **Visible ( & near UV)** | $\\frac{36}{5R} = 656.3\\text{ nm}$ ($H_\\alpha$) | $\\frac{4}{R} = 364.6\\text{ nm}$ |
-| **3. Paschen Series** | $n_f = 3$ | $4, 5, 6, \\dots$ | **Near Infrared (IR)** | $\\frac{144}{7R} = 1875\\text{ nm}$ | $\\frac{9}{R} = 820.4\\text{ nm}$ |
-| **4. Brackett Series** | $n_f = 4$ | $5, 6, 7, \\dots$ | **Middle Infrared (IR)** | $\\frac{400}{9R} = 4051\\text{ nm}$ | $\\frac{16}{R} = 1458\\text{ nm}$ |
-| **5. Pfund Series** | $n_f = 5$ | $6, 7, 8, \\dots$ | **Far Infrared (IR)** | $\\frac{900}{11R} = 7458\\text{ nm}$ | $\\frac{25}{R} = 2279\\text{ nm}$ |
-[/DERIVATION]
+<div class="c11-notes-lines">
+<p><strong>Maximum Possible Emission Lines:</strong> If a large sample of hydrogen atoms is excited to level $n$, de-excitation back to $n = 1$ can emit up to <strong>$n(n - 1)/2$</strong> distinct spectral lines.</p>
+</div>
 
-[RESULT]
-$$\\frac{1}{\\lambda} = R Z^2 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right), \\qquad R = \\frac{m e^4}{8\\varepsilon_0^2 c h^3} = 1.097 \\times 10^7\\text{ m}^{-1}$$
-$$\\text{Total Emission Lines from State } n: \\quad N_{\\text{lines}} = \\frac{n(n - 1)}{2}$$
-[/RESULT]
-
-[TIP]
-**Absorption Spectrum vs. Emission Spectrum at Room Temperature:**
-At room temperature ($T \\approx 300\\text{ K}$, thermal energy $k_B T \\approx 0.026\\text{ eV} \\ll 10.2\\text{ eV}$), virtually all hydrogen atoms reside in the **ground state ($n = 1$)**. Therefore, while an *emission* spectrum shows all five series ($n_i \\to n_f$), the **absorption spectrum of hydrogen gas at room temperature contains ONLY the Lyman series** ($n = 1 \\to n_i$)!
-[/TIP]`,
+${renderCh12DiagramHtml('fig_12_5_hydrogen_energy_levels')}`,
   },
 
   {
@@ -648,50 +796,53 @@ At room temperature ($T \\approx 300\\text{ K}$, thermal energy $k_B T \\approx 
     classLevel: 'XII',
     chapterNum: 12,
     category: 'derivations',
-    title: "12.6 de Broglie's Explanation of Bohr's Second Postulate (Phase 2)",
-    sourceBadge: 'NCERT §12.6 (Phase 2)',
-    content: `[STATEMENT]
-Explain how **Louis de Broglie's hypothesis of matter waves** (1924) provides a natural physical justification for **Bohr's second postulate** of angular momentum quantisation ($L = m v_n r_n = \\frac{n h}{2\\pi}$). Also summarize the key limitations of Bohr's model.
-[/STATEMENT]
+    blockType: 'derivation',
+    blockLabel: 'WAVE MECHANICS & LIMITATIONS',
+    title: "12.6 de Broglie's Explanation of Bohr's Second Postulate",
+    sourceBadge: 'NCERT §12.6',
+    pyqTag: 'CBSE 3M • Eq. (12.14) • Fig. 12.6',
+    content: `<div id="ch12-de-broglie" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Physical Mystery Solved (1924):</strong> Bohr had simply <em>postulated</em> $L = nh/(2\\pi)$ without explaining why only discrete orbits exist. Louis de Broglie showed an orbiting electron acts as a <strong>circular matter wave</strong> of wavelength $\\lambda = h/(mv_n)$.</p>
+</div>
 
-[DERIVATION]
-**1. Why Did Bohr's Second Postulate Need Explanation?**
-When Niels Bohr proposed in 1913 that the angular momentum of an orbiting electron can take only discrete integral multiples of $\\frac{h}{2\\pi}$ ($L = m v_n r_n = \\frac{nh}{2\\pi}$), the rule appeared completely arbitrary without an underlying physical cause.
+<section class="flux-flowing-deriv mt-3" id="deriv-ch12-de-broglie">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Standing-Wave Resonance Condition</span>
+</div>
+<p>Like standing waves on a plucked string, an electron wave on a circular orbit of radius $r_n$ survives without destructive self-interference only when its circumference holds an <strong>exact integer</strong> number of wavelengths:</p>
 
----
+$$\\begin{aligned}
+2\\pi r_n &= n\\lambda \\qquad (n = 1, 2, 3, \\dots) \\\\[6pt]
+\\text{Substituting } \\lambda &= \\frac{h}{m v_n}: \\\\[6pt]
+2\\pi r_n &= \\frac{n h}{m v_n} \\\\[6pt]
+m v_n r_n &= \\frac{n h}{2\\pi} \\implies L = \\frac{n h}{2\\pi}
+\\end{aligned}$$
+</section>
 
-**2. de Broglie's Standing Matter-Wave Condition (1924):**
-In 1924, Louis de Broglie proposed that a revolving electron in a circular orbit of radius $r_n$ must be viewed not merely as a point particle, but as a **standing (stationary) matter wave** wrapped around the circular circumference of the orbit, analogous to standing waves on a plucked circular string:
-- For a stationary wave to persist around a closed circular path of radius $r_n$ without cancelling itself out by destructive interference on successive turns, the **total circumference $2\\pi r_n$ of the allowed orbit must contain an integral number ($n$) of de Broglie wavelengths ($\\lambda$)**:
-  $$2\\pi r_n = n \\lambda \\qquad (n = 1, 2, 3, \\dots) \\quad \\text{--- (Equation 1)}$$
-  *(If $2\\pi r \\neq n\\lambda$, the wave interferes destructively with itself after multiple revolutions and its amplitude rapidly dies out to zero).*
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$2\\pi r_n = n\\lambda \\iff L = m v_n r_n = \\frac{n h}{2\\pi}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.14)">(12.14)</span>
+</div>
+<div class="flux-key-eq-meta">de Broglie Quantisation Condition &middot; Connects Matter Waves to Bohr Orbits</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$2\\pi r_n$</dt><dd class="flux-where-desc">Circumference of the $n$-th stationary orbit <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$n$</dt><dd class="flux-where-desc">Exact integer count of de Broglie wavelengths on the orbit <span class="flux-where-unit">(1, 2, 3, …)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\lambda = h/(m v_n)$</dt><dd class="flux-where-desc">Electron de Broglie wavelength <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
+</div>
 
----
+${renderCh12DiagramHtml('fig_12_6_de_broglie_standing_waves')}
 
-**3. Recovery of Bohr's Quantisation Law:**
-According to de Broglie's formula, the wavelength $\\lambda$ of an electron of mass $m$ moving with orbital speed $v_n$ is:
-$$\\lambda = \\frac{h}{p_n} = \\frac{h}{m v_n} \\quad \\text{--- (Equation 2)}$$
-Substituting Equation (2) into the standing-wave condition (Equation 1):
-$$2\\pi r_n = n \\left(\\frac{h}{m v_n}\\right)$$
-Rearranging the terms gives:
-$$L = m v_n r_n = \\frac{n h}{2\\pi} \\qquad (n = 1, 2, 3, \\dots) \\quad \\text{--- (Equation 3)}$$
-which is **precisely Bohr's second postulate of quantisation of angular momentum**! Thus, discrete electron orbits and quantised energy states are direct consequences of the **wave nature of the electron**.
-
----
-
-**4. Limitations of Bohr's Model of the Atom:**
-1. **Applicable Only to One-Electron Systems:** Bohr's model works only for hydrogenic (single-electron) atoms/ions ($\\text{H}, \\text{He}^+, \\text{Li}^{2+}$). It fails for neutral helium ($Z = 2$) or any multi-electron atom because it neglects **electron–electron Coulomb repulsion**.
-2. **Unable to Explain Relative Intensities of Spectral Lines:** While Bohr's formula predicts the frequencies of spectral lines, it cannot predict why certain transitions are bright (high probability) and others are faint or forbidden.
-3. **Unable to Explain Fine Structure & Zeeman/Stark Splitting:** High-resolution spectroscopy reveals that individual Balmer lines are actually closely spaced doublets (**fine structure**), and split further in magnetic fields (**Zeeman effect**) or electric fields (**Stark effect**), which requires full quantum mechanics (Schrödinger equation + electron spin).
-[/DERIVATION]
-
-[RESULT]
-$$2\\pi r_n = n \\lambda \\quad \\text{and} \\quad \\lambda = \\frac{h}{m v_n} \\implies L = m v_n r_n = \\frac{n h}{2\\pi}$$
-[/RESULT]
-
-[TIP]
-**Number of Nodal Points in a Standing Bohr Orbit:** A standing wave of quantum number $n$ ($2\\pi r_n = n\\lambda$) has **$n$ full wavelengths** (and therefore $2n$ nodes and $2n$ antinodes) around the circumference of the $n^{\\text{th}}$ Bohr orbit.
-[/TIP]`,
+<div class="c11-notes-lines">
+<h3>Limitations of Bohr's Model</h3>
+<p><strong>Only Hydrogenic (Single-Electron) Atoms:</strong> Works strictly for $\\text{H}, \\text{He}^+, \\text{Li}^{2+}$; fails for helium and multi-electron atoms because it neglects electron–electron electrostatic repulsion.</p>
+<p><strong>Relative Line Intensities Unexplained:</strong> Predicts spectral line frequencies accurately, but cannot explain why certain transitions shine far brighter than others.</p>
+<p><strong>Fine Structure &amp; Field Splitting:</strong> Cannot explain closely spaced doublet fine structure or splitting of lines in magnetic (<strong>Zeeman effect</strong>) and electric (<strong>Stark effect</strong>) fields.</p>
+</div>`,
   },
 
   {
@@ -700,38 +851,70 @@ $$2\\pi r_n = n \\lambda \\quad \\text{and} \\quad \\lambda = \\frac{h}{m v_n} \
     chapterNum: 12,
     category: 'derivations',
     blockType: 'formula',
-    blockLabel: 'FORMULA SHEET',
+    blockLabel: 'MASTER FORMULA SHEET',
     title: 'Formula Sheet: Complete Ch 12 Symbols, Formulas & Constants',
-    sourceBadge: 'Master Sheet (Phase 1)',
-    pyqTag: 'Equations (12.1)–(12.6) • Final Expanded in Phase 2',
+    sourceBadge: 'Master Sheet (Final)',
+    pyqTag: 'All Equations (12.1)–(12.14) • Strictly Last',
     content: `<div id="ch12-formula-sheet" class="scroll-mt-32 c11-notes-lines">
-<p>Quick revision sheet for Class XII Chapter 12 (<em>Atoms</em>) covering all <strong>Phase 1 equations (12.1)–(12.6)</strong> and fundamental constants. Bohr orbit &amp; de Broglie equations will join in Phase 2.</p>
+<p>Complete exam-ready formula and constants sheet for <strong>Class XII Chapter 12 (Atoms)</strong> aligned strictly with the rationalized NCERT (2026–27) / CBSE (042) syllabus.</p>
+<h3>1. Master Chapter 12 Formula Table (§12.2 → §12.6)</h3>
 </div>
 
 <div class="overflow-x-auto my-3">
 <table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
 <thead>
 <tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Eq.</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Quantity / Law</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Concept (Eq.)</th>
 <th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Formula</th>
-<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit / Note</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit &amp; Key Value</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-<tr><td class="px-3 py-2 font-mono">(12.1)</td><td class="px-3 py-2 font-semibold">Rutherford Scattering</td><td class="px-3 py-2">$N(\\theta) \\propto 1/\\sin^4(\\theta/2)$</td><td class="px-3 py-2">Count at angle $\\theta$</td></tr>
-<tr><td class="px-3 py-2 font-mono">(12.2)</td><td class="px-3 py-2 font-semibold">Impact Parameter</td><td class="px-3 py-2">$b = Ze^2 \\cot(\\theta/2)/(4\\pi\\varepsilon_0 E_k)$</td><td class="px-3 py-2">m ($b = 0 \\Rightarrow \\theta = 180^\\circ$)</td></tr>
-<tr><td class="px-3 py-2 font-mono">(12.3)</td><td class="px-3 py-2 font-semibold">Closest Approach</td><td class="px-3 py-2">$r_0 = 2Ze^2/(4\\pi\\varepsilon_0 E_k)$</td><td class="px-3 py-2">m ($R_{\\text{nuc}} &lt; r_0$)</td></tr>
-<tr><td class="px-3 py-2 font-mono">(12.4)</td><td class="px-3 py-2 font-semibold">Classical Orbit Radius</td><td class="px-3 py-2">$r = e^2/(4\\pi\\varepsilon_0 m v^2)$</td><td class="px-3 py-2">m (hydrogen, $Z = 1$)</td></tr>
-<tr><td class="px-3 py-2 font-mono">(12.5)</td><td class="px-3 py-2 font-semibold">Total Orbital Energy</td><td class="px-3 py-2">$E = -e^2/(8\\pi\\varepsilon_0 r)$</td><td class="px-3 py-2">J or eV (bound)</td></tr>
-<tr><td class="px-3 py-2 font-mono">(12.6)</td><td class="px-3 py-2 font-semibold">Virial Relations</td><td class="px-3 py-2">$K = -E,\\ U = 2E = -2K$</td><td class="px-3 py-2">Inverse-square orbit</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Rutherford Scattering (12.1)</td><td class="px-3 py-2">$F = 2Ze^2/(4\\pi\\varepsilon_0 r^2),\\ N(\\theta) \\propto 1/\\sin^4(\\theta/2)$</td><td class="px-3 py-2">N; count at angle $\\theta$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Impact Parameter (12.2)</td><td class="px-3 py-2">$b = Ze^2\\cot(\\theta/2)/(4\\pi\\varepsilon_0 E_k)$</td><td class="px-3 py-2">m ($b = 0 \\Rightarrow \\theta = 180^\\circ$)</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Closest Approach (12.3)</td><td class="px-3 py-2">$r_0 = 2Ze^2/(4\\pi\\varepsilon_0 E_k)$</td><td class="px-3 py-2">m ($R_{\\text{nuc}} &lt; r_0$)</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Classical Orbit Radius (12.4)</td><td class="px-3 py-2">$r = e^2/(4\\pi\\varepsilon_0 m v^2)$</td><td class="px-3 py-2">m (hydrogen, $Z = 1$)</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Classical Bound Energy (12.5)</td><td class="px-3 py-2">$E = -e^2/(8\\pi\\varepsilon_0 r)$</td><td class="px-3 py-2">J or eV (bound state)</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Bound Energy Ratios (12.6)</td><td class="px-3 py-2">$K = -E,\\ U = 2E = -2K$</td><td class="px-3 py-2">Inverse-square orbit</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Bohr Angular Momentum (12.7)</td><td class="px-3 py-2">$L = m v_n r_n = nh/(2\\pi)$</td><td class="px-3 py-2">J s; $[M L^2 T^{-1}]$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Bohr Frequency Condition (12.8)</td><td class="px-3 py-2">$h\\nu = E_i - E_f$</td><td class="px-3 py-2">J or eV; $\\nu$ in Hz</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Quantised Orbit Radius (12.9)</td><td class="px-3 py-2">$r_n = \\varepsilon_0 h^2 n^2 / (\\pi m e^2) = n^2 a_0$</td><td class="px-3 py-2">$a_0 = 0.529\\text{ Å} = 5.29 \\times 10^{-11}\\text{ m}$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Quantised Orbital Speed (12.10)</td><td class="px-3 py-2">$v_n = e^2 / (2\\varepsilon_0 h n) \\approx c/(137n)$</td><td class="px-3 py-2">$v_1 = 2.19 \\times 10^6\\text{ m s}^{-1}$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Total State Energy (12.11)</td><td class="px-3 py-2">$E_n = -me^4/(8\\varepsilon_0^2 h^2 n^2) = -13.6/n^2\\text{ eV}$</td><td class="px-3 py-2">eV ($E_1 = -13.6\\text{ eV}$)</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Scaling &amp; H-like Ions (12.12)</td><td class="px-3 py-2">$r_n \\propto n^2/Z,\\ v_n \\propto Z/n,\\ E_n \\propto Z^2/n^2$</td><td class="px-3 py-2">$K_n = -E_n,\\ U_n = 2E_n$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Transition Photon (12.13)</td><td class="px-3 py-2">$\\Delta E = E_{n_i} - E_{n_f} = h\\nu = hc/\\lambda$</td><td class="px-3 py-2">Lines from $n$: $n(n-1)/2$</td></tr>
+<tr><td class="px-3 py-2 font-semibold">de Broglie Quantisation (12.14)</td><td class="px-3 py-2">$2\\pi r_n = n\\lambda \\iff m v_n r_n = nh/(2\\pi)$</td><td class="px-3 py-2">$\\lambda = h/(mv_n)$ (m)</td></tr>
 </tbody>
 </table>
 </div>
 
-<div class="c11-law-box">
-<div class="c11-callout-kicker">Key Constants for Chapter 12 Numericals</div>
-<p>$1/(4\\pi\\varepsilon_0) = 8.99 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$ &nbsp;&bull;&nbsp; $e = 1.602 \\times 10^{-19}\\text{ C}$ &nbsp;&bull;&nbsp; $m_e = 9.11 \\times 10^{-31}\\text{ kg}$ &nbsp;&bull;&nbsp; $1\\text{ MeV} = 1.602 \\times 10^{-13}\\text{ J}$ &nbsp;&bull;&nbsp; $Z_{\\text{Au}} = 79$.</p>
+<div class="c11-notes-lines">
+<h3>2. Essential Atomic Constants &amp; Symbols Glossary</h3>
+</div>
+
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Symbol / Constant</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Meaning &amp; Value</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-mono">$a_0$</td><td class="px-3 py-2">Bohr radius ($5.29 \\times 10^{-11}\\text{ m} = 0.529\\text{ Å}$)</td><td class="px-3 py-2">m</td></tr>
+<tr><td class="px-3 py-2 font-mono">$v_1$</td><td class="px-3 py-2">Ground-state H speed ($2.19 \\times 10^6\\text{ m s}^{-1} \\approx c/137$)</td><td class="px-3 py-2">m s⁻¹</td></tr>
+<tr><td class="px-3 py-2 font-mono">$E_1, E_2, E_3, E_4$</td><td class="px-3 py-2">H levels: $-13.6,\\ -3.40,\\ -1.51,\\ -0.85$</td><td class="px-3 py-2">eV</td></tr>
+<tr><td class="px-3 py-2 font-mono">$1/(4\\pi\\varepsilon_0)$</td><td class="px-3 py-2">Coulomb constant ($9.0 \\times 10^9$)</td><td class="px-3 py-2">N m² C⁻²</td></tr>
+<tr><td class="px-3 py-2 font-mono">$h$</td><td class="px-3 py-2">Planck's constant ($6.626 \\times 10^{-34}$)</td><td class="px-3 py-2">J s</td></tr>
+<tr><td class="px-3 py-2 font-mono">$hc$</td><td class="px-3 py-2">Photon energy-wavelength product ($\\approx 1240\\text{ eV nm}$)</td><td class="px-3 py-2">eV nm</td></tr>
+<tr><td class="px-3 py-2 font-mono">$e$</td><td class="px-3 py-2">Elementary charge ($1.602 \\times 10^{-19}$)</td><td class="px-3 py-2">C</td></tr>
+<tr><td class="px-3 py-2 font-mono">$m_e$</td><td class="px-3 py-2">Electron rest mass ($9.11 \\times 10^{-31}$)</td><td class="px-3 py-2">kg</td></tr>
+<tr><td class="px-3 py-2 font-mono">$b,\\ r_0$</td><td class="px-3 py-2">Impact parameter &amp; distance of closest approach</td><td class="px-3 py-2">m</td></tr>
+<tr><td class="px-3 py-2 font-mono">$Z,\\ n$</td><td class="px-3 py-2">Atomic number &amp; principal quantum number ($1, 2, 3, \\dots$)</td><td class="px-3 py-2">dimensionless</td></tr>
+<tr><td class="px-3 py-2 font-mono">$L,\\ r_n,\\ v_n,\\ E_n$</td><td class="px-3 py-2">Angular momentum, orbit radius, speed &amp; total energy of state $n$</td><td class="px-3 py-2">J s, m, m s⁻¹, eV</td></tr>
+</tbody>
+</table>
 </div>`,
   },
 
