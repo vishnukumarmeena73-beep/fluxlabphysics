@@ -1,4 +1,5 @@
 import { PhysicsEntry, PrebuiltDiagram } from './types';
+import { renderCh12DiagramHtml } from '../components/Ch12AtomsDiagrams';
 import {
   SCI_FONT_SANS,
   SCI_FONT_SERIF,
@@ -264,124 +265,264 @@ export const CLASS12_CH12_DIAGRAMS: Record<string, PrebuiltDiagram> = {
 };
 
 /* ==========================================================================
-   CHAPTER 12 ENTRIES (6 DERIVATIONS, 4 EXAMPLES, 4 EXERCISES, 2 COMPETITIVE)
+   CHAPTER 12 ENTRIES (Phase 1/4: Exact Rationalized NCERT 2026–27 Outline)
+   Outline: 12.1 → 12.2 → 12.3 → 12.4 → 12.5 → 12.6 → Formula Sheet (LAST)
    ========================================================================== */
 export const CLASS12_CH12_ENTRIES: PhysicsEntry[] = [
   /* ========================================================================
-     1. CORE DERIVATIONS (6 RATIONALIZED NCERT SYLLABUS DERIVATIONS)
+     1. CHAPTER NOTES (7 ENTRIES — Phase 1 rebuilds 12.1–12.3 + Formula Sheet)
      ======================================================================== */
+  {
+    id: 'xii-12-not-1',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'derivations',
+    blockType: 'concept',
+    blockLabel: 'CONCEPT OVERVIEW',
+    title: "12.1 Introduction (Thomson's Model & Atomic Neutrality)",
+    sourceBadge: 'NCERT §12.1',
+    pyqTag: 'Role-Model Edition • Phase 1 of 4',
+    content: `<div id="ch12-intro" class="scroll-mt-32 c11-notes-lines">
+<p>Atoms are electrically <strong>neutral</strong>, and the discovery of the negatively charged electron proved they must also contain an equal amount of positive charge.</p>
+
+<h3>J. J. Thomson's Plum-Pudding Model (1898)</h3>
+<p><strong>Uniform Positive Sphere:</strong> Thomson pictured the atom as a diffuse sphere of positive charge (radius $\\sim 10^{-10}\\text{ m}$) holding electrons embedded uniformly like seeds in a watermelon.</p>
+<p><strong>Stability Picture:</strong> Neutrality was balanced automatically, and vibrating electrons were expected to emit electromagnetic radiation at natural frequencies.</p>
+
+<h3>Why Thomson's Model Failed</h3>
+<p><strong>No Large-Angle Scattering:</strong> A spread-out positive charge creates only weak electric fields, so fast $\\alpha$-particles could suffer only tiny deflections—never backward rebounds near $180^\\circ$.</p>
+<p><strong>No Discrete Line Spectra:</strong> Continuous electron oscillations could not explain the sharp, characteristic line spectra observed from glowing atomic gases.</p>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Chapter Roadmap &bull; Latest Rationalized NCERT (2026–27)</div>
+<p><strong>§12.1–12.3 (Rebuilt):</strong> Thomson's model, Geiger–Marsden $\\alpha$-scattering &amp; Rutherford's nuclear model, and emission/absorption line spectra (deleted §12.3.1 empirical series formulas excluded). &nbsp;&bull;&nbsp; <strong>§12.4–12.6:</strong> Bohr model, qualitative H-line spectra &amp; de Broglie's explanation.</p>
+</div>`,
+  },
+
   {
     id: 'xii-12-der-1',
     classLevel: 'XII',
     chapterNum: 12,
     category: 'derivations',
-    title: '12.1 Alpha-Particle Scattering Experiment (Geiger–Marsden Setup), Impact Parameter ($b$) & Distance of Closest Approach ($r_0$)',
-    sourceBadge: 'CBSE Board / NCERT Core §12.2',
-    content: `[STATEMENT]
-Describe the **Geiger–Marsden alpha-particle scattering experiment** and its key observations and conclusions. Define **impact parameter ($b$)** and state its relation with the scattering angle $\\theta$. Using the law of conservation of mechanical energy for a head-on collision ($b = 0, \\theta = 180^\\circ$), derive the expression for the **distance of closest approach ($r_0$)**:
-$$r_0 = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2 Z e^2}{K} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{4 Z e^2}{m v^2}$$
-and explain how it provides an upper bound on the size of the atomic nucleus.
-[/STATEMENT]
+    blockType: 'derivation',
+    blockLabel: 'EXPERIMENT & DERIVATIONS',
+    title: "12.2 Alpha-Particle Scattering & Rutherford's Nuclear Model",
+    sourceBadge: 'NCERT §12.2',
+    pyqTag: 'CBSE 5M • Eq. (12.1)–(12.6) • Figs. 12.1–12.2',
+    content: `<div id="ch12-rutherford" class="scroll-mt-32 c11-notes-lines">
+<h3>12.2.1 Geiger–Marsden Experiment (1911)</h3>
+<p>On Ernest Rutherford's suggestion, H. Geiger and E. Marsden fired a collimated beam of $5.5\\text{ MeV}$ $\\alpha$-particles ($^{4}_{2}\\text{He}^{2+}$ from $^{214}_{83}\\text{Bi}$) at an ultra-thin <strong>gold foil</strong> ($2.1 \\times 10^{-7}\\text{ m}$ thick).</p>
+<p>Scattered particles produced flashes (scintillations) on a rotatable <strong>zinc sulphide (ZnS)</strong> screen, counted through a microscope as a function of scattering angle $\\theta$.</p>
+</div>
 
-[DIAGRAM:RUTHERFORD_SCATTERING_TRAJECTORY]
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Observation</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Fraction of $\\alpha$-Particles</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Rutherford's Inference</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-semibold">Pass straight ($\\theta &lt; 1^\\circ$)</td><td class="px-3 py-2 font-mono">$&gt; 99.86\\%$</td><td class="px-3 py-2">Most of the interior of an atom is <strong>empty space</strong>.</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Deflected ($\\theta &gt; 1^\\circ$)</td><td class="px-3 py-2 font-mono">$\\sim 0.14\\%$ ($1$ in $8000$ at $&gt; 90^\\circ$)</td><td class="px-3 py-2">Concentrated positive charge $+Ze$ exerts intense Coulomb repulsion.</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Rebound ($\\theta \\approx 180^\\circ$)</td><td class="px-3 py-2 font-mono">Very rare</td><td class="px-3 py-2">Nearly all mass lies in a tiny central <strong>nucleus</strong> ($R \\sim 10^{-15}\\text{ m}$).</td></tr>
+</tbody>
+</table>
+</div>
 
-[DERIVATION]
-**1. Geiger–Marsden Experimental Arrangement (1911):**
-At Ernest Rutherford's suggestion, H. Geiger and E. Marsden directed a collimated beam of high-energy $\\alpha$-particles ($5.5\\text{ MeV}$ $^{4}_{2}\\text{He}^{2+}$ nuclei emitted from $^{214}_{83}\\text{Bi}$) through lead bricks onto an extremely thin **gold foil** (thickness $\\sim 2.1 \\times 10^{-7}\\text{ m}$). The scattered $\\alpha$-particles were detected at various scattering angles $\\theta$ using a rotatable **zinc sulphide ($\\text{ZnS}$) screen** and microscope.
+<div class="c11-notes-lines">
+<p><strong>Why Electrons Do Not Deflect $\\alpha$-Particles:</strong> An $\\alpha$-particle is about $7300$ times heavier than an electron, so collisions with atomic electrons cause negligible deflection.</p>
+<p><strong>Why Gold Foil Was Chosen:</strong> Gold is highly malleable (thin foil ensures single scattering) and heavy ($Z = 79$, $A = 197$), so the nucleus stays practically stationary.</p>
+</div>
 
-**Key Observations & Conclusions:**
-1. **Most $\\alpha$-particles ($> 99.86\\%$) pass straight through** the gold foil undeviated ($\\theta \\approx 0^\\circ$) $\\implies$ **Most of the space inside an atom is empty.**
-2. **About $0.14\\%$ of $\\alpha$-particles scatter by more than $1^\\circ$**, and **about $1$ in $8000$ deflects by $\\theta > 90^\\circ$** (with a few rebounding directly backward at $\\theta \\approx 180^\\circ$).
-3. **Rutherford's Conclusion:** Such an enormous repulsive Coulomb force can arise only if all the positive charge $+Ze$ and almost the entire mass of the atom are concentrated in a tiny central core called the **nucleus** of radius $\\sim 10^{-15}\\text{ m}$ ($10^{-5}$ times the atomic radius $\\sim 10^{-10}\\text{ m}$). The number of particles scattered at angle $\\theta$ obeys:
-   $$N(\\theta) \\propto \\frac{1}{\\sin^4(\\theta / 2)}$$
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{(2e)(Ze)}{r^2}, \\qquad N(\\theta) \\propto \\frac{1}{\\sin^4(\\theta/2)}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.1)">(12.1)</span>
+</div>
+<div class="flux-key-eq-meta">Coulomb Repulsion &amp; Rutherford Scattering Law &middot; SI Unit of $F$: N &middot; Dimensions: $[M L T^{-2}]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$2e,\\ Ze$</dt><dd class="flux-where-desc">Charges on the $\\alpha$-particle and target nucleus <span class="flux-where-unit">(C)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$r$</dt><dd class="flux-where-desc">Centre-to-centre separation <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$N(\\theta)$</dt><dd class="flux-where-desc">Number of $\\alpha$-particles scattered at angle $\\theta$ <span class="flux-where-unit">(count)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\varepsilon_0$</dt><dd class="flux-where-desc">Permittivity of free space, $8.854 \\times 10^{-12}$ <span class="flux-where-unit">(C² N⁻¹ m⁻²)</span></dd></div>
+</dl>
+</div>
+</div>
 
----
+${renderCh12DiagramHtml('fig_12_1_geiger_marsden_setup_curve')}
 
-**2. Impact Parameter ($b$) & Trajectory Dependence:**
-The **impact parameter ($b$)** is defined as the perpendicular distance of the initial velocity vector $\\vec{v}$ of the $\\alpha$-particle from the center of the target nucleus when it is far away. Rutherford derived from Coulomb mechanics:
-$$b = \\frac{1}{4\\pi\\varepsilon_0} \\frac{Z e^2 \\cot(\\theta / 2)}{K} = \\frac{Z e^2 \\cot(\\theta / 2)}{4\\pi\\varepsilon_0 \\left(\\frac{1}{2} m v^2\\right)} \\quad \\text{--- (Equation 1)}$$
-- **Large $b$:** $\\cot(\\theta/2)$ is large $\\implies \\theta \\approx 0^\\circ$ (the $\\alpha$-particle passes far from the nucleus and goes nearly undeviated).
-- **Zero Impact Parameter ($b = 0$, Head-On Collision):** $\\cot(\\theta/2) = 0 \\implies \\frac{\\theta}{2} = 90^\\circ \\implies \\theta = 180^\\circ$ (the $\\alpha$-particle rebounds back along its incident path).
+<div class="c11-notes-lines">
+<h3>12.2.2 Impact Parameter ($b$) &amp; Alpha-Particle Trajectory</h3>
+<p><strong>Impact Parameter ($b$):</strong> The perpendicular distance of the initial velocity vector of an $\\alpha$-particle from the nucleus centre when far away.</p>
+<p><strong>Large $b$:</strong> The particle passes far outside the nuclear field, $\\cot(\\theta/2)$ is large, and deflection is negligible ($\\theta \\approx 0^\\circ$).</p>
+<p><strong>Small $b$:</strong> Strong inverse-square repulsion bends the path into a steep hyperbola, producing a large scattering angle ($\\theta$).</p>
+<p><strong>Head-On Collision ($b = 0$):</strong> Here $\\cot(\\theta/2) = 0$, giving $\\theta = 180^\\circ$—the $\\alpha$-particle slows to zero speed and rebounds along its incoming line.</p>
+</div>
 
----
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$b = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Z e^2 \\cot(\\theta/2)}{E_k}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.2)">(12.2)</span>
+</div>
+<div class="flux-key-eq-meta">Impact Parameter &middot; SI Unit: m &middot; Dimensions: $[L]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$b$</dt><dd class="flux-where-desc">Impact parameter (perpendicular offset) <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$E_k$</dt><dd class="flux-where-desc">Initial kinetic energy of $\\alpha$-particle, $mv^2/2$ <span class="flux-where-unit">(J)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\theta$</dt><dd class="flux-where-desc">Scattering angle relative to incident beam <span class="flux-where-unit">(rad or deg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$Z$</dt><dd class="flux-where-desc">Atomic number of target nucleus ($Z = 79$ for Au) <span class="flux-where-unit">(dimensionless)</span></dd></div>
+</dl>
+</div>
+</div>
 
-**3. Derivation of Distance of Closest Approach ($r_0$):**
-Consider an $\\alpha$-particle of mass $m$, charge $q_1 = +2e$, and initial kinetic energy $K = \\frac{1}{2} m v^2$ (when far from the nucleus, where electrostatic potential energy $U_i = 0$) moving **head-on ($b = 0$)** towards a heavy stationary target nucleus of atomic number $Z$ and charge $q_2 = +Ze$.
-- As the $\\alpha$-particle approaches the nucleus, strong Coulomb repulsion slows it down, converting its kinetic energy into electrostatic potential energy.
-- At a minimum distance $r_0$, called the **distance of closest approach**, the $\\alpha$-particle comes momentarily to rest ($v_f = 0, K_f = 0$) before reversing its direction by $180^\\circ$.
-- At distance $r_0$, the electrostatic potential energy of the $(\\alpha,\\text{nucleus})$ system is:
-  $$U_f = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r_0} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{(2e)(Ze)}{r_0} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2 Z e^2}{r_0}$$
+${renderCh12DiagramHtml('fig_12_2_impact_parameter_hyperbolas')}
 
-By the **law of conservation of mechanical energy** ($K_i + U_i = K_f + U_f$):
-$$K + 0 = 0 + \\frac{1}{4\\pi\\varepsilon_0} \\frac{2 Z e^2}{r_0}$$
-Solving for $r_0$:
-$$r_0 = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2 Z e^2}{K} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{4 Z e^2}{m v^2} \\quad \\text{--- (Equation 2)}$$
-Because the $\\alpha$-particle turns back due to pure Coulomb repulsion without touching the nuclear surface, the actual nuclear radius $R_{\\text{nuc}}$ must be smaller than $r_0$ ($R_{\\text{nuc}} < r_0 \\sim 3 \\times 10^{-14}\\text{ m}$ for $5.5\\text{ MeV}$ $\\alpha$-particles on gold).
-[/DERIVATION]
+<div class="c11-notes-lines">
+<h3>12.2.3 Distance of Closest Approach ($r_0$)</h3>
+<p>In a head-on encounter ($b = 0$), the $\\alpha$-particle stops momentarily at minimum distance $r_0$ before turning back, setting an <strong>upper bound</strong> on the nuclear radius ($R &lt; r_0$).</p>
+</div>
 
-[RESULT]
-$$b = \\frac{Z e^2 \\cot(\\theta/2)}{4\\pi\\varepsilon_0 K}, \\qquad r_0 = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2 Z e^2}{K} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{4 Z e^2}{m v^2}$$
-[/RESULT]
+<section class="flux-flowing-deriv mt-3" id="deriv-ch12-closest-approach">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Distance of Closest Approach ($r_0$)</span>
+</div>
+<p>Far from the nucleus ($r \\to \\infty$), the $\\alpha$-particle has initial kinetic energy $E_k = mv^2/2$ and zero electrostatic potential energy ($U_i = 0$).</p>
+<p>At the turning point $r = r_0$, it comes momentarily to rest ($K_f = 0$) and all energy resides as electrostatic potential energy $U_f$. By conservation of mechanical energy:</p>
 
-[TIP]
-**Why Gold ($Z = 79$) Was Chosen for the Foil:**
-1. Gold is **highly malleable** and can be beaten into an ultra-thin foil ($\sim 10^{-7}\\text{ m}$, only a few hundred atoms thick) so that $\\alpha$-particles suffer only a **single scattering encounter**.
-2. Gold has a **high atomic number ($Z = 79$)** and large nuclear mass ($A = 197$), producing a strong Coulomb field while remaining practically stationary during the collision.
-[/TIP]`,
+$$\\begin{aligned}
+K_i + U_i &= K_f + U_f \\\\[6pt]
+E_k + 0 &= 0 + \\frac{1}{4\\pi\\varepsilon_0}\\frac{(2e)(Ze)}{r_0} \\\\[6pt]
+r_0 &= \\frac{1}{4\\pi\\varepsilon_0}\\frac{2 Z e^2}{E_k} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{4 Z e^2}{m v^2}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$r_0 = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2 Z e^2}{E_k}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.3)">(12.3)</span>
+</div>
+<div class="flux-key-eq-meta">Distance of Closest Approach &middot; SI Unit: m &middot; Dimensions: $[L]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$r_0$</dt><dd class="flux-where-desc">Minimum distance to nuclear centre ($R_{\\text{nuc}} &lt; r_0$) <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$E_k$</dt><dd class="flux-where-desc">Incident kinetic energy in joules ($1\\text{ MeV} = 1.602 \\times 10^{-13}\\text{ J}$) <span class="flux-where-unit">(J)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Quick Benchmark &bull; 5.5 MeV α-Particle on Gold ($Z = 79$)</div>
+<p>Substituting $E_k = 5.5\\text{ MeV}$ and $1/(4\\pi\\varepsilon_0) = 8.99 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$ gives $r_0 \\approx 4.13 \\times 10^{-14}\\text{ m}$ ($41.3\\text{ fm}$), proving the gold nucleus ($R \\approx 7\\text{ fm}$) lies safely inside $r_0$.</p>
+</div>
+
+<div class="c11-notes-lines">
+<h3>12.2.4 Electron Orbits in Rutherford's Model</h3>
+<p>In Rutherford's planetary hydrogen atom ($Z = 1$), the electrostatic attraction between nucleus ($+e$) and electron ($-e$) supplies the centripetal force $mv^2/r$ for a circular orbit of radius $r$.</p>
+</div>
+
+<section class="flux-flowing-deriv mt-3" id="deriv-ch12-rutherford-energy">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Orbital Radius, Kinetic, Potential &amp; Total Energy</span>
+</div>
+<p>Equating centripetal force to Coulomb attraction links orbital radius $r$ directly to speed $v$:</p>
+
+$$\\begin{aligned}
+\\frac{m v^2}{r} &= \\frac{1}{4\\pi\\varepsilon_0}\\frac{e^2}{r^2} \\\\[6pt]
+r &= \\frac{e^2}{4\\pi\\varepsilon_0 m v^2}
+\\end{aligned}$$
+
+<p>Halving $mv^2 = e^2/(4\\pi\\varepsilon_0 r)$ gives kinetic energy $K$, and adding electrostatic potential energy $U = -e^2/(4\\pi\\varepsilon_0 r)$ yields total energy $E$:</p>
+
+$$\\begin{aligned}
+K &= \\frac{1}{2}m v^2 = \\frac{e^2}{8\\pi\\varepsilon_0 r} \\\\[6pt]
+E &= K + U = \\frac{e^2}{8\\pi\\varepsilon_0 r} - \\frac{e^2}{4\\pi\\varepsilon_0 r} = -\\frac{e^2}{8\\pi\\varepsilon_0 r}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$r = \\frac{e^2}{4\\pi\\varepsilon_0 m v^2}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.4)">(12.4)</span>
+</div>
+<div class="flux-key-eq-meta">Classical Orbit Radius (Hydrogen, $Z = 1$) &middot; SI Unit: m &middot; Dimensions: $[L]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$m,\\ v$</dt><dd class="flux-where-desc">Electron mass and orbital speed <span class="flux-where-unit">(kg, m s⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$r$</dt><dd class="flux-where-desc">Radius of the circular electron orbit <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$E = -\\frac{e^2}{8\\pi\\varepsilon_0 r}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.5)">(12.5)</span>
+</div>
+<div class="flux-key-eq-meta">Total Mechanical Energy &middot; SI Unit: J (or eV) &middot; Dimensions: $[M L^2 T^{-2}]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$E$</dt><dd class="flux-where-desc">Total orbital energy; negative sign means <strong>bound</strong> state <span class="flux-where-unit">(J or eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$|E|$</dt><dd class="flux-where-desc">Minimum energy needed to free the electron from orbit <span class="flux-where-unit">(J or eV)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$K = -E, \\qquad U = 2E = -2K$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (12.6)">(12.6)</span>
+</div>
+<div class="flux-key-eq-meta">Inverse-Square Coulomb Virial Relations &middot; Valid for any bound circular orbit</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$K$</dt><dd class="flux-where-desc">Orbital kinetic energy ($K &gt; 0$) <span class="flux-where-unit">(J or eV)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$U$</dt><dd class="flux-where-desc">Electrostatic potential energy ($U &lt; 0$, zero at $\\infty$) <span class="flux-where-unit">(J or eV)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<h3>Two Classical Drawbacks of Rutherford's Model</h3>
+<p><strong>Atomic Instability:</strong> An orbiting electron undergoes centripetal acceleration ($v^2/r$), so Maxwell's theory predicts continuous radiation loss—making it spiral into the nucleus in $\\sim 10^{-8}\\text{ s}$.</p>
+<p><strong>Continuous Spectrum Contradiction:</strong> As $r$ shrinks continuously, orbital frequency changes smoothly, predicting a continuous rainbow—contradicting sharp, discrete atomic line spectra.</p>
+</div>`,
   },
 
   {
-    id: 'xii-12-der-2',
+    id: 'xii-12-not-3',
     classLevel: 'XII',
     chapterNum: 12,
     category: 'derivations',
-    title: "12.2 Rutherford's Nuclear Model of Atom — Electron Orbits, Total Energy & Classical Instability Drawbacks",
-    sourceBadge: 'CBSE Board / NCERT Core §12.2.2',
-    content: `[STATEMENT]
-Using Rutherford's planetary model of the hydrogen atom (an electron of charge $-e$ and mass $m$ revolving in a circular orbit of radius $r$ around a proton of charge $+e$), derive the expressions for:
-1. Orbital kinetic energy $K = \\frac{e^2}{8\\pi\\varepsilon_0 r}$.
-2. Electrostatic potential energy $U = -\\frac{e^2}{4\\pi\\varepsilon_0 r}$.
-3. Total mechanical energy $E = -\\frac{e^2}{8\\pi\\varepsilon_0 r}$, proving that $K = -E$ and $U = 2E$.
-Also explain the **two fundamental limitations** of Rutherford's model based on classical electromagnetic theory.
-[/STATEMENT]
+    blockType: 'concept',
+    blockLabel: 'CONCEPT & SPECTROSCOPY',
+    title: '12.3 Atomic Spectra (Emission & Absorption Lines)',
+    sourceBadge: 'NCERT §12.3',
+    pyqTag: 'Rationalized 2026–27 • Fig. 12.3 • No Deleted Formulas',
+    content: `<div id="ch12-spectra" class="scroll-mt-32 c11-notes-lines">
+<p>When a low-pressure gas is excited by an electric discharge, it emits light containing only specific discrete wavelengths rather than a smooth unbroken rainbow.</p>
 
-[DERIVATION]
-**1. Dynamical Equilibrium of Circular Electron Orbit:**
-In Rutherford's planetary model of the hydrogen atom ($Z = 1$), a negatively charged electron (mass $m$, charge $-e$) revolves with speed $v$ in a circular orbit of radius $r$ around a positively charged nucleus (charge $+e$).
-The necessary centripetal force $\\frac{mv^2}{r}$ is provided by the electrostatic Coulomb attraction $F_e$:
-$$\\frac{m v^2}{r} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{e^2}{r^2} \\implies m v^2 = \\frac{e^2}{4\\pi\\varepsilon_0 r} \\quad \\text{--- (Equation 1)}$$
-Hence, the orbital radius $r$ is related to the electron's velocity $v$ by:
-$$r = \\frac{e^2}{4\\pi\\varepsilon_0 m v^2}$$
+<p><strong>Continuous Spectrum:</strong> Produced by glowing solids, liquids, or dense gases (e.g., an incandescent bulb filament), displaying all wavelengths smoothly merged together.</p>
+<p><strong>Line Emission Spectrum:</strong> Produced by excited low-pressure atomic gases, appearing as sharp <strong>bright lines</strong> against a dark background—each element shows its own unique pattern.</p>
+<p><strong>Line Absorption Spectrum:</strong> Produced when white light passes through a cooler atomic gas, leaving sharp <strong>dark lines</strong> against a continuous rainbow at the exact wavelengths the gas emits.</p>
+</div>
 
----
+${renderCh12DiagramHtml('fig_12_3_hydrogen_emission_absorption')}
 
-**2. Kinetic, Potential, and Total Energy of the Revolving Electron:**
-1. **Kinetic Energy ($K$):** Multiplying Equation (1) by $\\frac{1}{2}$:
-   $$K = \\frac{1}{2} m v^2 = \\frac{e^2}{8\\pi\\varepsilon_0 r} \\quad \\text{--- (Equation 2)}$$
-2. **Electrostatic Potential Energy ($U$):** Taking zero potential at infinity ($r \\to \\infty$), the potential energy of charges $+e$ and $-e$ separated by distance $r$ is:
-   $$U = \\frac{1}{4\\pi\\varepsilon_0} \\frac{(+e)(-e)}{r} = -\\frac{e^2}{4\\pi\\varepsilon_0 r} \\quad \\text{--- (Equation 3)}$$
-3. **Total Mechanical Energy ($E$):** Adding Equations (2) and (3):
-   $$E = K + U = \\frac{e^2}{8\\pi\\varepsilon_0 r} - \\frac{e^2}{4\\pi\\varepsilon_0 r} = -\\frac{e^2}{8\\pi\\varepsilon_0 r} \\quad \\text{--- (Equation 4)}$$
-
-Comparing Equations (2), (3), and (4) yields the universal virial relations for an inverse-square Coulomb orbit:
-$$K = -E \\qquad \\text{and} \\qquad U = 2E = -2K$$
-The **negative sign of the total energy $E$** signifies that the electron is **bound** to the nucleus inside an attractive potential well; external energy equal to $|E|$ must be supplied to ionise the atom.
-
----
-
-**3. Two Fundamental Limitations (Drawbacks) of Rutherford's Model:**
-1. **Failure to Explain Atomic Stability:** According to Maxwell's classical electromagnetic theory, any accelerated charged particle continuously radiates energy as electromagnetic waves. Since an electron in a circular orbit experiences continuous centripetal acceleration ($a_c = \\frac{v^2}{r}$), it must continuously lose energy. As $E$ becomes more negative, its orbital radius $r$ must shrink continuously, causing the electron to **spiral into the nucleus within $\\sim 10^{-8}\\text{ s}$**! Thus, Rutherford's atom is classically unstable.
-2. **Failure to Explain Discrete Line Spectra:** As the electron spirals inward, its orbital angular frequency $\\omega = \\frac{v}{r}$ changes continuously. Therefore, the emitted radiation should have a **continuous spectrum** of all frequencies, contradicting the experimentally observed **sharp, discrete line spectra** of atoms.
-[/DERIVATION]
-
-[RESULT]
-$$K = \\frac{e^2}{8\\pi\\varepsilon_0 r}, \\qquad U = -\\frac{e^2}{4\\pi\\varepsilon_0 r}, \\qquad E = -\\frac{e^2}{8\\pi\\varepsilon_0 r}, \\qquad K = -E = -\\frac{U}{2}$$
-[/RESULT]
-
-[TIP]
-**Common Conceptual Trap:** When an electron jumps to a **larger orbit** ($r$ increases), how do $K, U,$ and $v$ change?
-- As $r$ increases, **speed $v$ decreases** and **kinetic energy $K = \\frac{e^2}{8\\pi\\varepsilon_0 r}$ decreases**, while **potential energy $U = -\\frac{e^2}{4\\pi\\varepsilon_0 r}$ and total energy $E = -\\frac{e^2}{8\\pi\\varepsilon_0 r}$ increase** (become *less negative* towards zero)!
-[/TIP]`,
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Bridge to §12.4 &bull; Why Line Spectra Demanded Quantum Theory</div>
+<p>Because each atom acts as a unique spectroscopic fingerprint—emitting and absorbing only fixed discrete wavelengths—classical orbits failed completely, paving the way directly for <strong>Niels Bohr's quantised atomic model (§12.4)</strong>.</p>
+</div>`,
   },
 
   {
@@ -389,15 +530,15 @@ $$K = \\frac{e^2}{8\\pi\\varepsilon_0 r}, \\qquad U = -\\frac{e^2}{4\\pi\\vareps
     classLevel: 'XII',
     chapterNum: 12,
     category: 'derivations',
-    title: "12.3 Bohr's Three Postulates & Derivation of Bohr Radius ($r_n$) and Orbital Velocity ($v_n$) for Hydrogen-like Atoms",
-    sourceBadge: 'CBSE Board / NCERT Core §12.4',
+    title: '12.4 Bohr Model of the Hydrogen Atom (Radius, Velocity & Energy — Phase 2)',
+    sourceBadge: 'NCERT §12.4 (Phase 2)',
     content: `[STATEMENT]
 State **Niels Bohr's three postulates** (1913) for the hydrogen atom. Combining Coulomb's law with Bohr's angular momentum quantisation condition, derive the expressions for:
 1. The orbital velocity $v_n$ of an electron in the $n^{\\text{th}}$ stationary orbit:
    $$v_n = \\frac{Z e^2}{2\\varepsilon_0 n h} = \\left(\\frac{c}{137}\\right)\\frac{Z}{n} \\propto \\frac{Z}{n}$$
 2. The radius $r_n$ of the $n^{\\text{th}}$ stationary orbit:
    $$r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} = a_0 \\frac{n^2}{Z} \\propto \\frac{n^2}{Z}$$
-where $a_0 = 0.529\\,\\text{\\AA}$ is the **Bohr radius**.
+where $a_0 = 0.529\\text{ Å}$ is the **Bohr radius**.
 [/STATEMENT]
 
 [DIAGRAM:BOHR_ORBITS_QUANTISATION]
@@ -432,14 +573,14 @@ $$v_n = v_1 \\frac{Z}{n} = \\left(2.19 \\times 10^6\\text{ m s}^{-1}\\right)\\fr
 From Equation (1), $r_n = \\frac{n h}{2\\pi m v_n}$. Substituting $v_n$ from Equation (4):
 $$r_n = \\frac{n h}{2\\pi m} \\left(\\frac{2 \\varepsilon_0 n h}{Z e^2}\\right) = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} \\quad \\text{--- (Equation 5)}$$
 For the innermost orbit ($n = 1$) of hydrogen ($Z = 1$), the radius is called the **Bohr radius ($a_0$)**:
-$$a_0 = r_1 = \\frac{\\varepsilon_0 h^2}{\\pi m e^2} = 5.29 \\times 10^{-11}\\text{ m} = 0.529\\,\\text{\\AA}$$
+$$a_0 = r_1 = \\frac{\\varepsilon_0 h^2}{\\pi m e^2} = 5.29 \\times 10^{-11}\\text{ m} = 0.529\\text{ Å}$$
 Therefore, the radius of the $n^{\\text{th}}$ stationary orbit is:
-$$r_n = a_0 \\frac{n^2}{Z} = \\left(0.529\\,\\text{\\AA}\\right)\\frac{n^2}{Z} \\implies r_n \\propto \\frac{n^2}{Z}$$
+$$r_n = a_0 \\frac{n^2}{Z} = \\left(0.529\\text{ Å}\\right)\\frac{n^2}{Z} \\implies r_n \\propto \\frac{n^2}{Z}$$
 For hydrogen ($Z = 1$), the orbit radii are in the ratio $r_1 : r_2 : r_3 : r_4 = 1 : 4 : 9 : 16$.
 [/DERIVATION]
 
 [RESULT]
-$$v_n = \\frac{Z e^2}{2\\varepsilon_0 n h} = \\left(2.19 \\times 10^6\\text{ m s}^{-1}\\right)\\frac{Z}{n}, \\qquad r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} = (0.529\\,\\text{\\AA})\\frac{n^2}{Z}$$
+$$v_n = \\frac{Z e^2}{2\\varepsilon_0 n h} = \\left(2.19 \\times 10^6\\text{ m s}^{-1}\\right)\\frac{Z}{n}, \\qquad r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} = (0.529\\text{ Å})\\frac{n^2}{Z}$$
 [/RESULT]
 
 [TIP]
@@ -450,84 +591,12 @@ Because $v_1 \\approx 0.0073 c \\ll c$, the non-relativistic treatment of the hy
   },
 
   {
-    id: 'xii-12-der-4',
-    classLevel: 'XII',
-    chapterNum: 12,
-    category: 'derivations',
-    title: '12.4 Total Energy of an Electron in the $n^{\\text{th}}$ Stationary Orbit ($E_n$) & Energy Level Diagram of Hydrogen',
-    sourceBadge: 'CBSE Board / NCERT Core §12.4.1',
-    content: `[STATEMENT]
-Derive the expression for the **total energy ($E_n$)** of an electron in the $n^{\\text{th}}$ stationary orbit of a hydrogen-like atom:
-$$E_n = -\\frac{m Z^2 e^4}{8 \\varepsilon_0^2 n^2 h^2} = -\\frac{13.6 Z^2}{n^2}\\text{ eV}$$
-Compute the energies of the ground state ($n = 1$) and the first three excited states ($n = 2, 3, 4$) of hydrogen, and define **excitation energy**, **excitation potential**, **ionisation energy**, and **ionisation potential**.
-[/STATEMENT]
-
-[DIAGRAM:HYDROGEN_ENERGY_LEVELS_SERIES]
-
-[DERIVATION]
-**1. Derivation of Total Energy ($E_n$) in the $n^{\\text{th}}$ Orbit:**
-For an electron revolving in a circular orbit of radius $r_n$ around a nucleus of charge $+Ze$, we established from Coulomb's law and virial theorem that:
-- **Kinetic Energy ($K_n$):**
-  $$K_n = \\frac{1}{2} m v_n^2 = \\frac{Z e^2}{8\\pi\\varepsilon_0 r_n}$$
-- **Electrostatic Potential Energy ($U_n$):**
-  $$U_n = -\\frac{Z e^2}{4\\pi\\varepsilon_0 r_n}$$
-- **Total Mechanical Energy ($E_n = K_n + U_n$):**
-  $$E_n = -\\frac{Z e^2}{8\\pi\\varepsilon_0 r_n} \\quad \\text{--- (Equation 1)}$$
-
-Now substitute the Bohr radius expression $r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2}$ into Equation (1):
-$$E_n = -\\frac{Z e^2}{8\\pi\\varepsilon_0} \\left(\\frac{\\pi m Z e^2}{\\varepsilon_0 n^2 h^2}\\right)$$
-$$E_n = -\\frac{m Z^2 e^4}{8 \\varepsilon_0^2 n^2 h^2} \\quad \\text{--- (Equation 2)}$$
-
----
-
-**2. Numerical Evaluation in Joules and Electron-Volts ($\\text{eV}$):**
-Substituting the SI constants ($m = 9.11 \\times 10^{-31}\\text{ kg}$, $e = 1.602 \\times 10^{-19}\\text{ C}$, $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ C}^2\\text{N}^{-1}\\text{m}^{-2}$, $h = 6.626 \\times 10^{-34}\\text{ J s}$):
-$$E_n = -\\frac{2.18 \\times 10^{-18} Z^2}{n^2}\\text{ J}$$
-Dividing by $1.602 \\times 10^{-19}\\text{ J/eV}$:
-$$E_n = -\\frac{13.6 Z^2}{n^2}\\text{ eV} \\quad \\text{--- (Equation 3)}$$
-
----
-
-**3. Energy Levels of the Hydrogen Atom ($Z = 1$):**
-For hydrogen ($Z = 1$), $E_n = -\\frac{13.6}{n^2}\\text{ eV}$:
-- **Ground State ($n = 1$):** $E_1 = -\\frac{13.6}{1^2} = -13.60\\text{ eV}$ (lowest, most stable state).
-- **First Excited State ($n = 2$):** $E_2 = -\\frac{13.6}{2^2} = -3.40\\text{ eV}$
-- **Second Excited State ($n = 3$):** $E_3 = -\\frac{13.6}{3^2} = -1.51\\text{ eV}$
-- **Third Excited State ($n = 4$):** $E_4 = -\\frac{13.6}{4^2} = -0.85\\text{ eV}$
-- **Ionised State ($n \\to \\infty$):** $E_\\infty = 0.00\\text{ eV}$ (electron is free and at rest at infinity).
-
-As $n$ increases, successive energy levels get **closer and closer together**, merging into a continuum as $n \\to \\infty$.
-
----
-
-**4. Excitation Energy & Ionisation Energy:**
-1. **Excitation Energy ($\\Delta E_{\\text{exc}}$):** The minimum energy required to jump an electron from its ground state ($n = 1$) to a higher excited state ($n > 1$):
-   - **First Excitation Energy ($n = 1 \\to 2$):** $\\Delta E_{1\\to 2} = E_2 - E_1 = -3.40 - (-13.60) = +10.20\\text{ eV}$ (First excitation potential $= 10.20\\text{ V}$).
-   - **Second Excitation Energy ($n = 1 \\to 3$):** $\\Delta E_{1\\to 3} = E_3 - E_1 = -1.51 - (-13.60) = +12.09\\text{ eV}$ (Second excitation potential $= 12.09\\text{ V}$).
-2. **Ionisation Energy ($E_{\\text{ion}}$):** The minimum energy required to knock the electron completely out of the atom from its ground state ($n = 1$) to $n = \\infty$ ($E_\\infty = 0$):
-   $$E_{\\text{ion}} = E_\\infty - E_1 = 0 - (-13.60\\text{ eV}) = +13.60\\text{ eV} \\quad (\\text{Ionisation potential } V_{\\text{ion}} = 13.60\\text{ V})$$
-[/DERIVATION]
-
-[RESULT]
-$$E_n = -\\frac{m Z^2 e^4}{8 \\varepsilon_0^2 n^2 h^2} = -\\frac{2.18 \\times 10^{-18} Z^2}{n^2}\\text{ J} = -\\frac{13.6 Z^2}{n^2}\\text{ eV}$$
-$$K_n = -E_n = +\\frac{13.6 Z^2}{n^2}\\text{ eV}, \\qquad U_n = 2 E_n = -\\frac{27.2 Z^2}{n^2}\\text{ eV}$$
-[/RESULT]
-
-[TIP]
-**Caution on "Nth Excited State" Terminology:**
-- **First excited state** means $n = 2$ (NOT $n = 1$!).
-- **Second excited state** means $n = 3$.
-- In general, the **$k^{\\text{th}}$ excited state** corresponds to principal quantum number **$n = k + 1$**.
-[/TIP]`,
-  },
-
-  {
     id: 'xii-12-der-5',
     classLevel: 'XII',
     chapterNum: 12,
     category: 'derivations',
-    title: '12.5 Origin of Spectral Series of Hydrogen Atom & Rydberg Formula',
-    sourceBadge: 'CBSE Board / NCERT Core §12.5',
+    title: '12.5 The Line Spectra of the Hydrogen Atom (Qualitative — Phase 2)',
+    sourceBadge: 'NCERT §12.5 (Phase 2)',
     content: `[STATEMENT]
 Using Bohr's third postulate ($h\\nu = E_i - E_f$) and the quantised energy expression $E_n = -\\frac{m Z^2 e^4}{8\\varepsilon_0^2 n^2 h^2}$, derive the **Rydberg formula** for the wave number $\\bar{\\nu} = \\frac{1}{\\lambda}$ of emitted spectral lines:
 $$\\bar{\\nu} = \\frac{1}{\\lambda} = R Z^2 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right), \\qquad R = \\frac{m e^4}{8\\varepsilon_0^2 c h^3} = 1.097 \\times 10^7\\text{ m}^{-1}$$
@@ -544,7 +613,7 @@ $$\\frac{hc}{\\lambda} = -\\frac{m Z^2 e^4}{8\\varepsilon_0^2 n_i^2 h^2} - \\lef
 Dividing both sides by $hc$ yields the **wave number** $\\bar{\\nu} = \\frac{1}{\\lambda}$ (number of waves per unit length):
 $$\\bar{\\nu} = \\frac{1}{\\lambda} = \\left(\\frac{m e^4}{8 \\varepsilon_0^2 c h^3}\\right) Z^2 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right) = R Z^2 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right) \\quad \\text{--- (Equation 1)}$$
 where $R$ is the theoretical **Rydberg constant**:
-$$R = \\frac{m e^4}{8 \\varepsilon_0^2 c h^3} = 1.097 \\times 10^7\\text{ m}^{-1} \\quad \\left(\\text{with } \\frac{1}{R} \\approx 91.16\\text{ nm} = 911.6\\,\\text{\\AA}\\right)$$
+$$R = \\frac{m e^4}{8 \\varepsilon_0^2 c h^3} = 1.097 \\times 10^7\\text{ m}^{-1} \\quad \\left(\\text{with } \\frac{1}{R} \\approx 91.16\\text{ nm} = 911.6\\text{ Å}\\right)$$
 *(This remarkable agreement between Bohr's theoretical value of $R$ from fundamental constants $m, e, \\varepsilon_0, c, h$ and Balmer's empirical spectroscopic value was the crowning triumph of Bohr's model).*
 
 ---
@@ -579,8 +648,8 @@ At room temperature ($T \\approx 300\\text{ K}$, thermal energy $k_B T \\approx 
     classLevel: 'XII',
     chapterNum: 12,
     category: 'derivations',
-    title: "12.6 de Broglie's Explanation of Bohr's Second Postulate of Quantisation",
-    sourceBadge: 'CBSE Board / NCERT Core §12.6',
+    title: "12.6 de Broglie's Explanation of Bohr's Second Postulate (Phase 2)",
+    sourceBadge: 'NCERT §12.6 (Phase 2)',
     content: `[STATEMENT]
 Explain how **Louis de Broglie's hypothesis of matter waves** (1924) provides a natural physical justification for **Bohr's second postulate** of angular momentum quantisation ($L = m v_n r_n = \\frac{n h}{2\\pi}$). Also summarize the key limitations of Bohr's model.
 [/STATEMENT]
@@ -623,6 +692,47 @@ $$2\\pi r_n = n \\lambda \\quad \\text{and} \\quad \\lambda = \\frac{h}{m v_n} \
 [TIP]
 **Number of Nodal Points in a Standing Bohr Orbit:** A standing wave of quantum number $n$ ($2\\pi r_n = n\\lambda$) has **$n$ full wavelengths** (and therefore $2n$ nodes and $2n$ antinodes) around the circumference of the $n^{\\text{th}}$ Bohr orbit.
 [/TIP]`,
+  },
+
+  {
+    id: 'xii-12-not-fs',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'derivations',
+    blockType: 'formula',
+    blockLabel: 'FORMULA SHEET',
+    title: 'Formula Sheet: Complete Ch 12 Symbols, Formulas & Constants',
+    sourceBadge: 'Master Sheet (Phase 1)',
+    pyqTag: 'Equations (12.1)–(12.6) • Final Expanded in Phase 2',
+    content: `<div id="ch12-formula-sheet" class="scroll-mt-32 c11-notes-lines">
+<p>Quick revision sheet for Class XII Chapter 12 (<em>Atoms</em>) covering all <strong>Phase 1 equations (12.1)–(12.6)</strong> and fundamental constants. Bohr orbit &amp; de Broglie equations will join in Phase 2.</p>
+</div>
+
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Eq.</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Quantity / Law</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">SI Unit / Note</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-mono">(12.1)</td><td class="px-3 py-2 font-semibold">Rutherford Scattering</td><td class="px-3 py-2">$N(\\theta) \\propto 1/\\sin^4(\\theta/2)$</td><td class="px-3 py-2">Count at angle $\\theta$</td></tr>
+<tr><td class="px-3 py-2 font-mono">(12.2)</td><td class="px-3 py-2 font-semibold">Impact Parameter</td><td class="px-3 py-2">$b = Ze^2 \\cot(\\theta/2)/(4\\pi\\varepsilon_0 E_k)$</td><td class="px-3 py-2">m ($b = 0 \\Rightarrow \\theta = 180^\\circ$)</td></tr>
+<tr><td class="px-3 py-2 font-mono">(12.3)</td><td class="px-3 py-2 font-semibold">Closest Approach</td><td class="px-3 py-2">$r_0 = 2Ze^2/(4\\pi\\varepsilon_0 E_k)$</td><td class="px-3 py-2">m ($R_{\\text{nuc}} &lt; r_0$)</td></tr>
+<tr><td class="px-3 py-2 font-mono">(12.4)</td><td class="px-3 py-2 font-semibold">Classical Orbit Radius</td><td class="px-3 py-2">$r = e^2/(4\\pi\\varepsilon_0 m v^2)$</td><td class="px-3 py-2">m (hydrogen, $Z = 1$)</td></tr>
+<tr><td class="px-3 py-2 font-mono">(12.5)</td><td class="px-3 py-2 font-semibold">Total Orbital Energy</td><td class="px-3 py-2">$E = -e^2/(8\\pi\\varepsilon_0 r)$</td><td class="px-3 py-2">J or eV (bound)</td></tr>
+<tr><td class="px-3 py-2 font-mono">(12.6)</td><td class="px-3 py-2 font-semibold">Virial Relations</td><td class="px-3 py-2">$K = -E,\\ U = 2E = -2K$</td><td class="px-3 py-2">Inverse-square orbit</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Key Constants for Chapter 12 Numericals</div>
+<p>$1/(4\\pi\\varepsilon_0) = 8.99 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$ &nbsp;&bull;&nbsp; $e = 1.602 \\times 10^{-19}\\text{ C}$ &nbsp;&bull;&nbsp; $m_e = 9.11 \\times 10^{-31}\\text{ kg}$ &nbsp;&bull;&nbsp; $1\\text{ MeV} = 1.602 \\times 10^{-13}\\text{ J}$ &nbsp;&bull;&nbsp; $Z_{\\text{Au}} = 79$.</p>
+</div>`,
   },
 
   /* ========================================================================
