@@ -1,4 +1,5 @@
 import { PhysicsEntry, PrebuiltDiagram } from './types';
+import { renderCh9DiagramHtml } from '../components/Ch9RayOpticsDiagrams';
 import {
   SCI_FONT_SANS,
   SCI_FONT_SERIF,
@@ -739,57 +740,246 @@ export const CLASS12_CH9_ENTRIES: PhysicsEntry[] = [
      1. CORE DERIVATIONS (9 REQUIRED RATIONALIZED CBSE DERIVATIONS)
      ------------------------------------------------------------------------ */
   {
+    id: 'xii-9-not-1',
+    classLevel: 'XII',
+    chapterNum: 9,
+    category: 'derivations',
+    blockType: 'concept',
+    blockLabel: 'CONCEPT OVERVIEW',
+    title: '9.1 Introduction (Rectilinear Propagation & Ray Model)',
+    sourceBadge: 'NCERT §9.1',
+    pyqTag: 'Role-Model Edition • Phase 1 of 5',
+    content: `<div id="ch9-intro" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Visible Electromagnetic Spectrum:</strong> Human retinas detect electromagnetic waves between roughly $400\\text{ nm}$ (violet) and $750\\text{ nm}$ (red), travelling in vacuum at $c \\approx 3.0 \\times 10^8\\text{ m s}^{-1}$.</p>
+<p><strong>Ray &amp; Beam of Light:</strong> Because visible wavelengths are tiny compared to everyday mirrors and lenses, light travels effectively in straight lines; the straight path of energy flow is a <strong>ray</strong>, and a bundle of rays is a <strong>beam</strong>.</p>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">Chapter Roadmap &bull; Latest Rationalized NCERT (2026–27)</div>
+<p><strong>§9.1–9.4 (Rebuilt):</strong> Ray model, spherical mirrors ($f = R/2$, mirror equation), Snell's law, slab &amp; apparent depth, and TIR (prisms &amp; optical fibres). &nbsp;&bull;&nbsp; <strong>§9.5–9.7:</strong> Spherical surfaces &amp; thin lenses, prism refraction &amp; optical instruments (deleted mirage, diamond, rainbow &amp; scattering excluded).</p>
+</div>`,
+  },
+
+  {
     id: 'xii-9-der-1',
     classLevel: 'XII',
     chapterNum: 9,
     category: 'derivations',
-    title:
-      '9.1 Relation f = R/2 & Mirror Formula (1/v + 1/u = 1/f) for a Spherical Mirror',
-    sourceBadge: 'CBSE Class XII Core Derivation',
-    content: `[STATEMENT]
-For a spherical mirror of small aperture (paraxial rays), the focal length $f$ equals half the radius of curvature $R$, and the object distance $u$, image distance $v$, and focal length $f$ obey the **Mirror Formula**:
-$$f = \\frac{R}{2}, \\qquad \\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}, \\qquad m = \\frac{h'}{h} = -\\frac{v}{u}$$
-[/STATEMENT]
+    blockType: 'derivation',
+    blockLabel: 'LAWS & DERIVATIONS',
+    title: '9.2 Reflection of Light by Spherical Mirrors',
+    sourceBadge: 'NCERT §9.2',
+    pyqTag: 'CBSE 5M • Eq. (9.1)–(9.3) • Figs. 9.1–9.3',
+    content: `<div id="ch9-mirrors" class="scroll-mt-32 c11-notes-lines">
+<h3>9.2.1 Laws of Reflection &amp; New Cartesian Sign Convention</h3>
+<p><strong>Laws of Reflection (Plane &amp; Curved Surfaces):</strong> (i) Angle of reflection equals angle of incidence ($\\angle r = \\angle i$), where the normal at any spherical point passes through the <strong>centre of curvature ($C$)</strong>; (ii) incident ray, reflected ray, and normal lie in one plane.</p>
+<p><strong>1. Origin at Pole ($P$):</strong> All distances are measured from the mirror pole $P$ (or the optical centre $O$ of a thin lens).</p>
+<p><strong>2. Along vs. Opposite Incident Light:</strong> Distances measured in the <strong>same direction as incident light</strong> are <strong>positive</strong>; those measured <strong>opposite</strong> are <strong>negative</strong>.</p>
+<p><strong>3. Vertical Heights:</strong> Heights measured <strong>upwards</strong> perpendicular to the principal axis are <strong>positive</strong>; heights measured <strong>downwards</strong> are <strong>negative</strong>.</p>
+<p><strong>4. Quick Board Sign Check:</strong> Focal length $f$ is <strong>negative</strong> for a concave mirror and <strong>positive</strong> for a convex mirror.</p>
+</div>
 
-[DIAGRAM:CONCAVE_MIRROR_FORMULA]
+${renderCh9DiagramHtml('fig_9_1_cartesian_sign_convention')}
 
-[DERIVATION]
-**Part A: Derivation of $f = \\frac{R}{2}$ (Figure 9.1a)**
-Consider a ray parallel to the principal axis striking a concave mirror at point $M$ near the pole $P$, and reflecting through the principal focus $F$. Let $C$ be the center of curvature so that $CM$ is the normal to the mirror at $M$.
-1. By the law of reflection, $\\angle i = \\angle r = \\theta$. By alternate interior angles, $\\angle MCP = \\theta$, and by the exterior angle theorem on $\\triangle CMF$, $\\angle MFP = 2\\theta$.
-2. Drop a perpendicular $MD$ onto the principal axis. In right triangles $\\triangle MDC$ and $\\triangle MDF$:
-   $$\\tan\\theta = \\frac{MD}{CD}, \\qquad \\tan 2\\theta = \\frac{MD}{FD}$$
-3. **Paraxial Approximation:** For rays close to the principal axis, $\\theta$ is very small ($\\tan\\theta \\approx \\theta$ and $\\tan 2\\theta \\approx 2\\theta$), and point $D$ coincides with the pole $P$ ($CD \\approx CP = R$ and $FD \\approx FP = f$):
-   $$\\frac{MD}{FD} = 2\\left(\\frac{MD}{CD}\\right) \\implies FD = \\frac{CD}{2} \\implies f = \\frac{R}{2}$$
+<div class="c11-notes-lines">
+<h3>9.2.2 Focal Length of Spherical Mirrors: Proof of $f = R/2$</h3>
+</div>
 
----
+<section class="flux-flowing-deriv mt-3" id="deriv-ch9-focal-length">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Relation Between Focal Length ($f$) &amp; Radius ($R$)</span>
+</div>
+<p>Consider a paraxial ray parallel to the principal axis striking a concave mirror (centre $C$, pole $P$, radius $R$) at $M$ and reflecting through focus $F$. Let $\\angle MCP = \\theta$; by reflection and alternate interior angles, $\\angle MFP = 2\\theta$.</p>
+<p>Drop perpendicular $MD$ from $M$ onto the principal axis. In right triangles $\\triangle CMD$ and $\\triangle FMD$:</p>
 
-**Part B: Derivation of Mirror Formula $\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$ (Figure 9.1b)**
-Consider an object $AB$ placed beyond $C$ in front of a concave mirror, forming a real, inverted image $A'B'$ between $C$ and $F$.
-1. **First Pair of Similar Triangles ($\\triangle A'B'F \\sim \\triangle MPF$):**
-   Treating $MP$ as a straight vertical segment for small aperture ($MP = AB$):
-   $$\\frac{A'B'}{MP} = \\frac{B'F}{FP} \\implies \\frac{A'B'}{AB} = \\frac{B'P - FP}{FP} \\qquad \\text{--- (1)}$$
-2. **Second Pair of Similar Triangles ($\\triangle A'B'P \\sim \\triangle ABP$):**
-   Since $\\angle APB = \\angle A'PB'$:
-   $$\\frac{A'B'}{AB} = \\frac{B'P}{BP} \\qquad \\text{--- (2)}$$
-3. **Equating Equations (1) and (2) & Applying Cartesian Sign Convention:**
-   $$\\frac{B'P - FP}{FP} = \\frac{B'P}{BP}$$
-   By the **New Cartesian Sign Convention**, all three distances are measured to the left of the pole $P$ (against incident light):
-   - Object distance: $BP = -u$
-   - Image distance: $B'P = -v$
-   - Focal length: $FP = -f$
-   Substituting these into the geometric relation:
-   $$\\frac{-v - (-f)}{-f} = \\frac{-v}{-u} \\implies \\frac{v - f}{f} = \\frac{v}{u} \\implies \\frac{v}{f} - 1 = \\frac{v}{u}$$
-   Dividing every term by $v$ and rearranging gives the **Mirror Formula**:
-   $$\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$$
-4. **Linear Magnification ($m$):**
-   In $\\triangle A'B'P \\sim \\triangle ABP$, setting $AB = +h$ and $A'B' = -h'$:
-   $$\\frac{-h'}{+h} = \\frac{-v}{-u} \\implies m = \\frac{h'}{h} = -\\frac{v}{u} = \\frac{f}{f - u} = \\frac{f - v}{f}$$
-[/DERIVATION]
+$$\\begin{aligned}
+\\tan\\theta &= \\frac{MD}{CD}, \\qquad \\tan 2\\theta = \\frac{MD}{FD}
+\\end{aligned}$$
 
-[RESULT]
-$$f = \\frac{R}{2}, \\qquad \\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}, \\qquad m = \\frac{h'}{h} = -\\frac{v}{u}$$
-[/RESULT]`,
+<p>For paraxial rays (\\theta$ very small), $\\tan\\theta \\approx \\theta$, $\\tan 2\\theta \\approx 2\\theta$, and $D$ practically coincides with pole $P$ ($CD \\approx R$, $FD \\approx f$):</p>
+
+$$\\begin{aligned}
+\\frac{MD}{FD} &= 2\\left(\\frac{MD}{CD}\\right) \\\\[6pt]
+FD &= \\frac{CD}{2} \\implies f = \\frac{R}{2}
+\\end{aligned}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$f = \\frac{R}{2}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.1)">(9.1)</span>
+</div>
+<div class="flux-key-eq-meta">Paraxial Spherical Mirror Relation &middot; SI Unit: m &middot; Dimensions: $[L]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$f$</dt><dd class="flux-where-desc">Principal focal length ($f &lt; 0$ concave, $f &gt; 0$ convex) <span class="flux-where-unit">(m or cm)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$R$</dt><dd class="flux-where-desc">Radius of curvature of the mirror <span class="flux-where-unit">(m or cm)</span></dd></div>
+</dl>
+</div>
+</div>
+
+${renderCh9DiagramHtml('fig_9_2_focal_length_geometry')}
+
+<div class="c11-notes-lines">
+<h3>9.2.3 Derivation of the Mirror Equation &amp; Linear Magnification</h3>
+</div>
+
+<section class="flux-flowing-deriv mt-3" id="deriv-ch9-mirror-eq">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Mirror Equation &amp; Linear Magnification ($m$)</span>
+</div>
+<p>Place an erect object $AB$ of height $h$ beyond $C$ in front of a concave mirror; rays from $A$ form a real, inverted image $A'B'$ of height $h'$ between $C$ and $F$.</p>
+<p>From similar right triangles $\\triangle A'B'F \\sim \\triangle MPF$ (for small aperture, $MP \\approx AB$ and $PF = f$):</p>
+
+$$\\frac{B'A'}{PM} = \\frac{B'F}{FP} \\implies \\frac{B'A'}{BA} = \\frac{B'F}{FP} \\qquad \\text{(i)}$$
+
+<p>Since $\\angle APB = \\angle A'PB'$, right triangles $\\triangle A'B'P \\sim \\triangle ABP$ are also similar:</p>
+
+$$\\frac{B'A'}{BA} = \\frac{B'P}{BP} \\qquad \\text{(ii)}$$
+
+<p>Equating (i) and (ii) and applying Cartesian signs ($B'P = -v$, $FP = -f$, $BP = -u$, so $B'F = B'P - FP = -v + f$):</p>
+
+$$\\begin{aligned}
+\\frac{B'P - FP}{FP} &= \\frac{B'P}{BP} \\\\[6pt]
+\\frac{-v + f}{-f} &= \\frac{-v}{-u} \\\\[6pt]
+\\frac{v - f}{f} &= \\frac{v}{u} \\\\[6pt]
+\\frac{v}{f} - 1 &= \\frac{v}{u}
+\\end{aligned}$$
+
+<p>Dividing every term by $v$ yields the universal <strong>Mirror Equation</strong> (valid for both concave and convex mirrors, real and virtual images):</p>
+
+$$\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$$
+
+<p>From $\\triangle A'B'P \\sim \\triangle ABP$ with $B'A' = -h'$, $BA = +h$, $B'P = -v$, and $BP = -u$, linear magnification is:</p>
+
+$$\\frac{-h'}{h} = \\frac{-v}{-u} \\implies m = \\frac{h'}{h} = -\\frac{v}{u} = \\frac{f}{f - u} = \\frac{f - v}{f}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.2)">(9.2)</span>
+</div>
+<div class="flux-key-eq-meta">Mirror Equation &middot; SI Unit of $u, v, f$: m (or cm consistently)</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$u$</dt><dd class="flux-where-desc">Signed object distance from pole $P$ <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$v$</dt><dd class="flux-where-desc">Signed image distance from pole $P$ <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$f$</dt><dd class="flux-where-desc">Focal length ($R/2$) of spherical mirror <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$m = \\frac{h'}{h} = -\\frac{v}{u} = \\frac{f}{f - u}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.3)">(9.3)</span>
+</div>
+<div class="flux-key-eq-meta">Linear Magnification &middot; Dimensionless ($[M^0 L^0 T^0]$)</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$m &lt; 0$</dt><dd class="flux-where-desc">Real &amp; inverted image <span class="flux-where-unit">(in front of mirror)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m &gt; 0$</dt><dd class="flux-where-desc">Virtual &amp; erect image <span class="flux-where-unit">(behind mirror)</span></dd></div>
+</dl>
+</div>
+</div>
+
+${renderCh9DiagramHtml('fig_9_3_mirror_equation_ray_diagram')}
+
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Mirror Type</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Sign of $f$</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Image Characteristics</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Key Practical Uses</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-semibold">Concave</td><td class="px-3 py-2 font-mono">$f &lt; 0$</td><td class="px-3 py-2">Real &amp; inverted (or erect &amp; magnified if $|u| &lt; |f|$)</td><td class="px-3 py-2">Shaving/dentist mirrors, vehicle headlights, solar furnaces</td></tr>
+<tr><td class="px-3 py-2 font-semibold">Convex</td><td class="px-3 py-2 font-mono">$f &gt; 0$</td><td class="px-3 py-2"><strong>Always</strong> virtual, erect &amp; diminished</td><td class="px-3 py-2">Wide-field rear-view mirrors, shop security mirrors</td></tr>
+</tbody>
+</table>
+</div>`,
+  },
+
+  {
+    id: 'xii-9-not-3',
+    classLevel: 'XII',
+    chapterNum: 9,
+    category: 'derivations',
+    blockType: 'definition',
+    blockLabel: 'LAWS & APPLICATIONS',
+    title: "9.3 Refraction of Light (Snell's Law, Slab & Apparent Depth)",
+    sourceBadge: 'NCERT §9.3',
+    pyqTag: 'CBSE 3M • Eq. (9.4)–(9.6) • Fig. 9.4',
+    content: `<div id="ch9-refraction" class="scroll-mt-32 c11-notes-lines">
+<p><strong>Snell's Law of Refraction:</strong> When an oblique ray ($0^\\circ &lt; i &lt; 90^\\circ$) crosses between two transparent media, the incident ray, refracted ray, and normal lie in one plane, and the sine ratio stays constant:</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{\\sin i}{\\sin r} = n_{21} = \\frac{n_2}{n_1} = \\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.4)">(9.4)</span>
+</div>
+<div class="flux-key-eq-meta">Snell's Law &amp; Relative Refractive Index &middot; Dimensionless &middot; Frequency $\\nu$ stays constant</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$i,\\ r$</dt><dd class="flux-where-desc">Angles of incidence and refraction from normal <span class="flux-where-unit">(deg or rad)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$n_{21}$</dt><dd class="flux-where-desc">Index of medium $2$ relative to medium $1$ <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$v_1,\\ v_2$</dt><dd class="flux-where-desc">Light speeds in media $1$ and $2$ <span class="flux-where-unit">(m s⁻¹)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\lambda_1,\\ \\lambda_2$</dt><dd class="flux-where-desc">Wavelengths in media $1$ and $2$ ($\\nu$ invariant) <span class="flux-where-unit">(m or nm)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Optical Density vs. Mass Density (Exam Trap):</strong> Optical density (governed by $n$) differs from mass density $\\rho$—turpentine ($n = 1.47$, $\\rho = 0.87\\text{ g cm}^{-3}$) is <strong>optically denser</strong> than water ($n = 1.33$, $\\rho = 1.00\\text{ g cm}^{-3}$) despite floating on it.</p>
+<p><strong>Reversibility &amp; Multi-Media Relation:</strong> Reversing a light path leaves its trajectory identical: $n_{12} = 1/n_{21}$, and across three media $n_{32} = n_{31} \\times n_{12} = n_3 / n_2$.</p>
+<p><strong>Parallel-Sided Glass Slab (Lateral Shift):</strong> Passing through a slab of thickness $t$ bounded by parallel air faces leaves the emergent ray <strong>strictly parallel</strong> to the incident ray ($e = i$, zero angular deviation), shifted sideways by <strong>lateral displacement $d$</strong>:</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$d = \\frac{t \\sin(i - r)}{\\cos r}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.5)">(9.5)</span>
+</div>
+<div class="flux-key-eq-meta">Lateral Displacement Through Parallel Slab &middot; SI Unit: m &middot; Dimensions: $[L]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$t$</dt><dd class="flux-where-desc">Thickness of the parallel glass slab <span class="flux-where-unit">(m or cm)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$d$</dt><dd class="flux-where-desc">Perpendicular shift between incident &amp; emergent rays <span class="flux-where-unit">(m or cm)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Real Depth vs. Apparent Depth (Near-Normal Viewing):</strong> Viewed nearly normally from air ($n_1 = 1$) into a medium of index $n$ and real depth $h_1$, an underwater object appears raised to <strong>apparent depth $h_2$</strong>:</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$h_2 = \\frac{h_1}{n}, \\qquad \\text{Normal Shift } \\Delta h = h_1\\left(1 - \\frac{1}{n}\\right)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.6)">(9.6)</span>
+</div>
+<div class="flux-key-eq-meta">Near-Normal Apparent Depth &amp; Normal Shift &middot; SI Unit: m &middot; Dimensions: $[L]$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$h_1$</dt><dd class="flux-where-desc">Real depth of submerged object <span class="flux-where-unit">(m or cm)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$h_2$</dt><dd class="flux-where-desc">Apparent depth seen from air <span class="flux-where-unit">(m or cm)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">\\Delta h$</dt><dd class="flux-where-desc">Apparent upward shift, $h_1 - h_2$ <span class="flux-where-unit">(m or cm)</span></dd></div>
+</dl>
+</div>
+</div>
+
+${renderCh9DiagramHtml('fig_9_4_glass_slab_and_apparent_depth')}`,
   },
 
   {
@@ -797,98 +987,40 @@ $$f = \\frac{R}{2}, \\qquad \\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}, \\qquad 
     classLevel: 'XII',
     chapterNum: 9,
     category: 'derivations',
-    title:
-      '9.2 Apparent Depth, Total Internal Reflection (TIR), Critical Angle & Optical Fibres',
-    sourceBadge: 'CBSE Class XII Core Derivation',
-    content: `[STATEMENT]
-1. **Apparent Depth:** An object at real depth $h_1$ in a denser medium of refractive index $n$ viewed nearly normally from air appears raised to an apparent depth $h_2 = \\frac{h_1}{n}$, with normal shift $\\Delta h = h_1\\left(1 - \\frac{1}{n}\\right)$.
-2. **Total Internal Reflection (TIR):** When light travels from an optically **denser medium ($n_1$)** to an optically **rarer medium ($n_2 < n_1$)** at an angle of incidence $i$ exceeding the **critical angle $i_c$**, the ray is completely reflected back into the denser medium:
-$$\\sin i_c = \\frac{n_2}{n_1} = \\frac{1}{n_{12}}$$
-[/STATEMENT]
+    blockType: 'concept',
+    blockLabel: 'PHENOMENON & APPLICATIONS',
+    title: '9.4 Total Internal Reflection & Applications (Prisms & Optical Fibres)',
+    sourceBadge: 'NCERT §9.4',
+    pyqTag: 'Rationalized 2026–27 • Eq. (9.7) • Fig. 9.5',
+    content: `<div id="ch9-tir" class="scroll-mt-32 c11-notes-lines">
+<p>When light travels from an optically denser medium toward a rarer medium, the refracted ray bends away from the normal; beyond the critical angle, <strong>100% of the light reflects internally</strong>.</p>
+<p><strong>Condition 1 (Denser to Rarer):</strong> Light must travel from an <strong>optically denser medium ($n_1$)</strong> toward an <strong>optically rarer medium ($n_2 &lt; n_1$)</strong>.</p>
+<p><strong>Condition 2 (Angle Exceeds Critical):</strong> The angle of incidence in the denser medium must <strong>strictly exceed the critical angle ($i &gt; i_c$)</strong>.</p>
+<p><strong>Critical Angle ($i_c$):</strong> The angle of incidence in the denser medium giving grazing emergence ($r = 90^\\circ$). Setting $n_1 \\sin i_c = n_2 \\sin 90^\\circ$ yields:</p>
+</div>
 
-[DIAGRAM:TOTAL_INTERNAL_REFLECTION_FIBRE]
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\sin i_c = \\frac{n_2}{n_1} = \\frac{1}{n_{12}} \\quad \\xrightarrow{\\text{rarer = air}} \\quad \\sin i_c = \\frac{1}{n}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.7)">(9.7)</span>
+</div>
+<div class="flux-key-eq-meta">Critical Angle Relation &middot; NCERT Table 9.1: Water $48.75^\\circ$ &middot; Crown $41.14^\\circ$ &middot; Flint $37.31^\\circ$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$i_c$</dt><dd class="flux-where-desc">Critical angle for the denser–rarer interface <span class="flux-where-unit">(deg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$n_1,\\ n_2$</dt><dd class="flux-where-desc">Indices of denser and rarer media ($n_1 &gt; n_2$) <span class="flux-where-unit">(dimensionless)</span></dd></div>
+</dl>
+</div>
+</div>
 
-[DERIVATION]
-**1. Real vs. Apparent Depth ($h_2 = \\frac{h_1}{n}$):**
-Consider a point object $O$ at the bottom of a tank of water (refractive index $n_1 = n$) at real depth $AO = h_1$ below the air surface ($n_2 = 1$). A ray from $O$ incident at small angle $i$ refracts into air at angle $r > i$, appearing to diverge from virtual image $I$ at apparent depth $AI = h_2$.
-By Snell’s law for paraxial rays ($\\sin i \\approx \\tan i = \\frac{AB}{h_1}$ and $\\sin r \\approx \\tan r = \\frac{AB}{h_2}$):
-$$n \\sin i = 1 \\cdot \\sin r \\implies n\\left(\\frac{AB}{h_1}\\right) = \\frac{AB}{h_2} \\implies h_2 = \\frac{h_1}{n}$$
-$$\\text{Normal Shift } \\Delta h = h_1 - h_2 = h_1\\left(1 - \\frac{1}{n}\\right)$$
+<div class="c11-notes-lines">
+<h3>9.4.1 Two Rationalized Technological Applications</h3>
+<p><strong>Totally Reflecting Glass Prisms ($45^\\circ\\text{–}90^\\circ\\text{–}45^\\circ$):</strong> For glass ($n \\approx 1.5$), $i_c \\approx 42^\\circ &lt; 45^\\circ$, enabling <strong>$90^\\circ$ turns</strong> (periscopes), <strong>$180^\\circ$ returns</strong> (Porro binoculars), and erecting prisms—superior to silvered mirrors with <strong>100% reflection</strong> and zero ghost images.</p>
+<p><strong>Optical Fibres (Telecom &amp; Endoscopy):</strong> Ultra-pure silica <strong>core</strong> ($n_{\\text{core}}$) surrounded by a lower-index <strong>cladding</strong> ($n_{\\text{clad}} &lt; n_{\\text{core}}$) guides light via repeated lossless TIR along curved paths over kilometres with minimal attenuation.</p>
+</div>
 
----
-
-**2. Critical Angle ($i_c$) & Two Essential Conditions for Total Internal Reflection:**
-Consider a ray travelling from a denser medium ($n_1$) into a rarer medium ($n_2 < n_1$), as shown in Figure 9.2a. By Snell’s law, $n_1 \\sin i = n_2 \\sin r \\implies \\sin r = \\frac{n_1}{n_2}\\sin i > \\sin i$.
-- As $i$ increases, the angle of refraction $r$ increases until at a specific angle of incidence $i = i_c$ (the **Critical Angle**), the refracted ray grazes the interface ($r = 90^\\circ, \\sin 90^\\circ = 1$):
-  $$n_1 \\sin i_c = n_2 \\sin 90^\\circ \\implies \\sin i_c = \\frac{n_2}{n_1} = \\frac{1}{n_{12}}$$
-- **Two Essential Conditions for TIR:**
-  1. Light must travel from an **optically denser medium to an optically rarer medium** ($n_1 > n_2$).
-  2. The angle of incidence in the denser medium must **exceed the critical angle** ($i > i_c$).
-
----
-
-**3. Optical Fibres (Construction & Working, Figure 9.2b):**
-An optical fibre consists of a thin cylindrical glass/quartz **core** of higher refractive index $n_1$ surrounded by a coaxial **cladding** of slightly lower refractive index $n_2 < n_1$, protected by an outer plastic buffer jacket.
-- Light entering one end at an angle within the acceptance cone strikes the core–cladding boundary at $i > i_c = \\sin^{-1}(n_2/n_1)$ and undergoes repeated **Total Internal Reflections** with virtually zero attenuation, emerging from the far end even when the fibre is bent.
-[/DERIVATION]
-
-[RESULT]
-$$h_{\\text{apparent}} = \\frac{h_{\\text{real}}}{n}, \\qquad \\sin i_c = \\frac{n_2}{n_1} = \\frac{1}{n_{12}}, \\qquad R_{\\text{circle of illuminance}} = h\\tan i_c = \\frac{h}{\\sqrt{n^2 - 1}}$$
-[/RESULT]`,
-  },
-
-  {
-    id: 'xii-9-der-3',
-    classLevel: 'XII',
-    chapterNum: 9,
-    category: 'derivations',
-    title:
-      '9.3 Refraction at a Convex Spherical Surface Separating Two Media (n₂/v − n₁/u = (n₂ − n₁)/R)',
-    sourceBadge: 'CBSE Class XII Core Derivation',
-    content: `[STATEMENT]
-For paraxial rays refracting from a medium of refractive index $n_1$ into a medium of refractive index $n_2$ across a spherical interface of radius of curvature $R$, the object distance $u$ and image distance $v$ are related by:
-$$\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}$$
-[/STATEMENT]
-
-[DIAGRAM:SPHERICAL_SURFACE_REFRACTION]
-
-[DERIVATION]
-Consider a convex spherical refracting surface of small aperture and radius of curvature $R$ (center of curvature $C$, pole $P$) separating a rarer medium of refractive index $n_1$ from a denser medium of refractive index $n_2$, as shown in Figure 9.3. Let a point object $O$ on the principal axis form a real image $I$ in medium $n_2$.
-
-1. **Small-Angle Tangents in Right Triangles $\\triangle NMO$, $\\triangle NMC$, and $\\triangle NMI$:**
-   Drop perpendicular $NM$ onto the principal axis. Since the aperture is small, angles $\\alpha, \\beta, \\gamma$ are small, so $\\alpha \\approx \\tan\\alpha$, $\\beta \\approx \\tan\\beta$, and $\\gamma \\approx \\tan\\gamma$:
-   $$\\alpha \\approx \\tan\\alpha = \\frac{NM}{OM}, \\qquad \\gamma \\approx \\tan\\gamma = \\frac{NM}{MC}, \\qquad \\beta \\approx \\tan\\beta = \\frac{NM}{MI}$$
-
-2. **Relating $i$ and $r$ to $\\alpha, \\beta, \\gamma$ via Exterior Angle Theorem:**
-   - In $\\triangle NOC$, the exterior angle is $i$:
-     $$i = \\alpha + \\gamma$$
-   - In $\\triangle NCI$, the exterior angle is $\\gamma$:
-     $$\\gamma = r + \\beta \\implies r = \\gamma - \\beta$$
-
-3. **Applying Snell’s Law for Paraxial Rays:**
-   By Snell’s law, $n_1 \\sin i = n_2 \\sin r$. For small angles, $\\sin i \\approx i$ and $\\sin r \\approx r$:
-   $$n_1 i = n_2 r \\implies n_1(\\alpha + \\gamma) = n_2(\\gamma - \\beta)$$
-   $$n_1 \\alpha + n_2 \\beta = (n_2 - n_1)\\gamma$$
-   Substituting the expressions for $\\alpha, \\beta, \\gamma$ and cancelling the common numerator $NM$:
-   $$\\frac{n_1}{OM} + \\frac{n_2}{MI} = \\frac{n_2 - n_1}{MC}$$
-
-4. **Applying the New Cartesian Sign Convention ($M \\approx P$):**
-   Since the aperture is small, $M$ is very close to the pole $P$:
-   - Object distance: $OM \\approx OP = -u$
-   - Image distance: $MI \\approx PI = +v$
-   - Radius of curvature: $MC \\approx PC = +R$
-   Substituting these signed distances yields the fundamental spherical refraction equation:
-   $$\\frac{n_1}{-u} + \\frac{n_2}{+v} = \\frac{n_2 - n_1}{+R} \\implies \\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}$$
-[/DERIVATION]
-
-[RESULT]
-$$\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}$$
-[/RESULT]
-
-[TIP]
-**Swapping Media ($n_1 \\leftrightarrow n_2$):** This formula applies when light travels **from $n_1$ to $n_2$**. When light exits a glass lens back into air at the second surface, light travels **from $n_2$ to $n_1$**, so you must interchange $n_1$ and $n_2$ in the formula:
-$$\\frac{n_1}{v} - \\frac{n_2}{v_1} = \\frac{n_1 - n_2}{R_2} = -\\frac{n_2 - n_1}{R_2}$$
-[/TIP]`,
+${renderCh9DiagramHtml('fig_9_5_tir_prisms_optical_fibre')}`,
   },
 
   {
@@ -897,8 +1029,8 @@ $$\\frac{n_1}{v} - \\frac{n_2}{v_1} = \\frac{n_1 - n_2}{R_2} = -\\frac{n_2 - n_1
     chapterNum: 9,
     category: 'derivations',
     title:
-      '9.4 Lens Maker’s Formula & Thin Lens Equation (Two-Surface Spherical Refraction Derivation)',
-    sourceBadge: 'CBSE Class XII Core Derivation',
+      '9.5 Refraction at Spherical Surfaces & Thin Lenses (Phase 2)',
+    sourceBadge: 'NCERT §9.5 (Phase 2)',
     content: `[STATEMENT]
 For a thin lens of refractive index $n_2$ placed in a surrounding medium of refractive index $n_1$ (relative refractive index $n_{21} = \\frac{n_2}{n_1}$) bounded by two spherical surfaces of radii of curvature $R_1$ and $R_2$, the focal length $f$ is given by the **Lens Maker’s Formula**:
 $$\\frac{1}{f} = (n_{21} - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = \\left(\\frac{n_2}{n_1} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$
@@ -953,56 +1085,13 @@ $$\\frac{1}{f} = \\left(\\frac{n_2}{n_1} - 1\\right)\\left(\\frac{1}{R_1} - \\fr
   },
 
   {
-    id: 'xii-9-der-5',
-    classLevel: 'XII',
-    chapterNum: 9,
-    category: 'derivations',
-    title:
-      '9.5 Equivalent Focal Length, Power & Magnification of Thin Lenses in Contact',
-    sourceBadge: 'CBSE Class XII Core Derivation',
-    content: `[STATEMENT]
-When two thin coaxial lenses of focal lengths $f_1$ and $f_2$ (and optical powers $P_1, P_2$) are placed in contact, the combination behaves as a single thin lens of **equivalent focal length $f_{\\text{eq}}$**, **equivalent power $P_{\\text{eq}}$**, and **total magnification $m$**:
-$$\\frac{1}{f_{\\text{eq}}} = \\frac{1}{f_1} + \\frac{1}{f_2}, \\qquad P_{\\text{eq}} = P_1 + P_2, \\qquad m = m_1 \\times m_2$$
-[/STATEMENT]
-
-[DIAGRAM:THIN_LENSES_IN_CONTACT]
-
-[DERIVATION]
-Consider two thin lenses $L_1$ and $L_2$ of focal lengths $f_1$ and $f_2$ placed coaxially in contact, with a point object $O$ placed on the principal axis at distance $u$ from the first lens $L_1$ (Figure 9.5).
-
-1. **Image Formation by the First Lens $L_1$ Alone:**
-   In the absence of the second lens $L_2$, the first lens $L_1$ forms an intermediate image $I_1$ at distance $v_1$. By the thin lens formula:
-   $$\\frac{1}{v_1} - \\frac{1}{u} = \\frac{1}{f_1} \\qquad \\text{--- (1)}$$
-
-2. **Image Formation by the Second Lens $L_2$:**
-   Since the lenses are very thin and in contact, the intermediate image $I_1$ acts as a **virtual object** at distance $v_1$ for the second lens $L_2$, which converges the rays to form the final image $I$ at distance $v$. Applying the thin lens formula to $L_2$:
-   $$\\frac{1}{v} - \\frac{1}{v_1} = \\frac{1}{f_2} \\qquad \\text{--- (2)}$$
-
-3. **Adding Equations (1) and (2):**
-   $$\\left(\\frac{1}{v_1} - \\frac{1}{u}\\right) + \\left(\\frac{1}{v} - \\frac{1}{v_1}\\right) = \\frac{1}{f_1} + \\frac{1}{f_2}$$
-   $$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f_1} + \\frac{1}{f_2}$$
-   If the two-lens system is replaced by a single **equivalent lens** of focal length $f_{\\text{eq}}$ that forms the image of object at $u$ at the same position $v$, then $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f_{\\text{eq}}}$. Comparing the two equations gives:
-   $$\\frac{1}{f_{\\text{eq}}} = \\frac{1}{f_1} + \\frac{1}{f_2} \\implies f_{\\text{eq}} = \\frac{f_1 f_2}{f_1 + f_2}$$
-   In terms of optical power $P = \\frac{1}{f}$:
-   $$P_{\\text{eq}} = P_1 + P_2$$
-   For $n$ thin lenses in contact:
-   $$\\frac{1}{f_{\\text{eq}}} = \\frac{1}{f_1} + \\frac{1}{f_2} + \\dots + \\frac{1}{f_n}, \\qquad P_{\\text{eq}} = P_1 + P_2 + \\dots + P_n$$
-   and total linear magnification is the product $m = \\frac{h_{\\text{final}}}{h_o} = \\left(\\frac{h_1}{h_o}\\right)\\left(\\frac{h_{\\text{final}}}{h_1}\\right) = m_1 \\cdot m_2$.
-[/DERIVATION]
-
-[RESULT]
-$$\\frac{1}{f_{\\text{eq}}} = \\frac{1}{f_1} + \\frac{1}{f_2}, \\qquad P_{\\text{eq}} = P_1 + P_2, \\qquad m = m_1 \\times m_2$$
-[/RESULT]`,
-  },
-
-  {
     id: 'xii-9-der-6',
     classLevel: 'XII',
     chapterNum: 9,
     category: 'derivations',
     title:
-      '9.6 Refraction Through a Triangular Glass Prism & Derivation of the Prism Formula',
-    sourceBadge: 'CBSE Class XII Core Derivation',
+      '9.6 Refraction Through a Prism (Phase 2)',
+    sourceBadge: 'NCERT §9.6 (Phase 2)',
     content: `[STATEMENT]
 For a monochromatic ray refracting through a triangular prism of refracting angle $A$ and relative refractive index $n_{21}$, the angles of incidence ($i$), emergence ($e$), internal refractions ($r_1, r_2$), and deviation ($\\delta$) satisfy:
 $$r_1 + r_2 = A, \\qquad \\delta = i + e - A$$
@@ -1016,20 +1105,20 @@ $$n_{21} = \\frac{n_2}{n_1} = \\frac{\\sin\\left(\\frac{A + D_m}{2}\\right)}{\\s
 Consider a triangular prism $ABC$ of refracting angle $A$ (Figure 9.6a). A ray $PQ$ incident at angle $i$ on face $AB$ refracts along $QR$ at angle $r_1$, strikes face $AC$ at angle $r_2$, and emerges along $RS$ at angle of emergence $e$. Let the normals at $Q$ and $R$ intersect at $N$, and let the forward extension of $PQ$ meet the backward extension of $RS$ at angle of deviation $\\delta$.
 
 1. **Relation Between $r_1, r_2,$ and Prism Angle $A$:**
-   - In cyclic quadrilateral $AQNR$, since the normals at $Q$ and $R$ make $90^\\circ$ with the prism faces ($\angle AQN = \angle ARN = 90^\circ$):
+   - In cyclic quadrilateral $AQNR$, since the normals at $Q$ and $R$ make $90^\\circ$ with the prism faces ($\\angle AQN = \\angle ARN = 90^\\circ$):
      $$\\angle A + \\angle QNR = 180^\\circ \\qquad \\text{--- (1)}$$
    - In $\\triangle QNR$, the sum of interior angles is $180^\\circ$:
      $$r_1 + r_2 + \\angle QNR = 180^\\circ \\qquad \\text{--- (2)}$$
    Comparing Equations (1) and (2) gives:
    $$r_1 + r_2 = A \\qquad \\text{--- (3)}$$
 
-2. **Relation for Angle of Deviation ($\delta$):**
+2. **Relation for Angle of Deviation ($\\delta$):**
    The total deviation $\\delta$ is the exterior angle of $\\triangle MQR$, which equals the sum of the two interior deviations at faces $Q$ and $R$:
    $$\\delta = (i - r_1) + (e - r_2) = (i + e) - (r_1 + r_2)$$
    Substituting $r_1 + r_2 = A$:
    $$\\delta = i + e - A \\implies i + e = A + \\delta \\qquad \\text{--- (4)}$$
 
-3. **Condition for Minimum Deviation ($\delta = D_m$, Figure 9.6b):**
+3. **Condition for Minimum Deviation ($\\delta = D_m$, Figure 9.6b):**
    From the $\\delta$ vs. $i$ curve, for any general deviation $\\delta$, there are two angles of incidence ($i$ and $e$, by the principle of reversibility of light). At the unique minimum deviation point $\\delta = D_m$, the two angles merge so the ray passes symmetrically through the prism (parallel to the base $BC$ if equilateral/isosceles):
    $$i = e \\quad \\text{and} \\quad r_1 = r_2 = r$$
    Substituting these into Equations (3) and (4):
@@ -1050,62 +1139,13 @@ $$r_1 + r_2 = A, \\qquad \\delta = i + e - A, \\qquad n_{21} = \\frac{\\sin\\lef
   },
 
   {
-    id: 'xii-9-der-7',
-    classLevel: 'XII',
-    chapterNum: 9,
-    category: 'derivations',
-    title:
-      '9.7 Simple Microscope (Magnifying Glass): Ray Diagrams & Magnifying Power at Near Point D and at Infinity',
-    sourceBadge: 'CBSE Class XII Core Derivation',
-    content: `[STATEMENT]
-A **Simple Microscope** is a converging lens of short focal length $f$. Its **angular magnification (magnifying power) $m = \\frac{\\theta_i}{\\theta_o}$** is:
-1. **When the virtual image is formed at the Near Point $D = 25\\text{ cm}$:**
-   $$m = 1 + \\frac{D}{f}$$
-2. **When the virtual image is formed at Infinity (Normal Adjustment):**
-   $$m = \\frac{D}{f}$$
-[/STATEMENT]
-
-[DIAGRAM:SIMPLE_MICROSCOPE_RAYS]
-
-[DERIVATION]
-**1. Definition of Angular Magnification & Unaided Visual Angle ($\theta_o$):**
-When a small object of height $h$ is held at the **least distance of distinct vision (near point $D = 25\text{ cm}$)** without any lens, it subtends the maximum unaided visual angle $\\theta_o$ at the eye:
-$$\\tan\\theta_o \\approx \\theta_o = \\frac{h}{D}$$
-
----
-
-**2. Case I: Virtual Magnified Image Formed at the Near Point ($v = -D$, Figure 9.7a)**
-The object $AB$ is placed inside the principal focus $F$ at distance $u < f$ so that a virtual, erect, magnified image $A'B'$ is formed at distance $v = -D$.
-- Here the linear magnification equals the angular magnification:
-  $$m = \\frac{v}{u}$$
-- From the thin lens equation $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$, multiplying through by $v$:
-  $$1 - \\frac{v}{u} = \\frac{v}{f} \\implies m = \\frac{v}{u} = 1 - \\frac{v}{f}$$
-- Substituting $v = -D$ (by Cartesian sign convention):
-  $$m = 1 - \\left(\\frac{-D}{f}\\right) = 1 + \\frac{D}{f}$$
-
----
-
-**3. Case II: Final Image Formed at Infinity — Normal Adjustment ($u = f, v = \\infty$, Figure 9.7b)**
-For relaxed, unstrained viewing, the object $AB$ of height $h$ is placed right at the focal point $F$ ($u = f$), so emergent rays are parallel and form the image at infinity ($v = \\infty$).
-- The angle $\\theta_i$ subtended by the image at the eye (held close to the lens) is:
-  $$\\tan\\theta_i \\approx \\theta_i = \\frac{h}{f}$$
-- Dividing $\\theta_i$ by $\\theta_o = \\frac{h}{D}$ gives the angular magnification in normal adjustment:
-  $$m = \\frac{\\theta_i}{\\theta_o} = \\frac{h / f}{h / D} = \\frac{D}{f}$$
-[/DERIVATION]
-
-[RESULT]
-$$m_{\\text{near point } (v = -D)} = 1 + \\frac{D}{f}, \\qquad m_{\\text{infinity } (v = \\infty)} = \\frac{D}{f}$$
-[/RESULT]`,
-  },
-
-  {
     id: 'xii-9-der-8',
     classLevel: 'XII',
     chapterNum: 9,
     category: 'derivations',
     title:
-      '9.8 Compound Microscope (Ray Diagram, Working & Magnifying Power at Near Point D and at Infinity)',
-    sourceBadge: 'CBSE Class XII Core Derivation',
+      '9.7 Optical Instruments (Microscopes & Telescopes — Phase 3)',
+    sourceBadge: 'NCERT §9.7 (Phase 3)',
     content: `[STATEMENT]
 A **Compound Microscope** uses two coaxial converging lenses: an **objective** of very short focal length $f_o$ and small aperture, and an **eyepiece** of moderate focal length $f_e$ ($f_e > f_o$) and larger aperture. Its total magnifying power is $m = m_o \\times m_e$:
 1. **Final Image at Near Point ($v_e = -D$):**
@@ -1148,52 +1188,40 @@ $$m_{D} = \\frac{v_o}{|u_o|}\\left(1 + \\frac{D}{f_e}\\right) \\approx \\frac{L}
   },
 
   {
-    id: 'xii-9-der-9',
+    id: 'xii-9-not-fs',
     classLevel: 'XII',
     chapterNum: 9,
     category: 'derivations',
-    title:
-      '9.9 Astronomical Telescope (Refracting & Cassegrain Reflecting Types: Ray Diagrams, Magnifying Power & Advantages)',
-    sourceBadge: 'CBSE Class XII Core Derivation',
-    content: `[STATEMENT]
-An **Astronomical Telescope** is an optical instrument used to observe distant celestial objects. It consists of an **objective** of **large focal length $f_o$ and large aperture** and an **eyepiece** of **small focal length $f_e$ and small aperture** ($f_o \\gg f_e$).
-1. **Normal Adjustment (Final Image at Infinity):**
-   $$m = \\frac{\\beta}{\\alpha} = \\frac{f_o}{f_e}, \\qquad \\text{Tube Length } L = f_o + f_e$$
-2. **Final Image at Near Point ($v_e = -D$):**
-   $$m = \\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right), \\qquad \\text{Tube Length } L = f_o + |u_e| = f_o + \\frac{D f_e}{D + f_e}$$
-[/STATEMENT]
+    blockType: 'formula',
+    blockLabel: 'FORMULA SHEET',
+    title: 'Formula Sheet: Complete Ch 9 Symbols, Formulas & Sign Conventions',
+    sourceBadge: 'Master Sheet (Phase 1)',
+    pyqTag: 'Equations (9.1)–(9.7) • Expanded in Phases 2–3',
+    content: `<div id="ch9-formula-sheet" class="scroll-mt-32 c11-notes-lines">
+<p>Quick revision sheet for Class XII Chapter 9 (<em>Ray Optics and Optical Instruments</em>) covering all <strong>Phase 1 equations (9.1)–(9.7)</strong> and sign conventions. Thin lenses, prism &amp; optical instruments join in Phases 2–3.</p>
+</div>
 
-[DIAGRAM:ASTRONOMICAL_TELESCOPE_CASSEGRAIN]
-
-[DERIVATION]
-**1. Refracting Astronomical Telescope & Magnifying Power Derivation (Figure 9.9a):**
-- **Working:** Parallel rays from a distant star at infinity ($u_o = \\infty$) subtend a small angle $\\alpha$ at the objective and converge at its second focal plane to form a real, inverted, diminished image $A'B'$ of height $h$ at distance $v_o = f_o$.
-- **Case I — Normal Adjustment (Final Image at Infinity):**
-  The eyepiece is positioned so that $A'B'$ lies exactly at its first principal focus $F_e$ ($|u_e| = f_e$), so that the final image is formed at infinity and the separation between the lenses is $L = f_o + f_e$.
-  From right triangles $\\triangle OA'B'$ and $\\triangle EA'B'$ for small angles:
-  $$\\tan\\alpha \\approx \\alpha = \\frac{h}{f_o}, \\qquad \\tan\\beta \\approx \\beta = \\frac{h}{f_e}$$
-  Therefore, the angular magnification (magnifying power) is:
-  $$m = \\frac{\\beta}{\\alpha} = \\frac{h / f_e}{h / f_o} = \\frac{f_o}{f_e}$$
-
-- **Case II — Final Image at Least Distance of Distinct Vision ($v_e = -D$):**
-  Here $A'B'$ lies inside $F_e$ at distance $|u_e|$ such that $\\frac{1}{-D} - \\frac{1}{-u_e} = \\frac{1}{f_e} \\implies \\frac{1}{u_e} = \\frac{1}{f_e} + \\frac{1}{D} = \\frac{1}{f_e}\\left(1 + \\frac{f_e}{D}\\right)$.
-  Since $\\beta = \\frac{h}{u_e}$ and $\\alpha = \\frac{h}{f_o}$:
-  $$m = \\frac{\\beta}{\\alpha} = \\frac{f_o}{u_e} = \\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right)$$
-
----
-
-**2. Cassegrain Reflecting Telescope & Its Advantages Over Refracting Telescopes (Figure 9.9b):**
-In a Cassegrain reflecting telescope, light from a distant star reflects off a large **concave parabolic primary mirror** (with a central hole) onto a smaller **convex secondary mirror**, which reflects the converging beam through the central hole to the eyepiece.
-- **Four Key Advantages of Reflecting Telescopes Over Refracting Telescopes:**
-  1. **Zero Chromatic Aberration:** Mirrors reflect all wavelengths equally, whereas glass lenses suffer from dispersion (chromatic aberration).
-  2. **Elimination of Spherical Aberration:** Polishing the primary mirror into a **paraboloidal** surface completely eliminates spherical aberration.
-  3. **Lighter & Easier Mechanical Support:** A mirror requires grinding/polishing on only one surface and can be supported across its entire back face, whereas a heavy glass lens can only be supported around its thin rim.
-  4. **Higher Light-Gathering & Resolving Power:** Large mirror diameters ($D_{\\text{aperture}} \\sim 5\\text{–}10\\text{ m}$) collect far more light ($\\propto D_{\\text{aperture}}^2$) and achieve higher angular resolution ($\\Delta\\theta = \\frac{1.22\\lambda}{D_{\\text{aperture}}}$).
-[/DERIVATION]
-
-[RESULT]
-$$m_{\\infty} = \\frac{f_o}{f_e} \\; (L = f_o + f_e), \\qquad m_{D} = \\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right) \\; \\left(L = f_o + \\frac{D f_e}{D + f_e}\\right)$$
-[/RESULT]`,
+<div class="overflow-x-auto my-3">
+<table class="w-full text-left border-collapse text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Eq.</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Concept / Law</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Formula</th>
+<th class="px-3 py-2 font-bold border-b border-slate-200 dark:border-slate-700">Key Note / Sign</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="px-3 py-2 font-mono">(9.1)</td><td class="px-3 py-2 font-semibold">Focal Length</td><td class="px-3 py-2">$f = R/2$</td><td class="px-3 py-2">Concave $f &lt; 0$; Convex $f &gt; 0$</td></tr>
+<tr><td class="px-3 py-2 font-mono">(9.2)</td><td class="px-3 py-2 font-semibold">Mirror Equation</td><td class="px-3 py-2">$1/v + 1/u = 1/f$</td><td class="px-3 py-2">Distances measured from pole $P$</td></tr>
+<tr><td class="px-3 py-2 font-mono">(9.3)</td><td class="px-3 py-2 font-semibold">Mirror Magnification</td><td class="px-3 py-2">$m = h'/h = -v/u = f/(f-u)$</td><td class="px-3 py-2">$m &lt; 0$ real; $m &gt; 0$ virtual</td></tr>
+<tr><td class="px-3 py-2 font-mono">(9.4)</td><td class="px-3 py-2 font-semibold">Snell's Law</td><td class="px-3 py-2">$\\sin i / \\sin r = n_{21} = n_2/n_1 = v_1/v_2$</td><td class="px-3 py-2">Frequency $\\nu$ stays constant</td></tr>
+<tr><td class="px-3 py-2 font-mono">(9.5)</td><td class="px-3 py-2 font-semibold">Slab Lateral Shift</td><td class="px-3 py-2">$d = t\\sin(i-r)/\\cos r$</td><td class="px-3 py-2">Emergent ray parallel ($e = i$)</td></tr>
+<tr><td class="px-3 py-2 font-mono">(9.6)</td><td class="px-3 py-2 font-semibold">Apparent Depth</td><td class="px-3 py-2">$h_2 = h_1/n,\\ \\Delta h = h_1(1-1/n)$</td><td class="px-3 py-2">Near-normal viewing from air</td></tr>
+<tr><td class="px-3 py-2 font-mono">(9.7)</td><td class="px-3 py-2 font-semibold">Critical Angle (TIR)</td><td class="px-3 py-2">$\\sin i_c = n_2/n_1 = 1/n$</td><td class="px-3 py-2">Requires $n_1 &gt; n_2$ and $i &gt; i_c$</td></tr>
+</tbody>
+</table>
+</div>`,
   },
 
   /* ------------------------------------------------------------------------
