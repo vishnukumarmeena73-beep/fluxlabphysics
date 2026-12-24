@@ -1,5 +1,6 @@
 import { PhysicsEntry, PrebuiltDiagram } from './types';
 import { renderCh12DiagramHtml } from '../components/Ch12AtomsDiagrams';
+import { renderCh12ProblemDiagramHtml } from '../components/Ch12ProblemDiagrams';
 import {
   SCI_FONT_SANS,
   SCI_FONT_SERIF,
@@ -919,49 +920,50 @@ ${renderCh12DiagramHtml('fig_12_6_de_broglie_standing_waves')}
   },
 
   /* ========================================================================
-     2. SELECTED NCERT SOLVED EXAMPLES (4 EXAMPLES)
+     2. SELECTED NCERT EXAMPLES (5 — All Official Rationalized NCERT Examples)
      ======================================================================== */
   {
     id: 'xii-12-ex-1',
     classLevel: 'XII',
     chapterNum: 12,
     category: 'examples',
-    title: 'NCERT Example 12.1 / 12.2: Atomic-to-Solar Scale Analogy & Closest Approach ($r_0$) in Gold',
-    sourceBadge: 'NCERT Solved Example 12.1 & 12.2',
-    content: `[STATEMENT]
-(a) (**Example 12.1**) In Rutherford's nuclear model of the atom, the nucleus (radius about $10^{-15}\\text{ m}$) is analogous to the Sun about which the electron moves in orbit (radius $\\approx 10^{-10}\\text{ m}$) like the Earth orbits around the Sun. If the dimensions of the solar system had the same proportions as those of the atom, would the Earth be closer to or farther away from the Sun than it actually is? The radius of the Earth's orbit is about $1.5 \\times 10^{11}\\text{ m}$ and the radius of the Sun is taken as $7 \\times 10^8\\text{ m}$.
-(b) (**Example 12.2**) In a Geiger–Marsden experiment, what is the distance of closest approach to the nucleus of a $7.7\\text{ MeV}$ $\\alpha$-particle before it comes momentarily to rest and reverses its direction? (Target is gold, $Z = 79$; also compute for $K = 2.5\\text{ MeV}$).
-[/STATEMENT]
-
-[DERIVATION]
-**Part (a): Solar System vs. Atomic Proportions**
-- Ratio of orbital radius to nuclear radius in an atom:
-  $$\\frac{R_{\\text{atom}}}{R_{\\text{nuc}}} = \\frac{10^{-10}\\text{ m}}{10^{-15}\\text{ m}} = 10^5$$
-- If the Solar System had the same $10^5$ scaling factor relative to the Sun's radius ($R_{\\text{Sun}} = 7 \\times 10^8\\text{ m}$), the hypothetical orbital radius of the Earth would be:
-  $$R_{\\text{Earth}}' = 10^5 \\times R_{\\text{Sun}} = 10^5 \\times (7 \\times 10^8\\text{ m}) = 7 \\times 10^{13}\\text{ m}$$
-- Since the actual Earth–Sun distance is only $1.5 \\times 10^{11}\\text{ m}$, the Earth would be **much farther away** from the Sun (by a factor of $\\approx 467$). This highlights that an atom contains a vastly greater proportion of empty space than even the Solar System!
-
----
-
-**Part (b): Distance of Closest Approach ($r_0$) for Gold ($Z = 79$)**
-Using the closest-approach formula:
-$$r_0 = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2 Z e^2}{K}$$
-1. **For $K = 7.7\\text{ MeV} = 7.7 \\times 10^6 \\times 1.6 \\times 10^{-19}\\text{ J} = 1.232 \\times 10^{-12}\\text{ J}$:**
-   $$r_0 = \\frac{(9.0 \\times 10^9) \\times 2 \\times 79 \\times (1.6 \\times 10^{-19})^2}{1.232 \\times 10^{-12}}$$
-   $$r_0 = \\frac{3.64 \\times 10^{-26}}{1.232 \\times 10^{-12}} \\approx 2.95 \\times 10^{-14}\\text{ m} = 29.5\\text{ fm} \\approx 30\\text{ fm}$$
-2. **For $K = 2.5\\text{ MeV}$:**
-   Since $r_0 \\propto \\frac{1}{K}$:
-   $$r_0(2.5\\text{ MeV}) = 29.5\\text{ fm} \\times \\frac{7.7}{2.5} \\approx 91\\text{ fm} = 9.1 \\times 10^{-14}\\text{ m}$$
-[/DERIVATION]
-
-[RESULT]
-**(a)** The Earth would be **much farther away** ($7 \\times 10^{13}\\text{ m}$ vs. actual $1.5 \\times 10^{11}\\text{ m}$).
-**(b)** $r_0 = 3.0 \\times 10^{-14}\\text{ m} = 30\\text{ fm}$ (for $7.7\\text{ MeV}$); $r_0 = 9.1 \\times 10^{-14}\\text{ m} = 91\\text{ fm}$ (for $2.5\\text{ MeV}$).
-[/RESULT]
-
-[TIP]
-**Fermi (Femto-metre) Unit:** Nuclear dimensions are always expressed in **fermi ($\\text{fm}$)**, where $1\\text{ fm} = 10^{-15}\\text{ m}$. Notice that the actual gold nuclear radius is $R \\approx 6\\text{ fm}$, which is well inside $r_0 = 30\\text{ fm}$, confirming that the $\\alpha$-particle reverses purely by electrostatic Coulomb repulsion without nuclear contact.
-[/TIP]`,
+    title: 'Empty Space: Nuclear Atom vs. Solar System',
+    sourceBadge: 'NCERT Example 12.1',
+    pyqTag: 'Atomic Scale • Empty Space Analogy',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>In Rutherford's nuclear model, the nucleus ($r \\approx 10^{-15}\\text{ m}$) is analogous to the Sun ($R_\\odot \\approx 7 \\times 10^8\\text{ m}$), and the electron orbit ($r \\approx 10^{-10}\\text{ m}$) is analogous to Earth's orbit ($1.5 \\times 10^{11}\\text{ m}$).</p>
+<p>If the Solar System had the same scale ratio as an atom, would Earth be closer to or farther from the Sun than it actually is?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 12.1 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$r_{\\text{nuc}} \\approx 10^{-15}\\text{ m},\\ r_{\\text{atom}} \\approx 10^{-10}\\text{ m}$</div>
+<div class="flux-sol-given-item">$R_\\odot \\approx 7 \\times 10^8\\text{ m}$</div>
+<div class="flux-sol-given-item">$R_{\\text{Earth, actual}} = 1.5 \\times 10^{11}\\text{ m}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Geometric scale similarity: $R'_{\\text{Earth}} / R_\\odot = r_{\\text{atom}} / r_{\\text{nuc}}$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\frac{r_{\\text{atom}}}{r_{\\text{nuc}}} &= \\frac{10^{-10}\\text{ m}}{10^{-15}\\text{ m}} = 10^5 \\\\[6pt]
+R'_{\\text{Earth}} &= 10^5 \\times (7 \\times 10^8\\text{ m}) = 7 \\times 10^{13}\\text{ m} \\\\[6pt]
+\\frac{R'_{\\text{Earth}}}{R_{\\text{Earth, actual}}} &= \\frac{7 \\times 10^{13}}{1.5 \\times 10^{11}} \\approx 467
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>Earth would be <strong>farther away</strong> at $\\mathbf{7 \\times 10^{13}\\text{ m}}$—over <strong>$460\\times$ farther</strong> than its actual orbit. &nbsp;&bull;&nbsp; <em>Insight:</em> An atom holds a vastly greater fraction of empty space than the Solar System.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -969,44 +971,47 @@ $$r_0 = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2 Z e^2}{K}$$
     classLevel: 'XII',
     chapterNum: 12,
     category: 'examples',
-    title: 'NCERT Example 12.3: Orbital Radius & Velocity of the Electron in a Hydrogen Atom from Ionisation Energy',
-    sourceBadge: 'NCERT Solved Example 12.3',
-    content: `[STATEMENT]
-It is found experimentally that $13.6\\text{ eV}$ energy is required to separate a hydrogen atom into a proton and an electron. Compute the **orbital radius** and the **velocity** of the electron in a hydrogen atom.
-[/STATEMENT]
-
-[DERIVATION]
-**Given Data:**
--Since $13.6\\text{ eV}$ energy is required to ionise the hydrogen atom, the total energy of the electron in the ground orbit is:
-  $$E = -13.6\\text{ eV} = -13.6 \\times 1.6 \\times 10^{-19}\\text{ J} = -2.176 \\times 10^{-18}\\text{ J}$$
-- Mass of electron, $m = 9.11 \\times 10^{-31}\\text{ kg}$
-- $\\frac{1}{4\\pi\\varepsilon_0} = 9.0 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$, $e = 1.6 \\times 10^{-19}\\text{ C}$
-
----
-
-**Step 1: Calculation of Orbital Radius ($r$)**
-From the total energy expression for a circular Coulomb orbit:
-$$E = -\\frac{e^2}{8\\pi\\varepsilon_0 r} = -\\frac{1}{2}\\left(\\frac{1}{4\\pi\\varepsilon_0}\\right)\\frac{e^2}{r}$$
-Solving for $r$:
-$$r = -\\frac{1}{2}\\left(\\frac{1}{4\\pi\\varepsilon_0}\\right)\\frac{e^2}{E} = \\frac{0.5 \\times (9.0 \\times 10^9) \\times (1.6 \\times 10^{-19})^2}{2.176 \\times 10^{-18}}$$
-$$r = \\frac{1.152 \\times 10^{-28}}{2.176 \\times 10^{-18}} \\approx 5.29 \\times 10^{-11}\\text{ m} = 0.53\\,\\text{\\AA}$$
-
----
-
-**Step 2: Calculation of Orbital Velocity ($v$)**
-Since kinetic energy is $K = \\frac{1}{2} m v^2 = -E = +2.176 \\times 10^{-18}\\text{ J}$:
-$$v = \\sqrt{\\frac{2 K}{m}} = \\sqrt{\\frac{2 \\times 2.176 \\times 10^{-18}\\text{ J}}{9.11 \\times 10^{-31}\\text{ kg}}}$$
-$$v = \\sqrt{4.777 \\times 10^{12}} \\approx 2.19 \\times 10^6\\text{ m s}^{-1} \\approx 2.2 \\times 10^6\\text{ m s}^{-1}$$
-[/DERIVATION]
-
-[RESULT]
-**Orbital radius:** $r = 5.3 \\times 10^{-11}\\text{ m} = 0.53\\,\\text{\\AA}$
-**Orbital velocity:** $v = 2.2 \\times 10^6\\text{ m s}^{-1}$
-[/RESULT]
-
-[TIP]
-**Energy-to-Speed Shortcut:** Instead of plugging $r$ back into $\\frac{mv^2}{r} = \\frac{ke^2}{r^2}$ to find $v$, always use the virial relation $K = \\frac{1}{2}mv^2 = -E$ directly! It saves time and eliminates rounding errors.
-[/TIP]`,
+    title: 'Distance of Closest Approach of a 7.7 MeV α-Particle',
+    sourceBadge: 'NCERT Example 12.2',
+    pyqTag: 'Geiger–Marsden • Nuclear Size Bound',
+    questionDiagram: renderCh12ProblemDiagramHtml('ex122_q'),
+    solutionDiagram: renderCh12ProblemDiagramHtml('ex122_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>In a Geiger–Marsden experiment, find the distance of closest approach ($d$) of a $7.7\\text{ MeV}$ $\\alpha$-particle to a stationary gold nucleus ($Z = 79$) before it comes momentarily to rest and reverses direction.</p>
+<p>(Take $1/(4\\pi\\varepsilon_0) = 9.0 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$, $e = 1.6 \\times 10^{-19}\\text{ C}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 12.2 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$K = 7.7\\text{ MeV} = 1.232 \\times 10^{-12}\\text{ J}$</div>
+<div class="flux-sol-given-item">$Z = 79,\\ q_1 = 2e,\\ q_2 = Ze$</div>
+<div class="flux-sol-given-item">$1/(4\\pi\\varepsilon_0) = 9.0 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$</div>
+<div class="flux-sol-given-item">$e = 1.6 \\times 10^{-19}\\text{ C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Energy conservation at turning point ($v = 0$): $K = 2Ze^2 / (4\\pi\\varepsilon_0 d)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+K &= 7.7 \\times 10^6 \\times 1.6 \\times 10^{-19}\\text{ J} = 1.232 \\times 10^{-12}\\text{ J} \\\\[6pt]
+d &= \\frac{1}{4\\pi\\varepsilon_0}\\frac{2 Z e^2}{K} \\\\[6pt]
+  &= \\frac{9.0 \\times 10^9 \\times 2(79)(1.6 \\times 10^{-19})^2}{1.232 \\times 10^{-12}} \\\\[6pt]
+  &= \\frac{3.64 \\times 10^{-26}}{1.232 \\times 10^{-12}} \\approx 3.0 \\times 10^{-14}\\text{ m} = 30\\text{ fm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$d = \\mathbf{3.0 \\times 10^{-14}\\text{ m}}$ (<strong>$30\\text{ fm}$</strong>). &nbsp;&bull;&nbsp; <em>Insight:</em> Since actual gold radius $R_{\\text{Au}} \\approx 6\\text{ fm} &lt; 30\\text{ fm}$, scattering remains purely Coulombic.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1014,33 +1019,45 @@ $$v = \\sqrt{4.777 \\times 10^{12}} \\approx 2.19 \\times 10^6\\text{ m s}^{-1} 
     classLevel: 'XII',
     chapterNum: 12,
     category: 'examples',
-    title: 'NCERT Example 12.4: Classical Revolution Frequency of the Electron in a Hydrogen Atom',
-    sourceBadge: 'NCERT Solved Example 12.4',
-    content: `[STATEMENT]
-According to the classical electromagnetic theory, calculate the initial frequency of the light emitted by the electron revolving around a proton in a hydrogen atom. (Given from Example 12.3: orbital radius $r = 5.3 \\times 10^{-11}\\text{ m}$ and orbital speed $v = 2.2 \\times 10^6\\text{ m s}^{-1}$).
-[/STATEMENT]
-
-[DERIVATION]
-**1. Principle of Classical Radiation Frequency:**
-In classical electrodynamics, the frequency $\\nu$ of electromagnetic waves radiated by a charge revolving in a circular orbit is equal to its **orbital frequency of revolution ($f_{\\text{rev}}$)** around the nucleus.
-
----
-
-**2. Calculation of Orbital Frequency ($\\nu$):**
-With orbital speed $v = 2.2 \\times 10^6\\text{ m s}^{-1}$ and circumference $2\\pi r = 2\\pi (5.3 \\times 10^{-11}\\text{ m})$:
-$$\\nu = \\frac{v}{2\\pi r} = \\frac{2.2 \\times 10^6\\text{ m s}^{-1}}{2 \\times 3.1416 \\times (5.3 \\times 10^{-11}\\text{ m})}$$
-$$\\nu = \\frac{2.2 \\times 10^6}{3.33 \\times 10^{-10}} \\approx 6.6 \\times 10^{15}\\text{ Hz}$$
-[/DERIVATION]
-
-[RESULT]
-$$\\nu = 6.6 \\times 10^{15}\\text{ Hz} \\quad (\\text{in the far ultraviolet region})$$
-[/RESULT]
-
-[TIP]
-**Scaling of Orbital Period ($T_n$) and Frequency ($\\nu_n$) with $n$ and $Z$:**
-Since $r_n \\propto \\frac{n^2}{Z}$ and $v_n \\propto \\frac{Z}{n}$, the orbital time period $T_n = \\frac{2\\pi r_n}{v_n}$ and frequency $\\nu_n = \\frac{1}{T_n}$ scale as:
-$$T_n \\propto \\frac{n^3}{Z^2} \\qquad \\text{and} \\qquad \\nu_n \\propto \\frac{Z^2}{n^3}$$
-[/TIP]`,
+    title: 'Ground-State Hydrogen Orbit Radius & Electron Speed',
+    sourceBadge: 'NCERT Example 12.3',
+    pyqTag: 'Bound Orbit • Radius & Speed',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Experimentally, $13.6\\text{ eV}$ of energy is required to separate a hydrogen atom into a proton and an electron. Compute the orbital radius ($r$) and orbital velocity ($v$) of the electron in the hydrogen atom.</p>
+<p>(Take $m_e = 9.11 \\times 10^{-31}\\text{ kg}$, $e = 1.6 \\times 10^{-19}\\text{ C}$, $1/(4\\pi\\varepsilon_0) = 9.0 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 12.3 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$E = -13.6\\text{ eV} = -2.18 \\times 10^{-18}\\text{ J}$</div>
+<div class="flux-sol-given-item">$m_e = 9.11 \\times 10^{-31}\\text{ kg}$</div>
+<div class="flux-sol-given-item">$e = 1.6 \\times 10^{-19}\\text{ C}$</div>
+<div class="flux-sol-given-item">$1/(4\\pi\\varepsilon_0) = 9.0 \\times 10^9\\text{ N m}^2\\text{ C}^{-2}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Total energy $E = -e^2 / (8\\pi\\varepsilon_0 r)$ and centripetal balance $m_e v^2 / r = e^2 / (4\\pi\\varepsilon_0 r^2)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+r &= -\\frac{e^2}{8\\pi\\varepsilon_0 E} = -\\frac{(9.0 \\times 10^9)(1.6 \\times 10^{-19})^2}{2(-2.18 \\times 10^{-18})} \\\\[6pt]
+  &= \\frac{2.304 \\times 10^{-28}}{4.36 \\times 10^{-18}} \\approx 5.3 \\times 10^{-11}\\text{ m} \\\\[6pt]
+v &= \\frac{e}{\\sqrt{4\\pi\\varepsilon_0 m_e r}} = (1.6 \\times 10^{-19})\\sqrt{\\frac{9.0 \\times 10^9}{(9.11 \\times 10^{-31})(5.3 \\times 10^{-11})}} \\\\[6pt]
+  &\\approx 2.2 \\times 10^6\\text{ m s}^{-1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$r = \\mathbf{5.3 \\times 10^{-11}\\text{ m}}$ ($0.53\\text{ Å}$) &nbsp;&bull;&nbsp; $v = \\mathbf{2.2 \\times 10^6\\text{ m s}^{-1}}$. &nbsp;&bull;&nbsp; <em>Insight:</em> Matches Bohr's ground-state predictions $a_0$ and $v_1$ directly.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1048,93 +1065,127 @@ $$T_n \\propto \\frac{n^3}{Z^2} \\qquad \\text{and} \\qquad \\nu_n \\propto \\fr
     classLevel: 'XII',
     chapterNum: 12,
     category: 'examples',
-    title: 'NCERT Example 12.5: Wavelengths of the First Four Spectral Lines in the Balmer & Lyman Series',
-    sourceBadge: 'NCERT Solved Example 12.5',
-    content: `[STATEMENT]
-Using the Rydberg formula, calculate the wavelengths of the **first four spectral lines** in the **Balmer series** ($H_\\alpha, H_\\beta, H_\\gamma, H_\\delta$) and in the **Lyman series** of the hydrogen spectrum. (Take $R = 1.097 \\times 10^7\\text{ m}^{-1}$ or $\\frac{1}{R} = 91.16\\text{ nm}$).
-[/STATEMENT]
+    title: 'Classical Electromagnetic Radiation Frequency of Orbiting Electron',
+    sourceBadge: 'NCERT Example 12.4',
+    pyqTag: 'Classical Orbit Frequency',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>According to classical electromagnetic theory, calculate the initial frequency of the light emitted by the electron revolving around a proton in a hydrogen atom ($r = 5.3 \\times 10^{-11}\\text{ m}$, $v = 2.2 \\times 10^6\\text{ m s}^{-1}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 12.4 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$r = 5.3 \\times 10^{-11}\\text{ m}$</div>
+<div class="flux-sol-given-item">$v = 2.2 \\times 10^6\\text{ m s}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Classically, emitted wave frequency equals orbital revolution frequency: $\\nu = v / (2\\pi r)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\nu &= \\frac{v}{2\\pi r} = \\frac{2.2 \\times 10^6}{2\\pi(5.3 \\times 10^{-11})} \\\\[6pt]
+    &= \\frac{2.2 \\times 10^6}{3.33 \\times 10^{-10}} \\approx 6.6 \\times 10^{15}\\text{ Hz}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\nu = \\mathbf{6.6 \\times 10^{15}\\text{ Hz}}$ (extreme UV region). &nbsp;&bull;&nbsp; <em>Insight:</em> Classical theory predicts this frequency would climb continuously as the electron spirals inward.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[DERIVATION]
-**1. Rydberg Formula for Hydrogen ($Z = 1$):**
-$$\\frac{1}{\\lambda} = R \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right) \\implies \\lambda = \\frac{1}{R} \\left(\\frac{n_i^2 n_f^2}{n_i^2 - n_f^2}\\right)$$
-where $\\frac{1}{R} = \\frac{1}{1.097 \\times 10^7\\text{ m}^{-1}} = 9.116 \\times 10^{-8}\\text{ m} = 91.16\\text{ nm}$.
-
----
-
-**2. Part (A): First Four Lines of the Balmer Series ($n_f = 2$, $n_i = 3, 4, 5, 6$):**
-For $n_f = 2$, $\\frac{4}{R} = 4 \\times 91.16\\text{ nm} = 364.6\\text{ nm}$, so $\\lambda_{n_i} = (364.6\\text{ nm}) \\frac{n_i^2}{n_i^2 - 4}$:
-1. **First Line ($H_\\alpha, n_i = 3 \\to 2$):**
-   $$\\lambda_\\alpha = 364.6 \\times \\frac{9}{9 - 4} = 364.6 \\times \\frac{9}{5} = 656.3\\text{ nm} \\quad (\\text{Red})$$
-2. **Second Line ($H_\\beta, n_i = 4 \\to 2$):**
-   $$\\lambda_\\beta = 364.6 \\times \\frac{16}{16 - 4} = 364.6 \\times \\frac{4}{3} = 486.1\\text{ nm} \\quad (\\text{Blue-green / Cyan})$$
-3. **Third Line ($H_\\gamma, n_i = 5 \\to 2$):**
-   $$\\lambda_\\gamma = 364.6 \\times \\frac{25}{25 - 4} = 364.6 \\times \\frac{25}{21} = 434.1\\text{ nm} \\quad (\\text{Blue-violet})$$
-4. **Fourth Line ($H_\\delta, n_i = 6 \\to 2$):**
-   $$\\lambda_\\delta = 364.6 \\times \\frac{36}{36 - 4} = 364.6 \\times \\frac{9}{8} = 410.2\\text{ nm} \\quad (\\text{Violet})$$
-
----
-
-**3. Part (B): First Four Lines of the Lyman Series ($n_f = 1$, $n_i = 2, 3, 4, 5$):**
-For $n_f = 1$, $\\lambda_{n_i} = (91.16\\text{ nm}) \\frac{n_i^2}{n_i^2 - 1}$:
-1. **First Line ($L_\\alpha, n_i = 2 \\to 1$):** $\\lambda_{21} = 91.16 \\times \\frac{4}{3} = 121.5\\text{ nm} = 1215\\,\\text{\\AA}$
-2. **Second Line ($L_\\beta, n_i = 3 \\to 1$):** $\\lambda_{31} = 91.16 \\times \\frac{9}{8} = 102.6\\text{ nm} = 1026\\,\\text{\\AA}$
-3. **Third Line ($L_\\gamma, n_i = 4 \\to 1$):** $\\lambda_{41} = 91.16 \\times \\frac{16}{15} = 97.2\\text{ nm} = 972\\,\\text{\\AA}$
-4. **Fourth Line ($L_\\delta, n_i = 5 \\to 1$):** $\\lambda_{51} = 91.16 \\times \\frac{25}{24} = 95.0\\text{ nm} = 950\\,\\text{\\AA}$
-[/DERIVATION]
-
-[RESULT]
-**Balmer Series ($n_f = 2$):** $H_\\alpha = 656.3\\text{ nm}$, $H_\\beta = 486.1\\text{ nm}$, $H_\\gamma = 434.1\\text{ nm}$, $H_\\delta = 410.2\\text{ nm}$
-**Lyman Series ($n_f = 1$):** $L_\\alpha = 121.5\\text{ nm}$, $L_\\beta = 102.6\\text{ nm}$, $L_\\gamma = 97.2\\text{ nm}$, $L_\\delta = 95.0\\text{ nm}$
-[/RESULT]
-
-[TIP]
-**Time-Saving Identity ($\\frac{1}{R} = 91.16\\text{ nm}$):** Never divide by $1.097 \\times 10^7$ repeatedly in an exam! Just memorise $\\frac{1}{R} = 91.16\\text{ nm}$ ($= 911.6\\,\\text{\\AA}$). Every hydrogen wavelength is then a simple rational multiple of $91.16\\text{ nm}$.
-[/TIP]`,
+  {
+    id: 'xii-12-ex-5',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'examples',
+    title: 'Bohr Quantum Number for an Earth-Orbiting Satellite',
+    sourceBadge: 'NCERT Example 12.5',
+    pyqTag: 'Correspondence Principle • Angular Momentum',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A $10\\text{ kg}$ satellite circles Earth once every $2\\text{ h}$ in an orbit of radius $8000\\text{ km}$. Assuming Bohr's angular momentum quantisation applies to satellites just as to electrons, find the quantum number ($n$) of the satellite's orbit.</p>
+<p>(Take $h = 6.626 \\times 10^{-34}\\text{ J s}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Example 12.5 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m = 10\\text{ kg}$</div>
+<div class="flux-sol-given-item">$r = 8000\\text{ km} = 8.0 \\times 10^6\\text{ m}$</div>
+<div class="flux-sol-given-item">$T = 2\\text{ h} = 7200\\text{ s}$</div>
+<div class="flux-sol-given-item">$h = 6.626 \\times 10^{-34}\\text{ J s}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Bohr quantisation with $v = 2\\pi r / T$: $m v r = n h / (2\\pi)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+m\\left(\\frac{2\\pi r}{T}\\right)r &= \\frac{n h}{2\\pi} \\\\[6pt]
+n &= \\frac{4\\pi^2 m r^2}{T h} \\\\[6pt]
+  &= \\frac{4\\pi^2 (10)(8.0 \\times 10^6)^2}{(7200)(6.626 \\times 10^{-34})} \\\\[6pt]
+  &= \\frac{2.527 \\times 10^{16}}{4.771 \\times 10^{-30}} \\approx 5.3 \\times 10^{45}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$n = \\mathbf{5.3 \\times 10^{45}}$. &nbsp;&bull;&nbsp; <em>Insight:</em> Because $n$ is astronomically large, adjacent levels merge smoothly—illustrating Bohr's correspondence limit.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   /* ========================================================================
-     3. SELECTED NCERT EXERCISES (4 EXERCISES)
+     3. SELECTED NCERT EXERCISES (8 — Rationalized 2026–27 NCERT 12.1–12.8)
      ======================================================================== */
   {
     id: 'xii-12-exc-1',
     classLevel: 'XII',
     chapterNum: 12,
     category: 'exercises',
-    title: 'NCERT Exercise 12.3 / 12.4: Shortest Wavelength in Paschen Series & Transition Frequency',
-    sourceBadge: 'NCERT Back Exercise 12.3 & 12.4',
-    content: `[STATEMENT]
-(a) (**Exercise 12.3**) What is the shortest wavelength present in the Paschen series of spectral lines?
-(b) (**Exercise 12.4**) A difference of $2.3\\text{ eV}$ separates two energy levels in an atom. What is the frequency of radiation emitted when the atom makes a transition from the upper level to the lower level?
-[/STATEMENT]
-
-[DERIVATION]
-**Part (a): Shortest Wavelength ($\\lambda_{\\text{min}}$) in the Paschen Series**
-For the Paschen series, the final state is $n_f = 3$.
-The **shortest wavelength** (series limit) corresponds to the maximum energy transition, which occurs when the electron jumps from **$n_i = \\infty$ to $n_f = 3$**:
-$$\\frac{1}{\\lambda_{\\text{min}}} = R \\left(\\frac{1}{3^2} - \\frac{1}{\\infty^2}\\right) = \\frac{R}{9}$$
-Therefore:
-$$\\lambda_{\\text{min}} = \\frac{9}{R} = \\frac{9}{1.097 \\times 10^7\\text{ m}^{-1}} = 8.204 \\times 10^{-7}\\text{ m} = 820.4\\text{ nm}$$
-
----
-
-**Part (b): Frequency of Emitted Radiation for $\\Delta E = 2.3\\text{ eV}$**
-**Given:**
-$$\\Delta E = E_i - E_f = 2.3\\text{ eV} = 2.3 \\times 1.6 \\times 10^{-19}\\text{ J} = 3.68 \\times 10^{-19}\\text{ J}$$
-By Bohr's frequency condition $h\\nu = \\Delta E$:
-$$\\nu = \\frac{\\Delta E}{h} = \\frac{3.68 \\times 10^{-19}\\text{ J}}{6.63 \\times 10^{-34}\\text{ J s}} \\approx 5.55 \\times 10^{14}\\text{ Hz} \\approx 5.6 \\times 10^{14}\\text{ Hz}$$
-[/DERIVATION]
-
-[RESULT]
-**(a) Shortest wavelength in Paschen series:** $\\lambda_{\\text{min}} = 820.4\\text{ nm}$ (Near Infrared)
-**(b) Emitted radiation frequency:** $\\nu = 5.6 \\times 10^{14}\\text{ Hz}$
-[/RESULT]
-
-[TIP]
-**Ratio of Shortest to Longest Wavelength in Any Series ($n_f$):**
-- Shortest wavelength ($n_i = \\infty$): $\\lambda_{\\text{min}} = \\frac{n_f^2}{R}$
-- Longest wavelength ($n_i = n_f + 1$): $\\lambda_{\\text{max}} = \\frac{n_f^2 (n_f + 1)^2}{(2n_f + 1)R}$
-- Ratio: $\\frac{\\lambda_{\\text{min}}}{\\lambda_{\\text{max}}} = \\frac{2n_f + 1}{(n_f + 1)^2}$ (which is $\\frac{3}{4}$ for Lyman, $\\frac{5}{9}$ for Balmer, and $\\frac{7}{16}$ for Paschen).
-[/TIP]`,
+    title: "Thomson's Model vs. Rutherford's Model (5-Part Comparison)",
+    sourceBadge: 'NCERT Ex. 12.1',
+    pyqTag: 'Atomic Models • Conceptual Comparison',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Choose the correct alternative from the bracketed words in each statement comparing Thomson's and Rutherford's models:</p>
+<p><strong>(a)</strong> The sizes of atoms in Thomson's model are (much greater than / no different from / much less than) those in Rutherford's model.</p>
+<p><strong>(b)</strong> In the ground state of (Thomson's / Rutherford's) model, electrons are in stable equilibrium, whereas in (Thomson's / Rutherford's) model they always experience a net force.</p>
+<p><strong>(c)</strong> A classical atom based on (Thomson's / Rutherford's) model is doomed to collapse.</p>
+<p><strong>(d)</strong> An atom has a nearly continuous mass distribution in (Thomson's / Rutherford's) model, but a highly non-uniform mass distribution in (Thomson's / Rutherford's) model.</p>
+<p><strong>(e)</strong> The positively charged part of the atom possesses most of the mass in (Rutherford's / both the) models.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 12.1 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+<div class="c11-notes-lines">
+<p><strong>(a) no different from:</strong> Both models describe an atom of radius $\\sim 10^{-10}\\text{ m}$.</p>
+<p><strong>(b) Thomson's; Rutherford's:</strong> Static electrons balance inside Thomson's positive sphere; orbiting electrons in Rutherford's model always feel centripetal attraction.</p>
+<p><strong>(c) Rutherford's:</strong> Accelerating orbiting electrons radiate EM waves classically and spiral inward in $\\sim 10^{-8}\\text{ s}$.</p>
+<p><strong>(d) Thomson's; Rutherford's:</strong> Uniform positive sphere vs. dense central nucleus containing virtually all mass.</p>
+<p><strong>(e) both the:</strong> Electrons carry negligible mass ($m_e \\ll m_{\\text{nucleus}}$) in every atomic model.</p>
+</div>
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> no different from &bull; <strong>(b)</strong> Thomson's, Rutherford's &bull; <strong>(c)</strong> Rutherford's &bull; <strong>(d)</strong> Thomson's, Rutherford's &bull; <strong>(e)</strong> both the models.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1142,41 +1193,33 @@ $$\\nu = \\frac{\\Delta E}{h} = \\frac{3.68 \\times 10^{-19}\\text{ J}}{6.63 \\t
     classLevel: 'XII',
     chapterNum: 12,
     category: 'exercises',
-    title: 'NCERT Exercise 12.5: Kinetic and Potential Energies of the Electron in the Ground State of Hydrogen',
-    sourceBadge: 'NCERT Back Exercise 12.5',
-    content: `[STATEMENT]
-The ground state energy of a hydrogen atom is $-13.6\\text{ eV}$. What are the **kinetic** and **potential** energies of the electron in this state?
-[/STATEMENT]
-
-[DERIVATION]
-**Given:**
-Total mechanical energy of the electron in the ground state ($n = 1$) of hydrogen:
-$$E_1 = -13.6\\text{ eV}$$
-
----
-
-**Step 1: Kinetic Energy ($K_1$) in the Ground State**
-For any circular orbit bound by an inverse-square Coulomb force, the kinetic energy $K$ and total energy $E$ are related by:
-$$K_1 = -E_1$$
-Substituting $E_1 = -13.6\\text{ eV}$:
-$$K_1 = -(-13.6\\text{ eV}) = +13.6\\text{ eV}$$
-
----
-
-**Step 2: Electrostatic Potential Energy ($U_1$) in the Ground State**
-Since total energy is $E_1 = K_1 + U_1$ (and $U_1 = 2 E_1 = -2 K_1$):
-$$U_1 = 2 E_1 = 2 \\times (-13.6\\text{ eV}) = -27.2\\text{ eV}$$
-*(Check: $K_1 + U_1 = +13.6\\text{ eV} + (-27.2\\text{ eV}) = -13.6\\text{ eV} = E_1$).*
-[/DERIVATION]
-
-[RESULT]
-**Kinetic Energy:** $K_1 = +13.6\\text{ eV}$
-**Potential Energy:** $U_1 = -27.2\\text{ eV}$
-[/RESULT]
-
-[TIP]
-**What if the Zero of Potential Energy is Shifted?** In competitive exams, if a problem redefines the **potential energy in the ground state to be zero** ($U_1' = 0$), we must add $+27.2\\text{ eV}$ to all potential and total energies ($E_1' = +13.6\\text{ eV}, E_\\infty' = +27.2\\text{ eV}$), while the **kinetic energy $K_n$ and all energy differences $\\Delta E$ remain completely unchanged**!
-[/TIP]`,
+    title: 'Gold Foil Replaced by Solid Hydrogen Sheet',
+    sourceBadge: 'NCERT Ex. 12.2',
+    pyqTag: 'Elastic Collision • Mass Ratio',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Suppose the $\\alpha$-particle scattering experiment is repeated using a thin sheet of solid hydrogen in place of gold foil. What scattering result would you expect?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 12.2 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Elastic collision kinematics: a heavier projectile ($m_1 &gt; m_2$) hitting a lighter stationary target cannot rebound backward.</div>
+</div>
+<div class="flux-sol-steps">
+<div class="c11-notes-lines">
+<p>A hydrogen nucleus (proton) is roughly <strong>$4$ times lighter</strong> than an incoming $\\alpha$-particle ($m_p \\approx m_\\alpha / 4$).</p>
+<p>During a collision, the heavy $\\alpha$-particle simply knocks the light proton forward and continues moving forward with reduced speed.</p>
+</div>
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>No large-angle scattering or backward rebound ($\\theta \\ge 90^\\circ$) would occur.</strong> &nbsp;&bull;&nbsp; <em>Insight:</em> Heavy target nuclei (like gold, $A = 197$) are essential to reveal nuclear back-scattering.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1184,44 +1227,41 @@ $$U_1 = 2 E_1 = 2 \\times (-13.6\\text{ eV}) = -27.2\\text{ eV}$$
     classLevel: 'XII',
     chapterNum: 12,
     category: 'exercises',
-    title: 'NCERT Exercise 12.6: Photon Wavelength & Frequency for Ground-to-$n=4$ Excitation in Hydrogen',
-    sourceBadge: 'NCERT Back Exercise 12.6',
-    content: `[STATEMENT]
-A hydrogen atom initially in the ground level absorbs a photon, which excites it to the $n = 4$ level. Determine the **wavelength** and **frequency** of the photon.
-[/STATEMENT]
-
-[DERIVATION]
-**Step 1: Energies of the Ground Level ($n_1 = 1$) and $n_2 = 4$ Level**
-Using $E_n = -\\frac{13.6}{n^2}\\text{ eV}$:
-- For the ground state ($n_1 = 1$):
-  $$E_1 = -13.60\\text{ eV}$$
-- For the $n_2 = 4$ state:
-  $$E_4 = -\\frac{13.60}{4^2} = -\\frac{13.60}{16} = -0.85\\text{ eV}$$
-
----
-
-**Step 2: Energy Absorbed From the Photon ($\\Delta E$)**
-$$\\Delta E = E_4 - E_1 = -0.85\\text{ eV} - (-13.60\\text{ eV}) = 12.75\\text{ eV}$$
-Converting $\\Delta E$ into Joules:
-$$\\Delta E = 12.75 \\times 1.6 \\times 10^{-19}\\text{ J} = 2.04 \\times 10^{-18}\\text{ J}$$
-
----
-
-**Step 3: Frequency ($\\nu$) and Wavelength ($\\lambda$) of the Absorbed Photon**
-1. **Frequency ($\\nu$):**
-   $$\\nu = \\frac{\\Delta E}{h} = \\frac{2.04 \\times 10^{-18}\\text{ J}}{6.63 \\times 10^{-34}\\text{ J s}} \\approx 3.08 \\times 10^{15}\\text{ Hz}$$
-2. **Wavelength ($\\lambda$):**
-   $$\\lambda = \\frac{c}{\\nu} = \\frac{3.0 \\times 10^8\\text{ m s}^{-1}}{3.08 \\times 10^{15}\\text{ s}^{-1}} \\approx 9.74 \\times 10^{-8}\\text{ m} = 97.4\\text{ nm} = 974\\,\\text{\\AA}$$
-[/DERIVATION]
-
-[RESULT]
-**Photon frequency:** $\\nu = 3.08 \\times 10^{15}\\text{ Hz}$
-**Photon wavelength:** $\\lambda = 9.74 \\times 10^{-8}\\text{ m} = 97.4\\text{ nm}$ (Lyman-$\\gamma$ UV line)
-[/RESULT]
-
-[TIP]
-**How Many Emission Lines Can Follow This $n = 1 \\to 4$ Excitation?** Once an ensemble of hydrogen atoms is excited to $n = 4$, de-excitation back to the ground state can produce up to $N = \\frac{n(n-1)}{2} = \\frac{4 \\times 3}{2} = 6$ distinct spectral lines ($3$ in Lyman, $2$ in Balmer, and $1$ in Paschen).
-[/TIP]`,
+    title: 'Radiation Frequency from a 2.3 eV Energy-Level Transition',
+    sourceBadge: 'NCERT Ex. 12.3',
+    pyqTag: 'Bohr Frequency Condition',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A difference of $2.3\\text{ eV}$ separates two energy levels in an atom. Find the frequency of radiation emitted when the atom transitions from the upper level to the lower level.</p>
+<p>(Take $h = 6.626 \\times 10^{-34}\\text{ J s}$, $1\\text{ eV} = 1.6 \\times 10^{-19}\\text{ J}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 12.3 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$\\Delta E = 2.3\\text{ eV} = 3.68 \\times 10^{-19}\\text{ J}$</div>
+<div class="flux-sol-given-item">$h = 6.626 \\times 10^{-34}\\text{ J s}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Bohr's third postulate: $h\\nu = \\Delta E$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta E &= 2.3 \\times 1.6 \\times 10^{-19}\\text{ J} = 3.68 \\times 10^{-19}\\text{ J} \\\\[6pt]
+\\nu &= \\frac{\\Delta E}{h} = \\frac{3.68 \\times 10^{-19}}{6.626 \\times 10^{-34}} \\approx 5.55 \\times 10^{14}\\text{ Hz}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\nu = \\mathbf{5.55 \\times 10^{14}\\text{ Hz}}$ ($\\approx 5.6 \\times 10^{14}\\text{ Hz}$). &nbsp;&bull;&nbsp; <em>Insight:</em> Falls in the visible green–yellow region ($\\lambda \\approx 540\\text{ nm}$).</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
@@ -1229,175 +1269,679 @@ $$\\Delta E = 12.75 \\times 1.6 \\times 10^{-19}\\text{ J} = 2.04 \\times 10^{-1
     classLevel: 'XII',
     chapterNum: 12,
     category: 'exercises',
-    title: 'NCERT Exercise 12.7 / 12.9: Orbital Speeds, Time Periods & 12.5 eV Electron-Beam Excitation of Hydrogen',
-    sourceBadge: 'NCERT Back Exercise 12.7 & 12.9',
-    content: `[STATEMENT]
-(a) (**Exercise 12.7**) Using the Bohr's model, calculate the speed of the electron in a hydrogen atom in the $n = 1, 2,$ and $3$ levels, and calculate the orbital period in each of these levels.
-(b) (**Exercise 12.9**) A $12.5\\text{ eV}$ electron beam is used to bombard gaseous hydrogen at room temperature. What series of wavelengths will be emitted?
-[/STATEMENT]
+    title: 'Kinetic & Potential Energy of Ground-State Hydrogen Electron',
+    sourceBadge: 'NCERT Ex. 12.4',
+    pyqTag: 'Bound Orbit Energies',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The ground-state energy of a hydrogen atom is $-13.6\\text{ eV}$. What are the kinetic and potential energies of the electron in this state?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 12.4 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Total energy, $E = -13.6\\text{ eV}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Coulomb virial relations for any circular bound orbit: $K = -E$ and $U = 2E$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+K &= -E = -(-13.6\\text{ eV}) = +13.6\\text{ eV} \\\\[6pt]
+U &= 2E = 2(-13.6\\text{ eV}) = -27.2\\text{ eV} \\\\[6pt]
+\\text{Check: } K + U &= +13.6 - 27.2 = -13.6\\text{ eV}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$K = \\mathbf{+13.6\\text{ eV}}$ &nbsp;&bull;&nbsp; $U = \\mathbf{-27.2\\text{ eV}}$. &nbsp;&bull;&nbsp; <em>Insight:</em> Kinetic energy is always positive; potential energy is negative and twice as large in magnitude.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[DERIVATION]
-**Part (a): Orbital Speeds ($v_n$) and Orbital Periods ($T_n$) for $n = 1, 2, 3$**
-1. **Orbital Speeds ($v_n = \\frac{v_1}{n}$):**
-   - For $n = 1$: $v_1 = \\frac{e^2}{2\\varepsilon_0 h} = 2.19 \\times 10^6\\text{ m s}^{-1}$
-   - For $n = 2$: $v_2 = \\frac{v_1}{2} = \\frac{2.19 \\times 10^6}{2} = 1.095 \\times 10^6\\text{ m s}^{-1} \\approx 1.10 \\times 10^6\\text{ m s}^{-1}$
-   - For $n = 3$: $v_3 = \\frac{v_1}{3} = \\frac{2.19 \\times 10^6}{3} = 7.30 \\times 10^5\\text{ m s}^{-1}$
+  {
+    id: 'xii-12-exc-5',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'exercises',
+    title: 'Ground-State Hydrogen Excited to n = 4 Level',
+    sourceBadge: 'NCERT Ex. 12.5',
+    pyqTag: 'Photon Absorption • UV Transition',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A hydrogen atom initially in the ground level absorbs a photon that excites it to the $n = 4$ level. Determine the wavelength and frequency of the absorbed photon.</p>
+<p>(Take $E_1 = -13.6\\text{ eV}$, $h = 6.626 \\times 10^{-34}\\text{ J s}$, $c = 3.0 \\times 10^8\\text{ m s}^{-1}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 12.5 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$n_i = 1,\\ n_f = 4,\\ E_1 = -13.6\\text{ eV}$</div>
+<div class="flux-sol-given-item">$h = 6.626 \\times 10^{-34}\\text{ J s}$</div>
+<div class="flux-sol-given-item">$c = 3.0 \\times 10^8\\text{ m s}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$E_n = E_1 / n^2$ and $\\Delta E = E_4 - E_1 = h\\nu = hc / \\lambda$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E_4 &= \\frac{-13.6}{4^2} = -0.85\\text{ eV} \\\\[6pt]
+\\Delta E &= E_4 - E_1 = -0.85 - (-13.6) = 12.75\\text{ eV} = 2.04 \\times 10^{-18}\\text{ J} \\\\[6pt]
+\\nu &= \\frac{\\Delta E}{h} = \\frac{2.04 \\times 10^{-18}}{6.626 \\times 10^{-34}} \\approx 3.08 \\times 10^{15}\\text{ Hz} \\\\[6pt]
+\\lambda &= \\frac{c}{\\nu} = \\frac{3.0 \\times 10^8}{3.08 \\times 10^{15}} = 9.74 \\times 10^{-8}\\text{ m} = 97.4\\text{ nm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\lambda = \\mathbf{97.4\\text{ nm}}$ &nbsp;&bull;&nbsp; $\\nu = \\mathbf{3.08 \\times 10^{15}\\text{ Hz}}$. &nbsp;&bull;&nbsp; <em>Insight:</em> Lies in the ultraviolet Lyman region.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-2. **Orbital Time Periods ($T_n = \\frac{2\\pi r_n}{v_n} = n^3 T_1$):**
-   - For $n = 1$ (with $r_1 = 5.29 \\times 10^{-11}\\text{ m}$):
-     $$T_1 = \\frac{2\\pi r_1}{v_1} = \\frac{2\\pi (5.29 \\times 10^{-11}\\text{ m})}{2.19 \\times 10^6\\text{ m s}^{-1}} = 1.52 \\times 10^{-16}\\text{ s}$$
-   - For $n = 2$:
-     $$T_2 = 2^3 T_1 = 8 \\times (1.52 \\times 10^{-16}\\text{ s}) = 1.22 \\times 10^{-15}\\text{ s}$$
-   - For $n = 3$:
-     $$T_3 = 3^3 T_1 = 27 \\times (1.52 \\times 10^{-16}\\text{ s}) = 4.10 \\times 10^{-15}\\text{ s}$$
+  {
+    id: 'xii-12-exc-6',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'exercises',
+    title: 'Bohr Electron Speeds & Orbital Periods (n = 1, 2, 3)',
+    sourceBadge: 'NCERT Ex. 12.6',
+    pyqTag: 'Bohr Orbit Scaling • Speed & Period',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Calculate <strong>(a)</strong> the orbital speed of the electron in a hydrogen atom in the $n = 1$, $n = 2$, and $n = 3$ levels, and <strong>(b)</strong> its orbital period in each of these levels.</p>
+<p>(Take $r_1 = 5.29 \\times 10^{-11}\\text{ m}$, $v_1 = 2.19 \\times 10^6\\text{ m s}^{-1}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 12.6 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$r_1 = 5.29 \\times 10^{-11}\\text{ m}$</div>
+<div class="flux-sol-given-item">$v_1 = 2.19 \\times 10^6\\text{ m s}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Bohr scaling: $v_n = v_1 / n$, $r_n = n^2 r_1$, and $T_n = 2\\pi r_n / v_n = n^3 T_1$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+v_1 &= 2.19 \\times 10^6\\text{ m s}^{-1}, \\qquad v_2 = \\frac{v_1}{2} = 1.09 \\times 10^6\\text{ m s}^{-1}, \\qquad v_3 = \\frac{v_1}{3} = 7.29 \\times 10^5\\text{ m s}^{-1} \\\\[6pt]
+T_1 &= \\frac{2\\pi r_1}{v_1} = \\frac{2\\pi(5.29 \\times 10^{-11})}{2.187 \\times 10^6} = 1.52 \\times 10^{-16}\\text{ s} \\\\[6pt]
+T_2 &= 2^3 T_1 = 8(1.52 \\times 10^{-16}) = 1.22 \\times 10^{-15}\\text{ s} \\\\[6pt]
+T_3 &= 3^3 T_1 = 27(1.52 \\times 10^{-16}) = 4.10 \\times 10^{-15}\\text{ s}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $2.19 \\times 10^6,\\ 1.09 \\times 10^6,\\ 7.29 \\times 10^5\\text{ m s}^{-1}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $1.52 \\times 10^{-16},\\ 1.22 \\times 10^{-15},\\ 4.10 \\times 10^{-15}\\text{ s}$.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
----
+  {
+    id: 'xii-12-exc-7',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'exercises',
+    title: 'Radii of n = 2 and n = 3 Hydrogen Orbits',
+    sourceBadge: 'NCERT Ex. 12.7',
+    pyqTag: 'Bohr Orbit Radius Scaling',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The radius of the innermost electron orbit of a hydrogen atom is $5.3 \\times 10^{-11}\\text{ m}$. What are the radii of the $n = 2$ and $n = 3$ orbits?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 12.7 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$r_1 = 5.3 \\times 10^{-11}\\text{ m}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Quantised Bohr orbit radius: $r_n = n^2 r_1$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+r_2 &= 2^2 r_1 = 4(5.3 \\times 10^{-11}\\text{ m}) = 2.12 \\times 10^{-10}\\text{ m} = 2.12\\text{ Å} \\\\[6pt]
+r_3 &= 3^2 r_1 = 9(5.3 \\times 10^{-11}\\text{ m}) = 4.77 \\times 10^{-10}\\text{ m} = 4.77\\text{ Å}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$r_2 = \\mathbf{2.12 \\times 10^{-10}\\text{ m}}$ ($2.12\\text{ Å}$) &nbsp;&bull;&nbsp; $r_3 = \\mathbf{4.77 \\times 10^{-10}\\text{ m}}$ ($4.77\\text{ Å}$).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-**Part (b): Excitation of Gaseous Hydrogen by a $12.5\\text{ eV}$ Electron Beam**
-At room temperature, hydrogen atoms are in their ground state ($E_1 = -13.6\\text{ eV}$).
-- Theexcitation energies required to reach higher levels from $n = 1$ are:
-  - To $n = 2$: $\\Delta E_{1\\to 2} = -3.40 - (-13.60) = 10.20\\text{ eV}$
-  - To $n = 3$: $\\Delta E_{1\\to 3} = -1.51 - (-13.60) = 12.09\\text{ eV}$
-  - To $n = 4$: $\\Delta E_{1\\to 4} = -0.85 - (-13.60) = 12.75\\text{ eV}$
-
-Since the bombarding electrons have kinetic energy $K = 12.5\\text{ eV}$ (and an electron can transfer *part* of its kinetic energy in an inelastic collision), $12.09\\text{ eV} < 12.5\\text{ eV} < 12.75\\text{ eV}$, so the hydrogen atoms can be excited up to a **maximum quantum state of $n = 3$**.
-
-From $n = 3$, the atoms de-excite via $N = \\frac{3(3-1)}{2} = 3$ transitions:
-1. **Lyman-$\\alpha$ ($n = 2 \\to 1$):** $\\lambda_1 = 121.5\\text{ nm}$
-2. **Lyman-$\\beta$ ($n = 3 \\to 1$):** $\\lambda_2 = 102.6\\text{ nm}$
-3. **Balmer-$\\alpha$ ($n = 3 \\to 2$):** $\\lambda_3 = 656.3\\text{ nm}$
-[/DERIVATION]
-
-[RESULT]
-**(a)** $v_1 = 2.19 \\times 10^6\\text{ m/s}, v_2 = 1.10 \\times 10^6\\text{ m/s}, v_3 = 7.30 \\times 10^5\\text{ m/s}$; $T_1 = 1.52 \\times 10^{-16}\\text{ s}, T_2 = 1.22 \\times 10^{-15}\\text{ s}, T_3 = 4.10 \\times 10^{-15}\\text{ s}$.
-**(b)** Excited up to $n = 3$; emits **2 Lyman lines** ($121.5\\text{ nm}, 102.6\\text{ nm}$) and **1 Balmer line** ($656.3\\text{ nm}$).
-[/RESULT]
-
-[TIP]
-**Crucial Distinction: $12.5\\text{ eV}$ Electron Beam vs. $12.5\\text{ eV}$ Photon Beam:**
-- An **electron** of $12.5\\text{ eV}$ can transfer $10.2\\text{ eV}$ or $12.09\\text{ eV}$ and bounce off with the remaining kinetic energy ($2.3\\text{ eV}$ or $0.41\\text{ eV}$).
-- A **photon** of $12.5\\text{ eV}$ is an all-or-nothing quantum: since $12.5\\text{ eV}$ does not match any exact energy level difference $\\Delta E$, a $12.5\\text{ eV}$ photon **cannot be absorbed at all** by a ground-state hydrogen atom!
-[/TIP]`,
+  {
+    id: 'xii-12-exc-8',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'exercises',
+    title: '12.5 eV Electron Beam Bombarding Hydrogen Gas',
+    sourceBadge: 'NCERT Ex. 12.8',
+    pyqTag: 'Collisional Excitation • Emission Spectrum',
+    solutionDiagram: renderCh12ProblemDiagramHtml('exc128_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A $12.5\\text{ eV}$ electron beam is used to bombard gaseous hydrogen at room temperature. What spectral series and wavelengths will be emitted?</p>
+<p>(Take $E_1 = -13.6\\text{ eV}$, $hc = 1240\\text{ eV nm}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NCERT Ex. 12.8 &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given:</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">Beam energy $= 12.5\\text{ eV}$</div>
+<div class="flux-sol-given-item">$E_1 = -13.6\\text{ eV},\\ hc = 1240\\text{ eV nm}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Compare beam energy with excitation gaps $E_n - E_1$; then apply $\\lambda = hc / \\Delta E$ to each downward transition.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E_3 - E_1 &= -1.51 - (-13.6) = 12.09\\text{ eV} &lt; 12.5\\text{ eV} \\\\[6pt]
+E_4 - E_1 &= -0.85 - (-13.6) = 12.75\\text{ eV} &gt; 12.5\\text{ eV} \\\\[6pt]
+\\lambda_{3\\to 1} &= \\frac{1240}{12.09} \\approx 102.6\\text{ nm} \\quad (\\text{Lyman-}\\beta\\text{, UV}) \\\\[6pt]
+\\lambda_{2\\to 1} &= \\frac{1240}{10.20} \\approx 121.6\\text{ nm} \\quad (\\text{Lyman-}\\alpha\\text{, UV}) \\\\[6pt]
+\\lambda_{3\\to 2} &= \\frac{1240}{1.89} \\approx 656\\text{ nm} \\quad (\\text{Balmer H}_\\alpha\\text{, red})
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>Atoms excite up to <strong>$n = 3$</strong>, emitting <strong>Lyman series</strong> ($\\mathbf{102.6\\text{ nm}}$ and $\\mathbf{121.6\\text{ nm}}$) and <strong>Balmer series</strong> ($\\mathbf{656\\text{ nm}}$, red $H_\\alpha$).</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   /* ========================================================================
-     4. REFERENCE & COMPETITIVE EDGE PROBLEMS (2 PROBLEMS)
+     4. ★ CBQ (12 — HRW, Serway & Jewett, NEET, JEE Main & CBSE Formats)
      ======================================================================== */
   {
-    id: 'xii-12-comp-1',
+    id: 'xii-12-cbq-1',
     classLevel: 'XII',
     chapterNum: 12,
     category: 'competitive',
-    title: 'Halliday, Resnick & Walker: Equivalent Current ($I_n$), Magnetic Moment ($\\mu_n$) & Magnetic Field at the Nucleus ($B_n$)',
-    sourceBadge: 'Halliday, Resnick & Walker — Ch. 39',
-    content: `[STATEMENT]
-(*Adapted from Halliday, Resnick & Walker, Fundamentals of Physics*)
-An electron of mass $m$ and charge $-e$ revolves in the $n^{\\text{th}}$ circular Bohr orbit of a hydrogen-like ion of atomic number $Z$.
-(a) Derive how the **equivalent orbital electric current ($I_n$)**, the **magnetic field at the nucleus ($B_n$)**, and the **orbital magnetic dipole moment ($\\mu_n$)** scale with principal quantum number $n$ and atomic number $Z$.
-(b) Calculate the numerical values of $I_1$ and $B_1$ at the proton in the ground state ($n = 1$) of a hydrogen atom ($r_1 = 0.529\\,\\text{\\AA}$, $v_1 = 2.19 \\times 10^6\\text{ m s}^{-1}$).
-[/STATEMENT]
-
-[DERIVATION]
-**Part (a): Scaling Laws for $I_n$, $B_n$, and $\\mu_n$**
-Recall the Bohr scaling relations for the $n^{\\text{th}}$ stationary orbit:
-$$r_n = a_0 \\frac{n^2}{Z} \\propto \\frac{n^2}{Z}, \\qquad v_n = v_1 \\frac{Z}{n} \\propto \\frac{Z}{n}, \\qquad T_n = \\frac{2\\pi r_n}{v_n} \\propto \\frac{n^3}{Z^2}$$
-
-1. **Equivalent Orbital Current ($I_n$):**
-   A charge $e$ passing any point on the circular orbit once every time period $T_n$ constitutes a steady circular current loop:
-   $$I_n = \\frac{e}{T_n} = \\frac{e v_n}{2\\pi r_n} \\propto \\frac{Z/n}{n^2/Z} \\implies I_n \\propto \\frac{Z^2}{n^3} \\quad \\text{--- (Equation 1)}$$
-
-2. **Magnetic Field Produced at the Center (Nucleus) ($B_n$):**
-   By the Biot–Savart law for a circular current loop of radius $r_n$:
-   $$B_n = \\frac{\\mu_0 I_n}{2 r_n} = \\frac{\\mu_0 e v_n}{4\\pi r_n^2} \\propto \\frac{Z^2 / n^3}{n^2 / Z} \\implies B_n \\propto \\frac{Z^3}{n^5} \\quad \\text{--- (Equation 2)}$$
-
-3. **Orbital Magnetic Dipole Moment ($\\mu_n$):**
-   The magnetic moment of a current loop of area $A_n = \\pi r_n^2$ is:
-   $$\\mu_n = I_n A_n = \\left(\\frac{e v_n}{2\\pi r_n}\\right) (\\pi r_n^2) = \\frac{1}{2} e v_n r_n$$
-   Using the gyromagnetic relation $\\frac{\\mu_n}{L} = \\frac{e}{2m}$ and Bohr's quantisation $L = m v_n r_n = \\frac{n h}{2\\pi}$:
-   $$\\mu_n = \\frac{e}{2m} L = n \\left(\\frac{e h}{4\\pi m}\\right) = n \\mu_B \\propto n \\quad \\text{(independent of } Z\\text{!)} \\quad \\text{--- (Equation 3)}$$
-   where $\\mu_B = \\frac{e h}{4\\pi m} = 9.274 \\times 10^{-24}\\text{ J T}^{-1}$ is the **Bohr magneton**.
-
----
-
-**Part (b): Numerical Evaluation for Ground State of Hydrogen ($Z = 1, n = 1$)**
-1. **Equivalent Current ($I_1$):**
-   $$I_1 = \\frac{e v_1}{2\\pi r_1} = \\frac{(1.60 \\times 10^{-19}\\text{ C}) \\times (2.19 \\times 10^6\\text{ m s}^{-1})}{2\\pi \\times (5.29 \\times 10^{-11}\\text{ m})} \\approx 1.05 \\times 10^{-3}\\text{ A} = 1.05\\text{ mA}$$
-2. **Magnetic Field at the Proton ($B_1$):**
-   $$B_1 = \\frac{\\mu_0 I_1}{2 r_1} = \\frac{(4\\pi \\times 10^{-7}\\text{ T m A}^{-1}) \\times (1.05 \\times 10^{-3}\\text{ A})}{2 \\times (5.29 \\times 10^{-11}\\text{ m})} \\approx 12.5\\text{ T}$$
-   *(Note that $12.5\\text{ Tesla}$ is a remarkably strong internal magnetic field—stronger than most laboratory superconducting magnets!)*
-[/DERIVATION]
-
-[RESULT]
-$$I_n \\propto \\frac{Z^2}{n^3} \\; (I_1 = 1.05\\text{ mA}), \\qquad B_n \\propto \\frac{Z^3}{n^5} \\; (B_1 = 12.5\\text{ T}), \\qquad \\mu_n = n \\mu_B \\propto n$$
-[/RESULT]
-
-[TIP]
-**Complete Bohr Orbit Scaling Master-Table (High-Yield for JEE / NEET / CUET):**
-- Radius: $r_n \\propto \\frac{n^2}{Z}$
-- Velocity: $v_n \\propto \\frac{Z}{n}$
-- Time Period: $T_n \\propto \\frac{n^3}{Z^2}$
-- Current: $I_n \\propto \\frac{Z^2}{n^3}$
-- Magnetic Moment: $\\mu_n \\propto n Z^0$
-- Magnetic Field at Nucleus: $B_n \\propto \\frac{Z^3}{n^5}$
-[/TIP]`,
+    cbqGroup: 'numerical',
+    title: 'Proton vs. α-Particle Closest Approach Trap',
+    sourceBadge: 'Halliday–Resnick–Walker',
+    pyqTag: 'Head-On Scattering • Ratio Trap',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A proton ($m_p, +e$) and an $\\alpha$-particle ($4m_p, +2e$) are directed head-on toward identical stationary gold nuclei ($+Ze$).</p>
+<p>Find the ratio of their distances of closest approach ($r_{0,\\alpha} : r_{0,p}$) when both start with <strong>(a)</strong> the same initial kinetic energy, and <strong>(b)</strong> the same initial speed.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>HRW &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>For a head-on projectile of charge $q$ and mass $m$: $r_0 = qZe / (4\\pi\\varepsilon_0 E_k)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\text{(a) Same } E_k: \\quad \\frac{r_{0,\\alpha}}{r_{0,p}} &= \\frac{q_\\alpha}{q_p} = \\frac{2e}{e} = \\frac{2}{1} \\\\[6pt]
+\\text{(b) Same } v: \\quad \\frac{E_{k,\\alpha}}{E_{k,p}} &= \\frac{m_\\alpha}{m_p} = 4 \\\\[6pt]
+\\frac{r_{0,\\alpha}}{r_{0,p}} &= \\frac{q_\\alpha / q_p}{m_\\alpha / m_p} = \\frac{2}{4} = \\frac{1}{2}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> Same kinetic energy: $\\mathbf{2 : 1}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> Same speed: $\\mathbf{1 : 2}$. &nbsp;&bull;&nbsp; <em>Insight:</em> Equal speed gives the $\\alpha$-particle $4\\times$ more kinetic energy, outweighing its $2\\times$ larger charge.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 
   {
-    id: 'xii-12-comp-2',
+    id: 'xii-12-cbq-2',
     classLevel: 'XII',
     chapterNum: 12,
     category: 'competitive',
-    title: 'Serway & Jewett: Atomic Recoil Speed & Recoil Kinetic Energy During Photon Emission in Hydrogen',
-    sourceBadge: 'Serway & Jewett — Ch. 42',
-    content: `[STATEMENT]
-(*Adapted from Serway & Jewett, Physics for Scientists and Engineers*)
-A stationary hydrogen atom of total mass $M$ is initially in an excited state $n_i$ and makes a downward transition to its ground state ($n_f = 1$), emitting a photon of energy $h\\nu$. Because the emitted photon carries linear momentum $p_{\\text{photon}} = \\frac{h\\nu}{c}$, the atom recoils in the opposite direction with speed $v_R$.
-(a) Using conservation of linear momentum and conservation of energy, prove that the **recoil speed** of the hydrogen atom is $v_R \\approx \\frac{\\Delta E}{M c}$ and the **fraction of transition energy $\\Delta E$ carried away as atomic recoil kinetic energy** is:
-$$\\frac{K_R}{\\Delta E} \\approx \\frac{\\Delta E}{2 M c^2}$$
-(b) Calculate the recoil speed $v_R$ when a hydrogen atom ($M = 1.67 \\times 10^{-27}\\text{ kg}$) de-excites from $n = 4$ to $n = 1$ ($\\Delta E = 12.75\\text{ eV}$).
-[/STATEMENT]
+    cbqGroup: 'numerical',
+    title: 'Hydrogen Cascade from n = 4 — Total Lines & Extreme Wavelengths',
+    sourceBadge: 'Halliday–Resnick–Walker',
+    pyqTag: 'Spectral Cascade • Extreme Wavelengths',
+    solutionDiagram: renderCh12ProblemDiagramHtml('cbq122_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A large ensemble of hydrogen atoms is excited to the $n = 4$ state ($E_1 = -13.6\\text{ eV}$, $hc = 1240\\text{ eV nm}$).</p>
+<p>Find <strong>(a)</strong> the total distinct spectral lines emitted during de-excitation, and <strong>(b)</strong> the shortest and longest emitted wavelengths.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>HRW &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Distinct downward lines $= n(n-1)/2$; shortest $\\lambda$ comes from largest $\\Delta E$ and longest $\\lambda$ from smallest $\\Delta E$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+N &= \\frac{4(4 - 1)}{2} = 6 \\text{ lines} \\\\[6pt]
+\\Delta E_{\\max}\\ (4 \\to 1) &= -0.85 - (-13.60) = 12.75\\text{ eV} \\\\[6pt]
+\\lambda_{\\min} &= \\frac{1240}{12.75} \\approx 97.3\\text{ nm} \\quad (\\text{UV}) \\\\[6pt]
+\\Delta E_{\\min}\\ (4 \\to 3) &= -0.85 - (-1.51) = 0.66\\text{ eV} \\\\[6pt]
+\\lambda_{\\max} &= \\frac{1240}{0.66} \\approx 1879\\text{ nm} \\quad (\\text{IR})
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $\\mathbf{6}$ distinct lines &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\lambda_{\\min} = \\mathbf{97.3\\text{ nm}}$ (UV, $4 \\to 1$) &nbsp;&bull;&nbsp; $\\lambda_{\\max} = \\mathbf{1879\\text{ nm}}$ (IR, $4 \\to 3$).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[DERIVATION]
-**Part (a): Derivation of Recoil Speed ($v_R$) and Recoil Energy Fraction ($\\frac{K_R}{\\Delta E}$)**
-Let $\\Delta E = E_i - E_1$ be the excitation energy released during the transition $n_i \\to 1$.
-1. **Conservation of Linear Momentum:**
-   Since the atom is initially at rest ($\\vec{p}_{\\text{initial}} = 0$), the magnitude of the recoil momentum $M v_R$ of the atom must equal the momentum $p_{\\text{photon}} = \\frac{h\\nu}{c}$ of the emitted photon:
-   $$M v_R = \\frac{h\\nu}{c} = \\frac{h}{\\lambda} \\quad \\text{--- (Equation 1)}$$
+  {
+    id: 'xii-12-cbq-3',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'numerical',
+    title: 'Equivalent Orbital Current & Bohr Magneton of Hydrogen',
+    sourceBadge: 'Serway & Jewett',
+    pyqTag: 'Orbital Current • Magnetic Dipole Moment',
+    questionDiagram: renderCh12ProblemDiagramHtml('cbq123_q'),
+    solutionDiagram: renderCh12ProblemDiagramHtml('cbq123_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>An electron revolves in the first Bohr orbit of hydrogen ($r_1 = 5.29 \\times 10^{-11}\\text{ m}$, $v_1 = 2.19 \\times 10^6\\text{ m s}^{-1}$, $e = 1.60 \\times 10^{-19}\\text{ C}$).</p>
+<p>Calculate <strong>(a)</strong> the equivalent circular electric current, and <strong>(b)</strong> the orbital magnetic dipole moment.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>Serway &amp; Jewett &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$r_1 = 5.29 \\times 10^{-11}\\text{ m}$</div>
+<div class="flux-sol-given-item">$v_1 = 2.19 \\times 10^6\\text{ m s}^{-1}$</div>
+<div class="flux-sol-given-item">$e = 1.60 \\times 10^{-19}\\text{ C}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Equivalent loop current $I = e / T = e v_1 / (2\\pi r_1)$ and dipole moment $\\mu_1 = I(\\pi r_1^2) = e v_1 r_1 / 2$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+T &= \\frac{2\\pi r_1}{v_1} = \\frac{2\\pi(5.29 \\times 10^{-11})}{2.19 \\times 10^6} = 1.52 \\times 10^{-16}\\text{ s} \\\\[6pt]
+I &= \\frac{e}{T} = \\frac{1.60 \\times 10^{-19}}{1.52 \\times 10^{-16}} = 1.05 \\times 10^{-3}\\text{ A} = 1.05\\text{ mA} \\\\[6pt]
+\\mu_1 &= \\frac{e v_1 r_1}{2} = \\frac{(1.60 \\times 10^{-19})(2.19 \\times 10^6)(5.29 \\times 10^{-11})}{2} \\\\[6pt]
+      &\\approx 9.27 \\times 10^{-24}\\text{ A m}^2
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $I = \\mathbf{1.05\\text{ mA}}$ (clockwise) &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\mu_1 = \\mathbf{9.27 \\times 10^{-24}\\text{ A m}^2}$ (downward, one Bohr magneton $\\mu_B$).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-2. **Conservation of Energy:**
-   The total transition energy $\\Delta E$ is shared between the emitted photon energy $h\\nu$ and the recoil kinetic energy $K_R = \\frac{1}{2} M v_R^2$ of the atom:
-   $$\\Delta E = h\\nu + K_R = h\\nu + \\frac{p_{\\text{photon}}^2}{2M} = h\\nu + \\frac{(h\\nu)^2}{2 M c^2}$$
+  {
+    id: 'xii-12-cbq-4',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'numerical',
+    title: 'Singly Ionised Helium (He⁺) Ionisation & 4 → 2 Transition',
+    sourceBadge: 'Serway & Jewett',
+    pyqTag: 'Hydrogen-Like Ions • Z-Scaling',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>For a singly ionised helium ion ($\\text{He}^+$, $Z = 2$), find <strong>(a)</strong> its ground-state ionisation energy, and <strong>(b)</strong> the wavelength emitted during the $n = 4 \\to n = 2$ transition.</p>
+<p>(Take $E_{1,\\text{H}} = -13.6\\text{ eV}$, $hc = 1240\\text{ eV nm}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>Serway &amp; Jewett &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>For single-electron hydrogen-like ions: $E_n = -13.6\\,Z^2 / n^2\\text{ eV}$ and $\\lambda = hc / \\Delta E$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E_1(\\text{He}^+) &= -13.6 \\times 2^2 = -54.4\\text{ eV} \\implies E_{\\text{ion}} = +54.4\\text{ eV} \\\\[6pt]
+\\Delta E(4 \\to 2) &= 54.4\\left(\\frac{1}{2^2} - \\frac{1}{4^2}\\right) = 54.4 \\times \\frac{3}{16} = 10.2\\text{ eV} \\\\[6pt]
+\\lambda &= \\frac{1240}{10.2} \\approx 121.6\\text{ nm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $E_{\\text{ion}} = \\mathbf{54.4\\text{ eV}}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\lambda = \\mathbf{121.6\\text{ nm}}$. &nbsp;&bull;&nbsp; <em>Insight:</em> Exact match with the hydrogen Lyman-$\\alpha$ line ($2 \\to 1$)!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-Since the rest-mass energy of a hydrogen atom is $M c^2 \\approx 938.8\\text{ MeV} = 9.39 \\times 10^8\\text{ eV}$, whereas $\\Delta E \\sim 10\\text{ eV}$, we have $\\Delta E \\ll M c^2$, so $h\\nu \\approx \\Delta E$ to an accuracy of $1$ part in $10^8$. Substituting $h\\nu \\approx \\Delta E$ into Equation (1) gives the **atomic recoil speed**:
-$$v_R = \\frac{\\Delta E}{M c} = \\frac{h R}{M}\\left(1 - \\frac{1}{n_i^2}\\right) \\quad \\text{--- (Equation 2)}$$
+  {
+    id: 'xii-12-cbq-5',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'numerical',
+    title: 'Changes in K, U, and L During n = 2 → n = 1 De-Excitation',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Energy Sign Trap • Angular Momentum',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>When the electron in a hydrogen atom drops from $n = 2$ to $n = 1$ ($E_1 = -13.6\\text{ eV}$, $h = 6.626 \\times 10^{-34}\\text{ J s}$), determine the exact change (with sign) in its <strong>(a)</strong> kinetic energy, <strong>(b)</strong> potential energy, and <strong>(c)</strong> orbital angular momentum.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>$K_n = -E_n$, $U_n = 2E_n$, and $L_n = nh / (2\\pi)$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\Delta K &= K_1 - K_2 = 13.60 - 3.40 = +10.2\\text{ eV} \\\\[6pt]
+\\Delta U &= U_1 - U_2 = (-27.20) - (-6.80) = -20.4\\text{ eV} \\\\[6pt]
+\\Delta L &= \\frac{(1 - 2)h}{2\\pi} = -\\frac{6.626 \\times 10^{-34}}{2\\pi} \\approx -1.05 \\times 10^{-34}\\text{ J s}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $\\Delta K = \\mathbf{+10.2\\text{ eV}}$ (increases!) &bull; <strong>(b)</strong> $\\Delta U = \\mathbf{-20.4\\text{ eV}}$ (decreases!) &bull; <strong>(c)</strong> $\\Delta L = \\mathbf{-1.05 \\times 10^{-34}\\text{ J s}}$.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-And the **recoil kinetic energy** $K_R$ as a fraction of $\\Delta E$ is:
-$$K_R = \\frac{1}{2} M v_R^2 = \\frac{1}{2} M \\left(\\frac{\\Delta E}{M c}\\right)^2 = \\frac{(\\Delta E)^2}{2 M c^2} \\implies \\frac{K_R}{\\Delta E} = \\frac{\\Delta E}{2 M c^2} \\quad \\text{--- (Equation 3)}$$
+  {
+    id: 'xii-12-cbq-6',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'conceptual',
+    title: 'de Broglie Wavelength Ratio in Bohr Orbits',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Matter Waves • Orbit Scaling',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>What is the ratio of the de Broglie wavelength of an electron in the <strong>third Bohr orbit</strong> to that in the <strong>first Bohr orbit</strong> of a hydrogen atom?</p>
+<p>Establish the ratio using two independent arguments: circular standing waves and orbital speed scaling.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Standing wave condition $2\\pi r_n = n\\lambda_n$ (with $r_n = n^2 a_0$) and matter-wave relation $\\lambda_n = h / (mv_n)$ (with $v_n \\propto 1/n$).</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\text{Method 1: } \\lambda_n &= \\frac{2\\pi r_n}{n} = \\frac{2\\pi(n^2 a_0)}{n} = 2\\pi a_0\\,n \\implies \\frac{\\lambda_3}{\\lambda_1} = \\frac{3}{1} \\\\[6pt]
+\\text{Method 2: } \\lambda_n &= \\frac{h}{m v_n} \\propto \\frac{1}{v_n} \\propto n \\implies \\frac{\\lambda_3}{\\lambda_1} = \\frac{3}{1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$\\lambda_3 : \\lambda_1 = \\mathbf{3 : 1}$. &nbsp;&bull;&nbsp; <em>Insight:</em> Higher orbits hold slower electrons with longer de Broglie wavelengths.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
----
+  {
+    id: 'xii-12-cbq-7',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'conceptual',
+    title: 'Minimum Excitation Energy to Observe the Visible Hα Line',
+    sourceBadge: 'NEET PYQ',
+    pyqTag: 'Ground-State Excitation Trap',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Cold hydrogen gas at room temperature is bombarded by an electron beam. What is the <strong>minimum kinetic energy</strong> the bombarding electrons must possess so that the visible red $H_\\alpha$ line ($n = 3 \\to n = 2$) appears in the emission spectrum? ($E_1 = -13.6\\text{ eV}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>NEET PYQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Room-temperature atoms start at $n = 1$, so producing $3 \\to 2$ requires first lifting atoms from $n = 1$ to $n = 3$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E_3 &= \\frac{-13.6}{3^2} = -1.51\\text{ eV} \\\\[6pt]
+E_{\\min} &= E_3 - E_1 = -1.51 - (-13.60) = 12.09\\text{ eV}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$E_{\\min} = \\mathbf{12.09\\text{ eV}}$. &nbsp;&bull;&nbsp; <em>Insight:</em> Common exam trap—$1.89\\text{ eV}$ is the emitted photon energy, NOT the required beam energy!</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-**Part (b): Numerical Evaluation of Recoil Speed for $n = 4 \\to 1$ ($\\Delta E = 12.75\\text{ eV}$)**
-**Given:**
-- $\\Delta E = E_4 - E_1 = 12.75\\text{ eV} = 12.75 \\times 1.60 \\times 10^{-19}\\text{ J} = 2.04 \\times 10^{-18}\\text{ J}$
-- Mass of hydrogen atom, $M = 1.67 \\times 10^{-27}\\text{ kg}$
-- Speed of light, $c = 3.00 \\times 10^8\\text{ m s}^{-1}$
+  {
+    id: 'xii-12-cbq-8',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'numerical',
+    title: 'Recoil Speed of a Free Hydrogen Atom After Photon Emission',
+    sourceBadge: 'JEE Main',
+    pyqTag: 'Linear Momentum • Photon Recoil',
+    questionDiagram: renderCh12ProblemDiagramHtml('cbq128_q'),
+    solutionDiagram: renderCh12ProblemDiagramHtml('cbq128_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>A stationary free hydrogen atom ($m_{\\text{H}} = 1.67 \\times 10^{-27}\\text{ kg}$) emits a photon while transitioning from $n = 2$ to $n = 1$ ($E_1 = -13.6\\text{ eV}$, $c = 3.0 \\times 10^8\\text{ m s}^{-1}$).</p>
+<p>Find the recoil speed of the hydrogen atom.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>JEE Main &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-given">
+<div class="flux-sol-kicker">Given (SI Units):</div>
+<div class="flux-sol-given-grid">
+<div class="flux-sol-given-item">$m_{\\text{H}} = 1.67 \\times 10^{-27}\\text{ kg}$</div>
+<div class="flux-sol-given-item">$\\Delta E = 10.2\\text{ eV} = 1.634 \\times 10^{-18}\\text{ J}$</div>
+<div class="flux-sol-given-item">$c = 3.0 \\times 10^8\\text{ m s}^{-1}$</div>
+</div>
+</div>
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Momentum conservation: $m_{\\text{H}} v = p_{\\text{ph}} = \\Delta E / c$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+p_{\\text{ph}} &= \\frac{1.634 \\times 10^{-18}}{3.0 \\times 10^8} = 5.45 \\times 10^{-27}\\text{ kg m s}^{-1} \\\\[6pt]
+v &= \\frac{p_{\\text{ph}}}{m_{\\text{H}}} = \\frac{5.45 \\times 10^{-27}}{1.67 \\times 10^{-27}} \\approx 3.26\\text{ m s}^{-1}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div>$v = \\mathbf{3.26\\text{ m s}^{-1}}$ opposite to the photon direction. &nbsp;&bull;&nbsp; <em>Insight:</em> Recoil KE is negligible ($\\sim 10^{-8}$ of $\\Delta E$).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-Substituting into Equation (2):
-$$v_R = \\frac{\\Delta E}{M c} = \\frac{2.04 \\times 10^{-18}\\text{ J}}{(1.67 \\times 10^{-27}\\text{ kg}) \\times (3.00 \\times 10^8\\text{ m s}^{-1})}$$
-$$v_R = \\frac{2.04 \\times 10^{-18}}{5.01 \\times 10^{-19}} \\approx 4.07\\text{ m s}^{-1}$$
-And the fractional recoil energy loss is:
-$$\\frac{K_R}{\\Delta E} = \\frac{12.75\\text{ eV}}{2 \\times 938.8 \\times 10^6\\text{ eV}} \\approx 6.8 \\times 10^{-9}$$
-[/DERIVATION]
+  {
+    id: 'xii-12-cbq-9',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'numerical',
+    title: 'Cross-Chapter Mastery: Hydrogen Lyman-α Triggering Photoemission',
+    sourceBadge: 'JEE Main',
+    pyqTag: 'Atoms + Dual Nature Integration',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Radiation emitted when hydrogen atoms transition from $n = 2$ to $n = 1$ falls on a clean metal surface of work function $\\phi_0 = 4.2\\text{ eV}$.</p>
+<p>Calculate <strong>(a)</strong> the stopping potential, and <strong>(b)</strong> the shortest de Broglie wavelength of the ejected photoelectrons.</p>
+<p>(Take $E_1 = -13.6\\text{ eV}$, $h = 6.626 \\times 10^{-34}\\text{ J s}$, $m_e = 9.11 \\times 10^{-31}\\text{ kg}$, $e = 1.602 \\times 10^{-19}\\text{ C}$)</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>JEE Main &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Einstein equation $eV_0 = K_{\\max} = E_{\\text{ph}} - \\phi_0$ and matter-wave wavelength $\\lambda_{\\min} = h / \\sqrt{2 m_e K_{\\max}}$.</div>
+</div>
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+E_{\\text{ph}} &= E_2 - E_1 = -3.4 - (-13.6) = 10.2\\text{ eV} \\\\[6pt]
+K_{\\max} &= 10.2 - 4.2 = 6.0\\text{ eV} \\implies V_0 = 6.0\\text{ V} \\\\[6pt]
+\\lambda_{\\min} &= \\frac{6.626 \\times 10^{-34}}{\\sqrt{2(9.11 \\times 10^{-31})(6.0 \\times 1.602 \\times 10^{-19})}} \\\\[6pt]
+                 &= \\frac{6.626 \\times 10^{-34}}{1.323 \\times 10^{-24}} \\approx 5.01 \\times 10^{-10}\\text{ m} = 0.501\\text{ nm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a)</strong> $V_0 = \\mathbf{6.0\\text{ V}}$ &nbsp;&bull;&nbsp; <strong>(b)</strong> $\\lambda_{\\min} = \\mathbf{0.501\\text{ nm}}$.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[RESULT]
-$$v_R = \\frac{\\Delta E}{M c} = \\frac{h R}{M}\\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right), \\qquad \\frac{K_R}{\\Delta E} = \\frac{\\Delta E}{2 M c^2}$$
-**For $n = 4 \\to 1$ in Hydrogen:** $v_R = 4.07\\text{ m s}^{-1}$
-[/RESULT]
+  {
+    id: 'xii-12-cbq-10',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'conceptual',
+    title: 'Energy-Level Transition Diagnostic (A, B, C, D)',
+    sourceBadge: 'CBSE Graph-Based CBQ',
+    pyqTag: 'Spectral Diagnostics • Graph Reading',
+    questionDiagram: renderCh12ProblemDiagramHtml('cbq1210_q'),
+    solutionDiagram: renderCh12ProblemDiagramHtml('cbq1210_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>The diagram shows four transitions (<strong>A</strong>, <strong>B</strong>, <strong>C</strong>, and <strong>D</strong>) between allowed energy levels of a hypothetical atom ($0, -2.0, -4.5, -10.0\\text{ eV}$).</p>
+<p><strong>(i)</strong> Which arrow represents photon absorption? &nbsp;<strong>(ii)</strong> Which emission produces the shortest wavelength? &nbsp;<strong>(iii)</strong> Which emission produces the longest wavelength? &nbsp;<strong>(iv)</strong> Calculate the wavelength of transition <strong>A</strong> ($hc = 1240\\text{ eV nm}$).</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE CBQ &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+\\text{A (down): } \\Delta E_A &= (-2.0) - (-4.5) = 2.5\\text{ eV} \\\\[6pt]
+\\text{B (down): } \\Delta E_B &= (-2.0) - (-10.0) = 8.0\\text{ eV} \\\\[6pt]
+\\text{C (down): } \\Delta E_C &= (-4.5) - (-10.0) = 5.5\\text{ eV} \\\\[6pt]
+\\text{D (up): } \\Delta E_D &= +8.0\\text{ eV (absorbed)} \\\\[6pt]
+\\lambda_A &= \\frac{hc}{\\Delta E_A} = \\frac{1240}{2.5} = 496\\text{ nm}
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(i)</strong> $\\mathbf{D}$ &bull; <strong>(ii)</strong> $\\mathbf{B}$ (largest gap, $8.0\\text{ eV}$) &bull; <strong>(iii)</strong> $\\mathbf{A}$ (smallest gap, $2.5\\text{ eV}$) &bull; <strong>(iv)</strong> $\\lambda_A = \\mathbf{496\\text{ nm}}$ (blue-green visible).</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
 
-[TIP]
-**Universal Recoil Constant $\\frac{hR}{M}$ for Hydrogen:** Notice that for any transition $n_i \\to n_f$ in a hydrogen atom, the recoil speed is simply:
-$$v_R = v_0 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right) \\quad \\text{where } v_0 = \\frac{13.6\\text{ eV}}{M c} \\approx 4.34\\text{ m s}^{-1}$$
-So for $n = 4 \\to 1$, $v_R = 4.34 \\times \\left(1 - \\frac{1}{16}\\right) = 4.34 \\times \\frac{15}{16} = 4.07\\text{ m s}^{-1}$!
-[/TIP]`,
+  {
+    id: 'xii-12-cbq-11',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'ar-case',
+    title: 'Negative Total Energy of Bound Stationary Orbits',
+    sourceBadge: 'CBSE Assertion–Reason',
+    pyqTag: 'Bound System • Virial Theorem',
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p><strong>Assertion (A):</strong> The total mechanical energy of an electron revolving in any stationary Bohr orbit of hydrogen is always negative.</p>
+<p><strong>Reason (R):</strong> The magnitude of the electron's negative electrostatic potential energy is always twice its positive kinetic energy, keeping the electron bound to the nucleus.</p>
+<p>Choose the correct option: <strong>(a)</strong> Both A and R are true, and R is the correct explanation of A; <strong>(b)</strong> Both A and R are true, but R is not the correct explanation of A; <strong>(c)</strong> A is true, R is false; <strong>(d)</strong> A is false, R is true.</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE A–R &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+$$\\begin{aligned}
+K_n &= +\\frac{e^2}{8\\pi\\varepsilon_0 r_n}, \\qquad U_n = -\\frac{e^2}{4\\pi\\varepsilon_0 r_n} = -2 K_n \\\\[6pt]
+E_n &= K_n + U_n = K_n - 2K_n = -K_n &lt; 0
+\\end{aligned}$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(a) Both A and R are true, and R is the correct explanation of A.</strong> &nbsp;&bull;&nbsp; <em>Insight:</em> Since $|U_n| = 2K_n$, total energy $E_n$ stays strictly negative for every bound orbit.</div>
+</div>
+</div>
+</details>
+</div>`,
+  },
+
+  {
+    id: 'xii-12-cbq-12',
+    classLevel: 'XII',
+    chapterNum: 12,
+    category: 'competitive',
+    cbqGroup: 'ar-case',
+    title: 'Geiger–Marsden α-Scattering & Nuclear Bounds',
+    sourceBadge: 'CBSE Case-Study CBQ',
+    pyqTag: 'Impact Parameter • Experimental Design',
+    questionDiagram: renderCh12ProblemDiagramHtml('cbq1212_q'),
+    solutionDiagram: renderCh12ProblemDiagramHtml('cbq1212_s'),
+    content: `<div class="flux-prob-wrap">
+<div class="flux-prob-statement">
+<p>Three parallel incoming $\\alpha$-rays (<strong>Ray 1</strong>, <strong>Ray 2</strong>, and <strong>Ray 3</strong>) travel toward a stationary gold nucleus ($+79e$) as shown.</p>
+<p><strong>(i)</strong> Identify which ray passes nearly undeflected, which deflects by $&gt; 90^\\circ$, and which rebounds straight back at $180^\\circ$.</p>
+<p><strong>(ii)</strong> Why did Geiger and Marsden use an ultra-thin gold foil rather than a thick sheet or a light element?</p>
+<p><strong>(iii)</strong> If the initial kinetic energy of <strong>Ray 3</strong> is halved, what happens to its distance of closest approach?</p>
+</div>
+<details class="flux-sol-drawer">
+<summary>CBSE Case Study &bull; Step-by-Step Solution</summary>
+<div class="flux-sol-body">
+<div class="flux-sol-steps">
+<div class="c11-notes-lines">
+<p><strong>(i) Deflection Mapping:</strong> <strong>Ray 1</strong> (large $b$) passes nearly straight ($\\theta \\approx 0^\\circ$); <strong>Ray 2</strong> (small $b$) deflects sharply ($\\theta &gt; 90^\\circ$); <strong>Ray 3</strong> ($b = 0$, head-on) rebounds straight back ($\\theta = 180^\\circ$).</p>
+<p><strong>(ii) Choice of Thin Gold Foil:</strong> High malleability lets gold be beaten ultra-thin so each $\\alpha$-particle suffers only a <em>single</em> scattering encounter; large nuclear mass and charge ($Z = 79, A = 197$) give strong Coulomb repulsion while keeping the gold nucleus practically stationary.</p>
+<p><strong>(iii) Kinetic Energy Scaling:</strong> Since $r_0 \\propto 1 / E_k$, halving $E_k$ makes the turning-point separation <strong>$2\\times$ larger</strong>:</p>
+</div>
+$$r_0' = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2Ze^2}{E_k / 2} = 2 r_0$$
+</div>
+<div class="flux-sol-answer">
+<div class="flux-sol-kicker">Final Answer:</div>
+<div><strong>(i)</strong> Ray 1 ($\\approx 0^\\circ$), Ray 2 ($&gt; 90^\\circ$), Ray 3 ($180^\\circ$) &bull; <strong>(ii)</strong> Single scattering + heavy stationary nucleus ($Z = 79$) &bull; <strong>(iii)</strong> Distance of closest approach <strong>doubles</strong>.</div>
+</div>
+</div>
+</details>
+</div>`,
   },
 ];

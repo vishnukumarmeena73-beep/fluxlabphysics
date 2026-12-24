@@ -263,7 +263,7 @@ export const DEFAULT_ENTRIES: PhysicsEntry[] = [
     ...entry,
     category: 'exercises' as ContentCategory,
   })),
-  ...EXTRA_NCERT_EXERCISES_PART3_ENTRIES.filter((entry) => entry.chapterNum !== 11).map((entry) => ({
+  ...EXTRA_NCERT_EXERCISES_PART3_ENTRIES.filter((entry) => entry.chapterNum !== 11 && entry.chapterNum !== 12).map((entry) => ({
     ...entry,
     category: 'exercises' as ContentCategory,
   })),
@@ -271,7 +271,7 @@ export const DEFAULT_ENTRIES: PhysicsEntry[] = [
     ...entry,
     category: 'competitive' as ContentCategory,
   })),
-  ...EXTRA_COMPETITIVE_PART2_ENTRIES.filter((entry) => entry.chapterNum !== 11).map((entry) => ({
+  ...EXTRA_COMPETITIVE_PART2_ENTRIES.filter((entry) => entry.chapterNum !== 11 && entry.chapterNum !== 12).map((entry) => ({
     ...entry,
     category: 'competitive' as ContentCategory,
   })),

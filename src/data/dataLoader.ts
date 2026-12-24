@@ -491,7 +491,7 @@ export async function loadClassData(classId: string): Promise<LoadedClassBundle>
             ...e,
             category: 'exercises' as ContentCategory,
           })),
-          ...ex3.EXTRA_NCERT_EXERCISES_PART3_ENTRIES.filter((e) => e.chapterNum !== 11).map((e) => ({
+          ...ex3.EXTRA_NCERT_EXERCISES_PART3_ENTRIES.filter((e) => e.chapterNum !== 11 && e.chapterNum !== 12).map((e) => ({
             ...e,
             category: 'exercises' as ContentCategory,
           })),
@@ -499,7 +499,7 @@ export async function loadClassData(classId: string): Promise<LoadedClassBundle>
             ...e,
             category: 'competitive' as ContentCategory,
           })),
-          ...cmp2.EXTRA_COMPETITIVE_PART2_ENTRIES.filter((e) => e.chapterNum !== 11).map((e) => ({
+          ...cmp2.EXTRA_COMPETITIVE_PART2_ENTRIES.filter((e) => e.chapterNum !== 11 && e.chapterNum !== 12).map((e) => ({
             ...e,
             category: 'competitive' as ContentCategory,
           })),
