@@ -2503,12 +2503,16 @@ $$\\begin{aligned}
     pyqTag: 'Beam Sag • I-Beam • Crane Safety',
     content: `<div class="flux-prob-wrap">
 <div class="flux-prob-statement">
-<p>Civil engineers use $\\delta = Wl^3/(4bd^3Y)$ for midspan sag of a loaded rectangular beam and $A = \\pi r^2 \\ge Mg/\\sigma_y$ to size steel crane cables safely.</p>
+<p>Civil engineers design rectangular bridge girders to minimize midspan sag under load and size cylindrical steel crane cables to stay safely below the yield strength $\\sigma_y$.</p>
 <p>Answer: <strong>(i)</strong> By what factor does midspan sag decrease if girder depth $d$ is increased by $50\\%$? <strong>(ii)</strong> Why is steel removed near the central neutral axis in an I-beam? <strong>(iii)</strong> If the lifted crane load doubles, by what factor must the minimum cable radius scale?</p>
 </div>
 <details class="flux-sol-drawer">
 <summary>CBSE Case Study &bull; Step-by-Step Solution</summary>
 <div class="flux-sol-body">
+<div class="flux-sol-formula">
+<div class="flux-sol-kicker">Key Concept / Formula:</div>
+<div>Midspan sag of a rectangular beam is $\\delta = Wl^3/(4bd^3Y)$ and safe crane cable area satisfies $A = \\pi r^2 \\ge Mg/\\sigma_y$.</div>
+</div>
 <div class="flux-sol-steps">
 $$\\begin{aligned}
 \\text{(i) } \\frac{\\delta}{\\delta'} &= \\left(\\frac{d'}{d}\\right)^3 = (1.5)^3 = 3.375 \\\\[6pt]

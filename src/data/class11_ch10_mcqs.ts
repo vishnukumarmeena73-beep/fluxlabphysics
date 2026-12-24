@@ -342,7 +342,7 @@ export const CLASS11_CH10_MCQS: ChapterMcqItem[] = [
     topicTag: "10.10 Newton's Law of Cooling Numerical",
     category: 'numerical',
     difficulty: 'Numerical',
-    stem: "A cup of tea cools from $70^\\circ\\text{C}$ to $60^\\circ\\text{C}$ in $4\\text{ min}$ when room temperature is $25^\\circ\\text{C}$. Using Newton's law of cooling (average-temperature form), how long will it take to cool from $50^\\circ\\text{C}$ to $40^\\circ\\text{C}$ in the same room?",
+    stem: "A cup of tea cools from $70^\\circ\\text{C}$ to $60^\\circ\\text{C}$ in $4\\text{ min}$ when room temperature is $25^\\circ\\text{C}$. Assuming Newton's law of cooling holds, how long will it take to cool from $50^\\circ\\text{C}$ to $40^\\circ\\text{C}$ in the same room?",
     options: {
       A: '$4\\text{ min}$',
       B: '$6\\text{ min}$',

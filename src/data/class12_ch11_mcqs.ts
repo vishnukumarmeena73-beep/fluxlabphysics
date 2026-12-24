@@ -289,7 +289,7 @@ export const CLASS12_CH11_MCQS: ChapterMcqItem[] = [
   {
     id: 'xii-11-mcq-17',
     questionNum: 17,
-    topicTag: '11.8 Electron de Broglie Shortcut',
+    topicTag: '11.8 de Broglie Wavelength',
     category: 'numerical',
     difficulty: 'Numerical',
     stem: 'An electron is accelerated from rest through a potential difference of $V = 100\\text{ V}$. Its associated **de Broglie wavelength ($\\lambda_e$)** is approximately:',
@@ -309,7 +309,7 @@ export const CLASS12_CH11_MCQS: ChapterMcqItem[] = [
     topicTag: '11.8 Required Accelerating Potential',
     category: 'numerical',
     difficulty: 'Numerical',
-    stem: 'What **accelerating potential ($V$)** is required to give an electron a de Broglie wavelength of $\\lambda_e = 0.2454\\text{ nm}$? (Use $\\lambda_e = 1.227 / \\sqrt{V}\\text{ nm}$)',
+    stem: 'What **accelerating potential ($V$)** is required to give an electron a de Broglie wavelength of $\\lambda_e = 0.2454\\text{ nm}$?',
     options: {
       A: '$5\\text{ V}$',
       B: '$10\\text{ V}$',
