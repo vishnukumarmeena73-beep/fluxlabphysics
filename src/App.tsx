@@ -2131,6 +2131,20 @@ export function renderPhysicsContentIntoNode(
     enhanceClass10SemanticCallouts(targetElement);
   }
 
+  // Upgrade every solution drawer summary bar with crisp book icon + Show/Hide Solution label
+  targetElement.querySelectorAll<HTMLElement>('details.flux-sol-drawer > summary').forEach((sumEl) => {
+    if (!sumEl.querySelector('.flux-sol-summary-left')) {
+      sumEl.innerHTML = `
+        <span class="flux-sol-summary-left">
+          <svg class="w-4 h-4 opacity-80 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+          </svg>
+          <span class="flux-sol-state-text"></span>
+        </span>
+      `;
+    }
+  });
+
   const entryId =
     (entryContext && 'id' in entryContext && (entryContext as PhysicsEntry).id) ||
     targetElement.closest('article')?.dataset.entryId ||
@@ -2778,7 +2792,7 @@ export function updateDynamicCategoryLabels(overrideClass?: string): void {
       if (focusBtn && focusBtnSpan && focusBtnSpan.textContent !== 'Exit Focus') {
         const cat = article.dataset.category || portalState?.activeCategory || 'derivations';
         const isDeriv = cat === 'derivations' || cat === 'Core Derivations';
-        const expected = isDeriv ? 'Focus Note' : 'Focus';
+        const expected = 'Focus';
         if (focusBtnSpan.textContent !== expected) {
           focusBtnSpan.textContent = expected;
         }
