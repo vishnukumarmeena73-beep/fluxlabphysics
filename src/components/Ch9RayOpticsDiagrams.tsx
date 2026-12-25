@@ -34,6 +34,63 @@ function buildMirrorHatch(
   return parts.join('');
 }
 
+/** Computes exact asymmetric delta(i) curve for prism A = 60 deg, n = 1.50 (Fig 9.9b). */
+function buildExactPrismData(x0: number, x1: number, yBot: number, yTop: number) {
+  const A = (60 * Math.PI) / 180;
+  const n = 1.5;
+  const iAxisMin = 25;
+  const iAxisMax = 85;
+  const dMin = 34;
+  const dMax = 56;
+  const toX = (iDeg: number) => x0 + ((iDeg - iAxisMin) / (iAxisMax - iAxisMin)) * (x1 - x0);
+  const toY = (dDeg: number) => yBot - ((dDeg - dMin) / (dMax - dMin)) * (yBot - yTop);
+  const calcDelta = (iDeg: number) => {
+    const i = (iDeg * Math.PI) / 180;
+    const r1 = Math.asin(Math.sin(i) / n);
+    const r2 = A - r1;
+    const sinE = n * Math.sin(r2);
+    if (sinE > 0.9999) return null;
+    const eDeg = (Math.asin(sinE) * 180) / Math.PI;
+    return iDeg + eDeg - 60;
+  };
+  const pts: string[] = [];
+  for (let iDeg = 28.0; iDeg <= 84.0; iDeg += 0.6) {
+    const d = calcDelta(iDeg);
+    if (d === null || d > dMax) continue;
+    pts.push(`${pts.length === 0 ? 'M' : 'L'} ${toX(iDeg).toFixed(1)} ${toY(d).toFixed(1)}`);
+  }
+  const i0 = (Math.asin(n * Math.sin(A / 2)) * 180) / Math.PI; // ~48.59 deg
+  const Dm = 2 * i0 - 60; // ~37.18 deg
+  // Find two exact angles giving delta = 42.0 deg
+  const targetD = 42.0;
+  let iLeft = 34.5;
+  let eRight = 66.0;
+  for (let a = 30; a < i0; a += 0.05) {
+    const d = calcDelta(a);
+    if (d !== null && Math.abs(d - targetD) < 0.12) { iLeft = a; break; }
+  }
+  for (let a = i0; a < 80; a += 0.05) {
+    const d = calcDelta(a);
+    if (d !== null && Math.abs(d - targetD) < 0.12) { eRight = a; break; }
+  }
+  return {
+    path: pts.join(' '),
+    minX: toX(i0),
+    minY: toY(Dm),
+    i0,
+    Dm,
+    lineY: toY(targetD),
+    iLeftX: toX(iLeft),
+    eRightX: toX(eRight),
+    iLeft,
+    eRight,
+    toX,
+    toY,
+  };
+}
+
+const pData = buildExactPrismData(394, 600, 212, 62);
+
 /**
  * Publication-grade NCERT-style SVG diagrams for Class XII Chapter 9
  * (Ray Optics and Optical Instruments) — Phase 1 (Figures 9.1 – 9.5).
@@ -454,6 +511,315 @@ export const CH9_RAY_OPTICS_DIAGRAMS: Record<string, Ch9DiagramEntry> = {
       <text x="488" y="72" text-anchor="middle" font-size="7.4" font-weight="700" font-family="Inter, sans-serif" fill="#475569">Cladding (n<tspan baseline-shift="sub" font-size="5.2">2</tspan>)</text>
       <text x="582" y="198" text-anchor="middle" font-size="7.6" font-weight="800" font-family="Inter, sans-serif" fill="#0369a1">Core (n<tspan baseline-shift="sub" font-size="5.4">1</tspan> &gt; n<tspan baseline-shift="sub" font-size="5.4">2</tspan>)</text>
       <text x="546" y="227" text-anchor="middle" font-size="7.6" font-weight="700" font-family="Inter, sans-serif" fill="#64748b">Repeated lossless TIR along curved path</text>
+    </svg>`,
+  },
+
+  fig_9_6_convex_spherical_refraction: {
+    caption:
+      '<strong>Figure 9.6 (NCERT):</strong> Paraxial refraction at a convex spherical surface separating rarer medium <em>n</em><sub>1</sub> (left) from denser medium <em>n</em><sub>2</sub> (right). Dashed normal <em>CM</em> passes through centre of curvature <em>C</em>; perpendicular <em>MN</em> drops to the axis near pole <em>P</em>.',
+    svg: `<svg class="w-full max-w-[580px] mx-auto h-auto block" viewBox="0 0 580 256" role="img" aria-label="Convex spherical refracting surface separating n1 and n2 showing object O, pole P, perpendicular N, center C, image I, ray O to M to I, dashed normal CM, and distance brackets u, R, v">
+      <defs>
+        <marker id="d9f-b" markerWidth="6.2" markerHeight="5" refX="5.2" refY="2.5" orient="auto">
+          <polygon points="0,0 6.2,2.5 0,5" fill="#0284c7"/>
+        </marker>
+        <marker id="d9f-e" markerWidth="6.2" markerHeight="5" refX="5.2" refY="2.5" orient="auto">
+          <polygon points="0,0 6.2,2.5 0,5" fill="#059669"/>
+        </marker>
+      </defs>
+      <text x="290" y="21" text-anchor="middle" font-size="12.2" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Refraction at a Convex Spherical Surface (n<tspan baseline-shift="sub" font-size="8.4">2</tspan> &gt; n<tspan baseline-shift="sub" font-size="8.4">1</tspan>)</text>
+
+      <!-- Shaded denser medium n2 right of convex boundary (center C=(340,136), R=130, P=(210,136)) -->
+      <path d="M 244.6 47.4 A 130 130 0 0 0 244.6 224.6 L 552 224.6 L 552 47.4 Z" fill="#0ea5e9" fill-opacity="0.14"/>
+      <path d="M 244.6 47.4 A 130 130 0 0 0 244.6 224.6" fill="none" stroke="#0284c7" stroke-width="2.6"/>
+
+      <text x="110" y="64" font-size="8.6" font-weight="700" font-family="Inter, sans-serif" fill="#64748b">Medium 1 (n<tspan baseline-shift="sub" font-size="6.2">1</tspan>)</text>
+      <text x="480" y="64" text-anchor="middle" font-size="8.6" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">Medium 2 (n<tspan baseline-shift="sub" font-size="6.2">2</tspan> &gt; n<tspan baseline-shift="sub" font-size="6.2">1</tspan>)</text>
+
+      <!-- Principal axis -->
+      <line x1="36" y1="136" x2="554" y2="136" class="d8-ink-s" stroke-width="1.6"/>
+
+      <!-- Point M strictly on circle: y = 78 => x = 340 - sqrt(130^2 - 58^2) = 223.7 -->
+      <!-- Incident ray O(66,136) -> M(223.7, 78) -->
+      <line x1="66" y1="136" x2="219" y2="79.8" stroke="#0284c7" stroke-width="2.3" marker-end="url(#d9f-b)"/>
+      <!-- Refracted ray M(223.7, 78) -> I(516, 136) -->
+      <line x1="223.7" y1="78" x2="511" y2="135" stroke="#059669" stroke-width="2.3" marker-end="url(#d9f-e)"/>
+
+      <!-- Normal C(340,136) -> M(223.7,78) extended outward past M -->
+      <line x1="340" y1="136" x2="174" y2="53.3" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="166" y="48" text-anchor="end" font-size="7.8" font-weight="700" font-family="Inter, sans-serif" fill="#b45309">Normal</text>
+
+      <!-- Perpendicular MN to N(223.7, 136) -->
+      <line x1="223.7" y1="78" x2="223.7" y2="136" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <rect x="223.7" y="128" width="7.5" height="8" fill="none" stroke="#64748b" stroke-width="1"/>
+
+      <!-- Angles i and r near M -->
+      <text x="195" y="79" text-anchor="end" font-size="9.4" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#0369a1">i</text>
+      <text x="257" y="92" text-anchor="start" font-size="9.4" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#047857">r</text>
+
+      <!-- Key dots and labels -->
+      <circle cx="66" cy="136" r="3.8" fill="#e11d48"/>
+      <circle cx="210" cy="136" r="3.4" fill="#0f172a"/>
+      <circle cx="223.7" cy="136" r="2.6" fill="#64748b"/>
+      <circle cx="223.7" cy="78" r="3.4" fill="#0284c7"/>
+      <circle cx="340" cy="136" r="3.6" fill="#d97706"/>
+      <circle cx="516" cy="136" r="3.8" fill="#059669"/>
+
+      <text x="66" y="154" text-anchor="middle" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#be123c">O</text>
+      <text x="205" y="153" text-anchor="end" font-size="9.4" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">P</text>
+      <text x="226" y="153" text-anchor="start" font-size="8.6" font-weight="700" font-family="Inter, sans-serif" fill="#64748b">N</text>
+      <text x="229" y="70" text-anchor="start" font-size="9.4" font-weight="800" font-family="Inter, sans-serif" fill="#0369a1">M</text>
+      <text x="340" y="154" text-anchor="middle" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#b45309">C</text>
+      <text x="516" y="154" text-anchor="middle" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#047857">I</text>
+
+      <!-- Distance brackets u, R, v -->
+      <line x1="66" y1="162" x2="66" y2="210" stroke="#e11d48" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="210" y1="162" x2="210" y2="216" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="340" y1="162" x2="340" y2="188" stroke="#d97706" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="516" y1="162" x2="516" y2="210" stroke="#059669" stroke-width="1" stroke-dasharray="2 2"/>
+
+      <line x1="68" y1="202" x2="208" y2="202" stroke="#e11d48" stroke-width="1.5"/>
+      <text x="138" y="198" text-anchor="middle" font-size="8.8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#be123c">u (−)</text>
+
+      <line x1="212" y1="181" x2="338" y2="181" stroke="#d97706" stroke-width="1.5"/>
+      <text x="275" y="177" text-anchor="middle" font-size="8.8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#b45309">R (+)</text>
+
+      <line x1="212" y1="208" x2="514" y2="208" stroke="#059669" stroke-width="1.5"/>
+      <text x="364" y="204" text-anchor="middle" font-size="8.8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#047857">v (+)</text>
+
+      <text x="290" y="246" text-anchor="middle" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#64748b">n₂/v − n₁/u = (n₂ − n₁) / R</text>
+    </svg>`,
+  },
+
+  fig_9_7_lens_makers_two_step: {
+    caption:
+      '<strong>Figure 9.7 (NCERT):</strong> Two-step image formation for the Lens Maker’s Formula. First face <em>ABC</em> refracts the ray toward intermediate image <em>I</em><sub>1</sub> (dashed, distance <em>v</em><sub>1</sub>); second face <em>ADC</em> refracts it again to final real image <em>I</em> (distance <em>v</em>).',
+    svg: `<svg class="w-full max-w-[600px] mx-auto h-auto block" viewBox="0 0 600 246" role="img" aria-label="Thin double-convex lens showing two-step refraction from object O via virtual intermediate image I1 at v1 to final real image I at v">
+      <defs>
+        <marker id="d9g-b" markerWidth="6.2" markerHeight="5" refX="5.2" refY="2.5" orient="auto">
+          <polygon points="0,0 6.2,2.5 0,5" fill="#0284c7"/>
+        </marker>
+        <marker id="d9g-e" markerWidth="6.2" markerHeight="5" refX="5.2" refY="2.5" orient="auto">
+          <polygon points="0,0 6.2,2.5 0,5" fill="#059669"/>
+        </marker>
+      </defs>
+      <text x="300" y="21" text-anchor="middle" font-size="12.2" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Two-Step Refraction: Lens Maker’s Formula</text>
+
+      <!-- Principal axis -->
+      <line x1="34" y1="126" x2="572" y2="126" class="d8-ink-s" stroke-width="1.6"/>
+
+      <!-- Thin Double-Convex Lens centered at x=258 -->
+      <path d="M 258 46 Q 282 126 258 206 Q 234 126 258 46 Z" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2.1"/>
+      <text x="258" y="38" text-anchor="middle" font-size="8.4" font-weight="800" font-family="Inter, sans-serif" fill="#0369a1">A (n<tspan baseline-shift="sub" font-size="6">2</tspan>)</text>
+      <text x="239" y="120" text-anchor="end" font-size="7.8" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">B</text>
+      <text x="277" y="120" text-anchor="start" font-size="7.8" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">D</text>
+      <text x="258" y="218" text-anchor="middle" font-size="8.2" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">C</text>
+
+      <!-- Medium tags -->
+      <text x="116" y="56" font-size="8.2" font-weight="600" font-family="Inter, sans-serif" fill="#64748b">Medium n<tspan baseline-shift="sub" font-size="6">1</tspan></text>
+      <text x="488" y="56" font-size="8.2" font-weight="600" font-family="Inter, sans-serif" fill="#64748b">Medium n<tspan baseline-shift="sub" font-size="6">1</tspan></text>
+
+      <!-- Ray: O(66,126) -> face 1 (249, 76) -> slight bend to face 2 (266, 78) -> real image I(424,126) -->
+      <!-- Dashed continuation of stage-1 ray from (249,76) straight to I1(540,126) -->
+      <line x1="66" y1="126" x2="245" y2="77.1" stroke="#0284c7" stroke-width="2.2" marker-end="url(#d9g-b)"/>
+      <line x1="249" y1="76" x2="266" y2="78.9" stroke="#0284c7" stroke-width="2.2"/>
+      <line x1="266" y1="78.9" x2="540" y2="126" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <line x1="266" y1="78.9" x2="419" y2="124.5" stroke="#059669" stroke-width="2.3" marker-end="url(#d9g-e)"/>
+
+      <!-- Points O, I, I1 -->
+      <circle cx="66" cy="126" r="3.8" fill="#e11d48"/>
+      <circle cx="424" cy="126" r="3.8" fill="#059669"/>
+      <circle cx="540" cy="126" r="3.8" fill="#d97706"/>
+      <text x="66" y="144" text-anchor="middle" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#be123c">O</text>
+      <text x="424" y="144" text-anchor="middle" font-size="9.6" font-weight="800" font-family="Inter, sans-serif" fill="#047857">I</text>
+      <text x="540" y="144" text-anchor="middle" font-size="9.4" font-weight="800" font-family="Inter, sans-serif" fill="#b45309">I<tspan baseline-shift="sub" font-size="6.8">1</tspan></text>
+
+      <!-- Brackets u, v, v1 -->
+      <line x1="66" y1="152" x2="66" y2="188" stroke="#e11d48" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="258" y1="152" x2="258" y2="210" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="424" y1="152" x2="424" y2="188" stroke="#059669" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="540" y1="152" x2="540" y2="210" stroke="#d97706" stroke-width="1" stroke-dasharray="2 2"/>
+
+      <line x1="68" y1="180" x2="256" y2="180" stroke="#e11d48" stroke-width="1.5"/>
+      <text x="162" y="176" text-anchor="middle" font-size="8.8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#be123c">u (−)</text>
+
+      <line x1="260" y1="180" x2="422" y2="180" stroke="#059669" stroke-width="1.5"/>
+      <text x="341" y="176" text-anchor="middle" font-size="8.8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#047857">v (+)</text>
+
+      <line x1="260" y1="202" x2="538" y2="202" stroke="#d97706" stroke-width="1.4"/>
+      <text x="414" y="198" text-anchor="middle" font-size="8.6" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#b45309">v<tspan baseline-shift="sub" font-size="6.4" font-style="normal">1</tspan> (virtual object for face 2)</text>
+
+      <text x="300" y="236" text-anchor="middle" font-size="8.3" font-weight="700" font-family="JetBrains Mono, monospace" fill="#64748b">1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂)  ·  1/v − 1/u = 1/f</text>
+    </svg>`,
+  },
+
+  fig_9_8_thin_lenses_in_contact: {
+    caption:
+      '<strong>Figure 9.8 (NCERT):</strong> Two coaxial thin converging lenses <em>A</em> (<em>f</em><sub>1</sub>) and <em>B</em> (<em>f</em><sub>2</sub>) in close contact. Lens <em>A</em> alone aims the ray at intermediate image <em>I</em><sub>1</sub> (dashed); lens <em>B</em> bends it further to final image <em>I</em>.',
+    svg: `<svg class="w-full max-w-[580px] mx-auto h-auto block" viewBox="0 0 580 242" role="img" aria-label="Two thin coaxial converging lenses A and B in contact showing ray from point object P converging via dashed intermediate image I1 to final image I">
+      <defs>
+        <marker id="d9h-b" markerWidth="6.2" markerHeight="5" refX="5.2" refY="2.5" orient="auto">
+          <polygon points="0,0 6.2,2.5 0,5" fill="#0284c7"/>
+        </marker>
+        <marker id="d9h-e" markerWidth="6.2" markerHeight="5" refX="5.2" refY="2.5" orient="auto">
+          <polygon points="0,0 6.2,2.5 0,5" fill="#059669"/>
+        </marker>
+      </defs>
+      <text x="290" y="21" text-anchor="middle" font-size="12.2" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Combination of Two Thin Lenses in Contact</text>
+
+      <!-- Principal axis -->
+      <line x1="34" y1="122" x2="554" y2="122" class="d8-ink-s" stroke-width="1.6"/>
+
+      <!-- Lens A (f1) & Lens B (f2) touching at O=(252,122) -->
+      <path d="M 244 46 Q 260 122 244 198 Q 228 122 244 46 Z" fill="#0284c7" fill-opacity="0.16" stroke="#0284c7" stroke-width="1.9"/>
+      <path d="M 260 46 Q 276 122 260 198 Q 244 122 260 46 Z" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.9"/>
+      <text x="234" y="40" text-anchor="end" font-size="8.8" font-weight="800" font-family="Inter, sans-serif" fill="#0369a1">A (f<tspan baseline-shift="sub" font-size="6.2">1</tspan>)</text>
+      <text x="270" y="40" text-anchor="start" font-size="8.8" font-weight="800" font-family="Inter, sans-serif" fill="#047857">B (f<tspan baseline-shift="sub" font-size="6.2">2</tspan>)</text>
+
+      <!-- Ray from P(66,122) -> A(244,74) -> B(260,77.2) -> final I(396,122) -->
+      <line x1="66" y1="122" x2="240" y2="75.1" stroke="#0284c7" stroke-width="2.2" marker-end="url(#d9h-b)"/>
+      <line x1="244" y1="74" x2="260" y2="77.2" stroke="#0284c7" stroke-width="2.2"/>
+      <!-- Dashed extension to I1(512, 122) -->
+      <line x1="260" y1="77.2" x2="512" y2="122" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <!-- Second bend to I(396, 122) -->
+      <line x1="260" y1="77.2" x2="391" y2="120.4" stroke="#059669" stroke-width="2.3" marker-end="url(#d9h-e)"/>
+
+      <!-- Points P, O, I, I1 -->
+      <circle cx="66" cy="122" r="3.8" fill="#e11d48"/>
+      <circle cx="252" cy="122" r="3" fill="#0f172a"/>
+      <circle cx="396" cy="122" r="3.8" fill="#059669"/>
+      <circle cx="512" cy="122" r="3.8" fill="#d97706"/>
+
+      <text x="66" y="140" text-anchor="middle" font-size="9.4" font-weight="800" font-family="Inter, sans-serif" fill="#be123c">P</text>
+      <text x="252" y="140" text-anchor="middle" font-size="9" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">O</text>
+      <text x="396" y="140" text-anchor="middle" font-size="9.4" font-weight="800" font-family="Inter, sans-serif" fill="#047857">I</text>
+      <text x="512" y="140" text-anchor="middle" font-size="9.2" font-weight="800" font-family="Inter, sans-serif" fill="#b45309">I<tspan baseline-shift="sub" font-size="6.6">1</tspan></text>
+
+      <!-- Brackets u, v, v1 -->
+      <line x1="66" y1="148" x2="66" y2="184" stroke="#e11d48" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="252" y1="148" x2="252" y2="206" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="396" y1="148" x2="396" y2="184" stroke="#059669" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="512" y1="148" x2="512" y2="206" stroke="#d97706" stroke-width="1" stroke-dasharray="2 2"/>
+
+      <line x1="68" y1="176" x2="250" y2="176" stroke="#e11d48" stroke-width="1.5"/>
+      <text x="159" y="172" text-anchor="middle" font-size="8.8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#be123c">u</text>
+
+      <line x1="254" y1="176" x2="394" y2="176" stroke="#059669" stroke-width="1.5"/>
+      <text x="324" y="172" text-anchor="middle" font-size="8.8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#047857">v</text>
+
+      <line x1="254" y1="198" x2="510" y2="198" stroke="#d97706" stroke-width="1.4"/>
+      <text x="382" y="194" text-anchor="middle" font-size="8.6" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#b45309">v<tspan baseline-shift="sub" font-size="6.4" font-style="normal">1</tspan></text>
+
+      <text x="290" y="232" text-anchor="middle" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#64748b">1/f = 1/f₁ + 1/f₂  ·  P = P₁ + P₂  ·  m = m₁ × m₂</text>
+    </svg>`,
+  },
+
+  fig_9_9_prism_and_deviation_curve: {
+    caption:
+      '<strong>Figure 9.9 (NCERT):</strong> <strong>(a)</strong> Refraction through triangular prism <em>ABC</em> showing prism angle <em>A</em>, internal angles <em>r</em><sub>1</sub>, <em>r</em><sub>2</sub>, normals meeting at <em>N</em>, and deviation <em>δ</em> = <em>i</em> + <em>e</em> − <em>A</em>. <strong>(b)</strong> Exact asymmetric <em>δ</em>–<em>i</em> curve (<em>A</em> = 60°, <em>n</em> = 1.50) showing two angles (<em>i</em>, <em>e</em>) sharing the same <em>δ</em> and the unique minimum deviation point (<em>i</em><sub>0</sub>, <em>D</em><sub>m</sub>).',
+    svg: `<svg class="w-full max-w-[640px] mx-auto h-auto block" viewBox="0 0 640 282" role="img" aria-label="Two-panel prism diagram showing glass triangle ABC ray geometry with angle of deviation delta and exact asymmetric delta versus i curve with minimum deviation Dm marked">
+      <defs>
+        <marker id="d9i-b" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#0284c7"/>
+        </marker>
+        <marker id="d9i-e" markerWidth="6" markerHeight="4.8" refX="5" refY="2.4" orient="auto">
+          <polygon points="0,0 6,2.4 0,4.8" fill="#059669"/>
+        </marker>
+        <pattern id="d9i-grid" width="34.3" height="30" patternUnits="userSpaceOnUse" x="394" y="62">
+          <path d="M 34.3 0 L 0 0 0 30" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.1"/>
+        </pattern>
+      </defs>
+
+      <!-- PANEL (a): PRISM RAY GEOMETRY -->
+      <rect x="12" y="12" width="302" height="258" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22" class="d8-ink"/>
+      <text x="163" y="31" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">(a) Prism Ray Geometry (ABC)</text>
+
+      <!-- Triangle ABC: A=(163, 56), B=(64, 214), C=(262, 214) -->
+      <polygon points="163,56 64,214 262,214" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="2.1" stroke-linejoin="round"/>
+      <text x="163" y="48" text-anchor="middle" font-size="9.4" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">A</text>
+      <text x="56" y="222" text-anchor="end" font-size="9.2" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">B</text>
+      <text x="270" y="222" text-anchor="start" font-size="9.2" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">C</text>
+
+      <!-- Points Q on AB and R on AC at y=148: t=(148-56)/(214-56)=0.5823 => Q=(105.4, 148), R=(220.6, 148) -->
+      <!-- Normals at Q and R meeting at N=(163, 184) -->
+      <line x1="78" y1="130.7" x2="163" y2="184" stroke="#94a3b8" stroke-width="1.15" stroke-dasharray="3 2"/>
+      <line x1="248" y1="130.7" x2="163" y2="184" stroke="#94a3b8" stroke-width="1.15" stroke-dasharray="3 2"/>
+      <circle cx="163" cy="184" r="2.6" fill="#64748b"/>
+      <text x="163" y="198" text-anchor="middle" font-size="8.4" font-weight="700" font-family="Inter, sans-serif" fill="#64748b">N</text>
+
+      <!-- Incident ray P(38,184) -> Q(105.4,148) -->
+      <line x1="38" y1="184" x2="101.5" y2="150.1" stroke="#0284c7" stroke-width="2.2" marker-end="url(#d9i-b)"/>
+      <!-- Internal ray Q -> R (horizontal!) -->
+      <line x1="105.4" y1="148" x2="216.6" y2="148" stroke="#059669" stroke-width="2.2" marker-end="url(#d9i-e)"/>
+      <!-- Emergent ray R(220.6,148) -> S(288,184) -->
+      <line x1="220.6" y1="148" x2="284" y2="181.9" stroke="#0284c7" stroke-width="2.2" marker-end="url(#d9i-b)"/>
+
+      <!-- Dashed extensions meeting at M=(163, 117.2) -->
+      <line x1="105.4" y1="148" x2="220.6" y2="86.5" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <line x1="220.6" y1="148" x2="163" y2="117.2" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <circle cx="163" cy="117.2" r="2.6" fill="#e11d48"/>
+      <text x="163" y="108" text-anchor="middle" font-size="8.2" font-weight="800" font-family="Inter, sans-serif" fill="#be123c">M</text>
+
+      <!-- Deviation arc delta at M -->
+      <path d="M 183 106.5 A 22.6 22.6 0 0 1 183 127.9" fill="none" stroke="#e11d48" stroke-width="1.6"/>
+      <text x="190" y="121" font-size="9.4" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#be123c">δ</text>
+
+      <!-- Ray & angle tags -->
+      <text x="34" y="187" text-anchor="end" font-size="8.4" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">P</text>
+      <text x="98" y="142" text-anchor="end" font-size="8.4" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">Q</text>
+      <text x="228" y="142" text-anchor="start" font-size="8.4" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">R</text>
+      <text x="292" y="187" text-anchor="start" font-size="8.4" font-weight="700" font-family="Inter, sans-serif" fill="#0369a1">S</text>
+
+      <text x="72" y="162" text-anchor="end" font-size="8.5" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#0369a1">i</text>
+      <text x="125" y="159" font-size="8.1" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#047857">r<tspan baseline-shift="sub" font-size="5.8" font-style="normal">1</tspan></text>
+      <text x="201" y="159" text-anchor="end" font-size="8.1" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#047857">r<tspan baseline-shift="sub" font-size="5.8" font-style="normal">2</tspan></text>
+      <text x="255" y="162" font-size="8.5" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#0369a1">e</text>
+
+      <text x="163" y="253" text-anchor="middle" font-size="8.4" font-weight="700" font-family="JetBrains Mono, monospace" fill="#64748b">r₁ + r₂ = A  ·  δ = i + e − A</text>
+
+      <!-- PANEL (b): EXACT ASYMMETRIC delta vs i CURVE -->
+      <rect x="326" y="12" width="302" height="258" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22" class="d8-ink"/>
+      <text x="477" y="31" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, sans-serif" class="d8-ink-f">(b) Exact δ vs. i (A = 60°, n = 1.50)</text>
+
+      <!-- Grid -->
+      <rect x="394" y="62" width="206" height="150" fill="url(#d9i-grid)" class="d8-ink"/>
+
+      <!-- Zero-overhang axes from O=(394, 212) -->
+      <line x1="394" y1="212" x2="606" y2="212" class="d8-ink-s" stroke-width="1.8"/>
+      <polygon points="606,208 614,212 606,216" class="d8-ink-f"/>
+      <line x1="394" y1="212" x2="394" y2="56" class="d8-ink-s" stroke-width="1.8"/>
+      <polygon points="390,56 394,48 398,56" class="d8-ink-f"/>
+
+      <!-- Y ticks: 34, 40, 48, 56 -->
+      <text x="387" y="215" text-anchor="end" font-size="7.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">34°</text>
+      <text x="387" y="174" text-anchor="end" font-size="7.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">40°</text>
+      <text x="387" y="120" text-anchor="end" font-size="7.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">48°</text>
+      <text x="387" y="66" text-anchor="end" font-size="7.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">56°</text>
+      <text x="352" y="138" text-anchor="middle" font-size="8.6" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f" transform="rotate(-90 352 138)">Deviation δ (°) ↑</text>
+
+      <!-- X ticks: 30, 50, 70, 85 -->
+      <text x="${pData.toX(30).toFixed(1)}" y="226" text-anchor="middle" font-size="7.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">30°</text>
+      <text x="${pData.toX(50).toFixed(1)}" y="226" text-anchor="middle" font-size="7.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">50°</text>
+      <text x="${pData.toX(70).toFixed(1)}" y="226" text-anchor="middle" font-size="7.8" font-weight="600" font-family="JetBrains Mono, monospace" class="d8-ink-f">70°</text>
+      <text x="498" y="241" text-anchor="middle" font-size="8.8" font-weight="700" font-family="Inter, sans-serif" class="d8-ink-f">Angle of Incidence i →</text>
+
+      <!-- Horizontal dashed guide showing two angles i and e sharing delta = 42 deg -->
+      <line x1="${pData.iLeftX.toFixed(1)}" y1="${pData.lineY.toFixed(1)}" x2="${pData.eRightX.toFixed(1)}" y2="${pData.lineY.toFixed(1)}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <circle cx="${pData.iLeftX.toFixed(1)}" cy="${pData.lineY.toFixed(1)}" r="3" fill="#d97706"/>
+      <circle cx="${pData.eRightX.toFixed(1)}" cy="${pData.lineY.toFixed(1)}" r="3" fill="#d97706"/>
+      <text x="${(pData.iLeftX + 5).toFixed(1)}" y="${(pData.lineY - 6).toFixed(1)}" font-size="8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#b45309">i</text>
+      <text x="${(pData.eRightX - 5).toFixed(1)}" y="${(pData.lineY - 6).toFixed(1)}" text-anchor="end" font-size="8" font-weight="800" font-style="italic" font-family="Source Serif 4, Georgia, serif" fill="#b45309">e</text>
+
+      <!-- Exact asymmetric curve -->
+      <path d="${pData.path}" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+
+      <!-- Minimum deviation marker (i0, Dm) -->
+      <line x1="${pData.minX.toFixed(1)}" y1="${pData.minY.toFixed(1)}" x2="${pData.minX.toFixed(1)}" y2="212" stroke="#e11d48" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <line x1="394" y1="${pData.minY.toFixed(1)}" x2="${pData.minX.toFixed(1)}" y2="${pData.minY.toFixed(1)}" stroke="#e11d48" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <circle cx="${pData.minX.toFixed(1)}" cy="${pData.minY.toFixed(1)}" r="4.5" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>
+      <rect x="492" y="191" width="102" height="17" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="0.9"/>
+      <text x="543" y="202.5" text-anchor="middle" font-size="7.1" font-weight="800" font-family="Inter, sans-serif" fill="#be123c">(i<tspan baseline-shift="sub" font-size="5.2">0</tspan>, D<tspan baseline-shift="sub" font-size="5.2">m</tspan>) ≈ (48.6°, 37.2°)</text>
+
+      <text x="477" y="257" text-anchor="middle" font-size="7.9" font-weight="700" font-family="Inter, sans-serif" fill="#64748b">At D<tspan baseline-shift="sub" font-size="5.6">m</tspan>: i = e, ray QR ∥ base BC</text>
     </svg>`,
   },
 };

@@ -1028,60 +1028,200 @@ ${renderCh9DiagramHtml('fig_9_5_tir_prisms_optical_fibre')}`,
     classLevel: 'XII',
     chapterNum: 9,
     category: 'derivations',
-    title:
-      '9.5 Refraction at Spherical Surfaces & Thin Lenses (Phase 2)',
-    sourceBadge: 'NCERT §9.5 (Phase 2)',
-    content: `[STATEMENT]
-For a thin lens of refractive index $n_2$ placed in a surrounding medium of refractive index $n_1$ (relative refractive index $n_{21} = \\frac{n_2}{n_1}$) bounded by two spherical surfaces of radii of curvature $R_1$ and $R_2$, the focal length $f$ is given by the **Lens Maker’s Formula**:
-$$\\frac{1}{f} = (n_{21} - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = \\left(\\frac{n_2}{n_1} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$
-and the object and image distances satisfy the **Thin Lens Formula**:
-$$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$$
-[/STATEMENT]
+    blockType: 'derivation',
+    blockLabel: 'SPHERICAL SURFACES & LENSES',
+    title: '9.5 Refraction at Spherical Surfaces & by Lenses',
+    sourceBadge: 'NCERT §9.5',
+    pyqTag: 'CBSE 5M • Eq. (9.8)–(9.13) • Figs. 9.6–9.8',
+    content: `<div id="ch9-lenses" class="scroll-mt-32 c11-notes-lines">
+<h3>9.5.1 Refraction at a Spherical Surface</h3>
+<p>Consider a convex spherical refracting surface separating medium $1$ (index $n_1$) from denser medium $2$ ($n_2 &gt; n_1$), with pole $P$ and centre of curvature $C$ (radius $R$).</p>
+<p>A paraxial ray from point object $O$ strikes the surface at $M$, refracts through angle $r$, and meets the principal axis at real image $I$. Drop perpendicular $MN$ onto the axis ($N \\approx P$).</p>
+</div>
 
-[DIAGRAM:LENS_MAKERS_FORMULA]
+<section class="flux-flowing-deriv mt-3" id="deriv-ch9-spherical-refraction">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Refraction at a Convex Spherical Surface</span>
+</div>
+<p>For small paraxial angles (\\tan\\theta \\approx \\theta$), right triangles $\\triangle NOM$, $\\triangle NCM$, and $\\triangle NIM$ give:</p>
 
-[DERIVATION]
-Consider a thin double-convex lens of refractive index $n_2$ immersed in a medium of refractive index $n_1$, as shown in Figure 9.4. Image formation occurs in two successive stages of spherical refraction:
+$$\\tan\\angle NOM = \\frac{MN}{OM}, \\qquad \\tan\\angle NCM = \\frac{MN}{MC}, \\qquad \\tan\\angle NIM = \\frac{MN}{MI}$$
 
-**Stage 1: Refraction at the First Spherical Surface $ABC$ (Radius $R_1$, Light from $n_1 \\to n_2$)**
-If the second surface $ADC$ were absent and medium $n_2$ extended to infinity, the ray from object $O$ (at distance $u$) would converge to form a real intermediate image $I_1$ at distance $v_1$. Applying the spherical refraction formula ($n_1 \\to n_2$):
-$$\\frac{n_2}{v_1} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R_1} \\qquad \\text{--- (1)}$$
+<p>By the exterior-angle theorem in $\\triangle MOC$ and $\\triangle MIC$:</p>
 
----
+$$\\begin{aligned}
+i &= \\angle NOM + \\angle NCM = \\frac{MN}{OM} + \\frac{MN}{MC} \\\\[6pt]
+\\angle NCM &= r + \\angle NIM \\implies r = \\frac{MN}{MC} - \\frac{MN}{MI}
+\\end{aligned}$$
 
-**Stage 2: Refraction at the Second Spherical Surface $ADC$ (Radius $R_2$, Light from $n_2 \\to n_1$)**
-In reality, before reaching $I_1$, the converging beam in medium $n_2$ encounters the second surface $ADC$ and refracts back into medium $n_1$. Thus, $I_1$ (at distance $v_1$, neglecting the thin lens thickness $BD \\approx 0$) acts as a **virtual object** in medium $n_2$, forming the final image $I$ at distance $v$ in medium $n_1$.
-Applying the spherical refraction formula for light travelling from $n_2 \\to n_1$ (with object distance $+v_1$ and image distance $+v$):
-$$\\frac{n_1}{v} - \\frac{n_2}{v_1} = \\frac{n_1 - n_2}{R_2} = -\\frac{n_2 - n_1}{R_2} \\qquad \\text{--- (2)}$$
+<p>Applying Snell's law for small angles ($n_1 \\sin i = n_2 \\sin r \\implies n_1 i \\approx n_2 r$) and cancelling $MN$:</p>
 
----
+$$\\begin{aligned}
+n_1\\left(\\frac{1}{OM} + \\frac{1}{MC}\\right) &= n_2\\left(\\frac{1}{MC} - \\frac{1}{MI}\\right) \\\\[6pt]
+\\frac{n_1}{OM} + \\frac{n_2}{MI} &= \\frac{n_2 - n_1}{MC}
+\\end{aligned}$$
 
-**Stage 3: Adding Equations (1) and (2) to Eliminate $v_1$:**
-$$\\left(\\frac{n_2}{v_1} - \\frac{n_1}{u}\\right) + \\left(\\frac{n_1}{v} - \\frac{n_2}{v_1}\\right) = (n_2 - n_1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$
-$$\\frac{n_1}{v} - \\frac{n_1}{u} = (n_2 - n_1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$
-Dividing both sides by $n_1$ and setting $n_{21} = \\frac{n_2}{n_1}$:
-$$\\frac{1}{v} - \\frac{1}{u} = (n_{21} - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) \\qquad \\text{--- (3)}$$
+<p>Substituting New Cartesian signs ($OM = -u$, $MI = +v$, $MC = +R$) yields the universal formula (valid for convex or concave surfaces, real or virtual images):</p>
 
----
+$$\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}$$
+</section>
 
-**Stage 4: Defining Principal Focal Length $f$ & Thin Lens Equation:**
-When the object is at infinity ($u = \\infty$), the final image is formed at the principal focus ($v = f$). Substituting $u = \\infty$ and $v = f$ into Equation (3) yields the **Lens Maker’s Formula**:
-$$\\frac{1}{f} = (n_{21} - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$
-Comparing Equations (3) and the Lens Maker’s Formula gives the **Thin Lens Formula**:
-$$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}, \\qquad m = \\frac{h'}{h} = +\\frac{v}{u}$$
-and the **Optical Power** of a lens is $P = \\frac{1}{f\\text{ (in m)}}$ (SI unit: **Dioptre**, $1\\text{ D} = 1\\text{ m}^{-1}$).
-[/DERIVATION]
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.8)">(9.8)</span>
+</div>
+<div class="flux-key-eq-meta">Refraction at a Spherical Surface &middot; SI Unit of $u, v, R$: m (or cm consistently)</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$n_1$</dt><dd class="flux-where-desc">Index of medium containing the incident ray <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$n_2$</dt><dd class="flux-where-desc">Index of medium containing the refracted ray <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$u,\\ v$</dt><dd class="flux-where-desc">Signed object and image distances from pole $P$ <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$R$</dt><dd class="flux-where-desc">Signed radius of curvature of spherical surface <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
+</div>
 
-[RESULT]
-$$\\frac{1}{f} = \\left(\\frac{n_2}{n_1} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right), \\qquad \\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}, \\qquad m = +\\frac{v}{u}, \\qquad P = \\frac{1}{f}$$
-[/RESULT]
+${renderCh9DiagramHtml('fig_9_6_convex_spherical_refraction')}
 
-[TIP]
-**Effect of Immersing a Lens in a Liquid ($n_L$):**
-- **If $n_L < n_g$ (e.g., glass lens in water):** $(n_g/n_L - 1) < (n_g - 1)$, so focal length $f$ **increases** (typical $f_{\\text{water}} \\approx 4 f_{\\text{air}}$) without changing the converging/diverging nature.
-- **If $n_L = n_g$:** $\\frac{1}{f} = 0 \\implies f = \\infty$ (lens acts as a plane sheet and becomes invisible).
-- **If $n_L > n_g$:** $(n_g/n_L - 1) < 0$, so the **sign of $f$ reverses** (a convex lens behaves as a diverging lens, and a concave lens behaves as a converging lens!).
-[/TIP]`,
+<div class="c11-notes-lines">
+<h3>9.5.2 Lens Maker's Formula &amp; Thin Lens Equation</h3>
+<p>Consider a thin double-convex lens (index $n_2$) in a surrounding medium ($n_1$), bounded by spherical faces $ABC$ (radius $R_1$) and $ADC$ (radius $R_2$).</p>
+</div>
+
+<section class="flux-flowing-deriv mt-3" id="deriv-ch9-lens-makers">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Explicit Two-Step Lens Maker's Proof</span>
+</div>
+<p><strong>First surface $ABC$ ($n_1 \\to n_2$):</strong> Without face $ADC$, point object $O$ at distance $u$ forms an intermediate image $I_1$ at distance $v_1$:</p>
+
+$$\\frac{n_2}{v_1} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R_1} \\qquad \\text{(i)}$$
+
+<p><strong>Second surface $ADC$ ($n_2 \\to n_1$):</strong> Image $I_1$ acts as a <strong>virtual object</strong> to form final real image $I$ at distance $v$. Because the lens is thin, $DI_1 \\approx BI_1 = v_1$:</p>
+
+$$\\frac{n_1}{v} - \\frac{n_2}{v_1} = \\frac{n_1 - n_2}{R_2} = -\\frac{n_2 - n_1}{R_2} \\qquad \\text{(ii)}$$
+
+<p>Adding equations (i) and (ii) eliminates $v_1$:</p>
+
+$$\\begin{aligned}
+\\frac{n_1}{v} - \\frac{n_1}{u} &= (n_2 - n_1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) \\\\[6pt]
+\\frac{1}{v} - \\frac{1}{u} &= \\left(\\frac{n_2}{n_1} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)
+\\end{aligned}$$
+
+<p>Setting $u \\to \\infty$ ($v = f$) and writing relative refractive index $n_{21} = n_2 / n_1$ yields the <strong>Lens Maker's Formula</strong> and <strong>Thin Lens Equation</strong>:</p>
+
+$$\\frac{1}{f} = (n_{21} - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right), \\qquad \\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{1}{f} = (n_{21} - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.9)">(9.9)</span>
+</div>
+<div class="flux-key-eq-meta">Lens Maker's Formula &middot; Equiconvex ($R_1 = +R,\ R_2 = -R$): $1/f = 2(n_{21}-1)/R$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$n_{21} = n_2 / n_1$</dt><dd class="flux-where-desc">Lens index relative to surrounding medium <span class="flux-where-unit">(dimensionless)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$R_1,\\ R_2$</dt><dd class="flux-where-desc">Radii of curvature of first &amp; second surfaces <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.10)">(9.10)</span>
+</div>
+<div class="flux-key-eq-meta">Thin Lens Equation &middot; Converging lens: $f &gt; 0$ &middot; Diverging lens: $f &lt; 0$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$u,\\ v$</dt><dd class="flux-where-desc">Signed object &amp; image distances from optical centre <span class="flux-where-unit">(m)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$f$</dt><dd class="flux-where-desc">Focal length of the thin lens <span class="flux-where-unit">(m)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$m = \\frac{h'}{h} = \\frac{v}{u} = \\frac{f}{f + u} = \\frac{f - v}{f}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.11)">(9.11)</span>
+</div>
+<div class="flux-key-eq-meta">Thin Lens Linear Magnification &middot; Opposite sign to mirrors ($+v/u$)</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$m &lt; 0$</dt><dd class="flux-where-desc">Real &amp; inverted image <span class="flux-where-unit">(opposite side)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m &gt; 0$</dt><dd class="flux-where-desc">Virtual &amp; erect image <span class="flux-where-unit">(same side)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-law-box">
+<div class="c11-callout-kicker">High-Yield Board Insight &bull; Glass Lens Immersed in a Liquid ($n_1$)</div>
+<p><strong>If $n_1 &lt; n_2$ (e.g., water $1.33$):</strong> $(n_{21} - 1)$ decreases, so focal length <strong>increases</strong> (~$4\\times$ larger for glass in water). &nbsp;&bull;&nbsp; <strong>If $n_1 = n_2$:</strong> $f = \\infty$ (lens becomes <strong>invisible</strong>, acting as a plane sheet). &nbsp;&bull;&nbsp; <strong>If $n_1 &gt; n_2$ (e.g., CS$_2$ $1.63$):</strong> $(n_{21} - 1) &lt; 0$, so a <strong>convex lens acts as diverging</strong> (and vice versa).</p>
+</div>
+
+${renderCh9DiagramHtml('fig_9_7_lens_makers_two_step')}
+
+<div class="c11-notes-lines">
+<h3>9.5.3 Power of a Lens ($P$)</h3>
+<p><strong>Physical Meaning:</strong> Measures how strongly a lens converges or diverges light—defined as the tangent of deviation angle $\\delta$ of a parallel ray hitting at unit distance ($h = 1\\text{ m}$) from the optical centre (\\tan\\delta = h/f \\implies \\delta \\approx 1/f$).</p>
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$P = \\frac{1}{f\\text{ (in m)}} = \\frac{100}{f\\text{ (in cm)}}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.12)">(9.12)</span>
+</div>
+<div class="flux-key-eq-meta">SI Unit: dioptre (D = m⁻¹) &middot; Dimensions: $[L^{-1}]$ &middot; Convex $P &gt; 0$ &middot; Concave $P &lt; 0$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$P$</dt><dd class="flux-where-desc">Optical power of the lens <span class="flux-where-unit">(dioptre, D)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$f$</dt><dd class="flux-where-desc">Signed focal length of the lens <span class="flux-where-unit">(m or cm)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<h3>9.5.4 Combination of Thin Lenses in Contact</h3>
+</div>
+
+<section class="flux-flowing-deriv mt-3" id="deriv-ch9-lens-combo">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Equivalent Focal Length &amp; Power of Lenses in Contact</span>
+</div>
+<p>Place two thin lenses $A$ ($f_1$) and $B$ ($f_2$) coaxially in close contact. Lens $A$ maps object $O$ ($u$) to intermediate image $I_1$ ($v_1$), which serves as a virtual object for lens $B$ forming final image $I$ ($v$):</p>
+
+$$\\begin{aligned}
+\\text{For lens } A: \\qquad \\frac{1}{v_1} - \\frac{1}{u} &= \\frac{1}{f_1} \\\\[6pt]
+\\text{For lens } B: \\qquad \\frac{1}{v} - \\frac{1}{v_1} &= \\frac{1}{f_2}
+\\end{aligned}$$
+
+<p>Adding both equations eliminates $v_1$ and gives the equivalent single-lens focal length $f$:</p>
+
+$$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f_1} + \\frac{1}{f_2} \\implies \\frac{1}{f} = \\frac{1}{f_1} + \\frac{1}{f_2}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$\\frac{1}{f} = \\frac{1}{f_1} + \\frac{1}{f_2} + \\dots, \\qquad P = P_1 + P_2 + \\dots, \\qquad m = m_1 \\times m_2 \\times \\dots$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.13)">(9.13)</span>
+</div>
+<div class="flux-key-eq-meta">Thin Lenses in Contact &middot; Powers add algebraically with signs &middot; Magnifications multiply</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$P_1,\\ P_2$</dt><dd class="flux-where-desc">Signed optical powers of lenses in contact <span class="flux-where-unit">(D)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$m_1,\\ m_2$</dt><dd class="flux-where-desc">Individual linear magnifications (used to reduce aberrations) <span class="flux-where-unit">(dimensionless)</span></dd></div>
+</dl>
+</div>
+</div>
+
+${renderCh9DiagramHtml('fig_9_8_thin_lenses_in_contact')}`,
   },
 
   {
@@ -1089,53 +1229,106 @@ $$\\frac{1}{f} = \\left(\\frac{n_2}{n_1} - 1\\right)\\left(\\frac{1}{R_1} - \\fr
     classLevel: 'XII',
     chapterNum: 9,
     category: 'derivations',
-    title:
-      '9.6 Refraction Through a Prism (Phase 2)',
-    sourceBadge: 'NCERT §9.6 (Phase 2)',
-    content: `[STATEMENT]
-For a monochromatic ray refracting through a triangular prism of refracting angle $A$ and relative refractive index $n_{21}$, the angles of incidence ($i$), emergence ($e$), internal refractions ($r_1, r_2$), and deviation ($\\delta$) satisfy:
-$$r_1 + r_2 = A, \\qquad \\delta = i + e - A$$
-At the position of **minimum deviation** ($\\delta = D_m$), the ray passes symmetrically through the prism ($i = e$ and $r_1 = r_2 = \\frac{A}{2}$), yielding the **Prism Formula**:
-$$n_{21} = \\frac{n_2}{n_1} = \\frac{\\sin\\left(\\frac{A + D_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}$$
-[/STATEMENT]
+    blockType: 'derivation',
+    blockLabel: 'PRISM FORMULA & DEVIATION',
+    title: '9.6 Refraction Through a Prism',
+    sourceBadge: 'NCERT §9.6',
+    pyqTag: 'CBSE 5M • Eq. (9.14)–(9.16) • Fig. 9.9',
+    content: `<div id="ch9-prism" class="scroll-mt-32 c11-notes-lines">
+<p>A monochromatic ray $PQ$ enters face $AB$ of triangular glass prism $ABC$ (apex angle $A$, index $n_{21}$) at angle $i$, refracts along $QR$ ($r_1, r_2$), and emerges along $RS$ at angle $e$.</p>
+</div>
 
-[DIAGRAM:PRISM_REFRACTION_CURVE]
+<section class="flux-flowing-deriv mt-3" id="deriv-ch9-prism-deviation">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Geometry &amp; Angle of Deviation ($\\delta$)</span>
+</div>
+<p>In cyclic quadrilateral $AQNR$, normals make $\\angle AQN = \\angle ARN = 90^\\circ$, so opposite angles sum to $180^\\circ$:</p>
 
-[DERIVATION]
-Consider a triangular prism $ABC$ of refracting angle $A$ (Figure 9.6a). A ray $PQ$ incident at angle $i$ on face $AB$ refracts along $QR$ at angle $r_1$, strikes face $AC$ at angle $r_2$, and emerges along $RS$ at angle of emergence $e$. Let the normals at $Q$ and $R$ intersect at $N$, and let the forward extension of $PQ$ meet the backward extension of $RS$ at angle of deviation $\\delta$.
+$$\\angle A + \\angle QNR = 180^\\circ \\qquad \\text{(i)}$$
 
-1. **Relation Between $r_1, r_2,$ and Prism Angle $A$:**
-   - In cyclic quadrilateral $AQNR$, since the normals at $Q$ and $R$ make $90^\\circ$ with the prism faces ($\\angle AQN = \\angle ARN = 90^\\circ$):
-     $$\\angle A + \\angle QNR = 180^\\circ \\qquad \\text{--- (1)}$$
-   - In $\\triangle QNR$, the sum of interior angles is $180^\\circ$:
-     $$r_1 + r_2 + \\angle QNR = 180^\\circ \\qquad \\text{--- (2)}$$
-   Comparing Equations (1) and (2) gives:
-   $$r_1 + r_2 = A \\qquad \\text{--- (3)}$$
+<p>In triangle $\\triangle QNR$, the three interior angles also sum to $180^\\circ$:</p>
 
-2. **Relation for Angle of Deviation ($\\delta$):**
-   The total deviation $\\delta$ is the exterior angle of $\\triangle MQR$, which equals the sum of the two interior deviations at faces $Q$ and $R$:
-   $$\\delta = (i - r_1) + (e - r_2) = (i + e) - (r_1 + r_2)$$
-   Substituting $r_1 + r_2 = A$:
-   $$\\delta = i + e - A \\implies i + e = A + \\delta \\qquad \\text{--- (4)}$$
+$$r_1 + r_2 + \\angle QNR = 180^\\circ \\qquad \\text{(ii)}$$
 
-3. **Condition for Minimum Deviation ($\\delta = D_m$, Figure 9.6b):**
-   From the $\\delta$ vs. $i$ curve, for any general deviation $\\delta$, there are two angles of incidence ($i$ and $e$, by the principle of reversibility of light). At the unique minimum deviation point $\\delta = D_m$, the two angles merge so the ray passes symmetrically through the prism (parallel to the base $BC$ if equilateral/isosceles):
-   $$i = e \\quad \\text{and} \\quad r_1 = r_2 = r$$
-   Substituting these into Equations (3) and (4):
-   $$2r = A \\implies r = \\frac{A}{2}$$
-   $$2i = A + D_m \\implies i = \\frac{A + D_m}{2}$$
+<p>Comparing (i) and (ii) gives $r_1 + r_2 = A$, while the exterior angle of $\\triangle MQR$ gives total <strong>angle of deviation ($\\delta$)</strong>:</p>
 
-4. **Applying Snell’s Law ($n_{21} = \\frac{\\sin i}{\\sin r}$):**
-   $$n_{21} = \\frac{n_2}{n_1} = \\frac{\\sin\\left(\\frac{A + D_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}$$
+$$\\begin{aligned}
+r_1 + r_2 &= A \\\\[6pt]
+\\delta &= (i - r_1) + (e - r_2) = i + e - (r_1 + r_2) \\\\[6pt]
+\\delta &= i + e - A
+\\end{aligned}$$
+</section>
 
-5. **Thin Prism Approximation ($A \\le 10^\\circ$):**
-   For a small-angled prism, $\\sin\\left(\\frac{A + D_m}{2}\\right) \\approx \\frac{A + D_m}{2}$ and $\\sin\\left(\\frac{A}{2}\\right) \\approx \\frac{A}{2}$:
-   $$n_{21} = \\frac{(A + D_m)/2}{A/2} = \\frac{A + D_m}{A} \\implies D_m = (n_{21} - 1)A$$
-[/DERIVATION]
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$r_1 + r_2 = A, \\qquad \\delta = i + e - A$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.14)">(9.14)</span>
+</div>
+<div class="flux-key-eq-meta">General Prism Relations &middot; Valid for any monochromatic ray &amp; prism angle</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$A$</dt><dd class="flux-where-desc">Refracting (apex) angle of the prism <span class="flux-where-unit">(deg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$i,\\ e$</dt><dd class="flux-where-desc">Angles of incidence and emergence <span class="flux-where-unit">(deg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$r_1,\\ r_2$</dt><dd class="flux-where-desc">Internal refraction &amp; incidence angles <span class="flux-where-unit">(deg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$\\delta$</dt><dd class="flux-where-desc">Total angular deviation between $PQ$ and $RS$ <span class="flux-where-unit">(deg)</span></dd></div>
+</dl>
+</div>
+</div>
 
-[RESULT]
-$$r_1 + r_2 = A, \\qquad \\delta = i + e - A, \\qquad n_{21} = \\frac{\\sin\\left(\\frac{A + D_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}, \\qquad D_{\\text{thin}} = (n_{21} - 1)A$$
-[/RESULT]`,
+<section class="flux-flowing-deriv mt-3" id="deriv-ch9-prism-formula">
+<div class="flux-flowing-deriv-head">
+<span class="flux-flowing-deriv-kicker">Derivation &bull; Minimum Deviation ($D_m$) &amp; Exact Prism Formula</span>
+</div>
+<p>Plotting $\\delta$ versus $i$ produces an asymmetric U-curve: for any $\\delta &gt; D_m$, two complementary angles ($i$ and $e$) yield the exact same deviation by reversibility of light.</p>
+<p>At the unique <strong>minimum deviation ($\\delta = D_m$)</strong>, symmetry gives $i = e$ and $r_1 = r_2 = r$, so internal ray $QR$ travels <strong>strictly parallel to base $BC$</strong>:</p>
+
+$$\\begin{aligned}
+2r &= A \\implies r = \\frac{A}{2} \\\\[6pt]
+D_m &= 2i - A \\implies i = \\frac{A + D_m}{2}
+\\end{aligned}$$
+
+<p>Substituting $i$ and $r$ into Snell's law ($n_{21} = \\sin i / \\sin r$) yields the exact <strong>Prism Formula</strong>:</p>
+
+$$n_{21} = \\frac{\\sin\\left(\\dfrac{A + D_m}{2}\\right)}{\\sin\\left(\\dfrac{A}{2}\\right)}$$
+</section>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$n_{21} = \\frac{\\sin\\left(\\dfrac{A + D_m}{2}\\right)}{\\sin\\left(\\dfrac{A}{2}\\right)}$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.15)">(9.15)</span>
+</div>
+<div class="flux-key-eq-meta">Exact Prism Refractive Index Formula &middot; Standard lab method to measure $n$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$D_m$</dt><dd class="flux-where-desc">Angle of minimum deviation (where $i = e$) <span class="flux-where-unit">(deg)</span></dd></div>
+<div class="flux-where-item"><dt class="flux-where-sym">$n_{21}$</dt><dd class="flux-where-desc">Prism index relative to surrounding medium <span class="flux-where-unit">(dimensionless)</span></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="c11-notes-lines">
+<p><strong>Thin (Small-Angle) Prism Approximation ($A \\le 10^\\circ$):</strong> For small apex angles, $D_m$ is also small so $\\sin\\theta \\approx \\theta$:</p>
+
+$$n_{21} \\approx \\frac{(A + D_m)/2}{A/2} = 1 + \\frac{D_m}{A} \\implies D_m = (n_{21} - 1)A$$
+</div>
+
+<div class="flux-key-eq-wrap select-text">
+<div class="flux-key-eq-card">
+<div class="flux-key-eq-math">$$D_m = (n_{21} - 1)A$$</div>
+<span class="flux-key-eq-num" aria-label="Equation (9.16)">(9.16)</span>
+</div>
+<div class="flux-key-eq-meta">Thin Prism Deviation &middot; Nearly constant, independent of incidence angle $i$</div>
+<div class="flux-where-legend">
+<div class="flux-where-title">Where:</div>
+<dl class="flux-where-grid">
+<div class="flux-where-item"><dt class="flux-where-sym">$A \\le 10^\\circ$</dt><dd class="flux-where-desc">Small apex angle condition in radians/degrees <span class="flux-where-unit">(same unit as $D_m$)</span></dd></div>
+</dl>
+</div>
+</div>
+
+${renderCh9DiagramHtml('fig_9_9_prism_and_deviation_curve')}`,
   },
 
   {
