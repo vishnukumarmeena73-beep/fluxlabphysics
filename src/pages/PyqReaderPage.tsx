@@ -7,15 +7,13 @@ import {
   EyeOff,
   HelpCircle,
   Lock,
-  Minus,
-  Plus,
-  UploadCloud,
 } from 'lucide-react';
 import {
   PYQ_BANK_CHAPTERS,
   getPyqChapterBySlug,
 } from '../data/pyqBankCatalog';
 import { PyqQuizDeck } from '../components/PyqQuizDeck';
+import { PyqBookViewer } from '../components/PyqBookViewer';
 
 export interface PyqReaderPageProps {
   slug: string;
@@ -25,10 +23,6 @@ export interface PyqReaderPageProps {
 
 type ReaderTab = 'read' | 'quiz';
 
-const MIN_ZOOM = 60;
-const MAX_ZOOM = 180;
-const ZOOM_STEP = 15;
-
 export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
   slug,
   onBackToBank,
@@ -36,22 +30,15 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
 }) => {
   const chapter = getPyqChapterBySlug(slug);
   const [activeTab, setActiveTab] = useState<ReaderTab>('read');
-  const [zoom, setZoom] = useState<number>(100);
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [spreadLabel, setSpreadLabel] = useState<string>('');
   const [isTabInactive, setIsTabInactive] = useState<boolean>(false);
-  const [failedPages, setFailedPages] = useState<Record<number, boolean>>({});
-  const [loadedPages, setLoadedPages] = useState<Record<number, boolean>>({});
 
   const protectedRef = useRef<HTMLDivElement>(null);
-  const pageRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   // Reset viewer state cleanly whenever switching chapters
   useEffect(() => {
     setActiveTab('read');
-    setCurrentPage(1);
-    setFailedPages({});
-    setLoadedPages({});
-    pageRefs.current = [];
+    setSpreadLabel('');
   }, [slug]);
 
   const { prevChapter, nextChapter } = useMemo(() => {
@@ -63,7 +50,7 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
     };
   }, [chapter]);
 
-  // Deterrence 2: Block Ctrl/Cmd+S, P, C, U and PrintScreen while reader is mounted
+  // Deterrence: Block Ctrl/Cmd+S, P, C, U and PrintScreen while reader is mounted
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const key = e.key.toLowerCase();
@@ -72,7 +59,6 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
         return;
       }
       if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'c', 'u'].includes(key)) {
-        // Allow copying only if user explicitly focuses an input outside the viewer
         const target = e.target as HTMLElement | null;
         if (key === 'c' && target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
           return;
@@ -84,7 +70,7 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown, { capture: true });
   }, []);
 
-  // Deterrence 1b: Block native selectstart events cleanly on the protected container
+  // Deterrence: Block native selectstart events cleanly on the protected container
   useEffect(() => {
     const el = protectedRef.current;
     if (!el) return;
@@ -93,7 +79,7 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
     return () => el.removeEventListener('selectstart', block);
   }, [activeTab, slug]);
 
-  // Deterrence 3: Blur pages when tab is hidden or window loses focus
+  // Deterrence: Blur pages when tab is hidden or window loses focus
   useEffect(() => {
     const onVisibility = () => {
       setIsTabInactive(document.visibilityState === 'hidden');
@@ -110,34 +96,6 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
       window.removeEventListener('focus', onFocus);
     };
   }, []);
-
-  // Track visible page number smoothly using IntersectionObserver
-  useEffect(() => {
-    if (!chapter || activeTab !== 'read') return;
-    const els = pageRefs.current.filter((el): el is HTMLDivElement => Boolean(el));
-    if (els.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let bestPage = -1;
-        let bestRatio = 0;
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
-            const p = Number(entry.target.getAttribute('data-pyq-page'));
-            if (Number.isFinite(p) && p >= 1) {
-              bestPage = p;
-              bestRatio = entry.intersectionRatio;
-            }
-          }
-        }
-        if (bestPage >= 1) setCurrentPage(bestPage);
-      },
-      { threshold: [0.15, 0.35, 0.6], rootMargin: '-120px 0px -25% 0px' },
-    );
-
-    for (const el of els) observer.observe(el);
-    return () => observer.disconnect();
-  }, [chapter, activeTab, failedPages]);
 
   const stopDefault = (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -166,24 +124,13 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
     );
   }
 
-  const pageNumbers = Array.from({ length: chapter.pageCount }, (_, idx) => idx + 1);
-  const firstPageFailed = Boolean(failedPages[1]);
-  const anyPageLoaded = Object.values(loadedPages).some(Boolean);
-  const showChapterEmptyState =
-    chapter.status !== 'ready' && (!anyPageLoaded || firstPageFailed);
-  const allAttemptedFailed =
-    pageNumbers.length > 0 && pageNumbers.every((n) => failedPages[n]);
-
   const hasCheckout = Boolean(chapter.checkoutUrl && chapter.checkoutUrl.trim().length > 0);
   const chCode = `Ch ${chapter.chapterNo < 10 ? `0${chapter.chapterNo}` : chapter.chapterNo}`;
 
-  // Zoomed max container width (base ~820px comfortable reading measure)
-  const viewerMaxWidthPx = Math.round((820 * zoom) / 100);
-
   return (
     <div className="min-h-[calc(100vh-4rem)] w-full bg-[#f8f7f4] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 flex flex-col">
-      {/* Sticky Reader Toolbar */}
-      <div className="sticky top-16 z-20 border-b border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md">
+      {/* Sticky Top Reader Toolbar */}
+      <div className="sticky top-16 z-30 border-b border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           {/* Left: Back + Chapter Title & Stats */}
           <div className="flex items-center gap-3 min-w-0">
@@ -241,43 +188,12 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
             </button>
           </div>
 
-          {/* Right: Zoom Controls + Page Counter + Printable PDF pill */}
+          {/* Right: Live Spread Badge + Preserved Printable PDF Coming Soon Button */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {activeTab === 'read' && (
-              <>
-                <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setZoom((z) => Math.max(MIN_ZOOM, z - ZOOM_STEP))}
-                    disabled={zoom <= MIN_ZOOM}
-                    aria-label="Zoom out"
-                    className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                  >
-                    <Minus className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setZoom(100)}
-                    title="Reset zoom to 100%"
-                    className="px-2 py-1 text-[11.5px] font-bold text-slate-700 dark:text-slate-200 tabular-nums cursor-pointer min-w-[3.1rem] text-center"
-                  >
-                    {zoom}%
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z + ZOOM_STEP))}
-                    disabled={zoom >= MAX_ZOOM}
-                    aria-label="Zoom in"
-                    className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                  >
-                    <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-
-                <span className="inline-flex items-center px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[11.5px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums whitespace-nowrap">
-                  Page {currentPage} / {chapter.pageCount}
-                </span>
-              </>
+            {activeTab === 'read' && spreadLabel && (
+              <span className="hidden xl:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[11.5px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums whitespace-nowrap">
+                {spreadLabel}
+              </span>
             )}
 
             {hasCheckout ? (
@@ -304,7 +220,7 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full px-3 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 w-full px-3 sm:px-6 py-4 sm:py-6">
         {activeTab === 'quiz' ? (
           <PyqQuizDeck chapter={chapter} />
         ) : (
@@ -334,108 +250,13 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
               </div>
             )}
 
-            <div
-              className={`mx-auto transition-[filter] duration-200 ${
-                isTabInactive ? 'blur-xl pointer-events-none' : ''
-              }`}
-              style={{ maxWidth: `${viewerMaxWidthPx}px` }}
-            >
-              {showChapterEmptyState || allAttemptedFailed ? (
-                <div className="rounded-[26px] border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] p-8 sm:p-14 text-center shadow-xs space-y-4">
-                  <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-[#fef3ec] dark:bg-amber-950/40 border border-orange-200/80 dark:border-amber-800/60 text-orange-700 dark:text-amber-300">
-                    <UploadCloud className="w-6 h-6" aria-hidden="true" />
-                  </div>
-                  <h2
-                    className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"
-                    style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
-                  >
-                    This chapter&apos;s read-only pages are being uploaded shortly.
-                  </h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
-                    {chCode}: {chapter.title} ({chapter.questions} Qs · {chapter.marks} Marks ·{' '}
-                    {chapter.pageCount} Pages) is indexed and ready for 300 DPI WebP upload into{' '}
-                    <span className="font-mono text-xs text-slate-700 dark:text-slate-300">
-                      {chapter.imageFolder}/
-                    </span>
-                    .
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onBackToBank}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0c3b46] dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-bold cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Browse All 14 Chapters</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-6">
-                  {pageNumbers.map((pageNo) => {
-                    const pad = String(pageNo).padStart(2, '0');
-                    const src = `${chapter.imageFolder}/page-${pad}.webp`;
-                    const hasFailed = Boolean(failedPages[pageNo]);
-
-                    return (
-                      <div
-                        key={pageNo}
-                        ref={(el) => {
-                          pageRefs.current[pageNo - 1] = el;
-                        }}
-                        data-pyq-page={pageNo}
-                        className="relative rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 bg-white shadow-sm"
-                        onContextMenu={stopDefault}
-                        onDragStart={stopDefault}
-                      >
-                        {hasFailed ? (
-                          <div className="px-6 py-14 text-center bg-white dark:bg-[#111827] space-y-2">
-                            <UploadCloud className="w-6 h-6 text-slate-400 mx-auto" aria-hidden="true" />
-                            <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                              This chapter&apos;s read-only pages are being uploaded shortly.
-                            </p>
-                            <p className="text-xs text-slate-400 tabular-nums">
-                              Page {pageNo} of {chapter.pageCount}
-                            </p>
-                          </div>
-                        ) : (
-                          <>
-                            <img
-                              src={src}
-                              alt={`${chapter.title} — PYQ Bank Page ${pageNo} of ${chapter.pageCount}`}
-                              loading={pageNo <= 2 ? 'eager' : 'lazy'}
-                              decoding="async"
-                              draggable={false}
-                              onLoad={() =>
-                                setLoadedPages((prev) =>
-                                  prev[pageNo] ? prev : { ...prev, [pageNo]: true },
-                                )
-                              }
-                              onError={() =>
-                                setFailedPages((prev) =>
-                                  prev[pageNo] ? prev : { ...prev, [pageNo]: true },
-                                )
-                              }
-                              className="block w-full h-auto pointer-events-none select-none"
-                            />
-                            {/* Non-blocking diagonal CSS watermark overlay */}
-                            <div
-                              aria-hidden="true"
-                              className="pyq-watermark-overlay pointer-events-none select-none absolute inset-0 overflow-hidden"
-                            />
-                            {/* Subtle corner page indicator */}
-                            <span
-                              aria-hidden="true"
-                              className="pointer-events-none absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-slate-950/60 text-white text-[10px] font-semibold tabular-nums backdrop-blur-xs"
-                            >
-                              {pageNo} / {chapter.pageCount}
-                            </span>
-                          </>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            <PyqBookViewer
+              chapter={chapter}
+              isActive={activeTab === 'read'}
+              isTabInactive={isTabInactive}
+              onJumpToQuiz={() => setActiveTab('quiz')}
+              onSpreadChange={setSpreadLabel}
+            />
           </div>
         )}
       </main>
