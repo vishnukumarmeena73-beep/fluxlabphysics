@@ -65,7 +65,7 @@ export const ExecutiveDesktopLeftNav: React.FC<ExecutiveDesktopLeftNavProps> = (
   const anyPracticeActive = isPracticeActive || isGraphsActive || isPyqActive || isRayOpticsActive;
 
   return (
-    <div className="hidden lg:flex items-center gap-3 xl:gap-4">
+    <div className="hidden lg:flex items-center gap-3 xl:gap-4 whitespace-nowrap">
       <span
         aria-hidden="true"
         className="h-5 w-px bg-slate-300/80 dark:bg-white/15 shrink-0"
@@ -205,14 +205,14 @@ export const CenterSubjectCapsule: React.FC<CenterSubjectCapsuleProps> = ({
 }) => (
   <nav
     aria-label="Subject portals switcher"
-    className="hidden lg:inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/85 dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+    className="hidden lg:inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/95 dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] whitespace-nowrap"
   >
     <button
       type="button"
       id="center-portal-physics"
       onClick={onGoPhysics}
       aria-current="page"
-      className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer bg-cyan-500/15 dark:bg-cyan-400/20 text-teal-900 dark:text-cyan-200 border border-cyan-500/35 dark:border-cyan-400/40 shadow-[0_0_16px_-4px_rgba(34,211,238,0.45)] transition-all"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 xl:px-3 xl:py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer bg-cyan-600 text-white border border-cyan-700/20 shadow-xs dark:bg-cyan-400/20 dark:text-cyan-200 dark:border-cyan-400/40 dark:shadow-[0_0_16px_-4px_rgba(34,211,238,0.45)] transition-all"
     >
       <Atom className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       <span>Physics</span>
@@ -221,7 +221,7 @@ export const CenterSubjectCapsule: React.FC<CenterSubjectCapsuleProps> = ({
     <a
       id="center-portal-chemistry"
       href="/chemistry/"
-      className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-emerald-500/12 dark:hover:bg-emerald-400/15 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 xl:px-3 xl:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-emerald-500/12 dark:hover:bg-emerald-400/15 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all"
     >
       <FlaskConical className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
       <span>Chemistry</span>
@@ -230,7 +230,7 @@ export const CenterSubjectCapsule: React.FC<CenterSubjectCapsuleProps> = ({
     <a
       id="center-portal-mathematics"
       href="/mathematics/"
-      className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-violet-500/12 dark:hover:bg-violet-400/15 hover:text-violet-800 dark:hover:text-violet-200 transition-all"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 xl:px-3 xl:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-violet-500/12 dark:hover:bg-violet-400/15 hover:text-violet-800 dark:hover:text-violet-200 transition-all"
     >
       <span
         aria-hidden="true"
@@ -244,7 +244,7 @@ export const CenterSubjectCapsule: React.FC<CenterSubjectCapsuleProps> = ({
     <a
       id="center-portal-economics"
       href="/economics/"
-      className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-amber-500/12 dark:hover:bg-amber-400/15 hover:text-amber-800 dark:hover:text-amber-200 transition-all"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 xl:px-3 xl:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-amber-500/12 dark:hover:bg-amber-400/15 hover:text-amber-800 dark:hover:text-amber-200 transition-all"
     >
       <TrendingUp className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
       <span>Economics</span>
@@ -272,7 +272,7 @@ export const MobileSubjectStrip: React.FC<MobileSubjectStripProps> = ({
         type="button"
         onClick={onGoPhysics}
         aria-current="page"
-        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer bg-cyan-500/15 dark:bg-cyan-400/20 text-teal-900 dark:text-cyan-200 border border-cyan-500/35 dark:border-cyan-400/40"
+        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer bg-cyan-600 text-white border border-cyan-700/20 dark:bg-cyan-400/20 dark:text-cyan-200 dark:border-cyan-400/40"
       >
         <Atom className="w-3 h-3 shrink-0" aria-hidden="true" />
         <span>Physics</span>

@@ -5415,7 +5415,8 @@ export default function App() {
           brandLogoEl,
         )}
 
-      {routePillSlotEl &&
+      {!isStudyRoute &&
+        routePillSlotEl &&
         createPortal(
           <ExecutiveDesktopLeftNav
             isClassesActive={isExploreRoute && hubTab === 'classes'}
@@ -5613,41 +5614,27 @@ export default function App() {
           pyqBankSlotEl,
         )}
 
-      {pwaInstallSlotEl && createPortal(<PWAInstallButton />, pwaInstallSlotEl)}
+      {!isStudyRoute && pwaInstallSlotEl && createPortal(<PWAInstallButton />, pwaInstallSlotEl)}
       {isStudyRoute &&
         isClass12 &&
         publicHeaderNavEl &&
         createPortal(
-          <>
-            {(() => {
-              const pyqMatch = getPyqChapterByNumber(Number(portalChapter));
-              if (!pyqMatch) return null;
-              return (
-                <button
-                  type="button"
-                  id="class12-chapter-pyqs-header-btn"
-                  onClick={() => navigate(`/pyq-bank/${pyqMatch.slug}`)}
-                  className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border border-slate-200/80 dark:border-slate-700/80 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span>Chapter PYQs ↗</span>
-                </button>
-              );
-            })()}
-            <button
-              type="button"
-              id="top25-header-nav-btn"
-              onClick={() => window.__activateTop25Mode__?.()}
-              className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                isTop25Mode
-                  ? 'bg-slate-900 dark:bg-amber-400 text-amber-300 dark:text-slate-950 border-slate-900 dark:border-amber-400 shadow-xs'
-                  : 'bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700 hover:bg-amber-100 dark:hover:bg-amber-900/60'
-              }`}
-            >
-              <span className="hidden xl:inline">⚡ Top 25 Board Derivations</span>
-              <span className="xl:hidden">⚡ Top 25</span>
-            </button>
-          </>,
-          publicHeaderNavEl
+          (() => {
+            const pyqMatch = getPyqChapterByNumber(Number(portalChapter));
+            if (!pyqMatch) return null;
+            return (
+              <button
+                type="button"
+                id="class12-chapter-pyqs-header-btn"
+                onClick={() => navigate(`/pyq-bank/${pyqMatch.slug}`)}
+                className="h-9 inline-flex items-center gap-1 px-3 rounded-full text-xs font-semibold border border-slate-200/90 dark:border-white/[0.12] bg-slate-50/90 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.12] hover:border-slate-300 dark:hover:border-cyan-400/40 text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                title={`Open Ch ${pyqMatch.chapterNo} PYQ Bank`}
+              >
+                <span>PYQs ↗</span>
+              </button>
+            );
+          })(),
+          publicHeaderNavEl,
         )}
       {isStudyRoute &&
         isClass11 &&
