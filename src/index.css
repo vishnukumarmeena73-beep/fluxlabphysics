@@ -2589,9 +2589,36 @@ html[data-flux-route='hub'] #top-navbar {
   background-color: rgba(248, 247, 244, 0.88);
   border-bottom-color: rgba(226, 224, 217, 0.85);
 }
+html.dark[data-flux-route='hub'] {
+  background-color: #02040d;
+}
+html.dark[data-flux-route='hub'] body {
+  background-color: transparent;
+}
 html.dark[data-flux-route='hub'] #top-navbar {
-  background-color: rgba(11, 17, 32, 0.88);
-  border-bottom-color: rgba(30, 41, 59, 0.85);
+  background-color: rgba(2, 6, 23, 0.58);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Observatory Night Backdrop Apex Beacon Pulse (disabled under reduced motion) */
+@keyframes obsBeaconPulse {
+  0%, 100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.obs-beacon-pulse {
+  animation: obsBeaconPulse 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .obs-beacon-pulse {
+    animation: none;
+    opacity: 0.72;
+  }
 }
 html[data-flux-route='hub'] #top-navbar > div {
   position: relative;

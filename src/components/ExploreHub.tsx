@@ -55,6 +55,7 @@ import {
   VenturiBernoulliDiagram,
 } from './RealPhysicsDiagrams';
 import { ChapterConceptBanner } from './ChapterConceptDiagrams';
+import { ObservatoryNightBackdrop } from './ObservatoryNightBackdrop';
 import { trackEvent } from '../utils/analytics';
 
 export type { CurriculumClass, HubTab };
@@ -160,7 +161,7 @@ const QUICK_CHIPS = [
 ] as const;
 
 export const ExploreHub: React.FC<ExploreHubProps> = ({
-  theme: _theme,
+  theme,
   activeTab,
   onTabChange,
   onOpenSearch,
@@ -348,11 +349,14 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
   ];
 
   return (
-    <div className="min-h-screen w-full bg-[#f8f7f4] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-24 md:pb-14">
+    <div className="relative min-h-screen w-full bg-[#f8f7f4] dark:bg-transparent text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-24 md:pb-14">
+      <ObservatoryNightBackdrop isDark={theme === 'dark'} />
+
+      <div className="relative z-10">
       {/* ==================== ATMOSPHERIC DEEP TEAL HERO HEADER ==================== */}
       <section
         aria-label="FluxLab Learning Hub Hero"
-        className={`relative overflow-hidden bg-gradient-to-br from-[#0c3b46] via-[#114f5c] to-[#0b2a36] text-white rounded-b-[28px] sm:rounded-b-[36px] shadow-[0_16px_44px_-24px_rgba(11,42,54,0.65)] ${
+        className={`relative overflow-hidden bg-gradient-to-br from-[#0c3b46] via-[#114f5c] to-[#0b2a36] dark:from-[#04101f]/38 dark:via-[#06182c]/34 dark:to-[#040d1d]/38 dark:backdrop-blur-sm dark:border-b dark:border-white/10 text-white rounded-b-[28px] sm:rounded-b-[36px] shadow-[0_16px_44px_-24px_rgba(11,42,54,0.65)] ${
           activeTab === 'home' ? 'pt-6 pb-7 md:pt-7 md:pb-8' : 'pt-5 pb-6 md:pt-6 md:pb-7'
         }`}
       >
@@ -598,7 +602,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
 
             {/* Featured Spotlight Card (Inspired by "On This Day" / "Travel Inspiration" Split Card) */}
             <section aria-labelledby={`${uid}-featured-heading`}>
-              <div className="rounded-[28px] overflow-hidden bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow grid grid-cols-1 lg:grid-cols-12">
+              <div className="rounded-[28px] overflow-hidden bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-[280px] bg-[#1e1b4b] overflow-hidden flex items-center justify-center">
                   <div className="w-full h-full flex items-center justify-center">{activeExhibit.artwork}</div>
                   <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-slate-950/55 to-transparent" />
@@ -704,7 +708,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     type="button"
                     onClick={() => scrollCarousel(-1)}
                     aria-label="Scroll highlights left"
-                    className="w-10 h-10 rounded-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-full bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-slate-900/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -712,7 +716,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     type="button"
                     onClick={() => scrollCarousel(1)}
                     aria-label="Scroll highlights right"
-                    className="w-10 h-10 rounded-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-full bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-slate-900/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -729,7 +733,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                       key={card.id}
                       type="button"
                       onClick={card.onClick}
-                      className="group snap-start shrink-0 w-[262px] sm:w-[278px] rounded-[24px] overflow-hidden bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                      className="group snap-start shrink-0 w-[262px] sm:w-[278px] rounded-[24px] overflow-hidden bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
                       <div className={`relative h-[168px] w-full ${card.stageBg} overflow-hidden flex items-center justify-center shrink-0`}>
                         <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]">
@@ -757,7 +761,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 </div>
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#f8f7f4] dark:from-[#0b1120] via-[#f8f7f4]/75 dark:via-[#0b1120]/75 to-transparent"
+                  className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#f8f7f4] dark:from-[#02040d]/55 via-[#f8f7f4]/75 dark:via-[#02040d]/25 to-transparent"
                 />
               </div>
             </section>
@@ -790,7 +794,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                       key={cls}
                       type="button"
                       onClick={() => switchTab('classes', { classFilter: cls, scrollToContent: true })}
-                      className={`group rounded-[22px] border p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${meta.tint}`}
+                      className={`group rounded-[22px] border p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${meta.tint} dark:bg-slate-950/60 dark:backdrop-blur-md dark:border-white/10`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
@@ -821,7 +825,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
         {activeTab === 'classes' && (
           <div className="space-y-9 pt-8 sm:pt-10">
             {/* Pill Filter Bar + Inline Search Input */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-[24px] p-3 sm:p-4 shadow-2xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-[24px] p-3 sm:p-4 shadow-2xs">
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 {(
                   [
@@ -875,7 +879,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
             </div>
 
             {filteredClassGroups.length === 0 ? (
-              <div className="rounded-[24px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-10 text-center">
+              <div className="rounded-[24px] border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-950/60 dark:backdrop-blur-md p-10 text-center">
                 <p className="text-base font-bold text-slate-900 dark:text-white">
                   No chapters match &ldquo;{chapterQuery}&rdquo;
                 </p>
@@ -925,7 +929,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                             key={`${ch.classLevel}-${ch.num}`}
                             type="button"
                             onClick={() => onNavigateStudy(ch.classLevel, ch.num)}
-                            className="group rounded-[22px] overflow-hidden bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            className="group rounded-[22px] overflow-hidden bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                           >
                             {/* Unique Core-Concept Physics SVG Schematic Banner */}
                             <ChapterConceptBanner
@@ -989,7 +993,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                       active
                         ? 'bg-[#0c3b46] text-white dark:bg-cyan-400 dark:text-slate-950 shadow-xs'
-                        : 'bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        : 'bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900/80'
                     }`}
                   >
                     {pill.label}
@@ -1066,9 +1070,9 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
 
               <div className="grid grid-cols-1 gap-3.5">
                 {(practiceFilter === 'highlights' || practiceFilter === 'atlases') && (
-                  <div className="rounded-[24px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+                  <div className="rounded-[24px] bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
                     <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 bg-[#0f172a] border border-slate-200 dark:border-slate-700">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 bg-[#0f172a] border border-slate-200 dark:border-white/10">
                         <SHMEnergyDiagram />
                       </div>
                       <div className="min-w-0">
@@ -1096,7 +1100,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
 
                 {(practiceFilter === 'highlights' || practiceFilter === 'formulas') && (
                   <>
-                    <div className="rounded-[24px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+                    <div className="rounded-[24px] bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
                       <div className="flex items-center gap-4 min-w-0">
                         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0">
                           <FileText className="w-7 h-7" aria-hidden="true" />
@@ -1123,7 +1127,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                       </button>
                     </div>
 
-                    <div className="rounded-[24px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+                    <div className="rounded-[24px] bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
                       <div className="flex items-center gap-4 min-w-0">
                         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white flex items-center justify-center shrink-0">
                           <BookOpen className="w-7 h-7" aria-hidden="true" />
@@ -1153,7 +1157,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 )}
 
                 {(practiceFilter === 'highlights' || practiceFilter === 'atlases' || practiceFilter === 'practice') && (
-                  <div className="rounded-[24px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+                  <div className="rounded-[24px] bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
                     <div className="flex items-center gap-4 min-w-0">
                       <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-teal-600 to-cyan-700 text-white flex items-center justify-center shrink-0">
                         <Atom className="w-7 h-7" aria-hidden="true" />
@@ -1260,7 +1264,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   <a
                     key={lab.id}
                     href={lab.href}
-                    className="group rounded-[24px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    className="group rounded-[24px] bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
@@ -1311,7 +1315,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                       showRecentDrawer
                         ? 'bg-[#0c3b46] text-white border-[#0c3b46] dark:bg-cyan-400 dark:text-slate-950 dark:border-cyan-400'
-                        : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        : 'bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900/80'
                     }`}
                   >
                     <BookOpen className="w-4 h-4" aria-hidden="true" />
@@ -1320,7 +1324,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   <button
                     type="button"
                     onClick={onOpenSearch}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-slate-900/80 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold transition-all cursor-pointer"
                   >
                     <Search className="w-4 h-4 text-teal-600 dark:text-cyan-400" aria-hidden="true" />
                     <span>Quick Search (Ctrl+K)</span>
@@ -1329,7 +1333,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               </div>
 
               {showRecentDrawer && (
-                <div className="rounded-[24px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-5 shadow-2xs">
+                <div className="rounded-[24px] bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 shadow-2xs">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
                     {recentChapters.length > 0 ? 'Continue where you left off' : 'Recommended starting chapters'}
                   </p>
@@ -1394,10 +1398,10 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                       type="button"
                       onClick={() => setSelectedTopic((prev) => (prev === branch.id ? null : branch.id))}
                       aria-pressed={active}
-                      className={`group rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#111827] border transition-all flex flex-col items-center text-center gap-2.5 cursor-pointer hover:-translate-y-0.5 hover:shadow-md ${
+                      className={`group rounded-2xl p-4 sm:p-5 bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border transition-all flex flex-col items-center text-center gap-2.5 cursor-pointer hover:-translate-y-0.5 hover:shadow-md ${
                         active
                           ? `border-teal-500 dark:border-cyan-400 ring-2 ${branch.accentRing} shadow-sm`
-                          : 'border-slate-200/80 dark:border-slate-800'
+                          : 'border-slate-200/80 dark:border-white/10'
                       }`}
                     >
                       <span className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105 ${branch.tileTint} ${branch.accentText}`}>
@@ -1412,7 +1416,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               </div>
 
               {selectedTopic && (
-                <div className="rounded-[24px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-2xs space-y-4">
+                <div className="rounded-[24px] bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 shadow-2xs space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
@@ -1564,7 +1568,8 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
         )}
 
         {/* ==================== MINIMAL EDITORIAL FOOTER ==================== */}
-        <footer className="mt-16 pt-8 border-t border-slate-200/90 dark:border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            {/* Minimal Editorial Footer divider */}
+        <footer className="mt-16 pt-8 border-t border-slate-200/90 dark:border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <FluxLabLogo size={28} showWordmark={true} />
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -1607,11 +1612,12 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
             >
               Ray Optics Practice
             </button>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-950/65 dark:backdrop-blur-md border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">
               NCERT Rationalised Aligned
             </span>
           </div>
         </footer>
+      </div>
       </div>
 
       {/* ==================== MOBILE BOTTOM NAVIGATION DOCK (md:hidden) ==================== */}
@@ -1619,7 +1625,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
         aria-label="Mobile hub navigation"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-2 pointer-events-none"
       >
-        <div className="pointer-events-auto mx-auto max-w-md rounded-full bg-white/92 dark:bg-[#111827]/92 backdrop-blur-xl border border-slate-200/90 dark:border-slate-700/80 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.28)] px-1.5 py-1.5 grid grid-cols-4 gap-1">
+        <div className="pointer-events-auto mx-auto max-w-md rounded-full bg-white/92 dark:bg-slate-950/75 backdrop-blur-xl border border-slate-200/90 dark:border-white/12 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.45)] px-1.5 py-1.5 grid grid-cols-4 gap-1">
           {mobileNavItems.map((item) => {
             const active = activeTab === item.id;
             return (
