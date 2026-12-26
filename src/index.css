@@ -2707,10 +2707,17 @@ html[data-flux-route='hub'] #quick-search-trigger .search-kbd-hint {
 .c12-art-pulse,
 .c12-art-orbit,
 .c12-art-expand,
+.c12-art-expand-y,
 .c12-art-nudge-x,
 .c12-art-needle,
 .c12-art-phasor,
-.c12-art-emit {
+.c12-art-emit,
+.c11-art-nudge-left,
+.c11-art-arc-nudge,
+.c11-art-slide-down,
+.c11-art-gas-shift,
+.c9-art-recoil-left,
+.c9-art-recoil-right {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
@@ -2723,6 +2730,9 @@ html[data-flux-route='hub'] #quick-search-trigger .search-kbd-hint {
   }
   .group:hover .c12-art-expand {
     transform: scale(1.045);
+  }
+  .group:hover .c12-art-expand-y {
+    transform: scaleY(1.08);
   }
   .group:hover .c12-art-orbit {
     transform: rotate(22deg);
@@ -2738,6 +2748,24 @@ html[data-flux-route='hub'] #quick-search-trigger .search-kbd-hint {
   }
   .group:hover .c12-art-needle {
     transform: rotate(7deg);
+  }
+  .group:hover .c11-art-nudge-left {
+    transform: translateX(-4px);
+  }
+  .group:hover .c11-art-arc-nudge {
+    transform: translate(5px, -2px);
+  }
+  .group:hover .c11-art-slide-down {
+    transform: translate(-5px, 2.5px);
+  }
+  .group:hover .c11-art-gas-shift {
+    transform: translate(2.5px, -1.5px);
+  }
+  .group:hover .c9-art-recoil-left {
+    transform: translateX(-4px);
+  }
+  .group:hover .c9-art-recoil-right {
+    transform: translateX(4px);
   }
   @keyframes c12FlowDash {
     from {

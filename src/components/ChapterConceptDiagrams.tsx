@@ -17,40 +17,40 @@ import {
   C12Ch14DiodeArt,
 } from './Class12CardArt';
 import {
-  XiCh01VernierSvg,
-  XiCh02VtGraphSvg,
-  XiCh03ProjectileSvg,
-  XiCh04InclinedPlaneSvg,
-  XiCh05WorkIntegralSvg,
-  XiCh06RotationSvg,
-  XiCh07KeplerSvg,
-  XiCh08StressStrainSvg,
-  XiCh09VenturiSvg,
-  XiCh10HeatingCurveSvg,
-  XiCh11CarnotPvSvg,
-  XiCh12KineticTheorySvg,
-  XiCh13ShmSvg,
-  XiCh14StandingWaveSvg,
-} from './diagrams/hub/class11ConceptSvgs';
+  C11Ch01VernierArt,
+  C11Ch02VtGraphArt,
+  C11Ch03ProjectileArt,
+  C11Ch04InclinedPlaneArt,
+  C11Ch05WorkIntegralArt,
+  C11Ch06RotationArt,
+  C11Ch07KeplerArt,
+  C11Ch08StressStrainArt,
+  C11Ch09VenturiArt,
+  C11Ch10HeatingCurveArt,
+  C11Ch11CarnotArt,
+  C11Ch12KineticTheoryArt,
+  C11Ch13ShmArt,
+  C11Ch14StandingWaveArt,
+} from './Class11CardArt';
 import {
-  IxCh01MotionGraphsSvg,
-  IxCh02CollisionSvg,
-  IxCh03PendulumSvg,
-  IxCh04SoundWaveSvg,
-  XCh01ConcaveMirrorSvg,
-  XCh02PrismDispersionSvg,
-  XCh03ElectricitySvg,
-  XCh04SolenoidSvg,
-} from './diagrams/hub/class910ConceptSvgs';
+  C9Ch01MotionArt,
+  C9Ch02CollisionArt,
+  C9Ch03PendulumArt,
+  C9Ch04SoundWaveArt,
+  C10Ch01ConcaveMirrorArt,
+  C10Ch02PrismArt,
+  C10Ch03ElectricityArt,
+  C10Ch04SolenoidArt,
+} from './Class9And10CardArt';
 
 export interface ChapterConceptMeta {
   /** Key formula displayed in bottom-right crisp monospace pill (pure Unicode, ZERO LaTeX/underscores). */
   formula: string;
-  /** Short branch pill shown bottom-left. */
+  /** Short branch pill tag driving branchThemes.ts resolution. */
   branchTag: string;
   /** Refined deep dark-rich backdrop gradient. */
   backdropClass: string;
-  /** Unique core-concept SVG schematic (viewBox="0 0 280 120"). */
+  /** Studio-grade luminous SVG illustration (viewBox="0 0 320 160"). */
   renderSvg: () => React.ReactNode;
 }
 
@@ -79,33 +79,33 @@ export const CHAPTER_CONCEPT_MAP: Record<string, ChapterConceptMeta> = {
   'XII-13': { formula: 'ΔE = Δmc²', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <C12Ch13NucleiArt /> },
   'XII-14': { formula: 'p–n Diode', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <C12Ch14DiodeArt /> },
 
-  // ==================== Class XI (14 Chapters) ====================
-  'XI-1': { formula: '[M L T⁻²]', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <XiCh01VernierSvg /> },
-  'XI-2': { formula: 'v = u + at', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <XiCh02VtGraphSvg /> },
-  'XI-3': { formula: 'R = u² sin2θ / g', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <XiCh03ProjectileSvg /> },
-  'XI-4': { formula: 'F = ma', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <XiCh04InclinedPlaneSvg /> },
-  'XI-5': { formula: 'W = ∫ F·dx', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <XiCh05WorkIntegralSvg /> },
-  'XI-6': { formula: 'τ = Iα', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <XiCh06RotationSvg /> },
-  'XI-7': { formula: 'F = GMm / r²', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <XiCh07KeplerSvg /> },
-  'XI-8': { formula: 'Y = σ / ε', branchTag: 'SOLIDS', backdropClass: THERMAL_BG, renderSvg: () => <XiCh08StressStrainSvg /> },
-  'XI-9': { formula: 'P + ½ρv² = const', branchTag: 'FLUIDS', backdropClass: FLUIDS_BG, renderSvg: () => <XiCh09VenturiSvg /> },
-  'XI-10': { formula: 'Q = mcΔT', branchTag: 'THERMAL', backdropClass: THERMAL_BG, renderSvg: () => <XiCh10HeatingCurveSvg /> },
-  'XI-11': { formula: 'ΔQ = ΔU + ΔW', branchTag: 'THERMAL', backdropClass: THERMAL_BG, renderSvg: () => <XiCh11CarnotPvSvg /> },
-  'XI-12': { formula: 'PV = ⅓Nmv²', branchTag: 'THERMAL', backdropClass: THERMAL_BG, renderSvg: () => <XiCh12KineticTheorySvg /> },
-  'XI-13': { formula: 'T = 2π√(m/k)', branchTag: 'WAVES', backdropClass: WAVES_BG, renderSvg: () => <XiCh13ShmSvg /> },
-  'XI-14': { formula: 'v = fλ', branchTag: 'WAVES', backdropClass: WAVES_BG, renderSvg: () => <XiCh14StandingWaveSvg /> },
+  // ==================== Class XI (14 Chapters — Studio Luminous Art) ====================
+  'XI-1': { formula: '[M L T⁻²]', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C11Ch01VernierArt /> },
+  'XI-2': { formula: 'v = u + at', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C11Ch02VtGraphArt /> },
+  'XI-3': { formula: 'R = u² sin2θ / g', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C11Ch03ProjectileArt /> },
+  'XI-4': { formula: 'F = ma', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C11Ch04InclinedPlaneArt /> },
+  'XI-5': { formula: 'W = ∫ F·dx', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C11Ch05WorkIntegralArt /> },
+  'XI-6': { formula: 'τ = Iα', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C11Ch06RotationArt /> },
+  'XI-7': { formula: 'F = GMm / r²', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C11Ch07KeplerArt /> },
+  'XI-8': { formula: 'Y = σ / ε', branchTag: 'SOLIDS', backdropClass: THERMAL_BG, renderSvg: () => <C11Ch08StressStrainArt /> },
+  'XI-9': { formula: 'P + ½ρv² = const', branchTag: 'FLUIDS', backdropClass: FLUIDS_BG, renderSvg: () => <C11Ch09VenturiArt /> },
+  'XI-10': { formula: 'Q = mcΔT', branchTag: 'THERMAL', backdropClass: THERMAL_BG, renderSvg: () => <C11Ch10HeatingCurveArt /> },
+  'XI-11': { formula: 'ΔQ = ΔU + ΔW', branchTag: 'THERMAL', backdropClass: THERMAL_BG, renderSvg: () => <C11Ch11CarnotArt /> },
+  'XI-12': { formula: 'PV = ⅓Nmv²', branchTag: 'THERMAL', backdropClass: THERMAL_BG, renderSvg: () => <C11Ch12KineticTheoryArt /> },
+  'XI-13': { formula: 'T = 2π√(m/k)', branchTag: 'WAVES', backdropClass: WAVES_BG, renderSvg: () => <C11Ch13ShmArt /> },
+  'XI-14': { formula: 'v = fλ', branchTag: 'WAVES', backdropClass: WAVES_BG, renderSvg: () => <C11Ch14StandingWaveArt /> },
 
-  // ==================== Class X (4 Chapters) ====================
-  'X-1': { formula: '1/f = 1/v + 1/u', branchTag: 'OPTICS', backdropClass: OPTICS_BG, renderSvg: () => <XCh01ConcaveMirrorSvg /> },
-  'X-2': { formula: 'Dispersion', branchTag: 'OPTICS', backdropClass: OPTICS_BG, renderSvg: () => <XCh02PrismDispersionSvg /> },
-  'X-3': { formula: 'V = IR', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XCh03ElectricitySvg /> },
-  'X-4': { formula: 'Solenoid B', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XCh04SolenoidSvg /> },
+  // ==================== Class X (4 Chapters — Studio Luminous Art) ====================
+  'X-1': { formula: '1/f = 1/v + 1/u', branchTag: 'OPTICS', backdropClass: OPTICS_BG, renderSvg: () => <C10Ch01ConcaveMirrorArt /> },
+  'X-2': { formula: 'Dispersion', branchTag: 'OPTICS', backdropClass: OPTICS_BG, renderSvg: () => <C10Ch02PrismArt /> },
+  'X-3': { formula: 'V = IR', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C10Ch03ElectricityArt /> },
+  'X-4': { formula: 'Solenoid B', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C10Ch04SolenoidArt /> },
 
-  // ==================== Class IX (4 Chapters) ====================
-  'IX-1': { formula: 'a = (v − u)/t', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <IxCh01MotionGraphsSvg /> },
-  'IX-2': { formula: 'p = mv', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <IxCh02CollisionSvg /> },
-  'IX-3': { formula: 'KE + PE = const', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <IxCh03PendulumSvg /> },
-  'IX-4': { formula: 'v = λν', branchTag: 'WAVES', backdropClass: WAVES_BG, renderSvg: () => <IxCh04SoundWaveSvg /> },
+  // ==================== Class IX (4 Chapters — Studio Luminous Art) ====================
+  'IX-1': { formula: 'a = (v − u)/t', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C9Ch01MotionArt /> },
+  'IX-2': { formula: 'p = mv', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C9Ch02CollisionArt /> },
+  'IX-3': { formula: 'KE + PE = const', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <C9Ch03PendulumArt /> },
+  'IX-4': { formula: 'v = λν', branchTag: 'WAVES', backdropClass: WAVES_BG, renderSvg: () => <C9Ch04SoundWaveArt /> },
 };
 
 export function getChapterConceptMeta(
@@ -114,75 +114,3 @@ export function getChapterConceptMeta(
 ): ChapterConceptMeta | null {
   return CHAPTER_CONCEPT_MAP[`${classLevel}-${chapterNum}`] ?? null;
 }
-
-interface ChapterConceptBannerProps {
-  classLevel: CurriculumClass;
-  chapterNum: number;
-  chapterCodeLabel: string;
-  badge?: string;
-}
-
-export const ChapterConceptBanner: React.FC<ChapterConceptBannerProps> = ({
-  classLevel,
-  chapterNum,
-  chapterCodeLabel,
-  badge,
-}) => {
-  const meta = getChapterConceptMeta(classLevel, chapterNum);
-  const backdrop = meta?.backdropClass ?? MECHANICS_BG;
-  const branchTag = meta?.branchTag ?? 'PHYSICS';
-  const formula = meta?.formula ?? '';
-
-  return (
-    <div
-      className={`relative h-[136px] w-full bg-gradient-to-br ${backdrop} overflow-hidden select-none`}
-    >
-      {/* Subtle technical grid overlay (opacity ~0.06) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.8) 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-        }}
-      />
-
-      {/* Centered unique core-concept SVG schematic */}
-      <div className="absolute inset-0 flex items-center justify-center px-2 pt-3 pb-5 transition-transform duration-300 group-hover:scale-[1.04]">
-        {meta?.renderSvg()}
-      </div>
-
-      {/* Subtle top & bottom gradient scrims for pill legibility */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-slate-950/45 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-950/55 to-transparent" />
-
-      {/* Top overlay pills: Ch XX (left) + optional badge like 10 QS SET / REFINED (right) */}
-      <div className="absolute top-2.5 inset-x-3 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/16 border border-white/25 backdrop-blur-md text-[10.5px] font-bold tracking-wide text-white">
-          {chapterCodeLabel}
-        </span>
-        {badge && (
-          <span className="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[9.5px] font-extrabold uppercase tracking-wider shadow-2xs">
-            {badge}
-          </span>
-        )}
-      </div>
-
-      {/* Bottom overlay pills: branch tag (left) + monospace key formula pill (right) */}
-      <div className="absolute bottom-2 inset-x-3 flex items-center justify-between gap-2">
-        <span className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-white/80">
-          {branchTag}
-        </span>
-        {formula && (
-          <span
-            className="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-950/55 border border-white/20 backdrop-blur-md text-[10px] font-semibold text-cyan-100 whitespace-nowrap"
-            style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
-          >
-            {formula}
-          </span>
-        )}
-      </div>
-    </div>
-  );
-};
