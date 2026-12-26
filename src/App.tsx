@@ -19,6 +19,7 @@ import { FluxLabLogo } from './components/FluxLabLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { trackEvent, trackPageView } from './utils/analytics';
 import {
+  getAnalysisBoxTitle,
   resolveEntryBlockLabel,
   resolveNoteBlockLabel,
 } from './utils/noteBlocks';
@@ -1986,6 +1987,13 @@ export function renderPhysicsContentIntoNode(
     return pushBlockToken(compileTikzToSvg(tikzBody, '', useScientificCard));
   });
 
+  // Capture raw [DERIVATION] bodies BEFORE Step D tokenizes math so getAnalysisBoxTitle sees real LaTeX
+  const rawDerivBodies: string[] = [];
+  const rawDerivScan = String(rawContent).matchAll(/\[DERIVATION(?:\s+label="[^"]+")?\]([\s\S]*?)\[\/DERIVATION\]/g);
+  for (const m of rawDerivScan) {
+    rawDerivBodies.push(m[1] || '');
+  }
+
   // Step D: Protect all LaTeX math BEFORE Markdown parsing by converting them to pre-rendered KaTeX HTML placeholders (output: 'html')
   text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, expr: string) => pushMathToken(expr, true));
   text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_, expr: string) => pushMathToken(expr, true));
@@ -2032,7 +2040,7 @@ export function renderPhysicsContentIntoNode(
   const entryTitle = entryContext && 'title' in entryContext ? entryContext.title || '' : '';
   const entryExplicitLabel = entryContext && 'blockLabel' in entryContext ? entryContext.blockLabel : undefined;
   const entryBlockType = entryContext && 'blockType' in entryContext ? entryContext.blockType : undefined;
-  let proofTitle = resolveNoteBlockLabel({
+  let proofTitle = getAnalysisBoxTitle({
     explicitLabel: entryExplicitLabel,
     blockType: entryBlockType,
     category,
@@ -2045,15 +2053,15 @@ export function renderPhysicsContentIntoNode(
   if (isJunior) {
     if (isDerivNote) {
       stmtTitle = 'Concept Overview & Key Terms';
-      if (!entryExplicitLabel && !entryBlockType && proofTitle === 'STEP-BY-STEP DERIVATION') {
-        proofTitle = 'Detailed Explanation & Rules';
-      }
       resTitle = 'Key Takeaways & Formulas';
     } else {
       stmtTitle = 'Question / Scenario';
       proofTitle = 'STEP-BY-STEP SOLUTION';
       resTitle = 'Final Answer';
     }
+  } else if (!isDerivNote) {
+    stmtTitle = 'Problem Statement';
+    proofTitle = 'STEP-BY-STEP SOLUTION';
   }
 
   const calloutDefs = [
@@ -2063,20 +2071,22 @@ export function renderPhysicsContentIntoNode(
     { tag: 'TIP', cls: 'tcb-tip', title: tipTitle },
   ];
 
+  let derivBlockCursor = 0;
   for (const def of calloutDefs) {
     const regex = new RegExp(`\\[${def.tag}(?:\\s+label="([^"]+)")?\\]([\\s\\S]*?)\\[\\/${def.tag}\\]`, 'g');
     text = text.replace(regex, (_, customLabel: string | undefined, innerBody: string) => {
       const innerHtml = parseMarkdown(innerBody.trim());
+      const rawDerivBody = def.tag === 'DERIVATION' ? rawDerivBodies[derivBlockCursor++] ?? innerBody : innerBody;
       const resolvedTitle =
         def.tag === 'DERIVATION'
           ? customLabel
             ? customLabel.trim().toUpperCase()
-            : resolveNoteBlockLabel({
+            : getAnalysisBoxTitle({
                 explicitLabel: entryExplicitLabel,
                 blockType: entryBlockType,
                 category,
                 title: entryTitle,
-                bodyText: innerBody,
+                bodyText: rawDerivBody,
               })
           : customLabel
             ? customLabel.trim()
@@ -2095,9 +2105,19 @@ export function renderPhysicsContentIntoNode(
         `;
         return pushBlockToken(editorialLeadHtml);
       }
+      const extraAttrs =
+        def.tag === 'DERIVATION'
+          ? `${customLabel ? ' data-custom-label="true"' : ''} data-label-resolved="true"`
+          : customLabel
+            ? ' data-custom-label="true"'
+            : '';
+      const headerCls =
+        def.tag === 'DERIVATION'
+          ? 'tcb-header text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300'
+          : 'tcb-header';
       const boxHtml = `
-        <div class="tcb-box ${def.cls}"${customLabel ? ' data-custom-label="true"' : ''}>
-          <div class="tcb-header"><span>${resolvedTitle}</span></div>
+        <div class="tcb-box ${def.cls}"${extraAttrs}>
+          <div class="${headerCls}"><span>${resolvedTitle}</span></div>
           <div class="tcb-body">${innerHtml}</div>
         </div>
       `;
@@ -2888,18 +2908,19 @@ function enhanceDomMathEverywhere() {
         const headerSpan = box.querySelector<HTMLElement>('.tcb-header span');
         if (!headerSpan) return;
         if (box.classList.contains('tcb-statement')) {
-          const expected = isJunior ? (isDeriv ? 'Concept Overview & Key Terms' : 'Question / Scenario') : 'Theorem / Problem Statement';
+          if (box.dataset.mergedHeading === 'true' || box.classList.contains('tcb-has-topic-heading')) return;
+          const expected = isJunior ? (isDeriv ? 'Concept Overview & Key Terms' : 'Question / Scenario') : (isDeriv ? 'Theorem / Problem Statement' : 'Problem Statement');
           if (headerSpan.textContent !== expected) headerSpan.textContent = expected;
         } else if (box.classList.contains('tcb-derivation')) {
-          if (box.dataset.customLabel === 'true') return;
-          const bodyHtml = box.querySelector('.tcb-body')?.innerHTML || '';
+          if (box.dataset.customLabel === 'true' || box.dataset.labelResolved === 'true') return;
+          const rawContentText = matchedEntry?.content || box.querySelector('.tcb-body')?.innerHTML || '';
           const expected = resolveEntryBlockLabel(
             matchedEntry || {
               classLevel: classLevel as PhysicsEntry['classLevel'],
               category: category as PhysicsEntry['category'],
               title: article.querySelector('h2')?.textContent || '',
             },
-            bodyHtml,
+            rawContentText,
           );
           if (headerSpan.textContent !== expected) headerSpan.textContent = expected;
         } else if (box.classList.contains('tcb-result')) {
@@ -5002,7 +5023,7 @@ export default function App() {
   // Wire App Shell Buttons & Listeners
   useEffect(() => {
     window.__resolveNoteBlockLabel__ = (opts) =>
-      resolveNoteBlockLabel({
+      getAnalysisBoxTitle({
         explicitLabel: opts.explicitLabel,
         blockType: opts.blockType as PhysicsEntry['blockType'],
         category: opts.category,

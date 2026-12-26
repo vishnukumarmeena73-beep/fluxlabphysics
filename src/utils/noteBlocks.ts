@@ -1,13 +1,13 @@
 import type { NoteBlockType, PhysicsEntry } from '../data/types';
 
 export const NOTE_BLOCK_LABELS: Record<NoteBlockType, string> = {
-  derivation: 'DERIVATION',
-  concept: 'CONCEPT & CURVE ANALYSIS',
+  derivation: 'MATHEMATICAL DERIVATION',
+  concept: 'CONCEPTUAL EXPLANATION',
   table: 'COMPARISON & DATA TABLE',
   comparison: 'COMPARISON & DATA TABLE',
   definition: 'DEFINITION & PHYSICAL LAW',
-  symbols: 'SYMBOLS & PHYSICAL QUANTITIES',
-  formula: 'SYMBOLS & PHYSICAL QUANTITIES',
+  symbols: 'FORMULAS, SYMBOLS & CONSTANTS',
+  formula: 'FORMULAS, SYMBOLS & CONSTANTS',
   application: 'ENGINEERING APPLICATIONS & INSIGHTS',
   applications: 'ENGINEERING APPLICATIONS & INSIGHTS',
 };
@@ -21,23 +21,25 @@ export interface ResolveBlockLabelOptions {
 }
 
 /**
- * Resolves an accurate uppercase block heading label for any Physics note/derivation block.
- * Never returns the misleading hardcoded "STEP-BY-STEP MATHEMATICAL PROOF" label.
+ * Context-aware analysis box title resolver used globally across Study cards.
+ * - Rule 1: Honors explicit custom labels declared in data.
+ * - Rule 2: Practice tabs (Examples, Exercises, CBQs) ALWAYS use "STEP-BY-STEP SOLUTION".
+ * - Rule 3: Chapter Notes use logical content detection — never defaulting to
+ *   "CONCEPT & CURVE ANALYSIS" for derivations or general explanations.
  */
-export function resolveNoteBlockLabel({
+export function getAnalysisBoxTitle({
   explicitLabel,
   blockType,
   category = 'derivations',
   title = '',
   bodyText = '',
 }: ResolveBlockLabelOptions): string {
+  // Rule 1: Explicit custom title
   if (explicitLabel && explicitLabel.trim().length > 0) {
     return explicitLabel.trim().toUpperCase();
   }
-  if (blockType && NOTE_BLOCK_LABELS[blockType]) {
-    return NOTE_BLOCK_LABELS[blockType];
-  }
 
+  // Rule 2: Practice tabs (Examples, Exercises, CBQs)
   const isDerivCat = category === 'derivations' || category === 'Core Derivations';
   if (!isDerivCat) {
     return 'STEP-BY-STEP SOLUTION';
@@ -46,30 +48,31 @@ export function resolveNoteBlockLabel({
   const t = title.toLowerCase();
   const b = bodyText.toLowerCase();
 
-  // 1. Formula & dimensional summary tables
-  if (
-    /formula sheet|complete .*formulas|si units?\s*&?\s*dimensions|summary table/.test(t)
-  ) {
-    return NOTE_BLOCK_LABELS.formula;
+  // Rule 3a: Formula Sheet
+  if (/formula sheet|complete .*formulas|si units?\s*&?\s*dimensions|summary table/.test(t)) {
+    return 'FORMULAS, SYMBOLS & CONSTANTS';
   }
 
-  // 2. Real mathematical proof / multi-step calculus derivation
-  const hasRealDerivation =
-    /\\int\b|\\oint\b|\\sum\b|\\frac\{d|\\dfrac\{d|deriv-ch\d+|c11-inline-deriv/.test(b) ||
-    /\b(derivation|derive|prove|proof)\b/.test(t) ||
-    (bodyText.match(/\$\$/g)?.length ?? 0) >= 4 ||
-    (/\bstep\s*1\b/.test(b) && /\\implies|\\Rightarrow|=/.test(b));
-
-  if (hasRealDerivation && !/stress.?strain curve|applications|formula sheet/.test(t)) {
-    return NOTE_BLOCK_LABELS.derivation;
+  // Explicit blockType override (except generic 'concept', which we inspect below)
+  if (blockType && blockType !== 'concept' && NOTE_BLOCK_LABELS[blockType]) {
+    return NOTE_BLOCK_LABELS[blockType];
   }
 
-  // 3. Applications & exam notes
-  if (/application|elastic behaviour|engineering|daily life|beam|crane|exam note/.test(t)) {
+  // Rule 3b: Dedicated graph / curve analysis block ONLY when specifically titled as one
+  const isDedicatedCurveBlock =
+    /\b(stress.?strain curve|graph(?:ical)?\s+analysis|curve\s+analysis|v.?i\s+characteristic|characteristic\s+curve|heating\s+curve|cooling\s+curve)\b/.test(
+      t,
+    );
+  if (isDedicatedCurveBlock) {
+    return 'GRAPHICAL & CURVE ANALYSIS';
+  }
+
+  // Rule 3c: Applications & engineering insights
+  if (/application|elastic behaviour|engineering|daily life|beam|crane/.test(t)) {
     return NOTE_BLOCK_LABELS.applications;
   }
 
-  // 4. Classification & comparison tables
+  // Rule 3d: Classification & comparison tables
   const hasTable = /<table\b|\|[-:]+\|/i.test(bodyText);
   if (
     hasTable &&
@@ -78,26 +81,41 @@ export function resolveNoteBlockLabel({
     return NOTE_BLOCK_LABELS.comparison;
   }
 
-  // 5. Key definitions & laws
-  if (
-    /hooke'?s law|pascal'?s law|newtons? .*law|definition|introduction|elasticity,\s*plasticity|moduli|modulus|poisson|statement/.test(
+  // Rule 3e: Mathematical derivation steps / aligned proof equations (expects RAW un-tokenized bodyText)
+  const displayEqMatches =
+    (bodyText.match(/\$\$/g)?.length ?? 0) / 2 + (bodyText.match(/\\\[/g)?.length ?? 0);
+  const hasProofMarkers =
+    /\\int\b|\\oint\b|\\sum\b|\\frac\{d|\\dfrac\{d|\\begin\{align(?:ed)?\}|deriv-ch\d+|c11-inline-deriv/.test(
+      bodyText,
+    );
+  const hasStepDerivation =
+    (/\bstep\s*1\b|\b1\.\s*\*\*/i.test(bodyText) &&
+      (displayEqMatches >= 1 || /\\implies|\\Rightarrow|\\therefore/.test(bodyText))) ||
+    (displayEqMatches >= 1 && /\\implies|\\Rightarrow|\\therefore|\\approx/.test(bodyText));
+  const titleSignalsDerivation =
+    /\b(derivation|derive|prove|proof|vector form|expression for|electric field|potential due to|potential energy|torque|capacitance|gauss'?s law|relation between|lens maker|mirror formula|prism formula|snell'?s law|magnetic field|emf|inductance|impedance|bohr|de broglie|escape speed|orbital|time period|equation of motion|bernoulli|poiseuille|stokes|terminal velocity|excess pressure|capillary|work.?energy theorem)\b/.test(
       t,
-    )
+    );
+
+  if (
+    hasProofMarkers ||
+    displayEqMatches >= 2 ||
+    hasStepDerivation ||
+    /\b(derivation|derive|prove|proof)\b/.test(t) ||
+    (titleSignalsDerivation && displayEqMatches >= 1)
   ) {
-    return NOTE_BLOCK_LABELS.definition;
+    return 'MATHEMATICAL DERIVATION';
   }
 
-  // 6. Concept & curve analysis (also safe default for qualitative notes / bullet summaries)
-  if (/curve|graph|region|analysis|diagram|behaviour|behavior|phase/.test(t) || hasTable) {
-    return NOTE_BLOCK_LABELS.concept;
-  }
+  // Rule 3f: Pure conceptual / theory / laws / properties / limitations explanation
+  return 'CONCEPTUAL EXPLANATION';
+}
 
-  // Final safe fallback: only label as derivation when equation steps truly dominate
-  const eqCount = (bodyText.match(/\$\$/g)?.length ?? 0) / 2;
-  if (eqCount >= 2 && /\\implies|\\Rightarrow|\\therefore/.test(bodyText)) {
-    return NOTE_BLOCK_LABELS.derivation;
-  }
-  return NOTE_BLOCK_LABELS.concept;
+/**
+ * Backwards-compatible alias for getAnalysisBoxTitle.
+ */
+export function resolveNoteBlockLabel(opts: ResolveBlockLabelOptions): string {
+  return getAnalysisBoxTitle(opts);
 }
 
 /** Converts common LaTeX commands inside math spans into clean Unicode text for notebooks. */

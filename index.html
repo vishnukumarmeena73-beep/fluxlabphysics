@@ -1593,7 +1593,7 @@
           classLevel === 'Class XI';
         const isDeriv = category === 'derivations' || category === 'Core Derivations';
 
-        let stmtTitle = 'Theorem / Problem Statement';
+        let stmtTitle = isDeriv ? 'Theorem / Problem Statement' : 'Problem Statement';
         let proofTitle = typeof window.__resolveNoteBlockLabel__ === 'function'
           ? window.__resolveNoteBlockLabel__({
               explicitLabel: entry && entry.blockLabel,
@@ -1602,16 +1602,13 @@
               title: (entry && entry.title) || '',
               bodyText: rawContent || '',
             })
-          : (isDeriv ? 'CONCEPT & CURVE ANALYSIS' : 'STEP-BY-STEP SOLUTION');
+          : (isDeriv ? 'CONCEPTUAL EXPLANATION' : 'STEP-BY-STEP SOLUTION');
         let resTitle = 'Key Result & Final Formula';
         const tipTitle = 'Conceptual Note & Exam Edge';
 
         if (isJunior) {
           if (isDeriv) {
             stmtTitle = 'Concept Overview & Key Terms';
-            if (!(entry && (entry.blockLabel || entry.blockType)) && proofTitle === 'STEP-BY-STEP DERIVATION') {
-              proofTitle = 'Detailed Explanation & Rules';
-            }
             resTitle = 'Key Takeaways & Formulas';
           } else {
             stmtTitle = 'Question / Scenario';
@@ -2670,19 +2667,13 @@
             : escapeHtml(entry.title);
 
           if (isDeriv) {
-            // Full-width symmetrical textbook section header (spacer | centered serif title | Focus)
+            // Render body first so we can merge the topic heading directly into the top Statement Box Header (Case A),
+            // or render a matching full-width header bar when no Statement Box is present (Case B: Formula Sheet / Editorial Notes).
             card.className = isCardFocused
-              ? 'scroll-mt-28 sm:scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-600 dark:border-indigo-400 p-6 sm:p-10 shadow-lg transition-all duration-200'
-              : 'scroll-mt-28 sm:scroll-mt-32 bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all duration-200';
+              ? 'scroll-mt-28 sm:scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-600 dark:border-indigo-400 p-5 sm:p-8 shadow-lg transition-all duration-200'
+              : 'scroll-mt-28 sm:scroll-mt-32 bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-200';
 
-            card.innerHTML = `
-              <div class="flux-note-head-row flex items-start justify-between gap-3 sm:grid sm:grid-cols-[88px_1fr_88px] sm:items-center">
-                <div class="hidden sm:block" aria-hidden="true"></div>
-                <h2 class="min-w-0 flex-1 sm:flex-none text-left sm:text-center select-text">${renderedRawTitle}</h2>
-                <div class="sm:justify-self-end shrink-0">${ghostActionBtnsHtml}</div>
-              </div>
-              <div class="physics-prose${isClass10Note ? ' class10-editorial-note' : ''}${isClass11Editorial ? ' c11-editorial-note' : ''} card-body-slot select-text"></div>
-            `;
+            card.innerHTML = `<div class="physics-prose${isClass10Note ? ' class10-editorial-note' : ''}${isClass11Editorial ? ' c11-editorial-note' : ''} card-body-slot select-text"></div>`;
           } else {
             // Modern Editorial Workbook Card (Examples / Exercises / CBQ)
             const isEx = entry.category === 'examples';
@@ -2738,6 +2729,34 @@
           el.studentFeed.appendChild(card);
           const bodySlot = card.querySelector('.card-body-slot');
           renderPhysicsContent(entry.content, bodySlot, entry);
+
+          // Upgrade Note / Derivation Card Headers (merge title into Statement Box header, or render matching fallback bar)
+          if (isDeriv && bodySlot) {
+            const stmtBox = bodySlot.querySelector('.tcb-statement');
+            const headerBarHtml = `
+              <h2 class="flux-stmt-topic-heading text-lg sm:text-[1.28rem] font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-snug min-w-0 flex-1 select-text">${renderedRawTitle}</h2>
+              ${ghostActionBtnsHtml}
+            `;
+
+            if (stmtBox) {
+              stmtBox.dataset.mergedHeading = 'true';
+              stmtBox.classList.add('tcb-has-topic-heading');
+              const existingHeader = stmtBox.querySelector('.tcb-header, .c10-lead-badge');
+              const mergedHeader = document.createElement('div');
+              mergedHeader.className = 'tcb-header tcb-statement-title-header px-5 sm:px-6 py-3.5 bg-blue-50/80 dark:bg-blue-950/35 border-b border-blue-200/70 dark:border-blue-800/60 flex items-center justify-between gap-4';
+              mergedHeader.innerHTML = headerBarHtml;
+              if (existingHeader) {
+                existingHeader.replaceWith(mergedHeader);
+              } else {
+                stmtBox.prepend(mergedHeader);
+              }
+            } else {
+              const fallbackHeader = document.createElement('div');
+              fallbackHeader.className = 'flux-note-head-bar px-5 sm:px-6 py-3.5 rounded-xl bg-blue-50/80 dark:bg-blue-950/35 border border-blue-200/70 dark:border-blue-800/60 flex items-center justify-between gap-4 mb-5';
+              fallbackHeader.innerHTML = headerBarHtml;
+              card.insertBefore(fallbackHeader, bodySlot);
+            }
+          }
 
           // Upgrade every solution drawer summary bar cleanly with book icon + Show/Hide Solution label
           if (!isDeriv && bodySlot) {

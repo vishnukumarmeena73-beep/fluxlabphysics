@@ -169,6 +169,96 @@ html[data-note-font-size='large'] {
   max-width: 780px;
 }
 
+/* Unified Statement Box Header Bar & Matching Fallback Header (Title left, Focus right) */
+#student-cards-feed article > .flux-note-head-bar {
+  width: 100%;
+}
+.flux-stmt-topic-heading {
+  font-family: 'Source Serif 4', Georgia, serif !important;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  text-transform: none !important;
+}
+@media (min-width: 640px) {
+  .flux-stmt-topic-heading {
+    font-size: 1.28rem;
+  }
+}
+.dark .flux-stmt-topic-heading {
+  color: #f8fafc !important;
+}
+.flux-stmt-topic-heading .katex {
+  font-size: 0.96em;
+  font-weight: 600;
+}
+
+/* Merged Statement Box overrides (flush edge-to-edge header & body, no outer double padding) */
+.tcb-box.tcb-statement.tcb-has-topic-heading {
+  margin-top: 0 !important;
+  padding: 0 !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid rgba(191, 219, 254, 0.85) !important;
+  overflow: hidden;
+}
+.dark .tcb-box.tcb-statement.tcb-has-topic-heading {
+  border-color: rgba(30, 64, 175, 0.6) !important;
+}
+.tcb-box.tcb-statement.tcb-has-topic-heading .tcb-header.tcb-statement-title-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+  padding: 0.875rem 1.25rem !important;
+  background-color: rgba(239, 246, 255, 0.82) !important;
+  border-bottom: 1px solid rgba(191, 219, 254, 0.75) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+@media (min-width: 640px) {
+  .tcb-box.tcb-statement.tcb-has-topic-heading .tcb-header.tcb-statement-title-header {
+    padding: 0.875rem 1.5rem !important;
+  }
+}
+.dark .tcb-box.tcb-statement.tcb-has-topic-heading .tcb-header.tcb-statement-title-header {
+  background-color: rgba(23, 37, 84, 0.42) !important;
+  border-bottom-color: rgba(30, 64, 175, 0.55) !important;
+}
+.tcb-box.tcb-statement.tcb-has-topic-heading .tcb-body {
+  padding: 1rem 1.25rem !important;
+}
+@media (min-width: 640px) {
+  .tcb-box.tcb-statement.tcb-has-topic-heading .tcb-body {
+    padding: 1.125rem 1.5rem !important;
+  }
+}
+
+/* Flush horizontal alignment for Derivation / Analysis box headers */
+.tcb-derivation .tcb-header {
+  padding: 0.65rem 1.25rem !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+}
+.tcb-derivation .tcb-body {
+  padding: 1rem 1.25rem !important;
+}
+@media (min-width: 640px) {
+  .tcb-derivation .tcb-header {
+    padding: 0.7rem 1.5rem !important;
+  }
+  .tcb-derivation .tcb-body {
+    padding: 1.125rem 1.5rem !important;
+  }
+}
+
 /* Uniform 3-tier Textbook Heading Hierarchy (Full-width symmetrical headers) */
 #student-cards-feed article > h2,
 #student-cards-feed article > .flux-note-head-row {
