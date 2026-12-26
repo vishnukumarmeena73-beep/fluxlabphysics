@@ -1,21 +1,21 @@
 import React from 'react';
 import type { CurriculumClass } from './hub/hubCatalog';
 import {
-  XiiCh01DipoleGaussSvg,
-  XiiCh02CapacitorSvg,
-  XiiCh03WheatstoneSvg,
-  XiiCh04CyclotronSvg,
-  XiiCh05BarMagnetSvg,
-  XiiCh06InductionSvg,
-  XiiCh07AcPhasorSvg,
-  XiiCh08EmWaveSvg,
-  XiiCh09RayOpticsSvg,
-  XiiCh10YdseSvg,
-  XiiCh11PhotoelectricSvg,
-  XiiCh12BohrAtomSvg,
-  XiiCh13BindingEnergySvg,
-  XiiCh14DiodeSvg,
-} from './diagrams/hub/class12ConceptSvgs';
+  C12Ch01DipoleArt,
+  C12Ch02CapacitorArt,
+  C12Ch03WheatstoneArt,
+  C12Ch04CyclotronArt,
+  C12Ch05BarMagnetArt,
+  C12Ch06InductionArt,
+  C12Ch07AcPhasorArt,
+  C12Ch08EmWaveArt,
+  C12Ch09RayOpticsArt,
+  C12Ch10YdseArt,
+  C12Ch11PhotoelectricArt,
+  C12Ch12BohrAtomArt,
+  C12Ch13NucleiArt,
+  C12Ch14DiodeArt,
+} from './Class12CardArt';
 import {
   XiCh01VernierSvg,
   XiCh02VtGraphSvg,
@@ -63,21 +63,21 @@ const FLUIDS_BG = 'from-[#082f49] via-[#0f4c5c] to-[#0b2333]';
 const WAVES_BG = 'from-[#064e3b] via-[#0f5b56] to-[#0a2926]';
 
 export const CHAPTER_CONCEPT_MAP: Record<string, ChapterConceptMeta> = {
-  // ==================== Class XII (14 Chapters) ====================
-  'XII-1': { formula: 'Φ = q / ε₀', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XiiCh01DipoleGaussSvg /> },
-  'XII-2': { formula: 'C = ε₀A / d', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XiiCh02CapacitorSvg /> },
-  'XII-3': { formula: 'V = IR', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XiiCh03WheatstoneSvg /> },
-  'XII-4': { formula: 'F = q(v × B)', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XiiCh04CyclotronSvg /> },
-  'XII-5': { formula: 'τ = m × B', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XiiCh05BarMagnetSvg /> },
-  'XII-6': { formula: 'ε = −dΦ / dt', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XiiCh06InductionSvg /> },
-  'XII-7': { formula: 'Z = √(R² + X²)', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XiiCh07AcPhasorSvg /> },
-  'XII-8': { formula: 'c = 1 / √(μ₀ε₀)', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <XiiCh08EmWaveSvg /> },
-  'XII-9': { formula: '1/v − 1/u = 1/f', branchTag: 'OPTICS', backdropClass: OPTICS_BG, renderSvg: () => <XiiCh09RayOpticsSvg /> },
-  'XII-10': { formula: 'β = λD / d', branchTag: 'OPTICS', backdropClass: OPTICS_BG, renderSvg: () => <XiiCh10YdseSvg /> },
-  'XII-11': { formula: 'Kₘₐₓ = hν − φ₀', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <XiiCh11PhotoelectricSvg /> },
-  'XII-12': { formula: 'Eₙ = −13.6/n² eV', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <XiiCh12BohrAtomSvg /> },
-  'XII-13': { formula: 'ΔE = Δmc²', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <XiiCh13BindingEnergySvg /> },
-  'XII-14': { formula: 'p–n Diode', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <XiiCh14DiodeSvg /> },
+  // ==================== Class XII (14 Chapters — Studio Luminous Art) ====================
+  'XII-1': { formula: 'Φ = q / ε₀', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C12Ch01DipoleArt /> },
+  'XII-2': { formula: 'C = ε₀A / d', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C12Ch02CapacitorArt /> },
+  'XII-3': { formula: 'V = IR', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C12Ch03WheatstoneArt /> },
+  'XII-4': { formula: 'F = q(v × B)', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C12Ch04CyclotronArt /> },
+  'XII-5': { formula: 'τ = m × B', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C12Ch05BarMagnetArt /> },
+  'XII-6': { formula: 'ε = −dΦ / dt', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C12Ch06InductionArt /> },
+  'XII-7': { formula: 'Z = √(R² + X²)', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C12Ch07AcPhasorArt /> },
+  'XII-8': { formula: 'c = 1 / √(μ₀ε₀)', branchTag: 'E&M', backdropClass: EM_BG, renderSvg: () => <C12Ch08EmWaveArt /> },
+  'XII-9': { formula: '1/v − 1/u = 1/f', branchTag: 'OPTICS', backdropClass: OPTICS_BG, renderSvg: () => <C12Ch09RayOpticsArt /> },
+  'XII-10': { formula: 'β = λD / d', branchTag: 'OPTICS', backdropClass: OPTICS_BG, renderSvg: () => <C12Ch10YdseArt /> },
+  'XII-11': { formula: 'Kₘₐₓ = hν − φ₀', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <C12Ch11PhotoelectricArt /> },
+  'XII-12': { formula: 'Eₙ = −13.6/n² eV', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <C12Ch12BohrAtomArt /> },
+  'XII-13': { formula: 'ΔE = Δmc²', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <C12Ch13NucleiArt /> },
+  'XII-14': { formula: 'p–n Diode', branchTag: 'MODERN', backdropClass: MODERN_BG, renderSvg: () => <C12Ch14DiodeArt /> },
 
   // ==================== Class XI (14 Chapters) ====================
   'XI-1': { formula: '[M L T⁻²]', branchTag: 'MECHANICS', backdropClass: MECHANICS_BG, renderSvg: () => <XiCh01VernierSvg /> },

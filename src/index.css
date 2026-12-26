@@ -2699,3 +2699,55 @@ html[data-flux-route='hub'] #quick-search-trigger .search-kbd-hint {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Class XII Studio Card Artwork — GPU-Only Hover Micro-Motion (Phase 2/3)
+   ========================================================================== */
+.c12-art-glow,
+.c12-art-pulse,
+.c12-art-orbit,
+.c12-art-expand,
+.c12-art-nudge-x,
+.c12-art-needle,
+.c12-art-phasor,
+.c12-art-emit {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .c12-art-glow {
+    opacity: 1;
+  }
+  .group:hover .c12-art-pulse {
+    transform: scale(1.08);
+  }
+  .group:hover .c12-art-expand {
+    transform: scale(1.045);
+  }
+  .group:hover .c12-art-orbit {
+    transform: rotate(22deg);
+  }
+  .group:hover .c12-art-phasor {
+    transform: rotate(-18deg);
+  }
+  .group:hover .c12-art-nudge-x {
+    transform: translateX(7px);
+  }
+  .group:hover .c12-art-emit {
+    transform: translateX(6px);
+  }
+  .group:hover .c12-art-needle {
+    transform: rotate(7deg);
+  }
+  @keyframes c12FlowDash {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -32;
+    }
+  }
+  .group:hover .c12-art-flow {
+    animation: c12FlowDash 0.9s linear infinite;
+  }
+}
