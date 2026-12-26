@@ -16,7 +16,10 @@ import { Class11OutlineSidebar, type Class11OutlineLabMeta } from './components/
 import { InteractiveMcqDeck } from './components/InteractiveMcqDeck';
 import type { ChapterMcqItem } from './data/types';
 import { FluxLabLogo } from './components/FluxLabLogo';
+import { PhysicsLiveBackground } from './components/PhysicsLiveBackground';
+import { PhysicsThemePicker } from './components/PhysicsThemePicker';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { usePhysicsTheme } from './context/PhysicsThemeContext';
 import { trackEvent, trackPageView } from './utils/analytics';
 import {
   getAnalysisBoxTitle,
@@ -4161,17 +4164,8 @@ const SimulationsSwitchLink: React.FC<{
 );
 
 export default function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      const saved = localStorage.getItem('physicsCoreTheme');
-      if (saved === 'dark' || saved === 'light') return saved;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
-    } catch {
-      return 'light';
-    }
-  });
+  const { isDark } = usePhysicsTheme();
+  const theme: 'light' | 'dark' = isDark ? 'dark' : 'light';
 
   const [noteFontSize, setNoteFontSize] = useState<'compact' | 'default' | 'large'>(() => {
     try {
@@ -4270,6 +4264,7 @@ export default function App() {
   } | null>(null);
   const [publicHeaderNavEl, setPublicHeaderNavEl] = useState<HTMLElement | null>(null);
   const [pwaInstallSlotEl, setPwaInstallSlotEl] = useState<HTMLElement | null>(null);
+  const [themePickerSlotEl, setThemePickerSlotEl] = useState<HTMLElement | null>(null);
   const [sidebarToggleSlotEl, setSidebarToggleSlotEl] = useState<HTMLElement | null>(null);
   const [brandLogoEl, setBrandLogoEl] = useState<HTMLElement | null>(null);
   const [routePillSlotEl, setRoutePillSlotEl] = useState<HTMLElement | null>(null);
@@ -4331,14 +4326,6 @@ export default function App() {
       selectedClass === 'IX' ||
       selectedClass === 'Class IX') &&
     (portalCategory === 'derivations' || portalCategory === 'Core Derivations');
-
-  // Sync theme state with <html> element and localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem('physicsCoreTheme', theme);
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-    } catch {}
-  }, [theme]);
 
   // Mark active route scope on <html> so hub header stays clean and gallery-themed
   useEffect(() => {
@@ -5070,6 +5057,7 @@ export default function App() {
     setChapterPracticeBannerSlotEl(document.getElementById('chapter-practice-banner-slot'));
     setPublicHeaderNavEl(document.getElementById('public-header-nav'));
     setPwaInstallSlotEl(document.getElementById('pwa-install-slot'));
+    setThemePickerSlotEl(document.getElementById('physics-theme-picker-slot'));
     setNoteFontSizeSlotEl(document.getElementById('note-font-size-slot'));
     setTopicJumpStripSlotEl(document.getElementById('topic-jump-strip-slot'));
     setClass11OutlineSlotEl(document.getElementById('class11-outline-sidebar-slot'));
@@ -5208,14 +5196,7 @@ export default function App() {
     };
     classButtons.forEach((btn) => btn.addEventListener('click', handleSidebarClassClick));
 
-    // 1. Theme Toggle Button in Header
-    const themeBtn = document.getElementById('theme-toggle-btn');
-    const handleThemeToggle = () => {
-      setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-    };
-    if (themeBtn) {
-      themeBtn.addEventListener('click', handleThemeToggle);
-    }
+    // 1. Theme Picker is mounted via React portal into #physics-theme-picker-slot
 
     // 2. Quick Search Trigger Button in Header
     const searchTrigger = document.getElementById('quick-search-trigger');
@@ -5258,7 +5239,6 @@ export default function App() {
       delete window.__onTop25ModeChange__;
       window.removeEventListener('physics-core:portal-state-change', handlePortalStateChange);
       classButtons.forEach((btn) => btn.removeEventListener('click', handleSidebarClassClick));
-      if (themeBtn) themeBtn.removeEventListener('click', handleThemeToggle);
       if (searchTrigger) searchTrigger.removeEventListener('click', handleSearchClick);
       window.removeEventListener('keydown', handleGlobalKeyDown);
       window.removeEventListener('scroll', handleScroll);
@@ -5391,6 +5371,12 @@ export default function App() {
 
   return (
     <>
+      <PhysicsLiveBackground isStudyRoute={isStudyRoute} />
+      {themePickerSlotEl &&
+        createPortal(
+          <PhysicsThemePicker routeKey={location.pathname} />,
+          themePickerSlotEl,
+        )}
       {(parsedRoute.kind === 'unknown' || parsedRoute.kind === 'legacy-redirect') && (
         <Navigate to="/" replace />
       )}

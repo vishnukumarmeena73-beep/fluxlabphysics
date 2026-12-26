@@ -2677,9 +2677,6 @@ html[data-flux-route='hub'] #top-navbar {
   background-color: rgba(248, 247, 244, 0.88);
   border-bottom-color: rgba(226, 224, 217, 0.85);
 }
-html.dark[data-flux-route='hub'] {
-  background-color: #02040d;
-}
 html.dark[data-flux-route='hub'] body {
   background-color: transparent;
 }
@@ -2688,6 +2685,51 @@ html.dark[data-flux-route='hub'] #top-navbar {
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   FluxLab 4-Theme UHD Physics Backdrop System (overrides hub defaults cleanly)
+   ========================================================================== */
+html[data-physics-theme='solar-horizon'] {
+  background-color: #02040d;
+}
+html[data-physics-theme='spacetime-curvature'] {
+  background-color: #040711;
+}
+html[data-physics-theme='quantum-interference'] {
+  background-color: #060616;
+}
+html[data-physics-theme='prismatic-daylight'] {
+  background-color: #f8fafc;
+}
+html[data-physics-theme] body {
+  background-color: transparent !important;
+}
+
+/* Theme-matched subtle frosted navbar tint across ALL routes including hub */
+html.dark[data-physics-theme='solar-horizon'] #top-navbar {
+  background-color: rgba(7, 13, 27, 0.80);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+html.dark[data-physics-theme='spacetime-curvature'] #top-navbar {
+  background-color: rgba(4, 7, 17, 0.80);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+html.dark[data-physics-theme='quantum-interference'] #top-navbar {
+  background-color: rgba(6, 6, 22, 0.80);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom-color: rgba(167, 139, 250, 0.16);
+}
+html[data-physics-theme='prismatic-daylight'] #top-navbar {
+  background-color: rgba(248, 250, 252, 0.86);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom-color: rgba(226, 232, 240, 0.85);
 }
 
 /* Observatory Night Backdrop Apex Beacon Pulse (disabled under reduced motion) */

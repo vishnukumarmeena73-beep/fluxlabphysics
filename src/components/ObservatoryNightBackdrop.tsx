@@ -233,9 +233,14 @@ function createMeteor(w: number, h: number): Meteor {
 export interface ObservatoryNightBackdropProps {
   /** Only renders in Observatory Dark mode to keep Gallery Light 100% crisp. */
   isDark: boolean;
+  /** When false, renders a single frozen cosmic frame with zero animation loop. */
+  animate?: boolean;
 }
 
-export const ObservatoryNightBackdrop: React.FC<ObservatoryNightBackdropProps> = ({ isDark }) => {
+export const ObservatoryNightBackdrop: React.FC<ObservatoryNightBackdropProps> = ({
+  isDark,
+  animate = true,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const foregroundRef = useRef<HTMLDivElement | null>(null);
 
@@ -247,8 +252,9 @@ export const ObservatoryNightBackdrop: React.FC<ObservatoryNightBackdropProps> =
     if (!ctx) return;
 
     const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      !animate ||
+      (typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
     const hasFinePointer =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(pointer: fine)').matches;
@@ -504,14 +510,14 @@ export const ObservatoryNightBackdrop: React.FC<ObservatoryNightBackdropProps> =
         document.removeEventListener('pointerleave', handlePointerLeave);
       }
     };
-  }, [isDark]);
+  }, [isDark, animate]);
 
   if (!isDark) return null;
 
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[#02040d]"
+      className={`fixed inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[#02040d]${animate ? '' : ' obs-paused'}`}
     >
       {/* Scoped keyframes so all animations stay self-contained inside ObservatoryNightBackdrop */}
       <style>{`
@@ -560,6 +566,15 @@ export const ObservatoryNightBackdrop: React.FC<ObservatoryNightBackdropProps> =
         }
         .obs-laser-shimmer {
           animation: obsLaserShimmer 6s ease-in-out infinite;
+        }
+        .obs-paused .obs-halo-breathe,
+        .obs-paused .obs-radio-pulse,
+        .obs-paused .obs-laser-shimmer,
+        .obs-paused .obs-beacon-pulse {
+          animation: none !important;
+        }
+        .obs-paused .obs-radio-pulse {
+          opacity: 0;
         }
         @media (prefers-reduced-motion: reduce) {
           .obs-halo-breathe,

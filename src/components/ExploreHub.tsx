@@ -56,7 +56,6 @@ import {
 } from './RealPhysicsDiagrams';
 import { ChapterCard } from './hub/ChapterCard';
 import { CLASS_HEADER_ACCENTS } from './hub/branchThemes';
-import { ObservatoryNightBackdrop } from './ObservatoryNightBackdrop';
 import { trackEvent } from '../utils/analytics';
 
 export type { CurriculumClass, HubTab };
@@ -352,8 +351,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
   ];
 
   return (
-    <div className="relative min-h-screen w-full bg-[#f8f7f4] dark:bg-transparent text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-24 md:pb-14">
-      <ObservatoryNightBackdrop isDark={theme === 'dark'} />
+    <div className="relative min-h-screen w-full bg-transparent text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-24 md:pb-14">
 
       <div className="relative z-10">
       {/* ==================== ATMOSPHERIC DEEP TEAL HERO HEADER ==================== */}
