@@ -439,43 +439,40 @@
   <!-- TOP READING PROGRESS BAR (Subtle 2.5px Gradient Track) -->
   <div id="reading-progress-bar" class="fixed top-0 left-0 h-[2.5px] z-50 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-400 transition-all duration-75 pointer-events-none" style="width: 0%;"></div>
 
-  <!-- TOP NAVIGATION BAR (Quiet Google Arts & Culture Gallery Chrome) -->
-  <header id="top-navbar" class="sticky top-0 z-40 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/90 transition-colors">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 xl:px-8 h-16 flex items-center justify-between gap-1.5 sm:gap-2.5 lg:gap-4 xl:gap-6">
-      <!-- Zone 1: Unified Chapters Slide-Over Drawer Toggle (mounted strictly on /study routes) + Brand Logo -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3.5 xl:gap-4 min-w-0 shrink-0">
+  <!-- TOP NAVIGATION BAR (Symmetrical 3-Zone Executive Header) -->
+  <header id="top-navbar" class="sticky top-0 z-50 bg-white/85 dark:bg-[#070d1b]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 lg:h-16 flex items-center justify-between gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+      <!-- Left Zone: Drawer Toggle (on /study) + FluxLab Brand Logo + Quiet Classes/Practice Links -->
+      <div class="flex items-center gap-2.5 lg:gap-5 min-w-0 justify-self-start">
         <span id="sidebar-toggle-slot" class="contents"></span>
 
         <div id="brand-logo" class="flex items-center gap-2 select-none whitespace-nowrap shrink-0"></div>
 
-        <div id="navbar-route-pill-slot" class="hidden sm:flex items-center shrink-0"></div>
+        <div id="navbar-route-pill-slot" class="hidden lg:flex items-center shrink-0"></div>
       </div>
 
-      <!-- Zone 2: Mobile Chemistry Link + Quick Search Trigger + Top 25 Mount + Theme Toggle -->
-      <div class="flex items-center gap-1 sm:gap-2 lg:gap-3 shrink-0">
-        <!-- Mobile-only ChemAtelier subject switcher (< 640px) -->
-        <div id="mobile-chemistry-slot" class="flex sm:hidden items-center"></div>
+      <!-- Exact Dead-Center Zone: Signature 4-Subject Frosted Portal Switcher Capsule -->
+      <div id="navbar-center-subjects-slot" class="hidden lg:flex items-center justify-self-center shrink-0"></div>
 
-        <!-- Quick Search Trigger Button -->
-        <button id="quick-search-trigger" type="button" aria-label="Search notes, formulas, CBQs" title="Search notes, formulas, CBQs (Ctrl K)" class="flex items-center gap-2 p-2 lg:px-3 lg:py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-[#FAFAFA] dark:bg-[#111827] hover:bg-slate-100 dark:hover:bg-slate-800/90 text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-medium transition-all hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer">
-          <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <!-- Right Zone: Circular Search + Compact Install App + Circular Theme Toggle + Mobile Quick Menu -->
+      <div class="flex items-center gap-2 justify-self-end shrink-0">
+        <!-- Quick Search Trigger Button (Dedicated Circular Icon Button) -->
+        <button id="quick-search-trigger" type="button" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)" class="w-9 h-9 rounded-full inline-flex items-center justify-center border border-slate-200/90 dark:border-white/[0.12] bg-slate-50/90 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.12] hover:border-slate-300 dark:hover:border-cyan-400/40 text-slate-600 dark:text-slate-200 transition-colors cursor-pointer shrink-0">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
-          <span class="search-label-full">Search notes, formulas, CBQs…</span>
-          <span class="search-label-short">Search…</span>
-          <kbd class="search-kbd-hint items-center px-1.5 py-0.5 text-[10px] font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-500 dark:text-slate-400 shadow-2xs">Ctrl K</kbd>
         </button>
 
-        <!-- Clean Container for Top 25 Board Derivations button (Class XII) / Derivations Index (Class XI) -->
-        <nav id="public-header-nav" class="contents"></nav>
+        <!-- Clean Container for Study-Route Utility Actions -->
+        <nav id="public-header-nav" class="hidden xl:contents"></nav>
 
         <!-- Compact PWA Install App Trigger Slot -->
         <div id="pwa-install-slot" class="contents"></div>
 
-        <!-- Light / Dark Mode Toggle Button -->
-        <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark Mode" title="Toggle Light / Dark Mode" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer">
+        <!-- Light / Dark Mode Toggle Button (Matches Search w-9 h-9 rounded-full) -->
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark Mode" title="Toggle Light / Dark Mode" class="w-9 h-9 rounded-full inline-flex items-center justify-center border border-slate-200/90 dark:border-white/[0.12] bg-slate-50/90 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.12] hover:border-slate-300 dark:hover:border-cyan-400/40 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0">
           <!-- Sun icon (shown in dark mode) -->
-          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
@@ -484,6 +481,12 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
+
+        <!-- Mobile Quick Menu (Classes / Practice / PYQs) -->
+        <div id="mobile-header-menu-slot" class="lg:hidden flex items-center"></div>
+
+        <!-- Hidden legacy mobile chemistry slot kept safely empty -->
+        <div id="mobile-chemistry-slot" class="hidden"></div>
 
         <!-- Zone 3: Studio Controls (100% Hidden until unlocked) -->
         <div id="studio-header-bar" class="hidden items-center gap-2 flex-wrap">
@@ -514,6 +517,8 @@
         </div>
       </div>
     </div>
+    <!-- Sleek Mobile Subject Switcher Strip (< 1024px) -->
+    <div id="mobile-subject-strip-slot" class="lg:hidden"></div>
   </header>
 
   <!-- ==================== VIEW 0: FLUXLAB EXPLORE HUB (/) ==================== -->

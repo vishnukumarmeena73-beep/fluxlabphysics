@@ -34,6 +34,68 @@ type UnifiedSearchItem =
   | { kind: 'practice-question'; question: RayOpticsQuestion }
   | { kind: 'entry'; entry: PhysicsEntry };
 
+interface CrossPortalTarget {
+  id: 'chemistry' | 'mathematics' | 'economics';
+  label: string;
+  subtitle: string;
+  href: string;
+  cta: string;
+  accentClasses: string;
+  dotColor: string;
+  keywords: string[];
+}
+
+const CROSS_PORTALS: CrossPortalTarget[] = [
+  {
+    id: 'chemistry',
+    label: 'ChemAtelier · Chemistry',
+    subtitle: '3D Orbitals, Rutherford, Electrochemistry & Kinetics Labs',
+    href: '/chemistry/',
+    cta: 'Open Chemistry Portal →',
+    accentClasses:
+      'border-emerald-200/90 dark:border-emerald-500/35 bg-emerald-50/80 dark:bg-emerald-950/30 hover:border-emerald-400 text-emerald-900 dark:text-emerald-200',
+    dotColor: 'bg-emerald-400',
+    keywords: [
+      'chemistry', 'chem', 'organic', 'inorganic', 'electrochemistry', 'vsepr',
+      'periodic', 'orbital', 'orbitals', 'kinetics', 'rutherford', 'acid', 'base',
+      'mole', 'titration', 'solution', 'enthalpy', 'redox', 'alkane', 'alkene',
+      'benzene', 'coordination', 'haloalkane', 'aldehyde', 'ketone', 'amine',
+    ],
+  },
+  {
+    id: 'mathematics',
+    label: 'Mathematics Portal',
+    subtitle: 'Calculus, Vectors, Matrices & Interactive Visualizers',
+    href: '/mathematics/',
+    cta: 'Open Mathematics Portal →',
+    accentClasses:
+      'border-violet-200/90 dark:border-violet-500/35 bg-violet-50/80 dark:bg-violet-950/30 hover:border-violet-400 text-violet-900 dark:text-violet-200',
+    dotColor: 'bg-violet-400',
+    keywords: [
+      'math', 'maths', 'mathematics', 'calculus', 'integral', 'integrals',
+      'derivative', 'derivatives', 'differentiation', 'matrices', 'matrix',
+      'determinant', 'vectors', 'vector', 'probability', 'trigonometry',
+      'algebra', 'differential', 'continuity', 'relations', 'functions',
+    ],
+  },
+  {
+    id: 'economics',
+    label: 'Economics Portal',
+    subtitle: 'Macroeconomics, Statistics & Indian Economic Development',
+    href: '/economics/',
+    cta: 'Open Economics Portal →',
+    accentClasses:
+      'border-amber-200/90 dark:border-amber-500/35 bg-amber-50/80 dark:bg-amber-950/30 hover:border-amber-400 text-amber-900 dark:text-amber-200',
+    dotColor: 'bg-amber-400',
+    keywords: [
+      'economics', 'econ', 'econatelier', 'macro', 'micro', 'macroeconomics',
+      'microeconomics', 'gdp', 'inflation', 'statistics', 'indian economy',
+      'fiscal', 'monetary', 'multiplier', 'demand', 'supply', 'elasticity',
+      'national income', 'budget', 'balance of payments', 'bop', 'money',
+    ],
+  },
+];
+
 export const SearchModal: React.FC<SearchModalProps> = ({
   isOpen,
   onClose,
@@ -360,6 +422,21 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     return scored.slice(0, 12).map((m) => m.item);
   }, [query, scope, currentClass, chapterTitleMap, cacheVersion, onSelectGraphsAtlas, onSelectRayOpticsPractice]);
 
+  // Cross-portal quick-jump match when typing keywords belonging to another subject
+  const matchedPortals = useMemo(() => {
+    const trimmed = query.toLowerCase().trim();
+    if (!trimmed) return [];
+    const tokens = trimmed.split(/\s+/).filter(Boolean);
+    return CROSS_PORTALS.filter((portal) =>
+      portal.keywords.some(
+        (kw) =>
+          kw === trimmed ||
+          (trimmed.length >= 3 && (kw.includes(trimmed) || trimmed.includes(kw))) ||
+          tokens.some((tok) => tok.length >= 4 && kw.startsWith(tok)),
+      ),
+    );
+  }, [query]);
+
   // Keep selectedIndex in bounds
   useEffect(() => {
     setSelectedIndex((prev) => Math.min(prev, Math.max(0, results.length - 1)));
@@ -523,6 +600,51 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
         {/* Results List */}
         <div ref={listRef} className="max-h-96 overflow-y-auto p-2 space-y-1">
+          {/* Empty query: Compact "Switch Subject Portal" row (native <a> links!) */}
+          {!query.trim() && (
+            <div className="px-2 pt-1 pb-2 mb-1 border-b border-slate-100 dark:border-slate-800/80">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500 mb-1.5 px-1">
+                Switch Subject Portal
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                {CROSS_PORTALS.map((portal) => (
+                  <a
+                    key={portal.id}
+                    href={portal.href}
+                    className={`rounded-xl border px-2.5 py-2 transition-all flex items-center gap-2 ${portal.accentClasses}`}
+                  >
+                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${portal.dotColor}`} aria-hidden="true" />
+                    <span className="text-[11.5px] font-bold truncate">{portal.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Cross-portal matched keyword suggestion card (native <a> links!) */}
+          {query.trim() && matchedPortals.length > 0 && (
+            <div className="px-1 pb-1.5 space-y-1.5">
+              {matchedPortals.map((portal) => (
+                <a
+                  key={portal.id}
+                  href={portal.href}
+                  className={`w-full rounded-xl border px-3.5 py-2.5 transition-all flex items-center justify-between gap-3 ${portal.accentClasses}`}
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${portal.dotColor}`} aria-hidden="true" />
+                      <span className="text-xs font-extrabold truncate">{portal.cta}</span>
+                    </div>
+                    <p className="text-[11px] opacity-80 truncate mt-0.5">{portal.subtitle}</p>
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider opacity-75 shrink-0">
+                    External App
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+
           {results.length === 0 ? (
             <div className="p-8 text-center">
               <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">

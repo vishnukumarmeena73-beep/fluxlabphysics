@@ -27,7 +27,7 @@ export const PWAInstallButton: React.FC = () => {
         id="pwa-install-btn"
         onClick={handleClick}
         title="Install FluxLab App"
-        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-cyan-500/40 bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        className="inline-flex items-center justify-center gap-1.5 h-9 w-9 xl:w-auto xl:px-3 rounded-full text-xs font-medium border border-slate-200/90 dark:border-white/[0.12] bg-slate-50/90 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:border-teal-500/40 dark:hover:border-cyan-400/40 hover:bg-slate-100 dark:hover:bg-white/[0.1] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
       >
         <svg
           className="w-3.5 h-3.5 shrink-0"
@@ -43,7 +43,7 @@ export const PWAInstallButton: React.FC = () => {
             d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
           />
         </svg>
-        <span>Install App</span>
+        <span className="hidden xl:inline">Install App</span>
       </button>
     </div>
   );

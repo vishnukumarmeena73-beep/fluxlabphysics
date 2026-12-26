@@ -80,6 +80,12 @@ const LazyPyqReaderPage = lazy(() =>
   })),
 );
 import { getPyqChapterByNumber, getPyqChapterBySlug } from './data/pyqBankCatalog';
+import {
+  CenterSubjectCapsule,
+  ExecutiveDesktopLeftNav,
+  MobileQuickMenu,
+  MobileSubjectStrip,
+} from './components/ExecutiveNavbar';
 const LazyMirrorRayBenchSim = lazy(() =>
   import('./components/simulations/Class10LightSim').then((m) => ({
     default: m.MirrorRayBenchSim,
@@ -4247,6 +4253,9 @@ export default function App() {
   const [sidebarToggleSlotEl, setSidebarToggleSlotEl] = useState<HTMLElement | null>(null);
   const [brandLogoEl, setBrandLogoEl] = useState<HTMLElement | null>(null);
   const [routePillSlotEl, setRoutePillSlotEl] = useState<HTMLElement | null>(null);
+  const [centerSubjectsSlotEl, setCenterSubjectsSlotEl] = useState<HTMLElement | null>(null);
+  const [mobileSubjectStripSlotEl, setMobileSubjectStripSlotEl] = useState<HTMLElement | null>(null);
+  const [mobileHeaderMenuSlotEl, setMobileHeaderMenuSlotEl] = useState<HTMLElement | null>(null);
   const [mobileChemistrySlotEl, setMobileChemistrySlotEl] = useState<HTMLElement | null>(null);
   const [exploreHubSlotEl, setExploreHubSlotEl] = useState<HTMLElement | null>(null);
   const [graphsAtlasSlotEl, setGraphsAtlasSlotEl] = useState<HTMLElement | null>(null);
@@ -5031,6 +5040,9 @@ export default function App() {
     setSidebarToggleSlotEl(document.getElementById('sidebar-toggle-slot'));
     setBrandLogoEl(document.getElementById('brand-logo'));
     setRoutePillSlotEl(document.getElementById('navbar-route-pill-slot'));
+    setCenterSubjectsSlotEl(document.getElementById('navbar-center-subjects-slot'));
+    setMobileSubjectStripSlotEl(document.getElementById('mobile-subject-strip-slot'));
+    setMobileHeaderMenuSlotEl(document.getElementById('mobile-header-menu-slot'));
     setMobileChemistrySlotEl(document.getElementById('mobile-chemistry-slot'));
     setExploreHubSlotEl(document.getElementById('explore-hub-slot'));
     setGraphsAtlasSlotEl(document.getElementById('graphs-atlas-slot'));
@@ -5405,171 +5417,78 @@ export default function App() {
 
       {routePillSlotEl &&
         createPortal(
-          isExploreRoute ? (
-            <nav
-              aria-label="Hub sections"
-              className="hub-center-tabs inline-flex items-center gap-1 p-1 rounded-full bg-[#f3f2ee]/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 shadow-2xs"
-            >
-              {(
-                [
-                  { id: 'home', label: 'Home', shortLabel: 'Home' },
-                  { id: 'classes', label: 'Classes', shortLabel: 'Classes' },
-                  { id: 'practice', label: 'Practice & Tools', shortLabel: 'Practice' },
-                  { id: 'explore', label: 'Explore', shortLabel: 'Explore' },
-                ] as Array<{ id: HubTab; label: string; shortLabel: string }>
-              ).map((tab) => {
-                const active = hubTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    id={`hub-nav-tab-${tab.id}`}
-                    onClick={() => {
-                      setHubTab(tab.id);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    aria-current={active ? 'page' : undefined}
-                    className={`px-3 xl:px-3.5 py-1.5 rounded-full text-[12px] font-bold transition-all whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-[#0c3b46] text-white dark:bg-cyan-400 dark:text-slate-950 shadow-xs'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
-                    }`}
-                  >
-                    <span className="xl:hidden">{tab.shortLabel}</span>
-                    <span className="hidden xl:inline">{tab.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
-          ) : (
-            <nav
-              aria-label="Workspace Switcher"
-              className="inline-flex items-center gap-1.5 md:gap-2 lg:gap-3.5 xl:gap-5 ml-0.5 md:ml-2 xl:ml-4 text-[11px] md:text-[12px] xl:text-[13px] font-semibold"
-            >
-              <button
-                type="button"
-                id="nav-explore-pill-btn"
-                onClick={() => {
-                  setHubTab('home');
-                  navigate('/');
-                }}
-                aria-current={isExploreRoute ? 'page' : undefined}
-                className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                  isExploreRoute
-                    ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                Explore
-              </button>
-              <button
-                type="button"
-                id="nav-study-pill-btn"
-                onClick={handleGoToLastStudy}
-                aria-current={isStudyRoute ? 'page' : undefined}
-                className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                  isStudyRoute
-                    ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                Study
-              </button>
-              <button
-                type="button"
-                id="nav-graphs-atlas-pill-btn"
-                onClick={() => navigate('/graphs-atlas')}
-                aria-current={isGraphsAtlasRoute ? 'page' : undefined}
-                className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                  isGraphsAtlasRoute
-                    ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                <span className="xl:hidden">Graphs</span>
-                <span className="hidden xl:inline">Graphs Atlas</span>
-              </button>
-              <button
-                type="button"
-                id="nav-pyq-bank-pill-btn"
-                onClick={() => navigate('/pyq-bank')}
-                aria-current={isPyqAnyRoute ? 'page' : undefined}
-                className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                  isPyqAnyRoute
-                    ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                PYQ Bank
-              </button>
-              <ChemistrySwitchLink id="nav-chemistry-pill-link" />
-              <EconomicsSwitchLink id="nav-economics-pill-link" />
-              <SimulationsSwitchLink
-                id="nav-simulations-pill-link"
-                iconOnlyBelowMd={isStudyRoute && (isClass12 || isClass11)}
-              />
-            </nav>
-          ),
+          <ExecutiveDesktopLeftNav
+            isClassesActive={isExploreRoute && hubTab === 'classes'}
+            isPracticeActive={isExploreRoute && hubTab === 'practice'}
+            isGraphsActive={isGraphsAtlasRoute}
+            isPyqActive={isPyqAnyRoute}
+            isRayOpticsActive={isPracticeRoute}
+            onOpenClasses={() => {
+              setHubTab('classes');
+              navigate('/');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenPracticeTab={() => {
+              setHubTab('practice');
+              navigate('/');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
+            onOpenPyqBank={() => navigate('/pyq-bank')}
+            onOpenRayOpticsPractice={() => navigate('/practice/class-12/ray-optics')}
+          />,
           routePillSlotEl,
         )}
 
-      {isExploreRoute &&
-        publicHeaderNavEl &&
+      {centerSubjectsSlotEl &&
         createPortal(
-          <div
-            aria-label="Subject portals switcher"
-            className="hidden lg:inline-flex items-center gap-0.5 p-0.5 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 text-[11px] font-semibold shrink-0"
-          >
-            <span className="px-2.5 py-1 rounded-full bg-[#0c3b46]/10 dark:bg-cyan-400/15 text-[#0c3b46] dark:text-cyan-300 font-bold whitespace-nowrap">
-              Physics
-            </span>
-            <a
-              href="/chemistry/"
-              className="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 hover:text-teal-800 dark:hover:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
-            >
-              <span className="xl:hidden">Chem</span>
-              <span className="hidden xl:inline">Chemistry</span>
-            </a>
-            <a
-              href="/mathematics/"
-              className="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 hover:text-violet-800 dark:hover:text-violet-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
-            >
-              <span className="xl:hidden">Maths</span>
-              <span className="hidden xl:inline">Mathematics</span>
-            </a>
-            <a
-              href="/economics/"
-              className="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 hover:text-orange-800 dark:hover:text-orange-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
-            >
-              <span className="xl:hidden">Econ</span>
-              <span className="hidden xl:inline">Economics</span>
-            </a>
-          </div>,
-          publicHeaderNavEl,
+          <CenterSubjectCapsule
+            onGoPhysics={() => {
+              setHubTab('home');
+              navigate('/');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />,
+          centerSubjectsSlotEl,
+        )}
+
+      {mobileSubjectStripSlotEl &&
+        createPortal(
+          <MobileSubjectStrip
+            onGoPhysics={() => {
+              setHubTab('home');
+              navigate('/');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />,
+          mobileSubjectStripSlotEl,
+        )}
+
+      {mobileHeaderMenuSlotEl &&
+        createPortal(
+          <MobileQuickMenu
+            onOpenTab={(tab) => {
+              setHubTab(tab);
+              navigate('/');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
+            onOpenPyqBank={() => navigate('/pyq-bank')}
+            onOpenRayOpticsPractice={() => navigate('/practice/class-12/ray-optics')}
+            isClass12Study={isStudyRoute && isClass12}
+            onOpenTop25={() => window.__activateTop25Mode__?.()}
+            activeChapterPyqSlug={
+              isStudyRoute && isClass12
+                ? getPyqChapterByNumber(Number(portalChapter))?.slug ?? null
+                : null
+            }
+            onOpenChapterPyq={(slug) => navigate(`/pyq-bank/${slug}`)}
+          />,
+          mobileHeaderMenuSlotEl,
         )}
 
       {mobileChemistrySlotEl &&
-        createPortal(
-          <div className="inline-flex items-center gap-1">
-            <ChemistrySwitchLink
-              id="mobile-nav-chemistry-link"
-              compact
-              abbreviate={isStudyRoute}
-            />
-            <EconomicsSwitchLink
-              id="mobile-nav-economics-link"
-              compact
-              abbreviate={isStudyRoute}
-            />
-            <SimulationsSwitchLink
-              id="mobile-nav-simulations-link"
-              compact
-              abbreviate={isStudyRoute}
-              hideOnNarrowMobileStudy={isStudyRoute && (isClass12 || isClass11)}
-            />
-          </div>,
-          mobileChemistrySlotEl,
-        )}
+        createPortal(<span />, mobileChemistrySlotEl)}
 
       {isExploreRoute &&
         exploreHubSlotEl &&

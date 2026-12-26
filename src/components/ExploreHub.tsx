@@ -472,19 +472,19 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   type="button"
                   id="subject-portal-physics"
                   onClick={() => switchTab('classes', { classFilter: 'ALL', scrollToContent: true })}
-                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
+                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden bg-white dark:bg-[#0b1222]/85 dark:backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.1] hover:border-cyan-400/60 dark:hover:border-cyan-400/50 shadow-[0_6px_24px_-8px_rgba(15,23,42,0.1)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_36px_-18px_rgba(34,211,238,0.3)] hover:shadow-[0_18px_38px_-14px_rgba(34,211,238,0.32)] hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
                     <PhysicsPortalDiagram />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-slate-950/15" />
                   <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/40 backdrop-blur-md text-[10px] font-bold text-cyan-100">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-300" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-cyan-300/40 backdrop-blur-md text-[10px] font-bold text-cyan-100">
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]" aria-hidden="true" />
                         Active Portal
                       </span>
-                      <span className="w-7 h-7 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                      <span className="w-7 h-7 rounded-full bg-slate-950/45 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
                         <Atom className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
@@ -505,31 +505,31 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 <a
                   id="subject-portal-chemistry"
                   href="/chemistry/"
-                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
+                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden bg-white dark:bg-[#0b1222]/85 dark:backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.1] hover:border-emerald-400/60 dark:hover:border-emerald-400/50 shadow-[0_6px_24px_-8px_rgba(15,23,42,0.1)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_36px_-18px_rgba(52,211,153,0.3)] hover:shadow-[0_18px_38px_-14px_rgba(52,211,153,0.32)] hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
                     <ChemistryPortalDiagram />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-slate-950/15" />
                   <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/22 border border-amber-300/45 backdrop-blur-md text-[10px] font-bold text-amber-100">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-emerald-300/40 backdrop-blur-md text-[10px] font-bold text-emerald-100">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_#6ee7b7]" aria-hidden="true" />
                         Live Portal
                       </span>
-                      <span className="w-7 h-7 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                      <span className="w-7 h-7 rounded-full bg-slate-950/45 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
                         <FlaskConical className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
                     <div>
                       <div className="flex items-baseline gap-2">
                         <h3 className="text-xl font-extrabold text-white tracking-tight leading-tight">Chemistry</h3>
-                        <span className="text-[11px] font-semibold text-amber-200/95">ChemAtelier</span>
+                        <span className="text-[11px] font-semibold text-emerald-200/95">ChemAtelier</span>
                       </div>
                       <p className="text-xs text-slate-200/95 leading-snug mt-1 line-clamp-2">
                         Classes IX–XII · 3D Orbitals, Rutherford, SHE EMF &amp; Kinetics Labs
                       </p>
-                      <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[11px] font-bold group-hover:bg-amber-200 transition-colors">
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[11px] font-bold group-hover:bg-emerald-200 transition-colors">
                         Open ChemAtelier
                         <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
@@ -541,19 +541,20 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 <a
                   id="subject-portal-mathematics"
                   href="/mathematics/"
-                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
+                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden bg-white dark:bg-[#0b1222]/85 dark:backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.1] hover:border-violet-400/60 dark:hover:border-violet-400/50 shadow-[0_6px_24px_-8px_rgba(15,23,42,0.1)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_36px_-18px_rgba(167,139,250,0.3)] hover:shadow-[0_18px_38px_-14px_rgba(167,139,250,0.34)] hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
                     <MathematicsPortalDiagram />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-slate-950/15" />
                   <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-400/22 border border-violet-300/40 backdrop-blur-md text-[10px] font-bold text-violet-100">
-                        Portal
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-violet-300/40 backdrop-blur-md text-[10px] font-bold text-violet-100">
+                        <span className="w-1.5 h-1.5 rounded-full bg-violet-300 shadow-[0_0_8px_#c4b5fd]" aria-hidden="true" />
+                        Live Portal
                       </span>
-                      <span className="w-7 h-7 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white text-xs font-bold">
-                        ∫x
+                      <span className="w-7 h-7 rounded-full bg-slate-950/45 border border-white/20 backdrop-blur-md flex items-center justify-center text-white text-xs font-serif italic font-bold">
+                        fx
                       </span>
                     </div>
                     <div>
@@ -573,18 +574,19 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 <a
                   id="subject-portal-economics"
                   href="/economics/"
-                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
+                  className="group relative min-h-[192px] lg:h-[185px] rounded-[24px] overflow-hidden bg-white dark:bg-[#0b1222]/85 dark:backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.1] hover:border-amber-400/60 dark:hover:border-amber-400/50 shadow-[0_6px_24px_-8px_rgba(15,23,42,0.1)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_36px_-18px_rgba(251,191,36,0.28)] hover:shadow-[0_18px_38px_-14px_rgba(251,191,36,0.32)] hover:-translate-y-1 transition-all duration-300 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] dark:focus-visible:ring-offset-[#0b1120]"
                 >
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
                     <EconomicsPortalDiagram />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/48 to-slate-950/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-slate-950/15" />
                   <div className="relative h-full p-5 lg:py-4 flex flex-col justify-between gap-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-400/22 border border-orange-300/40 backdrop-blur-md text-[10px] font-bold text-orange-100">
-                        Portal
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-amber-300/40 backdrop-blur-md text-[10px] font-bold text-amber-100">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]" aria-hidden="true" />
+                        Live Portal
                       </span>
-                      <span className="w-7 h-7 rounded-full bg-white/14 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                      <span className="w-7 h-7 rounded-full bg-slate-950/45 border border-white/20 backdrop-blur-md flex items-center justify-center text-white">
                         <LineChart className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
@@ -593,7 +595,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                       <p className="text-xs text-slate-200/95 leading-snug mt-1 line-clamp-2">
                         Classes XI–XII · Macroeconomics, Statistics &amp; Indian Economic Development
                       </p>
-                      <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[11px] font-bold group-hover:bg-orange-200 transition-colors">
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[11px] font-bold group-hover:bg-amber-200 transition-colors">
                         Open Economics
                         <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>

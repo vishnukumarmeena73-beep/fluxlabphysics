@@ -1189,9 +1189,6 @@ export const ChemistryPortalDiagram: React.FC = () => {
       <path d={paths.lobeTopPath} fill="#34d399" fillOpacity="0.44" stroke="#a7f3d0" strokeWidth="1.7" />
       <path d={paths.lobeBotPath} fill="#34d399" fillOpacity="0.44" stroke="#a7f3d0" strokeWidth="1.7" />
       <circle cx={paths.cx} cy={paths.cy} r="3.2" fill="#ffffff" />
-      <text x={paths.cx + 8} y="19" fill="#d1fae5" fontSize="9.5" fontWeight="700" opacity="0.9">
-        3d<tspan dy="2.5" fontSize="7">z²</tspan>
-      </text>
     </svg>
   );
 };
