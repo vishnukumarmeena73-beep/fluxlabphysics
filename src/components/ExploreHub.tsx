@@ -54,7 +54,8 @@ import {
   SnellPrismDiagram,
   VenturiBernoulliDiagram,
 } from './RealPhysicsDiagrams';
-import { ChapterConceptBanner } from './ChapterConceptDiagrams';
+import { ChapterCard } from './hub/ChapterCard';
+import { CLASS_HEADER_ACCENTS } from './hub/branchThemes';
 import { ObservatoryNightBackdrop } from './ObservatoryNightBackdrop';
 import { trackEvent } from '../utils/analytics';
 
@@ -901,64 +902,47 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
             ) : (
               filteredClassGroups.map(({ classLevel, items }) => {
                 const classMeta = CLASS_SECTION_META[classLevel];
+                const headerAccent = CLASS_HEADER_ACCENTS[classLevel];
                 return (
-                  <section key={classLevel} aria-labelledby={`${uid}-cls-${classLevel}`} className="space-y-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
-                      <div>
-                        <h2
-                          id={`${uid}-cls-${classLevel}`}
-                          className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white"
-                        >
-                          {classMeta.label}
-                          <span className="ml-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
-                            · {items.length} {items.length === 1 ? 'chapter' : 'chapters'}
-                          </span>
-                        </h2>
-                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                          {classMeta.subtitle}
-                        </p>
+                  <section key={classLevel} aria-labelledby={`${uid}-cls-${classLevel}`} className="space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+                      <div className="flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className={`mt-0.5 w-1 h-7 rounded-full bg-gradient-to-b shrink-0 ${headerAccent.barGradient}`}
+                          style={{ boxShadow: headerAccent.barGlow }}
+                        />
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <h2
+                              id={`${uid}-cls-${classLevel}`}
+                              className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight"
+                            >
+                              {classMeta.label}
+                            </h2>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-white/[0.07] dark:backdrop-blur-md border border-slate-200/80 dark:border-white/12 text-[11px] font-semibold text-slate-600 dark:text-slate-200 tabular-nums">
+                              {items.length} {items.length === 1 ? 'Chapter' : 'Chapters'}
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            {classMeta.subtitle}
+                          </p>
+                        </div>
                       </div>
-                      <span className={`inline-flex items-center px-3 py-1 rounded-full border text-[11px] font-bold ${classMeta.tint} ${classMeta.accentText}`}>
+                      <span
+                        className={`inline-flex items-center px-3 py-1 rounded-full border backdrop-blur-md text-[11px] font-bold tracking-wide shadow-2xs ${headerAccent.badgeClasses}`}
+                      >
                         {classMeta.codeBadge}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                       {items.map((ch) => (
-                          <button
-                            key={`${ch.classLevel}-${ch.num}`}
-                            type="button"
-                            onClick={() => onNavigateStudy(ch.classLevel, ch.num)}
-                            className="group rounded-[22px] overflow-hidden bg-white dark:bg-slate-950/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                          >
-                            {/* Unique Core-Concept Physics SVG Schematic Banner */}
-                            <ChapterConceptBanner
-                              classLevel={ch.classLevel}
-                              chapterNum={ch.num}
-                              chapterCodeLabel={formatChapterCode(ch.num)}
-                              badge={ch.badge}
-                            />
-
-                            {/* Card Body */}
-                            <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                              <h3 className="text-[15px] font-bold text-slate-900 dark:text-white leading-snug group-hover:text-teal-700 dark:group-hover:text-cyan-300 transition-colors">
-                                {ch.title}
-                              </h3>
-                              <div className="flex items-center justify-between gap-2 pt-1">
-                                <div className="flex flex-wrap gap-1">
-                                  {ch.tags.map((tag) => (
-                                    <span
-                                      key={tag}
-                                      className="px-2 py-0.5 rounded-full bg-[#f8f7f4] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300"
-                                    >
-                                      {tag}
-                                    </span>
-                                  ))}
-                                </div>
-                                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600 dark:group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
-                              </div>
-                            </div>
-                          </button>
+                        <ChapterCard
+                          key={`${ch.classLevel}-${ch.num}`}
+                          chapter={ch}
+                          onSelect={() => onNavigateStudy(ch.classLevel, ch.num)}
+                        />
                       ))}
                     </div>
                   </section>

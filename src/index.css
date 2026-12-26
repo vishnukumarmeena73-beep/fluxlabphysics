@@ -2640,3 +2640,62 @@ html[data-flux-route='hub'] #quick-search-trigger .search-label-short,
 html[data-flux-route='hub'] #quick-search-trigger .search-kbd-hint {
   display: none !important;
 }
+
+/* ==========================================================================
+   Chapter Card Luminous Glass Lighting & Pointer Spotlight (Phase 1/3)
+   ========================================================================== */
+.chapter-card-spotlight {
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 35%),
+    var(--card-spotlight-light, rgba(56, 189, 248, 0.08)),
+    transparent 70%
+  );
+}
+.dark .chapter-card-spotlight {
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 35%),
+    var(--card-spotlight-dark, rgba(56, 189, 248, 0.16)),
+    transparent 70%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  .chapter-card-shell:hover .chapter-card-spotlight {
+    opacity: 1;
+  }
+  .chapter-card-shell:hover {
+    box-shadow: var(--card-hover-shadow-light);
+  }
+  .dark .chapter-card-shell:hover {
+    box-shadow: var(--card-hover-shadow-dark);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+}
+.chapter-card-shell:hover .chapter-card-arrow,
+.chapter-card-shell:focus-visible .chapter-card-arrow {
+  background-color: var(--card-accent, #38bdf8);
+  box-shadow: 0 0 18px -2px var(--card-accent, #38bdf8);
+}
+
+@keyframes liveLabDotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(0.84);
+  }
+}
+.live-lab-dot {
+  animation: liveLabDotPulse 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-lab-dot {
+    animation: none;
+    opacity: 0.95;
+  }
+  .chapter-card-spotlight {
+    display: none;
+  }
+}
