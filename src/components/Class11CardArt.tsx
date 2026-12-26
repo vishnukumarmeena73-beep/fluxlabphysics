@@ -687,9 +687,15 @@ export const C11Ch09VenturiArt: React.FC = () => (
     <path d={VENTURI_TOP_WALL} fill="none" stroke="#99f6e4" strokeWidth="2.4" strokeLinecap="round" />
     <path d={VENTURI_BOT_WALL} fill="none" stroke="#99f6e4" strokeWidth="2.4" strokeLinecap="round" />
 
-    {/* High-speed throat velocity chevrons */}
-    <g fill="#fef08a" opacity="0.9">
-      <polygon points="164,80 156,76.2 156,83.8" />
+    {/* Crisp left-to-right flow arrowheads on ALL 5 Venturi streamlines */}
+    <g fill="#e0f2fe">
+      <polygon points="88,63 79,59.8 79.6,66.4" fillOpacity="0.82" />
+      <polygon points="88,97 79.6,93.6 79,100.2" fillOpacity="0.82" />
+      <polygon points="165,67 156,63.6 156,70.4" fill="#fef08a" />
+      <polygon points="166,80 156,76 156,84" fill="#fef08a" />
+      <polygon points="165,93 156,89.6 156,96.4" fill="#fef08a" />
+      <polygon points="240,62 231,58.8 231.5,65.4" fillOpacity="0.82" />
+      <polygon points="240,98 231.5,94.6 231,101.2" fillOpacity="0.82" />
     </g>
   </svg>
 );
@@ -801,11 +807,15 @@ export const C11Ch11CarnotArt: React.FC = () => (
     {/* Adiabatic compression (amber left) */}
     <path d="M 130 96 Q 108 66 96 36" fill="none" stroke="#fbbf24" strokeWidth="2.4" strokeLinecap="round" />
 
-    {/* Clockwise directional arrowheads on all 4 legs */}
-    <polygon points="164,62 154,55 156,63" fill="#ffe4e6" />
-    <polygon points="242,95 234,86 239,98" fill="#fef08a" />
-    <polygon points="186,103 196,99 196,107" fill="#e0f2fe" />
-    <polygon points="109,62 117,70 110,73" fill="#fef08a" />
+    {/* Four unmistakable clockwise directional arrowheads centered on each Carnot leg */}
+    {/* Leg 1: Isothermal expansion (top → right) */}
+    <polygon points="162,62 152,56.5 153,64.5" fill="#ffe4e6" />
+    {/* Leg 2: Adiabatic expansion (right → down-right) */}
+    <polygon points="243,96 233,87.5 237,99" fill="#fef08a" />
+    {/* Leg 3: Isothermal compression (bottom → left) */}
+    <polygon points="184,103.5 194,99.5 194,107.5" fill="#e0f2fe" />
+    {/* Leg 4: Adiabatic compression (left → up-left) */}
+    <polygon points="107,61 116,67.5 109.5,72" fill="#fef08a" />
 
     {/* Cycle corner state orbs */}
     {[
@@ -864,6 +874,8 @@ export const C11Ch12KineticTheoryArt: React.FC = () => {
       {/* Right: Clean Maxwell–Boltzmann speed distribution curve */}
       <g>
         <polyline points="158,28 158,128 296,128" fill="none" stroke="#cbd5e1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <polygon points="158,22 154.5,30.5 161.5,30.5" fill="#cbd5e1" />
+        <polygon points="302,128 293.5,124.5 293.5,131.5" fill="#cbd5e1" />
         <path d={MB_DATA.area} fill="url(#c11-12-mb)" />
         <path d={MB_DATA.line} fill="none" stroke="#fb923c" strokeWidth="6.5" strokeOpacity="0.22" strokeLinecap="round" />
         <path d={MB_DATA.line} fill="none" stroke="#fed7aa" strokeWidth="2.4" strokeLinecap="round" />
@@ -916,6 +928,13 @@ export const C11Ch13ShmArt: React.FC = () => (
       <path d={SHM_SPRING} fill="none" stroke="#6ee7b7" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
       <circle cx="128" cy="80" r="17" fill="#34d399" fillOpacity="0.22" />
       <circle cx="128" cy="80" r="11" fill="url(#c11-13-bob)" stroke="#ffffff" strokeWidth="1.3" />
+    </g>
+
+    {/* Bidirectional SHM oscillation arrow (↔) beneath the spring bob */}
+    <g stroke="#6ee7b7" strokeWidth="1.7" strokeLinecap="round" opacity="0.88">
+      <line x1="104" y1="112" x2="152" y2="112" />
+      <polygon points="98,112 106,108.5 106,115.5" fill="#a7f3d0" stroke="none" />
+      <polygon points="158,112 150,108.5 150,115.5" fill="#a7f3d0" stroke="none" />
     </g>
 
     {/* Right: Smooth harmonic sinusoidal trace */}

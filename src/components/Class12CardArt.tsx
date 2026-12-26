@@ -264,7 +264,7 @@ export const C12Ch01DipoleArt: React.FC = () => (
       </g>
     </g>
 
-    {/* Crisp directional arrowheads (+ → −) */}
+    {/* Crisp directional arrowheads (+ → − on loops & outward/inward on open flares) */}
     <g fill="#e0f2fe">
       <polygon points="165,78 156,74 156,82" />
       <polygon points="165,58.5 156,54.8 156,62.2" />
@@ -273,6 +273,14 @@ export const C12Ch01DipoleArt: React.FC = () => (
       <polygon points="165,97.5 156,93.8 156,101.2" />
       <polygon points="165,117 156,113.3 156,120.7" />
       <polygon points="165,132 156,128.3 156,135.7" />
+      {/* Outward from +q (left) */}
+      <polygon points="48,78 57,74.4 57,81.6" fillOpacity="0.8" />
+      <polygon points="56,40 65,41 61.5,47.5" fillOpacity="0.72" />
+      <polygon points="56,116 61.5,108.5 65,115" fillOpacity="0.72" />
+      {/* Inward into −q (right) */}
+      <polygon points="254,78 263,74.4 263,81.6" fillOpacity="0.8" />
+      <polygon points="254,48 263,46.5 260,40.5" fillOpacity="0.72" />
+      <polygon points="254,108 260,115.5 263,109.5" fillOpacity="0.72" />
     </g>
 
     {/* Layer 3: Sculptural charge spheres + gentle pulse halos */}
@@ -439,6 +447,16 @@ export const C12Ch03WheatstoneArt: React.FC = () => (
       <polyline points="189,119 193,111 201,116 205,103 213,109 217,100" stroke="#38bdf8" />
     </g>
 
+    {/* Luminous conventional current arrowheads entering, splitting & exiting bridge */}
+    <g fill="#fef08a">
+      <polygon points="57,80 48,76.3 48,83.7" />
+      <polygon points="274,80 265,76.3 265,83.7" />
+      <polygon points="96,64 87,64.8 90.8,71.2" />
+      <polygon points="96,96 90.8,88.8 87,95.2" />
+      <polygon points="228,67 222.5,59 218.5,65.2" />
+      <polygon points="228,93 218.5,94.8 222.5,101" />
+    </g>
+
     {/* Luminous charge-carrier dots gliding softly along bridge */}
     <g className="c12-art-glow">
       <circle cx="88" cy="70" r="2.7" fill="#fef08a" />
@@ -536,22 +554,23 @@ export const C12Ch04CyclotronArt: React.FC = () => (
     {/* Center mark */}
     <circle cx="160" cy="80" r="3" fill="#e0f2fe" fillOpacity="0.85" />
 
-    {/* Orbiting charge + perpendicular v & F vectors (smooth hover rotation) */}
+    {/* Orbiting positive charge + perpendicular v (anticlockwise LEFT) & inward F vectors
+        RHR Check: B = -B k̂ (into page), v = -v î (left) ⇒ F = q(v × B) = +qvB(-î × -k̂) = -qvB ĵ (DOWN = radially inward!) */}
     <g className="c12-art-orbit" style={{ transformOrigin: '160px 80px' }}>
-      {/* Tangential velocity vector v at top-right of orbit (160, 34) pointing right */}
-      <line x1="160" y1="34" x2="208" y2="34" stroke="#fbbf24" strokeWidth="5.5" strokeOpacity="0.22" strokeLinecap="round" />
-      <line x1="160" y1="34" x2="208" y2="34" stroke="#fde047" strokeWidth="2.2" strokeLinecap="round" />
-      <polygon points="215,34 205,29.5 205,38.5" fill="#fef08a" />
-      <text x="223" y="38" fill="#fef08a" fontSize="13" fontWeight="700" fontStyle="italic">v</text>
+      {/* Tangential velocity vector v at top (160, 34) pointing LEFT (anticlockwise) */}
+      <line x1="160" y1="34" x2="112" y2="34" stroke="#fbbf24" strokeWidth="5.5" strokeOpacity="0.22" strokeLinecap="round" />
+      <line x1="160" y1="34" x2="112" y2="34" stroke="#fde047" strokeWidth="2.2" strokeLinecap="round" />
+      <polygon points="105,34 115,29.5 115,38.5" fill="#fef08a" />
+      <text x="96" y="38" textAnchor="end" fill="#fef08a" fontSize="13" fontWeight="700" fontStyle="italic">v</text>
 
       {/* Inward centripetal magnetic force vector F pointing straight down to center */}
       <line x1="160" y1="34" x2="160" y2="70" stroke="#fb7185" strokeWidth="5.5" strokeOpacity="0.22" strokeLinecap="round" />
       <line x1="160" y1="34" x2="160" y2="70" stroke="#fda4af" strokeWidth="2.2" strokeLinecap="round" />
       <polygon points="160,76 155.8,66 164.2,66" fill="#ffe4e6" />
-      <text x="145" y="61" textAnchor="end" fill="#fecdd3" fontSize="13" fontWeight="700" fontStyle="italic">F</text>
+      <text x="174" y="61" textAnchor="start" fill="#fecdd3" fontSize="13" fontWeight="700" fontStyle="italic">F</text>
 
-      {/* Right-angle indicator */}
-      <polyline points="160,42 168,42 168,34" fill="none" stroke="#e2e8f0" strokeWidth="1.2" strokeOpacity="0.7" />
+      {/* Right-angle indicator (between left v and down F) */}
+      <polyline points="160,42 152,42 152,34" fill="none" stroke="#e2e8f0" strokeWidth="1.2" strokeOpacity="0.7" />
 
       {/* Blazing positive charge orb */}
       <circle cx="160" cy="34" r="14" fill="#38bdf8" fillOpacity="0.26" />
@@ -612,12 +631,18 @@ export const C12Ch05BarMagnetArt: React.FC = () => (
       </g>
     </g>
 
-    {/* Crisp arrowheads (N → S externally) */}
+    {/* Crisp arrowheads (N → S externally + equatorial flares out of N / into S) */}
     <g fill="#e0f2fe">
       <polygon points="165,48 156,44.4 156,51.6" />
       <polygon points="165,24.5 156,20.9 156,28.1" />
       <polygon points="165,112 156,108.4 156,115.6" />
       <polygon points="165,135.5 156,131.9 156,139.1" />
+      {/* Outward from N (left) */}
+      <polygon points="50,52 60,52.5 55.5,58.8" fillOpacity="0.76" />
+      <polygon points="50,108 55.5,101.2 60,107.5" fillOpacity="0.76" />
+      {/* Inward into S (right) */}
+      <polygon points="264,58 269,50 262,48" fillOpacity="0.76" />
+      <polygon points="264,102 262,112 269,110" fillOpacity="0.76" />
     </g>
 
     {/* Sleek beveled horizontal bar magnet */}
@@ -828,7 +853,13 @@ export const C12Ch08EmWaveArt: React.FC = () => (
     <path d={EM_GEOM.ePath} fill="none" stroke="#fb7185" strokeWidth="6.5" strokeOpacity="0.22" strokeLinecap="round" />
     <path d={EM_GEOM.ePath} fill="none" stroke="#fda4af" strokeWidth="2.2" strokeLinecap="round" className="c12-art-glow" />
 
-    {/* Bold clean orthogonal E & B symbols */}
+    {/* Bold clean orthogonal E & B symbols + peak triad arrowheads (E × B = +x) */}
+    <g fill="#fda4af">
+      <polygon points="66.3,42.7 62.8,51.2 69.8,51.2" />
+    </g>
+    <g fill="#67e8f9">
+      <polygon points="48.6,101.8 57.6,99.6 54.4,93.8" />
+    </g>
     <text x="64" y="34" fill="#fda4af" fontSize="13" fontWeight="700" fontStyle="italic">E</text>
     <text x="58" y="132" fill="#67e8f9" fontSize="13" fontWeight="700" fontStyle="italic">B</text>
   </svg>
@@ -878,10 +909,16 @@ export const C12Ch09RayOpticsArt: React.FC = () => (
         <line x1="26" y1="80" x2="282" y2="80" strokeOpacity="0.7" />
         <polyline points="26,114 156,114 276,68" />
       </g>
-      {/* Arrowheads on incoming rays */}
+      {/* Crisp arrowheads on ALL 3 incident rays (→ lens) AND ALL 3 refracted rays (→ F) */}
       <g fill="#fef9c3">
-        <polygon points="88,46 79,42.5 79,49.5" />
-        <polygon points="88,114 79,110.5 79,117.5" />
+        {/* Incident rays */}
+        <polygon points="94,46 84,42.2 84,49.8" />
+        <polygon points="94,80 84,76.2 84,83.8" />
+        <polygon points="94,114 84,110.2 84,117.8" />
+        {/* Refracted rays converging into F (240, 80) */}
+        <polygon points="203,64 193,56.6 196,65" />
+        <polygon points="208,80 198,76.2 198,83.8" />
+        <polygon points="203,96 196,95 193,103.4" />
       </g>
     </g>
 
@@ -908,14 +945,14 @@ export const C12Ch09RayOpticsArt: React.FC = () => (
       <path d="M 161 38 Q 173 80 161 122" fill="none" stroke="#67e8f9" strokeOpacity="0.48" strokeWidth="1.2" strokeLinecap="round" />
     </g>
 
-    {/* Blazing focal point star F */}
-    <g className="c12-art-pulse" style={{ transformOrigin: '240px 80px' }}>
-      <circle cx="240" cy="80" r="18" fill="url(#c12-09-star)" />
-      <line x1="240" y1="68" x2="240" y2="92" stroke="#ffffff" strokeWidth="1.3" strokeOpacity="0.8" />
-      <line x1="228" y1="80" x2="252" y2="80" stroke="#ffffff" strokeWidth="1.3" strokeOpacity="0.8" />
-      <circle cx="240" cy="80" r="3.4" fill="#ffffff" />
+    {/* Blazing focal point star F (exact intersection of refracted rays at x=244.7, y=80) */}
+    <g className="c12-art-pulse" style={{ transformOrigin: '245px 80px' }}>
+      <circle cx="245" cy="80" r="18" fill="url(#c12-09-star)" />
+      <line x1="245" y1="68" x2="245" y2="92" stroke="#ffffff" strokeWidth="1.3" strokeOpacity="0.8" />
+      <line x1="233" y1="80" x2="257" y2="80" stroke="#ffffff" strokeWidth="1.3" strokeOpacity="0.8" />
+      <circle cx="245" cy="80" r="3.4" fill="#ffffff" />
     </g>
-    <text x="240" y="64" textAnchor="middle" fill="#ccfbf1" fontSize="12" fontWeight="700" fontStyle="italic">F</text>
+    <text x="245" y="64" textAnchor="middle" fill="#ccfbf1" fontSize="12" fontWeight="700" fontStyle="italic">F</text>
   </svg>
 );
 
@@ -999,9 +1036,13 @@ export const C12Ch10YdseArt: React.FC = () => (
    Ch 11 — Dual Nature (Photoelectric Photons & Emitted Electrons)
    ========================================================================== */
 export const C12Ch11PhotoelectricArt: React.FC = () => {
-  const photon1 = buildPhotonWavePath(32, 30, 102, 58, 3.5, 4);
-  const photon2 = buildPhotonWavePath(26, 62, 102, 82, 3.5, 4);
-  const photon3 = buildPhotonWavePath(34, 96, 102, 106, 3.5, 4);
+  /* Physically accurate front-surface reflective photoemission:
+     • Metallic cathode plate on the LEFT (front illuminating face at x=78)
+     • Photons arrive from UPPER-RIGHT angling down-left onto the FRONT face
+     • Photoelectrons eject RIGHTWARD away from that SAME front face */
+  const photon1 = buildPhotonWavePath(188, 22, 82, 56, 3.5, 3.8);
+  const photon2 = buildPhotonWavePath(198, 44, 82, 82, 3.5, 3.8);
+  const photon3 = buildPhotonWavePath(190, 70, 82, 108, 3.5, 3.8);
 
   return (
     <svg viewBox="0 0 320 160" className="w-full h-full object-contain" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -1023,20 +1064,26 @@ export const C12Ch11PhotoelectricArt: React.FC = () => {
         </radialGradient>
         <linearGradient id="c12-11-trail" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
-          <stop offset="100%" stopColor="#67e8f9" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#67e8f9" stopOpacity="0.92" />
         </linearGradient>
       </defs>
 
       <ellipse cx="148" cy="80" rx="126" ry="60" fill="url(#c12-11-halo)" />
 
-      {/* Subtle faint Millikan slope motif in right background */}
-      <g opacity="0.22" stroke="#c084fc" strokeWidth="1.2" fill="none">
-        <line x1="210" y1="126" x2="286" y2="126" strokeDasharray="3 3" />
-        <line x1="226" y1="136" x2="286" y2="34" />
-        <line x1="246" y1="136" x2="294" y2="54" strokeDasharray="3 3" />
+      {/* Subtle faint Millikan slope motif in lower-right background */}
+      <g opacity="0.2" stroke="#c084fc" strokeWidth="1.2" fill="none">
+        <line x1="216" y1="132" x2="292" y2="132" strokeDasharray="3 3" />
+        <line x1="232" y1="138" x2="288" y2="44" />
       </g>
 
-      {/* Incoming violet-magenta photon wavepackets */}
+      {/* Angled sleek violet-silver metallic cathode plate on LEFT (right-facing illuminated front) */}
+      <g>
+        <polygon points="56,32 71,24 81,24 81,128 66,136 56,136" fill="#a855f7" fillOpacity="0.22" />
+        <polygon points="56,32 71,24 71,128 56,136" fill="#4c1d95" stroke="#c084fc" strokeWidth="0.9" />
+        <polygon points="71,24 81,24 81,128 71,128" fill="url(#c12-11-plate)" stroke="#f3e8ff" strokeWidth="1.3" />
+      </g>
+
+      {/* Incoming violet-magenta photon wavepackets striking FRONT (right) surface */}
       <g fill="none" strokeLinecap="round">
         {[photon1, photon2, photon3].map((d, i) => (
           <g key={i}>
@@ -1044,35 +1091,30 @@ export const C12Ch11PhotoelectricArt: React.FC = () => {
             <path d={d} stroke="#f5d0fe" strokeWidth="2.1" />
           </g>
         ))}
-        {/* Crisp arrowheads landing on cathode */}
+        {/* Crisp arrowheads pointing down-left onto the illuminated cathode face */}
         <g fill="#f5d0fe">
-          <polygon points="105,59 95,52.5 97,60.5" />
-          <polygon points="105,83 95,77.5 96,85.2" />
-          <polygon points="105,107 95,102.5 95.5,110" />
+          <polygon points="82,56 92.5,56.8 89.8,49.2" />
+          <polygon points="82,82 92.5,82.8 89.8,75.2" />
+          <polygon points="82,108 92.5,108.5 89.6,101" />
         </g>
       </g>
 
-      {/* Angled sleek violet-silver metallic cathode plate */}
-      <g>
-        <polygon points="104,32 119,24 128,24 128,128 113,136 104,136" fill="#a855f7" fillOpacity="0.22" />
-        <polygon points="104,32 119,24 119,128 104,136" fill="url(#c12-11-plate)" stroke="#f3e8ff" strokeWidth="1.3" />
-        <polygon points="119,24 127,24 127,128 119,128" fill="#4c1d95" stroke="#c084fc" strokeWidth="0.9" />
-      </g>
-
-      {/* Instantaneous spark flash points on metal surface */}
-      {[58, 82, 106].map((y) => (
-        <circle key={`sp-${y}`} cx="116" cy={y} r="6.5" fill="#f5d0fe" fillOpacity="0.45" />
+      {/* Instantaneous spark flash points on front illuminated metal surface */}
+      {[56, 82, 108].map((y) => (
+        <circle key={`sp-${y}`} cx="81" cy={y} r="6.8" fill="#f5d0fe" fillOpacity="0.48" />
       ))}
 
-      {/* Emitted electric-cyan photoelectron orbs streaking rightward */}
+      {/* Emitted electric-cyan photoelectrons ejected RIGHTWARD from exact same front surface */}
       <g className="c12-art-emit">
         {[
-          { y: 54, xEnd: 256, r: 7.4 },
-          { y: 80, xEnd: 224, r: 7.0 },
-          { y: 108, xEnd: 244, r: 7.2 },
+          { y: 56, xEnd: 264, r: 7.2 },
+          { y: 82, xEnd: 224, r: 6.8 },
+          { y: 108, xEnd: 248, r: 7.0 },
         ].map((el, i) => (
           <g key={i}>
-            <line x1="126" y1={el.y} x2={el.xEnd - 9} y2={el.y} stroke="url(#c12-11-trail)" strokeWidth="2.6" strokeLinecap="round" />
+            <line x1="84" y1={el.y} x2={el.xEnd - 15} y2={el.y} stroke="url(#c12-11-trail)" strokeWidth="2.6" strokeLinecap="round" />
+            {/* Crisp rightward velocity arrowhead ahead of trail */}
+            <polygon points={`${el.xEnd - 10},${el.y} ${el.xEnd - 19},${el.y - 3.6} ${el.xEnd - 19},${el.y + 3.6}`} fill="#bae6fd" />
             <circle cx={el.xEnd} cy={el.y} r={el.r + 5} fill="#38bdf8" fillOpacity="0.25" />
             <circle cx={el.xEnd} cy={el.y} r={el.r} fill="url(#c12-11-e)" stroke="#ffffff" strokeWidth="1.2" />
             <text x={el.xEnd} y={el.y + 3.8} textAnchor="middle" fill="#0f172a" fontSize="11.5" fontWeight="800">−</text>
@@ -1128,11 +1170,14 @@ export const C12Ch12BohrAtomArt: React.FC = () => {
         <circle cx="128" cy="95" r="4.2" fill="url(#c12-12-e)" stroke="#e0f2fe" strokeWidth="0.9" />
       </g>
 
-      {/* Quantum jump transition arc (n = 3 → n = 2) */}
-      <path d="M 197 44 Q 192 56 181 61" fill="none" stroke="#fde047" strokeWidth="2.2" strokeLinecap="round" />
-      <polygon points="175,64 185,63.5 181,56" fill="#fef08a" />
+      {/* Crisp inward radial quantum jump arrow (n = 3 → n = 2) at origin of emitted photon */}
+      <line x1="198" y1="43" x2="185" y2="53" stroke="#fbbf24" strokeWidth="5" strokeOpacity="0.24" strokeLinecap="round" />
+      <line x1="198" y1="43" x2="185" y2="53" stroke="#fef08a" strokeWidth="2.3" strokeLinecap="round" />
+      <polygon points="180,57 189.5,55 184.5,48.5" fill="#fef9c3" />
       {/* Departed electron ghost on n=3 */}
-      <circle cx="198" cy="43" r="4.5" fill="#67e8f9" fillOpacity="0.32" stroke="#67e8f9" strokeWidth="1.1" strokeDasharray="2 2" />
+      <circle cx="201" cy="41" r="4.6" fill="#67e8f9" fillOpacity="0.32" stroke="#67e8f9" strokeWidth="1.1" strokeDasharray="2 2" />
+      {/* Spark node where emitted photon leaves transition */}
+      <circle cx="184" cy="56" r="4.2" fill="#fef08a" fillOpacity="0.88" />
 
       {/* Emitted golden wavy photon outward */}
       <g className="c12-art-glow" fill="none" strokeLinecap="round">
@@ -1208,8 +1253,10 @@ export const C12Ch13NucleiArt: React.FC = () => {
 
       {/* Right: Sleek Binding Energy per Nucleon curve */}
       <g>
-        {/* Minimal L-axes */}
-        <polyline points="150,24 150,128 294,128" fill="none" stroke="#94a3b8" strokeWidth="1.4" strokeOpacity="0.62" strokeLinecap="round" />
+        {/* Minimal L-axes with positive arrowheads */}
+        <polyline points="150,24 150,128 294,128" fill="none" stroke="#94a3b8" strokeWidth="1.4" strokeOpacity="0.68" strokeLinecap="round" strokeLinejoin="round" />
+        <polygon points="150,18 146.5,26.5 153.5,26.5" fill="#cbd5e1" />
+        <polygon points="300,128 291.5,124.5 291.5,131.5" fill="#cbd5e1" />
 
         {/* Gradient under-fill & glowing curve */}
         <path d={BE_DATA.area} fill="url(#c12-13-be)" />
@@ -1278,9 +1325,11 @@ export const C12Ch14DiodeArt: React.FC = () => (
 
     {/* Right: Glowing Diode I–V Characteristic Curve */}
     <g>
-      {/* Clean crosshair axes */}
-      <line x1="186" y1="88" x2="296" y2="88" stroke="#94a3b8" strokeWidth="1.3" strokeOpacity="0.6" />
-      <line x1="234" y1="24" x2="234" y2="136" stroke="#94a3b8" strokeWidth="1.3" strokeOpacity="0.6" />
+      {/* Clean crosshair axes with positive arrowheads */}
+      <line x1="186" y1="88" x2="296" y2="88" stroke="#94a3b8" strokeWidth="1.3" strokeOpacity="0.68" />
+      <line x1="234" y1="24" x2="234" y2="136" stroke="#94a3b8" strokeWidth="1.3" strokeOpacity="0.68" />
+      <polygon points="302,88 293.5,84.5 293.5,91.5" fill="#cbd5e1" />
+      <polygon points="234,18 230.5,26.5 237.5,26.5" fill="#cbd5e1" />
 
       {/* Under-fill beneath forward exponential knee */}
       <path d="M 234 88 L 252 87 C 266 86, 274 68, 282 28 L 282 88 Z" fill="url(#c12-14-iv)" />

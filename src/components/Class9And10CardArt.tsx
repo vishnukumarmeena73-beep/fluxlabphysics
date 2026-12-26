@@ -97,10 +97,16 @@ export const C10Ch01ConcaveMirrorArt: React.FC = () => (
         <polyline points="28,116 249,116 126,48" />
         <line x1="28" y1="80" x2="258" y2="80" strokeOpacity="0.72" />
       </g>
-      {/* Arrowheads */}
+      {/* Crisp arrowheads on ALL 3 incident rays (→ mirror) AND ALL 3 reflected rays (← through F) */}
       <g fill="#fef9c3">
-        <polygon points="116,44 107,40.5 107,47.5" />
-        <polygon points="116,116 107,112.5 107,119.5" />
+        {/* Incident rays */}
+        <polygon points="116,44 106,40.2 106,47.8" />
+        <polygon points="116,80 106,76.2 106,83.8" />
+        <polygon points="116,116 106,112.2 106,119.8" />
+        {/* Reflected rays heading left/inward through focus F (184, 80) */}
+        <polygon points="152,97.5 162.5,95.5 159.2,89.4" />
+        <polygon points="142,80 152,76.2 152,83.8" />
+        <polygon points="152,62.5 159.2,70.6 162.5,64.5" />
       </g>
     </g>
 
@@ -121,7 +127,13 @@ export const C10Ch01ConcaveMirrorArt: React.FC = () => (
    CLASS X — Ch 02: Human Eye & Colourful World (VIBGYOR Prism Dispersion)
    ========================================================================== */
 export const C10Ch02PrismArt: React.FC = () => {
+  /* Physically exact dispersion geometry:
+     • Incident white ray enters left face at (118, 72.7) angling up-right (slope -0.333)
+     • ALL 7 wavelengths bend DOWN toward the prism base at BOTH faces
+     • Red (#ef4444) strictly on TOP (least deviated), Violet (#a855f7) strictly on BOTTOM */
   const spectrum = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#6366f1', '#a855f7'];
+  const xIn = 118;
+  const yIn = 72.7;
   return (
     <svg viewBox="0 0 320 160" className="w-full h-full object-contain" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs>
@@ -139,23 +151,33 @@ export const C10Ch02PrismArt: React.FC = () => {
 
       <ellipse cx="164" cy="84" rx="134" ry="58" fill="url(#c10-02-halo)" />
 
-      {/* Incoming pure white beam */}
-      <line x1="22" y1="104" x2="112" y2="76" stroke="#ffffff" strokeWidth="7.5" strokeOpacity="0.22" strokeLinecap="round" />
-      <line x1="22" y1="104" x2="112" y2="76" stroke="#f8fafc" strokeWidth="3.2" strokeLinecap="round" />
+      {/* Incoming pure white beam with crisp midpoint directional arrowhead */}
+      <line x1="24" y1="104" x2={xIn} y2={yIn} stroke="#ffffff" strokeWidth="7.5" strokeOpacity="0.22" strokeLinecap="round" />
+      <line x1="24" y1="104" x2={xIn} y2={yIn} stroke="#f8fafc" strokeWidth="3.2" strokeLinecap="round" />
+      <polygon points="75,87 64.5,86.5 67.2,93.8" fill="#ffffff" />
 
-      {/* Vivid 7-color VIBGYOR spectral fan emerging from right prism face */}
+      {/* Vivid 7-color VIBGYOR spectral fan bending toward prism base at both faces */}
       <g className="c12-art-glow" opacity="0.92" strokeLinecap="round">
         {spectrum.map((color, i) => {
-          const yIn = 72 + i * 2.6;
-          const xExit = 166 + i * 2.1;
-          const yExit = 68 + i * 4.5;
-          const yEnd = 46 + i * 13.8;
+          const yExit = 68.4 + i * 3.1;
+          const xExit = 146 + ((yExit - 24) / 108) * 62;
+          const yEnd = 71 + i * 10.2;
+          const xm = (xExit + 294) / 2;
+          const ym = (yExit + yEnd) / 2;
+          const angle = Math.atan2(yEnd - yExit, 294 - xExit);
+          const ax1 = (xm - 8.5 * Math.cos(angle - 0.42)).toFixed(1);
+          const ay1 = (ym - 8.5 * Math.sin(angle - 0.42)).toFixed(1);
+          const ax2 = (xm - 8.5 * Math.cos(angle + 0.42)).toFixed(1);
+          const ay2 = (ym - 8.5 * Math.sin(angle + 0.42)).toFixed(1);
+          const showArrow = i === 0 || i === 3 || i === 6;
           return (
             <g key={color}>
-              <line x1="112" y1="76" x2={xExit} y2={yExit} stroke={color} strokeWidth="2.1" strokeOpacity="0.72" />
-              <line x1={xExit} y1={yExit} x2="294" y2={yEnd} stroke={color} strokeWidth="6.5" strokeOpacity="0.22" />
-              <line x1={xExit} y1={yExit} x2="294" y2={yEnd} stroke={color} strokeWidth="2.6" />
-              <circle cx={xExit} cy={yIn * 0 + yExit} r="1.4" fill={color} fillOpacity="0.9" />
+              <line x1={xIn} y1={yIn} x2={xExit.toFixed(1)} y2={yExit.toFixed(1)} stroke={color} strokeWidth="2.1" strokeOpacity="0.72" />
+              <line x1={xExit.toFixed(1)} y1={yExit.toFixed(1)} x2="294" y2={yEnd.toFixed(1)} stroke={color} strokeWidth="6.5" strokeOpacity="0.22" />
+              <line x1={xExit.toFixed(1)} y1={yExit.toFixed(1)} x2="294" y2={yEnd.toFixed(1)} stroke={color} strokeWidth="2.6" />
+              {showArrow && (
+                <polygon points={`${(xm + 2 * Math.cos(angle)).toFixed(1)},${(ym + 2 * Math.sin(angle)).toFixed(1)} ${ax1},${ay1} ${ax2},${ay2}`} fill="#ffffff" />
+              )}
             </g>
           );
         })}
@@ -220,10 +242,21 @@ export const C10Ch03ElectricityArt: React.FC = () => (
         strokeLinecap="round"
       />
 
-      {/* Bottom battery symbol */}
+      {/* Bottom DC battery cell: tall thin (+) plate on left, short thick (−) plate on right */}
       <rect x="74" y="109" width="24" height="22" fill="#0f172a" />
-      <line x1="81" y1="108" x2="81" y2="132" stroke="#fda4af" strokeWidth="2.6" strokeLinecap="round" />
-      <line x1="91" y1="113" x2="91" y2="127" stroke="#7dd3fc" strokeWidth="2.6" strokeLinecap="round" />
+      <line x1="80" y1="106" x2="80" y2="134" stroke="#fda4af" strokeWidth="2.0" strokeLinecap="round" />
+      <line x1="91" y1="113" x2="91" y2="127" stroke="#7dd3fc" strokeWidth="4.2" strokeLinecap="round" />
+      <text x="68" y="114" textAnchor="end" fill="#fda4af" fontSize="11" fontWeight="700">+</text>
+      <text x="103" y="114" textAnchor="start" fill="#7dd3fc" fontSize="11" fontWeight="700">−</text>
+
+      {/* Crisp conventional current arrowheads (I) flowing + → resistor → ammeter → − */}
+      <g fill="#fef08a">
+        <polygon points="28,74 24.4,83.5 31.6,83.5" />
+        <polygon points="48,40 39,36.5 39,43.5" />
+        <polygon points="132,40 123,36.5 123,43.5" />
+        <polygon points="142,110 138.4,100.5 145.6,100.5" />
+        <polygon points="116,120 125,116.5 125,123.5" />
+      </g>
 
       {/* Right ammeter dial ring */}
       <circle cx="142" cy="80" r="14" fill="#0f172a" stroke="#67e8f9" strokeWidth="2" />
@@ -233,10 +266,12 @@ export const C10Ch03ElectricityArt: React.FC = () => (
       <line x1="28" y1="108" x2="28" y2="52" stroke="#fef08a" strokeWidth="2" strokeDasharray="7 9" className="c12-art-flow" strokeLinecap="round" />
     </g>
 
-    {/* Right: Glowing linear Ohmic V–I ramp */}
+    {/* Right: Glowing linear Ohmic V–I ramp with positive axis arrowheads */}
     <g>
       <polygon points="184,126 286,38 286,126" fill="url(#c10-03-vi)" />
       <polyline points="184,26 184,126 294,126" fill="none" stroke="#cbd5e1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <polygon points="184,20 180.5,28.5 187.5,28.5" fill="#cbd5e1" />
+      <polygon points="300,126 291.5,122.5 291.5,129.5" fill="#cbd5e1" />
       <line x1="184" y1="126" x2="286" y2="38" stroke="#38bdf8" strokeWidth="6.5" strokeOpacity="0.22" strokeLinecap="round" />
       <line x1="184" y1="126" x2="286" y2="38" stroke="#bae6fd" strokeWidth="2.6" strokeLinecap="round" />
       <circle cx="286" cy="38" r="5" fill="#fef08a" stroke="#fff" strokeWidth="1.1" />
@@ -264,10 +299,14 @@ export const C10Ch04SolenoidArt: React.FC = () => (
 
     <ellipse cx="160" cy="80" rx="134" ry="58" fill="url(#c10-04-halo)" />
 
-    {/* Outer returning magnetic field loops */}
-    <g fill="none" stroke="#38bdf8" strokeWidth="1.4" strokeOpacity="0.45">
+    {/* Outer returning magnetic field loops (N → S right-to-left) */}
+    <g fill="none" stroke="#38bdf8" strokeWidth="1.5" strokeOpacity="0.58">
       <path d="M 74 62 C 18 14, 302 14, 246 62" />
       <path d="M 74 98 C 18 146, 302 146, 246 98" />
+    </g>
+    <g fill="#7dd3fc">
+      <polygon points="154,26 164,22.2 164,29.8" />
+      <polygon points="154,134 164,130.2 164,137.8" />
     </g>
 
     {/* Back copper coil loops (depth-faded behind core lines) */}
@@ -333,19 +372,23 @@ export const C9Ch01MotionArt: React.FC = () => (
 
     <ellipse cx="160" cy="84" rx="134" ry="56" fill="url(#c9-01-halo)" />
 
-    {/* Left: Accelerating s–t Parabola */}
+    {/* Left: Accelerating s–t Parabola with axis arrowheads */}
     <g className="c12-art-glow">
       <path d="M 38 124 Q 96 116 140 32 L 140 124 Z" fill="url(#c9-01-st)" />
       <polyline points="38,28 38,124 148,124" fill="none" stroke="#cbd5e1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <polygon points="38,22 34.5,30.5 41.5,30.5" fill="#cbd5e1" />
+      <polygon points="154,124 145.5,120.5 145.5,127.5" fill="#cbd5e1" />
       <path d="M 38 124 Q 96 116 140 32" fill="none" stroke="#38bdf8" strokeWidth="6.5" strokeOpacity="0.22" strokeLinecap="round" />
       <path d="M 38 124 Q 96 116 140 32" fill="none" stroke="#bae6fd" strokeWidth="2.6" strokeLinecap="round" />
       <circle cx="140" cy="32" r="4.8" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.2" />
     </g>
 
-    {/* Right: Uniform-acceleration v–t Linear Ramp */}
+    {/* Right: Uniform-acceleration v–t Linear Ramp with axis arrowheads */}
     <g className="c12-art-glow">
       <polygon points="178,124 178,94 282,32 282,124" fill="url(#c9-01-vt)" />
       <polyline points="178,28 178,124 290,124" fill="none" stroke="#cbd5e1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <polygon points="178,22 174.5,30.5 181.5,30.5" fill="#cbd5e1" />
+      <polygon points="296,124 287.5,120.5 287.5,127.5" fill="#cbd5e1" />
       <line x1="178" y1="94" x2="282" y2="32" stroke="#fbbf24" strokeWidth="6.5" strokeOpacity="0.22" strokeLinecap="round" />
       <line x1="178" y1="94" x2="282" y2="32" stroke="#fef08a" strokeWidth="2.6" strokeLinecap="round" />
       <circle cx="282" cy="32" r="4.8" fill="#fef9c3" stroke="#d97706" strokeWidth="1.2" />
