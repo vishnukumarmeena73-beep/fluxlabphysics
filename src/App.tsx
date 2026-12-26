@@ -69,6 +69,17 @@ const LazyRayOpticsPracticePage = lazy(() =>
     default: m.RayOpticsPracticePage,
   })),
 );
+const LazyPyqBankPage = lazy(() =>
+  import('./pages/PyqBankPage').then((m) => ({
+    default: m.PyqBankPage,
+  })),
+);
+const LazyPyqReaderPage = lazy(() =>
+  import('./pages/PyqReaderPage').then((m) => ({
+    default: m.PyqReaderPage,
+  })),
+);
+import { getPyqChapterByNumber, getPyqChapterBySlug } from './data/pyqBankCatalog';
 const LazyMirrorRayBenchSim = lazy(() =>
   import('./components/simulations/Class10LightSim').then((m) => ({
     default: m.MirrorRayBenchSim,
@@ -3883,6 +3894,8 @@ function saveStudyState(cls: HubCurriculumClass, ch: number) {
 type ParsedRoute =
   | { kind: 'explore' }
   | { kind: 'graphs-atlas' }
+  | { kind: 'pyq-bank' }
+  | { kind: 'pyq-reader'; slug: string }
   | { kind: 'legacy-redirect' }
   | { kind: 'practice'; classSlug: string; chapterSlug: string }
   | { kind: 'bare-study' }
@@ -3893,6 +3906,11 @@ function parseAppRoute(pathname: string): ParsedRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/') return { kind: 'explore' };
   if (clean === '/graphs-atlas') return { kind: 'graphs-atlas' };
+  if (clean === '/pyq-bank') return { kind: 'pyq-bank' };
+  const pyqMatch = clean.match(/^\/pyq-bank\/([^/]+)$/i);
+  if (pyqMatch) {
+    return { kind: 'pyq-reader', slug: pyqMatch[1].toLowerCase() };
+  }
   if (clean === '/what-if' || clean === '/diagrams-atlas') {
     return { kind: 'legacy-redirect' };
   }
@@ -4178,6 +4196,10 @@ export default function App() {
   const parsedRoute = parseAppRoute(location.pathname);
   const isExploreRoute = parsedRoute.kind === 'explore';
   const isGraphsAtlasRoute = parsedRoute.kind === 'graphs-atlas';
+  const isPyqBankRoute = parsedRoute.kind === 'pyq-bank';
+  const isPyqReaderRoute = parsedRoute.kind === 'pyq-reader';
+  const isPyqAnyRoute = isPyqBankRoute || isPyqReaderRoute;
+  const pyqReaderSlug = parsedRoute.kind === 'pyq-reader' ? parsedRoute.slug : null;
   const isPracticeRoute = parsedRoute.kind === 'practice';
   const practiceClassSlug = parsedRoute.kind === 'practice' ? parsedRoute.classSlug : null;
   const practiceChapterSlug = parsedRoute.kind === 'practice' ? parsedRoute.chapterSlug : null;
@@ -4229,6 +4251,7 @@ export default function App() {
   const [exploreHubSlotEl, setExploreHubSlotEl] = useState<HTMLElement | null>(null);
   const [graphsAtlasSlotEl, setGraphsAtlasSlotEl] = useState<HTMLElement | null>(null);
   const [practiceSlotEl, setPracticeSlotEl] = useState<HTMLElement | null>(null);
+  const [pyqBankSlotEl, setPyqBankSlotEl] = useState<HTMLElement | null>(null);
   const [chapterPracticeBannerSlotEl, setChapterPracticeBannerSlotEl] = useState<HTMLElement | null>(null);
   const [class12PracticeSidebarSlotEl, setClass12PracticeSidebarSlotEl] = useState<HTMLElement | null>(null);
   const [noteFontSizeSlotEl, setNoteFontSizeSlotEl] = useState<HTMLElement | null>(null);
@@ -4655,6 +4678,7 @@ export default function App() {
     const exploreSlot = document.getElementById('explore-hub-slot');
     const graphsAtlasSlot = document.getElementById('graphs-atlas-slot');
     const practiceSlot = document.getElementById('practice-slot');
+    const pyqBankSlot = document.getElementById('pyq-bank-slot');
     const portalView = document.getElementById('student-portal-view');
     const progressBar = document.getElementById('reading-progress-bar');
     const sidebarEl = document.getElementById('student-sidebar');
@@ -4676,6 +4700,7 @@ export default function App() {
       exploreSlot?.classList.remove('hidden');
       graphsAtlasSlot?.classList.add('hidden');
       practiceSlot?.classList.add('hidden');
+      pyqBankSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
@@ -4706,6 +4731,7 @@ export default function App() {
       exploreSlot?.classList.add('hidden');
       graphsAtlasSlot?.classList.remove('hidden');
       practiceSlot?.classList.add('hidden');
+      pyqBankSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
@@ -4738,6 +4764,7 @@ export default function App() {
       exploreSlot?.classList.add('hidden');
       graphsAtlasSlot?.classList.add('hidden');
       practiceSlot?.classList.remove('hidden');
+      pyqBankSlot?.classList.add('hidden');
       portalView?.classList.add('hidden');
       progressBar?.classList.add('hidden');
       formulaSheetModal?.classList.add('hidden');
@@ -4766,10 +4793,57 @@ export default function App() {
       return;
     }
 
+    if (parsedRoute.kind === 'pyq-bank' || parsedRoute.kind === 'pyq-reader') {
+      exploreSlot?.classList.add('hidden');
+      graphsAtlasSlot?.classList.add('hidden');
+      practiceSlot?.classList.add('hidden');
+      pyqBankSlot?.classList.remove('hidden');
+      portalView?.classList.add('hidden');
+      progressBar?.classList.add('hidden');
+      formulaSheetModal?.classList.add('hidden');
+      setFormulaSheetRequest(null);
+      setIsClass11DerivDrawerOpen(false);
+
+      window.__exitFullScreenReader__?.();
+      window.__closeStudySidebarDrawer__?.();
+      if (sidebarEl) {
+        sidebarEl.classList.add('-translate-x-full');
+        sidebarEl.classList.remove('translate-x-0');
+      }
+      sidebarBackdrop?.classList.add('hidden');
+
+      setIsTop25Mode(false);
+      if (typeof window.__exitTop25Mode__ === 'function') {
+        window.__exitTop25Mode__();
+      }
+      if (parsedRoute.kind === 'pyq-reader') {
+        const pyqCh = getPyqChapterBySlug(parsedRoute.slug);
+        updateSeoHeadTags({
+          title: pyqCh
+            ? `Ch ${pyqCh.chapterNo}: ${pyqCh.title} — Class XII PYQ Bank | FluxLab`
+            : 'Class XII Physics PYQ Bank | FluxLab',
+          description: pyqCh
+            ? `Read-only topic-wise CBSE Class XII Physics (042) PYQ Bank for ${pyqCh.title}: ${pyqCh.questions} questions, ${pyqCh.marks} marks, ${pyqCh.pageCount} pages (2022–2026).`
+            : 'Topic-wise CBSE Class XII Physics (042) PYQ Bank (2022–2026).',
+          canonicalPath: `/pyq-bank/${parsedRoute.slug}`,
+        });
+      } else {
+        updateSeoHeadTags({
+          title: 'CBSE Class XII Physics (042) — Topic-Wise PYQ Bank (2022–2026) | FluxLab',
+          description:
+            '14 chapters, 1,121 questions, 2,529 marks, 217 pages from 30 official CBSE Set-1 papers (2022–2026), strictly rationalised for 2026–27.',
+          canonicalPath: '/pyq-bank',
+        });
+      }
+      window.scrollTo({ top: 0 });
+      return;
+    }
+
     // Study route: /study/:classSlug/:chapterNum
     exploreSlot?.classList.add('hidden');
     graphsAtlasSlot?.classList.add('hidden');
     practiceSlot?.classList.add('hidden');
+    pyqBankSlot?.classList.add('hidden');
     portalView?.classList.remove('hidden');
     progressBar?.classList.remove('hidden');
 
@@ -4961,6 +5035,7 @@ export default function App() {
     setExploreHubSlotEl(document.getElementById('explore-hub-slot'));
     setGraphsAtlasSlotEl(document.getElementById('graphs-atlas-slot'));
     setPracticeSlotEl(document.getElementById('practice-slot'));
+    setPyqBankSlotEl(document.getElementById('pyq-bank-slot'));
     setChapterPracticeBannerSlotEl(document.getElementById('chapter-practice-banner-slot'));
     setPublicHeaderNavEl(document.getElementById('public-header-nav'));
     setPwaInstallSlotEl(document.getElementById('pwa-install-slot'));
@@ -5414,6 +5489,19 @@ export default function App() {
                 <span className="xl:hidden">Graphs</span>
                 <span className="hidden xl:inline">Graphs Atlas</span>
               </button>
+              <button
+                type="button"
+                id="nav-pyq-bank-pill-btn"
+                onClick={() => navigate('/pyq-bank')}
+                aria-current={isPyqAnyRoute ? 'page' : undefined}
+                className={`relative py-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                  isPyqAnyRoute
+                    ? 'border-slate-900 dark:border-cyan-400 text-slate-900 dark:text-white'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                PYQ Bank
+              </button>
               <ChemistrySwitchLink id="nav-chemistry-pill-link" />
               <EconomicsSwitchLink id="nav-economics-pill-link" />
               <SimulationsSwitchLink
@@ -5505,6 +5593,7 @@ export default function App() {
             onOpenTop25={handleOpenTop25FromHub}
             onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
             onOpenRayOpticsPractice={() => navigate('/practice/class-12/ray-optics')}
+            onOpenPyqBank={() => navigate('/pyq-bank')}
           />,
           exploreHubSlotEl,
         )}
@@ -5570,24 +5659,75 @@ export default function App() {
           graphsAtlasSlotEl,
         )}
 
+      {isPyqAnyRoute &&
+        pyqBankSlotEl &&
+        createPortal(
+          <Suspense
+            fallback={
+              <div
+                className="min-h-[60vh] flex items-center justify-center p-8"
+                role="status"
+                aria-label="Loading PYQ Bank"
+              >
+                <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm px-6 py-4 flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full border-2 border-teal-600/30 border-t-teal-600 dark:border-cyan-400/30 dark:border-t-cyan-400 animate-spin" />
+                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    Loading PYQ Bank…
+                  </span>
+                </div>
+              </div>
+            }
+          >
+            {isPyqReaderRoute && pyqReaderSlug ? (
+              <LazyPyqReaderPage
+                slug={pyqReaderSlug}
+                onBackToBank={() => navigate('/pyq-bank')}
+                onOpenChapter={(nextSlug) => navigate(`/pyq-bank/${nextSlug}`)}
+              />
+            ) : (
+              <LazyPyqBankPage
+                onNavigateExplore={() => navigate('/')}
+                onOpenChapter={(chSlug) => navigate(`/pyq-bank/${chSlug}`)}
+              />
+            )}
+          </Suspense>,
+          pyqBankSlotEl,
+        )}
+
       {pwaInstallSlotEl && createPortal(<PWAInstallButton />, pwaInstallSlotEl)}
       {isStudyRoute &&
         isClass12 &&
         publicHeaderNavEl &&
         createPortal(
-          <button
-            type="button"
-            id="top25-header-nav-btn"
-            onClick={() => window.__activateTop25Mode__?.()}
-            className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              isTop25Mode
-                ? 'bg-slate-900 dark:bg-amber-400 text-amber-300 dark:text-slate-950 border-slate-900 dark:border-amber-400 shadow-xs'
-                : 'bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700 hover:bg-amber-100 dark:hover:bg-amber-900/60'
-            }`}
-          >
-            <span className="hidden xl:inline">⚡ Top 25 Board Derivations</span>
-            <span className="xl:hidden">⚡ Top 25</span>
-          </button>,
+          <>
+            {(() => {
+              const pyqMatch = getPyqChapterByNumber(Number(portalChapter));
+              if (!pyqMatch) return null;
+              return (
+                <button
+                  type="button"
+                  id="class12-chapter-pyqs-header-btn"
+                  onClick={() => navigate(`/pyq-bank/${pyqMatch.slug}`)}
+                  className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border border-slate-200/80 dark:border-slate-700/80 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Chapter PYQs ↗</span>
+                </button>
+              );
+            })()}
+            <button
+              type="button"
+              id="top25-header-nav-btn"
+              onClick={() => window.__activateTop25Mode__?.()}
+              className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                isTop25Mode
+                  ? 'bg-slate-900 dark:bg-amber-400 text-amber-300 dark:text-slate-950 border-slate-900 dark:border-amber-400 shadow-xs'
+                  : 'bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700 hover:bg-amber-100 dark:hover:bg-amber-900/60'
+              }`}
+            >
+              <span className="hidden xl:inline">⚡ Top 25 Board Derivations</span>
+              <span className="xl:hidden">⚡ Top 25</span>
+            </button>
+          </>,
           publicHeaderNavEl
         )}
       {isStudyRoute &&

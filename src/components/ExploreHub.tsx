@@ -100,6 +100,7 @@ export interface ExploreHubProps {
   onOpenTop25: () => void;
   onOpenGraphsAtlas: () => void;
   onOpenRayOpticsPractice: () => void;
+  onOpenPyqBank: () => void;
 }
 
 type ClassesFilter = 'ALL' | CurriculumClass;
@@ -172,6 +173,7 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
   onOpenTop25,
   onOpenGraphsAtlas,
   onOpenRayOpticsPractice,
+  onOpenPyqBank,
 }) => {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -688,6 +690,39 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   </div>
                 </div>
               </div>
+            </section>
+
+            {/* Featured PYQ Bank Card (CBSE Class XII 2022–26 Read-Only Archive) */}
+            <section aria-labelledby={`${uid}-pyq-bank-card`}>
+              <button
+                type="button"
+                onClick={onOpenPyqBank}
+                className="group w-full rounded-[24px] border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-950/60 dark:backdrop-blur-md hover:border-[#0c3b46]/40 dark:hover:border-cyan-400/50 p-5 sm:p-6 lg:px-8 shadow-2xs hover:shadow-md transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              >
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#eef4ff] dark:bg-cyan-950/50 border border-indigo-200/70 dark:border-cyan-800/60 text-[10.5px] font-bold uppercase tracking-[0.12em] text-indigo-800 dark:text-cyan-300">
+                      New · Free Read-Only Archive
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                      14 Chapters · 1,121 Qs · 217 Pages
+                    </span>
+                  </div>
+                  <h2
+                    id={`${uid}-pyq-bank-card`}
+                    className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-[#0c3b46] dark:group-hover:text-cyan-300 transition-colors"
+                  >
+                    CBSE Class XII PYQ Bank (2022–26)
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                    30 official CBSE Set-1 papers organized topic-wise by NCERT sections, strictly aligned to the rationalised 2026–27 syllabus.
+                  </p>
+                </div>
+                <span className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#0c3b46] group-hover:bg-[#114f5c] dark:bg-cyan-400 dark:group-hover:bg-cyan-300 text-white dark:text-slate-950 text-xs sm:text-sm font-bold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
+                  <span>Open PYQ Bank</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </span>
+              </button>
             </section>
 
             {/* "What's New in Physics" Horizontal Portrait Carousel */}
