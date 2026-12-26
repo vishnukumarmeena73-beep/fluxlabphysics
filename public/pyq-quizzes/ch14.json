@@ -1,0 +1,512 @@
+{
+  "chapterNo": 14,
+  "totalQuestions": 32,
+  "mcqCount": 20,
+  "arCount": 12,
+  "questions": [
+    {
+      "id": "ch14-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Energy Bands & Classification",
+      "source": "SQP 2022-23 Q3",
+      "question": "The temperature ($T$) dependence of resistivity ($\\rho$) of materials $A$ and $B$ is represented by fig. (i) and fig. (ii) respectively. Identify material $A$ and material $B$.",
+      "options": [
+        "$A$: Cu, $B$: Ge",
+        "$A$: Ge, $B$: Cu",
+        "$A$: Nichrome, $B$: Ge",
+        "$A$: Cu, $B$: Nichrome."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) Material A is germanium and material B is copper.",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch14/sqp22_q3.webp"
+      ]
+    },
+    {
+      "id": "ch14-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Energy Bands & Classification",
+      "source": "2022-23 Main (55/2/1) Q14",
+      "question": "Pieces of copper and of silicon are initially at room temperature. Both are heated to temperature $T$. The conductivity of:",
+      "options": [
+        "both increases",
+        "both decreases",
+        "copper increases and silicon decreases",
+        "copper decreases and silicon increases."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) Copper decreases (metal) and silicon increases (semiconductor)."
+    },
+    {
+      "id": "ch14-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Energy Bands & Classification",
+      "source": "2024-25 Main (55/4/1) Q11",
+      "question": "Which of the following is an electrical conductor at room temperature?",
+      "options": [
+        "Sn",
+        "Mica",
+        "Si",
+        "C"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Sn (Tin is a Group IV metal with overlapping bands)."
+    },
+    {
+      "id": "ch14-q04",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Energy Bands & Classification",
+      "source": "2022-23 Comp (55/C/1-3) Q16; 2023-24 Main (55/4/1) Q14",
+      "assertion": "The temperature coefficient of resistance is positive for metals and negative for ($p$-type) semiconductors.",
+      "reason": "The charge carriers in metals are negatively charged whereas in semiconductors (or $p$-type) they are positively charged.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) / (B) Note: for general semiconductors R is false (both e & h); for p-type majority carriers R is true but not the correct explanation of A."
+    },
+    {
+      "id": "ch14-q05",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Energy Bands & Classification",
+      "source": "2022-23 Comp (55/C/1-3) Q18",
+      "assertion": "Silicon is preferred over germanium for making semiconductor devices.",
+      "reason": "The energy gap for germanium is more than the energy gap for silicon.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) A is true, R is false ($E_g(\\text{Si}) \\approx 1.1\\text{ eV} > E_g(\\text{Ge}) \\approx 0.72\\text{ eV}$)."
+    },
+    {
+      "id": "ch14-q06",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Energy Bands & Classification",
+      "source": "2024-25 Comp (55/S/1-3) Q16/13/14; 2022-23 Main (55/5/1) Q16",
+      "assertion": "The electrical conductivity of a pure Ge/intrinsic semiconductor increases (resistance decreases) with increase in temperature.",
+      "reason": "The number of conduction electrons and holes excited thermally from the valence band to the conduction band increases with temperature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A."
+    },
+    {
+      "id": "ch14-q07",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Energy Bands & Classification",
+      "source": "2023-24 Main (55/3/1) Q13",
+      "assertion": "In a semiconductor, the electrons in the conduction band have lesser energy than those in the valence band.",
+      "reason": "Donor energy level is just above the valence band in a semiconductor.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (CB > VB energy; donor level is just below CB)."
+    },
+    {
+      "id": "ch14-q08",
+      "type": "mcq",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2023-24 Comp (55/S/3) Q11; 2022-23 Main (55/1/1) Q14",
+      "question": "When intrinsic silicon semiconductor is doped with a small amount of trivalent impurity (e.g. Al atom), then it:",
+      "options": [
+        "decreases holes in CB",
+        "becomes $p$-type / increases holes in valence band",
+        "increases energy gap",
+        "dopant becomes donor."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Becomes a $p$-type semiconductor / increases the number of holes in the valence band."
+    },
+    {
+      "id": "ch14-q09",
+      "type": "mcq",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2023-24 Main (55/1/1) Q10; 2023-24 Main (55/2/1) Q11",
+      "question": "An $n$-type semiconducting Si/Ge is obtained by doping intrinsic Si/Ge with pentavalent impurity (P or As). Due to doping:",
+      "options": [
+        "Al",
+        "B",
+        "P (conduction electrons increase)",
+        "In."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) Phosphorus / Arsenic (pentavalent); the number of conduction electrons increases."
+    },
+    {
+      "id": "ch14-q10",
+      "type": "mcq",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2024-25 Main (55/7/1) Q9",
+      "question": "Germanium crystal is doped at room temperature with a minute quantity of boron. The charge carriers in the doped semiconductor will be:",
+      "options": [
+        "electrons only",
+        "holes only",
+        "holes and few electrons",
+        "electrons and few holes."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) Holes and few electrons ($p$-type: holes majority, thermally generated electrons minority)."
+    },
+    {
+      "id": "ch14-q11",
+      "type": "mcq",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2022-23 Main (55/1/1) Q15; 2023-24 Main (55/3/1) Q12",
+      "question": "In the energy-band diagram of $n$-type Si (pentavalent dopant), the energy gap between the bottom of the conduction band $E_C$ and the donor energy level $E_D$ (energy to free the extra electron) is of the order of:",
+      "options": [
+        "$10\\text{ eV}$",
+        "$1.1\\text{ eV}$",
+        "$0.05\\text{ eV}$ (or $0.01\\text{ eV}$ in Ge)",
+        "$0.72\\text{ eV}$."
+      ],
+      "correctIndex": 3,
+      "keyNote": "$\\sim 0.05\\text{ eV}$ for Si ($\\sim 0.01\\text{ eV}$ for Ge; CBSE 55/1/1 Q15 option (d) $0.01\\text{ eV}$)."
+    },
+    {
+      "id": "ch14-q12",
+      "type": "mcq",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "SQP 2024-25 Q11",
+      "question": "The number of electrons made available for conduction by dopant atoms depends strongly upon:",
+      "options": [
+        "doping level",
+        "increase in ambient temperature",
+        "energy gap",
+        "options (A) and (B) both."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Doping level."
+    },
+    {
+      "id": "ch14-q13",
+      "type": "mcq",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2022-23 Main (55/2/1) Q13",
+      "question": "In an extrinsic semiconductor, the number density of holes is $4\\times 10^{20}\\text{ m}^{-3}$. If the number density of intrinsic carriers is $1.2\\times 10^{15}\\text{ m}^{-3}$, the number density of electrons in it is:",
+      "options": [
+        "$1.8\\times 10^9$",
+        "$2.4\\times 10^{10}$",
+        "$3.6\\times 10^9$",
+        "$3.2\\times 10^{10}\\text{ m}^{-3}$."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $n_e = n_i^2 / n_h = (1.2\\times 10^{15})^2 / (4\\times 10^{20}) = \\mathbf{3.6\\times 10^9\\text{ m}^{-3}}$."
+    },
+    {
+      "id": "ch14-q14",
+      "type": "mcq",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2022-23 Main (55/3/1) Q13",
+      "question": "At a certain temperature in an intrinsic semiconductor, $n_e = n_h = 1.5\\times 10^{16}\\text{ m}^{-3}$. When doped with a trivalent dopant, hole concentration becomes $4.5\\times 10^{22}\\text{ m}^{-3}$. The electron concentration ($n_e$) will be:",
+      "options": [
+        "$3\\times 10^6$",
+        "$5\\times 10^7$",
+        "$5\\times 10^9$",
+        "$6.75\\times 10^{38}\\text{ m}^{-3}$."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $n_e = (1.5\\times 10^{16})^2 / (4.5\\times 10^{22}) = \\mathbf{5\\times 10^9\\text{ m}^{-3}}$."
+    },
+    {
+      "id": "ch14-q15",
+      "type": "mcq",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2023-24 Main (55/5/1) Q12",
+      "question": "A pure Si crystal having $5\\times 10^{28}\\text{ atoms m}^{-3}$ is doped with $1\\text{ ppm}$ concentration of antimony. If the hole concentration is $4.5\\times 10^9\\text{ m}^{-3}$, the concentration (in $\\text{m}^{-3}$) of intrinsic charge carriers in Si is about:",
+      "options": [
+        "$1.2\\times 10^{15}$",
+        "$1.5\\times 10^{16}$",
+        "$3.0\\times 10^{15}$",
+        "$2.0\\times 10^{16}$."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $n_i = \\sqrt{5\\times 10^{22} \\times 4.5\\times 10^9} = \\mathbf{1.5\\times 10^{16}\\text{ m}^{-3}}$."
+    },
+    {
+      "id": "ch14-q16",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "SQP 2022-23 Q16",
+      "assertion": "The electrical conductivity of a semiconductor increases on doping.",
+      "reason": "Doping always increases the number of electrons in the semiconductor.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) A is true, R is false (trivalent doping increases holes)."
+    },
+    {
+      "id": "ch14-q17",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2022-23 Main (55/4/1) Q18; 2024-25 Main (55/4/1) Q13",
+      "assertion": "In an $n$-type semiconductor, $n_e > n_h$, yet the crystal is not negatively charged (maintains overall charge neutrality).",
+      "reason": "The charge of electrons donated by neutral pentavalent donor atoms is equal and opposite to that of the positive ionised donor cores.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A."
+    },
+    {
+      "id": "ch14-q18",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2024-25 Main (55/5/1) Q13",
+      "assertion": "The impurities in $p$-type Si are not pentavalent atoms.",
+      "reason": "The hole density in valence band in $p$-type semiconductor is almost equal to the acceptor density.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A."
+    },
+    {
+      "id": "ch14-q19",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2024-25 Main (55/6/1) Q14",
+      "assertion": "A hole is an apparent free particle with effective positive electronic charge.",
+      "reason": "A hole is not necessarily a vacancy left behind by an electron in the valence band.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, R is false (a hole is by definition a vacancy in the valence band)."
+    },
+    {
+      "id": "ch14-q20",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Intrinsic & Extrinsic Semiconductors",
+      "source": "2025-26 Main (55/4/1) Q16",
+      "assertion": "The conductivity of an $n$-type semiconductor is higher than that of a $p$-type semiconductor at a given temperature.",
+      "reason": "The electrons being in the conduction band in $n$-type semiconductor are more mobile than the holes in the valence band in $p$-type semiconductor.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A."
+    },
+    {
+      "id": "ch14-q21",
+      "type": "mcq",
+      "topic": "Topic 3: p-n Junction Formation",
+      "source": "2022-23 Main (55/2/1) Q15",
+      "question": "The formation of depletion region in a $p$-$n$ junction diode is due to:",
+      "options": [
+        "movement of dopant atoms",
+        "diffusion of both electrons and holes",
+        "drift of electrons only",
+        "drift of holes only."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) Diffusion of both electrons and holes."
+    },
+    {
+      "id": "ch14-q22",
+      "type": "mcq",
+      "topic": "Topic 3: p-n Junction Formation",
+      "source": "2022-23 Main (55/5/1) Q9; 2025-26 Main (55/1/1) Q12",
+      "question": "During the formation of an unbiased $p$-$n$ junction (at equilibrium):",
+      "options": [
+        "diffusion keeps increasing",
+        "drift remains constant",
+        "diffusion & drift are equal and opposite",
+        "diffusion stays nearly constant while drift increases until both become equal."
+      ],
+      "correctIndex": 3,
+      "keyNote": "2022–23: (D); 2025–26 equilibrium: (C) diffusion and drift currents are equal and opposite."
+    },
+    {
+      "id": "ch14-q23",
+      "type": "assertion-reason",
+      "topic": "Topic 3: p-n Junction Formation",
+      "source": "SQP 2023-24 Q14; 2024-25 Main (55/1/1) Q15",
+      "assertion": "Putting a $p$-type slab directly in physical contact with an $n$-type slab cannot form a $p$-$n$ junction.",
+      "reason": "SQP: Surface roughness $\\gg$ inter-atomic spacing prevents continuous flow. / 2024–25: In $p$-type $n_h \\gg n_e$ while in $n$-type $n_e \\gg n_h$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "SQP 2023–24: (a) Both true, R explains A; 2024–25 Main: (B) Both true, R does not explain A."
+    },
+    {
+      "id": "ch14-q24",
+      "type": "assertion-reason",
+      "topic": "Topic 3: p-n Junction Formation",
+      "source": "2024-25 Main (55/2/1) Q13",
+      "assertion": "In a semiconductor diode the thickness of depletion layer is not fixed.",
+      "reason": "Thickness of depletion layer depends upon factors such as biasing of the semiconductor.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A."
+    },
+    {
+      "id": "ch14-q25",
+      "type": "mcq",
+      "topic": "Topic 4: Diode Biasing, I-V & Circuits",
+      "source": "2023-24 Comp (55/S/1-2) Q11",
+      "question": "Which statement is not true for a $p$-$n$ junction diode under reverse bias?",
+      "options": [
+        "Current is almost independent of applied voltage",
+        "Holes flow from $p$-side to $n$-side",
+        "Electric field in depletion region increases",
+        "$n$-side to $+$ve, $p$-side to $-$ve."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Holes flow from $p$-side to $n$-side (incorrect under reverse bias)."
+    },
+    {
+      "id": "ch14-q26",
+      "type": "mcq",
+      "topic": "Topic 4: Diode Biasing, I-V & Circuits",
+      "source": "2025-26 Comp (55/7/1-3) Q11/5/4",
+      "question": "In forward and reverse biased silicon $p$-$n$ junction, the dominant mechanisms for the motion of charge carriers are:",
+      "options": [
+        "diffusion in FB, drift in RB",
+        "drift in both",
+        "drift in FB, diffusion in RB",
+        "diffusion in both."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Diffusion in forward bias, drift in reverse bias."
+    },
+    {
+      "id": "ch14-q27",
+      "type": "mcq",
+      "topic": "Topic 4: Diode Biasing, I-V & Circuits",
+      "source": "2025-26 Main (55/3/1) Q11",
+      "question": "When the forward bias voltage in a semiconductor diode is changed from $0.8\\text{ V}$ to $1.0\\text{ V}$, the forward current changes by $2.0\\text{ mA}$. The forward bias resistance of the diode will be:",
+      "options": [
+        "$200\\ \\Omega$",
+        "$175\\ \\Omega$",
+        "$100\\ \\Omega$",
+        "$125\\ \\Omega$."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $r_f = 0.2\\text{ V} / 2.0\\text{ mA} = \\mathbf{100\\ \\Omega}$."
+    },
+    {
+      "id": "ch14-q28",
+      "type": "mcq",
+      "topic": "Topic 4: Diode Biasing, I-V & Circuits",
+      "source": "2025-26 Main (55/3/1) Q12",
+      "question": "The process named minority carrier injection in a $p$-$n$ junction diode occurs during:",
+      "options": [
+        "forward biasing",
+        "reverse biasing",
+        "no biasing at low temp",
+        "no biasing at high temp."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Forward biasing."
+    },
+    {
+      "id": "ch14-q29",
+      "type": "mcq",
+      "topic": "Topic 4: Diode Biasing, I-V & Circuits",
+      "source": "2022-23 Main (55/4/1) Q15",
+      "question": "The threshold voltage for a $p$-$n$ junction diode used in the circuit is $0.7\\text{ V}$. The type of biasing and current in the circuit are:",
+      "options": [
+        "Forward biasing, $0\\text{ A}$",
+        "Reverse biasing, $0\\text{ A}$",
+        "Forward biasing, $5\\text{ mA}$",
+        "Reverse biasing, $2\\text{ mA}$."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) Forward biasing, $0\\text{ A}$ (applied $0.5\\text{ V} <$ threshold $0.7\\text{ V}$).",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch14/m22_55_4_1_q15.webp"
+      ]
+    },
+    {
+      "id": "ch14-q30",
+      "type": "assertion-reason",
+      "topic": "Topic 4: Diode Biasing, I-V & Circuits",
+      "source": "2025-26 Main (55/2/1) Q14",
+      "assertion": "On forward biasing a $p$-$n$ junction diode, the height of the barrier potential increases.",
+      "reason": "In forward biasing, the direction of applied voltage is in the same direction as the built-in potential.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (forward bias opposes built-in potential and lowers barrier)."
+    },
+    {
+      "id": "ch14-q31",
+      "type": "mcq",
+      "topic": "Topic 5: Diode as a Rectifier",
+      "source": "2022-23 Comp (55/C/1-3) Q15/14/14",
+      "question": "In which of the following diagrams is the capacitor $C$ connected correctly to provide smooth output of a half-wave rectifier?",
+      "options": [
+        "Option (A) as shown in figure",
+        "Option (B) as shown in figure",
+        "Option (C) as shown in figure",
+        "Option (D) as shown in figure"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) Capacitor $C$ connected in parallel across the load resistor after the diode.",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch14/comp22_q15.webp"
+      ]
+    },
+    {
+      "id": "ch14-q32",
+      "type": "mcq",
+      "topic": "Topic 5: Diode as a Rectifier",
+      "source": "2022-23 Main (55/1/1) Q13",
+      "question": "An ac source of voltage is connected in series with a $p$-$n$ junction diode and a load resistor. The correct option for output voltage across load resistance will be:",
+      "options": [
+        "Option (A) as shown in figure",
+        "Option (B) as shown in figure",
+        "Option (C) as shown in figure",
+        "Option (D) as shown in figure"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) Half-wave rectified output (positive half-cycles only).",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch14/m22_55_1_1_q13.webp"
+      ]
+    }
+  ]
+}

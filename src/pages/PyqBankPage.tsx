@@ -80,6 +80,8 @@ export const PyqBankPage: React.FC<PyqBankPageProps> = ({
             <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
             <span>{PYQ_BANK_SUMMARY.pages} Pages</span>
             <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+            <span>{PYQ_BANK_SUMMARY.quizTotal} Interactive Quiz Qs</span>
+            <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
             <span className="text-teal-700 dark:text-cyan-300">Free Online Reading Mode</span>
           </div>
         </header>
@@ -136,6 +138,10 @@ export const PyqBankPage: React.FC<PyqBankPageProps> = ({
                       <span>{ch.marks} Marks</span>
                       <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
                       <span>{ch.pageCount} Pages</span>
+                      <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                      <span className="text-teal-700 dark:text-cyan-300 font-semibold">
+                        {ch.quizCount} Quiz Qs
+                      </span>
                     </div>
 
                     <span
@@ -156,8 +162,8 @@ export const PyqBankPage: React.FC<PyqBankPageProps> = ({
           <span>
             Free Online Reading Mode renders high-resolution read-only WebP pages directly inside FluxLab.
           </span>
-          <span className="font-medium text-slate-600 dark:text-slate-300 shrink-0">
-            Interactive MCQ &amp; A–R Quiz — Coming in Phase 2
+          <span className="font-medium text-teal-700 dark:text-cyan-300 shrink-0">
+            {PYQ_BANK_SUMMARY.quizTotal} Interactive MCQ &amp; A–R Quiz Qs Live
           </span>
         </footer>
       </div>

@@ -1,0 +1,557 @@
+{
+  "chapterNo": 8,
+  "totalQuestions": 36,
+  "mcqCount": 33,
+  "arCount": 3,
+  "questions": [
+    {
+      "id": "ch08-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Displacement Current & Maxwell's Equations",
+      "source": "2022-23 Main (55/1/1) Q8",
+      "question": "In the process of charging of a capacitor, the current produced between the plates of the capacitor is (where symbols have their usual meanings):",
+      "options": [
+        "$\\mu_0 \\frac{d\\Phi_E}{dt}$",
+        "$\\frac{1}{\\mu_0} \\frac{d\\Phi_E}{dt}$",
+        "$\\varepsilon_0 \\frac{d\\Phi_E}{dt}$",
+        "$\\frac{1}{\\varepsilon_0} \\frac{d\\Phi_E}{dt}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $\\varepsilon_0 \\frac{d\\Phi_E}{dt}$ (displacement current $I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt}$)"
+    },
+    {
+      "id": "ch08-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Displacement Current & Maxwell's Equations",
+      "source": "2023-24 Main (55/1/1) Q8",
+      "question": "In the four regions, I, II, III and IV, the electric fields are described as: Region I : $E_x = E_0 \\sin(kz - \\omega t)$ Region II : $E_x = E_0$ Region III : $E_x = E_0 \\sin kz$ Region IV : $E_x = E_0 \\cos kz$ The displacement current will exist in the region:",
+      "options": [
+        "I",
+        "IV",
+        "II",
+        "III"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) I (displacement current exists only where $\\vec{E}$ varies with time)"
+    },
+    {
+      "id": "ch08-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Displacement Current & Maxwell's Equations",
+      "source": "SQP 2024-25 Q5",
+      "question": "A capacitor consists of two parallel plates, with an area of cross-section of $0.001\\text{ m}^2$, separated by a distance of $0.0001\\text{ m}$. If the voltage across the plates varies at the rate of $10^8\\text{ V/s}$, then the value of displacement current through the capacitor is:",
+      "options": [
+        "$8.85 \\times 10^{-3}\\text{ A}$",
+        "$8.85 \\times 10^{-4}\\text{ A}$",
+        "$7.85 \\times 10^{-3}\\text{ A}$",
+        "$9.85 \\times 10^{-3}\\text{ A}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $8.85 \\times 10^{-3}\\text{ A}$ ($I_d = \\frac{\\varepsilon_0 A}{d}\\frac{dV}{dt} = \\frac{8.85 \\times 10^{-12} \\times 10^{-3}}{10^{-4}} \\times 10^8$)"
+    },
+    {
+      "id": "ch08-q04",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2022-23 Main (55/2/1) Q7",
+      "question": "$\\vec{E}$ and $\\vec{B}$ represent the electric and the magnetic field of an electromagnetic wave respectively. The direction of propagation of the wave is along:",
+      "options": [
+        "$\\vec{B}$",
+        "$\\vec{E}$",
+        "$\\vec{E} \\times \\vec{B}$",
+        "$\\vec{B} \\times \\vec{E}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $\\vec{E} \\times \\vec{B}$"
+    },
+    {
+      "id": "ch08-q05",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2022-23 Comp (55/C/1) Q5",
+      "question": "Which of the following physical quantities remain the same for X-ray, red light and radio waves when travelling through a medium?",
+      "options": [
+        "Wavelength",
+        "Speed",
+        "Frequency",
+        "Momentum"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) Speed (all EM waves travel with the same speed in vacuum / non-dispersive medium)"
+    },
+    {
+      "id": "ch08-q06",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "SQP 2022-23 Q8",
+      "question": "Which of the following statement is NOT true about the properties of electromagnetic waves?",
+      "options": [
+        "These waves do not require any material medium for their propagation",
+        "Both electric and magnetic field vectors attain the maxima and minima at the same time",
+        "The energy in electromagnetic wave is divided equally between electric and magnetic fields",
+        "Both electric and magnetic field vectors are parallel to each other"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) Both electric and magnetic field vectors are parallel to each other ($\\vec{E} \\perp \\vec{B}$)"
+    },
+    {
+      "id": "ch08-q07",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "SQP 2023-24 Q10",
+      "question": "The diagram below shows the electric field ($\\vec{E}$) and magnetic field ($\\vec{B}$) components of an electromagnetic wave at a certain time and location. The direction of the propagation of the electromagnetic wave is:",
+      "options": [
+        "perpendicular to $\\vec{E}$ and $\\vec{B}$ and out of plane of the paper",
+        "perpendicular to $\\vec{E}$ and $\\vec{B}$ and into the plane of the paper",
+        "parallel and in the same direction as $\\vec{E}$",
+        "parallel and in the same direction as $\\vec{B}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) perpendicular to $\\vec{E}$ and $\\vec{B}$ and out of plane of the paper ($\\vec{E} \\times \\vec{B}$ points out of page)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch08/ch8_sqp23_q10.webp"
+      ]
+    },
+    {
+      "id": "ch08-q08",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2023-24 Main (55/4/1) Q10",
+      "question": "The phase difference between electric field $\\vec{E}$ and magnetic field $\\vec{B}$ in an electromagnetic wave propagating along $z$-axis is:",
+      "options": [
+        "zero",
+        "$\\pi$",
+        "$\\frac{\\pi}{2}$",
+        "$\\frac{\\pi}{4}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) zero ($\\vec{E}$ and $\\vec{B}$ oscillate in phase)"
+    },
+    {
+      "id": "ch08-q09",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2023-24 Comp (55/S/1) Q8",
+      "question": "The electric field $\\vec{E}$ associated with an electromagnetic wave is represented by $E_y = E_0 \\sin(kx - \\omega t)$. Which of the following statements is correct?",
+      "options": [
+        "The wave is propagating along $+x$-axis.",
+        "The wave is propagating along $+z$-axis.",
+        "The magnetic field $\\vec{B}$ of the wave is acting along $+y$-axis.",
+        "The magnetic field $\\vec{B}$ of the wave is acting along $-x$-axis."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) The wave is propagating along $+x$-axis"
+    },
+    {
+      "id": "ch08-q10",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2024-25 Main (55/4/1) Q7",
+      "question": "The amplitude of electric field in an electromagnetic wave in free space is $1000\\text{ V m}^{-1}$. The amplitude of the magnetic field in this electromagnetic wave is:",
+      "options": [
+        "$3.0 \\times 10^{-3}\\text{ T}$",
+        "$3.33 \\times 10^{-8}\\text{ T}$",
+        "$3.0 \\times 10^{11}\\text{ T}$",
+        "$3.33 \\times 10^{-6}\\text{ T}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) $3.33 \\times 10^{-6}\\text{ T}$ ($B_0 = E_0/c = 1000/(3 \\times 10^8)$)"
+    },
+    {
+      "id": "ch08-q11",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2024-25 Main (55/5/1) Q8",
+      "question": "The dimensions of $(\\mu\\varepsilon)^{-1}$, where $\\varepsilon$ is permittivity and $\\mu$ is permeability of a medium, are:",
+      "options": [
+        "$[\\text{M}^0 \\text{L}^1 \\text{T}^{-1}]$",
+        "$[\\text{M}^0 \\text{L}^2 \\text{T}^{-2}]$",
+        "$[\\text{M}^1 \\text{L}^2 \\text{T}^{-2}]$",
+        "$[\\text{M}^1 \\text{L}^{-1} \\text{T}^1]$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $[\\text{M}^0 \\text{L}^2 \\text{T}^{-2}]$ (since $v = 1/\\sqrt{\\mu\\varepsilon} \\Rightarrow (\\mu\\varepsilon)^{-1} = v^2$)"
+    },
+    {
+      "id": "ch08-q12",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2024-25 Main (55/7/1) Q15",
+      "assertion": "EM waves do not require a medium for their propagation.",
+      "reason": "EM waves are transverse waves.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+    },
+    {
+      "id": "ch08-q13",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2025-26 Main (55/1/1) Q5",
+      "question": "An electromagnetic wave passes from vacuum into a dielectric medium with relative electrical permittivity ($3/2$) and relative magnetic permeability ($8/3$). Then, its:",
+      "options": [
+        "wavelength is doubled and frequency remains unchanged.",
+        "wavelength is doubled and frequency is halved.",
+        "wavelength is halved and frequency remains unchanged.",
+        "wavelength and frequency both will remain unchanged."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) wavelength is halved and frequency remains unchanged ($n = \\sqrt{\\varepsilon_r \\mu_r} = \\sqrt{4} = 2$)"
+    },
+    {
+      "id": "ch08-q14",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2025-26 Main (55/2/1) Q11",
+      "question": "An electromagnetic wave is propagating along $x$-axis. At any instant, the phase difference (in radian) between the electric field ($\\vec{E}$) and the magnetic field ($\\vec{B}$) associated with the wave is:",
+      "options": [
+        "zero",
+        "$\\frac{\\pi}{4}$",
+        "$\\frac{\\pi}{2}$",
+        "$\\pi$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) zero"
+    },
+    {
+      "id": "ch08-q15",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2025-26 Main (55/3/1) Q3",
+      "question": "A plane electromagnetic wave travels through a medium and the magnetic field associated with it is given by $B = 5 \\times 10^{-8} \\sin(3 \\times 10^{10}\\,t - 150\\,x)\\text{ T}$ where $x$ is in metres and $t$ is in seconds. The velocity of the wave is:",
+      "options": [
+        "$2.0 \\times 10^8\\text{ m s}^{-1}$",
+        "$4.5 \\times 10^7\\text{ m s}^{-1}$",
+        "$3.5 \\times 10^7\\text{ m s}^{-1}$",
+        "$2.5 \\times 10^8\\text{ m s}^{-1}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $2.0 \\times 10^8\\text{ m s}^{-1}$ ($v = \\omega/k = 3 \\times 10^{10}/150$)"
+    },
+    {
+      "id": "ch08-q16",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2025-26 Main (55/4/1) Q7",
+      "question": "The ratio of amplitude of electric field to the amplitude of the magnetic field associated with an electromagnetic wave propagating in glass ($n = 1.5$) is:",
+      "options": [
+        "$3 \\times 10^8\\text{ m s}^{-1}$",
+        "$2 \\times 10^8\\text{ m s}^{-1}$",
+        "$3.3 \\times 10^{-9}\\text{ m s}^{-1}$",
+        "$5 \\times 10^{-9}\\text{ m s}^{-1}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $2 \\times 10^8\\text{ m s}^{-1}$ ($E_0/B_0 = c/n = 3 \\times 10^8 / 1.5$)"
+    },
+    {
+      "id": "ch08-q17",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2025-26 Main (55/5/1) Q6",
+      "question": "The magnetic field in a plane electromagnetic wave travelling in glass ($n = 1.5$) is given by $B_y = (2 \\times 10^{-7}\\text{ T})\\sin(\\alpha x + 1.5 \\times 10^{11}\\,t)$ where $x$ is in metres and $t$ is in seconds. The value of $\\alpha$ is:",
+      "options": [
+        "$0.5 \\times 10^3\\text{ m}^{-1}$",
+        "$6.0 \\times 10^2\\text{ m}^{-1}$",
+        "$7.5 \\times 10^2\\text{ m}^{-1}$",
+        "$1.5 \\times 10^3\\text{ m}^{-1}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $7.5 \\times 10^2\\text{ m}^{-1}$ ($\\alpha = k = \\omega/(c/n) = 1.5 \\times 10^{11}/(2 \\times 10^8)$)"
+    },
+    {
+      "id": "ch08-q18",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "2025-26 Comp (55/7/1) Q4",
+      "question": "In an electromagnetic wave, the electric field ($\\vec{E}$) and the magnetic field ($\\vec{B}$) oscillate along $x$-axis and $y$-axis respectively. The wave is propagating along:",
+      "options": [
+        "$z$-axis",
+        "$-z$-axis",
+        "$x$-axis",
+        "$-y$-axis"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $z$-axis ($\\hat{i} \\times \\hat{j} = \\hat{k}$)"
+    },
+    {
+      "id": "ch08-q19",
+      "type": "mcq",
+      "topic": "Topic 2: Nature, Wave Equations & Properties of EM Waves",
+      "source": "SQP 2026-27 Q4",
+      "question": "If electric field associated with an electromagnetic wave is given by $E = 30 \\sin(0.2\\pi \\times 10^{-4}\\text{ m}^{-1}\\,x - 0.6\\pi \\times 10^4\\text{ Hz}\\,t)$, then the direction of propagation of the wave is along:",
+      "options": [
+        "$\\hat{i}$",
+        "$-\\hat{i}$",
+        "$\\hat{k}$",
+        "$-\\hat{k}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $\\hat{i}$ (phase $(kx - \\omega t)$ represents propagation along $+x$-axis)"
+    },
+    {
+      "id": "ch08-q20",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2022-23 Main (55/3/1) Q7",
+      "question": "The electromagnetic radiations used to kill germs in water purifiers are called:",
+      "options": [
+        "Infrared waves",
+        "X-rays",
+        "Gamma rays",
+        "Ultraviolet rays"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) Ultraviolet rays"
+    },
+    {
+      "id": "ch08-q21",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2022-23 Main (55/4/1) Q5",
+      "question": "The electromagnetic waves used in radar systems are:",
+      "options": [
+        "Infrared waves",
+        "Ultraviolet rays",
+        "Microwaves",
+        "X-rays"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) Microwaves"
+    },
+    {
+      "id": "ch08-q22",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2022-23 Main (55/5/1) Q5",
+      "question": "Which one of the following electromagnetic radiation has the least wavelength?",
+      "options": [
+        "Gamma rays",
+        "Microwaves",
+        "Visible light",
+        "X-rays"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Gamma rays"
+    },
+    {
+      "id": "ch08-q23",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2023-24 Main (55/2/1) Q7",
+      "question": "Electromagnetic waves with wavelength $10\\text{ nm}$ are called:",
+      "options": [
+        "Infrared waves",
+        "Ultraviolet rays",
+        "Gamma rays",
+        "X-rays"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Ultraviolet rays (NCERT UV range: $400\\text{ nm}$ to $1\\text{ nm}$)"
+    },
+    {
+      "id": "ch08-q24",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2023-24 Main (55/3/1) Q8",
+      "question": "Which one of the following has the highest frequency?",
+      "options": [
+        "Infrared rays",
+        "Gamma rays",
+        "Radio waves",
+        "Microwaves"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Gamma rays"
+    },
+    {
+      "id": "ch08-q25",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2023-24 Main (55/5/1) Q6",
+      "question": "The electromagnetic waves used to purify water are:",
+      "options": [
+        "Infrared rays",
+        "Ultraviolet rays",
+        "X-rays",
+        "Gamma rays"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Ultraviolet rays"
+    },
+    {
+      "id": "ch08-q26",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2024-25 Main (55/1/1) Q7",
+      "question": "The given diagram exhibits the relationship between the wavelength of the electromagnetic waves and the energy of photon associated with them. The three points $P$, $Q$ and $R$ marked on the diagram may correspond respectively to:",
+      "options": [
+        "X-rays, microwaves, UV radiation",
+        "X-rays, UV radiation, microwaves",
+        "UV radiation, microwaves, X-rays",
+        "Microwaves, UV radiation, X-rays"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) X-rays, microwaves, UV radiation (highest energy $P$ = X-rays, lowest energy $Q$ = microwaves, intermediate $R$ = UV)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch08/ch8_m24_55_1_1_q7.webp"
+      ]
+    },
+    {
+      "id": "ch08-q27",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2024-25 Main (55/2/1) Q15",
+      "assertion": "Out of infrared and radio waves, the radio waves show more diffraction effect.",
+      "reason": "Radio waves have greater frequency than infrared waves.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, but R is false (radio waves have longer wavelength and lower frequency than infrared waves)"
+    },
+    {
+      "id": "ch08-q28",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2024-25 Main (55/5/1) Q7",
+      "question": "Which of the following rays coming from the Sun plays an important role in maintaining the Earth's warmth?",
+      "options": [
+        "Infrared rays",
+        "$\\gamma$ rays",
+        "UV rays",
+        "Visible light rays"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Infrared rays"
+    },
+    {
+      "id": "ch08-q29",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2024-25 Main (55/5/1) Q9",
+      "question": "Which of the following electromagnetic waves has photons of largest momentum?",
+      "options": [
+        "X-rays",
+        "AM radio waves",
+        "Microwaves",
+        "TV waves"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) X-rays ($p = h/\\lambda$ is largest for smallest wavelength)"
+    },
+    {
+      "id": "ch08-q30",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2024-25 Main (55/6/1) Q15",
+      "assertion": "X-rays are produced when slow moving electrons are stopped by a metal target of high atomic number.",
+      "reason": "X-rays consist of low-energy photons.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (X-rays are produced by fast-moving electrons and consist of high-energy photons)"
+    },
+    {
+      "id": "ch08-q31",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2024-25 Comp (55/S/1) Q6",
+      "question": "Electromagnetic radiation used to kill germs in water purifiers is:",
+      "options": [
+        "Microwaves",
+        "Ultraviolet rays",
+        "Gamma rays",
+        "Radio waves"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Ultraviolet rays"
+    },
+    {
+      "id": "ch08-q32",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "SQP 2024-25 Q7",
+      "question": "Correct match of Column I (waves) with Column II (production) is: (1) Infra-red — P. Rapid vibration of electrons in aerials (2) Radio — Q. Electrons in atoms emit light when they move from higher to lower energy level (3) Light — R. Klystron valve (4) Microwave — S. Vibration of atoms and molecules",
+      "options": [
+        "1-P, 2-R, 3-S, 4-Q",
+        "1-S, 2-P, 3-Q, 4-R",
+        "1-Q, 2-P, 3-S, 4-R",
+        "1-S, 2-R, 3-P, 4-Q"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) 1-S, 2-P, 3-Q, 4-R"
+    },
+    {
+      "id": "ch08-q33",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2025-26 Main (55/1/1) Q7",
+      "question": "Electromagnetic waves used in a diagnostic tool in medicine have a wavelength range:",
+      "options": [
+        "$1\\text{ nm}$ to $10^{-3}\\text{ nm}$",
+        "$400\\text{ nm}$ to $1\\text{ nm}$",
+        "$1\\text{ mm}$ to $700\\text{ nm}$",
+        "$0.1\\text{ m}$ to $1\\text{ mm}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $1\\text{ nm}$ to $10^{-3}\\text{ nm}$ (X-rays)"
+    },
+    {
+      "id": "ch08-q34",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2025-26 Comp (55/7/1) Q5",
+      "question": "Which of the following is also referred to as `heat waves'?",
+      "options": [
+        "Gamma rays",
+        "X-rays",
+        "UV rays",
+        "Infrared rays"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Infrared rays"
+    },
+    {
+      "id": "ch08-q35",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "2025-26 Comp (55/7/1) Q7",
+      "question": "If $\\nu_X$, $\\nu_G$ and $\\nu_U$ are frequencies of X-rays, Gamma-rays and UV rays respectively, then:",
+      "options": [
+        "$\\nu_X > \\nu_G > \\nu_U$",
+        "$\\nu_G > \\nu_X > \\nu_U$",
+        "$\\nu_U > \\nu_X > \\nu_G$",
+        "$\\nu_X > \\nu_U > \\nu_G$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $\\nu_G > \\nu_X > \\nu_U$"
+    },
+    {
+      "id": "ch08-q36",
+      "type": "mcq",
+      "topic": "Topic 3: Electromagnetic Spectrum — Ranges & Uses",
+      "source": "SQP 2025-26 Q4",
+      "question": "Which of the following statement is true for the radio waves and the gamma rays?",
+      "options": [
+        "The energy of gamma rays is lesser than that of the radio waves.",
+        "The frequency of the radio waves is higher than that of gamma rays.",
+        "The radio waves and the gamma rays have the same energy.",
+        "The energy of radio waves is lesser than that of the gamma rays."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) The energy of radio waves is lesser than that of the gamma rays"
+    }
+  ]
+}

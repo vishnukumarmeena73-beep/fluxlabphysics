@@ -1,0 +1,305 @@
+{
+  "chapterNo": 13,
+  "totalQuestions": 19,
+  "mcqCount": 10,
+  "arCount": 9,
+  "questions": [
+    {
+      "id": "ch13-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Nucleus Size, Composition & Density",
+      "source": "2022-23 Main (55/1/1) Q12; 2022-23 Main (55/5/1) Q8; 2022-23 Comp (55/C/1) Q12; SQP 2025-26 Q11",
+      "question": "[High-Frequency Repeat] The mass density of a nucleus of mass number $A$ is:",
+      "options": [
+        "$\\propto A^{1/3}$",
+        "$\\propto A^{2/3}$",
+        "$\\propto A^3$",
+        "independent of $A$. (Variants: Ratio of nuclear densities for mass numbers $64:125$, $1:27$, or $8:27$ is $1:1$.)"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) Independent of $A$; ratio $= \\mathbf{1:1}$ for all nuclei."
+    },
+    {
+      "id": "ch13-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Nucleus Size, Composition & Density",
+      "source": "2025-26 Main (55/3/1) Q10",
+      "question": "If $r_1$ and $r_2$ are the radii of atomic nuclei of mass numbers $64$ and $27$ respectively, then the value of $(r_1/r_2)$ is:",
+      "options": [
+        "$1$",
+        "$4/3$",
+        "$3/4$",
+        "$27/64$."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $r_1/r_2 = (64/27)^{1/3} = \\mathbf{4/3}$."
+    },
+    {
+      "id": "ch13-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Nucleus Size, Composition & Density",
+      "source": "2025-26 Main (55/5/1) Q9",
+      "question": "The radius of a nucleus of mass number $125$ is:",
+      "options": [
+        "$6.0\\text{ fm}$",
+        "$30\\text{ fm}$",
+        "$72\\text{ fm}$",
+        "$150\\text{ fm}$."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $R = R_0 A^{1/3} = 1.2 \\times 125^{1/3} = \\mathbf{6.0\\text{ fm}}$."
+    },
+    {
+      "id": "ch13-q04",
+      "type": "mcq",
+      "topic": "Topic 1: Nucleus Size, Composition & Density",
+      "source": "2023-24 Comp (55/S/1) Q3; 2024-25 Main (55/7/1) Q12; 2025-26 Main (55/5/1) Q8",
+      "question": "[High-Frequency Repeat] Isotones are nuclides having:",
+      "options": [
+        "same mass numbers",
+        "same atomic numbers",
+        "same neutron number, but different atomic number",
+        "different neutron number and different mass number."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) Same number of neutrons, different atomic number ($Z$)."
+    },
+    {
+      "id": "ch13-q05",
+      "type": "mcq",
+      "topic": "Topic 1: Nucleus Size, Composition & Density",
+      "source": "2022-23 Comp (55/C/1) Q8",
+      "question": "In the nuclear reaction $^{14}_7\\text{N} + ^4_2\\text{He} \\to X + ^1_1\\text{H}$, $X$ represents:",
+      "options": [
+        "$^{16}_7\\text{O}$",
+        "$^{17}_8\\text{N}$",
+        "$^{17}_8\\text{O}$",
+        "$^{16}_7\\text{N}$."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $^{17}_8\\text{O}$ ($Z = 7+2-1 = 8$, $A = 14+4-1 = 17$)."
+    },
+    {
+      "id": "ch13-q06",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Nucleus Size, Composition & Density",
+      "source": "2022-23 Main (55/3/1) Q18",
+      "assertion": "The nucleus $^7_3\\text{X}$ is more stable than the nucleus $^4_3\\text{Y}$.",
+      "reason": "$^7_3\\text{X}$ contains more number of protons.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) A is true, R is false (both have $Z = 3$ protons; $^7_3\\text{X}$ has more neutrons)."
+    },
+    {
+      "id": "ch13-q07",
+      "type": "mcq",
+      "topic": "Topic 2: Nuclear Force & Potential Energy Curve",
+      "source": "2023-24 Main (55/5/1) Q11; 2024-25 Comp (55/S/1) Q3",
+      "question": "The potential energy between two nucleons inside a nucleus is minimum at a separation of about:",
+      "options": [
+        "$0.8\\text{ fm}$ ($0.8 \\times 10^{-15}\\text{ m}$)",
+        "$1.6\\text{ fm}$",
+        "$2.0\\text{ fm}$",
+        "$2.8\\text{ fm}$."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $\\mathbf{0.8\\text{ fm}}$ ($0.8 \\times 10^{-15}\\text{ m}$)."
+    },
+    {
+      "id": "ch13-q08",
+      "type": "mcq",
+      "topic": "Topic 2: Nuclear Force & Potential Energy Curve",
+      "source": "2024-25 Main (55/6/1) Q12",
+      "question": "Inside a nucleus, the nuclear forces between proton–proton, proton–neutron, and neutron–neutron are $F_{pp}$, $F_{pn}$ and $F_{nn}$ respectively. Then:",
+      "options": [
+        "$F_{pp} > F_{pn} > F_{nn}$",
+        "$F_{pn} > F_{nn} > F_{pp}$",
+        "$F_{nn} > F_{pp} > F_{pn}$",
+        "$F_{pp} = F_{pn} = F_{nn}$."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) $\\mathbf{F_{pp} = F_{pn} = F_{nn}}$ (charge-independent)."
+    },
+    {
+      "id": "ch13-q09",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Nuclear Force & Potential Energy Curve",
+      "source": "2024-25 Main (55/6/1) Q16",
+      "assertion": "The binding energy per nucleon is practically constant for mass number in the range ($30 < A < 170$).",
+      "reason": "Nuclear forces between the nucleons for mass numbers in the range ($30 < A < 170$) are not short-range.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, R is false (constancy is due to short-range saturation of nuclear forces)."
+    },
+    {
+      "id": "ch13-q10",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Nuclear Force & Potential Energy Curve",
+      "source": "2025-26 Main (55/3/1) Q16",
+      "assertion": "Nuclear forces are always attractive.",
+      "reason": "The nuclear force between protons and neutrons in a nucleus is a weak force.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (repulsive for $r < 0.8\\text{ fm}$; nuclear force is the strongest force)."
+    },
+    {
+      "id": "ch13-q11",
+      "type": "mcq",
+      "topic": "Topic 3: Mass Defect, Binding Energy & BE/A Curve",
+      "source": "2022-23 Main (55/2/1) Q12; SQP 2026-27 Q7",
+      "question": "The curve of binding energy per nucleon ($BE/A$) vs mass number $A$ shows a sharp peak for $^4_2\\text{He}$ (2022–23) and a global maximum near $A = 56$ ($^{56}\\text{Fe}$) (SQP 2026–27). This implies that these nuclei are:",
+      "options": [
+        "least stable",
+        "most tightly bound / more stable than neighbours",
+        "easily fissionable",
+        "radioactive."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)/(d) More tightly bound and more stable than neighbouring nuclei."
+    },
+    {
+      "id": "ch13-q12",
+      "type": "mcq",
+      "topic": "Topic 3: Mass Defect, Binding Energy & BE/A Curve",
+      "source": "2022-23 Main (55/4/1) Q14",
+      "question": "The difference in mass of $^7\\text{X}$ nucleus and total mass of its constituent nucleons is $21.00\\text{ u}$. The binding energy per nucleon for this nucleus is equal to the energy equivalent of:",
+      "options": [
+        "$3\\text{ u}$",
+        "$3.5\\text{ u}$",
+        "$7\\text{ u}$",
+        "$21\\text{ u}$."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) $\\Delta m / A = 21.00 / 7 = \\mathbf{3\\text{ u}}$."
+    },
+    {
+      "id": "ch13-q13",
+      "type": "mcq",
+      "topic": "Topic 3: Mass Defect, Binding Energy & BE/A Curve",
+      "source": "2024-25 Main (55/1/1) Q11",
+      "question": "Which of the following figures correctly represent the shape of curve of binding energy per nucleon as a function of mass number?",
+      "options": [
+        "Option (A) as shown in figure",
+        "Option (B) as shown in figure",
+        "Option (C) as shown in figure",
+        "Option (D) as shown in figure"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Rises sharply to a broad maximum near $A = 56$ and decreases gently for heavier nuclei.",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch13/ch13_m24_55_1_1_q11.webp"
+      ]
+    },
+    {
+      "id": "ch13-q14",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Mass Defect, Binding Energy & BE/A Curve",
+      "source": "SQP 2024-25 Q15",
+      "assertion": "Nuclei having mass number about $60$ are least stable.",
+      "reason": "When two or more light nuclei are combined into a heavier nucleus then the binding energy per nucleon will decrease.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false ($A \\approx 56\\text{–}60$ are most stable; fusion increases $BE/A$)."
+    },
+    {
+      "id": "ch13-q15",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Mass Defect, Binding Energy & BE/A Curve",
+      "source": "2024-25 Main (55/5/1) Q14",
+      "assertion": "During formation of a nucleus, the mass defect produced is the source of the binding energy of the nucleus.",
+      "reason": "For all nuclei, the value of binding energy per nucleon increases with mass number.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, R is false ($BE/A$ decreases for $A > 170$)."
+    },
+    {
+      "id": "ch13-q16",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Mass Defect, Binding Energy & BE/A Curve",
+      "source": "2025-26 Main (55/1/1) Q15",
+      "assertion": "The mass of a nucleus is less than the sum of the masses of the constituent nucleons.",
+      "reason": "Energy is absorbed when the nucleons are bound together to form a nucleus.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, R is false (binding energy is released, not absorbed, when nucleons bind)."
+    },
+    {
+      "id": "ch13-q17",
+      "type": "assertion-reason",
+      "topic": "Topic 4: Nuclear Fission & Nuclear Fusion",
+      "source": "2023-24 Comp (55/S/1) Q16",
+      "assertion": "Nuclear fission reactions are responsible for energy generation in the Sun.",
+      "reason": "Light nuclei fuse together in nuclear fission reactions.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (nuclear fusion powers the Sun and fuses light nuclei)."
+    },
+    {
+      "id": "ch13-q18",
+      "type": "assertion-reason",
+      "topic": "Topic 4: Nuclear Fission & Nuclear Fusion",
+      "source": "2025-26 Main (55/5/1) Q15",
+      "assertion": "Energy is released when heavy nuclei undergo fission or light nuclei undergo fusion.",
+      "reason": "For heavy nuclei, binding energy per nucleon increases with increasing $Z$ while for light nuclei, it decreases with increasing $Z$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, R is false ($BE/A$ decreases for heavy nuclei and increases for light nuclei)."
+    },
+    {
+      "id": "ch13-q19",
+      "type": "assertion-reason",
+      "topic": "Topic 4: Nuclear Fission & Nuclear Fusion",
+      "source": "2025-26 Comp (55/7/1) Q15",
+      "assertion": "A free neutron is not a stable particle.",
+      "reason": "It decays into a proton and an electron.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) / (B) Note: Free neutron is unstable ($\\tau \\approx 1000\\text{ s}$) and decays as $n \\to p + e^- + \\bar{\\nu}_e$ (CBSE MS accepts (C) since antineutrino $\\bar{\\nu}_e$ is omitted, or (A)/(B) depending on strictness)."
+    }
+  ]
+}

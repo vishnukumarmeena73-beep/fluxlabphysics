@@ -1,0 +1,459 @@
+{
+  "chapterNo": 1,
+  "totalQuestions": 29,
+  "mcqCount": 25,
+  "arCount": 4,
+  "questions": [
+    {
+      "id": "ch01-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "SQP 2022-23 Q1",
+      "question": "According to Coulomb's law, which is the correct relation for the following figure?",
+      "options": [
+        "$q_1 q_2 > 0$",
+        "$q_1 q_2 < 0$",
+        "$q_1 q_2 = 0$",
+        "$1 > q_1/q_2 > 0$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(ii)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch01/ch1_sqp22_q1.webp"
+      ]
+    },
+    {
+      "id": "ch01-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "2022-23 Main (55/4/1) Q1",
+      "question": "Two charges $q_1$ and $q_2$ are placed at the centres of two spherical conducting shells of radius $r_1$ and $r_2$ respectively. The shells are arranged such that their centres are $d$ [$> (r_1 + r_2)$] distance apart. The force on $q_2$ due to $q_1$ is:",
+      "options": [
+        "$\\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{d^2}$",
+        "$\\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{(d - r_1)^2}$",
+        "Zero",
+        "$\\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{[d - (r_1 + r_2)]^2}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)"
+    },
+    {
+      "id": "ch01-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "2023-24 Main (55/4/1) Q2",
+      "question": "Two identical small conducting balls $B_1$ and $B_2$ are given $-7\\text{ pC}$ and $+4\\text{ pC}$ charges respectively. They are brought in contact with a third identical ball $B_3$ and then separated. If the final charge on each ball is $-2\\text{ pC}$, the initial charge on $B_3$ was:",
+      "options": [
+        "$-2\\text{ pC}$",
+        "$-3\\text{ pC}$",
+        "$-5\\text{ pC}$",
+        "$-15\\text{ pC}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch01-q04",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "2024-25 Main (55/1/1) Q1",
+      "question": "Figure shows variation of Coulomb force ($F$) acting between two point charges with $\\frac{1}{r^2}$, $r$ being the separation between the two charges $(q_1, q_2)$ and $(q_2, q_3)$. If $q_2$ is positive and least in magnitude, then the magnitudes of $q_1$, $q_2$ and $q_3$ are such that:",
+      "options": [
+        "$q_2 < q_3 < q_1$",
+        "$q_3 < q_1 < q_2$",
+        "$q_1 < q_2 < q_3$",
+        "$q_2 < q_1 < q_3$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch01/ch1_m24_1_q1.webp"
+      ]
+    },
+    {
+      "id": "ch01-q05",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "2024-25 Main (55/4/1) Q1",
+      "question": "A body acquires charge $8.0 \\times 10^{-12}\\text{ C}$. The mass of the body:",
+      "options": [
+        "increases by $4.5 \\times 10^{-7}\\text{ kg}$",
+        "decreases by $1.0 \\times 10^{-6}\\text{ kg}$",
+        "decreases by $4.55 \\times 10^{-23}\\text{ kg}$",
+        "increases by $9.1 \\times 10^{-23}\\text{ kg}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch01-q06",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "2024-25 Comp (55/S/1) Q1",
+      "question": "A small metallic sphere $S$ of charge $+q$ is placed exactly at a point midway between two point charges $A$ ($+Q$) and $B$ ($+Q$) where $Q \\gg q$. If the sphere is slightly displaced towards charge $A$ and released, then:",
+      "options": [
+        "it will move further towards $A$",
+        "it will move towards $B$",
+        "it will oscillate about its original position",
+        "it will not move at all"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch01-q07",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "2024-25 Comp (55/S/1) Q13",
+      "assertion": "Electrostatic force is a conservative force.",
+      "reason": "In an electrostatic field, the work done between two points per unit positive charge depends on the path followed.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch01-q08",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "SQP 2025-26 Q1",
+      "question": "If a charged hollow sphere and a solid sphere of aluminum and copper of equal radii are in electrostatic equilibrium, then which of the following statements is true?",
+      "options": [
+        "Both the spheres are having equal charges.",
+        "The hollow sphere will have more charge than solid sphere at its surface.",
+        "The aluminum sphere will have more charge on its surface than copper sphere.",
+        "If hollow sphere is also made up of aluminum then it will have more charge."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch01-q09",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "SQP 2025-26 Q16",
+      "assertion": "For three point charges to be in equilibrium, they must be collinear.",
+      "reason": "One of the three charges must have different polarity than rest of the two.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch01-q10",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Charge, Coulomb's Law & Superposition Principle",
+      "source": "2025-26 Main (55/5/1) Q1",
+      "question": "Two small identical metallic balls having charges $q$ and $-2q$ are kept far at a separation $r$. They are brought in contact and then separated at distance $\\frac{r}{2}$. Compared to the initial force $F$, they will now:",
+      "options": [
+        "attract with a force $\\frac{F}{2}$",
+        "repel with a force $\\frac{F}{2}$",
+        "repel with a force $F$",
+        "attract with a force $F$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch01-q11",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2022-23 Main (55/1/1) Q1",
+      "question": "A point charge situated at a distance `$r$' from a short electric dipole on its axis experiences a force $\\vec{F}$. If the distance of the charge is `$2r$', the force on the charge will be:",
+      "options": [
+        "$\\frac{\\vec{F}}{16}$",
+        "$\\frac{\\vec{F}}{8}$",
+        "$\\frac{\\vec{F}}{4}$",
+        "$\\frac{\\vec{F}}{2}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch01-q12",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2022-23 Main (55/2/1) Q1",
+      "question": "The magnitude of the electric field due to a point charge object at a distance of $4.0\\text{ m}$ is $9\\text{ N/C}$. From the same charged object, the electric field of magnitude $16\\text{ N/C}$ will be at a distance of:",
+      "options": [
+        "$1\\text{ m}$",
+        "$2\\text{ m}$",
+        "$3\\text{ m}$",
+        "$6\\text{ m}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)"
+    },
+    {
+      "id": "ch01-q13",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2022-23 Main (55/3/1) Q1",
+      "question": "An electron experiences a force $(1.6 \\times 10^{-16}\\text{ N})\\hat{i}$ in an electric field $\\vec{E}$. The electric field $\\vec{E}$ is:",
+      "options": [
+        "$(1.0 \\times 10^{3}\\text{ N/C})\\hat{i}$",
+        "$-(1.0 \\times 10^{3}\\text{ N/C})\\hat{i}$",
+        "$(1.0 \\times 10^{-3}\\text{ N/C})\\hat{i}$",
+        "$-(1.0 \\times 10^{-3}\\text{ N/C})\\hat{i}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch01-q14",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2022-23 Main (55/3/1) Q2",
+      "question": "Which one of the following is not a scalar quantity?",
+      "options": [
+        "Electric field",
+        "Voltage",
+        "Resistivity",
+        "Power"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch01-q15",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2022-23 Main (55/5/1) Q1",
+      "question": "An electric dipole of length $2\\text{ cm}$ is placed at an angle of $30^\\circ$ with an electric field $2 \\times 10^{5}\\text{ N/C}$. If the dipole experiences a torque of $8 \\times 10^{-3}\\text{ N\\,m}$, the magnitude of either charge of the dipole is:",
+      "options": [
+        "$4\\,\\mu\\text{C}$",
+        "$7\\,\\mu\\text{C}$",
+        "$8\\text{ mC}$",
+        "$2\\text{ mC}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch01-q16",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "SQP 2023-24 Q2",
+      "question": "An electric dipole placed in an electric field of intensity $2 \\times 10^{5}\\text{ N/C}$ at an angle of $30^\\circ$ experiences a torque equal to $4\\text{ N\\,m}$. The charge on the dipole of dipole length $2\\text{ cm}$ is:",
+      "options": [
+        "$7\\,\\mu\\text{C}$",
+        "$8\\text{ mC}$",
+        "$2\\text{ mC}$",
+        "$5\\text{ mC}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)"
+    },
+    {
+      "id": "ch01-q17",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2023-24 Main (55/1/1) Q1",
+      "question": "A thin plastic rod is bent into a circular ring of radius $R$. It is uniformly charged with charge density $\\lambda$. The magnitude of the electric field at its centre is:",
+      "options": [
+        "$\\frac{\\lambda}{2\\varepsilon_0 R}$",
+        "Zero",
+        "$\\frac{\\lambda}{4\\pi\\varepsilon_0 R}$",
+        "$\\frac{\\lambda}{4\\varepsilon_0 R}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch01-q18",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2023-24 Main (55/2/1) Q1",
+      "question": "Two charged particles $P$ and $Q$, having the same charge but different masses $m_P$ and $m_Q$, start from rest and travel equal distances in a uniform electric field $\\vec{E}$ in time $t_P$ and $t_Q$ respectively. Neglecting the effect of gravity, the ratio $\\left(\\frac{t_P}{t_Q}\\right)$ is:",
+      "options": [
+        "$\\frac{m_P}{m_Q}$",
+        "$\\frac{m_Q}{m_P}$",
+        "$\\sqrt{\\frac{m_P}{m_Q}}$",
+        "$\\sqrt{\\frac{m_Q}{m_P}}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch01-q19",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2023-24 Main (55/5/1) Q13",
+      "assertion": "Equal amount of positive and negative charges are distributed uniformly on two halves of a thin circular ring as shown in figure. The resultant electric field at the centre $O$ of the ring is along $OC$.",
+      "reason": "It is so because the net potential at $O$ is not zero.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch01/ch1_m23_5_q13.webp"
+      ]
+    },
+    {
+      "id": "ch01-q20",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "SQP 2024-25 Q2",
+      "question": "A conducting wire connects two charged conducting spheres of radii $r_1$ and $r_2$ such that they attain equilibrium with respect to each other. The distance of separation between the two spheres is very large as compared to either of their radii. The ratio of the magnitudes of the electric fields at the surfaces of the spheres of radii $r_1$ and $r_2$ is:",
+      "options": [
+        "$\\frac{r_1}{r_2}$",
+        "$\\frac{r_2}{r_1}$",
+        "$\\frac{r_2^2}{r_1^2}$",
+        "$\\frac{r_1^2}{r_2^2}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch01-q21",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2024-25 Main (55/2/1) Q1",
+      "question": "Two charges $-q$ each are placed at the vertices $A$ and $B$ of an equilateral triangle $ABC$. If $M$ is the midpoint of $AB$, the net electric field at $C$ will point along:",
+      "options": [
+        "$CA$",
+        "$CB$",
+        "$MC$",
+        "$CM$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch01-q22",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2024-25 Main (55/2/1) Q8",
+      "question": "Which one of the following statements is correct? Electric field due to static charges is:",
+      "options": [
+        "conservative and field lines do not form closed loops.",
+        "conservative and field lines form closed loops.",
+        "non-conservative and field lines do not form closed loops.",
+        "non-conservative and field lines form closed loops."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch01-q23",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2024-25 Main (55/7/1) Q1",
+      "question": "Two horizontal plates, separated by $1\\text{ cm}$, are arranged one above the other. A particle of mass $5\\text{ mg}$ and charge $2\\text{ nC}$ is released in air between the plates. The potential difference that should be applied to the plates so that the particle remains suspended between them is:",
+      "options": [
+        "$250\\text{ V}$",
+        "$200\\text{ V}$",
+        "$100\\text{ V}$",
+        "$50\\text{ V}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch01-q24",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2025-26 Main (55/1/1) Q2",
+      "question": "A conducting wire connects two charged metallic spheres $A$ and $B$ of radii $r_1$ and $r_2$ respectively. The distance between the spheres is very large compared to their radii. The ratio of electric fields, $(E_A/E_B)$, at the surfaces of spheres $A$ and $B$ will be:",
+      "options": [
+        "$\\frac{r_1}{r_2}$",
+        "$\\frac{r_2}{r_1}$",
+        "$\\frac{r_1^2}{r_2^2}$",
+        "$\\frac{r_2^2}{r_1^2}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch01-q25",
+      "type": "mcq",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "2025-26 Main (55/3/1) Q1",
+      "question": "A particle of mass $m$ and charge $q$ starts from rest and moves in an electric field $\\vec{E} = E_0\\hat{i}$. After travelling a distance $x$ in the field along $x$-axis, the kinetic energy of the particle will be:",
+      "options": [
+        "$q E_0 x^2$",
+        "$q E_0 x$",
+        "$q^2 E_0 x$",
+        "$q^2 E_0^2 x$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch01-q26",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Electric Field, Field Lines & Electric Dipole",
+      "source": "SQP 2026-27 Q16",
+      "assertion": "If a conductor is placed in an external electric field, the electric field inside the conductor becomes infinity in electrostatic equilibrium.",
+      "reason": "Free electrons inside the conductor rearrange themselves in such a way that the internal electric field is in the same direction as that of the external field.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch01-q27",
+      "type": "mcq",
+      "topic": "Topic 3: Electric Flux & Gauss's Law with Applications",
+      "source": "2024-25 Comp (55/S/1) Q9",
+      "question": "A charge $Q$ is enclosed by a spherical Gaussian surface of radius $R$. If the radius is doubled, then the total electric flux through the surface:",
+      "options": [
+        "becomes four times",
+        "remains the same",
+        "becomes half",
+        "becomes twice"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch01-q28",
+      "type": "mcq",
+      "topic": "Topic 3: Electric Flux & Gauss's Law with Applications",
+      "source": "2025-26 Comp (55/7/1) Q2",
+      "question": "A conducting sphere of radius $R$ has a charge $Q$ on it. Which of the following graphs correctly represents the value of electric field $E$ in the range $0 \\le x < \\infty$, where $x$ is the distance of the point from the centre of the sphere?",
+      "options": [
+        "Graph (A)",
+        "Graph (B)",
+        "Graph (C)",
+        "Graph (D)"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch01/ch1_c25_q2.webp"
+      ]
+    },
+    {
+      "id": "ch01-q29",
+      "type": "mcq",
+      "topic": "Topic 3: Electric Flux & Gauss's Law with Applications",
+      "source": "SQP 2026-27 Q1",
+      "question": "A point charge $+Q$ is placed at the centre of a spherical Gaussian surface of radius $R$. If the radius of the sphere is doubled, the electric flux through the surface will:",
+      "options": [
+        "become half",
+        "become double",
+        "remain the same",
+        "become four times"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    }
+  ]
+}

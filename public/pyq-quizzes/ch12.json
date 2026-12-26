@@ -1,0 +1,440 @@
+{
+  "chapterNo": 12,
+  "totalQuestions": 28,
+  "mcqCount": 22,
+  "arCount": 6,
+  "questions": [
+    {
+      "id": "ch12-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Alpha-Particle Scattering & Rutherford Model",
+      "source": "SQP 2023-24 Q4; Comp 2023-24 (55/S/1) Q6",
+      "question": "When $\\alpha$-particles are sent through a thin gold foil, most of them go straight through the foil, because:",
+      "options": [
+        "$\\alpha$-particles are positively charged",
+        "mass of $\\alpha$-particle $>$ mass of electron",
+        "most of the part of an atom is empty space",
+        "$\\alpha$-particles move with high velocity. [Also Comp 2023–24 Q6: correct statement $\\Rightarrow$ number of $\\alpha$-particles undergoing head-on collision is small.]"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) Most of the atom is empty space; Comp Q6: (C) head-on collisions are small"
+    },
+    {
+      "id": "ch12-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Alpha-Particle Scattering & Rutherford Model",
+      "source": "SQP 2026-27 Q11",
+      "question": "If nucleus scaled to football size is approximately $22\\text{ cm}$, then the radius of the orbit of electron will be approximately:",
+      "options": [
+        "$22\\text{ cm}$",
+        "$22\\text{ m}$",
+        "$22\\text{ km}$",
+        "$22000\\text{ km}$."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) 22 km (R_atom ~ 10^5 R_nuc)"
+    },
+    {
+      "id": "ch12-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Alpha-Particle Scattering & Rutherford Model",
+      "source": "Comp 2022-23 (55/C/1) Q11",
+      "question": "The impact parameter for an alpha particle approaching a target nucleus is maximum when the scattering angle ($\\theta$) is:",
+      "options": [
+        "$0^\\circ$",
+        "$90^\\circ$",
+        "$180^\\circ$",
+        "$45^\\circ$."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) 0 deg (b propto cot(theta/2))"
+    },
+    {
+      "id": "ch12-q04",
+      "type": "mcq",
+      "topic": "Topic 1: Alpha-Particle Scattering & Rutherford Model",
+      "source": "2023-24 Main (55/2/1) Q10; Comp 2024-25 (55/S/1) Q2",
+      "question": "An alpha particle approaches a gold nucleus in Geiger–Marsden experiment with kinetic energy $K$. It momentarily stops at a distance $d$ from the nucleus and reverses its direction. Then $d$ is proportional to:",
+      "options": [
+        "$1/\\sqrt{K}$",
+        "$\\sqrt{K}$",
+        "$1/K$",
+        "$K$. [Also Comp 2024–25 Q2: for fixed $d_0$, energy $K \\propto Z$.]"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) 1/K; Comp Q2: (A) directly proportional to Z"
+    },
+    {
+      "id": "ch12-q05",
+      "type": "mcq",
+      "topic": "Topic 1: Alpha-Particle Scattering & Rutherford Model",
+      "source": "SQP 2024-25 Q8; 2025-26 Main (55/1/1) Q8",
+      "question": "The distance of closest approach of an $\\alpha$-particle is $d$ when it moves with velocity $v$ head-on towards a target nucleus. (i) If $v$ is halved, the new distance of closest approach is:",
+      "options": [
+        "$d/2$",
+        "$2d$",
+        "$d/4$",
+        "$4d$. \\textit{[Also SQP 2024–25 Q8: for new distance $d/2$, speed is (B) $\\sqrt{2}V$.]}"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) 4d (d propto 1/v^2); SQP Q8: (B) sqrt(2) V"
+    },
+    {
+      "id": "ch12-q06",
+      "type": "mcq",
+      "topic": "Topic 1: Alpha-Particle Scattering & Rutherford Model",
+      "source": "2023-24 Main (55/3/1) Q9",
+      "question": "A proton and an alpha particle having equal velocities approach a target nucleus. They come momentarily to rest and then reverse their directions. The ratio of the distance of closest approach of the proton to that of the alpha particle will be:",
+      "options": [
+        "$1/2$",
+        "$2$",
+        "$1/4$",
+        "$4$."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) 2 (d propto q/m at equal v)"
+    },
+    {
+      "id": "ch12-q07",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Alpha-Particle Scattering & Rutherford Model",
+      "source": "2023-24 Main (55/5/1) Q16",
+      "assertion": "An alpha particle is moving towards a gold nucleus. The impact parameter is maximum for the scattering angle of $180^\\circ$.",
+      "reason": "The impact parameter in an alpha particle scattering experiment does not depend upon the atomic number of the target nucleus.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (b = 0 at 180 deg; b propto Z)"
+    },
+    {
+      "id": "ch12-q08",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Alpha-Particle Scattering & Rutherford Model",
+      "source": "2024-25 Main (55/5/1) Q16; SQP 2026-27 Q13",
+      "assertion": "In Rutherford's $\\alpha$-particle scattering experiment, the presence of only few $\\alpha$-particles at scattering angle $\\pi$ led him to the discovery of nucleus.",
+      "reason": "The size of nucleus is approximately $10^{-5}$ times the size of an atom and therefore only few $\\alpha$-particles are rebounded. [Also SQP 2026–27 Q13: most pass undeflected / electrons very light $\\Rightarrow$ (B).]",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both true, R explains A; SQP 2026-27 Q13: (B)"
+    },
+    {
+      "id": "ch12-q09",
+      "type": "mcq",
+      "topic": "Topic 2: Bohr Postulates & Orbital Kinematics (r, v, T, L)",
+      "source": "2022-23 Main (55/1/1) Q10; 2022-23 Main (55/5/1) Q15; 2023-24 Main (55/4/1) Q4; SQP 2022-23 Q12",
+      "question": "[High-Freq] The radius ($r_n$) of the $n^{\\text{th}}$ orbit in Bohr model of hydrogen atom is proportional to:",
+      "options": [
+        "$n$",
+        "$1/n$",
+        "$n^2$",
+        "$1/n^2$. \\textit{[Also SQP 2022–23 Q12: given $a_0 = 5.3 \\times 10^{-11}\\text{ m}$, $r_3 = 9a_0 = 4.77 \\times 10^{-10}\\text{ m}$.]}"
+      ],
+      "correctIndex": 3,
+      "keyNote": "r_n propto n^2; SQP Q12: (iv) 4.77 x 10^-10 m"
+    },
+    {
+      "id": "ch12-q10",
+      "type": "mcq",
+      "topic": "Topic 2: Bohr Postulates & Orbital Kinematics (r, v, T, L)",
+      "source": "2025-26 Main (55/2/1) Q4",
+      "question": "In Bohr model of hydrogen atom, for large values of $n$, the distance between the consecutive orbits is proportional to:",
+      "options": [
+        "$\\sqrt{n}$",
+        "$n$",
+        "$n^2$",
+        "$n^3$."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) n (r_{n+1} - r_n = (2n+1)a0 ~ 2n a0)"
+    },
+    {
+      "id": "ch12-q11",
+      "type": "mcq",
+      "topic": "Topic 2: Bohr Postulates & Orbital Kinematics (r, v, T, L)",
+      "source": "2023-24 Main (55/3/1) Q11",
+      "question": "An electron makes a transition from $n = 2$ level to $n = 1$ level in the Bohr model of a hydrogen atom. Its period of revolution:",
+      "options": [
+        "increases by $87.5%$",
+        "decreases by $87.5%$",
+        "increases by $43.75%$",
+        "decreases by $43.75%$."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) decreases by 87.5% (T propto n^3 => T1 = T2/8)"
+    },
+    {
+      "id": "ch12-q12",
+      "type": "mcq",
+      "topic": "Topic 2: Bohr Postulates & Orbital Kinematics (r, v, T, L)",
+      "source": "2025-26 Main (55/5/1) Q10; Comp 2025-26 (55/7/1) Q8",
+      "question": "The energy of an electron in an orbit in a hydrogen atom (Bohr model) is $-3.4\\text{ eV}$. Its angular momentum in this orbit is:",
+      "options": [
+        "$h/\\pi$",
+        "$h/(2\\pi)$",
+        "$h/(4\\pi)$",
+        "$2h/\\pi$."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) h/pi (E = -3.4 eV => n = 2 => L = 2h/(2pi) = h/pi)"
+    },
+    {
+      "id": "ch12-q13",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Bohr Postulates & Orbital Kinematics (r, v, T, L)",
+      "source": "2024-25 Main (55/2/1) Q14",
+      "assertion": "In Bohr model of hydrogen atom, the angular momentum of an electron in $n^{\\text{th}}$ orbit is proportional to the square root of its orbit radius $r_n$.",
+      "reason": "According to Bohr model, electron can jump to its nearest orbits only.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A true, R false (L_n propto n propto sqrt(r_n))"
+    },
+    {
+      "id": "ch12-q14",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Bohr Postulates & Orbital Kinematics (r, v, T, L)",
+      "source": "Comp 2025-26 (55/7/1) Q14",
+      "assertion": "The ratio of the speeds of the electron in the second to that in the third orbit in Bohr's hydrogen atom is $3/2$.",
+      "reason": "The speed of the electron in $n^{\\text{th}}$ permitted orbit in hydrogen atom varies proportional to $1/n$ i.e. $v_n \\propto 1/n$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch12-q15",
+      "type": "mcq",
+      "topic": "Topic 3: Electron Energy (K, U, E) & Ionisation",
+      "source": "SQP 2023-24 Q12; SQP 2025-26 Q13; 2025-26 Main (55/1/1) Q16",
+      "question": "[High-Freq] The energy of an electron in $n^{\\text{th}}$ orbit of hydrogen atom is $E_n = -13.6/n^2\\text{ eV}$. The negative sign of energy indicates that:",
+      "options": [
+        "electron is free",
+        "electron is bound to the nucleus",
+        "$K = U$",
+        "atom is radiating. [Also SQP 2025–26 Q13 & 2025–26 55/1/1 Q16 A–R: negative/discrete $E_n$ vs Coulomb centripetal force $\\Rightarrow$ (B).]"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) Electron is bound to nucleus; A-R variants: (B) Both true, R not explanation of A"
+    },
+    {
+      "id": "ch12-q16",
+      "type": "mcq",
+      "topic": "Topic 3: Electron Energy (K, U, E) & Ionisation",
+      "source": "2022-23 Main (55/4/1) Q13; 2023-24 Main (55/5/1) Q9",
+      "question": "(i) The potential energy of an electron in the second excited state ($n=3$) in hydrogen atom is:",
+      "options": [
+        "$-3.4\\text{ eV}$",
+        "$-3.02\\text{ eV}$",
+        "$-1.51\\text{ eV}$",
+        "$-6.8\\text{ eV}$. \\textit{[Also 2023–24 55/5/1 Q9: $K$ and $U$ in first excited state ($n=2$) $\\Rightarrow$ (C) $3.4\\text{ eV}, -6.8\\text{ eV}$.]}"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) -3.02 eV (n=3); 2023-24 Q9: (C) 3.4 eV, -6.8 eV (n=2)"
+    },
+    {
+      "id": "ch12-q17",
+      "type": "mcq",
+      "topic": "Topic 3: Electron Energy (K, U, E) & Ionisation",
+      "source": "2024-25 Main (55/2/1) Q11",
+      "question": "The energy of an electron in a hydrogen atom in ground state is $-13.6\\text{ eV}$. Its energy in an orbit corresponding to quantum number $n$ is $-0.544\\text{ eV}$. The value of $n$ is:",
+      "options": [
+        "$2$",
+        "$3$",
+        "$4$",
+        "$5$."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) 5 (n^2 = 13.6 / 0.544 = 25)"
+    },
+    {
+      "id": "ch12-q18",
+      "type": "mcq",
+      "topic": "Topic 3: Electron Energy (K, U, E) & Ionisation",
+      "source": "Comp 2023-24 (55/S/1) Q10",
+      "question": "An electron makes a transition from orbit $n = 2$ to orbit $n = 1$, in Bohr's model of hydrogen atom. Consider change in magnitudes of its kinetic energy ($K$) and potential energy ($U$):",
+      "options": [
+        "$K$ increases and $U$ decreases",
+        "$K$ decreases and $U$ increases",
+        "Both $K$ and $U$ decrease",
+        "Both $K$ and $U$ increase."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both |K| and |U| increase (both scale as 1/n^2)"
+    },
+    {
+      "id": "ch12-q19",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Electron Energy (K, U, E) & Ionisation",
+      "source": "2024-25 Main (55/1/1) Q16",
+      "assertion": "The potential energy of an electron revolving in any stationary orbit in a hydrogen atom is positive.",
+      "reason": "The total energy of a charged particle is always positive.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (both U and E are negative for bound electron)"
+    },
+    {
+      "id": "ch12-q20",
+      "type": "mcq",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "2022-23 Main (55/5/1) Q10",
+      "question": "The diagram shows four energy levels of an electron in Bohr model of hydrogen atom. Identify the transition in which the emitted photon will have the highest energy:",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "IV."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) I (n=3 -> n=1, dE = 12.09 eV)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch12/ch12_m22_55_5_1_q10.webp"
+      ]
+    },
+    {
+      "id": "ch12-q21",
+      "type": "mcq",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "SQP 2025-26 Q7; 2024-25 Main (55/7/1) Q10",
+      "question": "Which of the following transitions in the given diagram corresponds to the emission of radiation of the maximum wavelength?",
+      "options": [
+        "I",
+        "III",
+        "IV",
+        "VI. [Also 2024–25 55/7/1 Q10 (text): max wavelength among $4\\to 3, 3\\to 2, 2\\to 1, 3\\to 1$ $\\Rightarrow$ (A) $n=4\\to 3$.]"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) IV (n=3 -> n=2 emission, smallest downward dE); 2024-25 Q10: (A) n=4 -> n=3",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch12/ch12_sqp25_q7.webp"
+      ]
+    },
+    {
+      "id": "ch12-q22",
+      "type": "mcq",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "2023-24 Main (55/1/1) Q9; 2023-24 Main (55/4/1) Q12; 2025-26 Main (55/4/1) Q11",
+      "question": "[High-Freq] (i) The transition giving rise to the second spectral line of the Balmer series corresponds to:",
+      "options": [
+        "$n_f=2, n_i=3$",
+        "$n_f=3, n_i=4$",
+        "$n_f=2, n_i=4$",
+        "$n_f=2, n_i=\\infty$. [Also 2025–26 55/4/1 Q11: Paschen series lies in (A) infrared; 2023–24 55/4/1 Q12: shorter-wavelength Balmer lines appear (D) closer together and weaker.]"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) nf=2, ni=4; Paschen: (A) IR; Balmer trend: (D) closer & weaker"
+    },
+    {
+      "id": "ch12-q23",
+      "type": "mcq",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "2024-25 Main (55/2/1) Q10",
+      "question": "Atomic spectral emission lines of hydrogen atom are incident on a zinc surface. The lines which can emit photoelectrons from the surface are members of:",
+      "options": [
+        "Balmer series",
+        "Paschen series",
+        "Lyman series",
+        "Neither Balmer, nor Paschen nor Lyman series."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) Lyman series (UV photons 10.2-13.6 eV > zinc work function ~4.3 eV)"
+    },
+    {
+      "id": "ch12-q24",
+      "type": "mcq",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "2022-23 Main (55/1/1) Q11",
+      "question": "Hydrogen atom initially in the ground state absorbs a photon which excites it to $n = 5$ level. The wavelength of the photon is:",
+      "options": [
+        "$975\\text{ nm}$",
+        "$740\\text{ nm}$",
+        "$523\\text{ nm}$",
+        "$95\\text{ nm}$."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) 95 nm (dE = 13.06 eV)"
+    },
+    {
+      "id": "ch12-q25",
+      "type": "mcq",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "2022-23 Main (55/2/1) Q11; 2025-26 Main (55/2/1) Q12",
+      "question": "A hydrogen atom makes a transition from $n = 5$ to $n = 1$ orbit, emitting a photon of wavelength $\\lambda$. The wavelength of photon emitted when it makes a transition from $n = 5$ to $n = 2$ orbit is:",
+      "options": [
+        "$\\frac{8}{7}\\lambda$",
+        "$\\frac{16}{7}\\lambda$",
+        "$\\frac{24}{7}\\lambda$",
+        "$\\frac{32}{7}\\lambda$."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) (32/7) lambda"
+    },
+    {
+      "id": "ch12-q26",
+      "type": "mcq",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "2022-23 Main (55/3/1) Q12",
+      "question": "The ratio of maximum frequency and minimum frequency of light emitted in Balmer series of hydrogen spectrum, in Bohr's model is:",
+      "options": [
+        "$11/9$",
+        "$9/5$",
+        "$11/7$",
+        "$16/7$."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) 9/5 ((1/4) / (5/36) = 9/5)"
+    },
+    {
+      "id": "ch12-q27",
+      "type": "mcq",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "2023-24 Main (55/2/1) Q9",
+      "question": "Energy levels $A, B, C$ of an atom satisfy $E_A < E_B < E_C$. If $\\lambda_1, \\lambda_2, \\lambda_3$ are the wavelengths for $C \\to B$, $B \\to A$, and $C \\to A$ respectively, then:",
+      "options": [
+        "$\\lambda_1^2 + \\lambda_2^2 = \\lambda_3^2$",
+        "$\\frac{1}{\\lambda_1} + \\frac{1}{\\lambda_2} = \\frac{1}{\\lambda_3}$",
+        "$\\lambda_1 + \\lambda_2 + \\lambda_3 = 0$",
+        "$\\lambda_1 + \\lambda_2 = \\lambda_3$."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) 1/lambda1 + 1/lambda2 = 1/lambda3"
+    },
+    {
+      "id": "ch12-q28",
+      "type": "assertion-reason",
+      "topic": "Topic 4: Hydrogen Line Spectra & Transitions",
+      "source": "SQP 2024-25 Q14; 2024-25 Main (55/5/1) Q15",
+      "assertion": "In a hydrogen atom there is only one electron, yet its emission spectrum shows many lines.",
+      "reason": "In a sample of hydrogen there are many atoms whose electrons occupy different orbits, allowing many transitions. [Also 2024–25 55/5/1 Q15 A–R: Balmer ends at ground state / only successive jumps $\\Rightarrow$ (D) Both false.]",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both true, R explains A; 2024-25 Q15: (D) Both false"
+    }
+  ]
+}

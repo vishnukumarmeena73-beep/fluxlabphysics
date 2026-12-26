@@ -1,0 +1,444 @@
+{
+  "chapterNo": 2,
+  "totalQuestions": 28,
+  "mcqCount": 22,
+  "arCount": 6,
+  "questions": [
+    {
+      "id": "ch02-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "SQP 2022-23 Q2",
+      "question": "The electric potential on the axis of an electric dipole at a distance $r$ from its centre is $V$. Then the potential at a point at the same distance on its equatorial line will be:",
+      "options": [
+        "$2V$",
+        "$-V$",
+        "$V/2$",
+        "Zero"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(iv)"
+    },
+    {
+      "id": "ch02-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "SQP 2022-23 Q15",
+      "question": "The electric potential $V$ as a function of distance $X$ is shown in the first figure. The graph of the magnitude of electric field intensity $E$ as a function of $X$ is shown in the options figure below:",
+      "options": [
+        "Graph (i)",
+        "Graph (ii)",
+        "Graph (iii)",
+        "Graph (iv)"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(i)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch02/sqp23_q15_v.webp",
+        "/pyq-quiz-diagrams/ch02/sqp23_q15_opts.webp"
+      ]
+    },
+    {
+      "id": "ch02-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "SQP 2023-24 Q1",
+      "question": "Which of the following is not the property of an equipotential surface?",
+      "options": [
+        "They do not cross each other.",
+        "The work done in carrying a charge from one point to another on an equipotential surface is zero.",
+        "For a uniform electric field, they are concentric spheres.",
+        "They can be imaginary spheres."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)"
+    },
+    {
+      "id": "ch02-q04",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "SQP 2023-24 Q15",
+      "assertion": "An electron has a higher potential energy when it is at a location associated with a negative value of potential and has a lower potential energy when at a location associated with a positive potential.",
+      "reason": "Electrons move from a region of higher potential to a region of lower potential.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)"
+    },
+    {
+      "id": "ch02-q05",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "SQP 2024-25 Q1",
+      "question": "A uniform electric field pointing in positive $x$-direction exists in a region. Let $A$ be the origin, $B$ be the point on the $x$-axis at $x = +1\\text{ cm}$ and $C$ be the point on the $y$-axis at $y = +1\\text{ cm}$. Then the potentials at points $A$, $B$ and $C$ satisfy:",
+      "options": [
+        "$V_A < V_B$",
+        "$V_A > V_B$",
+        "$V_A < V_C$",
+        "$V_A > V_C$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch02-q06",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2024-25 Comp (55/S/1) Q13",
+      "assertion": "Electrostatic force is a conservative force.",
+      "reason": "In an electrostatic field, the work done between two points per unit positive charge depends on the path followed.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch02-q07",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2025-26 Comp (55/7/1) Q1",
+      "question": "Assume that the surface charge density of the Earth is $1$ electron charge/$\\text{m}^2$. The potential of the Earth's surface (radius $6400\\text{ km}$) will be:",
+      "options": [
+        "$-0.12\\text{ V}$",
+        "$-0.21\\text{ V}$",
+        "$+2.1\\text{ V}$",
+        "$+1.2\\text{ V}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch02-q08",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2022-23 Main (55/2/1) Q2",
+      "question": "A point $P$ lies at a distance $x$ from the midpoint of an electric dipole on its axis. The electric potential at point $P$ is proportional to:",
+      "options": [
+        "$\\frac{1}{x^2}$",
+        "$\\frac{1}{x^3}$",
+        "$\\frac{1}{x^4}$",
+        "$\\frac{1}{x^{1/2}}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch02-q09",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2022-23 Main (55/2/1) Q17",
+      "assertion": "Work done in moving a charge around a closed path in an electric field is always zero.",
+      "reason": "Electrostatic force is a conservative force.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch02-q10",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2023-24 Main (55/3/1) Q1",
+      "question": "Consider a group of charges $q_1, q_2, q_3, \\dots$ such that $\\sum q \\neq 0$. Then equipotentials at a large distance due to this group are approximately:",
+      "options": [
+        "Plane",
+        "Spherical surface",
+        "Paraboloidal surface",
+        "Ellipsoidal surface"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch02-q11",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2023-24 Main (55/3/1) Q2",
+      "question": "A proton is taken from point $P_1$ to point $P_2$, both located in an electric field. The potentials at points $P_1$ and $P_2$ are $-5\\text{ V}$ and $+5\\text{ V}$ respectively. Assuming that kinetic energies of the proton at points $P_1$ and $P_2$ are zero, the work done on the proton is:",
+      "options": [
+        "$-1.6 \\times 10^{-18}\\text{ J}$",
+        "$1.6 \\times 10^{-18}\\text{ J}$",
+        "Zero",
+        "$0.8 \\times 10^{-18}\\text{ J}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch02-q12",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2023-24 Main (55/4/1) Q1",
+      "question": "Two charges $+q$ each are kept $2a$ distance apart. A third charge $-2q$ is placed midway between them. The potential energy of the system is:",
+      "options": [
+        "$\\frac{q^2}{8\\pi\\varepsilon_0 a}$",
+        "$-\\frac{6q^2}{8\\pi\\varepsilon_0 a}$",
+        "$-\\frac{7q^2}{8\\pi\\varepsilon_0 a}$",
+        "$\\frac{9q^2}{8\\pi\\varepsilon_0 a}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch02-q13",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2023-24 Main (55/5/1) Q13",
+      "assertion": "Equal amount of positive and negative charges are distributed uniformly on two halves of a thin circular ring as shown in figure. The resultant electric field at the centre $O$ of the ring is along $OC$.",
+      "reason": "It is so because the net potential at $O$ is not zero.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch02/m24_5_q13.webp"
+      ]
+    },
+    {
+      "id": "ch02-q14",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2024-25 Main (55/5/1) Q2",
+      "question": "The electric field at a point in a region is given by $\\vec{E} = \\alpha \\frac{\\vec{r}}{|\\vec{r}|^3}$, where $\\alpha$ is a constant and $r$ is the distance of the point from the origin. The magnitude of potential of the point is:",
+      "options": [
+        "$\\frac{\\alpha}{r}$",
+        "$\\frac{\\alpha r^2}{2}$",
+        "$\\frac{\\alpha}{2r^2}$",
+        "$-\\frac{\\alpha}{r}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch02-q15",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2024-25 Main (55/7/1) Q1",
+      "question": "Two horizontal plates, separated by $1\\text{ cm}$, are arranged one above the other. A particle of mass $5\\text{ mg}$ and charge $2\\text{ nC}$ is released in air between the plates. The potential difference that should be applied to the plates so that the particle remains suspended between them is:",
+      "options": [
+        "$250\\text{ V}$",
+        "$200\\text{ V}$",
+        "$100\\text{ V}$",
+        "$50\\text{ V}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch02-q16",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2025-26 Main (55/1/1) Q1",
+      "question": "In a region, the electric potential varies as $V = 10 - 50x$, where $V$ is in volts and $x$ in metres. The electric field in the region is:",
+      "options": [
+        "$10\\text{ N/C}$ along $+x$",
+        "$10\\text{ N/C}$ along $-x$",
+        "$50\\text{ N/C}$ along $+x$",
+        "$50\\text{ N/C}$ along $-x$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch02-q17",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2025-26 Main (55/2/1) Q1",
+      "question": "Three point charges $2q$, $-2q$ and $q$ are kept at the vertices of an equilateral triangle of side $l$. The potential energy of the system is:",
+      "options": [
+        "zero",
+        "$-\\frac{2q^2}{\\pi\\varepsilon_0 l}$",
+        "$\\frac{q^2}{2\\pi\\varepsilon_0 l}$",
+        "$-\\frac{q^2}{\\pi\\varepsilon_0 l}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch02-q18",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2025-26 Main (55/4/1) Q13",
+      "assertion": "The work done in taking a unit charge around a closed loop of an electric circuit involving cells and resistors in the loop is zero.",
+      "reason": "The potential at a point depends on the location of the point in the loop. After completing one round, the charge comes back to the point of start.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch02-q19",
+      "type": "mcq",
+      "topic": "Topic 1: Electrostatic Potential, Equipotential Surfaces & Potential Energy",
+      "source": "2025-26 Main (55/5/1) Q2",
+      "question": "The figure represents the variation of the electric potential $V$ at a point in a region of space as a function of its position along the $x$-axis. A charged particle will experience the maximum force at:",
+      "options": [
+        "$P$",
+        "$Q$",
+        "$R$",
+        "$S$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch02/m26_5_q2.webp"
+      ]
+    },
+    {
+      "id": "ch02-q20",
+      "type": "mcq",
+      "topic": "Topic 2: Electrostatics of Conductors, Dielectrics & Polarisation",
+      "source": "SQP 2024-25 Q2",
+      "question": "A conducting wire connects two charged conducting spheres of radii $r_1$ and $r_2$ such that they attain equilibrium with respect to each other. The distance of separation between the two spheres is very large as compared to either of their radii. The ratio of the magnitudes of the electric fields at the surfaces of the spheres of radii $r_1$ and $r_2$ is:",
+      "options": [
+        "$\\frac{r_1}{r_2}$",
+        "$\\frac{r_2}{r_1}$",
+        "$\\frac{r_2^2}{r_1^2}$",
+        "$\\frac{r_1^2}{r_2^2}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch02-q21",
+      "type": "mcq",
+      "topic": "Topic 2: Electrostatics of Conductors, Dielectrics & Polarisation",
+      "source": "SQP 2025-26 Q1",
+      "question": "If a charged hollow sphere and a solid sphere of aluminum and copper of equal radii are in electrostatic equilibrium, then which of the following statements is true?",
+      "options": [
+        "Both the spheres are having equal charges.",
+        "The hollow sphere will have more charge than solid sphere at its surface.",
+        "The aluminum sphere will have more charge on its surface than copper sphere.",
+        "If hollow sphere is also made up of aluminum then it will have more charge."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch02-q22",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Electrostatics of Conductors, Dielectrics & Polarisation",
+      "source": "SQP 2026-27 Q16",
+      "assertion": "If a conductor is placed in an external electric field, the electric field inside the conductor becomes infinity in electrostatic equilibrium.",
+      "reason": "Free electrons inside the conductor rearrange themselves in such a way that the internal electric field is in the same direction as that of the external field.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch02-q23",
+      "type": "mcq",
+      "topic": "Topic 2: Electrostatics of Conductors, Dielectrics & Polarisation",
+      "source": "2025-26 Main (55/1/1) Q2",
+      "question": "A conducting wire connects two charged metallic spheres $A$ and $B$ of radii $r_1$ and $r_2$ respectively. The distance between the spheres is very large compared to their radii. The ratio of electric fields $(E_A / E_B)$ at the surfaces of spheres $A$ and $B$ will be:",
+      "options": [
+        "$\\frac{r_1}{r_2}$",
+        "$\\frac{r_2}{r_1}$",
+        "$\\frac{r_1^2}{r_2^2}$",
+        "$\\frac{r_2^2}{r_1^2}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch02-q24",
+      "type": "mcq",
+      "topic": "Topic 2: Electrostatics of Conductors, Dielectrics & Polarisation",
+      "source": "2025-26 Main (55/2/1) Q2",
+      "question": "Two metal spheres of radii $r_1$ and $r_2$ ($> r_1$) having charges $q_1$ and $q_2$ respectively kept in air, are brought in contact. Which of the following statements is not correct?",
+      "options": [
+        "The total charge of the two spheres is conserved.",
+        "Both spheres attain the same potential.",
+        "The final potential of the system equals $\\frac{1}{4\\pi\\varepsilon_0}\\frac{(q_1 + q_2)}{(r_1 + r_2)}$.",
+        "The final potential of the system equals $\\frac{1}{4\\pi\\varepsilon_0}\\frac{(q_1 + q_2)(r_1 + r_2)}{r_1 r_2}$."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch02-q25",
+      "type": "mcq",
+      "topic": "Topic 3: Capacitors, Combinations, Dielectrics in Capacitors & Energy Stored",
+      "source": "2023-24 Comp (55/S/1) Q12",
+      "question": "A parallel plate capacitor is charged by a battery. The battery is then disconnected and the plates of the charged capacitor are then moved farther apart. In the process:",
+      "options": [
+        "the charge on the capacitor increases.",
+        "the potential difference across the plates decreases.",
+        "the capacitance of the capacitor increases.",
+        "the electrostatic energy stored in the capacitor increases."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch02-q26",
+      "type": "mcq",
+      "topic": "Topic 3: Capacitors, Combinations, Dielectrics in Capacitors & Energy Stored",
+      "source": "2022-23 Main (55/5/1) Q12",
+      "question": "Three capacitors, each of $4\\ \\mu\\text{F}$, are to be connected in such a way that the effective capacitance of the combination is $6\\ \\mu\\text{F}$. This can be achieved by connecting:",
+      "options": [
+        "All three in parallel",
+        "All three in series",
+        "Two of them connected in series and the combination in parallel to the third.",
+        "Two of them connected in parallel and the combination in series to the third."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch02-q27",
+      "type": "mcq",
+      "topic": "Topic 3: Capacitors, Combinations, Dielectrics in Capacitors & Energy Stored",
+      "source": "2023-24 Main (55/1/1) Q2",
+      "question": "Ten capacitors, each of capacitance $1\\ \\mu\\text{F}$, are connected in parallel to a source of $100\\text{ V}$. The total energy stored in the system is equal to:",
+      "options": [
+        "$10^{-2}\\text{ J}$",
+        "$10^{-3}\\text{ J}$",
+        "$0.5 \\times 10^{-3}\\text{ J}$",
+        "$5.0 \\times 10^{-2}\\text{ J}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch02-q28",
+      "type": "mcq",
+      "topic": "Topic 3: Capacitors, Combinations, Dielectrics in Capacitors & Energy Stored",
+      "source": "2024-25 Main (55/5/1) Q1",
+      "question": "A metal sheet is inserted between the plates of a parallel plate capacitor of capacitance $C$. If the sheet partly occupies the space between the plates, the capacitance:",
+      "options": [
+        "remains $C$",
+        "becomes greater than $C$",
+        "becomes less than $C$",
+        "becomes zero"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    }
+  ]
+}

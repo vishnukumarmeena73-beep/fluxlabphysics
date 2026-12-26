@@ -1,0 +1,522 @@
+{
+  "chapterNo": 6,
+  "totalQuestions": 33,
+  "mcqCount": 29,
+  "arCount": 4,
+  "questions": [
+    {
+      "id": "ch06-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2024-25 Main (55/7/1) Q3",
+      "question": "A rectangular coil of area $A$ is kept in a uniform magnetic field $\\vec{B}$ such that the plane of the coil makes an angle $\\alpha$ with $\\vec{B}$. The magnetic flux linked with the coil is:",
+      "options": [
+        "$BA \\sin\\alpha$",
+        "$BA \\cos\\alpha$",
+        "$BA$",
+        "zero"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch06-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2023-24 Main (55/2/1) Q4",
+      "question": "A circular coil of radius $10\\text{ cm}$ is placed in a magnetic field $\\vec{B} = (1.0\\hat{i} + 0.5\\hat{j})\\text{ mT}$ such that the outward unit vector normal to the surface of the coil is $(0.6\\hat{i} + 0.8\\hat{j})$. The magnetic flux linked with the coil is:",
+      "options": [
+        "$0.314\\text{ }\\mu\\text{Wb}$",
+        "$3.14\\text{ }\\mu\\text{Wb}$",
+        "$31.4\\text{ }\\mu\\text{Wb}$",
+        "$1.256\\text{ }\\mu\\text{Wb}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch06-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2025-26 Main (55/5/1) Q4",
+      "question": "The magnetic flux through a loop placed in a magnetic field can be changed by changing:",
+      "options": [
+        "area of the loop only",
+        "the value of magnetic field only",
+        "orientation of the loop in the magnetic field only",
+        "any one or more of the factors given in (A), (B) and (C)"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch06-q04",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2025-26 Main (55/2/1) Q8",
+      "question": "The magnetic flux $\\phi$ (in Wb) linked with a coil is related to time $t$ (in s) as $\\phi = 5At^2 + Bt - 2C$. The SI units of $A$ and $B$ are respectively:",
+      "options": [
+        "$\\text{Wb s}^2, \\text{Wb s}$",
+        "$\\text{Wb s}^{-1}, \\text{Wb}$",
+        "$\\text{Wb s}^{-2}, \\text{Wb s}^{-1}$",
+        "$\\text{Wb s}^{-1}, \\text{Wb s}^{-2}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch06-q05",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2025-26 Main (55/4/1) Q4",
+      "question": "The dimensions of the rate of change of magnetic flux are:",
+      "options": [
+        "$[M L T^{-3} A]$",
+        "$[M L^2 T^{-3} A^{-1}]$",
+        "$[M L^2 T^{-2} A^{-1}]$",
+        "$[M L^2 T^{-3} A^{-2}]$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch06-q06",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2025-26 Comp (55/7/1) Q13",
+      "assertion": "If $\\vec{B}$ be the magnetic field at a small patch of vector area $d\\vec{S}$, then the magnetic flux through the patch will be $\\vec{B} \\cdot d\\vec{S}$.",
+      "reason": "The magnetic flux is a scalar quantity.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch06-q07",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2023-24 Main (55/4/1) Q8",
+      "question": "A circular loop $A$ of radius $R$ carries a current $I$. Another circular loop $B$ of radius $r \\left(= \\frac{R}{20}\\right)$ is placed concentrically in the plane of $A$. The magnetic flux linked with loop $B$ is proportional to:",
+      "options": [
+        "$R$",
+        "$\\sqrt{R}$",
+        "$R^{3/2}$",
+        "$R^2$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch06-q08",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2024-25 Comp (55/S/1) Q8",
+      "question": "A rectangular loop of area vector $\\vec{A} = [\\hat{i} + \\sqrt{3}\\,\\hat{j}] \\times 10^{-2}\\text{ m}^2$ is placed in a magnetic field $\\vec{B} = [4.0t^2 + 2.0]\\hat{i}$, where $B$ is in tesla and $t$ in seconds. At $t = 1.0\\text{ s}$, the magnitude of induced emf in the loop is:",
+      "options": [
+        "$80\\text{ mV}$",
+        "$0.11\\text{ V}$",
+        "$0.22\\text{ V}$",
+        "$0.8\\text{ V}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch06-q09",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2024-25 Main (55/5/1) Q6",
+      "question": "The magnetic flux linked with a coil changes with time $t$ as $\\phi = (8t^2 + 5t + 7)$, where $t$ is in seconds and $\\phi$ is in Wb. The value of emf induced in the coil at $t = 4\\text{ s}$ is:",
+      "options": [
+        "$32\\text{ V}$",
+        "$37\\text{ V}$",
+        "$64\\text{ V}$",
+        "$69\\text{ V}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch06-q10",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2022-23 Main (55/5/1) Q4",
+      "question": "A square shaped coil of side $10\\text{ cm}$, having $100$ turns is placed perpendicular to a magnetic field which is increasing at $1\\text{ T/s}$. The induced emf in the coil is:",
+      "options": [
+        "$0.1\\text{ V}$",
+        "$0.5\\text{ V}$",
+        "$0.75\\text{ V}$",
+        "$1.0\\text{ V}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch06-q11",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2023-24 Main (55/4/1) Q11",
+      "question": "A coil of $N$ turns is placed in a magnetic field $\\vec{B}$ such that $\\vec{B}$ is perpendicular to the plane of the coil. $\\vec{B}$ changes with time as $B = B_0 \\cos\\left(\\frac{2\\pi}{T}t\\right)$ where $T$ is time period. The magnitude of emf induced in the coil will be maximum at (here, $n = 1, 2, 3, 4, \\ldots$):",
+      "options": [
+        "$t = \\frac{nT}{8}$",
+        "$t = \\frac{nT}{4}$",
+        "$t = \\frac{nT}{2}$",
+        "$t = nT$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch06-q12",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2024-25 Main (55/1/1) Q4",
+      "question": "A coil has $100$ turns, each of area $0.05\\text{ m}^2$ and total resistance $1.5\\text{ }\\Omega$. It is inserted at an instant in a magnetic field of $90\\text{ mT}$, with its axis parallel to the field. The charge induced in the coil at that instant is:",
+      "options": [
+        "$3.0\\text{ mC}$",
+        "$0.30\\text{ C}$",
+        "$0.45\\text{ C}$",
+        "$1.5\\text{ C}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch06-q13",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "SQP 2023-24 Q11",
+      "question": "In a coil of resistance $100\\text{ }\\Omega$, a current is induced by changing the magnetic flux through it. The variation of current with time is as shown in the figure. The magnitude of change in flux through the coil is:",
+      "options": [
+        "$200\\text{ Wb}$",
+        "$275\\text{ Wb}$",
+        "$225\\text{ Wb}$",
+        "$250\\text{ Wb}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch06/ch6_sqp23_q11.webp"
+      ]
+    },
+    {
+      "id": "ch06-q14",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2024-25 Comp (55/S/1) Q5",
+      "question": "Whenever a magnet is moved either towards or away from a conducting coil, an emf is induced whose magnitude is independent of the:",
+      "options": [
+        "number of turns in the coil",
+        "resistance of the coil",
+        "speed with which the magnet is moved",
+        "area of the coil"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch06-q15",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2025-26 Main (55/5/1) Q13",
+      "assertion": "Induced emf produced in a coil will be more when the magnetic flux linked with the coil is more.",
+      "reason": "Induced emf produced is directly proportional to the magnetic flux.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch06-q16",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2024-25 Main (55/1/1) Q13",
+      "assertion": "It is difficult to move a magnet into a coil of large number of turns when the circuit of the coil is closed.",
+      "reason": "The direction of induced current in a coil with its circuit closed, due to motion of a magnet, is such that it opposes the cause.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch06-q17",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2022-23 Main (55/4/1) Q9",
+      "question": "The direction of induced current in the loop $abc$ is:",
+      "options": [
+        "along $abc$ if $I$ decreases",
+        "along $acb$ if $I$ increases",
+        "along $abc$ if $I$ is constant",
+        "along $abc$ if $I$ increases"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch06/ch6_m22_55_4_1_q9.webp"
+      ]
+    },
+    {
+      "id": "ch06-q18",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2025-26 Main (55/2/1) Q10",
+      "question": "A magnet held vertically, with its north pole down is dropped along the axis of a closed solenoid placed vertically on a table. If the observer looks down from the top:",
+      "options": [
+        "the induced current will flow in the anticlockwise direction.",
+        "the induced current will flow in the clockwise direction.",
+        "no induced current will flow in the solenoid.",
+        "the magnet will fall with a constant velocity."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch06-q19",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2024-25 Main (55/6/1) Q7",
+      "question": "A vertically held bar magnet is dropped along the axis of a copper ring having a cut as shown in the diagram. The acceleration of the falling magnet is:",
+      "options": [
+        "zero",
+        "less than $g$",
+        "$g$",
+        "greater than $g$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch06/ch6_m24_55_6_1_q7.webp"
+      ]
+    },
+    {
+      "id": "ch06-q20",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "SQP 2025-26 Q9",
+      "question": "Two small identical magnets are allowed to fall freely, one through a vertical solenoid of $20\\text{ m}$ made up of copper and another in air through the same vertical distance. The time taken by the two magnets to fall will be:",
+      "options": [
+        "same in both the cases.",
+        "more for the magnet falling in air.",
+        "more for the magnet falling through the solenoid.",
+        "infinite."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch06-q21",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "SQP 2026-27 Q3",
+      "question": "An infinitely long cylinder is kept parallel to a uniform magnetic field $B$ directed along negative $y$-axis. What will be the direction of induced current as seen from the $y$-axis?",
+      "options": [
+        "clockwise of the negative $y$-axis",
+        "anticlockwise of the negative $y$-axis",
+        "no current will be induced",
+        "along the direction of the magnetic field"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch06-q22",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2022-23 Comp (55/C/1) Q14",
+      "question": "A planar loop is rotated in a magnetic field about an axis perpendicular to the field. The polarity of induced emf changes once in each:",
+      "options": [
+        "$1$ revolution",
+        "$\\frac{1}{2}$ revolution",
+        "$\\frac{1}{4}$ revolution",
+        "$\\frac{3}{4}$ revolution"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch06-q23",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Flux, Faraday's Laws & Lenz's Law",
+      "source": "2022-23 Main (55/1/1) Q6",
+      "question": "A circular coil of radius $8.0\\text{ cm}$ and $40$ turns is rotated about its vertical diameter with an angular speed of $\\frac{25}{\\pi}\\text{ rad s}^{-1}$ in a uniform horizontal magnetic field of magnitude $3.0 \\times 10^{-2}\\text{ T}$. The maximum emf induced in the coil is:",
+      "options": [
+        "$0.12\\text{ V}$",
+        "$0.15\\text{ V}$",
+        "$0.19\\text{ V}$",
+        "$0.22\\text{ V}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)"
+    },
+    {
+      "id": "ch06-q24",
+      "type": "mcq",
+      "topic": "Topic 2: Motional EMF & Rotating Conductors",
+      "source": "2022-23 Main (55/1/1) Q7",
+      "question": "Figure shows a rectangular conductor $PSRQ$ in which movable arm $PQ$ has a resistance $r$ and resistance of $PSRQ$ is negligible. The magnitude of emf induced when $PQ$ is moved with a velocity $\\vec{v}$ does not depend on:",
+      "options": [
+        "magnetic field ($\\vec{B}$)",
+        "velocity ($\\vec{v}$)",
+        "resistance ($r$)",
+        "length of $PQ$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch06/ch6_m22_55_1_1_q7.webp"
+      ]
+    },
+    {
+      "id": "ch06-q25",
+      "type": "mcq",
+      "topic": "Topic 2: Motional EMF & Rotating Conductors",
+      "source": "2024-25 Main (55/7/1) Q6",
+      "question": "A metal rod of length $50\\text{ cm}$ is held vertically and moved with a velocity of $10\\text{ m/s}$ towards east. The horizontal component of the Earth's magnetic field at the place is $0.4\\text{ G}$. The emf induced across the ends of the rod is:",
+      "options": [
+        "$0.1\\text{ mV}$",
+        "$0.2\\text{ mV}$",
+        "$0.8\\text{ mV}$",
+        "$1.6\\text{ mV}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch06-q26",
+      "type": "mcq",
+      "topic": "Topic 2: Motional EMF & Rotating Conductors",
+      "source": "2025-26 Main (55/4/1) Q5",
+      "question": "Two identical conductors $1$ and $2$ are placed on two frictionless conducting rails $R$ and $S$ in a uniform magnetic field directed vertically downward into the plane of the page. If conductor $1$ is moved with a constant velocity in the direction as shown in figure, the force on conductor $2$ will be along:",
+      "options": [
+        "$-\\hat{i}$",
+        "$-\\hat{j}$",
+        "$\\hat{k}$",
+        "$\\hat{j}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch06/ch6_m25_55_4_1_q5.webp"
+      ]
+    },
+    {
+      "id": "ch06-q27",
+      "type": "mcq",
+      "topic": "Topic 2: Motional EMF & Rotating Conductors",
+      "source": "SQP 2022-23 Q9",
+      "question": "A rectangular, a square, a circular and an elliptical loop, all in the $(x\\text{-}y)$ plane, are moving out of a uniform magnetic field with a constant velocity $\\vec{v} = v\\hat{i}$. The magnetic field is directed along the negative $z$-axis direction. The induced emf, during the passage of these loops out of the field region, will not remain constant for:",
+      "options": [
+        "any of the four loops",
+        "the circular and elliptical loops",
+        "the rectangular, circular and elliptical loops",
+        "only the elliptical loops"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(ii)"
+    },
+    {
+      "id": "ch06-q28",
+      "type": "mcq",
+      "topic": "Topic 3: Self-Induction, Mutual Induction & Magnetic Energy",
+      "source": "2024-25 Main (55/7/1) Q7",
+      "question": "The dimensions of `self-inductance' are:",
+      "options": [
+        "$[M L T^{-2} A^{-2}]$",
+        "$[M L^2 T^{-1} A^{-1}]$",
+        "$[M L^{-1} T^{-2} A^{-2}]$",
+        "$[M L^2 T^{-2} A^{-2}]$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch06-q29",
+      "type": "mcq",
+      "topic": "Topic 3: Self-Induction, Mutual Induction & Magnetic Energy",
+      "source": "2023-24 Main (55/3/1) Q6",
+      "question": "The current in a coil of $15\\text{ mH}$ increases uniformly from zero to $4\\text{ A}$ in $0.004\\text{ s}$. The emf induced in the coil will be:",
+      "options": [
+        "$22.5\\text{ V}$",
+        "$17.5\\text{ V}$",
+        "$15.0\\text{ V}$",
+        "$12.5\\text{ V}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch06-q30",
+      "type": "mcq",
+      "topic": "Topic 3: Self-Induction, Mutual Induction & Magnetic Energy",
+      "source": "2023-24 Main (55/3/1) Q7",
+      "question": "Consider a solenoid of length $l$ and area of cross-section $A$ with fixed number of turns. The self-inductance of the solenoid will increase if:",
+      "options": [
+        "both $l$ and $A$ are increased",
+        "$l$ is decreased and $A$ is increased",
+        "$l$ is increased and $A$ is decreased",
+        "both $l$ and $A$ are decreased"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch06-q31",
+      "type": "mcq",
+      "topic": "Topic 3: Self-Induction, Mutual Induction & Magnetic Energy",
+      "source": "2024-25 Main (55/1/1) Q5",
+      "question": "You are required to design an air-filled solenoid of inductance $0.016\\text{ H}$ having a length $0.81\\text{ m}$ and radius $0.02\\text{ m}$. The number of turns in the solenoid should be:",
+      "options": [
+        "$2592$",
+        "$2866$",
+        "$2976$",
+        "$3140$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch06-q32",
+      "type": "mcq",
+      "topic": "Topic 3: Self-Induction, Mutual Induction & Magnetic Energy",
+      "source": "2023-24 Main (55/5/1) Q5",
+      "question": "Two coils are placed near each other. When the current in one coil is changed at the rate of $5\\text{ A/s}$, an emf of $2\\text{ mV}$ is induced in the other. The mutual inductance of the two coils is:",
+      "options": [
+        "$0.4\\text{ mH}$",
+        "$2.5\\text{ mH}$",
+        "$10\\text{ mH}$",
+        "$2.5\\text{ H}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch06-q33",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Self-Induction, Mutual Induction & Magnetic Energy",
+      "source": "2023-24 Main (55/1/1) Q14",
+      "assertion": "The mutual inductance between two coils is maximum when the coils are wound on each other.",
+      "reason": "The flux linkage between two coils is maximum when they are wound on each other.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    }
+  ]
+}

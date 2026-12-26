@@ -1,0 +1,318 @@
+{
+  "chapterNo": 5,
+  "totalQuestions": 20,
+  "mcqCount": 16,
+  "arCount": 4,
+  "questions": [
+    {
+      "id": "ch05-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Bar Magnet, Magnetic Dipole & Gauss's Law",
+      "source": "2022-23 Comp (55/C/1) Q3",
+      "question": "A bar magnet is cut into two equal halves parallel to its magnetic axis. The physical quantity that remains unchanged is:",
+      "options": [
+        "pole strength",
+        "magnitude of magnetisation",
+        "moment of inertia",
+        "magnetic moment"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch05-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Bar Magnet, Magnetic Dipole & Gauss's Law",
+      "source": "2024-25 Main (55/2/1) Q4",
+      "question": "The magnetic field due to a small magnetic dipole of dipole moment $M$ at a distance $r$ from the centre along the axis of the dipole is given by:",
+      "options": [
+        "$\\frac{\\mu_0}{4\\pi} \\times \\frac{2M}{r^3}$",
+        "$\\frac{\\mu_0}{4\\pi} \\times \\frac{M}{r^3}$",
+        "$\\frac{\\mu_0}{4\\pi} \\times \\frac{M}{2r^3}$",
+        "$\\frac{\\mu_0}{4\\pi} \\times \\frac{2M}{r^2}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch05-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Bar Magnet, Magnetic Dipole & Gauss's Law",
+      "source": "2024-25 Main (55/4/1) Q4",
+      "question": "A bar magnet is initially at right angles to a uniform magnetic field. The magnet is rotated till the torque acting on it becomes one-half of its initial value. The angle through which the bar magnet is rotated is:",
+      "options": [
+        "$30^\\circ$",
+        "$45^\\circ$",
+        "$60^\\circ$",
+        "$75^\\circ$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch05-q04",
+      "type": "mcq",
+      "topic": "Topic 1: Bar Magnet, Magnetic Dipole & Gauss's Law",
+      "source": "SQP 2025-26 Q12",
+      "question": "When we move a magnetic compass from point $P$ to $Q$, then which of the following statements is true?",
+      "options": [
+        "The deflection of the magnetic needle at $P$ and $Q$ will be in the same direction.",
+        "The deflection of the magnetic needle at $P$ and $Q$ will be in the opposite directions.",
+        "The deflection of the magnetic needle at $P$ and $Q$ will be perpendicular to each other.",
+        "The deflection of the magnetic needle at $P$ and $Q$ will be inclined at $45^\\circ$ with respect to each other."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch05/ch5_sqp25_q12.webp"
+      ]
+    },
+    {
+      "id": "ch05-q05",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Bar Magnet, Magnetic Dipole & Gauss's Law",
+      "source": "2025-26 Main (55/1/1) Q13",
+      "assertion": "All atoms have a net magnetic moment.",
+      "reason": "A current loop does not always behave as a magnetic dipole.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch05-q06",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2022-23 Main (55/1/1) Q5",
+      "question": "A diamagnetic substance is brought near the north or south pole of a bar magnet. It will be:",
+      "options": [
+        "repelled by both the poles.",
+        "attracted by both the poles.",
+        "repelled by the north pole and attracted by the south pole.",
+        "attracted by the north pole and repelled by the south pole."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch05-q07",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2022-23 Main (55/4/1) Q3",
+      "question": "The magnetic field lines near a substance are as shown in the figure. The substance is:",
+      "options": [
+        "Copper",
+        "Iron",
+        "Sodium",
+        "Aluminium"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch05/ch5_m22_55_4_1_q3.webp"
+      ]
+    },
+    {
+      "id": "ch05-q08",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2022-23 Main (55/5/1) Q3",
+      "question": "Which of the following has its permeability less than that of free space?",
+      "options": [
+        "Copper",
+        "Aluminium",
+        "Copper chloride",
+        "Nickel"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch05-q09",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2023-24 Comp (55/S/1) Q5",
+      "question": "Which of the following substances has relative magnetic permeability $\\mu_r \\gg 1$?",
+      "options": [
+        "Aluminium",
+        "Copper chloride",
+        "Nickel",
+        "Sodium chloride"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch05-q10",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2023-24 Main (55/4/1) Q6",
+      "question": "The magnetic susceptibility for a diamagnetic material is:",
+      "options": [
+        "small and negative",
+        "small and positive",
+        "large and negative",
+        "large and positive"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch05-q11",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2023-24 Main (55/5/1) Q3",
+      "question": "Which of the following pairs is that of paramagnetic materials?",
+      "options": [
+        "Copper and Aluminium",
+        "Sodium and Calcium",
+        "Lead and Iron",
+        "Nickel and Cobalt"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch05-q12",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2024-25 Main (55/4/1) Q5",
+      "question": "Which one out of the following materials is not paramagnetic?",
+      "options": [
+        "Aluminium",
+        "Sodium Chloride",
+        "Calcium",
+        "Copper Chloride"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch05-q13",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2024-25 Main (55/6/1) Q4",
+      "question": "A piece of a diamagnetic material, free to move when placed in a uniform magnetic field:",
+      "options": [
+        "moves along the field",
+        "moves opposite to the field",
+        "moves perpendicular to the field",
+        "does not move at all"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch05-q14",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2025-26 Main (55/2/1) Q6",
+      "question": "Which of the following materials has positive and small value of magnetic susceptibility?",
+      "options": [
+        "Cu",
+        "Al",
+        "Bi",
+        "Ni"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch05-q15",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "SQP 2022-23 Q6",
+      "question": "If the magnetizing field on a ferromagnetic material is increased, its permeability:",
+      "options": [
+        "decreases",
+        "increases",
+        "remains unchanged",
+        "first decreases and then increases"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(i)"
+    },
+    {
+      "id": "ch05-q16",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "SQP 2023-24 Q6",
+      "question": "The relative magnetic permeability of a substance $X$ is slightly less than unity and that of substance $Y$ is slightly more than unity, then:",
+      "options": [
+        "$X$ is paramagnetic and $Y$ is ferromagnetic",
+        "$X$ is diamagnetic and $Y$ is ferromagnetic",
+        "$X$ and $Y$ both are paramagnetic",
+        "$X$ is diamagnetic and $Y$ is paramagnetic"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch05-q17",
+      "type": "mcq",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "SQP 2026-27 Q8",
+      "question": "A ball of superconducting material is dipped in liquid nitrogen and placed near a bar magnet. The direction of the movement of the ball and the direction of its magnetic moment would be respectively:",
+      "options": [
+        "Towards the bar magnet; Opposite to that of the bar magnet",
+        "Towards the bar magnet; Same direction as that of the bar magnet",
+        "Away from the bar magnet; Same direction as that of the bar magnet",
+        "Away from the bar magnet; Opposite to that of the bar magnet"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch05-q18",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2022-23 Main (55/1/1) Q16",
+      "assertion": "When a bar of copper is placed in an external magnetic field, the field lines get concentrated inside the bar.",
+      "reason": "Copper is a paramagnetic substance.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch05-q19",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2022-23 Main (55/2/1) Q16",
+      "assertion": "Diamagnetic substances exhibit magnetism.",
+      "reason": "Diamagnetic materials do not have permanent magnetic dipole moment.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch05-q20",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Magnetisation & Magnetic Properties of Materials",
+      "source": "2025-26 Main (55/4/1) Q14",
+      "assertion": "When a ferromagnetic substance is heated to high temperature it becomes paramagnetic in nature.",
+      "reason": "The disappearance of magnetisation of a ferromagnet is abrupt and not gradual.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    }
+  ]
+}

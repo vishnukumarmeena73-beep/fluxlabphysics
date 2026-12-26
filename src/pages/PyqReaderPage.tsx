@@ -15,6 +15,7 @@ import {
   PYQ_BANK_CHAPTERS,
   getPyqChapterBySlug,
 } from '../data/pyqBankCatalog';
+import { PyqQuizDeck } from '../components/PyqQuizDeck';
 
 export interface PyqReaderPageProps {
   slug: string;
@@ -236,7 +237,7 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
               }`}
             >
               <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>MCQ &amp; A–R Quiz</span>
+              <span>MCQ &amp; A–R Quiz ({chapter.quizCount})</span>
             </button>
           </div>
 
@@ -305,30 +306,7 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
       {/* Main Content Area */}
       <main className="flex-1 w-full px-3 sm:px-6 py-6 sm:py-8">
         {activeTab === 'quiz' ? (
-          <section className="max-w-2xl mx-auto rounded-[26px] border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] p-8 sm:p-12 text-center shadow-xs space-y-4 mt-4">
-            <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-[#eef4ff] dark:bg-cyan-950/50 border border-indigo-200/70 dark:border-cyan-800/60 text-indigo-700 dark:text-cyan-300">
-              <HelpCircle className="w-6 h-6" aria-hidden="true" />
-            </div>
-            <h2
-              className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"
-              style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
-            >
-              Interactive MCQ &amp; Assertion–Reason Quiz — Coming Soon
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-lg mx-auto">
-              Phase 2 will turn the official objective MCQs and Assertion–Reason items from{' '}
-              <strong className="text-slate-800 dark:text-slate-200">{chapter.title}</strong> into
-              an interactive verifier quiz backed by Official CBSE Answer Keys.
-            </p>
-            <button
-              type="button"
-              onClick={() => setActiveTab('read')}
-              className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0c3b46] dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-bold cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Return to Read-Only Pages</span>
-            </button>
-          </section>
+          <PyqQuizDeck chapter={chapter} />
         ) : (
           <div
             ref={protectedRef}

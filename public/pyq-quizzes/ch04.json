@@ -1,0 +1,896 @@
+{
+  "chapterNo": 4,
+  "totalQuestions": 57,
+  "mcqCount": 45,
+  "arCount": 12,
+  "questions": [
+    {
+      "id": "ch04-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "SQP 2023-24 Q5",
+      "question": "An electron is moving along positive $x$-axis in a magnetic field which is parallel to the positive $y$-axis. In what direction will the magnetic force be acting on the electron?",
+      "options": [
+        "Along $-x$ axis",
+        "Along $-z$ axis",
+        "Along $+z$ axis",
+        "Along $-y$ axis"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch04-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "SQP 2025-26 Q8",
+      "question": "A charged particle is projected along the axis of a current carrying loop. Which of the following statements is true?",
+      "options": [
+        "The acceleration of the charged particle will depend on the velocity with which it is projected.",
+        "The acceleration of the charged particle will depend on the magnitude of the current passing through the coil.",
+        "The acceleration of the charged particle will depend on the radius of the coil.",
+        "The charged particle will move with constant velocity."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch04-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2022-23 Comp (55/C/1) Q2",
+      "question": "An electron with velocity $\\vec{v} = (v_x\\hat{i} + v_y\\hat{j})$ moves through a magnetic field $\\vec{B} = (B_x\\hat{i} - B_y\\hat{j})$. The force $\\vec{F}$ on the electron is ($e$ is the magnitude of its charge):",
+      "options": [
+        "$-e(v_x B_y - v_y B_x)\\hat{k}$",
+        "$e(v_x B_y - v_y B_x)\\hat{k}$",
+        "$-e(v_x B_y + v_y B_x)\\hat{k}$",
+        "$e(v_x B_y + v_y B_x)\\hat{k}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch04-q04",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2023-24 Comp (55/S/1) Q7",
+      "question": "A straight wire of length $1.0\\text{ m}$ is placed along $x$-axis, in a region with magnetic field $\\vec{B} = (3\\hat{i} + 2\\hat{j})\\text{ T}$. A current of $2.0\\text{ A}$ flows in the wire along $+x$ direction. The magnetic force acting on the wire is:",
+      "options": [
+        "$2.0\\text{ N}$, along $z$-axis",
+        "$2.0\\text{ N}$, along $-z$-axis",
+        "$4.0\\text{ N}$, along $z$-axis",
+        "$4.0\\text{ N}$, along $-z$-axis"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q05",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2022-23 Main (55/3/1) Q5",
+      "question": "A particle of mass $m$ and charge $q$ moving with a uniform velocity $\\vec{v} = v_{0x}\\hat{i} + v_{0y}\\hat{j}$ enters a region with a magnetic field $\\vec{B} = B_0\\hat{j}$. After some time, an electric field $\\vec{E} = E_0\\hat{j}$ is also switched on in the region. The resulting path described by the particle will be:",
+      "options": [
+        "a circle in $x$-$z$ plane",
+        "a parabola in $x$-$y$ plane",
+        "a helix with constant pitch",
+        "a helix with increasing pitch"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch04-q06",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2022-23 Main (55/4/1) Q2",
+      "question": "An electron enters a uniform magnetic field with speed $v$. It describes a semicircular path and comes out of the field. The final speed of the electron is:",
+      "options": [
+        "Zero",
+        "$v$",
+        "$\\frac{v}{2}$",
+        "$2v$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch04-q07",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2023-24 Main (55/1/1) Q4",
+      "question": "A loop carrying a current $I$ clockwise is placed in $x$-$y$ plane, in a uniform magnetic field directed along $z$-axis. The tendency of the loop will be to:",
+      "options": [
+        "move along $x$-axis",
+        "move along $y$-axis",
+        "shrink",
+        "expand"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q08",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2023-24 Main (55/1/1) Q5",
+      "question": "A $10\\text{ cm}$ long wire lies along $y$-axis. It carries a current of $1.0\\text{ A}$ in positive $y$-direction. A magnetic field $\\vec{B} = (5\\text{ mT})\\hat{j} - (8\\text{ mT})\\hat{k}$ exists in the region. The force on the wire is:",
+      "options": [
+        "$(0.8\\text{ mN})\\hat{i}$",
+        "$-(0.8\\text{ mN})\\hat{i}$",
+        "$(80\\text{ mN})\\hat{i}$",
+        "$-(80\\text{ mN})\\hat{i}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q09",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2023-24 Main (55/3/1) Q4",
+      "question": "A circular loop of wire, carrying a current $I$ is lying in $xy$-plane with its centre coinciding with the origin. It is subjected to a uniform magnetic field pointing along $+z$-axis. The loop will:",
+      "options": [
+        "move along $x$-axis",
+        "move along $-y$-axis",
+        "move along $z$-axis",
+        "remain stationary"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch04-q10",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2023-24 Main (55/5/1) Q2",
+      "question": "A particle of mass $m$ and charge $q$ describes a circular path of radius $R$ in a magnetic field. If its mass and charge were $2m$ and $\\frac{q}{2}$ respectively, the radius of its path would be:",
+      "options": [
+        "$\\frac{R}{4}$",
+        "$\\frac{R}{2}$",
+        "$2R$",
+        "$4R$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch04-q11",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2024-25 Main (55/1/1) Q3",
+      "question": "A $1\\text{ cm}$ segment of a wire lying along $x$-axis carries current of $0.5\\text{ A}$ along $+x$ direction. A magnetic field $\\vec{B} = (0.4\\text{ mT})\\hat{j} + (0.6\\text{ mT})\\hat{k}$ is switched on in the region. The force acting on the segment is:",
+      "options": [
+        "$(2\\hat{j} + 3\\hat{k})\\text{ mN}$",
+        "$(-3\\hat{j} + 2\\hat{k})\\,\\mu\\text{N}$",
+        "$(6\\hat{j} + 4\\hat{k})\\text{ mN}$",
+        "$(-4\\hat{j} + 6\\hat{k})\\,\\mu\\text{N}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q12",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2024-25 Main (55/4/1) Q3",
+      "question": "A particle having charge $+q$ enters a uniform magnetic field $\\vec{B}$ as shown in the figure. The particle will describe:",
+      "options": [
+        "a circular path in $XZ$ plane",
+        "a semicircular path in $XY$ plane",
+        "a helical path with its axis parallel to $Y$-axis",
+        "a semicircular path in $YZ$ plane"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch04/ch4_m24_5541_q3.webp"
+      ]
+    },
+    {
+      "id": "ch04-q13",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2024-25 Main (55/5/1) Q4",
+      "question": "A charged particle gains a speed of $10^6\\text{ m s}^{-1}$, when accelerated from rest through a potential difference $10\\text{ kV}$. It enters a region of magnetic field of $0.4\\text{ T}$ such that $\\vec{v} \\perp \\vec{B}$. The radius of circular path described by it is:",
+      "options": [
+        "$2.5\\text{ cm}$",
+        "$5\\text{ cm}$",
+        "$8\\text{ cm}$",
+        "$10\\text{ cm}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q14",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2024-25 Main (55/6/1) Q6",
+      "question": "A proton and an $\\alpha$-particle enter with the same velocity $\\vec{v}$ in a uniform magnetic field $\\vec{B}$ such that $\\vec{v} \\perp \\vec{B}$. The ratio of the radii of their paths is:",
+      "options": [
+        "$2$",
+        "$\\frac{1}{2}$",
+        "$\\frac{1}{4}$",
+        "$4$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q15",
+      "type": "mcq",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2025-26 Main (55/4/1) Q2",
+      "question": "Two particles of masses $m_1$ and $m_2$ having charges $q_1$ and $q_2$ respectively are projected with the same velocity in a region of uniform magnetic field $\\vec{B}$ pointing vertically upward. If they describe circular paths as shown in the figure, one may conclude that:",
+      "options": [
+        "$\\frac{m_1}{m_2} > \\frac{q_1}{q_2}$",
+        "$\\frac{m_1}{m_2} > \\frac{q_2}{q_1}$",
+        "$\\frac{m_1}{m_2} < \\frac{q_1}{q_2}$",
+        "$\\frac{m_1}{m_2} < \\frac{q_2}{q_1}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch04/ch4_m25_5541_q2.webp"
+      ]
+    },
+    {
+      "id": "ch04-q16",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2022-23 Comp (55/C/1) Q17",
+      "assertion": "A planar loop of irregular shape carrying current is subjected to a magnetic field acting perpendicular to the plane of the loop. If the wire is flexible, the loop takes a circular shape.",
+      "reason": "The force acting on each point of a current carrying loop, in a magnetic field perpendicular to its plane, is radially outward.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch04-q17",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2023-24 Main (55/2/1) Q15; 2023-24 Main (55/3/1) Q15",
+      "assertion": "A proton and an electron enter a uniform magnetic field $\\vec{B}$ with the same momentum $\\vec{p}$ such that $\\vec{p} \\perp \\vec{B}$. Both describe circular paths of the same radius.",
+      "reason": "In a magnetic field, the orbital radius $r$ of a charged particle (charge $q$, mass $m$) is given by $r = \\frac{p}{qB} = \\frac{mv}{qB}$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch04-q18",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2023-24 Main (55/5/1) Q14",
+      "assertion": "The energy of a charged particle moving in a magnetic field does not change.",
+      "reason": "It is because the work done by the magnetic force on the charge moving in a magnetic field is zero.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch04-q19",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Magnetic Force on Moving Charge & Current-Carrying Conductor",
+      "source": "2024-25 Main (55/7/1) Q13",
+      "assertion": "A charged particle is moving with velocity $v$ in $x$-$y$ plane, making an angle $\\theta$ ($0 < \\theta < \\frac{\\pi}{2}$) with $x$-axis. If a uniform magnetic field $\\vec{B}$ is applied in the region along $y$-axis, the particle will move in a helical path with its axis parallel to $x$-axis.",
+      "reason": "The direction of the magnetic force acting on a charged particle moving in a magnetic field is along the velocity of the particle.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch04-q20",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "SQP 2022-23 Q4",
+      "question": "Two concentric and coplanar circular loops $P$ and $Q$ have their radii in the ratio $2:3$. Loop $Q$ carries a current $9\\text{ A}$ in the anticlockwise direction. For the magnetic field to be zero at the common centre, loop $P$ must carry:",
+      "options": [
+        "$3\\text{ A}$ in clockwise direction",
+        "$9\\text{ A}$ in clockwise direction",
+        "$6\\text{ A}$ in anti-clockwise direction",
+        "$6\\text{ A}$ in the clockwise direction"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(iv)"
+    },
+    {
+      "id": "ch04-q21",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "SQP 2022-23 Q5; SQP 2024-25 Q3",
+      "question": "A long straight wire of circular cross section of radius $a$ carries a steady current $I$. The current is uniformly distributed across its cross section. The ratio of the magnitudes of magnetic field at a point distant $a/2$ above the surface of wire to that at a point distant $a/2$ below its surface is:",
+      "options": [
+        "$4:1$",
+        "$1:1$",
+        "$4:3$",
+        "$3:4$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q22",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "SQP 2026-27 Q12",
+      "question": "A current of $5\\text{ A}$ is passing through a long wire which has a semicircular loop of radius $10\\text{ cm}$ as shown in the figure. The magnetic field produced at the center of the loop is:",
+      "options": [
+        "$2\\pi\\,\\mu\\text{T}$",
+        "$4\\pi\\,\\mu\\text{T}$",
+        "$5\\pi\\,\\mu\\text{T}$",
+        "$8\\pi\\,\\mu\\text{T}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch04/ch4_sqp26_q12.webp"
+      ]
+    },
+    {
+      "id": "ch04-q23",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2024-25 Comp (55/S/1) Q11",
+      "question": "Two parallel beams of protons moving in the same direction will:",
+      "options": [
+        "attract each other",
+        "repel each other",
+        "be deflected normal to the plane containing the two beams",
+        "not interact with each other"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q24",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2025-26 Comp (55/7/1) Q3",
+      "question": "Two infinitely long straight conductors lie along $x$-axis and $y$-axis in the plane of the page. If they carry current $I$ each along $+x$-axis and $+y$-axis respectively, the net magnetic field at a point with position vector $\\vec{r} = (3\\hat{i} + 4\\hat{j})\\text{ m}$ will be:",
+      "options": [
+        "$\\frac{\\mu_0 I}{6\\pi}\\hat{k}$",
+        "$-\\frac{\\mu_0 I}{12\\pi}\\hat{k}$",
+        "$-\\frac{\\mu_0 I}{24\\pi}\\hat{k}$",
+        "$\\frac{\\mu_0 I}{48\\pi}\\hat{k}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q25",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2022-23 Main (55/2/1) Q6",
+      "question": "A long straight wire of radius $a$ carries a steady current $I$. The current is uniformly distributed across its area of cross-section. The ratio of magnitude of magnetic field $B_1$ at $\\frac{a}{2}$ and $B_2$ at distance $2a$ is:",
+      "options": [
+        "$\\frac{1}{2}$",
+        "$1$",
+        "$2$",
+        "$4$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch04-q26",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2022-23 Main (55/3/1) Q4",
+      "question": "Which of the following graphs correctly represents the variation of the magnitude of the magnetic field outside a straight infinite current carrying wire of radius $a$, as a function of distance $r$ from the centre of the wire?",
+      "options": [
+        "Graph (a)",
+        "Graph (b)",
+        "Graph (c)",
+        "Graph (d)"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch04/ch4_m22_5531_q4.webp"
+      ]
+    },
+    {
+      "id": "ch04-q27",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2022-23 Main (55/5/1) Q2",
+      "question": "Two long parallel wires kept $2\\text{ m}$ apart carry $3\\text{ A}$ current each, in the same direction. The force per unit length on one wire due to the other is:",
+      "options": [
+        "$4.5 \\times 10^{-5}\\text{ N m}^{-1}$, attractive",
+        "$4.5 \\times 10^{-7}\\text{ N/m}$, repulsive",
+        "$9 \\times 10^{-7}\\text{ N/m}$, repulsive",
+        "$9 \\times 10^{-7}\\text{ N/m}$, attractive"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch04-q28",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2023-24 Main (55/3/1) Q3",
+      "question": "A $2.0\\text{ cm}$ segment of wire, carrying $5.0\\text{ A}$ current in positive $y$-direction lies along $y$-axis, as shown in the figure. The magnetic field at a point $(3\\text{ m}, 4\\text{ m}, 0)$ due to this segment (part of a circuit) is:",
+      "options": [
+        "$(0.12\\text{ nT})\\hat{j}$",
+        "$-(0.10\\text{ nT})\\hat{j}$",
+        "$-(0.24\\text{ nT})\\hat{k}$",
+        "$(0.24\\text{ nT})\\hat{k}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch04/ch4_m23_5531_q3.webp"
+      ]
+    },
+    {
+      "id": "ch04-q29",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2023-24 Main (55/4/1) Q5",
+      "question": "A straight wire is kept horizontally along east-west direction. If a steady current flows in wire from east to west, the magnetic field at a point above the wire will point towards:",
+      "options": [
+        "East",
+        "West",
+        "North",
+        "South"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q30",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2024-25 Main (55/2/1) Q3",
+      "question": "A $1\\text{ cm}$ straight segment of a conductor carrying $1\\text{ A}$ current in $x$ direction lies symmetrically at origin of Cartesian coordinate system. The magnetic field due to this segment at point $(1\\text{ m}, 1\\text{ m}, 0)$ is:",
+      "options": [
+        "$1.0 \\times 10^{-9}\\hat{k}\\text{ T}$",
+        "$-1.0 \\times 10^{-9}\\hat{k}\\text{ T}$",
+        "$\\frac{5.0}{\\sqrt{2}} \\times 10^{-10}\\hat{k}\\text{ T}$",
+        "$-\\frac{5.0}{\\sqrt{2}} \\times 10^{-10}\\hat{k}\\text{ T}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q31",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2024-25 Main (55/4/1) Q12",
+      "question": "A long straight wire is held vertically and carries a steady current in upward direction. The shape of magnetic field lines produced by the current-carrying wire are:",
+      "options": [
+        "horizontal straight lines directed radially out from the wire.",
+        "straight lines parallel to the current-carrying wire.",
+        "concentric horizontal circles around the wire.",
+        "coaxial helixes around the wire."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q32",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2024-25 Main (55/6/1) Q3",
+      "question": "The value of magnetic field at point $O$ in the given figure is:",
+      "options": [
+        "$\\frac{\\mu_0 I}{2\\pi R}$",
+        "$\\frac{\\mu_0 I}{\\pi R}$",
+        "$\\frac{\\mu_0 I}{4R}$",
+        "$\\frac{\\mu_0 I}{R}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch04/ch4_m24_5561_q3.webp"
+      ]
+    },
+    {
+      "id": "ch04-q33",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2025-26 Main (55/1/1) Q3",
+      "question": "A long straight wire of circular cross-section (radius $a$) carries a steady current $I$. The current is uniformly distributed across this cross-section. The magnitude of the magnetic field produced at a point at a distance $(a/2)$ from the axis of the wire will be:",
+      "options": [
+        "Zero",
+        "$\\frac{\\mu_0 I}{2\\pi a}$",
+        "$\\frac{\\mu_0 I}{4\\pi a}$",
+        "$\\frac{\\mu_0 I}{6\\pi a}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q34",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2025-26 Main (55/2/1) Q5",
+      "question": "A straight long wire lying along $y$-axis carries a current of $1\\text{ A}$ along $-y$ direction. The magnetic field due to the conductor at a point $(50\\text{ cm}, 0, 0)$ will point along:",
+      "options": [
+        "$z$-axis",
+        "$-z$-axis",
+        "$x$-axis",
+        "$-x$-axis"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch04-q35",
+      "type": "mcq",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2025-26 Main (55/5/1) Q3",
+      "question": "Four long straight thin wires are held vertically at the corners $A$, $B$, $C$ and $D$ of a square of side $a$, kept on a table and carry equal current $I$. The wire at $A$ carries current in upward direction whereas the current in the remaining wires flows in downward direction. The net magnetic field at the centre of the square will have the magnitude:",
+      "options": [
+        "$\\frac{\\mu_0 I}{\\pi a}$ and directed along $OC$",
+        "$\\frac{\\mu_0 I}{\\pi a\\sqrt{2}}$ and directed along $OD$",
+        "$\\frac{\\mu_0 I\\sqrt{2}}{\\pi a}$ and directed along $OB$",
+        "$\\frac{2\\mu_0 I}{\\pi a}$ and directed along $OA$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch04/ch4_m25_5551_q3.webp"
+      ]
+    },
+    {
+      "id": "ch04-q36",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Biot–Savart Law, Ampere's Circuital Law & Parallel Currents",
+      "source": "2023-24 Main (55/1/1) Q15",
+      "assertion": "Two long parallel wires, freely suspended and connected in series to a battery, move apart.",
+      "reason": "Two wires carrying current in opposite directions repel each other.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch04-q37",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "SQP 2023-24 Q7",
+      "question": "An ammeter of resistance $0.81\\text{ ohm}$ reads up to $1\\text{ A}$. The value of the required shunt to increase the range to $10\\text{ A}$ is:",
+      "options": [
+        "$0.9\\text{ ohm}$",
+        "$0.09\\text{ ohm}$",
+        "$0.03\\text{ ohm}$",
+        "$0.3\\text{ ohm}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch04-q38",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "SQP 2023-24 Q8",
+      "question": "An electron with angular momentum $L$ moving around the nucleus has a magnetic moment given by:",
+      "options": [
+        "$eL/2m$",
+        "$eL/3m$",
+        "$eL/4m$",
+        "$eL/m$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch04-q39",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2023-24 Comp (55/S/1) Q29(iv)(a)",
+      "question": "An electron is revolving with speed $v$ around the proton in a hydrogen atom, in a circular orbit of radius $r$. The magnitude of magnetic dipole moment of the electron is:",
+      "options": [
+        "$4\\,evr$",
+        "$2\\,evr$",
+        "$\\frac{1}{2}evr$",
+        "$\\frac{1}{4}evr$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q40",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2023-24 Comp (55/S/1) Q29(iv)(b)",
+      "question": "A square loop of side $5.0\\text{ cm}$ carries a current of $2.0\\text{ A}$. The magnitude of magnetic dipole moment associated with the loop is:",
+      "options": [
+        "$1.0 \\times 10^{-3}\\text{ A m}^2$",
+        "$5.0 \\times 10^{-3}\\text{ A m}^2$",
+        "$1.0 \\times 10^{-2}\\text{ A m}^2$",
+        "$5.0 \\times 10^{-2}\\text{ A m}^2$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q41",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2024-25 Comp (55/S/1) Q7",
+      "question": "A galvanometer having a coil resistance of $48\\,\\Omega$ shows full-scale deflection for a current of $2.0\\text{ A}$. It can be converted into an ammeter of range $(0\\text{–}10\\text{ A})$ by connecting:",
+      "options": [
+        "in series a resistance of $8\\,\\Omega$",
+        "in parallel a resistance of $8\\,\\Omega$",
+        "in parallel a resistance of $12\\,\\Omega$",
+        "in series a resistance of $12\\,\\Omega$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q42",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2023-24 Main (55/1/1) Q6",
+      "question": "A galvanometer of resistance $G\\,\\Omega$ is converted into an ammeter of range $0$ to $I\\text{ A}$. If the current through the galvanometer is $0.1%$ of $I\\text{ A}$, the resistance of the ammeter is:",
+      "options": [
+        "$\\frac{G}{999}\\,\\Omega$",
+        "$\\frac{G}{1000}\\,\\Omega$",
+        "$\\frac{G}{1001}\\,\\Omega$",
+        "$\\frac{G}{100.1}\\,\\Omega$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q43",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2023-24 Main (55/2/1) Q3",
+      "question": "A wire of length $4.4\\text{ m}$ is bent round in the shape of a circular loop and carries a current of $1.0\\text{ A}$. The magnetic moment of the loop will be:",
+      "options": [
+        "$0.7\\text{ A m}^2$",
+        "$1.54\\text{ A m}^2$",
+        "$2.10\\text{ A m}^2$",
+        "$3.5\\text{ A m}^2$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q44",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2023-24 Main (55/3/1) Q5",
+      "question": "A current carrying circular loop of magnetic moment $\\vec{M}$ is suspended in a vertical plane in an external magnetic field $\\vec{B}$ such that its plane is normal to $\\vec{B}$. The work done in rotating this loop by $45^\\circ$ about an axis perpendicular to $\\vec{B}$ is closest to:",
+      "options": [
+        "$-0.3\\,MB$",
+        "$0.3\\,MB$",
+        "$-1.7\\,MB$",
+        "$1.7\\,MB$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q45",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2023-24 Main (55/4/1) Q7",
+      "question": "A galvanometer of resistance $100\\,\\Omega$ is converted into an ammeter of range $(0\\text{–}1\\text{ A})$ using a resistance of $0.1\\,\\Omega$. The galvanometer will show full scale deflection for a current of about:",
+      "options": [
+        "$0.1\\text{ mA}$",
+        "$1\\text{ mA}$",
+        "$10\\text{ mA}$",
+        "$0.1\\text{ A}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q46",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2023-24 Main (55/5/1) Q4",
+      "question": "A galvanometer of resistance $50\\,\\Omega$ is converted into a voltmeter of range $(0\\text{–}2\\text{ V})$ using a resistor of $1.0\\text{ k}\\Omega$. If it is to be converted into a voltmeter of range $(0\\text{–}10\\text{ V})$, the resistance required will be:",
+      "options": [
+        "$4.8\\text{ k}\\Omega$",
+        "$5.0\\text{ k}\\Omega$",
+        "$5.2\\text{ k}\\Omega$",
+        "$5.4\\text{ k}\\Omega$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q47",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2024-25 Main (55/5/1) Q5",
+      "question": "A current of $\\left(\\frac{10}{\\pi}\\right)\\text{ A}$ is maintained in a circular loop of radius $14\\text{ cm}$. The value of dipole moment associated with the loop is:",
+      "options": [
+        "$0.019\\text{ A m}^2$",
+        "$0.14\\text{ A m}^2$",
+        "$0.196\\text{ A m}^2$",
+        "$0.615\\text{ A m}^2$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q48",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2024-25 Main (55/6/1) Q5",
+      "question": "A galvanometer can be converted into an ammeter of desired range by connecting a:",
+      "options": [
+        "small resistance in series",
+        "large resistance in series",
+        "small resistance in parallel",
+        "large resistance in parallel"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q49",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2025-26 Main (55/2/1) Q7",
+      "question": "A galvanometer of resistance $27\\,\\Omega$ is converted into an ammeter of range $(0\\text{–}10\\text{ mA})$ using a resistance of $3\\,\\Omega$. The galvanometer will show full scale deflection for a current of about:",
+      "options": [
+        "$10\\text{ mA}$",
+        "$100\\text{ mA}$",
+        "$1\\text{ mA}$",
+        "$3\\text{ mA}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q50",
+      "type": "mcq",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2025-26 Main (55/4/1) Q3",
+      "question": "An electron moves around the nucleus in a circular orbit of radius $r$ and makes $n$ revolutions per second. The value of equivalent current in the orbit is:",
+      "options": [
+        "$\\frac{e}{n}$",
+        "$ne$",
+        "$\\frac{ne}{r}$",
+        "$\\frac{e}{nr}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q51",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "SQP 2024-25 Q13",
+      "assertion": "On increasing the current sensitivity of a galvanometer by increasing the number of turns may not necessarily increase its voltage sensitivity.",
+      "reason": "The resistance of the coil of the galvanometer increases on increasing the number of turns.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch04-q52",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2023-24 Comp (55/S/1) Q14",
+      "assertion": "The torque acting on a current carrying coil is maximum when it is suspended in a radial magnetic field.",
+      "reason": "The torque tends to rotate the coil on its own axis.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch04-q53",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2022-23 Main (55/3/1) Q17",
+      "assertion": "When radius of a circular loop carrying a steady current is doubled, its magnetic moment becomes four times.",
+      "reason": "The magnetic moment of a circular loop carrying a steady current is proportional to the area of the loop.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch04-q54",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2022-23 Main (55/4/1) Q17",
+      "assertion": "A current carrying square loop made of a wire of length $L$ is placed in a magnetic field. It experiences a torque which is greater than the torque on a circular loop made of the same wire carrying the same current in the same magnetic field.",
+      "reason": "A square loop occupies more area than a circular loop, both made of wire of the same length.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch04-q55",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2022-23 Main (55/5/1) Q18",
+      "assertion": "The deflecting torque acting on a current carrying loop is zero when its plane is perpendicular to the direction of magnetic field.",
+      "reason": "The deflecting torque acting on a loop of magnetic moment $\\vec{m}$ in a magnetic field $\\vec{B}$ is given by the dot product of $\\vec{m}$ and $\\vec{B}$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch04-q56",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2024-25 Main (55/1/1) Q14",
+      "assertion": "The deflection in a galvanometer is directly proportional to the current passing through it.",
+      "reason": "The coil of a galvanometer is suspended in a uniform radial magnetic field.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch04-q57",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Current Loop as Magnetic Dipole, Torque & Galvanometer",
+      "source": "2025-26 Main (55/3/1) Q14",
+      "assertion": "The cylindrical soft iron core in a moving coil galvanometer only makes the magnetic field radial and does not affect the strength of the magnetic field.",
+      "reason": "In a moving coil galvanometer, the plane of the coil is always perpendicular to the magnetic field.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    }
+  ]
+}

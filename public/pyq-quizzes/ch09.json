@@ -1,0 +1,430 @@
+{
+  "chapterNo": 9,
+  "totalQuestions": 27,
+  "mcqCount": 16,
+  "arCount": 11,
+  "questions": [
+    {
+      "id": "ch09-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors",
+      "source": "2022-23 Main (55/1/1) Q9",
+      "question": "For a concave mirror of focal length $f$, the minimum distance between the object and its real image is:",
+      "options": [
+        "zero",
+        "$f$",
+        "$2f$",
+        "$4f$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) zero (when object is at $C = 2f$, real image is also at $C$)"
+    },
+    {
+      "id": "ch09-q02",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors",
+      "source": "2023-24 Main (55/1/1) Q16",
+      "assertion": "Plane and convex mirrors cannot produce real images under any circumstance.",
+      "reason": "A virtual image cannot serve as an object to produce a real image.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (a converging beam / virtual object gives a real image)"
+    },
+    {
+      "id": "ch09-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors",
+      "source": "2024-25 Main (55/4/1) Q8",
+      "question": "The magnification produced by a spherical mirror is $-2.0$. The mirror used and the nature of the image formed will be:",
+      "options": [
+        "Convex and virtual",
+        "Concave and real",
+        "Concave and virtual",
+        "Convex and real"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Concave and real ($m < 0 \\Rightarrow$ real & inverted; $|m| > 1 \\Rightarrow$ concave)"
+    },
+    {
+      "id": "ch09-q04",
+      "type": "mcq",
+      "topic": "Topic 2: Refraction, Apparent Depth & Total Internal Reflection",
+      "source": "2022-23 Comp (55/C/1) Q1",
+      "question": "A small object lies at the bottom of a vessel filled with water (refractive index $4/3$) up to a height $H$. When viewed from a point above the surface of water, the object appears raised by $n$ percent of $H$. The value of $n$ is:",
+      "options": [
+        "$15$",
+        "$20$",
+        "$25$",
+        "$33$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $25$ (shift $= H(1 - 3/4) = H/4 = 25%$ of $H$)"
+    },
+    {
+      "id": "ch09-q05",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Refraction, Apparent Depth & Total Internal Reflection",
+      "source": "SQP 2023-24 Q16",
+      "assertion": "Propagation of light through an optical fibre is due to total internal reflection taking place at the core-cladding interface.",
+      "reason": "Refractive index of the material of the cladding of the optical fibre is greater than that of the core.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, but R is false ($n_{\\text{core}} > n_{\\text{cladding}}$ for TIR)"
+    },
+    {
+      "id": "ch09-q06",
+      "type": "mcq",
+      "topic": "Topic 2: Refraction, Apparent Depth & Total Internal Reflection",
+      "source": "2024-25 Main (55/1/1) Q8",
+      "question": "A beaker is filled with water (refractive index $\\frac{4}{3}$) up to a height $H$. A coin is placed at its bottom. The depth of the coin, when viewed along the near normal direction, will be:",
+      "options": [
+        "$\\frac{H}{4}$",
+        "$\\frac{3H}{4}$",
+        "$H$",
+        "$\\frac{4H}{3}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $3H/4$ ($h_{\\text{app}} = H/\\mu = 3H/4$)"
+    },
+    {
+      "id": "ch09-q07",
+      "type": "mcq",
+      "topic": "Topic 2: Refraction, Apparent Depth & Total Internal Reflection",
+      "source": "2024-25 Main (55/2/1) Q9",
+      "question": "A tub is filled with a transparent liquid to a height of $30.0\\text{ cm}$. The apparent depth of a coin lying at the bottom of the tub is found to be $16.0\\text{ cm}$. The speed of light in the liquid will be:",
+      "options": [
+        "$1.6 \\times 10^{8}\\text{ m s}^{-1}$",
+        "$2.0 \\times 10^{8}\\text{ m s}^{-1}$",
+        "$3.0 \\times 10^{8}\\text{ m s}^{-1}$",
+        "$2.5 \\times 10^{8}\\text{ m s}^{-1}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $1.6 \\times 10^8\\text{ m s}^{-1}$ ($n = 30/16 = 15/8$; $v = c/n$)"
+    },
+    {
+      "id": "ch09-q08",
+      "type": "mcq",
+      "topic": "Topic 2: Refraction, Apparent Depth & Total Internal Reflection",
+      "source": "2025-26 Main (55/3/1) Q7",
+      "question": "In which of the following, total internal reflection does not occur?",
+      "options": [
+        "Twinkling of stars",
+        "Brilliance of diamonds",
+        "Optical fibre",
+        "Reflecting prism"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Twinkling of stars (due to atmospheric refraction)"
+    },
+    {
+      "id": "ch09-q09",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Refraction, Apparent Depth & Total Internal Reflection",
+      "source": "SQP 2025-26 Q14",
+      "assertion": "The critical angle of light passing from glass to air is minimum for violet colour.",
+      "reason": "The wavelength of blue light is greater than the light of other colours.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, but R is false (red has the largest wavelength)"
+    },
+    {
+      "id": "ch09-q10",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "2023-24 Main (55/3/1) Q16",
+      "assertion": "A convex lens, when immersed in a liquid, disappears.",
+      "reason": "The refractive indices of material of the lens and the liquid are equal.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch09-q11",
+      "type": "mcq",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "2023-24 Comp (55/S/1) Q9",
+      "question": "A point object is placed in air at a distance of $4R$ on the principal axis of a convex spherical surface of radius of curvature $R$ separating two mediums, air and glass. As the object is moved towards the surface, the image formed is:",
+      "options": [
+        "always real",
+        "always virtual",
+        "first virtual and then real",
+        "first real and then virtual"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) first real and then virtual (focal point at $u = -2R$)"
+    },
+    {
+      "id": "ch09-q12",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "2023-24 Comp (55/S/1) Q15",
+      "assertion": "Although the surfaces of a goggle lens are curved, it does not have any power.",
+      "reason": "In case of goggles, both the curved surfaces are curved on the same side and have equal radii of curvature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A ($R_1 = R_2 \\Rightarrow P = 0$)"
+    },
+    {
+      "id": "ch09-q13",
+      "type": "mcq",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "SQP 2024-25 Q9",
+      "question": "A point object is placed at the centre of a glass sphere of radius $6\\text{ cm}$ and refractive index $1.5$. The distance of virtual image from the surface of the sphere is:",
+      "options": [
+        "$2\\text{ cm}$",
+        "$4\\text{ cm}$",
+        "$6\\text{ cm}$",
+        "$12\\text{ cm}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $6\\text{ cm}$ (rays strike normally and pass undeviated)"
+    },
+    {
+      "id": "ch09-q14",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "2024-25 Comp (55/S/1) Q14",
+      "assertion": "The image of an object placed between $f$ and $2f$ from a convex lens can be seen on a screen. If the screen is removed, image is not formed.",
+      "reason": "Rays from a given point on the object placed between $f$ and $2f$, after passing through a convex lens, do not converge on a point in space.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (real image still forms in space without the screen)"
+    },
+    {
+      "id": "ch09-q15",
+      "type": "mcq",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "2025-26 Main (55/1/1) Q9",
+      "question": "A concave lens of focal length $10\\text{ cm}$ is cut into two identical plano-concave lenses. The focal length of each lens will be:",
+      "options": [
+        "$20\\text{ cm}$",
+        "$30\\text{ cm}$",
+        "$40\\text{ cm}$",
+        "$5\\text{ cm}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $20\\text{ cm}$ ($f' = 2f = 20\\text{ cm}$)"
+    },
+    {
+      "id": "ch09-q16",
+      "type": "mcq",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "2025-26 Main (55/3/1) Q4",
+      "question": "A thin plano-convex lens and a thin equi-concave lens are kept coaxially in contact as shown in the figure. Assuming both the lenses are made of glass of refractive index $\\mu$, and $R$ is the radius of curvature of each curved surface, the focal length of the combination is:",
+      "options": [
+        "$\\frac{R}{\\mu - 1}$",
+        "$-\\frac{R}{\\mu - 1}$",
+        "$\\frac{2R}{\\mu - 1}$",
+        "$-\\frac{2R}{\\mu - 1}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $-R/(\\mu - 1)$ ($1/F = (\\mu-1)/R - 2(\\mu-1)/R$)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch09/ch9_m25_55_3_1_q4.webp"
+      ]
+    },
+    {
+      "id": "ch09-q17",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "2025-26 Main (55/4/1) Q15",
+      "assertion": "When a convex lens made of glass is immersed in water, its converging power increases.",
+      "reason": "The focal length of a lens depends only on the radii of curvature of its two faces.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (power decreases in water; $f$ also depends on relative $n$)"
+    },
+    {
+      "id": "ch09-q18",
+      "type": "mcq",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "2025-26 Comp (55/7/1) Q10",
+      "question": "A point source in air is placed in front of convex spherical glass surface ($n = 1.5$ and $R = 10\\text{ cm}$). Its real image is formed at the same distance as the surface from the source. The distance of the source from the surface is:",
+      "options": [
+        "$25\\text{ cm}$",
+        "$50\\text{ cm}$",
+        "$75\\text{ cm}$",
+        "$100\\text{ cm}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $50\\text{ cm}$ ($1.5/x + 1/x = 0.5/10 \\Rightarrow x = 50\\text{ cm}$)"
+    },
+    {
+      "id": "ch09-q19",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Refraction at Spherical Surfaces & Lenses",
+      "source": "SQP 2026-27 Q14",
+      "assertion": "The focal length of the lens increases when it is immersed in water.",
+      "reason": "The focal length of a lens depends on the relative refractive index of the lens material with respect to the surrounding medium, as given by the lens maker's formula.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch09-q20",
+      "type": "assertion-reason",
+      "topic": "Topic 4: Refraction through a Prism",
+      "source": "2024-25 Main (55/7/1) Q14",
+      "assertion": "A ray of light is incident normally on the face of a prism. The emergent ray will graze along the opposite face of the prism when the critical angle at glass-air interface is equal to the angle of the prism.",
+      "reason": "The refractive index of a prism depends on angle of the prism.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, but R is false ($r_2 = A = i_c$, and $n$ is a material property)"
+    },
+    {
+      "id": "ch09-q21",
+      "type": "mcq",
+      "topic": "Topic 4: Refraction through a Prism",
+      "source": "SQP 2025-26 Q5",
+      "question": "A glass prism has internal angles of $45^\\circ$, $45^\\circ$ and $90^\\circ$. The glass has a critical angle of $45^\\circ$. Which of the following ray diagrams depicts the possible path of light through the prism?",
+      "options": [
+        "Option (A) as shown in figure",
+        "Option (B) as shown in figure",
+        "Option (C) as shown in figure",
+        "Option (D) as shown in figure"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) (angle of incidence on hypotenuse is $45^\\circ = i_c$, or $90^\\circ$ TIR geometry per official CBSE MS)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch09/ch9_sqp25_q5_opts.webp"
+      ]
+    },
+    {
+      "id": "ch09-q22",
+      "type": "mcq",
+      "topic": "Topic 4: Refraction through a Prism",
+      "source": "2025-26 Comp (55/7/1) Q9",
+      "question": "A ray of light is incident at an angle of $60^\\circ$ on face $AB$ of prism $ABC$ with $\\angle A = 30^\\circ$. The ray emerging out of the prism makes an angle of $30^\\circ$ with the incident ray. The angle of emergence ($\\angle e$) is equal to:",
+      "options": [
+        "$0^\\circ$",
+        "$30^\\circ$",
+        "$60^\\circ$",
+        "$90^\\circ$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $0^\\circ$ (from $A + \\delta = i + e \\Rightarrow 30^\\circ + 30^\\circ = 60^\\circ + e$)"
+    },
+    {
+      "id": "ch09-q23",
+      "type": "assertion-reason",
+      "topic": "Topic 5: Optical Instruments (Microscopes & Telescopes)",
+      "source": "2023-24 Main (55/2/1) Q16",
+      "assertion": "The magnifying power of a compound microscope is negative.",
+      "reason": "The final image formed is erect with respect to the object.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, but R is false (final image is inverted w.r.t. object)"
+    },
+    {
+      "id": "ch09-q24",
+      "type": "mcq",
+      "topic": "Topic 5: Optical Instruments (Microscopes & Telescopes)",
+      "source": "2023-24 Main (55/5/1) Q7",
+      "question": "The focal lengths of the objective and the eyepiece of a compound microscope are $1\\text{ cm}$ and $2\\text{ cm}$ respectively. If the tube length of the microscope is $10\\text{ cm}$, the magnification obtained by the microscope for most suitable viewing by relaxed eye is:",
+      "options": [
+        "$250$",
+        "$200$",
+        "$150$",
+        "$125$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) $125$ ($m = \\frac{L}{f_o}\\frac{D}{f_e} = \\frac{10}{1}\\times\\frac{25}{2} = 125$)"
+    },
+    {
+      "id": "ch09-q25",
+      "type": "mcq",
+      "topic": "Topic 5: Optical Instruments (Microscopes & Telescopes)",
+      "source": "2024-25 Main (55/5/1) Q10",
+      "question": "A compound microscope has an objective and an eyepiece of focal lengths $f_o$ and $f_e$, respectively. To obtain a large magnification of a small object, the microscope should have:",
+      "options": [
+        "$f_o$ and $f_e$ small, and $f_e > f_o$",
+        "$f_o$ and $f_e$ small, and $f_o > f_e$",
+        "$f_o$ and $f_e$ large, and $f_e > f_o$",
+        "$f_o$ and $f_e$ large, and $f_o > f_e$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $f_o$ and $f_e$ small, and $f_e > f_o$"
+    },
+    {
+      "id": "ch09-q26",
+      "type": "assertion-reason",
+      "topic": "Topic 5: Optical Instruments (Microscopes & Telescopes)",
+      "source": "2024-25 Main (55/6/1) Q13",
+      "assertion": "In a reflecting telescope, the image does not have chromatic aberration.",
+      "reason": "Chromatic aberration occurs only due to refraction of light through an optical medium.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch09-q27",
+      "type": "mcq",
+      "topic": "Topic 5: Optical Instruments (Microscopes & Telescopes)",
+      "source": "2025-26 Main (55/3/1) Q6",
+      "question": "A telescope has an objective lens of focal length $144\\text{ cm}$ and an eyepiece of focal length $6.0\\text{ cm}$. The magnifying power and the length of telescope tube will be respectively:",
+      "options": [
+        "$24, 150\\text{ cm}$",
+        "$42, 138\\text{ cm}$",
+        "$24, 138\\text{ cm}$",
+        "$42, 150\\text{ cm}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $24, 150\\text{ cm}$ ($m = 144/6 = 24$; $L = 144 + 6 = 150\\text{ cm}$)"
+    }
+  ]
+}

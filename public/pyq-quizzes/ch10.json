@@ -1,0 +1,458 @@
+{
+  "chapterNo": 10,
+  "totalQuestions": 29,
+  "mcqCount": 18,
+  "arCount": 11,
+  "questions": [
+    {
+      "id": "ch10-q01",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Wavefront & Huygens' Principle",
+      "source": "2022-23 Main (55/1/1) Q17",
+      "assertion": "The phase difference between any two points on a wavefront is zero.",
+      "reason": "All points on a wavefront are at the same distance from the source and thus oscillate in the same phase.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch10-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Wavefront & Huygens' Principle",
+      "source": "2022-23 Main (55/4/1) Q11",
+      "question": "A plane wavefront is incident on a concave mirror of radius of curvature $R$. The radius of the reflected wavefront will be:",
+      "options": [
+        "$2R$",
+        "$R$",
+        "$\\frac{R}{2}$",
+        "$\\frac{R}{4}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $R/2$ (converges to focus $f = R/2$)"
+    },
+    {
+      "id": "ch10-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Wavefront & Huygens' Principle",
+      "source": "SQP 2026-27 Q5",
+      "question": "Which one of the following phenomena is not explained by Huygens' construction of wavefront?",
+      "options": [
+        "Diffraction",
+        "Refraction",
+        "Reflection",
+        "Origin of spectra"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Origin of spectra"
+    },
+    {
+      "id": "ch10-q04",
+      "type": "mcq",
+      "topic": "Topic 1: Wavefront & Huygens' Principle",
+      "source": "SQP 2026-27 Q6",
+      "question": "If a wavefront from a star in a nearby galaxy is detected by a telescope at the top of some mountain in India, then the shape of the wavefront detected will be:",
+      "options": [
+        "diverging spherical",
+        "converging spherical",
+        "plane",
+        "cylindrical"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) plane (star is at effectively infinite distance)"
+    },
+    {
+      "id": "ch10-q05",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2022-23 Main (55/2/1) Q18",
+      "assertion": "In Young's double slit experiment all fringes are of equal width.",
+      "reason": "The fringe width depends upon wavelength of light ($\\lambda$) used, distance of screen from plane of slits ($D$) and slit separation ($d$).",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+    },
+    {
+      "id": "ch10-q06",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2022-23 Main (55/3/1) Q8",
+      "question": "In the wave picture of light, the intensity $I$ of light is related to the amplitude $A$ of the wave as:",
+      "options": [
+        "$I \\propto A$",
+        "$I \\propto \\frac{1}{A}$",
+        "$I \\propto A^2$",
+        "$I \\propto \\frac{1}{A^2}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $I \\propto A^2$"
+    },
+    {
+      "id": "ch10-q07",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2022-23 Main (55/4/1) Q6",
+      "question": "In a Young's double-slit experiment, the fringe width is found to be $\\beta$. If the entire apparatus is immersed in a liquid of refractive index $\\mu$, the new fringe width will be:",
+      "options": [
+        "$\\beta$",
+        "$\\mu\\beta$",
+        "$\\frac{\\beta}{\\mu}$",
+        "$\\frac{\\beta}{\\mu^2}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $\\beta/\\mu$ (since $\\lambda' = \\lambda/\\mu \\Rightarrow \\beta' = \\beta/\\mu$)"
+    },
+    {
+      "id": "ch10-q08",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2022-23 Main (55/5/1) Q6",
+      "question": "In a Young's double-slit experiment, the screen is moved away from the plane of the slits. What will be its effect on (i) Angular separation of the fringes, and (ii) Fringe-width?",
+      "options": [
+        "Both (i) and (ii) remain constant.",
+        "(i) remains constant, but (ii) decreases.",
+        "(i) remains constant, but (ii) increases.",
+        "Both (i) and (ii) increase."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) (i) remains constant ($\\theta = \\lambda/d$), (ii) increases ($\\beta = \\lambda D/d$)"
+    },
+    {
+      "id": "ch10-q09",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2022-23 Comp (55/C/1) Q6",
+      "question": "In a Young's double-slit experiment, the intensity on the screen is $I_0$ at a point where path difference is $\\lambda$. The intensity at the point where path difference is $\\frac{\\lambda}{4}$ is:",
+      "options": [
+        "$I_0$",
+        "$\\frac{I_0}{2}$",
+        "$\\frac{I_0}{4}$",
+        "zero"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) $I_0/2$ (since $\\phi = \\pi/2 \\Rightarrow I = I_0\\cos^2(\\pi/4) = I_0/2$)"
+    },
+    {
+      "id": "ch10-q10",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "SQP 2022-23 Q10",
+      "question": "In a Young's double slit experiment, the path difference at a certain point on the screen between two interfering waves is $\\frac{1}{8}\\text{th}$ of the wavelength. The ratio of intensity at this point to that at the centre of a bright fringe is close to:",
+      "options": [
+        "$0.80$",
+        "$0.74$",
+        "$0.94$",
+        "$0.85$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) $0.85$ ($\\cos^2(\\pi/8) = 0.8535 \\approx 0.85$)"
+    },
+    {
+      "id": "ch10-q11",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "SQP 2022-23 Q17",
+      "assertion": "In an interference pattern observed in Young's double slit experiment, if the separation ($d$) between coherent sources as well as the distance ($D$) of the screen from the coherent sources both are reduced to $\\frac{1}{3}\\text{rd}$, then new fringe width remains the same.",
+      "reason": "Fringe width is proportional to $(d/D)$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) A is true, but R is false ($\\beta = \\lambda D/d \\propto D/d$)"
+    },
+    {
+      "id": "ch10-q12",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2023-24 Main (55/5/1) Q10",
+      "question": "A Young's double-slit experimental set-up is kept in a medium of refractive index $\\frac{4}{3}$. Which maximum in this case will coincide with the $6\\text{th}$ maximum obtained if the medium is replaced by air?",
+      "options": [
+        "$4\\text{th}$",
+        "$6\\text{th}$",
+        "$8\\text{th}$",
+        "$10\\text{th}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $8\\text{th}$ ($n'(\\lambda/\\mu) = 6\\lambda \\Rightarrow n' = 6 \\times 4/3 = 8$)"
+    },
+    {
+      "id": "ch10-q13",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2023-24 Main (55/5/1) Q15",
+      "assertion": "In a Young's double-slit experiment, interference pattern is not observed when two coherent sources are infinitely close to each other.",
+      "reason": "The fringe width is proportional to the separation between the two sources.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, but R is false ($\\beta \\propto 1/d$)"
+    },
+    {
+      "id": "ch10-q14",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2024-25 Main (55/5/1) Q11",
+      "question": "Two coherent light waves, each having amplitude $a$, superpose to produce an interference pattern on a screen. The intensity of light as seen on the screen varies between:",
+      "options": [
+        "$0$ and $2a^2$",
+        "$0$ and $4a^2$",
+        "$a^2$ and $2a^2$",
+        "$2a^2$ and $4a^2$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $0$ and $4a^2$"
+    },
+    {
+      "id": "ch10-q15",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2024-25 Main (55/6/1) Q9",
+      "question": "Two coherent waves, each of intensity $I_0$, produce an interference pattern on a screen. The average intensity of light on the screen is:",
+      "options": [
+        "zero",
+        "$I_0$",
+        "$2I_0$",
+        "$4I_0$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $2I_0$ (conservation of energy: $I_{\\text{avg}} = I_1 + I_2 = 2I_0$)"
+    },
+    {
+      "id": "ch10-q16",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2025-26 Main (55/1/1) Q4",
+      "question": "The shape of the interference fringes in Young's double-slit experiment, when the distance between the slit and the screen is very large as compared to the slit-separation, is nearly:",
+      "options": [
+        "straight",
+        "parabolic",
+        "circular",
+        "hyperbolic"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) straight"
+    },
+    {
+      "id": "ch10-q17",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2025-26 Main (55/1/1) Q10",
+      "question": "Four independent waves are expressed as (i) $y_1 = A_1 \\sin\\omega t$, (ii) $y_2 = A_2 \\sin 2\\omega t$, (iii) $y_3 = A_3 \\cos\\omega t$, (iv) $y_4 = A_4 \\sin(\\omega t + \\frac{\\pi}{3})$. The interference between two of these waves is possible in:",
+      "options": [
+        "(i) and (iii) only",
+        "(iii) and (iv) only",
+        "(i), (iii) and (iv) only",
+        "All of them"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) (i), (iii) and (iv) only (same angular frequency $\\omega$)"
+    },
+    {
+      "id": "ch10-q18",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2025-26 Main (55/2/1) Q15",
+      "assertion": "Light added to light can produce darkness.",
+      "reason": "When two coherent light waves interfere, there is darkness at position of destructive interference.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch10-q19",
+      "type": "mcq",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2025-26 Main (55/3/1) Q5",
+      "question": "The phase difference between the two superimposing waves that give rise to a bright spot in a Young's double-slit experiment is ($n$ is an integer):",
+      "options": [
+        "$2n\\pi$",
+        "$2n\\pi + \\frac{\\pi}{4}$",
+        "$2n\\pi + \\frac{\\pi}{2}$",
+        "$2n\\pi + \\pi$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $2n\\pi$"
+    },
+    {
+      "id": "ch10-q20",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "2025-26 Main (55/5/1) Q14",
+      "assertion": "In Young's double-slit experiment, the fringe width for dark and bright fringes is the same.",
+      "reason": "Fringe width is given by $\\beta = \\frac{\\lambda D}{d}$, where symbols have their usual meanings.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch10-q21",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "SQP 2025-26 Q15",
+      "assertion": "Two light sources emitting waves of similar wavelengths are coherent.",
+      "reason": "Two light sources emitting waves having zero or constant phase difference are known as coherent sources.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) A is false, but R is true (similar wavelength alone does not ensure constant phase difference)"
+    },
+    {
+      "id": "ch10-q22",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Coherent Sources & Young's Double-Slit Interference",
+      "source": "SQP 2026-27 Q15",
+      "assertion": "The fringe width observed on the screen will be $2.0\\text{ mm}$.",
+      "reason": "The fringe width in YDSE is directly proportional to the slit separation and inversely proportional to the wavelength of light.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true ($\\beta = 2.0\\text{ mm}$), but R is false ($\\beta \\propto \\lambda/d$)"
+    },
+    {
+      "id": "ch10-q23",
+      "type": "mcq",
+      "topic": "Topic 3: Diffraction due to a Single Slit",
+      "source": "2022-23 Main (55/3/1) Q9",
+      "question": "In a single-slit diffraction experiment, the width of the slit is halved. The width of the central maximum in the diffraction pattern will become:",
+      "options": [
+        "half",
+        "twice",
+        "four times",
+        "one-fourth"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) twice ($\\beta_0 = 2\\lambda D/a \\propto 1/a$)"
+    },
+    {
+      "id": "ch10-q24",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Diffraction due to a Single Slit",
+      "source": "2023-24 Main (55/4/1) Q16",
+      "assertion": "In interference and diffraction of light, light energy reduces in one region producing a dark fringe. It increases in another region and produces a bright fringe.",
+      "reason": "This happens because energy is not conserved in the phenomena of interference and diffraction.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, but R is false (energy is strictly conserved; it is only redistributed)"
+    },
+    {
+      "id": "ch10-q25",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Diffraction due to a Single Slit",
+      "source": "2024-25 Main (55/2/1) Q15",
+      "assertion": "Out of infrared and radio waves, the radio waves show more diffraction effect.",
+      "reason": "Radio waves have greater frequency than infrared waves.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, but R is false (radio waves have longer wavelength and lower frequency)"
+    },
+    {
+      "id": "ch10-q26",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Diffraction due to a Single Slit",
+      "source": "2024-25 Main (55/4/1) Q15",
+      "assertion": "In double slit experiment if one slit is closed, diffraction pattern due to the other slit will appear on the screen.",
+      "reason": "For interference, at least two waves are required.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+    },
+    {
+      "id": "ch10-q27",
+      "type": "mcq",
+      "topic": "Topic 3: Diffraction due to a Single Slit",
+      "source": "SQP 2024-25 Q4",
+      "question": "The diffraction effect can be observed in:",
+      "options": [
+        "sound waves only",
+        "light waves only",
+        "ultrasonic waves only",
+        "sound waves as well as light waves"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) sound waves as well as light waves"
+    },
+    {
+      "id": "ch10-q28",
+      "type": "mcq",
+      "topic": "Topic 3: Diffraction due to a Single Slit",
+      "source": "SQP 2024-25 Q10",
+      "question": "Colours observed on a CD (Compact Disk) is due to:",
+      "options": [
+        "Reflection",
+        "Diffraction",
+        "Dispersion",
+        "Absorption"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Diffraction"
+    },
+    {
+      "id": "ch10-q29",
+      "type": "mcq",
+      "topic": "Topic 3: Diffraction due to a Single Slit",
+      "source": "SQP 2025-26 Q6",
+      "question": "The light from a monochromatic source is incident on a single slit and the resulting diffraction pattern is viewed on a screen. The graph below shows the variation of the intensity with the distance on the screen. The width of the slit is increased keeping the intensity of the source the same. Which of the following graphs is correct? (The original curve is shown with a dashed line.)",
+      "options": [
+        "Option (A) as shown in figure",
+        "Option (B) as shown in figure",
+        "Option (C) as shown in figure",
+        "Option (D) as shown in figure"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Central maximum becomes narrower ($\\theta = 2\\lambda/a$) and taller ($I_0 \\propto a^2$)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch10/ch10_sqp25_q6_stem.webp",
+        "/pyq-quiz-diagrams/ch10/ch10_sqp25_q6_opts.webp"
+      ]
+    }
+  ]
+}

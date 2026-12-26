@@ -1,0 +1,590 @@
+{
+  "chapterNo": 7,
+  "totalQuestions": 37,
+  "mcqCount": 34,
+  "arCount": 3,
+  "questions": [
+    {
+      "id": "ch07-q01",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2022-23 Main (55/4/1) Q4",
+      "question": "The figure shows variation of current ($I$) with time ($t$) in four devices $P$, $Q$, $R$ and $S$. The device in which an alternating current flows is :",
+      "options": [
+        "$P$",
+        "$Q$",
+        "$R$",
+        "$S$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) $S$",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch07/ch7_m22_55_4_1_q4.webp"
+      ]
+    },
+    {
+      "id": "ch07-q02",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2022-23 Main (55/3/1) Q15",
+      "question": "A voltage signal is described by : $v = V_0$ for $0 \\le t \\le \\frac{T}{2}$ and $v = 0$ for $\\frac{T}{2} \\le t \\le T$ for a cycle. Its rms value is :",
+      "options": [
+        "$\\frac{V_0}{\\sqrt{2}}$",
+        "$V_0$",
+        "$\\frac{V_0}{2}$",
+        "$\\sqrt{2}\\,V_0$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) $\\frac{V_0}{\\sqrt{2}}$"
+    },
+    {
+      "id": "ch07-q03",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2023-24 Main (55/1/1) Q7",
+      "question": "The reactance of a capacitor of capacitance $C$ connected to an ac source of frequency $\\omega$ is '$X$'. If the capacitance of the capacitor is doubled and the frequency of the source is tripled, the reactance will become :",
+      "options": [
+        "$\\frac{X}{6}$",
+        "$6X$",
+        "$\\frac{2}{3}X$",
+        "$\\frac{3}{2}X$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $\\frac{X}{6}$"
+    },
+    {
+      "id": "ch07-q04",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2023-24 Main (55/4/1) Q9",
+      "question": "Figure shows the variation of inductive reactance $X_L$ of two ideal inductors of inductance $L_1$ and $L_2$, with angular frequency $\\omega$. The value of $\\frac{L_1}{L_2}$ is :",
+      "options": [
+        "$\\sqrt{3}$",
+        "$\\frac{1}{\\sqrt{3}}$",
+        "$3$",
+        "$\\frac{1}{3}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) $\\frac{1}{3}$",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch07/ch7_m23_55_4_1_q9.webp"
+      ]
+    },
+    {
+      "id": "ch07-q05",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2024-25 Comp (55/S/1) Q10",
+      "question": "The average value of voltage of $220\\text{ V}$ ac mains during its positive half cycle will be :",
+      "options": [
+        "$156\\text{ V}$",
+        "$198\\text{ V}$",
+        "$220\\text{ V}$",
+        "zero"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $198\\text{ V}$"
+    },
+    {
+      "id": "ch07-q06",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2024-25 Main (55/4/1) Q6",
+      "question": "An ammeter connected in series in an ac circuit reads $10\\text{ A}$. The maximum value of current at any instant in the circuit is :",
+      "options": [
+        "$10\\sqrt{2}\\text{ A}$",
+        "$\\frac{10}{\\sqrt{2}}\\text{ A}$",
+        "$\\frac{10}{\\pi}\\text{ A}$",
+        "$\\frac{10}{\\sqrt{2}\\,\\pi}\\text{ A}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $10\\sqrt{2}\\text{ A}$"
+    },
+    {
+      "id": "ch07-q07",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2024-25 Main (55/7/1) Q4",
+      "question": "An alternating current is given by $I = I_0 \\cos (100\\pi)t$. The least time the current takes to decrease from its maximum value to zero will be :",
+      "options": [
+        "$\\left(\\frac{1}{200}\\right)\\text{ s}$",
+        "$\\left(\\frac{1}{150}\\right)\\text{ s}$",
+        "$\\left(\\frac{1}{100}\\right)\\text{ s}$",
+        "$\\left(\\frac{1}{50}\\right)\\text{ s}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $\\left(\\frac{1}{200}\\right)\\text{ s}$"
+    },
+    {
+      "id": "ch07-q08",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2024-25 Main (55/2/1) Q6",
+      "question": "The alternating current $I$ in an inductor is observed to vary with time $t$ as shown in the graph for a cycle. Which one of the following graphs is the correct representation of wave form of voltage $V$ with time $t$ ?",
+      "options": [
+        "Option (A) as shown in figure",
+        "Option (B) as shown in figure",
+        "Option (C) as shown in figure",
+        "Option (D) as shown in figure"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch07/ch7_m24_55_2_1_q6.webp"
+      ]
+    },
+    {
+      "id": "ch07-q09",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2025-26 Main (55/2/1) Q9",
+      "question": "The figure shows the variation of capacitive reactance ($X_C$) of two ideal capacitors of capacitances $C_1$ & $C_2$ with the reciprocal of angular frequency ($1/\\omega$) of ac source. The value of $C_1 / C_2$ is :",
+      "options": [
+        "$\\frac{1}{2}$",
+        "$2$",
+        "$\\sqrt{3}$",
+        "$\\frac{1}{\\sqrt{3}}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) $\\frac{1}{\\sqrt{3}}$",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch07/ch7_m25_55_2_1_q9.webp"
+      ]
+    },
+    {
+      "id": "ch07-q10",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2025-26 Main (55/4/1) Q6",
+      "question": "An ac voltage is given as $v = 14 \\sin (314t)\\text{ V}$. The average and the effective value of the voltage (in $\\text{V}$) over a cycle are respectively :",
+      "options": [
+        "$14$ and $7$",
+        "$10$ and $14$",
+        "$0$ and $10$",
+        "$10$ and $0$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $0$ and $10$"
+    },
+    {
+      "id": "ch07-q11",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2025-26 Main (55/5/1) Q5",
+      "question": "Which of the following statements is not true for electric energy in ac form compared to that in dc form ?",
+      "options": [
+        "Production of ac is economical.",
+        "ac can be easily and efficiently converted from one voltage to the other.",
+        "ac can be transmitted economically over long distances.",
+        "ac is less dangerous."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) ac is less dangerous."
+    },
+    {
+      "id": "ch07-q12",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2025-26 Main (55/5/1) Q12",
+      "question": "The rms and the average value of an ac voltage $V = V_0 \\sin \\omega t\\text{ volt}$ over a cycle respectively will be :",
+      "options": [
+        "$\\frac{V_0}{2},\\;\\frac{V_0}{\\sqrt{2}}$",
+        "$\\frac{V_0}{\\pi},\\;\\frac{V_0}{2}$",
+        "$\\frac{V_0}{\\sqrt{2}},\\;0$",
+        "$V_0,\\;\\frac{V_0}{\\sqrt{2}}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $\\frac{V_0}{\\sqrt{2}},\\;0$"
+    },
+    {
+      "id": "ch07-q13",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "SQP 2025-26 Q3",
+      "question": "If the phasor diagram for a device connected to AC supply is as shown in the figure, then which of the following statements is true ?",
+      "options": [
+        "When the frequency of the AC source is increased then the impedance of the device decreases.",
+        "This device behaves as conducting wire when connected across DC source.",
+        "When the frequency of the AC source is decreased then the impedance of the device decreases.",
+        "This device stores energy in the form of magnetic potential energy."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch07/ch7_sqp25_q3.webp"
+      ]
+    },
+    {
+      "id": "ch07-q14",
+      "type": "mcq",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "SQP 2026-27 Q10",
+      "question": "Two electric bulbs, $B_1$ and $B_2$, are connected in series to an A.C. supply of $200\\text{ V}$. The power ratings printed on the bulbs are $B_1$: $200\\text{ V}, 60\\text{ W}$ and $B_2$: $200\\text{ V}, 100\\text{ W}$. Using their rated voltage–power information, the ratio of their resistances $R_1/R_2$ is :",
+      "options": [
+        "$5 : 3$",
+        "$3 : 5$",
+        "$3 : 4$",
+        "$4 : 3$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $5 : 3$",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch07/ch7_sqp26_q10.webp"
+      ]
+    },
+    {
+      "id": "ch07-q15",
+      "type": "assertion-reason",
+      "topic": "Topic 1: AC Fundamentals, RMS/Peak Values & Pure Circuits",
+      "source": "2023-24 Main (55/2/1) Q14",
+      "assertion": "Lenz's law is a consequence of the law of conservation of energy.",
+      "reason": "There is no power loss in an ideal inductor.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch07-q16",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2022-23 Comp (55/C/1) Q4",
+      "question": "In a series $LC$ circuit connected to an ac source, with the increase in the frequency of the source, the net reactance :",
+      "options": [
+        "increases linearly",
+        "decreases linearly",
+        "first increases to become maximum and then decreases to zero",
+        "first decreases to become zero and then increases"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch07-q17",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2022-23 Comp (55/C/1) Q9",
+      "question": "The given figure shows a capacitor $C$ and a resistor $R$ connected in series to an ac source. $V_1$ and $V_2$ are voltmeters and $A$ is an ammeter. Which of the following statements is correct ?",
+      "options": [
+        "Current in the circuit lags in phase with voltage shown in $V_2$.",
+        "The voltage shown in $V_1$ is ahead in phase with voltage shown in $V_2$.",
+        "The current in the circuit and the voltage shown in $V_1$ are always in phase.",
+        "The voltage shown in $V_1$ lags behind in phase with the voltage shown in $V_2$."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch07/ch7_c22_q9.webp"
+      ]
+    },
+    {
+      "id": "ch07-q18",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2022-23 Main (55/3/1) Q6",
+      "question": "An inductor, a capacitor and a resistor are connected in series across an ac source of voltage. If the frequency of the source is decreased gradually, the reactance of :",
+      "options": [
+        "both the inductor and the capacitor decreases.",
+        "inductor decreases and the capacitor increases.",
+        "both the inductor and the capacitor increases.",
+        "inductor increases and the capacitor decreases."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch07-q19",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2022-23 Main (55/4/1) Q10",
+      "question": "An ac voltage $v = v_0 \\sin \\omega t$ is applied to a series combination of a resistor $R$ and an element $X$. The instantaneous current in the circuit is $I = I_0 \\sin \\left(\\omega t + \\frac{\\pi}{4}\\right)$. Then which of the following is correct ?",
+      "options": [
+        "$X$ is a capacitor and $X_C = \\sqrt{2}\\,R$",
+        "$X$ is an inductor and $X_L = R$",
+        "$X$ is an inductor and $X_L = \\sqrt{2}\\,R$",
+        "$X$ is a capacitor and $X_C = R$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) $X$ is a capacitor and $X_C = R$"
+    },
+    {
+      "id": "ch07-q20",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2022-23 Main (55/5/1) Q13",
+      "question": "Which of the following statements about a series $LCR$ circuit connected to an ac source is correct ?",
+      "options": [
+        "If the frequency of the source is increased, the impedance of the circuit first decreases and then increases.",
+        "If the net reactance $(X_L - X_C)$ of circuit becomes equal to its resistance, then the current leads the voltage by $45^\\circ$.",
+        "At resonance, the voltage drop across the inductor is more than that across the capacitor.",
+        "At resonance, the voltage drop across the capacitor is more than that across the inductor."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch07-q21",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2023-24 Comp (55/S/1) Q2",
+      "question": "A coil of resistance $20\\;\\Omega$ and self-inductance $10\\text{ mH}$ is connected to an ac source of frequency $\\frac{1000}{\\pi}\\text{ Hz}$. The phase difference between current in the circuit and the source voltage is :",
+      "options": [
+        "$30^\\circ$",
+        "$60^\\circ$",
+        "$75^\\circ$",
+        "$45^\\circ$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) $45^\\circ$"
+    },
+    {
+      "id": "ch07-q22",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2023-24 Main (55/2/1) Q6",
+      "question": "A resistor and an ideal inductor are connected in series to a $100\\sqrt{2}\\text{ V}$, $50\\text{ Hz}$ ac source. When a voltmeter is connected across the resistor or the inductor, it shows the same reading. The reading of the voltmeter is :",
+      "options": [
+        "$100\\sqrt{2}\\text{ V}$",
+        "$100\\text{ V}$",
+        "$50\\sqrt{2}\\text{ V}$",
+        "$50\\text{ V}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $100\\text{ V}$"
+    },
+    {
+      "id": "ch07-q23",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2024-25 Main (55/6/1) Q8",
+      "question": "An ac source is connected to a resistor and an inductor in series. The voltage across the resistor and inductor are $8\\text{ V}$ and $6\\text{ V}$ respectively. The voltage of the source is :",
+      "options": [
+        "$10\\text{ V}$",
+        "$12\\text{ V}$",
+        "$14\\text{ V}$",
+        "$16\\text{ V}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) $10\\text{ V}$"
+    },
+    {
+      "id": "ch07-q24",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2024-25 Main (55/7/1) Q5",
+      "question": "A capacitor and an inductor are connected in series across an ac source of voltage of variable frequency. The frequency is increased continuously. The nature of the circuit before and after the resonance will be :",
+      "options": [
+        "inductive only",
+        "capacitive only",
+        "capacitive and inductive respectively",
+        "inductive and capacitive respectively"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) capacitive and inductive respectively"
+    },
+    {
+      "id": "ch07-q25",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "2025-26 Main (55/1/1) Q6",
+      "question": "In a series $LCR$ circuit, the voltage across the resistor, capacitor and inductor is $10\\text{ V}$ each. If the capacitor is short circuited, the voltage across the inductor will be :",
+      "options": [
+        "$10\\text{ V}$",
+        "$5\\sqrt{2}\\text{ V}$",
+        "$\\frac{5}{\\sqrt{2}}\\text{ V}$",
+        "$10\\sqrt{2}\\text{ V}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) $5\\sqrt{2}\\text{ V}$"
+    },
+    {
+      "id": "ch07-q26",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "SQP 2022-23 Q7",
+      "question": "An iron cored coil is connected in series with an electric bulb with an AC source as shown in figure. When iron piece is taken out of the coil, the brightness of the bulb will :",
+      "options": [
+        "decrease",
+        "increase",
+        "remain unaffected",
+        "fluctuate"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(ii) increase",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch07/ch7_sqp22_q7.webp"
+      ]
+    },
+    {
+      "id": "ch07-q27",
+      "type": "mcq",
+      "topic": "Topic 2: Series LR, RC & LCR Circuits, Impedance & Phasors",
+      "source": "SQP 2024-25 Q6",
+      "question": "In a series $LCR$ circuit, the voltage across the resistance, capacitance and inductance is $10\\text{ V}$ each. If the capacitance is short circuited the voltage across the inductance will be :",
+      "options": [
+        "$10\\text{ V}$",
+        "$10\\sqrt{2}\\text{ V}$",
+        "$\\frac{10}{\\sqrt{2}}\\text{ V}$",
+        "$20\\text{ V}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $\\frac{10}{\\sqrt{2}}\\text{ V}$"
+    },
+    {
+      "id": "ch07-q28",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Resonance, Power in AC Circuits & Power Factor",
+      "source": "2024-25 Main (55/4/1) Q14",
+      "assertion": "A series $LCR$ circuit behaves as a pure resistive circuit at resonance.",
+      "reason": "At resonance, $X_L = X_C$ gives $\\omega = \\frac{1}{\\sqrt{LC}}$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch07-q29",
+      "type": "mcq",
+      "topic": "Topic 3: Resonance, Power in AC Circuits & Power Factor",
+      "source": "2025-26 Comp (55/7/1) Q6",
+      "question": "In a series $LCR$ circuit connected to an ac source of voltage $V$ and frequency $\\omega$, the power loss at resonance is :",
+      "options": [
+        "$I^2 \\omega L$",
+        "$V^2 / (\\omega C)$",
+        "$V^2 / R$",
+        "$V^2 / \\left(\\omega L - \\frac{1}{\\omega C}\\right)$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $V^2 / R$"
+    },
+    {
+      "id": "ch07-q30",
+      "type": "mcq",
+      "topic": "Topic 4: AC Generator & Transformer",
+      "source": "2022-23 Main (55/1/1) Q6",
+      "question": "A circular coil of radius $8.0\\text{ cm}$ and $40$ turns is rotated about its vertical diameter with an angular speed of $\\frac{25}{\\pi}\\text{ rad s}^{-1}$ in a uniform horizontal magnetic field of magnitude $3.0 \\times 10^{-2}\\text{ T}$. The maximum emf induced in the coil is :",
+      "options": [
+        "$0.12\\text{ V}$",
+        "$0.15\\text{ V}$",
+        "$0.19\\text{ V}$",
+        "$0.22\\text{ V}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) $0.19\\text{ V}$"
+    },
+    {
+      "id": "ch07-q31",
+      "type": "mcq",
+      "topic": "Topic 4: AC Generator & Transformer",
+      "source": "2023-24 Comp (55/S/1) Q4",
+      "question": "A bulb is rated ($100\\text{ W}$, $110\\text{ V}$). It is operated by current of $1.0\\text{ A}$ supplied by a step down transformer. If the input voltage and efficiency of the transformer are $220\\text{ V}$ and $0.9$ respectively, the input current drawn from the mains is :",
+      "options": [
+        "$\\frac{1}{2}\\text{ A}$",
+        "$\\frac{3}{8}\\text{ A}$",
+        "$\\frac{5}{9}\\text{ A}$",
+        "$\\frac{4}{7}\\text{ A}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $\\frac{5}{9}\\text{ A}$"
+    },
+    {
+      "id": "ch07-q32",
+      "type": "mcq",
+      "topic": "Topic 4: AC Generator & Transformer",
+      "source": "2023-24 Main (55/2/1) Q5",
+      "question": "Which of the following quantity/quantities remains same in primary and secondary coils of an ideal transformer ? (Current, Voltage, Power, Magnetic flux)",
+      "options": [
+        "Current only",
+        "Voltage only",
+        "Power only",
+        "Magnetic flux and Power both"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Magnetic flux and Power both"
+    },
+    {
+      "id": "ch07-q33",
+      "type": "mcq",
+      "topic": "Topic 4: AC Generator & Transformer",
+      "source": "2024-25 Comp (55/S/1) Q12",
+      "question": "Which of the following assumptions has been used to obtain the relation $\\frac{v_s}{v_p} = \\frac{N_s}{N_p}$ for a transformer ?",
+      "options": [
+        "The resistance of the primary coil is large.",
+        "The same flux links both the primary and the secondary coils.",
+        "The resistance of secondary coil is large.",
+        "The transformer is $100%$ efficient."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch07-q34",
+      "type": "mcq",
+      "topic": "Topic 4: AC Generator & Transformer",
+      "source": "2024-25 Main (55/2/1) Q7",
+      "question": "A transformer is connected to a $200\\text{ V}$ ac source. The transformer supplies $3000\\text{ V}$ to a device. If the number of turns in the primary coil is $450$, then the number of turns in its secondary coil is :",
+      "options": [
+        "$30$",
+        "$450$",
+        "$4500$",
+        "$6750$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) $6750$"
+    },
+    {
+      "id": "ch07-q35",
+      "type": "mcq",
+      "topic": "Topic 4: AC Generator & Transformer",
+      "source": "SQP 2023-24 Q9",
+      "question": "The large scale transmission of electrical energy over long distances is done with the use of transformers. The voltage output of the generator is stepped-up because of :",
+      "options": [
+        "reduction of current",
+        "reduction of current and voltage both",
+        "power loss is cut down",
+        "(a) and (c) both"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) (a) and (c) both"
+    },
+    {
+      "id": "ch07-q36",
+      "type": "mcq",
+      "topic": "Topic 4: AC Generator & Transformer",
+      "source": "SQP 2025-26 Q10",
+      "question": "The emf generated by an AC generator is given by $V = V_0 \\sin \\omega t$, where $\\omega$ is angular frequency of armature of generator. What will be the emf if the angular frequency is doubled ?",
+      "options": [
+        "$V = V_0 \\sin 2\\omega t$",
+        "$V = 2V_0 \\sin \\omega t$",
+        "$V = 2V_0 \\sin 2\\omega t$",
+        "$V = V_0 \\sin \\omega t$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) $V = 2V_0 \\sin 2\\omega t$"
+    },
+    {
+      "id": "ch07-q37",
+      "type": "assertion-reason",
+      "topic": "Topic 4: AC Generator & Transformer",
+      "source": "2024-25 Main (55/2/1) Q16",
+      "assertion": "In an ideal step-down transformer, the electrical energy is not lost.",
+      "reason": "In a step-down transformer, voltage decreases but the current increases.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    }
+  ]
+}

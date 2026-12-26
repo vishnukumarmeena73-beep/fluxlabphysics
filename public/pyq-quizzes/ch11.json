@@ -1,0 +1,788 @@
+{
+  "chapterNo": 11,
+  "totalQuestions": 50,
+  "mcqCount": 35,
+  "arCount": 15,
+  "questions": [
+    {
+      "id": "ch11-q01",
+      "type": "mcq",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "2022-23 Main (55/5/1) Q7",
+      "question": "The energy of a photon of wavelength lambda is:",
+      "options": [
+        "hc*lambda",
+        "hc/lambda",
+        "lambda/(hc)",
+        "lambda*h/c"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) hc/lambda"
+    },
+    {
+      "id": "ch11-q02",
+      "type": "mcq",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "2024-25 Main (55/1/1) Q7",
+      "question": "The given diagram exhibits the relationship between the wavelength of the electromagnetic waves and the energy of photon associated with them. The three points P, Q and R marked on the diagram may correspond respectively to:",
+      "options": [
+        "X-rays, microwaves, UV radiation",
+        "X-rays, UV radiation, microwaves",
+        "UV radiation, microwaves, X-rays",
+        "Microwaves, UV radiation, X-rays"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) X-rays, microwaves, UV radiation (E = hc/lambda: P highest E = X-rays, Q lowest E = microwaves, R middle = UV)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch11/ch11_m24_55_1_1_q7.webp"
+      ]
+    },
+    {
+      "id": "ch11-q03",
+      "type": "mcq",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "2024-25 Main (55/4/1) Q10",
+      "question": "A beam of red light and a beam of blue light have equal intensities. Which of the following statements is true?",
+      "options": [
+        "The blue beam has more number of photons than the red beam.",
+        "The red beam has more number of photons than the blue beam.",
+        "Wavelength of red light is lesser than wavelength of blue light.",
+        "The blue light beam has lesser energy per photon than that in the red light beam."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) The red beam has more number of photons than the blue beam (equal I = nhv and v_red < v_blue => n_red > n_blue)"
+    },
+    {
+      "id": "ch11-q04",
+      "type": "mcq",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "2024-25 Main (55/5/1) Q9",
+      "question": "Which of the following electromagnetic waves has photons of largest momentum?",
+      "options": [
+        "X-rays",
+        "AM radio waves",
+        "Microwaves",
+        "TV waves"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) X-rays (p = h/lambda = hv/c; X-rays have highest frequency / shortest wavelength)"
+    },
+    {
+      "id": "ch11-q05",
+      "type": "mcq",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "2024-25 Main (55/6/1) Q11",
+      "question": "The momentum (in kg m/s) of a photon of frequency 6.0 x 10^14 Hz is:",
+      "options": [
+        "6.63 x 10^-25",
+        "1.326 x 10^-27",
+        "2.652 x 10^-26",
+        "3.978 x 10^-24"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) 1.326 x 10^-27 kg m/s (p = hv/c)"
+    },
+    {
+      "id": "ch11-q06",
+      "type": "mcq",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "2024-25 Main (55/7/1) Q8",
+      "question": "The frequency of a photon of energy 1.326 eV is:",
+      "options": [
+        "1.18 x 10^14 Hz",
+        "3.20 x 10^14 Hz",
+        "4.20 x 10^15 Hz",
+        "4.80 x 10^15 Hz"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) 3.20 x 10^14 Hz (v = E/h)"
+    },
+    {
+      "id": "ch11-q07",
+      "type": "assertion-reason",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "2025-26 Main (55/5/1) Q16",
+      "assertion": "Photoelectric emission is an instantaneous process without any apparent time lag.",
+      "reason": "According to the classical wave picture, an electron would take hours or days to absorb sufficient energy to escape from the metal surface.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (instantaneity is explained by one-to-one photon-electron energy transfer)"
+    },
+    {
+      "id": "ch11-q08",
+      "type": "mcq",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "2025-26 Main (55/5/1) Q7",
+      "question": "Among the following colours of visible light, photons of which colour carry the maximum energy?",
+      "options": [
+        "Red light",
+        "Yellow light",
+        "Green light",
+        "Blue light."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Blue light (shortest wavelength / highest frequency among given options => highest E = hc/lambda)"
+    },
+    {
+      "id": "ch11-q09",
+      "type": "mcq",
+      "topic": "1. Photon & Particle Nature of Light",
+      "source": "SQP 2023-24 Q3",
+      "question": "Which of the following colours of light will produce photoelectrons with the maximum stopping potential for a given photosensitive surface?",
+      "options": [
+        "Red",
+        "Yellow",
+        "Green",
+        "Violet."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d) Violet (highest frequency / shortest wavelength in visible spectrum => largest K_max and V_0)"
+    },
+    {
+      "id": "ch11-q10",
+      "type": "mcq",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "2022-23 Comp (55/C/1) Q10",
+      "question": "Monochromatic light of frequency 1.5 nu_0 (where nu_0 is the threshold frequency) is incident on a photosensitive surface. If the intensity of incident light is increased, then:",
+      "options": [
+        "stopping potential increases",
+        "maximum kinetic energy increases",
+        "photoelectric current increases",
+        "threshold frequency decreases."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) Photoelectric current increases (intensity controls photon flux, not photon energy)"
+    },
+    {
+      "id": "ch11-q11",
+      "type": "assertion-reason",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "2023-24 Main (55/2/1) Q13",
+      "assertion": "Photoelectric current increases with an increase in intensity of incident radiation, for a given frequency of incident radiation and the accelerating potential.",
+      "reason": "Increase in the intensity of incident radiation results in an increase in the number of photoelectrons emitted per second and hence an increase in the photocurrent.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch11-q12",
+      "type": "mcq",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "2023-24 Main (55/3/1) Q10",
+      "question": "Which one of the following is the correct graph between the maximum kinetic energy (K_m) of the emitted photoelectrons and the frequency of incident radiation (v) for a given photosensitive surface?",
+      "options": [
+        "Option (A) as shown in figure",
+        "Option (B) as shown in figure",
+        "Option (C) as shown in figure",
+        "Option (D) as shown in figure"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) Straight line with positive slope h starting from threshold frequency v0 on the horizontal axis",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch11/ch11_m23_55_3_1_q10.webp"
+      ]
+    },
+    {
+      "id": "ch11-q13",
+      "type": "mcq",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "2023-24 Main (55/5/1) Q8",
+      "question": "The variation of the stopping potential (V0) with the frequency (v) of the incident radiation for four metals A, B, C and D is shown in the figure. For the same frequency of incident radiation producing photo-electrons in all metals, the kinetic energy of photo-electrons will be maximum for metal:",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) A (lowest threshold frequency v0 => lowest work function => highest Kmax = hv - phi0)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch11/ch11_m23_55_5_1_q8.webp"
+      ]
+    },
+    {
+      "id": "ch11-q14",
+      "type": "mcq",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "2024-25 Comp (55/S/1) Q4",
+      "question": "The slope of the graph between maximum kinetic energy (K_max) of photoelectrons and frequency (nu) of incident radiation is equal to:",
+      "options": [
+        "h",
+        "h/e",
+        "e/h",
+        "phi_0."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) h (from K_max = h nu - phi_0, slope dK_max/dnu = h)"
+    },
+    {
+      "id": "ch11-q15",
+      "type": "assertion-reason",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "2025-26 Main (55/2/1) Q13",
+      "assertion": "On increasing the intensity of incident radiation (nu > nu_0), the photoelectric current increases.",
+      "reason": "The stopping potential increases linearly with the frequency of incident radiation.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (photocurrent rises because higher intensity supplies more photons per second)"
+    },
+    {
+      "id": "ch11-q16",
+      "type": "assertion-reason",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "2025-26 Main (55/3/1) Q15",
+      "assertion": "For a given photosensitive material and frequency above threshold, the photoelectric current depends on the intensity of incident light.",
+      "reason": "The stopping potential is independent of the intensity of incident light.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+    },
+    {
+      "id": "ch11-q17",
+      "type": "mcq",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "2025-26 Main (55/4/1) Q8",
+      "question": "In a photoelectric experiment, the wavelength of incident radiation is changed from 600 nm to 400 nm keeping the intensity constant. As a result:",
+      "options": [
+        "cut-off potential will decrease",
+        "cut-off potential will increase",
+        "work function will decrease",
+        "threshold frequency will increase."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Cut-off potential will increase (shorter wavelength => higher frequency => higher K_max and V_0)"
+    },
+    {
+      "id": "ch11-q18",
+      "type": "assertion-reason",
+      "topic": "2. Photoelectric Effect & Experimental Graphs",
+      "source": "SQP 2023-24 Q13",
+      "assertion": "For a given photosensitive material and frequency above threshold, the photoelectric current is directly proportional to the intensity of incident light.",
+      "reason": "Greater the intensity of incident light, greater is the number of light quanta (photons) striking the metal surface per unit area per unit time.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch11-q19",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2022-23 Main (55/1/1) Q18",
+      "assertion": "Photoelectric effect demonstrates the particle nature of light.",
+      "reason": "Photoelectric current is proportional to intensity of incident radiation for frequencies more than the threshold frequency.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) Both A and R are true, but R is not the correct explanation of A"
+    },
+    {
+      "id": "ch11-q20",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2022-23 Main (55/2/1) Q10",
+      "question": "Which one of the following metals does not exhibit emission of electrons from its surface when irradiated by visible light?",
+      "options": [
+        "Rubidium",
+        "Sodium",
+        "Cadmium",
+        "Caesium"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) Cadmium (alkali metals Rb, Na, Cs respond to visible light; Cd/Zn require UV)"
+    },
+    {
+      "id": "ch11-q21",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2022-23 Main (55/3/1) Q10",
+      "question": "A graph is plotted between stopping potential (y-axis) and frequency of incident radiation (x-axis) for a metal. The product of the slope of the straight line obtained and the magnitude of charge on an electron is equal to:",
+      "options": [
+        "h",
+        "h/c",
+        "2h/c",
+        "h/(2c)"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) h (slope = h/e => slope x e = h)"
+    },
+    {
+      "id": "ch11-q22",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2022-23 Main (55/3/1) Q11",
+      "question": "Light of frequency 6.4 x 10^14 Hz is incident on a metal of work function 2.14 eV. The maximum kinetic energy of the emitted electrons is about:",
+      "options": [
+        "0.25 eV",
+        "0.51 eV",
+        "1.02 eV",
+        "0.10 eV"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) 0.51 eV (hv = 2.65 eV; Kmax = 2.65 - 2.14 = 0.51 eV)"
+    },
+    {
+      "id": "ch11-q23",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2022-23 Main (55/4/1) Q7",
+      "question": "Photons of energy 3.2 eV are incident on a photosensitive surface. If the stopping potential for the emitted electrons is 1.5 V, the work function for the surface is:",
+      "options": [
+        "1.5 eV",
+        "1.7 eV",
+        "3.2 eV",
+        "4.7 eV"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) 1.7 eV (phi0 = hv - eV0 = 3.2 - 1.5 = 1.7 eV)"
+    },
+    {
+      "id": "ch11-q24",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2023-24 Main (55/1/1) Q11",
+      "question": "Two beams, A and B whose photon energies are 3.3 eV and 11.3 eV respectively, illuminate a metallic surface (work function 2.3 eV) successively. The ratio of maximum speed of electrons emitted due to beam A to that due to beam B is:",
+      "options": [
+        "3",
+        "9",
+        "1/3",
+        "1/9"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) 1/3 (K_A = 1 eV, K_B = 9 eV => v_A/v_B = sqrt(1/9) = 1/3)"
+    },
+    {
+      "id": "ch11-q25",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2023-24 Main (55/1/1) Q13",
+      "assertion": "In photoelectric effect, the kinetic energy of the emitted photoelectrons increases with increase in the intensity of the incident light.",
+      "reason": "Photoelectric current depends on the wavelength of the incident light.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (Kmax depends on frequency, not intensity; photocurrent depends on intensity above threshold)"
+    },
+    {
+      "id": "ch11-q26",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2023-24 Main (55/2/1) Q8",
+      "question": "The work function for a photosensitive surface is 3.315 eV. The cut-off wavelength for photoemission of electrons from this surface is:",
+      "options": [
+        "150 nm",
+        "200 nm",
+        "375 nm",
+        "500 nm"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) 375 nm (lambda0 = hc/phi0 = 1242 / 3.315 = 375 nm)"
+    },
+    {
+      "id": "ch11-q27",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2023-24 Main (55/3/1) Q14",
+      "assertion": "Photoelectric effect demonstrates the particle nature of light.",
+      "reason": "Photoelectric current is proportional to frequency of incident radiation.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) A is true, R is false (photocurrent is proportional to intensity, not frequency)"
+    },
+    {
+      "id": "ch11-q28",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2023-24 Main (55/4/1) Q13",
+      "assertion": "Electrons are ejected from the surface of zinc when it is irradiated by yellow light.",
+      "reason": "Energy associated with a photon of yellow light is more than the work function of zinc.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (zinc work function ~4.3 eV requires UV; yellow photon ~2.1 eV is insufficient)"
+    },
+    {
+      "id": "ch11-q29",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2023-24 Main (55/4/1) Q3",
+      "question": "The quantum nature of light explains the observations on photoelectric effect as:",
+      "options": [
+        "there is a minimum frequency of incident radiation below which no electrons are emitted.",
+        "the maximum kinetic energy of photoelectrons depends only on the frequency of incident radiation.",
+        "when the metal surface is illuminated, electrons are ejected from the surface after sometime.",
+        "the photoelectric current is independent of the intensity of incident radiation."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) there is a minimum frequency (threshold frequency) below which no electrons are emitted (note: Kmax depends on both frequency and work function of metal)"
+    },
+    {
+      "id": "ch11-q30",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2024-25 Comp (55/S/1) Q15",
+      "assertion": "Photoelectrons emitted by monochromatic light incident on a metal surface do not all have the same kinetic energy.",
+      "reason": "Radiations of different wavelengths carry photons of different energies.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (spread in KE occurs because electrons from deeper layers lose energy in collisions)"
+    },
+    {
+      "id": "ch11-q31",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2024-25 Main (55/1/1) Q9",
+      "question": "The stopping potential V0 measured in a photoelectric experiment for a metal surface is plotted against frequency v of the incident radiation. Let m be the slope of the straight line so obtained. Then the value of charge of an electron is given by (h is Planck's constant):",
+      "options": [
+        "mh",
+        "m/h",
+        "h/m",
+        "1/(mh)"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) h/m (slope m = h/e => e = h/m)"
+    },
+    {
+      "id": "ch11-q32",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2024-25 Main (55/2/1) Q10",
+      "question": "Atomic spectral emission lines of hydrogen atom are incident on a zinc surface. The lines which can emit photoelectrons from the surface are members of:",
+      "options": [
+        "Balmer series",
+        "Paschen series",
+        "Lyman series",
+        "Neither Balmer, nor Paschen nor Lyman series"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) Lyman series (UV photons 10.2-13.6 eV > zinc work function ~4.3 eV)"
+    },
+    {
+      "id": "ch11-q33",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2024-25 Main (55/4/1) Q16",
+      "assertion": "For monochromatic incident radiation, the emitted photoelectrons from a given metal have speed ranging from zero to a certain maximum value.",
+      "reason": "Each metal has a definite work function.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (speed spread arises from energy losses by electrons coming from below the surface)"
+    },
+    {
+      "id": "ch11-q34",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2024-25 Main (55/6/1) Q10",
+      "question": "The work function of a material is 2.21 eV. Which of the following cannot produce photoelectrons from it?",
+      "options": [
+        "Red light",
+        "Blue light",
+        "Violet light",
+        "Green light"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Red light (red photon energy ~1.65-2.0 eV < 2.21 eV; green/blue/violet > 2.21 eV)"
+    },
+    {
+      "id": "ch11-q35",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2024-25 Main (55/7/1) Q16",
+      "assertion": "The minimum negative potential applied to the anode in a photoelectric experiment at which photoelectric current becomes zero, is called cut-off voltage.",
+      "reason": "The threshold frequency for a metal is the minimum frequency of incident radiation below which emission of photoelectrons does not take place.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+    },
+    {
+      "id": "ch11-q36",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2025-26 Comp (55/7/1) Q16",
+      "assertion": "Photoelectric emission takes place when yellow light is incident on a zinc plate.",
+      "reason": "The threshold frequency of zinc lies in the visible region of the electromagnetic spectrum.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both A and R are false (zinc responds only to ultraviolet radiation; its threshold frequency lies in the UV region)"
+    },
+    {
+      "id": "ch11-q37",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2025-26 Main (55/2/1) Q3",
+      "question": "The maximum kinetic energy of photoelectrons emitted from a photosensitive metal surface depends on:",
+      "options": [
+        "intensity of incident radiation only",
+        "work function phi_0 of the metal only",
+        "frequency nu of incident radiation only",
+        "both work function phi_0 and frequency nu of incident radiation."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Both phi_0 and nu (from Einstein's equation K_max = h nu - phi_0)"
+    },
+    {
+      "id": "ch11-q38",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2025-26 Main (55/3/1) Q8",
+      "question": "Radiation of wavelength 200 nm is incident on a metal surface of work function 4.2 eV. The maximum kinetic energy of emitted photoelectrons is approximately:",
+      "options": [
+        "0.8 eV",
+        "1.2 eV",
+        "1.6 eV",
+        "2.0 eV."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) 2.0 eV (E = hc/lambda = 6.21 eV; K_max = 6.21 - 4.2 = 2.01 eV)"
+    },
+    {
+      "id": "ch11-q39",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "2025-26 Main (55/4/1) Q9",
+      "question": "Light of wavelength 331 nm is incident on four metals: Na (phi_0 = 1.92 eV), K (2.15 eV), Ca (3.20 eV) and Mo (4.17 eV). Which of the following is correct?",
+      "options": [
+        "All four will show photoelectric emission",
+        "Only Mo will not show photoelectric emission",
+        "Only Na and K will show emission",
+        "None will show emission."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B) Only Mo will not show photoelectric emission (E = hc/lambda = 3.75 eV > 3.20 eV, but < 4.17 eV for Mo)"
+    },
+    {
+      "id": "ch11-q40",
+      "type": "mcq",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "SQP 2022-23 Q11",
+      "question": "The work function of a metal is 4.14 eV. The threshold wavelength for this metal surface is:",
+      "options": [
+        "4125 A",
+        "2062.5 A",
+        "3000 A",
+        "6000 A."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c) 3000 A (lambda_0 = hc/phi_0 = 12420 / 4.14 = 3000 A)"
+    },
+    {
+      "id": "ch11-q41",
+      "type": "assertion-reason",
+      "topic": "3. Einstein's Photoelectric Equation & Work Function",
+      "source": "SQP 2022-23 Q18",
+      "assertion": "The photoelectrons produced by a monochromatic light beam incident on a metal surface have a spread in their kinetic energies.",
+      "reason": "The energy of electrons emitted from inside the metal surface is lost in collision with the other atoms in the metal.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a) Both A and R are true and R is the correct explanation of A"
+    },
+    {
+      "id": "ch11-q42",
+      "type": "mcq",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "2022-23 Comp (55/C/1) Q7",
+      "question": "Which of the following figures represents the variation of a particle's momentum (P) with the de Broglie wavelength (lambda) associated with it? (Refer to options",
+      "options": [
+        ",",
+        ",",
+        ",",
+        "shown in the figure.)"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) Rectangular hyperbola (since P = h/lambda => P lambda = h = constant)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch11/ch11_c22_55_C_1_q7.webp"
+      ]
+    },
+    {
+      "id": "ch11-q43",
+      "type": "mcq",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "2022-23 Main (55/4/1) Q12",
+      "question": "A proton and an alpha particle have the same kinetic energy. The ratio of de Broglie wavelengths associated with the proton to that with the alpha particle is:",
+      "options": [
+        "1",
+        "2",
+        "2*sqrt(2)",
+        "1/2"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b) 2 (lambda propto 1/sqrt(m) at equal K => lambda_p/lambda_alpha = sqrt(4) = 2)"
+    },
+    {
+      "id": "ch11-q44",
+      "type": "mcq",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "2022-23 Main (55/5/1) Q11",
+      "question": "Which of the following graphs correctly represents the variation of a particle momentum with its associated de-Broglie wavelength?",
+      "options": [
+        "Option (A) as shown in figure",
+        "Option (B) as shown in figure",
+        "Option (C) as shown in figure",
+        "Option (D) as shown in figure"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Rectangular hyperbola (p = h/lambda => p propto 1/lambda)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch11/ch11_m22_55_5_1_q11.webp"
+      ]
+    },
+    {
+      "id": "ch11-q45",
+      "type": "mcq",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "2023-24 Main (55/1/1) Q12",
+      "question": "The waves associated with a moving electron and a moving proton have the same wavelength lambda. It implies that they have the same:",
+      "options": [
+        "momentum",
+        "angular momentum",
+        "speed",
+        "energy"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) momentum (p = h/lambda)"
+    },
+    {
+      "id": "ch11-q46",
+      "type": "mcq",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "2024-25 Main (55/4/1) Q9",
+      "question": "Choose the correct statement:",
+      "options": [
+        "Photons of light show diffraction whereas electrons do not show diffraction.",
+        "Electrons have momentum whereas photons do not have momentum.",
+        "Photons of light and electrons both exhibit dual nature.",
+        "All electromagnetic radiations do not have photons."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) Photons of light and electrons both exhibit dual nature"
+    },
+    {
+      "id": "ch11-q47",
+      "type": "mcq",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "2024-25 Main (55/5/1) Q12",
+      "question": "The kinetic energy of an alpha particle is four times the kinetic energy of a proton. The ratio (lambda_alpha / lambda_p) of de Broglie wavelengths associated with them will be:",
+      "options": [
+        "1/16",
+        "1/8",
+        "1/4",
+        "1/2"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) 1/4 (lambda_alpha/lambda_p = sqrt((m_p K_p)/(m_alpha K_alpha)) = sqrt(1/(4 x 4)) = 1/4)"
+    },
+    {
+      "id": "ch11-q48",
+      "type": "mcq",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "2025-26 Main (55/3/1) Q9",
+      "question": "A proton and an alpha-particle have equal linear momentum. The ratios of their kinetic energies (E_p / E_alpha) and de Broglie wavelengths (lambda_p / lambda_alpha) are respectively:",
+      "options": [
+        "1, 4",
+        "4, 2",
+        "4, 1",
+        "1, 1."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C) 4, 1 (E = p^2/(2m) => E_p/E_alpha = m_alpha/m_p = 4; lambda = h/p => lambda_p/lambda_alpha = 1)"
+    },
+    {
+      "id": "ch11-q49",
+      "type": "mcq",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "2025-26 Main (55/4/1) Q10",
+      "question": "If the kinetic energy of a free electron is increased to 4 times its initial value, its de Broglie wavelength will:",
+      "options": [
+        "increase by 50%",
+        "decrease by 25%",
+        "increase by 100%",
+        "decrease by 50%."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D) Decrease by 50% (lambda proportional to 1/sqrt(K); K -> 4K => lambda' = lambda/2, a 50% decrease)"
+    },
+    {
+      "id": "ch11-q50",
+      "type": "assertion-reason",
+      "topic": "4. Matter Waves & de Broglie Relation",
+      "source": "SQP 2024-25 Q16",
+      "assertion": "The de Broglie wavelength of a freely falling body decreases continuously as it falls towards the Earth.",
+      "reason": "The momentum of a freely falling body increases continuously with time.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A (lambda = h/p decreases as p = mgt increases)"
+    }
+  ]
+}

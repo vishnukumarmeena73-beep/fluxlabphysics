@@ -1,0 +1,619 @@
+{
+  "chapterNo": 3,
+  "totalQuestions": 38,
+  "mcqCount": 27,
+  "arCount": 11,
+  "questions": [
+    {
+      "id": "ch03-q01",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "SQP 2022-23 Q3",
+      "question": "The temperature ($T$) dependence of resistivity of materials A and material B is represented by Fig. 1 and Fig. 2 respectively. Identify material A and material B.",
+      "options": [
+        "material A is copper and material B is germanium",
+        "material A is germanium and material B is copper",
+        "material A is nichrome and material B is germanium",
+        "material A is copper and material B is nichrome"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(ii)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/sqp22_q3.webp"
+      ]
+    },
+    {
+      "id": "ch03-q02",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "SQP 2024-25 Q12",
+      "question": "A copper wire of length $l$ and radius $r$ is stretched to decrease its radius by $0.1%$. The percentage change in its resistance is:",
+      "options": [
+        "$-0.4%$",
+        "$+0.8%$",
+        "$+0.4%$",
+        "$+0.2%$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch03-q03",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "SQP 2025-26 Q2",
+      "question": "A coil contains $N$ turns of insulated copper wire of diameter $d$ and resistivity $\\rho$ wound on a cylinder of diameter $D$. What is the total resistance between the two ends of the coil of copper wire? (Given: $D \\gg d$)",
+      "options": [
+        "$\\frac{4\\rho N D}{d^2}$",
+        "$\\frac{8\\rho N D}{d^2}$",
+        "$\\frac{2\\rho N D}{d^2}$",
+        "$\\frac{12\\rho N D}{d^2}$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch03-q04",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2022-23 Comp (55/C/1) Q16",
+      "assertion": "The temperature coefficient of resistance is positive for metals and negative for semiconductors.",
+      "reason": "The charge carriers in metals are negatively charged whereas in semiconductors they are positively charged.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(c)"
+    },
+    {
+      "id": "ch03-q05",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2023-24 Comp (55/S/1) Q13",
+      "assertion": "The current density ($\\vec{J}$) at a point in a conducting wire is in the direction of electric field ($\\vec{E}$) at that point.",
+      "reason": "A conducting wire obeys Ohm's law.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch03-q06",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2022-23 Main (55/1/1) Q2",
+      "question": "For a metallic conductor, the correct representation of variation of resistance $R$ with temperature $T$ is:",
+      "options": [
+        "Graph (a)",
+        "Graph (b)",
+        "Graph (c)",
+        "Graph (d)"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/m22_1_q2.webp"
+      ]
+    },
+    {
+      "id": "ch03-q07",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2022-23 Main (55/1/1) Q4",
+      "question": "A steady current flows through a metallic wire whose area of cross-section ($A$) increases continuously from one end of the wire to the other. The magnitude of drift velocity ($v_d$) of the free electrons as a function of `$A$' can be shown by:",
+      "options": [
+        "Graph (a)",
+        "Graph (b)",
+        "Graph (c)",
+        "Graph (d)"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/m22_1_q4.webp"
+      ]
+    },
+    {
+      "id": "ch03-q08",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2022-23 Main (55/2/1) Q14",
+      "question": "Pieces of copper and of silicon are initially at room temperature. Both are heated to temperature $T$. The conductivity of:",
+      "options": [
+        "both increases.",
+        "both decreases.",
+        "copper increases and silicon decreases.",
+        "copper decreases and silicon increases."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch03-q09",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2022-23 Main (55/3/1) Q2",
+      "question": "Which one of the following is not a scalar quantity?",
+      "options": [
+        "Electric field",
+        "Voltage",
+        "Resistivity",
+        "Power"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch03-q10",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2022-23 Main (55/3/1) Q3",
+      "question": "The current density due to drift of electrons in a conductor is given by (symbols have their usual meanings):",
+      "options": [
+        "$n e A v_d$",
+        "$\\frac{n A v_d}{e}$",
+        "$\\frac{n v_d}{e A}$",
+        "$n e v_d$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch03-q11",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2022-23 Main (55/5/1) Q16",
+      "assertion": "The resistance of an intrinsic semiconductor decreases with increase in its temperature.",
+      "reason": "The number of conduction electrons as well as holes increases in an intrinsic semiconductor with rise in its temperature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch03-q12",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2023-24 Main (55/2/1) Q2",
+      "question": "Electrons drift with speed $v_d$ in a conductor with potential difference $V$ across its ends. If $V$ is reduced to $\\frac{V}{2}$, their drift speed will become:",
+      "options": [
+        "$\\frac{v_d}{2}$",
+        "$v_d$",
+        "$2v_d$",
+        "$4v_d$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch03-q13",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2023-24 Main (55/4/1) Q14",
+      "assertion": "The temperature coefficient of resistance is positive for metals and negative for $p$-type semiconductors.",
+      "reason": "The charge carriers in metals are negatively charged, whereas the majority charge carriers in $p$-type semiconductors are positively charged.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)"
+    },
+    {
+      "id": "ch03-q14",
+      "type": "assertion-reason",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2023-24 Main (55/4/1) Q15",
+      "assertion": "When electrons drift in a conductor, it does not mean that all free electrons in the conductor are moving in the same direction.",
+      "reason": "The drift velocity is superposed over large random velocities of electrons.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch03-q15",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2024-25 Main (55/1/1) Q2",
+      "question": "Two wires P and Q are made of the same material. The wire Q has twice the diameter and half the length as that of wire P. If the resistance of wire P is $R$, the resistance of the wire Q will be:",
+      "options": [
+        "$R$",
+        "$\\frac{R}{2}$",
+        "$\\frac{R}{8}$",
+        "$2R$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch03-q16",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2024-25 Main (55/4/1) Q2",
+      "question": "A current flows through a cylindrical conductor of radius $R$. The current density at a point in the conductor is $j = \\alpha r$ (along its axis), where $\\alpha$ is a constant and $r$ is distance from the axis of the conductor. The current flowing through the portion of the conductor from $r = 0$ to $r = \\frac{R}{2}$ is proportional to:",
+      "options": [
+        "$R$",
+        "$R^2$",
+        "$R^3$",
+        "$R^4$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch03-q17",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2024-25 Main (55/6/1) Q1",
+      "question": "The figure shows the voltage ($V$) versus the current ($I$) graphs for a wire at two temperatures $T_1$ and $T_2$. One can conclude that:",
+      "options": [
+        "$T_2 = 2T_1$",
+        "$T_1 > T_2$",
+        "$T_1 = T_2/3$",
+        "$T_1 < T_2$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/m24_6_q1.webp"
+      ]
+    },
+    {
+      "id": "ch03-q18",
+      "type": "mcq",
+      "topic": "Topic 1: Electric Current, Drift Velocity, Ohm's Law & Resistivity",
+      "source": "2025-26 Main (55/4/1) Q1",
+      "question": "Two wires of same length and same area of cross-section but made of different material of resistivities $\\rho_1$ and $\\rho_2$ are connected in series. The equivalent resistivity of the combination is:",
+      "options": [
+        "$\\frac{1}{2}(\\rho_1 + \\rho_2)$",
+        "$\\rho_1 + \\rho_2$",
+        "$\\sqrt{\\rho_1 \\rho_2}$",
+        "$2(\\rho_1 + \\rho_2)$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch03-q19",
+      "type": "mcq",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "SQP 2026-27 Q2",
+      "question": "If two identical heaters each rated as ($1000\\text{ W}$, $220\\text{ V}$) are connected in parallel to $220\\text{ V}$, then the total power consumed is:",
+      "options": [
+        "$200\\text{ W}$",
+        "$250\\text{ W}$",
+        "$2000\\text{ W}$",
+        "$2500\\text{ W}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch03-q20",
+      "type": "mcq",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "SQP 2026-27 Q10",
+      "question": "Two electric bulbs, $B_1$ and $B_2$, are connected in series to an A.C. supply of $200\\text{ V}$. The power ratings printed on the bulbs are $B_1$: $200\\text{ V}$, $60\\text{ W}$ and $B_2$: $200\\text{ V}$, $100\\text{ W}$. Using their rated voltage–power information, the ratio of their resistances $R_1 / R_2$ is:",
+      "options": [
+        "$5 : 3$",
+        "$3 : 5$",
+        "$3 : 4$",
+        "$4 : 3$"
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch03-q21",
+      "type": "mcq",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2022-23 Main (55/1/1) Q3",
+      "question": "The potential difference across a cell in an open circuit is $8\\text{ V}$. It falls to $4\\text{ V}$ when a current of $4\\text{ A}$ is drawn from it. The internal resistance of the cell is:",
+      "options": [
+        "$4\\ \\Omega$",
+        "$3\\ \\Omega$",
+        "$2\\ \\Omega$",
+        "$1\\ \\Omega$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch03-q22",
+      "type": "mcq",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2022-23 Main (55/2/1) Q3",
+      "question": "A current of $0.8\\text{ A}$ flows in a conductor of $40\\ \\Omega$ for $1\\text{ minute}$. The heat produced in the conductor will be:",
+      "options": [
+        "$1445\\text{ J}$",
+        "$1536\\text{ J}$",
+        "$1569\\text{ J}$",
+        "$1640\\text{ J}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(b)"
+    },
+    {
+      "id": "ch03-q23",
+      "type": "mcq",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2022-23 Main (55/2/1) Q4",
+      "question": "A cell of emf $E$ is connected across an external resistance $R$. When current `$I$' is drawn from the cell, the potential difference across the electrodes of the cell drops to $V$. The internal resistance `$r$' of the cell is:",
+      "options": [
+        "$\\left(\\frac{E-V}{E}\\right)R$",
+        "$\\left(\\frac{E-V}{R}\\right)$",
+        "$\\frac{(E-V)R}{I}$",
+        "$\\left(\\frac{E-V}{V}\\right)R$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch03-q24",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2022-23 Main (55/3/1) Q16",
+      "assertion": "The internal resistance of a cell is constant.",
+      "reason": "Ionic concentration of the electrolyte remains same during use of a cell.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 3,
+      "keyNote": "(d)"
+    },
+    {
+      "id": "ch03-q25",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2022-23 Main (55/4/1) Q16",
+      "assertion": "When three electric bulbs of power $200\\text{ W}$, $100\\text{ W}$ and $50\\text{ W}$ are connected in series to a source, the power consumed by the $50\\text{ W}$ bulb is maximum.",
+      "reason": "In a series circuit, current is the same through each bulb, but the potential difference across each bulb is different.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(a)"
+    },
+    {
+      "id": "ch03-q26",
+      "type": "mcq",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2023-24 Main (55/1/1) Q3",
+      "question": "Consider the circuit shown in the figure. The potential difference between points A and B is:",
+      "options": [
+        "$6\\text{ V}$",
+        "$8\\text{ V}$",
+        "$9\\text{ V}$",
+        "$12\\text{ V}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/m23_1_q3.webp"
+      ]
+    },
+    {
+      "id": "ch03-q27",
+      "type": "mcq",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2023-24 Main (55/5/1) Q1",
+      "question": "A battery supplies $0.9\\text{ A}$ current through a $2\\ \\Omega$ resistor and $0.3\\text{ A}$ current through a $7\\ \\Omega$ resistor when connected one by one. The internal resistance of the battery is:",
+      "options": [
+        "$2\\ \\Omega$",
+        "$1.2\\ \\Omega$",
+        "$1\\ \\Omega$",
+        "$0.5\\ \\Omega$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch03-q28",
+      "type": "mcq",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2025-26 Main (55/1/1) Q11",
+      "question": "Two heaters rated as ($P_1, V$) and ($P_2, V$) are connected in series across a dc source of $\\frac{V}{2}$ volt. The power consumed by the combination will be:",
+      "options": [
+        "$(P_1 + P_2)$",
+        "$\\frac{P_1 + P_2}{2}$",
+        "$\\frac{P_1 P_2}{2(P_1 + P_2)}$",
+        "$\\frac{P_1 P_2}{4(P_1 + P_2)}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)"
+    },
+    {
+      "id": "ch03-q29",
+      "type": "assertion-reason",
+      "topic": "Topic 2: Electrical Energy, Power, Cells, EMF & Combinations",
+      "source": "2025-26 Main (55/2/1) Q16",
+      "assertion": "Two electric heaters of power $P_1$ and $P_2$ ($> P_1$) are joined in series across a dc source of voltage $V$. The power consumed by the combination will be less than that consumed by $P_1$ when connected across the same source.",
+      "reason": "The power consumed by an electric device when connected to a dc source of voltage $V$ is proportional to its resistance.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch03-q30",
+      "type": "mcq",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "SQP 2026-27 Q9",
+      "question": "A bridge circuit is shown in the following figure. The total current flowing in the circuit is:",
+      "options": [
+        "$18\\text{ A}$",
+        "$5\\text{ A}$",
+        "$\\frac{5}{18}\\text{ A}$",
+        "$\\frac{18}{5}\\text{ A}$"
+      ],
+      "correctIndex": 1,
+      "keyNote": "(B)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/sqp26_q9.webp"
+      ]
+    },
+    {
+      "id": "ch03-q31",
+      "type": "mcq",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "2025-26 Comp (55/7/1) Q12",
+      "question": "Five resistors are joined as shown in the figure. Between the points A and B, a battery of $6\\text{ V}$ is connected. How much current is flowing in arm FC?",
+      "options": [
+        "$2.0\\text{ A}$",
+        "$1.5\\text{ A}$",
+        "$1.0\\text{ A}$",
+        "$0.5\\text{ A}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/c25_q12.webp"
+      ]
+    },
+    {
+      "id": "ch03-q32",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "2022-23 Main (55/5/1) Q17",
+      "assertion": "The equivalent resistance between points A and B in the given network is $2R$.",
+      "reason": "All the resistors are connected in parallel.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/m22_5_q17.webp"
+      ]
+    },
+    {
+      "id": "ch03-q33",
+      "type": "mcq",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "2024-25 Main (55/2/1) Q2",
+      "question": "A student has three resistors, each of resistance $R$. To obtain a resistance of $\\frac{2}{3}R$, she should connect:",
+      "options": [
+        "all the three resistors in series.",
+        "all the three resistors in parallel.",
+        "two resistors in series and then this combination in parallel with the third resistor.",
+        "two resistors in parallel and then this combination in series with the third resistor."
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch03-q34",
+      "type": "mcq",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "2024-25 Main (55/5/1) Q3",
+      "question": "Four resistors, each of resistance $R$ and a key K are connected as shown in the figure. The equivalent resistance between points A and B when key K is open, will be:",
+      "options": [
+        "$4R$",
+        "$\\infty$",
+        "$\\frac{R}{4}$",
+        "$\\frac{4R}{3}$"
+      ],
+      "correctIndex": 3,
+      "keyNote": "(D)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/m24_5_q3.webp"
+      ]
+    },
+    {
+      "id": "ch03-q35",
+      "type": "mcq",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "2024-25 Main (55/6/1) Q2",
+      "question": "If $R_s$ and $R_p$ are the equivalent resistances of $n$ resistors, each of value $R$, in series and parallel combinations respectively, then the value of $(R_s - R_p)$ is:",
+      "options": [
+        "$\\left(\\frac{n^2 - 1}{n^2}\\right)R$",
+        "$\\left(\\frac{n^2 + 1}{n^2 - 1}\\right)R$",
+        "$\\left(\\frac{n^2 - 1}{n}\\right)R$",
+        "$\\frac{(n^2 + 1)R}{n^2}$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)"
+    },
+    {
+      "id": "ch03-q36",
+      "type": "mcq",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "2024-25 Main (55/7/1) Q2",
+      "question": "The effective resistance between points A and B in the given circuit is:",
+      "options": [
+        "$6\\ \\Omega$",
+        "$\\frac{8}{3}\\ \\Omega$",
+        "$\\frac{16}{3}\\ \\Omega$",
+        "$2\\ \\Omega$"
+      ],
+      "correctIndex": 2,
+      "keyNote": "(C)",
+      "diagrams": [
+        "/pyq-quiz-diagrams/ch03/m24_7_q2.webp"
+      ]
+    },
+    {
+      "id": "ch03-q37",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "2025-26 Main (55/3/1) Q13",
+      "assertion": "In a Wheatstone bridge circuit, if we interchange the position of the cell and the galvanometer, the balance condition $\\frac{P}{Q} = \\frac{R}{S}$ remains unchanged.",
+      "reason": "$\\frac{P}{Q} = \\frac{R}{S} \\Rightarrow \\frac{P}{R} = \\frac{Q}{S}$, so balance condition remains same.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    },
+    {
+      "id": "ch03-q38",
+      "type": "assertion-reason",
+      "topic": "Topic 3: Kirchhoff's Rules & Wheatstone Bridge",
+      "source": "2025-26 Main (55/4/1) Q13",
+      "assertion": "The work done, in taking a unit charge around a closed loop of an electric circuit involving cells and resistors in the loop, is zero.",
+      "reason": "The potential at a point depends on the location of the point in the loop. After completing one round, the charge comes back to the point of start.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
+      ],
+      "correctIndex": 0,
+      "keyNote": "(A)"
+    }
+  ]
+}
