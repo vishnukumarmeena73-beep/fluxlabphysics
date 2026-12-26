@@ -19,7 +19,6 @@ import { FluxLabLogo } from './components/FluxLabLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { trackEvent, trackPageView } from './utils/analytics';
 import {
-  copyNoteCardToClipboard,
   resolveEntryBlockLabel,
   resolveNoteBlockLabel,
 } from './utils/noteBlocks';
@@ -5010,7 +5009,6 @@ export default function App() {
         title: opts.title,
         bodyText: opts.bodyText,
       });
-    window.__copyNoteCard__ = (articleEl) => copyNoteCardToClipboard(articleEl);
     window.__isClassDataLoaded__ = isClassDataLoaded;
     window.__ensureClassDataLoaded__ = ensureClassLoadedAndMerged;
     window.__ensureAllClassesLoaded__ = async () => {
@@ -5232,7 +5230,6 @@ export default function App() {
 
     return () => {
       delete window.__resolveNoteBlockLabel__;
-      delete window.__copyNoteCard__;
       delete window.__isClassDataLoaded__;
       delete window.__ensureClassDataLoaded__;
       delete window.__ensureAllClassesLoaded__;

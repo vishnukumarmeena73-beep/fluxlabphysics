@@ -27,38 +27,6 @@ function renderRichTextWithMath(raw: string, renderMath: (t: string) => string):
     .join('');
 }
 
-function toPlainCopyText(str: string): string {
-  return String(str || '')
-    .replace(/\\begin\{aligned\}|\\end\{aligned\}/g, '')
-    .replace(/\\\\\[[^\]]*\]/g, '\n')
-    .replace(/\\\\/g, '\n')
-    .replace(/\\text\{([^}]*)\}/g, '$1')
-    .replace(/\\mathbf\{([^}]*)\}/g, '$1')
-    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
-    .replace(/\\dfrac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
-    .replace(/\\sigma/g, 'σ')
-    .replace(/\\varepsilon/g, 'ε')
-    .replace(/\\Delta/g, 'Δ')
-    .replace(/\\rho/g, 'ρ')
-    .replace(/\\delta/g, 'δ')
-    .replace(/\\mu/g, 'μ')
-    .replace(/\^\\circ|\\circ/g, '°')
-    .replace(/\\pi/g, 'π')
-    .replace(/\\times/g, '×')
-    .replace(/\\propto/g, '∝')
-    .replace(/\\implies/g, '⇒')
-    .replace(/\\approx/g, '≈')
-    .replace(/\\neq/g, '≠')
-    .replace(/\\le\b/g, '≤')
-    .replace(/\\ge\b/g, '≥')
-    .replace(/&=/g, '=')
-    .replace(/\$\$/g, '')
-    .replace(/\$/g, '')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\s+\n/g, '\n')
-    .trim();
-}
-
 const DIFFICULTY_STYLES: Record<ChapterMcqItem['difficulty'], string> = {
   'NCERT Concept':
     'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70',
@@ -81,7 +49,6 @@ export const InteractiveMcqDeck: React.FC<InteractiveMcqDeckProps> = ({
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'conceptual' | 'numerical'>('all');
   const [selected, setSelected] = useState<Record<string, McqOptionKey>>({});
   const [verified, setVerified] = useState<Record<string, boolean>>({});
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [retryIds, setRetryIds] = useState<Set<string> | null>(null);
 
   const conceptualCount = useMemo(
@@ -149,7 +116,6 @@ export const InteractiveMcqDeck: React.FC<InteractiveMcqDeckProps> = ({
     setCategoryFilter('all');
     setSelected({});
     setVerified({});
-    setCopiedId(null);
   };
 
   const handleRetryMissed = () => {
@@ -163,27 +129,7 @@ export const InteractiveMcqDeck: React.FC<InteractiveMcqDeckProps> = ({
     setRetryIds(new Set(missed));
     setSelected({});
     setVerified({});
-    setCopiedId(null);
     window.scrollTo({ top: 180, behavior: 'smooth' });
-  };
-
-  const handleCopyMcq = async (mcq: ChapterMcqItem) => {
-    const lines = [
-      `Q${mcq.questionNum} [${mcq.topicTag} · ${mcq.difficulty}]`,
-      toPlainCopyText(mcq.stem),
-      ...OPTION_KEYS.map((k) => `(${k}) ${toPlainCopyText(mcq.options[k])}`),
-    ];
-    if (verified[mcq.id]) {
-      lines.push(`Answer: (${mcq.correctAnswer})`);
-      lines.push(`Explanation: ${toPlainCopyText(mcq.explanation)}`);
-    }
-    try {
-      await navigator.clipboard.writeText(lines.join('\n'));
-      setCopiedId(mcq.id);
-      window.setTimeout(() => setCopiedId((cur) => (cur === mcq.id ? null : cur)), 1600);
-    } catch {
-      // ignore clipboard errors
-    }
   };
 
   return (
@@ -325,14 +271,6 @@ export const InteractiveMcqDeck: React.FC<InteractiveMcqDeckProps> = ({
                   {mcq.difficulty}
                 </span>
               </div>
-
-              <button
-                type="button"
-                onClick={() => handleCopyMcq(mcq)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
-              >
-                {copiedId === mcq.id ? 'Copied ✓' : 'Copy'}
-              </button>
             </div>
 
             {/* Question Stem (Source Serif 4 + KaTeX) */}
