@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Atom,
   BookOpenCheck,
   ChevronDown,
   FlaskConical,
+  Home,
   LineChart,
   Menu,
   Sparkles,
@@ -26,7 +28,8 @@ export interface ExecutiveDesktopLeftNavProps {
 }
 
 /**
- * Left Zone nav links beside the FluxLab logo on lg+:
+ * Left Zone nav links beside the FluxLab logo on lg+ (shown ONLY on Physics routes,
+ * hidden on neutral gateway `/` and on `/study/...`):
  * Hairline vertical divider + quiet Classes link + Practice dropdown popover.
  */
 export const ExecutiveDesktopLeftNav: React.FC<ExecutiveDesktopLeftNavProps> = ({
@@ -65,18 +68,18 @@ export const ExecutiveDesktopLeftNav: React.FC<ExecutiveDesktopLeftNavProps> = (
   const anyPracticeActive = isPracticeActive || isGraphsActive || isPyqActive || isRayOpticsActive;
 
   return (
-    <div className="hidden lg:flex items-center gap-3 xl:gap-4 whitespace-nowrap">
+    <div className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 whitespace-nowrap shrink-0">
       <span
         aria-hidden="true"
         className="h-5 w-px bg-slate-300/80 dark:bg-white/15 shrink-0"
       />
-      <nav aria-label="Physics sections" className="flex items-center gap-3 xl:gap-4">
+      <nav aria-label="Physics sections" className="flex items-center gap-2.5 xl:gap-3.5">
         <button
           type="button"
           id="nav-classes-btn"
           onClick={onOpenClasses}
           aria-current={isClassesActive ? 'page' : undefined}
-          className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+          className={`relative py-2 text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
             isClassesActive
               ? 'text-[#0c3b46] dark:text-white'
               : 'text-slate-600 dark:text-slate-300/85 hover:text-slate-950 dark:hover:text-white'
@@ -98,7 +101,7 @@ export const ExecutiveDesktopLeftNav: React.FC<ExecutiveDesktopLeftNavProps> = (
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-haspopup="menu"
-            className={`relative inline-flex items-center gap-1 py-2 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`relative inline-flex items-center gap-1 py-2 text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
               anyPracticeActive || menuOpen
                 ? 'text-[#0c3b46] dark:text-white'
                 : 'text-slate-600 dark:text-slate-300/85 hover:text-slate-950 dark:hover:text-white'
@@ -193,116 +196,166 @@ export const ExecutiveDesktopLeftNav: React.FC<ExecutiveDesktopLeftNavProps> = (
 };
 
 export interface CenterSubjectCapsuleProps {
-  onGoPhysics: () => void;
+  activePortal: 'home' | 'physics';
+  onGoHome?: () => void;
+  onGoPhysics?: () => void;
 }
 
 /**
- * Exact dead-center signature frosted 4-subject portal switcher capsule.
+ * Exact dead-center signature frosted 5-pill portal switcher capsule:
+ * Home | Physics | Chemistry | Mathematics | Economics
  * CRITICAL: Chemistry, Mathematics, and Economics MUST remain native <a> links!
+ * Home and Physics use React Router <Link>.
  */
 export const CenterSubjectCapsule: React.FC<CenterSubjectCapsuleProps> = ({
+  activePortal,
+  onGoHome,
   onGoPhysics,
-}) => (
-  <nav
-    aria-label="Subject portals switcher"
-    className="hidden lg:inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/95 dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] whitespace-nowrap"
-  >
-    <button
-      type="button"
-      id="center-portal-physics"
-      onClick={onGoPhysics}
-      aria-current="page"
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 xl:px-3 xl:py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer bg-cyan-600 text-white border border-cyan-700/20 shadow-xs dark:bg-cyan-400/20 dark:text-cyan-200 dark:border-cyan-400/40 dark:shadow-[0_0_16px_-4px_rgba(34,211,238,0.45)] transition-all"
-    >
-      <Atom className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-      <span>Physics</span>
-    </button>
+}) => {
+  const isHomeActive = activePortal === 'home';
+  const isPhysicsActive = activePortal === 'physics';
 
-    <a
-      id="center-portal-chemistry"
-      href="/chemistry/"
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 xl:px-3 xl:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-emerald-500/12 dark:hover:bg-emerald-400/15 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all"
-    >
-      <FlaskConical className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
-      <span>Chemistry</span>
-    </a>
-
-    <a
-      id="center-portal-mathematics"
-      href="/mathematics/"
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 xl:px-3 xl:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-violet-500/12 dark:hover:bg-violet-400/15 hover:text-violet-800 dark:hover:text-violet-200 transition-all"
-    >
-      <span
-        aria-hidden="true"
-        className="text-[11px] font-serif italic font-bold leading-none opacity-85"
-      >
-        fx
-      </span>
-      <span>Mathematics</span>
-    </a>
-
-    <a
-      id="center-portal-economics"
-      href="/economics/"
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 xl:px-3 xl:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border border-transparent text-slate-600 dark:text-slate-300 hover:bg-amber-500/12 dark:hover:bg-amber-400/15 hover:text-amber-800 dark:hover:text-amber-200 transition-all"
-    >
-      <TrendingUp className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
-      <span>Economics</span>
-    </a>
-  </nav>
-);
-
-export interface MobileSubjectStripProps {
-  onGoPhysics: () => void;
-}
-
-/**
- * Sleek 4-pill horizontally centered subject switcher strip below top row on < 1024px.
- * CRITICAL: Chemistry, Mathematics, and Economics MUST remain native <a> links!
- */
-export const MobileSubjectStrip: React.FC<MobileSubjectStripProps> = ({
-  onGoPhysics,
-}) => (
-  <div className="lg:hidden border-t border-slate-200/70 dark:border-white/[0.07] px-3 py-1.5 flex justify-center overflow-x-auto no-scrollbar">
+  return (
     <nav
-      aria-label="Mobile subject portals"
-      className="inline-flex items-center gap-1 p-0.5 rounded-full bg-slate-100/85 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.09] shrink-0"
+      aria-label="Subject portals switcher"
+      className="hidden lg:inline-flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-slate-100/95 dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] whitespace-nowrap shrink-0"
     >
-      <button
-        type="button"
+      <Link
+        id="center-portal-home"
+        to="/"
+        onClick={onGoHome}
+        aria-current={isHomeActive ? 'page' : undefined}
+        className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap shrink-0 transition-all ${
+          isHomeActive
+            ? 'font-bold bg-slate-900 text-white border border-slate-900/20 shadow-xs dark:bg-white/18 dark:text-white dark:border-white/30'
+            : 'font-semibold border border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.08] hover:text-slate-950 dark:hover:text-white'
+        }`}
+      >
+        <Home className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
+        <span>Home</span>
+      </Link>
+
+      <Link
+        id="center-portal-physics"
+        to="/physics"
         onClick={onGoPhysics}
-        aria-current="page"
-        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer bg-cyan-600 text-white border border-cyan-700/20 dark:bg-cyan-400/20 dark:text-cyan-200 dark:border-cyan-400/40"
+        aria-current={isPhysicsActive ? 'page' : undefined}
+        className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap shrink-0 transition-all ${
+          isPhysicsActive
+            ? 'font-bold bg-cyan-600 text-white border border-cyan-700/20 shadow-xs dark:bg-cyan-400/20 dark:text-cyan-200 dark:border-cyan-400/40 dark:shadow-[0_0_16px_-4px_rgba(34,211,238,0.45)]'
+            : 'font-semibold border border-transparent text-slate-600 dark:text-slate-300 hover:bg-cyan-500/12 dark:hover:bg-cyan-400/15 hover:text-cyan-800 dark:hover:text-cyan-200'
+        }`}
       >
-        <Atom className="w-3 h-3 shrink-0" aria-hidden="true" />
+        <Atom className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
         <span>Physics</span>
-      </button>
+      </Link>
+
       <a
+        id="center-portal-chemistry"
         href="/chemistry/"
-        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-emerald-800 dark:hover:text-emerald-200"
+        className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 border border-transparent text-slate-600 dark:text-slate-300 hover:bg-teal-500/12 dark:hover:bg-teal-400/15 hover:text-teal-800 dark:hover:text-teal-200 transition-all"
       >
-        <FlaskConical className="w-3 h-3 shrink-0 opacity-80" aria-hidden="true" />
+        <FlaskConical className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
         <span>Chemistry</span>
       </a>
+
       <a
+        id="center-portal-mathematics"
         href="/mathematics/"
-        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-violet-800 dark:hover:text-violet-200"
+        className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 border border-transparent text-slate-600 dark:text-slate-300 hover:bg-violet-500/12 dark:hover:bg-violet-400/15 hover:text-violet-800 dark:hover:text-violet-200 transition-all"
       >
-        <span aria-hidden="true" className="text-[10px] font-serif italic font-bold opacity-80">
+        <span
+          aria-hidden="true"
+          className="text-[11px] font-serif italic font-bold leading-none opacity-85"
+        >
           fx
         </span>
         <span>Mathematics</span>
       </a>
+
       <a
+        id="center-portal-economics"
         href="/economics/"
-        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-amber-800 dark:hover:text-amber-200"
+        className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 border border-transparent text-slate-600 dark:text-slate-300 hover:bg-amber-500/12 dark:hover:bg-amber-400/15 hover:text-amber-800 dark:hover:text-amber-200 transition-all"
       >
-        <TrendingUp className="w-3 h-3 shrink-0 opacity-80" aria-hidden="true" />
+        <TrendingUp className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
         <span>Economics</span>
       </a>
     </nav>
-  </div>
-);
+  );
+};
+
+export interface MobileSubjectStripProps {
+  activePortal: 'home' | 'physics';
+  onGoHome?: () => void;
+  onGoPhysics?: () => void;
+}
+
+/**
+ * Sleek 5-item horizontally scrollable/centered quick-switcher strip below top row on < 1024px:
+ * Home · Physics · Chemistry · Math · Economics
+ * CRITICAL: Chemistry, Mathematics, and Economics MUST remain native <a> links!
+ */
+export const MobileSubjectStrip: React.FC<MobileSubjectStripProps> = ({
+  activePortal,
+  onGoHome,
+  onGoPhysics,
+}) => {
+  const isHomeActive = activePortal === 'home';
+  const isPhysicsActive = activePortal === 'physics';
+
+  return (
+    <div className="lg:hidden border-t border-slate-200/70 dark:border-white/[0.07] px-2.5 py-1.5 flex justify-center overflow-x-auto no-scrollbar">
+      <nav
+        aria-label="Mobile subject portals"
+        className="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-slate-100/85 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.09] shrink-0"
+      >
+        <Link
+          to="/"
+          onClick={onGoHome}
+          aria-current={isHomeActive ? 'page' : undefined}
+          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] whitespace-nowrap shrink-0 transition-colors ${
+            isHomeActive
+              ? 'font-bold bg-slate-900 text-white dark:bg-white/18 dark:text-white border border-slate-900/20 dark:border-white/30'
+              : 'font-semibold text-slate-600 dark:text-slate-300'
+          }`}
+        >
+          <span>Home</span>
+        </Link>
+        <Link
+          to="/physics"
+          onClick={onGoPhysics}
+          aria-current={isPhysicsActive ? 'page' : undefined}
+          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] whitespace-nowrap shrink-0 transition-colors ${
+            isPhysicsActive
+              ? 'font-bold bg-cyan-600 text-white border border-cyan-700/20 dark:bg-cyan-400/20 dark:text-cyan-200 dark:border-cyan-400/40'
+              : 'font-semibold text-slate-600 dark:text-slate-300 hover:text-cyan-800 dark:hover:text-cyan-200'
+          }`}
+        >
+          <span>Physics</span>
+        </Link>
+        <a
+          href="/chemistry/"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-teal-800 dark:hover:text-teal-200"
+        >
+          <span>Chemistry</span>
+        </a>
+        <a
+          href="/mathematics/"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-violet-800 dark:hover:text-violet-200"
+        >
+          <span>Math</span>
+        </a>
+        <a
+          href="/economics/"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-amber-800 dark:hover:text-amber-200"
+        >
+          <span>Economics</span>
+        </a>
+      </nav>
+    </div>
+  );
+};
 
 export interface MobileQuickMenuProps {
   onOpenTab: (tab: HubTab) => void;
@@ -373,7 +426,7 @@ export const MobileQuickMenu: React.FC<MobileQuickMenuProps> = ({
             }}
             className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
           >
-            Classes (IX–XII)
+            Physics Classes (IX–XII)
           </button>
           <button
             type="button"
@@ -384,7 +437,7 @@ export const MobileQuickMenu: React.FC<MobileQuickMenuProps> = ({
             }}
             className="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
           >
-            Practice &amp; Tools
+            Physics Practice &amp; Tools
           </button>
           <div className="my-1 border-t border-slate-200/80 dark:border-white/[0.08]" />
           <button

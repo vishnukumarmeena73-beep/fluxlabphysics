@@ -5,7 +5,13 @@ import { usePWAInstall } from '../hooks/usePWAInstall';
  * Compact, non-intrusive top-navbar Install App pill shown ONLY when the browser
  * has fired a real `beforeinstallprompt` event and the app is not already installed.
  */
-export const PWAInstallButton: React.FC = () => {
+export interface PWAInstallButtonProps {
+  hideBelowXl?: boolean;
+}
+
+export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
+  hideBelowXl = false,
+}) => {
   const { canInstall, isStandalone, promptInstall } = usePWAInstall();
   const [dismissed, setDismissed] = useState(false);
 
@@ -21,7 +27,7 @@ export const PWAInstallButton: React.FC = () => {
   };
 
   return (
-    <div className="relative flex items-center">
+    <div className={`relative items-center ${hideBelowXl ? 'hidden xl:flex' : 'flex'}`}>
       <button
         type="button"
         id="pwa-install-btn"

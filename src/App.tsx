@@ -6,12 +6,13 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot, Root } from 'react-dom/client';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ExploreHub,
   CurriculumClass as HubCurriculumClass,
   HubTab,
-} from './components/ExploreHub';
+} from './components/hub/hubCatalog';
+import { HomePage } from './pages/HomePage';
+import { PhysicsHomePage } from './pages/PhysicsHomePage';
 import { Class11OutlineSidebar, type Class11OutlineLabMeta } from './components/Class11OutlineSidebar';
 import { InteractiveMcqDeck } from './components/InteractiveMcqDeck';
 import type { ChapterMcqItem } from './data/types';
@@ -3921,7 +3922,9 @@ function saveStudyState(cls: HubCurriculumClass, ch: number) {
 }
 
 type ParsedRoute =
-  | { kind: 'explore' }
+  | { kind: 'home' }
+  | { kind: 'physics-home' }
+  | { kind: 'classes' }
   | { kind: 'graphs-atlas' }
   | { kind: 'pyq-bank' }
   | { kind: 'pyq-reader'; slug: string }
@@ -3933,8 +3936,10 @@ type ParsedRoute =
 
 function parseAppRoute(pathname: string): ParsedRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/') return { kind: 'explore' };
-  if (clean === '/graphs-atlas') return { kind: 'graphs-atlas' };
+  if (clean === '/') return { kind: 'home' };
+  if (clean === '/physics') return { kind: 'physics-home' };
+  if (clean === '/classes') return { kind: 'classes' };
+  if (clean === '/graphs-atlas' || clean === '/graphs') return { kind: 'graphs-atlas' };
   if (clean === '/pyq-bank') return { kind: 'pyq-bank' };
   const pyqMatch = clean.match(/^\/pyq-bank\/([^/]+)$/i);
   if (pyqMatch) {
@@ -3965,8 +3970,12 @@ function parseAppRoute(pathname: string): ParsedRoute {
 
 const SITE_ORIGIN = 'https://fluxlabphysics.com';
 const DEFAULT_SEO_TITLE =
-  'FluxLab — CBSE Class IX–XII Physics Notes, Derivations & Graphs Atlas';
+  'FluxLab — Multi-Subject CBSE Learning Hub (Physics, Chemistry, Mathematics & Economics)';
 const DEFAULT_SEO_DESC =
+  'A unified multi-subject CBSE Classes IX–XII learning hub with NCERT notes, interactive Physics, Chemistry, Mathematics & Economics labs, and verified board PYQ banks.';
+const PHYSICS_SEO_TITLE =
+  'FluxLab Physics — CBSE Class IX–XII Notes, Derivations & Graphs Atlas';
+const PHYSICS_SEO_DESC =
   'Master CBSE Class IX–XII Physics with NCERT chapter notes, step-by-step derivations, Physics Graphs Atlas, and interactive simulations.';
 
 function updateSeoHeadTags({
@@ -4214,7 +4223,10 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const parsedRoute = parseAppRoute(location.pathname);
-  const isExploreRoute = parsedRoute.kind === 'explore';
+  const isHomeRoute = parsedRoute.kind === 'home';
+  const isPhysicsHomeRoute =
+    parsedRoute.kind === 'physics-home' || parsedRoute.kind === 'classes';
+  const isExploreRoute = isHomeRoute || isPhysicsHomeRoute;
   const isGraphsAtlasRoute = parsedRoute.kind === 'graphs-atlas';
   const isPyqBankRoute = parsedRoute.kind === 'pyq-bank';
   const isPyqReaderRoute = parsedRoute.kind === 'pyq-reader';
@@ -4326,6 +4338,20 @@ export default function App() {
       selectedClass === 'IX' ||
       selectedClass === 'Class IX') &&
     (portalCategory === 'derivations' || portalCategory === 'Core Derivations');
+
+  // Sync hubTab with /classes and /physics?tab=... queries
+  useEffect(() => {
+    if (parsedRoute.kind === 'classes') {
+      setHubTab('classes');
+      return;
+    }
+    if (parsedRoute.kind === 'physics-home') {
+      const qTab = new URLSearchParams(location.search).get('tab');
+      if (qTab === 'classes' || qTab === 'practice' || qTab === 'explore' || qTab === 'home') {
+        setHubTab(qTab);
+      }
+    }
+  }, [parsedRoute.kind, location.search]);
 
   // Mark active route scope on <html> so hub header stays clean and gallery-themed
   useEffect(() => {
@@ -4712,7 +4738,11 @@ export default function App() {
       return;
     }
 
-    if (parsedRoute.kind === 'explore') {
+    if (
+      parsedRoute.kind === 'home' ||
+      parsedRoute.kind === 'physics-home' ||
+      parsedRoute.kind === 'classes'
+    ) {
       exploreSlot?.classList.remove('hidden');
       graphsAtlasSlot?.classList.add('hidden');
       practiceSlot?.classList.add('hidden');
@@ -4734,11 +4764,25 @@ export default function App() {
       if (typeof window.__exitTop25Mode__ === 'function') {
         window.__exitTop25Mode__();
       }
-      updateSeoHeadTags({
-        title: DEFAULT_SEO_TITLE,
-        description: DEFAULT_SEO_DESC,
-        canonicalPath: '/',
-      });
+      if (parsedRoute.kind === 'home') {
+        updateSeoHeadTags({
+          title: DEFAULT_SEO_TITLE,
+          description: DEFAULT_SEO_DESC,
+          canonicalPath: '/',
+        });
+      } else if (parsedRoute.kind === 'classes') {
+        updateSeoHeadTags({
+          title: 'Classes IX–XII Physics Chapters | FluxLab Physics',
+          description: PHYSICS_SEO_DESC,
+          canonicalPath: '/classes',
+        });
+      } else {
+        updateSeoHeadTags({
+          title: PHYSICS_SEO_TITLE,
+          description: PHYSICS_SEO_DESC,
+          canonicalPath: '/physics',
+        });
+      }
       window.scrollTo({ top: 0 });
       return;
     }
@@ -5403,39 +5447,36 @@ export default function App() {
 
       {brandLogoEl &&
         createPortal(
-          <button
-            type="button"
+          <Link
+            to="/"
             id="fluxlab-brand-home-btn"
-            onClick={() => {
-              setHubTab('home');
-              navigate('/');
-            }}
-            aria-label="FluxLab Explore Home"
+            aria-label="FluxLab Learning Hub Home"
             title="Return to FluxLab Learning Hub"
             className="flex items-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 hover:opacity-90 transition-opacity"
           >
             <FluxLabLogo size={32} showWordmark={true} />
-          </button>,
+          </Link>,
           brandLogoEl,
         )}
 
       {!isStudyRoute &&
+        !isHomeRoute &&
         routePillSlotEl &&
         createPortal(
           <ExecutiveDesktopLeftNav
-            isClassesActive={isExploreRoute && hubTab === 'classes'}
-            isPracticeActive={isExploreRoute && hubTab === 'practice'}
+            isClassesActive={isPhysicsHomeRoute && hubTab === 'classes'}
+            isPracticeActive={isPhysicsHomeRoute && hubTab === 'practice'}
             isGraphsActive={isGraphsAtlasRoute}
             isPyqActive={isPyqAnyRoute}
             isRayOpticsActive={isPracticeRoute}
             onOpenClasses={() => {
               setHubTab('classes');
-              navigate('/');
+              navigate('/physics?tab=classes');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onOpenPracticeTab={() => {
               setHubTab('practice');
-              navigate('/');
+              navigate('/physics?tab=practice');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
@@ -5448,9 +5489,10 @@ export default function App() {
       {centerSubjectsSlotEl &&
         createPortal(
           <CenterSubjectCapsule
+            activePortal={isHomeRoute ? 'home' : 'physics'}
+            onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             onGoPhysics={() => {
               setHubTab('home');
-              navigate('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />,
@@ -5460,9 +5502,10 @@ export default function App() {
       {mobileSubjectStripSlotEl &&
         createPortal(
           <MobileSubjectStrip
+            activePortal={isHomeRoute ? 'home' : 'physics'}
+            onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             onGoPhysics={() => {
               setHubTab('home');
-              navigate('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />,
@@ -5474,7 +5517,7 @@ export default function App() {
           <MobileQuickMenu
             onOpenTab={(tab) => {
               setHubTab(tab);
-              navigate('/');
+              navigate(tab === 'home' ? '/physics' : `/physics?tab=${tab}`);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
@@ -5495,10 +5538,20 @@ export default function App() {
       {mobileChemistrySlotEl &&
         createPortal(<span />, mobileChemistrySlotEl)}
 
-      {isExploreRoute &&
+      {isHomeRoute &&
         exploreHubSlotEl &&
         createPortal(
-          <ExploreHub
+          <HomePage
+            onOpenSearch={() => setIsSearchOpen(true)}
+            onOpenPyqBank={() => navigate('/pyq-bank')}
+          />,
+          exploreHubSlotEl,
+        )}
+
+      {isPhysicsHomeRoute &&
+        exploreHubSlotEl &&
+        createPortal(
+          <PhysicsHomePage
             theme={theme}
             activeTab={hubTab}
             onTabChange={setHubTab}
@@ -5618,7 +5671,9 @@ export default function App() {
           pyqBankSlotEl,
         )}
 
-      {!isStudyRoute && pwaInstallSlotEl && createPortal(<PWAInstallButton />, pwaInstallSlotEl)}
+      {!isStudyRoute &&
+        pwaInstallSlotEl &&
+        createPortal(<PWAInstallButton hideBelowXl={!isHomeRoute} />, pwaInstallSlotEl)}
       {isStudyRoute &&
         isClass12 &&
         publicHeaderNavEl &&
