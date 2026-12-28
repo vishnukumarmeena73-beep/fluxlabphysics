@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Activity,
   ArrowRight,
@@ -692,37 +693,234 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
               </div>
             </section>
 
-            {/* Featured PYQ Bank Card (CBSE Class XII 2022–26 Read-Only Archive) */}
-            <section aria-labelledby={`${uid}-pyq-bank-card`}>
-              <button
-                type="button"
-                onClick={onOpenPyqBank}
-                className="group w-full rounded-[24px] border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-950/60 dark:backdrop-blur-md hover:border-[#0c3b46]/40 dark:hover:border-cyan-400/50 p-5 sm:p-6 lg:px-8 shadow-2xs hover:shadow-md transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-              >
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#eef4ff] dark:bg-cyan-950/50 border border-indigo-200/70 dark:border-cyan-800/60 text-[10.5px] font-bold uppercase tracking-[0.12em] text-indigo-800 dark:text-cyan-300">
-                      New · Free Read-Only Archive
+            {/* Featured PYQ Bank Banners (Class XII + Class X Live + Class XII Coming Soon) */}
+            <section aria-label="CBSE PYQ Banks">
+              <div className="space-y-3.5">
+                {/* 1. CBSE Class XII Physics PYQ Bank (2022–26) — Local Route */}
+                <button
+                  type="button"
+                  onClick={onOpenPyqBank}
+                  className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-cyan-500/25 dark:border-cyan-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-cyan-600/50 dark:hover:border-cyan-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(34,211,238,0.28)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                >
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cyan-50/90 dark:bg-cyan-500/15 border border-cyan-300/70 dark:border-cyan-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-cyan-800 dark:text-cyan-200">
+                        New · Free Read-Only Archive
+                      </span>
+                      <span className="font-sans text-[11.5px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
+                        14 Chapters · 1,121 Qs · 217 Pages
+                      </span>
+                    </div>
+                    <h2
+                      id={`${uid}-pyq-bank-card`}
+                      className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-cyan-800 dark:group-hover:text-cyan-300 transition-colors"
+                    >
+                      CBSE Class XII Physics PYQ Bank (2022–26)
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                      30 official CBSE Set-1 papers organized topic-wise by NCERT sections, strictly aligned to the rationalised 2026–27 syllabus.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#0c3b46] group-hover:bg-[#114f5c] dark:bg-cyan-400 dark:group-hover:bg-cyan-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
+                    <span>Open Physics PYQ Bank</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                  </span>
+                </button>
+
+                {/* 2. CBSE Class XII Chemistry PYQ Bank (2022–26) — Cross-Portal ChemAtelier */}
+                <a
+                  href="/chemistry/pyq-bank"
+                  aria-labelledby={`${uid}-chem12-pyq-bank-card`}
+                  className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-teal-500/25 dark:border-teal-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-teal-600/50 dark:hover:border-teal-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(20,184,166,0.28)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                >
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50/90 dark:bg-teal-500/15 border border-teal-300/70 dark:border-teal-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-teal-800 dark:text-teal-200">
+                        ChemAtelier · Code 043 + Quiz
+                      </span>
+                      <span className="font-sans text-[11.5px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
+                        10 Chapters · 2022–26 &amp; SQPs · Read-Only + Quiz
+                      </span>
+                    </div>
+                    <h2
+                      id={`${uid}-chem12-pyq-bank-card`}
+                      className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-teal-800 dark:group-hover:text-teal-300 transition-colors"
+                    >
+                      CBSE Class XII Chemistry PYQ Bank (2022–26)
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                      Chapter-wise board PYQs, Assertion–Reason sets, and interactive objective quizzes across Physical, Inorganic &amp; Organic Chemistry — hosted natively inside ChemAtelier.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-teal-700 group-hover:bg-teal-800 dark:bg-teal-400 dark:group-hover:bg-teal-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
+                    Open in ChemAtelier ↗
+                  </span>
+                </a>
+
+                {/* 3. CBSE Class XII Economics PYQ Bank (2022–26) — Cross-Portal EconAtelier */}
+                <a
+                  href="/economics/pyq-bank"
+                  aria-labelledby={`${uid}-econ12-pyq-bank-card`}
+                  className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-amber-500/30 dark:border-amber-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-amber-600/50 dark:hover:border-amber-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(245,158,11,0.28)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                >
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-50/90 dark:bg-amber-500/15 border border-amber-300/80 dark:border-amber-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-amber-900 dark:text-amber-200">
+                        EconAtelier · Code 030 + Quiz
+                      </span>
+                      <span className="font-sans text-[11.5px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
+                        8 Units · 990 Verified Qs · 233 Pages · Read-Only + Quiz
+                      </span>
+                    </div>
+                    <h2
+                      id={`${uid}-econ12-pyq-bank-card`}
+                      className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-amber-800 dark:group-hover:text-amber-300 transition-colors"
+                    >
+                      CBSE Class XII Economics PYQ Bank (2022–26)
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                      Topic-wise board archives and interactive quizzes spanning Introductory Macroeconomics &amp; Indian Economic Development — hosted natively inside EconAtelier.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-amber-400 group-hover:bg-amber-300 text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
+                    Open in EconAtelier ↗
+                  </span>
+                </a>
+
+                {/* 4. CBSE Class X Science PYQ Bank (2022–26) — Local Route */}
+                <Link
+                  to="/pyq-bank#class-10-science"
+                  aria-labelledby={`${uid}-science10-pyq-bank-card`}
+                  className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-emerald-500/25 dark:border-emerald-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-emerald-600/50 dark:hover:border-emerald-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(34,197,94,0.28)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50/90 dark:bg-emerald-500/15 border border-emerald-300/70 dark:border-emerald-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-emerald-800 dark:text-emerald-200">
+                        New · Free Read-Only Archive + Quiz
+                      </span>
+                      <span className="font-sans text-[11.5px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
+                        13 Chapters · 1,671 Qs · 354 Pages · 726 Quiz Qs
+                      </span>
+                    </div>
+                    <h2
+                      id={`${uid}-science10-pyq-bank-card`}
+                      className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors"
+                    >
+                      CBSE Class X Science PYQ Bank (2022–26)
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                      All-zone CBSE Main, Compartment &amp; SQP papers across Chemistry, Biology &amp; Physics, organized topic-wise for the rationalised 2026–27 syllabus.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-emerald-700 group-hover:bg-emerald-800 dark:bg-emerald-400 dark:group-hover:bg-emerald-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
+                    <span>Open Science PYQ Bank</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                  </span>
+                </Link>
+
+                {/* 5. CBSE Class X Mathematics PYQ Bank (Standard & Basic) — Cross-Portal MathAtelier */}
+                <a
+                  href="/mathematics/pyq-bank"
+                  aria-labelledby={`${uid}-math10-pyq-bank-card`}
+                  className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-violet-500/30 dark:border-violet-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-violet-600/50 dark:hover:border-violet-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(167,139,250,0.3)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                >
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-violet-50/90 dark:bg-violet-500/15 border border-violet-300/70 dark:border-violet-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-violet-800 dark:text-violet-200">
+                        MathAtelier · Standard (041) &amp; Basic (241) + Quiz
+                      </span>
+                      <span className="font-sans text-[11.5px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
+                        14 Chapters Each · 422 Pages · 1,315 Quiz Qs
+                      </span>
+                    </div>
+                    <h2
+                      id={`${uid}-math10-pyq-bank-card`}
+                      className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-violet-800 dark:group-hover:text-violet-200 transition-colors"
+                    >
+                      CBSE Class X Mathematics PYQ Bank (Standard &amp; Basic)
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                      Separate all-zone CBSE Standard (041) and Basic (241) PYQ archives with interactive KaTeX quizzes, diagrams, and official CBSE keys — hosted natively inside MathAtelier.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-violet-600 group-hover:bg-violet-700 dark:bg-violet-400 dark:group-hover:bg-violet-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
+                    Open in MathAtelier ↗
+                  </span>
+                </a>
+              </div>
+
+              {/* 2-Column Coming Soon Row (Class XII Mathematics & Biology) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3.5">
+                {/* Left Card — Class XII Mathematics (Code 041) */}
+                <div
+                  aria-labelledby={`${uid}-math12-coming-soon-card`}
+                  className="rounded-2xl px-5 sm:px-6 py-5 border border-dashed border-indigo-400/35 dark:border-indigo-400/20 bg-indigo-50/60 dark:bg-indigo-950/20 backdrop-blur-xl transition-all hover:border-indigo-400/55 dark:hover:border-indigo-400/35 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100/80 dark:bg-indigo-500/15 border border-indigo-300/60 dark:border-indigo-400/25 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-indigo-800 dark:text-indigo-200">
+                        MathAtelier · Code 041
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-white/5 border border-indigo-300/50 dark:border-indigo-300/20 text-[10.5px] font-semibold text-indigo-700 dark:text-indigo-200 whitespace-nowrap select-none">
+                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-300 animate-pulse" aria-hidden="true" />
+                        <span>✦ Coming Soon</span>
+                      </span>
+                    </div>
+                    <h3
+                      id={`${uid}-math12-coming-soon-card`}
+                      className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100"
+                    >
+                      CBSE Class XII Mathematics PYQ Bank
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300/90 leading-relaxed">
+                      13 rationalised NCERT chapters covering Relations, Matrices, Calculus, Vectors, 3D Geometry &amp; Probability with step-by-step PYQ solutions and KaTeX quizzes.
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-indigo-200/70 dark:border-indigo-400/15 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/65 dark:bg-white/5 border border-indigo-200/70 dark:border-white/10 text-[11px] font-medium text-slate-600 dark:text-slate-400 select-none">
+                      In Production · 2026–27
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
-                      14 Chapters · 1,121 Qs · 217 Pages
+                    <a
+                      href="/mathematics/"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 dark:text-indigo-300 dark:hover:text-indigo-200 transition-colors whitespace-nowrap"
+                    >
+                      Explore MathAtelier Labs ↗
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right Card — Class XII Biology (Code 044) */}
+                <div
+                  aria-labelledby={`${uid}-bio12-coming-soon-card`}
+                  className="rounded-2xl px-5 sm:px-6 py-5 border border-dashed border-rose-400/35 dark:border-rose-400/20 bg-rose-50/60 dark:bg-rose-950/20 backdrop-blur-xl transition-all hover:border-rose-400/55 dark:hover:border-rose-400/35 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-100/80 dark:bg-rose-500/15 border border-rose-300/60 dark:border-rose-400/25 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-rose-800 dark:text-rose-200">
+                        Biology · Code 044
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-white/5 border border-rose-300/50 dark:border-rose-300/20 text-[10.5px] font-semibold text-rose-700 dark:text-rose-200 whitespace-nowrap select-none">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 dark:bg-rose-300 animate-pulse" aria-hidden="true" />
+                        <span>✦ Coming Soon</span>
+                      </span>
+                    </div>
+                    <h3
+                      id={`${uid}-bio12-coming-soon-card`}
+                      className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100"
+                    >
+                      CBSE Class XII Biology PYQ Bank
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300/90 leading-relaxed">
+                      13 rationalised NCERT chapters across Reproduction, Genetics &amp; Evolution, Biotechnology, and Ecology with diagram-based board PYQs and NCERT quizzes.
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-rose-200/70 dark:border-rose-400/15 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/65 dark:bg-white/5 border border-rose-200/70 dark:border-white/10 text-[11px] font-medium text-slate-600 dark:text-slate-400 select-none">
+                      In Production · 2026–27
                     </span>
                   </div>
-                  <h2
-                    id={`${uid}-pyq-bank-card`}
-                    className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-[#0c3b46] dark:group-hover:text-cyan-300 transition-colors"
-                  >
-                    CBSE Class XII PYQ Bank (2022–26)
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                    30 official CBSE Set-1 papers organized topic-wise by NCERT sections, strictly aligned to the rationalised 2026–27 syllabus.
-                  </p>
                 </div>
-                <span className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#0c3b46] group-hover:bg-[#114f5c] dark:bg-cyan-400 dark:group-hover:bg-cyan-300 text-white dark:text-slate-950 text-xs sm:text-sm font-bold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
-                  <span>Open PYQ Bank</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                </span>
-              </button>
+              </div>
             </section>
 
             {/* "What's New in Physics" Horizontal Portrait Carousel */}
