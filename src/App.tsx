@@ -17,6 +17,7 @@ import { Class11OutlineSidebar, type Class11OutlineLabMeta } from './components/
 import { InteractiveMcqDeck } from './components/InteractiveMcqDeck';
 import type { ChapterMcqItem } from './data/types';
 import { FluxLabLogo } from './components/FluxLabLogo';
+import { HubLiveBackground } from './components/HubLiveBackground';
 import { PhysicsLiveBackground } from './components/PhysicsLiveBackground';
 import { PhysicsThemePicker } from './components/PhysicsThemePicker';
 import { PWAInstallButton } from './components/PWAInstallButton';
@@ -5415,7 +5416,11 @@ export default function App() {
 
   return (
     <>
-      <PhysicsLiveBackground isStudyRoute={isStudyRoute} />
+      {isHomeRoute ? (
+        <HubLiveBackground />
+      ) : (
+        <PhysicsLiveBackground isStudyRoute={isStudyRoute} />
+      )}
       {themePickerSlotEl &&
         createPortal(
           <PhysicsThemePicker routeKey={location.pathname} />,
