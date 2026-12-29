@@ -150,7 +150,7 @@ const QUICK_CHIPS = [
   { id: 'electrostatics', label: 'Electrostatics' },
   { id: 'motion-laws', label: 'Motion & Laws' },
   { id: 'graphs-atlas', label: 'Graphs Atlas' },
-  { id: 'ncert-pyqs', label: 'NCERT PYQs' },
+  { id: 'ncert-pyqs', label: 'Class 12 CBSE PYQs' },
   { id: 'jee-physics', label: 'JEE Main Physics PYQs' },
 ] as const;
 
