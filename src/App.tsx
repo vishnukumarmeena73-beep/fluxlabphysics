@@ -22,6 +22,7 @@ import { PhysicsLiveBackground } from './components/PhysicsLiveBackground';
 import { PhysicsThemePicker } from './components/PhysicsThemePicker';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { usePhysicsTheme } from './context/PhysicsThemeContext';
+import { StudentTrackProvider } from './context/StudentTrackContext';
 import { trackEvent, trackPageView } from './utils/analytics';
 import {
   getAnalysisBoxTitle,
@@ -143,6 +144,7 @@ import {
   ExecutiveDesktopLeftNav,
   MobileQuickMenu,
   MobileSubjectStrip,
+  StudentTrackPicker,
 } from './components/ExecutiveNavbar';
 const LazyMirrorRayBenchSim = lazy(() =>
   import('./components/simulations/Class10LightSim').then((m) => ({
@@ -4252,7 +4254,7 @@ const SimulationsSwitchLink: React.FC<{
   </a>
 );
 
-export default function App() {
+function AppInner() {
   const { isDark } = usePhysicsTheme();
   const theme: 'light' | 'dark' = isDark ? 'dark' : 'light';
 
@@ -4373,6 +4375,7 @@ export default function App() {
   const [publicHeaderNavEl, setPublicHeaderNavEl] = useState<HTMLElement | null>(null);
   const [pwaInstallSlotEl, setPwaInstallSlotEl] = useState<HTMLElement | null>(null);
   const [themePickerSlotEl, setThemePickerSlotEl] = useState<HTMLElement | null>(null);
+  const [trackPickerSlotEl, setTrackPickerSlotEl] = useState<HTMLElement | null>(null);
   const [sidebarToggleSlotEl, setSidebarToggleSlotEl] = useState<HTMLElement | null>(null);
   const [brandLogoEl, setBrandLogoEl] = useState<HTMLElement | null>(null);
   const [routePillSlotEl, setRoutePillSlotEl] = useState<HTMLElement | null>(null);
@@ -5249,6 +5252,7 @@ export default function App() {
     setPublicHeaderNavEl(document.getElementById('public-header-nav'));
     setPwaInstallSlotEl(document.getElementById('pwa-install-slot'));
     setThemePickerSlotEl(document.getElementById('physics-theme-picker-slot'));
+    setTrackPickerSlotEl(document.getElementById('student-track-picker-slot'));
     setNoteFontSizeSlotEl(document.getElementById('note-font-size-slot'));
     setTopicJumpStripSlotEl(document.getElementById('topic-jump-strip-slot'));
     setClass11OutlineSlotEl(document.getElementById('class11-outline-sidebar-slot'));
@@ -5571,6 +5575,11 @@ export default function App() {
         createPortal(
           <PhysicsThemePicker routeKey={location.pathname} />,
           themePickerSlotEl,
+        )}
+      {trackPickerSlotEl &&
+        createPortal(
+          <StudentTrackPicker routeKey={location.pathname} />,
+          trackPickerSlotEl,
         )}
       {parsedRoute.kind === 'science10-redirect' && (
         <Navigate to="/pyq-bank/class-10-science" replace />
@@ -6300,5 +6309,13 @@ export default function App() {
         dangerouslySetInnerHTML={{ __html: renderedSampleTitle }}
       ></div>
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <StudentTrackProvider>
+      <AppInner />
+    </StudentTrackProvider>
   );
 }

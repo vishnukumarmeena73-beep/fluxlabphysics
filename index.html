@@ -488,8 +488,11 @@
       <!-- Exact Dead-Center Zone: Signature 4-Subject Frosted Portal Switcher Capsule -->
       <div id="navbar-center-subjects-slot" class="hidden lg:flex items-center shrink-0 whitespace-nowrap xl:justify-self-center"></div>
 
-      <!-- Right Zone: Circular Search + Compact PYQs / Install + Circular Theme Toggle + Mobile Quick Menu -->
+      <!-- Right Zone: Compact Track Switcher + Circular Search + Compact PYQs / Install + Circular Theme Toggle + Mobile Quick Menu -->
       <div class="flex items-center gap-2 min-w-0 whitespace-nowrap shrink-0 xl:justify-self-end">
+        <!-- Compact Student Track Switcher Slot (hidden on mobile <640px to guarantee 375px header clearance; also inside Mobile Quick Menu) -->
+        <span id="student-track-picker-slot" class="hidden sm:inline-flex relative shrink-0"></span>
+
         <!-- Quick Search Trigger Button (Dedicated Circular Icon Button) -->
         <button id="quick-search-trigger" type="button" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)" class="w-9 h-9 rounded-full inline-flex items-center justify-center border border-slate-200/90 dark:border-white/[0.12] bg-slate-50/90 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.12] hover:border-slate-300 dark:hover:border-cyan-400/40 text-slate-600 dark:text-slate-200 transition-colors cursor-pointer shrink-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
