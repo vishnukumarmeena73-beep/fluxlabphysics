@@ -814,6 +814,34 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="space-y-3.5">
+              {/* 0. JEE Main Physics PYQ Bank (Interactive) */}
+              <Link
+                to="/jee-physics"
+                className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-sky-500/30 dark:border-cyan-400/30 bg-gradient-to-r from-white/95 via-cyan-50/45 to-white/95 dark:from-[#0b1529]/85 dark:via-[#0d1f38]/80 dark:to-[#0b1222]/85 backdrop-blur-xl hover:border-cyan-500/60 dark:hover:border-cyan-300/65 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(34,211,238,0.32)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+              >
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50/95 dark:bg-emerald-500/15 border border-emerald-300/80 dark:border-emerald-400/35 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-emerald-800 dark:text-emerald-200 whitespace-nowrap">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-300" aria-hidden="true" />
+                      <span>LIVE · Interactive</span>
+                    </span>
+                    <span className="font-sans text-[11.5px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+                      28 Chapters · 2,126 PYQs · 76 Shifts · 422 Diagrams
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-cyan-800 dark:group-hover:text-cyan-300 transition-colors">
+                    JEE Main Physics (2017–2026 • 2,126 PYQs)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                    Complete NCERT chapter-wise JEE Main Physics archive with instant MCQ &amp; numerical checking, active-syllabus filter, crisp diagrams, bookmarks, and step-by-step KaTeX solutions.
+                  </p>
+                </div>
+                <span className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#0c3b46] group-hover:bg-[#114f5c] dark:bg-cyan-400 dark:group-hover:bg-cyan-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-sans font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
+                  <span>Open JEE Main Physics</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </span>
+              </Link>
+
               {/* 1. Class XII Physics PYQ Bank */}
               <button
                 type="button"
@@ -955,6 +983,47 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <span className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-violet-600 group-hover:bg-violet-700 dark:bg-violet-400 dark:group-hover:bg-violet-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-sans font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
                   Open in MathAtelier ↗
+                </span>
+              </a>
+
+              {/* 6. Class X Social Science PYQ Bank & Quiz Studio — NATIVE <a> (served by fluxlab-economics worker) */}
+              <a
+                href="/economics/pyq-bank/class-10-social-science"
+                className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-amber-500/30 dark:border-amber-400/25 bg-white/92 dark:bg-[#0b1222]/78 backdrop-blur-xl hover:border-amber-600/55 dark:hover:border-amber-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(245,158,11,0.3)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              >
+                <div className="space-y-2 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-50/95 dark:bg-amber-500/15 border border-amber-300/80 dark:border-amber-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-amber-900 dark:text-amber-200">
+                      CBSE Class X · Social Science (Code 087) · 2022–2027
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50/95 dark:bg-emerald-500/15 border border-emerald-300/80 dark:border-emerald-400/35 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-emerald-800 dark:text-emerald-200 whitespace-nowrap">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-300" aria-hidden="true" />
+                      <span>LIVE</span>
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-amber-800 dark:group-hover:text-amber-300 transition-colors">
+                    Class X Social Science PYQ Bank &amp; Quiz Studio
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                    All 4 CBSE 2026–27 rationalized books — History, Geography, Political Science &amp; Economics — in a read-only board paper viewer with cropped cartoons, maps, data tables, and instant quizzes.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/[0.12] font-sans text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                      4 Books · 19 Chapters
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/[0.12] font-sans text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                      178 Pages
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/[0.12] font-sans text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                      1,080 Board PYQs
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/[0.12] font-sans text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                      509 Interactive Quiz Qs
+                    </span>
+                  </div>
+                </div>
+                <span className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-amber-500 group-hover:bg-amber-400 dark:bg-amber-400 dark:group-hover:bg-amber-300 text-slate-950 text-xs sm:text-[13px] font-sans font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
+                  Open SST PYQ Bank &amp; Quizzes →
                 </span>
               </a>
             </div>

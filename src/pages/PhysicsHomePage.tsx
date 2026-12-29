@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Activity,
   ArrowRight,
@@ -151,6 +151,7 @@ const QUICK_CHIPS = [
   { id: 'motion-laws', label: 'Motion & Laws' },
   { id: 'graphs-atlas', label: 'Graphs Atlas' },
   { id: 'ncert-pyqs', label: 'NCERT PYQs' },
+  { id: 'jee-physics', label: 'JEE Main Physics PYQs' },
 ] as const;
 
 export const PhysicsHomePage: React.FC<PhysicsHomePageProps> = ({
@@ -165,6 +166,7 @@ export const PhysicsHomePage: React.FC<PhysicsHomePageProps> = ({
   onOpenRayOpticsPractice,
   onOpenPyqBank,
 }) => {
+  const navigate = useNavigate();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const carouselRef = useRef<HTMLDivElement>(null);
   const contentTopRef = useRef<HTMLDivElement>(null);
@@ -224,6 +226,9 @@ export const PhysicsHomePage: React.FC<PhysicsHomePageProps> = ({
         break;
       case 'ncert-pyqs':
         onOpenPyqBank();
+        break;
+      case 'jee-physics':
+        navigate('/jee-physics');
         break;
     }
   };
@@ -573,9 +578,9 @@ export const PhysicsHomePage: React.FC<PhysicsHomePageProps> = ({
                 </div>
               </section>
 
-              {/* Top 25 Board Derivations + Physics Simulators & PYQ Bank Shortcut */}
+              {/* Top 25 Board Derivations + Physics Simulators, CBSE & JEE Main PYQ Bank Shortcuts */}
               <section aria-label="Physics Exam & Simulator Shortcuts">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <button
                     type="button"
                     onClick={onOpenTop25}
@@ -660,6 +665,26 @@ export const PhysicsHomePage: React.FC<PhysicsHomePageProps> = ({
                       </Link>
                     </div>
                   </div>
+
+                  <Link
+                    to="/jee-physics"
+                    className="group rounded-[24px] p-6 border border-sky-200/85 dark:border-cyan-400/30 bg-white/92 dark:bg-[#0b1222]/78 dark:backdrop-blur-xl hover:border-sky-400 dark:hover:border-cyan-300/60 shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all text-left flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-cyan-500/15 border border-sky-200/80 dark:border-cyan-400/30 font-sans text-[10.5px] font-bold uppercase tracking-wider tabular-nums text-sky-800 dark:text-cyan-200">
+                        28 Chapters · 2,126 Qs
+                      </span>
+                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors">
+                        JEE Main PYQs (2017–26)
+                      </h3>
+                      <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Interactive MCQ &amp; numerical practice across 76 shifts with syllabus filter, 422 diagrams &amp; KaTeX solutions.
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 dark:text-cyan-300">
+                      Start Practicing <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                    </span>
+                  </Link>
                 </div>
               </section>
 

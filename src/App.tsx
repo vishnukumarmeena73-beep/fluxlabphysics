@@ -94,8 +94,19 @@ const LazyScience10PyqReaderPage = lazy(() =>
     default: m.Science10PyqReaderPage,
   })),
 );
+const LazyJeePhysicsHubPage = lazy(() =>
+  import('./pages/JeePhysicsHubPage').then((m) => ({
+    default: m.JeePhysicsHubPage,
+  })),
+);
+const LazyJeePhysicsChapterPage = lazy(() =>
+  import('./pages/JeePhysicsChapterPage').then((m) => ({
+    default: m.JeePhysicsChapterPage,
+  })),
+);
 import { getPyqChapterByNumber, getPyqChapterBySlug } from './data/pyqBankCatalog';
 import { getScience10ChapterBySlug } from './data/science10PyqCatalog';
+import { getJeeChapterBySlug } from './data/jeePhysicsChapters';
 
 const MathPyqRedirect: React.FC = () => {
   const target =
@@ -3973,6 +3984,8 @@ type ParsedRoute =
   | { kind: 'pyq-reader'; slug: string }
   | { kind: 'science10-pyq-bank' }
   | { kind: 'science10-pyq-reader'; slug: string }
+  | { kind: 'jee-physics-hub' }
+  | { kind: 'jee-physics-chapter'; slug: string }
   | { kind: 'science10-redirect' }
   | { kind: 'math10-pyq-redirect' }
   | { kind: 'legacy-redirect' }
@@ -3988,6 +4001,11 @@ function parseAppRoute(pathname: string): ParsedRoute {
   if (clean === '/classes') return { kind: 'classes' };
   if (clean === '/graphs-atlas' || clean === '/graphs') return { kind: 'graphs-atlas' };
   if (clean === '/pyq-bank') return { kind: 'pyq-bank' };
+  if (clean === '/jee-physics') return { kind: 'jee-physics-hub' };
+  const jeePhysicsMatch = clean.match(/^\/jee-physics\/([^/]+)$/i);
+  if (jeePhysicsMatch) {
+    return { kind: 'jee-physics-chapter', slug: jeePhysicsMatch[1].toLowerCase() };
+  }
   if (clean === '/pyq-bank/class-10-science') return { kind: 'science10-pyq-bank' };
   if (
     clean === '/pyq-bank/science' ||
@@ -4294,16 +4312,22 @@ export default function App() {
   const isPyqReaderRoute = parsedRoute.kind === 'pyq-reader';
   const isScience10PyqBankRoute = parsedRoute.kind === 'science10-pyq-bank';
   const isScience10PyqReaderRoute = parsedRoute.kind === 'science10-pyq-reader';
+  const isJeePhysicsHubRoute = parsedRoute.kind === 'jee-physics-hub';
+  const isJeePhysicsChapterRoute = parsedRoute.kind === 'jee-physics-chapter';
   const isMath10PyqRedirectRoute = parsedRoute.kind === 'math10-pyq-redirect';
   const isPyqAnyRoute =
     isPyqBankRoute ||
     isPyqReaderRoute ||
     isScience10PyqBankRoute ||
     isScience10PyqReaderRoute ||
+    isJeePhysicsHubRoute ||
+    isJeePhysicsChapterRoute ||
     isMath10PyqRedirectRoute;
   const pyqReaderSlug = parsedRoute.kind === 'pyq-reader' ? parsedRoute.slug : null;
   const science10PyqReaderSlug =
     parsedRoute.kind === 'science10-pyq-reader' ? parsedRoute.slug : null;
+  const jeePhysicsSlug =
+    parsedRoute.kind === 'jee-physics-chapter' ? parsedRoute.slug : null;
   const isPracticeRoute = parsedRoute.kind === 'practice';
   const practiceClassSlug = parsedRoute.kind === 'practice' ? parsedRoute.classSlug : null;
   const practiceChapterSlug = parsedRoute.kind === 'practice' ? parsedRoute.chapterSlug : null;
@@ -4935,6 +4959,8 @@ export default function App() {
       parsedRoute.kind === 'pyq-reader' ||
       parsedRoute.kind === 'science10-pyq-bank' ||
       parsedRoute.kind === 'science10-pyq-reader' ||
+      parsedRoute.kind === 'jee-physics-hub' ||
+      parsedRoute.kind === 'jee-physics-chapter' ||
       parsedRoute.kind === 'math10-pyq-redirect'
     ) {
       exploreSlot?.classList.add('hidden');
@@ -4961,6 +4987,24 @@ export default function App() {
       }
       if (parsedRoute.kind === 'math10-pyq-redirect') {
         // Hand off directly to MathAtelier via MathPyqRedirect
+      } else if (parsedRoute.kind === 'jee-physics-hub') {
+        updateSeoHeadTags({
+          title: 'JEE Main Physics PYQ Bank (2017–2026) | FluxLab',
+          description:
+            '2,126 official JEE Main Physics PYQs across 76 shifts, 28 NCERT chapters, and 422 diagrams with interactive MCQ & numerical checks, syllabus filter, and KaTeX solutions.',
+          canonicalPath: '/jee-physics',
+        });
+      } else if (parsedRoute.kind === 'jee-physics-chapter') {
+        const jeeCh = getJeeChapterBySlug(parsedRoute.slug);
+        updateSeoHeadTags({
+          title: jeeCh
+            ? `${jeeCh.chapter} — JEE Main Physics PYQs (2017–2026) | FluxLab`
+            : 'JEE Main Physics Chapter PYQs | FluxLab',
+          description: jeeCh
+            ? `Practice official JEE Main Physics PYQs for Class ${jeeCh.classLevel} Ch ${jeeCh.ncertNum}: ${jeeCh.chapter} with interactive checking, syllabus filter, and step-by-step KaTeX solutions.`
+            : 'Practice chapter-wise official JEE Main Physics PYQs (2017–2026) on FluxLab.',
+          canonicalPath: `/jee-physics/${parsedRoute.slug}`,
+        });
       } else if (parsedRoute.kind === 'science10-pyq-bank') {
         updateSeoHeadTags({
           title: 'CBSE Class X Science (086) — PYQ Bank & Interactive Quiz (2022–2027) | FluxLab',
@@ -5769,6 +5813,10 @@ export default function App() {
           >
             {isMath10PyqRedirectRoute ? (
               <MathPyqRedirect />
+            ) : isJeePhysicsHubRoute ? (
+              <LazyJeePhysicsHubPage />
+            ) : isJeePhysicsChapterRoute && jeePhysicsSlug ? (
+              <LazyJeePhysicsChapterPage slug={jeePhysicsSlug} />
             ) : isScience10PyqBankRoute ? (
               <LazyScience10PyqBankPage
                 onNavigateHome={() => navigate('/')}

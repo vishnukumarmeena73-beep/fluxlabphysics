@@ -160,6 +160,19 @@ export const ExecutiveDesktopLeftNav: React.FC<ExecutiveDesktopLeftNavProps> = (
                 </div>
               </button>
 
+              <Link
+                to="/jee-physics"
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                className="w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors"
+              >
+                <Atom className="w-4 h-4 mt-0.5 text-sky-600 dark:text-cyan-300 shrink-0" aria-hidden="true" />
+                <div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">JEE Main Physics PYQs</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">2017–2026 • 2,126 PYQs</div>
+                </div>
+              </Link>
+
               {onOpenScience10PyqBank && (
                 <button
                   type="button"
@@ -484,6 +497,14 @@ export const MobileQuickMenu: React.FC<MobileQuickMenuProps> = ({
           >
             NCERT PYQs (Class XII)
           </button>
+          <Link
+            to="/jee-physics"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="block w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+          >
+            JEE Main PYQs (2,126 Qs)
+          </Link>
           {onOpenScience10PyqBank && (
             <button
               type="button"

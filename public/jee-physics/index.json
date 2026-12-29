@@ -1,0 +1,271 @@
+{
+  "batch": "fluxlab_jee_main_physics_grand_master_2017_2026",
+  "exam": "JEE Main Physics Complete Archive (2017–2026 — FluxLab Grand Master)",
+  "subject": "Physics",
+  "total_questions": 2126,
+  "question_types": {
+    "MCQ": 1564,
+    "NUMERICAL": 562
+  },
+  "syllabus_breakdown": {
+    "IN_SYLLABUS": 1996,
+    "OUT_OF_SYLLABUS": 130
+  },
+  "difficulty_breakdown": {
+    "MEDIUM": 292,
+    "EASY": 1817,
+    "HARD": 17
+  },
+  "years": {
+    "2026": 200,
+    "2025": 456,
+    "2024": 300,
+    "2023": 360,
+    "2022": 630,
+    "2019": 60,
+    "2018": 60,
+    "2017": 60
+  },
+  "sessions": {
+    "2026 April": 200,
+    "2025 January": 250,
+    "2025 April": 206,
+    "2024 January": 300,
+    "2023 January": 360,
+    "2022 June": 360,
+    "2022 July": 270,
+    "2019 January": 60,
+    "2018 April": 60,
+    "2017 April": 60
+  },
+  "total_shifts": 76,
+  "total_chapters": 28,
+  "total_diagrams": 422,
+  "audit_errors": 0,
+  "chapters": [
+    {
+      "chapter": "Alternating Current",
+      "file": "chapters/alternating_current.json",
+      "count": 73,
+      "in_syllabus": 72,
+      "out_of_syllabus": 1,
+      "diagrams": 14
+    },
+    {
+      "chapter": "Atoms",
+      "file": "chapters/atoms.json",
+      "count": 57,
+      "in_syllabus": 57,
+      "out_of_syllabus": 0,
+      "diagrams": 2
+    },
+    {
+      "chapter": "Current Electricity",
+      "file": "chapters/current_electricity.json",
+      "count": 130,
+      "in_syllabus": 118,
+      "out_of_syllabus": 12,
+      "diagrams": 51
+    },
+    {
+      "chapter": "Dual Nature of Radiation and Matter",
+      "file": "chapters/dual_nature_of_radiation_and_matter.json",
+      "count": 73,
+      "in_syllabus": 71,
+      "out_of_syllabus": 2,
+      "diagrams": 3
+    },
+    {
+      "chapter": "Electric Charges and Fields",
+      "file": "chapters/electric_charges_and_fields.json",
+      "count": 71,
+      "in_syllabus": 71,
+      "out_of_syllabus": 0,
+      "diagrams": 23
+    },
+    {
+      "chapter": "Electromagnetic Induction",
+      "file": "chapters/electromagnetic_induction.json",
+      "count": 52,
+      "in_syllabus": 52,
+      "out_of_syllabus": 0,
+      "diagrams": 12
+    },
+    {
+      "chapter": "Electromagnetic Waves",
+      "file": "chapters/electromagnetic_waves.json",
+      "count": 108,
+      "in_syllabus": 69,
+      "out_of_syllabus": 39,
+      "diagrams": 3
+    },
+    {
+      "chapter": "Electrostatic Potential and Capacitance",
+      "file": "chapters/electrostatic_potential_and_capacitance.json",
+      "count": 99,
+      "in_syllabus": 99,
+      "out_of_syllabus": 0,
+      "diagrams": 35
+    },
+    {
+      "chapter": "Gravitation",
+      "file": "chapters/gravitation.json",
+      "count": 73,
+      "in_syllabus": 73,
+      "out_of_syllabus": 0,
+      "diagrams": 4
+    },
+    {
+      "chapter": "Kinetic Theory",
+      "file": "chapters/kinetic_theory.json",
+      "count": 62,
+      "in_syllabus": 62,
+      "out_of_syllabus": 0,
+      "diagrams": 2
+    },
+    {
+      "chapter": "Laws of Motion",
+      "file": "chapters/laws_of_motion.json",
+      "count": 92,
+      "in_syllabus": 92,
+      "out_of_syllabus": 0,
+      "diagrams": 33
+    },
+    {
+      "chapter": "Magnetism and Matter",
+      "file": "chapters/magnetism_and_matter.json",
+      "count": 24,
+      "in_syllabus": 20,
+      "out_of_syllabus": 4,
+      "diagrams": 2
+    },
+    {
+      "chapter": "Mechanical Properties of Fluids",
+      "file": "chapters/mechanical_properties_of_fluids.json",
+      "count": 68,
+      "in_syllabus": 68,
+      "out_of_syllabus": 0,
+      "diagrams": 5
+    },
+    {
+      "chapter": "Mechanical Properties of Solids",
+      "file": "chapters/mechanical_properties_of_solids.json",
+      "count": 56,
+      "in_syllabus": 56,
+      "out_of_syllabus": 0,
+      "diagrams": 7
+    },
+    {
+      "chapter": "Motion in a Plane",
+      "file": "chapters/motion_in_a_plane.json",
+      "count": 71,
+      "in_syllabus": 71,
+      "out_of_syllabus": 0,
+      "diagrams": 1
+    },
+    {
+      "chapter": "Motion in a Straight Line",
+      "file": "chapters/motion_in_a_straight_line.json",
+      "count": 53,
+      "in_syllabus": 53,
+      "out_of_syllabus": 0,
+      "diagrams": 13
+    },
+    {
+      "chapter": "Moving Charges and Magnetism",
+      "file": "chapters/moving_charges_and_magnetism.json",
+      "count": 112,
+      "in_syllabus": 110,
+      "out_of_syllabus": 2,
+      "diagrams": 28
+    },
+    {
+      "chapter": "Nuclei",
+      "file": "chapters/nuclei.json",
+      "count": 58,
+      "in_syllabus": 33,
+      "out_of_syllabus": 25,
+      "diagrams": 2
+    },
+    {
+      "chapter": "Oscillations",
+      "file": "chapters/oscillations.json",
+      "count": 58,
+      "in_syllabus": 58,
+      "out_of_syllabus": 0,
+      "diagrams": 10
+    },
+    {
+      "chapter": "Ray Optics and Optical Instruments",
+      "file": "chapters/ray_optics_and_optical_instruments.json",
+      "count": 109,
+      "in_syllabus": 108,
+      "out_of_syllabus": 1,
+      "diagrams": 26
+    },
+    {
+      "chapter": "Semiconductor Electronics",
+      "file": "chapters/semiconductor_electronics.json",
+      "count": 82,
+      "in_syllabus": 67,
+      "out_of_syllabus": 15,
+      "diagrams": 53
+    },
+    {
+      "chapter": "System of Particles and Rotational Motion",
+      "file": "chapters/system_of_particles_and_rotational_motion.json",
+      "count": 103,
+      "in_syllabus": 103,
+      "out_of_syllabus": 0,
+      "diagrams": 33
+    },
+    {
+      "chapter": "Thermal Properties of Matter",
+      "file": "chapters/thermal_properties_of_matter.json",
+      "count": 40,
+      "in_syllabus": 34,
+      "out_of_syllabus": 6,
+      "diagrams": 9
+    },
+    {
+      "chapter": "Thermodynamics",
+      "file": "chapters/thermodynamics.json",
+      "count": 78,
+      "in_syllabus": 64,
+      "out_of_syllabus": 14,
+      "diagrams": 15
+    },
+    {
+      "chapter": "Units and Measurements",
+      "file": "chapters/units_and_measurements.json",
+      "count": 116,
+      "in_syllabus": 116,
+      "out_of_syllabus": 0,
+      "diagrams": 1
+    },
+    {
+      "chapter": "Wave Optics",
+      "file": "chapters/wave_optics.json",
+      "count": 78,
+      "in_syllabus": 75,
+      "out_of_syllabus": 3,
+      "diagrams": 7
+    },
+    {
+      "chapter": "Waves",
+      "file": "chapters/waves.json",
+      "count": 50,
+      "in_syllabus": 44,
+      "out_of_syllabus": 6,
+      "diagrams": 0
+    },
+    {
+      "chapter": "Work, Energy and Power",
+      "file": "chapters/work_energy_and_power.json",
+      "count": 80,
+      "in_syllabus": 80,
+      "out_of_syllabus": 0,
+      "diagrams": 20
+    }
+  ]
+}
