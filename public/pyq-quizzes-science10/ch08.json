@@ -1,0 +1,761 @@
+{
+  "chapterNum": 8,
+  "slug": "ch08",
+  "title": "Heredity",
+  "branch": "Biology",
+  "yearRange": "2022–2027",
+  "totalQuestions": 106,
+  "totalMarks": 228,
+  "quizCount": 45,
+  "mcqCount": 32,
+  "arCount": 13,
+  "diagramCount": 0,
+  "questions": [
+    {
+      "id": "ch08-q01",
+      "qnum": 1,
+      "topic": "Topic 1: Accumulation of Variation & Inherited Traits",
+      "type": "mcq",
+      "question": "The statement that correctly describes the characteristic(s) of a gene is:",
+      "options": [
+        "In individuals of a given species, a specific gene is located on a particular chromosome.",
+        "A gene is not the information source for making proteins in the cell.",
+        "Each chromosome has only one gene located all along its length.",
+        "All the inherited traits in human beings are not controlled by genes."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/1/1–3)",
+      "keyNote": "Each specific gene occupies a fixed locus on a particular chromosome and carries information for synthesizing proteins."
+    },
+    {
+      "id": "ch08-q02",
+      "qnum": 2,
+      "topic": "Topic 1: Accumulation of Variation & Inherited Traits",
+      "type": "mcq",
+      "question": "Choose the correct statements with reference to chromosomes:\n{} (i) carry hereditary information from parents to next generation.\n{} (ii) are thread-like structures located inside the nucleus of an animal cell.\n{} (iii) always exist in pairs in human gametes.\n{} (iv) are involved in the process of cell division.",
+      "options": [
+        "(i) and (ii)",
+        "(iii) and (iv)",
+        "(i), (ii) and (iv)",
+        "(ii), (iii) and (iv)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/1/2)",
+      "keyNote": "Statements (i), (ii) and (iv) are true; (iii) is false because human gametes are haploid and carry unpaired chromosomes."
+    },
+    {
+      "id": "ch08-q03",
+      "qnum": 3,
+      "topic": "Topic 1: Accumulation of Variation & Inherited Traits",
+      "type": "mcq",
+      "question": "Identify the traits that cannot be transmitted from parents to the offsprings:\n{} (i) Swimming technique (ii) Blood group (iii) Eye colour (iv) Dancing skills",
+      "options": [
+        "(i) and (ii)",
+        "(i) and (iv)",
+        "(iii) and (iv)",
+        "(ii) and (iii)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/4/1)",
+      "keyNote": "Swimming technique and dancing skills are learned (non-inherited) traits, whereas blood group and eye colour are genetically inherited."
+    },
+    {
+      "id": "ch08-q04",
+      "qnum": 4,
+      "topic": "Topic 1: Accumulation of Variation & Inherited Traits",
+      "type": "mcq",
+      "question": "The unit of heredity is:",
+      "options": [
+        "Chromosome",
+        "Chromatin",
+        "Gene",
+        "DNA"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/S/2)",
+      "keyNote": "A gene (a functional segment of DNA on a chromosome) is the basic physical and functional unit of heredity."
+    },
+    {
+      "id": "ch08-q05",
+      "qnum": 5,
+      "topic": "Topic 1: Accumulation of Variation & Inherited Traits",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Human populations show a great deal of variations in traits.\nReason (R): All variations in a species have equal chances of surviving in the environment in which they live.",
+      "assertion": "Human populations show a great deal of variations in traits.",
+      "reason": "All variations in a species have equal chances of surviving in the environment in which they live.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/5/1–3)",
+      "keyNote": "A is true, but R is false because different variations confer different survival advantages depending on environmental conditions."
+    },
+    {
+      "id": "ch08-q06",
+      "qnum": 6,
+      "topic": "Topic 1: Accumulation of Variation & Inherited Traits",
+      "type": "assertion-reason",
+      "question": "Assertion (A): A human child bears all the basic features of human beings.\nReason (R): It looks exactly like its parents, showing very little variations.",
+      "assertion": "A human child bears all the basic features of human beings.",
+      "reason": "It looks exactly like its parents, showing very little variations.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "A is true, but R is false because a child does not look exactly like its parents and human populations show wide variation."
+    },
+    {
+      "id": "ch08-q07",
+      "qnum": 7,
+      "topic": "Topic 1: Accumulation of Variation & Inherited Traits",
+      "type": "assertion-reason",
+      "question": "Assertion (A): A mango seed will germinate to form a mango tree.\nReason (R): Heredity determines the process by which traits and characteristics are reliably inherited from parents to offspring.",
+      "assertion": "A mango seed will germinate to form a mango tree.",
+      "reason": "Heredity determines the process by which traits and characteristics are reliably inherited from parents to offspring.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "Both are true and R explains why a mango seed reliably inherits the genetic traits to grow into a mango tree."
+    },
+    {
+      "id": "ch08-q08",
+      "qnum": 8,
+      "topic": "Topic 1: Accumulation of Variation & Inherited Traits",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Bacteria that can withstand heat have better chances of survival in a heat wave.\nReason (R): Accumulation of variations in a species increases the chances of its survival in changing environment.",
+      "assertion": "Bacteria that can withstand heat have better chances of survival in a heat wave.",
+      "reason": "Accumulation of variations in a species increases the chances of its survival in changing environment.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/5/1,3)",
+      "keyNote": "Both are true and R directly explains why heat-resistant bacterial variants survive a heat wave."
+    },
+    {
+      "id": "ch08-q12",
+      "qnum": 12,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "A cross between pea plant with white flowers (vv) and pea plant with violet flowers (VV) resulted in F$_{2}$ progeny in which ratio of violet (VV) and white (vv) flowers will be:",
+      "options": [
+        "1 : 1",
+        "2 : 1",
+        "3 : 1",
+        "1 : 3"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/4/1,3)",
+      "keyNote": "In F$_{2}$ (VV : Vv : vv = 1 : 2 : 1), the ratio of homozygous violet (VV) to homozygous white (vv) is 1 : 1."
+    },
+    {
+      "id": "ch08-q13",
+      "qnum": 13,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "Consider the following two statements:\n{} (i) The trait that expresses itself in F$_{1}$ generation.\n{} (ii) The trait that keeps on passing from one generation to another.\n{} The appropriate terms for the statements (i) and (ii) respectively are:",
+      "options": [
+        "Recessive trait, Dominant trait",
+        "Dominant trait, Recessive trait",
+        "Dominant trait, Inherited trait",
+        "Recessive trait, Inherited trait"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/5/1–3)",
+      "keyNote": "The trait expressed in F$_{1}$ is the dominant trait, while any trait transmitted across generations is an inherited trait."
+    },
+    {
+      "id": "ch08-q14",
+      "qnum": 14,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "In an experiment with pea plants, a pure tall plant (TT) is crossed with a pure short plant (tt). The ratio of pure tall plant to pure short plants in F$_{2}$ generation will be:",
+      "options": [
+        "1 : 3",
+        "3 : 1",
+        "1 : 1",
+        "2 : 1"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/6/1–3)",
+      "keyNote": "In F$_{2}$ (1 TT : 2 Tt : 1 tt), pure tall (TT) to pure short (tt) is 1 : 1."
+    },
+    {
+      "id": "ch08-q15",
+      "qnum": 15,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "A cross made between two pea plants produces 50% tall and 50% short pea plants. The gene combination of the parental pea plants must be:",
+      "options": [
+        "Tt and Tt",
+        "TT and Tt",
+        "Tt and tt",
+        "TT and tt"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/1–3)",
+      "keyNote": "A test cross Tt $\\times$ tt yields 50% Tt (tall) and 50% tt (short) progeny."
+    },
+    {
+      "id": "ch08-q16",
+      "qnum": 16,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "In an experiment to study independent inheritance of two separate traits: shape and colour of seeds, the ratio of the different combinations in F$_{2}$ progeny would be:",
+      "options": [
+        "1 : 3",
+        "1 : 2 : 1",
+        "9 : 3 : 3 : 1",
+        "9 : 1 : 1 : 3"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/3/1,3)",
+      "keyNote": "Mendel's dihybrid cross produces a 9 : 3 : 3 : 1 phenotypic ratio in the F$_{2}$ generation."
+    },
+    {
+      "id": "ch08-q17",
+      "qnum": 17,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "A cross between two tall pea plants resulted in offsprings having a few dwarf plants. The gene-combination of the parental plants must be:",
+      "options": [
+        "Tt and Tt",
+        "Tt and tt",
+        "TT and tt",
+        "TT and Tt"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/3/1,2)",
+      "keyNote": "Both parents are tall yet carry the recessive allele (Tt $\\times$ Tt), yielding 25% dwarf (tt) offspring."
+    },
+    {
+      "id": "ch08-q18",
+      "qnum": 18,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "If pea plants with round and green seeds (RRyy) are crossed with pea plants having wrinkled and yellow seeds (rrYY), the seeds developed by the plants of F$_{1}$ generation will be:",
+      "options": [
+        "50% round and green",
+        "75% wrinkled and green",
+        "100% round and yellow",
+        "75% wrinkled and yellow"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "All F$_{1}$ progeny have genotype RrYy, expressing both dominant traits: 100% round and yellow seeds."
+    },
+    {
+      "id": "ch08-q19",
+      "qnum": 19,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "When a pure-tall pea plant is crossed with a pure-dwarf pea plant, the percentage of tall pea plants in F$_{1}$ and F$_{2}$ generation pea plants will be respectively:",
+      "options": [
+        "100% ; 25%",
+        "100% ; 50%",
+        "100% ; 75%",
+        "100% ; 100%"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/4/1–3)",
+      "keyNote": "F$_{1}$ is 100% tall (Tt); selfing F$_{1}$ yields 75% tall (1 TT + 2 Tt) and 25% dwarf (tt) in F$_{2}$."
+    },
+    {
+      "id": "ch08-q20",
+      "qnum": 20,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "A tall pea plant with round seeds (TTRR) is crossed with a short pea plant with wrinkled seeds (ttrr). The F$_{1}$ generation will be:",
+      "options": [
+        "25% tall with round seeds",
+        "50% tall with wrinkled seeds",
+        "75% tall with wrinkled seeds",
+        "100% tall with round seeds"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/6/1,3)",
+      "keyNote": "All F$_{1}$ plants have genotype TtRr, showing the dominant traits: 100% tall with round seeds."
+    },
+    {
+      "id": "ch08-q21",
+      "qnum": 21,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "Mendel obtained F$_{2}$ generation by:",
+      "options": [
+        "self-pollinating F$_{1}$ generation plants.",
+        "cross-pollinating F$_{1}$ generation plants with plants having dominant trait.",
+        "cross-pollinating F$_{1}$ generation plants with plants having recessive trait.",
+        "cross-pollinating both the parents."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/6/2)",
+      "keyNote": "Mendel allowed the F$_{1}$ hybrid plants to self-pollinate in order to obtain the F$_{2}$ generation."
+    },
+    {
+      "id": "ch08-q22",
+      "qnum": 22,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "The genotype of green stemmed tomato plant is denoted by `GG' and that of purple stemmed tomato plant as `gg'. Hybrids of a cross between these two were self-pollinated to obtain F$_{2}$ progeny. What will be the ratio of GG, Gg and gg in this F$_{2}$ progeny?",
+      "options": [
+        "2 : 1 : 1",
+        "3 : 1 : 0",
+        "1 : 1 : 2",
+        "1 : 2 : 1"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/2/1–3)",
+      "keyNote": "Selfing F$_{1}$ (Gg $\\times$ Gg) yields genotypes GG : Gg : gg in the classic monohybrid genotypic ratio 1 : 2 : 1."
+    },
+    {
+      "id": "ch08-q23",
+      "qnum": 23,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "Two pea plants, one with round green seeds (RRyy) and another with wrinkled yellow (rrYY) seeds were crossed with each other which produced F$_{1}$ progeny that have only round yellow (RrYy) seeds. When F$_{1}$ plants are self-pollinated, the F$_{2}$ progeny will have which new combination of characters, as compared to the parents?\n{} (i) Round, yellow (ii) Round, green (iii) Wrinkled, yellow (iv) Wrinkled, green",
+      "options": [
+        "(i) and (ii)",
+        "(i) and (iv)",
+        "(ii) and (iv)",
+        "(i) and (iii)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/4/1–3; 31/8/1 (Re-Exam))",
+      "keyNote": "Parental combinations were round-green and wrinkled-yellow; the new (recombinant) F$_{2}$ combinations are round-yellow (i) and wrinkled-green (iv)."
+    },
+    {
+      "id": "ch08-q24",
+      "qnum": 24,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "Select the correct statements regarding the cross between a pure tall pea plant and a pure short pea plant in Mendelian experiments:\n{} I. For the same trait, two copies of genes are present in individuals that reproduce sexually.\n{} II. The tall plants of F$_{1}$ generation were exactly the same as the tall plants of the parent generation genetically.\n{} III. One-quarter of the plants of F$_{2}$ generation were short.\n{} IV. Traits like tallness and shortness both were inherited in the plants of F$_{1}$ generation.",
+      "options": [
+        "I and II",
+        "II and III",
+        "I, II and III",
+        "I, III and IV"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/S/3)",
+      "keyNote": "I, III and IV are correct; II is false because F$_{1}$ tall plants are heterozygous (Tt), not homozygous (TT)."
+    },
+    {
+      "id": "ch08-q25",
+      "qnum": 25,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "In garden pea, violet colour flower is the dominant trait over white colour flower which is the recessive trait. When parent plant with violet coloured flowers (Vv) is crossed with a parent plant with white flowers, the possible percentage of occurrence of traits in the F$_{1}$ progeny would be:",
+      "options": [
+        "100% violet",
+        "50% violet, 50% white",
+        "25% violet, 75% white",
+        "75% violet, 25% white"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/S/1,3)",
+      "keyNote": "Crossing Vv $\\times$ vv produces 50% Vv (violet) and 50% vv (white) progeny."
+    },
+    {
+      "id": "ch08-q26",
+      "qnum": 26,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "Mendel crossed pea plants having yellow seeds (YY) with pea plants having green seeds (yy). Yellow seeds are obtained in F$_{1}$ progeny which undergoes self-pollination to produce F$_{2}$ progeny. Select the option showing the result of F$_{2}$ progeny.",
+      "options": [
+        "3 green : 1 yellow",
+        "1 yellow : 1 green",
+        "3 yellow : 1 green",
+        "2 green : 2 yellow"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/7/1 (Re-Exam))",
+      "keyNote": "Selfing F$_{1}$ (Yy $\\times$ Yy) yields 3 yellow (1 YY + 2 Yy) : 1 green (yy) in F$_{2}$."
+    },
+    {
+      "id": "ch08-q27",
+      "qnum": 27,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "If a tall pea plant is crossed with a pure dwarf pea plant, then what percentage of F$_{1}$ and F$_{2}$ generation respectively will be tall?",
+      "options": [
+        "25%, 25%",
+        "50%, 50%",
+        "75%, 100%",
+        "100%, 75%"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2023",
+      "keyNote": "For TT $\\times$ tt, 100% of F$_{1}$ plants are tall (Tt) and 75% of F$_{2}$ plants are tall (TT, Tt)."
+    },
+    {
+      "id": "ch08-q28",
+      "qnum": 28,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "In a cross between black furred rabbit (B) and white furred rabbit (b), all offspring were found to have black fur. What can be inferred about the genetic makeup of the parent rabbits?",
+      "options": [
+        "BB $\\times$ bb",
+        "Bb $\\times$ Bb",
+        "Bb $\\times$ bb",
+        "bb $\\times$ bb"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Only BB $\\times$ bb produces 100% black-furred (Bb) offspring when crossed with a white-furred (bb) parent."
+    },
+    {
+      "id": "ch08-q29",
+      "qnum": 29,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "mcq",
+      "question": "In a cross between pure tall pea plants (TT) and pure dwarf pea plants (tt), the offsprings of F$_{1}$ generation were all tall. When F$_{1}$ generation was self-crossed, the gene combinations of the offsprings of F$_{2}$ generation will be:",
+      "options": [
+        "TT : Tt : tt",
+        "TT : tt",
+        "Tt : tt",
+        "TT : Tt"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/C/1–3)",
+      "keyNote": "Self-crossing F$_{1}$ (Tt $\\times$ Tt) produces all three genotypes TT, Tt and tt in the F$_{2}$ generation."
+    },
+    {
+      "id": "ch08-q30",
+      "qnum": 30,
+      "topic": "Topic 2: Mendel's Contributions: Monohybrid & Dihybrid Crosses",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In humans, if gene (B) is responsible for black eyes and gene (b) is responsible for brown eyes, then the colour of eyes of the progeny having gene combination Bb, bb or BB will be black only.\nReason (R): The black colour of the eyes is a dominant trait.",
+      "assertion": "In humans, if gene (B) is responsible for black eyes and gene (b) is responsible for brown eyes, then the colour of eyes of the progeny having gene combination Bb, bb or BB will be black only.",
+      "reason": "The black colour of the eyes is a dominant trait.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/4/1–3)",
+      "keyNote": "A is false because progeny with genotype bb will have brown eyes; R is true."
+    },
+    {
+      "id": "ch08-q67",
+      "qnum": 67,
+      "topic": "Topic 3: How Traits Get Expressed & Stability of DNA",
+      "type": "mcq",
+      "question": "Which one of the given statements is incorrect?",
+      "options": [
+        "DNA has the complete information for a particular characteristic.",
+        "DNA is the molecule responsible for the inheritance of characters from parents to offsprings.",
+        "Change in information will produce a different protein.",
+        "Characteristics will remain the same even if protein changes."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/4/3)",
+      "keyNote": "If the protein/enzyme changes due to altered DNA information, the characteristic controlled by it will also change."
+    },
+    {
+      "id": "ch08-q68",
+      "qnum": 68,
+      "topic": "Topic 3: How Traits Get Expressed & Stability of DNA",
+      "type": "mcq",
+      "question": "Which one of the following statements is NOT true?",
+      "options": [
+        "DNA carries the information for inheritance of features from parents to the next generation.",
+        "DNA is the information source for making proteins.",
+        "Change in the information leads to different proteins.",
+        "Features will remain the same even if the protein changes."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/1/2)",
+      "keyNote": "Altered proteins (enzymes) alter hormone/trait expression, so features do not remain the same."
+    },
+    {
+      "id": "ch08-q69",
+      "qnum": 69,
+      "topic": "Topic 3: How Traits Get Expressed & Stability of DNA",
+      "type": "mcq",
+      "question": "The male gamete of an apple plant has seventeen chromosomes. What is the number of chromosomes in the female gamete and in the cells of the adult plant respectively?",
+      "options": [
+        "17, 17",
+        "17, 34",
+        "34, 34",
+        "34, 51"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Both male and female gametes are haploid (n = 17), while somatic cells of the adult plant are diploid (2n = 34)."
+    },
+    {
+      "id": "ch08-q70",
+      "qnum": 70,
+      "topic": "Topic 3: How Traits Get Expressed & Stability of DNA",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Height in pea plants is controlled by efficiency of enzymes and is thus genetically controlled.\nReason (R): Cellular DNA is the information source for making proteins in the cell.",
+      "assertion": "Height in pea plants is controlled by efficiency of enzymes and is thus genetically controlled.",
+      "reason": "Cellular DNA is the information source for making proteins in the cell.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2023",
+      "keyNote": "Both are true; genes (DNA) code for enzymes that synthesize plant growth hormones controlling height."
+    },
+    {
+      "id": "ch08-q71",
+      "qnum": 71,
+      "topic": "Topic 3: How Traits Get Expressed & Stability of DNA",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Generally, the number of chromosomes in a cell and in a germ cell is not the same in species.\nReason (R): When two germ cells combine, they restore the normal number of chromosomes in a species.",
+      "assertion": "Generally, the number of chromosomes in a cell and in a germ cell is not the same in species.",
+      "reason": "When two germ cells combine, they restore the normal number of chromosomes in a species.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Both are true; germ cells have half the chromosome number precisely so that their fusion restores the diploid count."
+    },
+    {
+      "id": "ch08-q72",
+      "qnum": 72,
+      "topic": "Topic 3: How Traits Get Expressed & Stability of DNA",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Tallness of a pea plant is controlled by an enzyme.\nReason (R): The gene for that enzyme makes proteins which help the plant to be tall.",
+      "assertion": "Tallness of a pea plant is controlled by an enzyme.",
+      "reason": "The gene for that enzyme makes proteins which help the plant to be tall.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Both are true; an efficient enzyme coded by the gene produces more growth hormone, making the plant tall."
+    },
+    {
+      "id": "ch08-q73",
+      "qnum": 73,
+      "topic": "Topic 3: How Traits Get Expressed & Stability of DNA",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Each human trait is influenced by both paternal and maternal DNA.\nReason (R): As compared to the father, the mother contributes more amount of genetic material to the child.",
+      "assertion": "Each human trait is influenced by both paternal and maternal DNA.",
+      "reason": "As compared to the father, the mother contributes more amount of genetic material to the child.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/C/1,2)",
+      "keyNote": "A is true, but R is false because both father and mother contribute equal amounts of nuclear genetic material (23 chromosomes each)."
+    },
+    {
+      "id": "ch08-q84",
+      "qnum": 84,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "mcq",
+      "question": "When an `X' bearing sperm fertilises the egg, the resulting zygote has the following combination of chromosomes:",
+      "options": [
+        "44 + XX",
+        "44 + XY",
+        "22 + XX",
+        "22 + XY"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "Fusion of egg (22 + X) and X-bearing sperm (22 + X) gives a female zygote with 44 + XX chromosomes."
+    },
+    {
+      "id": "ch08-q85",
+      "qnum": 85,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "mcq",
+      "question": "Which pair of sex chromosomes will determine a male?",
+      "options": [
+        "XO",
+        "XX",
+        "XY",
+        "YY"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/4/2)",
+      "keyNote": "Human males have the mismatched XY pair of sex chromosomes."
+    },
+    {
+      "id": "ch08-q86",
+      "qnum": 86,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "mcq",
+      "question": "Consider the following statements:\n{} (i) The sex of a child is determined by what it inherits from the mother.\n{} (ii) The sex of a child is determined by what it inherits from the father.\n{} (iii) The probability of having a male child is more than that of a female child.\n{} (iv) The sex of a child is determined at the time of fertilisation when male and female gametes fuse to form a zygote.\n{} The correct statements are:",
+      "options": [
+        "(i) and (iii)",
+        "(ii) and (iv)",
+        "(iii) and (iv)",
+        "(i), (iii) and (iv)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/1/1,3)",
+      "keyNote": "Sex is determined at fertilisation by the X or Y chromosome inherited from the father (50% probability each)."
+    },
+    {
+      "id": "ch08-q87",
+      "qnum": 87,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "mcq",
+      "question": "Sex determination depends upon the environment in:",
+      "options": [
+        "Birds",
+        "Amphibians",
+        "Reptiles",
+        "Fishes"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/3/3)",
+      "keyNote": "In some reptiles (e.g., turtles, lizards), the temperature at which fertilised eggs are incubated determines the sex."
+    },
+    {
+      "id": "ch08-q88",
+      "qnum": 88,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "mcq",
+      "question": "Sex is determined by different factors in various species. However, in human beings, it is determined genetically. Which amongst the following option(s) is/are correct for human beings?\n{} (i) Gamete carrying X chromosome from female parent.\n{} (ii) Gamete carrying X chromosome from male parent.\n{} (iii) Gamete carrying Y chromosome from male parent.",
+      "options": [
+        "(ii) and (iii)",
+        "(i) only",
+        "(i) and (iii)",
+        "(iii) only"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/1/1)",
+      "keyNote": "Since all female gametes carry X, whether the child is female or male is decided by the male gamete carrying X (ii) or Y (iii)."
+    },
+    {
+      "id": "ch08-q89",
+      "qnum": 89,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "mcq",
+      "question": "When a human egg is fertilized by a sperm having `Y' chromosome, the zygote has the following combination of chromosomes:",
+      "options": [
+        "44 + XX",
+        "22 + XX",
+        "44 + XY",
+        "22 + XY"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/5/1–3)",
+      "keyNote": "Fusion of egg (22 + X) with Y-bearing sperm (22 + Y) produces a male zygote with 44 + XY chromosomes."
+    },
+    {
+      "id": "ch08-q90",
+      "qnum": 90,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "mcq",
+      "question": "In snails, individuals can begin life as male and depending on environmental conditions they can become female as they grow. This is because:",
+      "options": [
+        "male snails have dominant genetic makeup.",
+        "female snails have dominant genetic makeup.",
+        "expression of sex chromosomes can change in a snail's lifetime.",
+        "sex is not genetically determined in snails."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Snails can change sex during their lifetime, indicating that sex is not genetically determined in them."
+    },
+    {
+      "id": "ch08-q91",
+      "qnum": 91,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Genes inherited from the parents decide the sex of a child.\nReason (R): X chromosome in a male child is inherited from his father.",
+      "assertion": "Genes inherited from the parents decide the sex of a child.",
+      "reason": "X chromosome in a male child is inherited from his father.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/1/1–3)",
+      "keyNote": "A is true, but R is false because a male child (XY) inherits his X chromosome from his mother and Y chromosome from his father."
+    },
+    {
+      "id": "ch08-q92",
+      "qnum": 92,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Human female has a perfect pair of sex chromosomes.\nReason (R): Sex chromosome contributed by the human male in the zygote decides the sex of a child.",
+      "assertion": "Human female has a perfect pair of sex chromosomes.",
+      "reason": "Sex chromosome contributed by the human male in the zygote decides the sex of a child.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/2/1–3)",
+      "keyNote": "Both statements are true, but R does not explain why human females have a perfect (XX) pair."
+    },
+    {
+      "id": "ch08-q93",
+      "qnum": 93,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In human beings, males have `XX' sex chromosomes and females have `XY' sex chromosomes.\nReason (R): Sex of the child is determined at the time of fertilisation when male and female gametes fuse to form a zygote.",
+      "assertion": "In human beings, males have `XX' sex chromosomes and females have `XY' sex chromosomes.",
+      "reason": "Sex of the child is determined at the time of fertilisation when male and female gametes fuse to form a zygote.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/3/2)",
+      "keyNote": "A is false (males have XY and females have XX); R is true."
+    },
+    {
+      "id": "ch08-q94",
+      "qnum": 94,
+      "topic": "Topic 4: Sex Determination in Humans & Other Organisms",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Sex of the children will be determined by what they inherit from their mother.\nReason (R): Women have XX sex chromosomes.",
+      "assertion": "Sex of the children will be determined by what they inherit from their mother.",
+      "reason": "Women have XX sex chromosomes.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/5/1–3)",
+      "keyNote": "A is false (sex is determined by the X or Y inherited from the father); R is true."
+    }
+  ]
+}

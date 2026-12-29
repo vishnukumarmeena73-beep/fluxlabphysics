@@ -1,0 +1,1028 @@
+{
+  "chapterNum": 7,
+  "slug": "ch07",
+  "title": "How do Organisms Reproduce?",
+  "branch": "Biology",
+  "yearRange": "2022–2027",
+  "totalQuestions": 136,
+  "totalMarks": 324,
+  "quizCount": 58,
+  "mcqCount": 48,
+  "arCount": 10,
+  "diagramCount": 9,
+  "questions": [
+    {
+      "id": "ch07-q01",
+      "qnum": 1,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Select the INCORRECT match (between the plant and its vegetative part) from the following:",
+      "options": [
+        "Bryophyllum, leaf",
+        "Potato, stem",
+        "Money-plant, stem",
+        "Rose, root"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/1/1)",
+      "keyNote": "Rose is vegetatively propagated by stem cuttings, not by roots."
+    },
+    {
+      "id": "ch07-q02",
+      "qnum": 2,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Choose the correct order of the stages of binary fission in Leishmania.",
+      "options": [
+        "I, II, III, IV, V",
+        "I, III, II, V, IV",
+        "I, III, V, II, IV",
+        "I, II, III, V, IV"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/6/1,2)",
+      "keyNote": "Nuclear division (I$\\rightarrow$II$\\rightarrow$III) is followed by longitudinal cytoplasmic cleavage from the flagellar end (V) to near-complete separation (IV).",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_351.webp"
+    },
+    {
+      "id": "ch07-q03",
+      "qnum": 3,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "The thread-like structures that develop on a moist slice of bread in Rhizopus are:",
+      "options": [
+        "Sporangia",
+        "Filaments",
+        "Rhizoids",
+        "Hyphae"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/6/3)",
+      "keyNote": "Hyphae are the non-reproductive thread-like structures of bread mould (Rhizopus); sporangia are the blob-like reproductive structures."
+    },
+    {
+      "id": "ch07-q04",
+      "qnum": 4,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "In which of the following organisms is multiple fission a means of asexual reproduction?",
+      "options": [
+        "Yeast",
+        "Leishmania",
+        "Paramoecium",
+        "Plasmodium"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/1/1–3)",
+      "keyNote": "The malarial parasite Plasmodium divides into many daughter cells simultaneously by multiple fission."
+    },
+    {
+      "id": "ch07-q05",
+      "qnum": 5,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Identify the mode of asexual reproduction in the following organism:",
+      "options": [
+        "Fragmentation",
+        "Multiple fission",
+        "Budding",
+        "Binary fission"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/1)",
+      "keyNote": "The diagram shows Hydra developing an outgrowth (bud) that matures and detaches as a new individual.",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_478.webp"
+    },
+    {
+      "id": "ch07-q06",
+      "qnum": 6,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Which one of the following organisms is represented by this diagram?",
+      "options": [
+        "Spirogyra",
+        "Planaria",
+        "Yeast",
+        "Rhizopus"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/2/2)",
+      "keyNote": "The diagram shows hyphae and sporangia releasing spores, characteristic of Rhizopus (bread mould).",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_511.webp"
+    },
+    {
+      "id": "ch07-q07",
+      "qnum": 7,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "In the given diagram, the leaf shown belongs to which plant?",
+      "options": [
+        "Hibiscus",
+        "Money plant",
+        "Mustard",
+        "Bryophyllum"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/2/3)",
+      "keyNote": "Bryophyllum produces adventitious buds in the notches along its leaf margin for vegetative propagation.",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_525.webp"
+    },
+    {
+      "id": "ch07-q08",
+      "qnum": 8,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Which one of the following statements is TRUE for Hydra, Amoeba and Spirogyra?",
+      "options": [
+        "They are multicellular.",
+        "They are unicellular.",
+        "They reproduce sexually.",
+        "They reproduce asexually."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/3/2)",
+      "keyNote": "Amoeba is unicellular while Hydra and Spirogyra are multicellular, and all three reproduce asexually."
+    },
+    {
+      "id": "ch07-q09",
+      "qnum": 9,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "The plants that can be raised by the method of vegetative propagation are:",
+      "options": [
+        "Sugarcane, roses, grapes",
+        "Sugarcane, mustard, potato",
+        "Banana, orange, mustard",
+        "Papaya, mustard, potato"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/4/1,2)",
+      "keyNote": "Sugarcane, roses and grapes are commonly propagated vegetatively (mustard and papaya are grown from seeds)."
+    },
+    {
+      "id": "ch07-q10",
+      "qnum": 10,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Select from the following the conditions responsible for the rapid spread of bread mould on a slice of bread:\n{} (i) Formation of large number of spores\n{} (ii) Presence of moisture and nutrients in bread\n{} (iii) Low temperature\n{} (iv) Presence of hyphae",
+      "options": [
+        "(i) and (ii)",
+        "(ii) and (iv)",
+        "(ii) and (iii)",
+        "(iii) and (iv)"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/5/1–3)",
+      "keyNote": "Abundant spores along with moisture and nutrients in bread enable rapid germination and spread of Rhizopus."
+    },
+    {
+      "id": "ch07-q11",
+      "qnum": 11,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Bryophyllum produces new plants through:",
+      "options": [
+        "Apical buds formed on the tip of the plant",
+        "Vegetative buds produced in the notches of the leaf",
+        "Flowers produced in the notches of the branches",
+        "Fruits formed on the branches of the plant"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/2/1)",
+      "keyNote": "Buds formed in the leaf-margin notches of Bryophyllum fall on moist soil and develop into new plants."
+    },
+    {
+      "id": "ch07-q12",
+      "qnum": 12,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Which one of the following statements is NOT correct for the plants raised by vegetative propagation?",
+      "options": [
+        "Can bear flowers and fruits earlier than those produced from seeds.",
+        "Those plants that have lost the capacity to produce seeds can be grown.",
+        "As compared to the parent plant, vegetatively propagated plants show more variations.",
+        "All the plants produced in this way are genetically similar to the parent plant."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/2)",
+      "keyNote": "Vegetative propagation is asexual and produces genetically similar offspring with minimal variation."
+    },
+    {
+      "id": "ch07-q13",
+      "qnum": 13,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "The modes of reproduction in Spirogyra and Planaria respectively are:",
+      "options": [
+        "Regeneration and budding",
+        "Regeneration and fragmentation",
+        "Fragmentation and regeneration",
+        "Budding and regeneration"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "Spirogyra breaks into fragments upon maturation (fragmentation), whereas Planaria regrows from cut body parts (regeneration)."
+    },
+    {
+      "id": "ch07-q14",
+      "qnum": 14,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Select the option having correct matching of the organism given in Column I with the mode of reproduction in Column II:",
+      "options": [
+        "P–4, Q–2, R–1, S–3",
+        "P–3, Q–4, R–5, S–2",
+        "P–3, Q–4, R–1, S–2",
+        "P–4, Q–3, R–2, S–1"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/6/1)",
+      "keyNote": "Leishmania: Binary fission (3); Spirogyra: Fragmentation (4); Planaria: Regeneration (1); Plasmodium: Multiple fission (2).",
+      "table": {
+        "headers": [
+          "Column I",
+          "Column II"
+        ],
+        "rows": [
+          [
+            "P. Leishmania",
+            "1. Regeneration"
+          ],
+          [
+            "Q. Spirogyra",
+            "2. Multiple Fission"
+          ],
+          [
+            "R. Planaria",
+            "3. Binary Fission"
+          ],
+          [
+            "S. Plasmodium",
+            "4. Fragmentation"
+          ],
+          [
+            "",
+            "5. Budding"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch07-q15",
+      "qnum": 15,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Identify the type of reproduction shown in the diagram given below:",
+      "options": [
+        "Budding",
+        "Fragmentation",
+        "Spore Formation",
+        "Binary Fission"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/1/1)",
+      "keyNote": "The diagram depicts an Amoeba undergoing nuclear division followed by cytoplasmic division into two daughter cells (binary fission).",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1091.webp"
+    },
+    {
+      "id": "ch07-q16",
+      "qnum": 16,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Identify the correct statement for Spirogyra, Leishmania and Hydra:",
+      "options": [
+        "They reproduce sexually.",
+        "They are unicellular.",
+        "They are multicellular.",
+        "They reproduce asexually."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/1/1–3)",
+      "keyNote": "Leishmania is unicellular while Spirogyra and Hydra are multicellular, and all three reproduce asexually."
+    },
+    {
+      "id": "ch07-q17",
+      "qnum": 17,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "A farmer wants to grow banana plants genetically similar enough to the plants already available in his field. Which one of the following methods would you suggest for this purpose?",
+      "options": [
+        "Regeneration",
+        "Budding",
+        "Vegetative propagation",
+        "Sexual reproduction"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2024; CBSE 2026 (31/1/2)",
+      "keyNote": "Banana has lost the capacity to produce viable seeds and is grown vegetatively to retain parental traits."
+    },
+    {
+      "id": "ch07-q18",
+      "qnum": 18,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Spirogyra, despite being a multi-cellular organism, still shows a simple reproductive method. Select the correct option with regard to reproduction in Spirogyra:",
+      "options": [
+        "Asexual reproduction by division of cells into two cells",
+        "Sexual reproduction by division of cells into many cells",
+        "Asexual reproduction by breaking up of Spirogyra filaments into smaller parts",
+        "Sexual reproduction by the formation of gametes after meiosis of cells of filaments followed by fusion of male and female gametes"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/2/1–3)",
+      "keyNote": "Mature Spirogyra filaments simply break into smaller pieces (fragments), each growing into a new individual."
+    },
+    {
+      "id": "ch07-q19",
+      "qnum": 19,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "Yeast multiplies by which of the following methods?",
+      "options": [
+        "Fragmentation",
+        "Binary Fission",
+        "Multiple Fission",
+        "Budding"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/5/2)",
+      "keyNote": "Yeast reproduces asexually by budding, where a small outgrowth develops on the parent cell and detaches."
+    },
+    {
+      "id": "ch07-q20",
+      "qnum": 20,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "In bread mould, the structures labelled A and B respectively are:",
+      "options": [
+        "hyphae and spore",
+        "root and sporangium",
+        "hyphae and sporangium",
+        "root and spores"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/S/1,2)",
+      "keyNote": "A indicates the thread-like hyphae and B indicates the blob-like sporangium containing spores.",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1426.webp"
+    },
+    {
+      "id": "ch07-q21",
+      "qnum": 21,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "mcq",
+      "question": "The organism in which an outgrowth on the parent body develops into a new individual is:",
+      "options": [
+        "Amoeba",
+        "Paramecium",
+        "Rhizopus",
+        "Yeast"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/C/1–3)",
+      "keyNote": "Yeast reproduces by budding, forming a small bud (outgrowth) on the parent cell that grows into a new individual."
+    },
+    {
+      "id": "ch07-q22",
+      "qnum": 22,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): When a bacterium divides into two, and the resultant two bacteria divide again, the four bacteria produced would be almost similar.\nReason (R): DNA copying involves small inaccuracies in the reproduction process.",
+      "assertion": "When a bacterium divides into two, and the resultant two bacteria divide again, the four bacteria produced would be almost similar.",
+      "reason": "DNA copying involves small inaccuracies in the reproduction process.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "Both are true and R explains why the daughter bacteria are almost (not 100%) identical due to minor DNA-copying variations."
+    },
+    {
+      "id": "ch07-q23",
+      "qnum": 23,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Offsprings produced by asexual reproduction are genetically similar to the parents.\nReason (R): Asexual reproduction involves a single parent.",
+      "assertion": "Offsprings produced by asexual reproduction are genetically similar to the parents.",
+      "reason": "Asexual reproduction involves a single parent.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/3/1,3)",
+      "keyNote": "Both are true; since DNA comes from a single parent without gamete fusion, offspring are genetically similar."
+    },
+    {
+      "id": "ch07-q24",
+      "qnum": 24,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Variations are not often seen in offsprings produced by asexual reproduction.\nReason (R): DNA molecule generated by replication is not similar to the original DNA.",
+      "assertion": "Variations are not often seen in offsprings produced by asexual reproduction.",
+      "reason": "DNA molecule generated by replication is not similar to the original DNA.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/4/1,3)",
+      "keyNote": "A is true, but R is false because DNA replication produces copies that are very similar to the original DNA."
+    },
+    {
+      "id": "ch07-q25",
+      "qnum": 25,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Reproduction, like any other life process, is essential to maintain the life of an individual organism.\nReason (R): Reproduction involves creation of a DNA copy and additional cellular apparatus by the cell involved in the process.",
+      "assertion": "Reproduction, like any other life process, is essential to maintain the life of an individual organism.",
+      "reason": "Reproduction involves creation of a DNA copy and additional cellular apparatus by the cell involved in the process.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/4/2)",
+      "keyNote": "A is false (reproduction is not essential to keep an individual alive, only for species continuity); R is true."
+    },
+    {
+      "id": "ch07-q26",
+      "qnum": 26,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Bacteria produced as a result of asexual reproduction would be similar.\nReason (R): There would be only minor differences between the bacteria generated due to small inaccuracies in DNA replication.",
+      "assertion": "Bacteria produced as a result of asexual reproduction would be similar.",
+      "reason": "There would be only minor differences between the bacteria generated due to small inaccuracies in DNA replication.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/5/2)",
+      "keyNote": "Both are true and R directly explains why asexually produced bacteria are very similar with only minor variations."
+    },
+    {
+      "id": "ch07-q27",
+      "qnum": 27,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In regeneration, organisms have the ability to give rise to new individual organisms from their body parts.\nReason (R): Simple animals like Hydra and Planaria show regeneration.",
+      "assertion": "In regeneration, organisms have the ability to give rise to new individual organisms from their body parts.",
+      "reason": "Simple animals like Hydra and Planaria show regeneration.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/8/1 (Re-Exam))",
+      "keyNote": "Both statements are true, but R merely lists examples rather than explaining the specialised-cell mechanism of regeneration."
+    },
+    {
+      "id": "ch07-q28",
+      "qnum": 28,
+      "topic": "Topic 1: DNA Copying, Variation & Modes of Asexual Reproduction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Variation is useful for the survival of a species over time.\nReason (R): The process of DNA copying will have variation each time because biochemical reactions are not reliable.",
+      "assertion": "Variation is useful for the survival of a species over time.",
+      "reason": "The process of DNA copying will have variation each time because biochemical reactions are not reliable.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/C/3)",
+      "keyNote": "Both are true; R explains how variations arise during DNA copying, not why variations aid species survival in changing niches."
+    },
+    {
+      "id": "ch07-q55",
+      "qnum": 55,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "Plants which bear unisexual flowers are:",
+      "options": [
+        "Mustard and Papaya",
+        "Hibiscus and Watermelon",
+        "Mustard and Hibiscus",
+        "Watermelon and Papaya"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "Papaya and watermelon bear unisexual flowers (either stamen or pistil); hibiscus and mustard are bisexual."
+    },
+    {
+      "id": "ch07-q56",
+      "qnum": 56,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "The number of chromosomes in parents and offspring of a particular species undergoing sexual reproduction remains constant due to:",
+      "options": [
+        "doubling of chromosomes after zygote formation.",
+        "halving of chromosomes after zygote formation.",
+        "doubling of chromosomes before gamete formation.",
+        "halving of chromosomes at the time of gamete formation."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/4/1,2); CBSE 2026 (31/3/2)",
+      "keyNote": "Meiosis halves the chromosome number in germ cells (gametes), so fusion of male and female gametes restores the original diploid count."
+    },
+    {
+      "id": "ch07-q57",
+      "qnum": 57,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "Consider the following three flowers namely X, Y and Z. Which flower(s) would develop into a fruit?",
+      "options": [
+        "`X' only",
+        "`Z' only",
+        "`X' and `Y' only",
+        "`Y' and `Z'"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/6/1–3)",
+      "keyNote": "Only flowers with an ovary (pistil) can form fruit: X is bisexual and Y is pistillate (female), whereas Z has only stamens.",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_354.webp"
+    },
+    {
+      "id": "ch07-q58",
+      "qnum": 58,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "Chromosomes:\n{} (i) carry hereditary information from parents to the next generation.\n{} (ii) are thread-like structures located inside the nucleus of an animal cell.\n{} (iii) always exist in pairs in human reproductive cells.\n{} (iv) are involved in the process of cell division.\n{} The correct statements are:",
+      "options": [
+        "(i) and (ii)",
+        "(iii) and (iv)",
+        "(i), (ii) and (iv)",
+        "(i) and (iv)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/1/1–3)",
+      "keyNote": "Statements (i), (ii) and (iv) are true; (iii) is false because human reproductive cells (gametes) have unpaired (haploid) chromosomes."
+    },
+    {
+      "id": "ch07-q59",
+      "qnum": 59,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "The part of the flower which attracts insects for pollination is/are:",
+      "options": [
+        "Stigma and style",
+        "Sepals and petals",
+        "Petals only",
+        "Sepals only"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/3/1,2; 31/4/3)",
+      "keyNote": "Brightly coloured petals attract insect pollinators to the flower."
+    },
+    {
+      "id": "ch07-q60",
+      "qnum": 60,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "Offsprings formed as a result of sexual reproduction produce more variations because:",
+      "options": [
+        "genetic material is contributed by many parents.",
+        "sexual reproduction is a lengthy process.",
+        "genetic material is contributed by two individuals of same species to produce a new generation.",
+        "DNA copying is not accompanied by the creation of cellular apparatus."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/3/3)",
+      "keyNote": "Combining DNA from two different individuals of the same species generates novel combinations of variations."
+    },
+    {
+      "id": "ch07-q61",
+      "qnum": 61,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "The part of seed which is a source of food during germination of seed is:",
+      "options": [
+        "Cotyledon",
+        "Radicle",
+        "Plumule",
+        "Embryo"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/4/1–3)",
+      "keyNote": "Cotyledons store reserve food material to nourish the developing embryo during seed germination."
+    },
+    {
+      "id": "ch07-q62",
+      "qnum": 62,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "The correct/true statement(s) for a bisexual flower is/are:\n{} (i) They possess both stamen and pistil.\n{} (ii) They possess either stamen or pistil.\n{} (iii) They exhibit either self-pollination or cross-pollination.\n{} (iv) They cannot produce fruits on their own.",
+      "options": [
+        "(i) only",
+        "(iv) only",
+        "(i) and (iii)",
+        "(i) and (iv)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "Bisexual flowers have both stamen and pistil and can undergo either self-pollination or cross-pollination."
+    },
+    {
+      "id": "ch07-q63",
+      "qnum": 63,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "Which of the following is the correct sequence of parts of female reproductive system of flowering plants in terms of their placement?",
+      "options": [
+        "Stigma, ovule, ovary, style",
+        "Ovule, stigma, ovary, style",
+        "Style, stigma, ovule, ovary",
+        "Stigma, style, ovary, ovule"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/2/3)",
+      "keyNote": "From top to base, the pistil comprises stigma (top), elongated style (middle), swollen ovary (base), and ovules inside the ovary."
+    },
+    {
+      "id": "ch07-q64",
+      "qnum": 64,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "In a bisexual flower the male gametes are present in the:",
+      "options": [
+        "anther",
+        "ovary",
+        "stigma",
+        "filament"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/4/1,3)",
+      "keyNote": "Pollen grains containing male germ cells are produced inside the anther of the stamen."
+    },
+    {
+      "id": "ch07-q65",
+      "qnum": 65,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "Which one of the following has half the number of chromosomes and half the amount of DNA as compared to the non-reproductive body cells?",
+      "options": [
+        "Male germ cell",
+        "Female germ cell",
+        "Zygote",
+        "Both, male and female germ cells"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/4/2)",
+      "keyNote": "Both male and female germ cells (gametes) are formed by meiosis and carry half the chromosome number and DNA content."
+    },
+    {
+      "id": "ch07-q66",
+      "qnum": 66,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "When a seed germinates the root grows downwards and a small shoot grows upward. This shoot is known as:",
+      "options": [
+        "radicle",
+        "stem",
+        "cotyledon",
+        "plumule"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/6/2)",
+      "keyNote": "Plumule is the future shoot (grows upward) and radicle is the future root (grows downward)."
+    },
+    {
+      "id": "ch07-q67",
+      "qnum": 67,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "Which of the following represents the correct sequence of events of sexual reproduction in a flower?",
+      "options": [
+        "Pollination, Fertilization, Seed, Embryo",
+        "Seed, Embryo, Fertilization, Pollination",
+        "Seed, Plant, Flower, Pollination, Fertilization",
+        "Pollination, Fertilization, Embryo, Seed"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/3/3)",
+      "keyNote": "Pollination leads to fertilization (zygote), which divides to form an embryo inside the ovule that develops into a seed."
+    },
+    {
+      "id": "ch07-q68",
+      "qnum": 68,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "If the part `P' of the flower is removed, which of the following processes will not take place?",
+      "options": [
+        "Formation of pollens",
+        "Formation of flower",
+        "Formation of fruit",
+        "Formation of seed"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/4/1–3)",
+      "keyNote": "Part `P' labels the ovules inside the ovary; since ovules develop into seeds after fertilization, removing `P' prevents seed formation.",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1292.webp"
+    },
+    {
+      "id": "ch07-q69",
+      "qnum": 69,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "The end product of meiosis in a reproductive cell in plants is:",
+      "options": [
+        "Zygote",
+        "Pollen grains",
+        "Sperms",
+        "Egg"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/S/1–3)",
+      "keyNote": "Meiosis in pollen mother cells of the anther produces haploid pollen grains."
+    },
+    {
+      "id": "ch07-q70",
+      "qnum": 70,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "The diagram shown below depicts pollination. Choose the options that will show a maximum variation in the offspring.",
+      "options": [
+        "A, B and C",
+        "B and D",
+        "B, C and D",
+        "A and C"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023",
+      "keyNote": "B and D depict cross-pollination between two different plants, generating maximum genetic variation (A and C are self-pollination).",
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1622.webp"
+    },
+    {
+      "id": "ch07-q71",
+      "qnum": 71,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "mcq",
+      "question": "In a controlled experiment, the anthers of a mustard plant's flowers were carefully removed in the bud stage before they matured. The bud was covered with a paper bag. What will be the most likely result for these flowers?",
+      "options": [
+        "They will still produce seeds and fruit through self-pollination.",
+        "They will attract more insects and produce larger flowers but no fruit.",
+        "They will not produce any seeds or fruits.",
+        "They will produce seeds and fruits that are genetically identical to the parent."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Removing anthers prevents self-pollination and bagging prevents cross-pollination; without fertilization, no seeds or fruits form."
+    },
+    {
+      "id": "ch07-q72",
+      "qnum": 72,
+      "topic": "Topic 2: Sexual Reproduction in Flowering Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Probability of survival of an organism produced through sexual reproduction is more than that of organism produced through asexual mode.\nReason (R): Variations provide advantages to individuals for survival.",
+      "assertion": "Probability of survival of an organism produced through sexual reproduction is more than that of organism produced through asexual mode.",
+      "reason": "Variations provide advantages to individuals for survival.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Both are true; sexual reproduction generates greater variation, which increases adaptability and survival probability."
+    },
+    {
+      "id": "ch07-q98",
+      "qnum": 98,
+      "topic": "Topic 3: Reproduction in Human Beings",
+      "type": "mcq",
+      "question": "Which one of the following organs is NOT a part of human female reproductive system?",
+      "options": [
+        "Ovary",
+        "Uterus",
+        "Vas deferens",
+        "Fallopian tube"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/1/3)",
+      "keyNote": "Vas deferens is a male reproductive duct that carries sperms from the testis."
+    },
+    {
+      "id": "ch07-q99",
+      "qnum": 99,
+      "topic": "Topic 3: Reproduction in Human Beings",
+      "type": "mcq",
+      "question": "A zygote is formed by the fusion of a male gamete and a female gamete. The number of chromosomes in the zygote of a human is:",
+      "options": [
+        "23",
+        "44",
+        "46",
+        "92"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/4/1–3)",
+      "keyNote": "Fusion of a haploid sperm (23) and a haploid egg (23) restores the diploid number of 46 chromosomes in the human zygote."
+    },
+    {
+      "id": "ch07-q100",
+      "qnum": 100,
+      "topic": "Topic 3: Reproduction in Human Beings",
+      "type": "mcq",
+      "question": "The incorrect statement about placenta is:",
+      "options": [
+        "It is a disc embedded in the uterine wall.",
+        "It contains villi on the embryo's side of the tissue.",
+        "It has a very small surface area for glucose and oxygen to pass from mother to the embryo.",
+        "The embryo gets nutrition from the mother's blood through it."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/5/1–3)",
+      "keyNote": "Placental villi provide a very large surface area (not small) for the exchange of glucose, oxygen and wastes."
+    },
+    {
+      "id": "ch07-q101",
+      "qnum": 101,
+      "topic": "Topic 3: Reproduction in Human Beings",
+      "type": "mcq",
+      "question": "The number of chromosomes in a cell division is halved. This kind of cell division is observed in:",
+      "options": [
+        "Only testis",
+        "Only ovary",
+        "Ovary and testis both",
+        "All cells of the body"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "Meiosis (reduction division) occurs in both primary reproductive organs — ovaries and testes — to form haploid gametes."
+    },
+    {
+      "id": "ch07-q102",
+      "qnum": 102,
+      "topic": "Topic 3: Reproduction in Human Beings",
+      "type": "mcq",
+      "question": "Match Column-I with Column-II and select the correct option from the choices provided.",
+      "options": [
+        "a–(ii), b–(i), c–(v), d–(iv)",
+        "a–(iii), b–(i), c–(v), d–(iv)",
+        "a–(iv), b–(ii), c–(iii), d–(i)",
+        "a–(iii), b–(ii), c–(i), d–(iv)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/3/1–3)",
+      "keyNote": "Fertilisation: Oviduct (iii); Implantation: Uterus (ii); Sperm entry: Vagina (i); Waste removal: Placenta (iv).",
+      "table": {
+        "headers": [
+          "Column-I",
+          "Column-II"
+        ],
+        "rows": [
+          [
+            "a. Site of fertilisation of egg with the sperm",
+            "(i) Vagina"
+          ],
+          [
+            "b. Site of implantation of embryo",
+            "(ii) Uterus"
+          ],
+          [
+            "c. Site of entry of sperm into the female reproductive tract",
+            "(iii) Oviduct"
+          ],
+          [
+            "d. Site through which the waste materials generated by the developing embryo are removed",
+            "(iv) Placenta"
+          ],
+          [
+            "",
+            "(v) Cervix"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch07-q103",
+      "qnum": 103,
+      "topic": "Topic 3: Reproduction in Human Beings",
+      "type": "mcq",
+      "question": "In human beings, the implantation of fertilised egg takes place in which part of female reproductive system?",
+      "options": [
+        "Oviduct",
+        "Cervix",
+        "Uterus",
+        "Vagina"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/5/1–3)",
+      "keyNote": "The dividing embryo gets implanted in the thickened lining of the uterus for further development."
+    },
+    {
+      "id": "ch07-q104",
+      "qnum": 104,
+      "topic": "Topic 3: Reproduction in Human Beings",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Testes in human males are located outside the abdominal cavity in scrotum.\nReason (R): Scrotum provides a lower temperature than the normal body temperature for sperm formation.",
+      "assertion": "Testes in human males are located outside the abdominal cavity in scrotum.",
+      "reason": "Scrotum provides a lower temperature than the normal body temperature for sperm formation.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/6/3)",
+      "keyNote": "Both are true and R explains why testes are located in the scrotum outside the abdominal cavity."
+    },
+    {
+      "id": "ch07-q105",
+      "qnum": 105,
+      "topic": "Topic 3: Reproduction in Human Beings",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The embryo gets nutrition from the mother's blood with the help of a special tissue called placenta.\nReason (R): Placenta is a disc which is embedded in the uterine wall.",
+      "assertion": "The embryo gets nutrition from the mother's blood with the help of a special tissue called placenta.",
+      "reason": "Placenta is a disc which is embedded in the uterine wall.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "Both statements are true, but R describes the shape and location of the placenta rather than how villi transfer nutrients."
+    },
+    {
+      "id": "ch07-q126",
+      "qnum": 126,
+      "topic": "Topic 4: Reproductive Health, Contraception & STDs",
+      "type": "mcq",
+      "question": "The bacterial and the viral infections that may be caused due to unsafe sex respectively are:",
+      "options": [
+        "Warts and HIV-AIDS",
+        "HIV-AIDS and Warts",
+        "Gonorrhoea and Syphilis",
+        "Syphilis and Warts"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/5/1–3)",
+      "keyNote": "Syphilis (and gonorrhoea) are bacterial STDs, whereas warts (and HIV-AIDS) are viral STDs."
+    },
+    {
+      "id": "ch07-q127",
+      "qnum": 127,
+      "topic": "Topic 4: Reproductive Health, Contraception & STDs",
+      "type": "mcq",
+      "question": "The sexually transmitted disease caused by bacteria is:",
+      "options": [
+        "Diarrhoea",
+        "AIDS",
+        "Gonorrhoea",
+        "Wart"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/3/3)",
+      "keyNote": "Gonorrhoea is a bacterial STD; AIDS and warts are viral STDs, while diarrhoea is not an STD."
+    },
+    {
+      "id": "ch07-q128",
+      "qnum": 128,
+      "topic": "Topic 4: Reproductive Health, Contraception & STDs",
+      "type": "mcq",
+      "question": "From the following, identify the sexually transmitted diseases caused by bacteria:\n{} (i) Warts (ii) Gonorrhoea (iii) AIDS (iv) Syphilis\n{} Choose the correct option:",
+      "options": [
+        "(iii) and (iv)",
+        "(i) and (iii)",
+        "(i) and (ii)",
+        "(ii) and (iv)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/7/1 (Re-Exam))",
+      "keyNote": "Gonorrhoea (ii) and syphilis (iv) are bacterial STDs; warts and AIDS are viral."
+    },
+    {
+      "id": "ch07-q129",
+      "qnum": 129,
+      "topic": "Topic 4: Reproductive Health, Contraception & STDs",
+      "type": "mcq",
+      "question": "The vas deferens and the oviduct are both targets for surgical contraception (vasectomy and tubectomy respectively). Analysing the process of reproduction, what common biological event is prevented by blocking both these structures?",
+      "options": [
+        "The production of gametes (sperm and egg).",
+        "The implantation of the fertilized egg into the uterine wall.",
+        "The successful meeting and fusion of the male and the female gametes.",
+        "The release of hormones — testosterone and estrogen."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Blocking the vas deferens or oviduct stops gamete transport so sperm and egg cannot meet and fuse (fertilisation is prevented)."
+    }
+  ]
+}

@@ -1,0 +1,713 @@
+{
+  "chapterNum": 10,
+  "slug": "ch10",
+  "title": "The Human Eye and the Colourful World",
+  "branch": "Physics",
+  "yearRange": "2022–2027",
+  "totalQuestions": 102,
+  "totalMarks": 212,
+  "quizCount": 42,
+  "mcqCount": 31,
+  "arCount": 11,
+  "diagramCount": 4,
+  "questions": [
+    {
+      "id": "ch10-q01",
+      "qnum": 1,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "In the human eye, the part which allows light to enter into the eye is:",
+      "options": [
+        "Retina",
+        "Pupil",
+        "Eye lens",
+        "Cornea"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/6/1, 2)",
+      "keyNote": "Light enters the human eye through the transparent outer membrane called the cornea, where most of the refraction also occurs."
+    },
+    {
+      "id": "ch10-q02",
+      "qnum": 2,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "The change in the focal length of an eye lens in human beings is caused by the action of:",
+      "options": [
+        "optic nerves",
+        "ciliary muscles",
+        "retina",
+        "cornea"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/6/3)",
+      "keyNote": "Ciliary muscles contract or relax to modify the curvature and hence the focal length of the crystalline eye lens."
+    },
+    {
+      "id": "ch10-q03",
+      "qnum": 3,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "The lens system of the human eye forms an image on a light-sensitive screen, which is called as:",
+      "options": [
+        "Cornea",
+        "Ciliary muscles",
+        "Optic nerves",
+        "Retina"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/1/1, 2)",
+      "keyNote": "The retina is the delicate, light-sensitive membrane at the back of the eyeball where a real, inverted image is formed."
+    },
+    {
+      "id": "ch10-q04",
+      "qnum": 4,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "Consider the following statements in the context of the human eye:\n{} (a) The diameter of the eyeball is about 2.3 cm.\n{} (b) Iris is a dark muscular diaphragm that controls the size of the pupil.\n{} (c) Most of the refraction for the light rays entering the eye occurs at the crystalline lens.\n{} (d) While focusing on objects at different distances, the distance between the crystalline lens and the retina is adjusted by ciliary muscles.\n{} The correct statements are:",
+      "options": [
+        "(a) and (b)",
+        "(a), (b) and (c)",
+        "(b), (c) and (d)",
+        "(a), (c) and (d)"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/2/1, 2)",
+      "keyNote": "(a) and (b) are true; (c) is false (most refraction occurs at the cornea) and (d) is false (ciliary muscles change lens focal length, not image distance)."
+    },
+    {
+      "id": "ch10-q05",
+      "qnum": 5,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "In the human eye, most of the refraction for the light rays entering the eye occurs at the surface of:",
+      "options": [
+        "Cornea",
+        "Crystalline lens",
+        "Pupil",
+        "Aqueous humour"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/2/2, 31/6/2)",
+      "keyNote": "Most of the refraction of light entering the eye occurs at the outer surface of the cornea due to the large change in refractive index from air."
+    },
+    {
+      "id": "ch10-q06",
+      "qnum": 6,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "The part of the human eye which can modify the curvature of the eye lens to some extent is:",
+      "options": [
+        "Pupil",
+        "Cornea",
+        "Ciliary muscles",
+        "Aqueous humour"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/3)",
+      "keyNote": "Ciliary muscles change the curvature of the eye lens to adjust its focal length for nearby and distant vision."
+    },
+    {
+      "id": "ch10-q07",
+      "qnum": 7,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "The part of the human eye which controls the amount of light entering into it is:",
+      "options": [
+        "Iris",
+        "Cornea",
+        "Ciliary muscles",
+        "Pupil"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/6/1)",
+      "keyNote": "The pupil regulates and controls the amount of light entering the eye (its size is controlled by the iris)."
+    },
+    {
+      "id": "ch10-q08",
+      "qnum": 8,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "The curvature of the eye lens of the human eye:",
+      "options": [
+        "is fixed.",
+        "can be increased.",
+        "can be decreased.",
+        "increases or decreases as the case may be."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/6/3)",
+      "keyNote": "Ciliary muscles increase lens curvature for nearby objects and decrease it for distant objects."
+    },
+    {
+      "id": "ch10-q09",
+      "qnum": 9,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "When you look at an object very close to your eyes, the:",
+      "options": [
+        "Ciliary muscles of your eye contract and the eye lens becomes thick.",
+        "Ciliary muscles of your eye get relaxed and the eye lens becomes thick.",
+        "Ciliary muscles of your eye contract and the eye lens becomes thin.",
+        "Ciliary muscles of your eye get relaxed and the eye lens becomes thin."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/1/1–3)",
+      "keyNote": "For nearby objects, ciliary muscles contract, increasing curvature so the lens becomes thicker and its focal length decreases."
+    },
+    {
+      "id": "ch10-q10",
+      "qnum": 10,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "mcq",
+      "question": "The pair of eye parts responsible for admitting different amounts of light into the eyes is:",
+      "options": [
+        "Iris and pupil",
+        "Ciliary muscles and pupil",
+        "Retina and iris",
+        "Ciliary muscles and cornea"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/4/1–3)",
+      "keyNote": "The iris adjusts the size of the pupil to regulate the amount of light entering the eye."
+    },
+    {
+      "id": "ch10-q11",
+      "qnum": 11,
+      "topic": "Topic 1: The Human Eye & Power of Accommodation",
+      "type": "assertion-reason",
+      "question": "Assertion (A): When ciliary muscles contract, the eye lens becomes thin.\nReason (R): Ciliary muscles control the power of the eye lens.",
+      "assertion": "When ciliary muscles contract, the eye lens becomes thin.",
+      "reason": "Ciliary muscles control the power of the eye lens.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/4/1, 2)",
+      "keyNote": "A is false because contraction of ciliary muscles makes the eye lens thicker (shorter focal length); R is true."
+    },
+    {
+      "id": "ch10-q19",
+      "qnum": 19,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "mcq",
+      "question": "In bifocal lenses used for the correction of presbyopia:",
+      "options": [
+        "the upper portion is of convex lens for the near vision and lower part is of concave lens for the distant vision.",
+        "the upper portion is of convex lens for the distant vision and lower part is of concave lens for the near vision.",
+        "the upper portion is of concave lens for the near vision and lower part is of convex lens for the distant vision.",
+        "the upper portion is of concave lens for the distant vision and lower part is of convex lens for the near vision."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/1/3)",
+      "keyNote": "In a bifocal lens, the upper concave portion corrects distant vision (myopia) and the lower convex portion facilitates near vision (reading)."
+    },
+    {
+      "id": "ch10-q20",
+      "qnum": 20,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "mcq",
+      "question": "A person is advised to use lenses of power –0.25 D for the correction of his defect of vision. It implies that the person is suffering from:",
+      "options": [
+        "hypermetropia and he has to use converging lens of focal length 25 cm in his spectacles.",
+        "hypermetropia and he has to use diverging lens of focal length 4 m in his spectacles.",
+        "myopia and he has to use diverging lens of focal length 4 m in his spectacles.",
+        "myopia and he has to use diverging lens of focal length 25 cm in his spectacles."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/S/2)",
+      "keyNote": "Negative power indicates a diverging (concave) lens used for myopia, with focal length f = 1/P = 1/(–0.25) = –4 m."
+    },
+    {
+      "id": "ch10-q21",
+      "qnum": 21,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "mcq",
+      "question": "An old person is suffering from an eye defect caused by weakening of ciliary muscles and diminishing flexibility of the eye lens. If the defect of vision is `a' which can be corrected by lens `b', then `a' and `b' respectively are:",
+      "options": [
+        "hypermetropia and convex lens",
+        "presbyopia and bifocal lens",
+        "myopia and concave lens",
+        "myopia and bifocal lens"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/1/1)",
+      "keyNote": "Age-related weakening of ciliary muscles and reduced lens flexibility causes presbyopia, commonly corrected using bifocal lenses."
+    },
+    {
+      "id": "ch10-q22",
+      "qnum": 22,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "mcq",
+      "question": "The possible way to restore clear vision of those people whose eyeball has elongated is the use of a suitable:",
+      "options": [
+        "bifocal lens",
+        "concave lens",
+        "converging lens",
+        "convex lens"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/5/1)",
+      "keyNote": "Elongation of the eyeball causes myopia, which is corrected using a diverging (concave) lens."
+    },
+    {
+      "id": "ch10-q23",
+      "qnum": 23,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "mcq",
+      "question": "A boy while reading a book keeps it much beyond 25 cm from his eyes. This defect of vision has arisen because of:",
+      "options": [
+        "excessive curvature of the eye lens",
+        "the focal length of the eye lens has increased",
+        "the eyeball has elongated",
+        "the focal length of the eye lens has become too small"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/5/2)",
+      "keyNote": "Holding a book beyond 25 cm indicates hypermetropia, caused by too long a focal length of the eye lens or too small an eyeball."
+    },
+    {
+      "id": "ch10-q24",
+      "qnum": 24,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "mcq",
+      "question": "Vision defect far-sightedness is found in the eye defects named as:",
+      "options": [
+        "Myopia and cataract",
+        "Myopia and hypermetropia",
+        "Presbyopia and hypermetropia",
+        "Presbyopia and myopia"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/3/3)",
+      "keyNote": "Difficulty seeing nearby objects (far-sightedness) occurs in both hypermetropia and age-related presbyopia."
+    },
+    {
+      "id": "ch10-q25",
+      "qnum": 25,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "mcq",
+      "question": "The vision defect which arises due to gradual weakening of the ciliary muscles and diminishing flexibility of the eye lens is:",
+      "options": [
+        "Myopia",
+        "Hypermetropia",
+        "Presbyopia",
+        "Myopia and hypermetropia both"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/4/1–3)",
+      "keyNote": "Presbyopia develops with ageing as ciliary muscles weaken and the crystalline lens loses flexibility."
+    },
+    {
+      "id": "ch10-q26",
+      "qnum": 26,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "mcq",
+      "question": "To restore clear vision in persons whose size of the eyeball has reduced, he/she is suggested to use a suitable:",
+      "options": [
+        "Converging lens",
+        "Diverging lens",
+        "Bifocal lens",
+        "Cylindrical lens"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/5/1–3)",
+      "keyNote": "A shortened eyeball causes hypermetropia, which is corrected using a converging (convex) lens."
+    },
+    {
+      "id": "ch10-q27",
+      "qnum": 27,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): A person suffering from myopia cannot see distant objects clearly.\nReason (R): A converging lens is used for the correction of a myopic eye as it can form real as well as virtual images of objects placed in front of it.",
+      "assertion": "A person suffering from myopia cannot see distant objects clearly.",
+      "reason": "A converging lens is used for the correction of a myopic eye as it can form real as well as virtual images of objects placed in front of it.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/2/1, 2)",
+      "keyNote": "A is true, while R is false because myopia is corrected using a diverging (concave) lens, not a converging lens."
+    },
+    {
+      "id": "ch10-q28",
+      "qnum": 28,
+      "topic": "Topic 2: Defects of Vision and Their Correction",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Myopic eye cannot see distant objects distinctly.\nReason (R): For the correction of myopia converging lenses of appropriate power are prescribed by eye-surgeons.",
+      "assertion": "Myopic eye cannot see distant objects distinctly.",
+      "reason": "For the correction of myopia converging lenses of appropriate power are prescribed by eye-surgeons.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/1, 2)",
+      "keyNote": "A is true, while R is false because diverging (concave) lenses are prescribed for myopia."
+    },
+    {
+      "id": "ch10-q53",
+      "qnum": 53,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "mcq",
+      "question": "In the following diagram showing dispersion of white light by a glass prism, the colours `P' and `Q' respectively are:",
+      "options": [
+        "Red and Violet",
+        "Violet and Red",
+        "Red and Blue",
+        "Orange and Green"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/6/1, 3)",
+      "keyNote": "Violet bends the most (bottom ray P) and red bends the least (top ray Q); hence P is Violet and Q is Red.",
+      "diagram": "pyq-quiz-diagrams-science10/ch10/fig_353.webp"
+    },
+    {
+      "id": "ch10-q54",
+      "qnum": 54,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "mcq",
+      "question": "The phenomena of light involved in the formation of a rainbow are:",
+      "options": [
+        "Refraction, reflection and dispersion",
+        "Refraction, dispersion and internal reflection",
+        "Reflection, dispersion and internal reflection",
+        "Refraction, dispersion, scattering and total internal reflection"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/6/2), 2024 (31/3/1, 2; 31/5/1–3)",
+      "keyNote": "A rainbow is formed by refraction and dispersion of sunlight entering water droplets, internal reflection inside, and refraction again upon emerging."
+    },
+    {
+      "id": "ch10-q55",
+      "qnum": 55,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "mcq",
+      "question": "When a narrow beam of white light passes through a glass prism it splits into its component colours. This phenomenon is called:",
+      "options": [
+        "Diffusion of light",
+        "Total reflection of light",
+        "Scattering of light",
+        "Dispersion of light"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/C/1–3)",
+      "keyNote": "Splitting of white light into its seven constituent colours on passing through a glass prism is called dispersion of light."
+    },
+    {
+      "id": "ch10-q56",
+      "qnum": 56,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "mcq",
+      "question": "The white light entering a glass prism gets split into its constituent colours. It is observed that:",
+      "options": [
+        "Red light deviates the most.",
+        "Violet light deviates the least.",
+        "Yellow light deviates more than blue light.",
+        "Green light deviates more than orange light."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/1/2)",
+      "keyNote": "Deviation increases from Red to Violet (R < O < Y < G < B < I < V), so green light deviates more than orange light."
+    },
+    {
+      "id": "ch10-q57",
+      "qnum": 57,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "mcq",
+      "question": "In the given figure, the angle of incidence and the angle of deviation respectively are:",
+      "options": [
+        "1 and 5",
+        "7 and 6",
+        "7 and 4",
+        "1 and 6"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/2/1)",
+      "keyNote": "Angle 1 lies between the incident ray and normal (angle of incidence), and angle 6 lies between extended incident and emergent rays (angle of deviation).",
+      "diagram": "pyq-quiz-diagrams-science10/ch10/fig_791.webp"
+    },
+    {
+      "id": "ch10-q58",
+      "qnum": 58,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "mcq",
+      "question": "Consider the following ray diagram. Here, the angle of incidence and angle of deviation respectively are:",
+      "options": [
+        "a and e",
+        "b and d",
+        "b and e",
+        "a and f"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/5/3)",
+      "keyNote": "Angle b is between the incident ray and normal (angle of incidence) and angle e is between extended incident and emergent rays (angle of deviation).",
+      "diagram": "pyq-quiz-diagrams-science10/ch10/fig_1017.webp"
+    },
+    {
+      "id": "ch10-q59",
+      "qnum": 59,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "mcq",
+      "question": "Observe the given ray diagram showing refraction through a prism and choose the correct option for the colour of rays 1 and 2:",
+      "options": [
+        "Ray 1: Blue, Ray 2: Red",
+        "Ray 1: Green, Ray 2: Yellow",
+        "Ray 1: Red, Ray 2: Violet",
+        "Ray 1: Violet, Ray 2: Red"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025, 2026 (31/3/1, 2)",
+      "keyNote": "Ray 1 deviates the least (Red) and Ray 2 deviates the most (Violet).",
+      "diagram": "pyq-quiz-diagrams-science10/ch10/fig_1256.webp"
+    },
+    {
+      "id": "ch10-q60",
+      "qnum": 60,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "mcq",
+      "question": "A thin beam of white light falls on a face of a glass prism and a spectrum is obtained on a screen. Which of the following options is the correct sequence of colours from top to bottom on the screen?",
+      "options": [
+        "Red, Green, Yellow, Violet, Blue",
+        "Red, Yellow, Green, Blue, Violet",
+        "Violet, Blue, Green, Yellow, Red",
+        "Violet, Red, Green, Yellow, Blue"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/2/1–3)",
+      "keyNote": "With the prism base at the bottom, red bends the least (top) and violet bends the most (bottom): Red, Yellow, Green, Blue, Violet."
+    },
+    {
+      "id": "ch10-q61",
+      "qnum": 61,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The angle through which a ray of light bends on passing through a prism is called the angle of deviation.\nReason (R): The peculiar shape of a prism makes the emergent ray bend at an angle to the direction of the incident ray.",
+      "assertion": "The angle through which a ray of light bends on passing through a prism is called the angle of deviation.",
+      "reason": "The peculiar shape of a prism makes the emergent ray bend at an angle to the direction of the incident ray.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/2/3)",
+      "keyNote": "Both A and R are true, and the triangular (non-parallel faces) geometry of a prism directly causes the angular deviation between incident and emergent rays."
+    },
+    {
+      "id": "ch10-q62",
+      "qnum": 62,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "assertion-reason",
+      "question": "Assertion (A): A rainbow is an artificial spectrum of white light appearing in the sky after a rain shower.\nReason (R): The water droplets act like small prisms.",
+      "assertion": "A rainbow is an artificial spectrum of white light appearing in the sky after a rain shower.",
+      "reason": "The water droplets act like small prisms.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/C/1–3)",
+      "keyNote": "A is false because a rainbow is a natural spectrum, not an artificial one; R is true."
+    },
+    {
+      "id": "ch10-q63",
+      "qnum": 63,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The rainbow is a natural spectrum of sunlight in the sky.\nReason (R): Rainbow is formed in the sky when the sun is overhead and water droplets are also present in air.",
+      "assertion": "The rainbow is a natural spectrum of sunlight in the sky.",
+      "reason": "Rainbow is formed in the sky when the sun is overhead and water droplets are also present in air.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/1/1–3)",
+      "keyNote": "A is true, while R is false because a rainbow is always formed in a direction opposite to the sun (not when the sun is directly overhead)."
+    },
+    {
+      "id": "ch10-q64",
+      "qnum": 64,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "assertion-reason",
+      "question": "Assertion (A): White light is dispersed by a glass prism into seven colours.\nReason (R): The red light bends the least while the violet bends the most when a beam of white light passes through a glass prism.",
+      "assertion": "White light is dispersed by a glass prism into seven colours.",
+      "reason": "The red light bends the least while the violet bends the most when a beam of white light passes through a glass prism.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/4/3)",
+      "keyNote": "Both A and R are true, and different angles of bending of different colours directly explain dispersion into a seven-colour spectrum."
+    },
+    {
+      "id": "ch10-q65",
+      "qnum": 65,
+      "topic": "Topic 3: Refraction through a Prism, Dispersion & Rainbow",
+      "type": "assertion-reason",
+      "question": "Assertion (A): When rays of white light pass through a prism, on emerging they give a spectrum of seven colours.\nReason (R): It is due to the scattering of light that red light bends minimum and violet light bends the maximum.",
+      "assertion": "When rays of white light pass through a prism, on emerging they give a spectrum of seven colours.",
+      "reason": "It is due to the scattering of light that red light bends minimum and violet light bends the maximum.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/1/1–3)",
+      "keyNote": "A is true, while R is false because different bending angles in a prism are due to refraction/dispersion (different speeds in glass), not scattering."
+    },
+    {
+      "id": "ch10-q85",
+      "qnum": 85,
+      "topic": "Topic 4: Atmospheric Refraction & Scattering of Light",
+      "type": "mcq",
+      "question": "When light enters the atmosphere it strikes on extremely fine particles, which deflect the rays of light in all possible directions. This is due to:",
+      "options": [
+        "reflection of light",
+        "atmospheric refraction",
+        "scattering of light",
+        "dispersion of light"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Deflection of light in all possible directions by fine atmospheric particles is called scattering of light."
+    },
+    {
+      "id": "ch10-q86",
+      "qnum": 86,
+      "topic": "Topic 4: Atmospheric Refraction & Scattering of Light",
+      "type": "mcq",
+      "question": "When a beam of white light passes through a region having very fine dust particles, the colour of light mainly scattered in that region is:",
+      "options": [
+        "Red",
+        "Orange",
+        "Blue",
+        "Yellow"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/4/1–3), 2025 (31/3/1, 2)",
+      "keyNote": "Very fine particles scatter shorter wavelengths (mainly blue light) much more strongly than longer wavelengths."
+    },
+    {
+      "id": "ch10-q87",
+      "qnum": 87,
+      "topic": "Topic 4: Atmospheric Refraction & Scattering of Light",
+      "type": "mcq",
+      "question": "The phenomenon responsible for making the smoke particles visible when a beam of sunlight enters a smoke-filled room through a narrow hole is:",
+      "options": [
+        "scattering of light",
+        "dispersion of light",
+        "reflection of light",
+        "internal reflection of light"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/1/3)",
+      "keyNote": "Smoke particles scatter the incident beam of sunlight (Tyndall effect), making the path of the beam visible."
+    },
+    {
+      "id": "ch10-q88",
+      "qnum": 88,
+      "topic": "Topic 4: Atmospheric Refraction & Scattering of Light",
+      "type": "mcq",
+      "question": "Select the correct statement from the following:",
+      "options": [
+        "The size of the molecules of air is larger than the wavelength of visible light.",
+        "The blue light has a wavelength about 1.8 times greater than that of red light.",
+        "When sunlight passes through the fine particles in air, they scatter the blue colour of visible light more strongly than red.",
+        "The light of red colour is scattered the most by fog or smoke."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/3/3)",
+      "keyNote": "Fine air molecules are smaller than visible wavelengths and scatter shorter-wavelength blue light much more strongly than red light."
+    },
+    {
+      "id": "ch10-q89",
+      "qnum": 89,
+      "topic": "Topic 4: Atmospheric Refraction & Scattering of Light",
+      "type": "mcq",
+      "question": "Choose the correct option from the below which explains the reason for us to perceive the day sky as blue:",
+      "options": [
+        "As sunlight passes through the atmosphere, shorter wavelengths such as blue are scattered more than other colours.",
+        "The sky appears blue because all colours are scattered equally, but blue light is stronger and more visible to the human eye.",
+        "The blue colour of the sky is due to longer wavelengths like red and orange scattering more than shorter wavelengths, making blue stand out more.",
+        "The atmosphere contains blue-coloured particles that give the sky its blue appearance."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Fine atmospheric molecules scatter shorter wavelengths (blue end of the spectrum) much more strongly than longer wavelengths."
+    },
+    {
+      "id": "ch10-q90",
+      "qnum": 90,
+      "topic": "Topic 4: Atmospheric Refraction & Scattering of Light",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The colour of clear sky appears blue.\nReason (R): Light of blue colour has longer wavelength as compared to the light of red colour so it is scattered more in the upper atmosphere.",
+      "assertion": "The colour of clear sky appears blue.",
+      "reason": "Light of blue colour has longer wavelength as compared to the light of red colour so it is scattered more in the upper atmosphere.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/3)",
+      "keyNote": "A is true, while R is false because blue light has a shorter wavelength than red light (red wavelength is about 1.8 times that of blue)."
+    },
+    {
+      "id": "ch10-q91",
+      "qnum": 91,
+      "topic": "Topic 4: Atmospheric Refraction & Scattering of Light",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Red light signals are used to stop the vehicles on the road.\nReason (R): Red coloured light is scattered the most so as to be visible from a large distance.",
+      "assertion": "Red light signals are used to stop the vehicles on the road.",
+      "reason": "Red coloured light is scattered the most so as to be visible from a large distance.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/3/1–3)",
+      "keyNote": "A is true, while R is false because red light is scattered the least by fog or smoke, allowing it to be seen clearly from a distance."
+    },
+    {
+      "id": "ch10-q92",
+      "qnum": 92,
+      "topic": "Topic 4: Atmospheric Refraction & Scattering of Light",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Due to scattering of sunlight, the clear sky predominantly appears blue.\nReason (R): The wavelength of blue light is nearly 1.8 times the wavelength of red light.",
+      "assertion": "Due to scattering of sunlight, the clear sky predominantly appears blue.",
+      "reason": "The wavelength of blue light is nearly 1.8 times the wavelength of red light.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/S/1–3)",
+      "keyNote": "A is true, while R is false because red light (not blue) has a wavelength nearly 1.8 times greater than blue light."
+    }
+  ]
+}

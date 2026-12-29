@@ -84,7 +84,49 @@ const LazyPyqReaderPage = lazy(() =>
     default: m.PyqReaderPage,
   })),
 );
+const LazyScience10PyqBankPage = lazy(() =>
+  import('./pages/Science10PyqBankPage').then((m) => ({
+    default: m.Science10PyqBankPage,
+  })),
+);
+const LazyScience10PyqReaderPage = lazy(() =>
+  import('./pages/Science10PyqReaderPage').then((m) => ({
+    default: m.Science10PyqReaderPage,
+  })),
+);
 import { getPyqChapterByNumber, getPyqChapterBySlug } from './data/pyqBankCatalog';
+import { getScience10ChapterBySlug } from './data/science10PyqCatalog';
+
+const MathPyqRedirect: React.FC = () => {
+  const target =
+    typeof window !== 'undefined'
+      ? `/mathematics${window.location.pathname}${window.location.search}${window.location.hash}`
+      : '/mathematics/pyq-bank';
+
+  useEffect(() => {
+    window.location.replace(target);
+  }, [target]);
+
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center p-6">
+      <div className="max-w-md w-full rounded-[24px] border border-violet-300/60 dark:border-violet-400/25 bg-white dark:bg-[#111827] p-8 text-center space-y-3 shadow-sm">
+        <p className="text-sm font-bold text-slate-900 dark:text-white">
+          Redirecting to MathAtelier…
+        </p>
+        <p className="text-xs text-slate-600 dark:text-slate-400">
+          Class X Mathematics PYQ Banks &amp; Quizzes have moved to{' '}
+          <span className="font-semibold text-violet-700 dark:text-violet-300">/mathematics/</span>.
+        </p>
+        <a
+          href={target}
+          className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-violet-600 hover:bg-violet-700 dark:bg-violet-400 text-white dark:text-slate-950 text-xs font-bold transition-colors"
+        >
+          Continue to MathAtelier ↗
+        </a>
+      </div>
+    </div>
+  );
+};
 import {
   CenterSubjectCapsule,
   ExecutiveDesktopLeftNav,
@@ -3929,6 +3971,10 @@ type ParsedRoute =
   | { kind: 'graphs-atlas' }
   | { kind: 'pyq-bank' }
   | { kind: 'pyq-reader'; slug: string }
+  | { kind: 'science10-pyq-bank' }
+  | { kind: 'science10-pyq-reader'; slug: string }
+  | { kind: 'science10-redirect' }
+  | { kind: 'math10-pyq-redirect' }
   | { kind: 'legacy-redirect' }
   | { kind: 'practice'; classSlug: string; chapterSlug: string }
   | { kind: 'bare-study' }
@@ -3942,6 +3988,21 @@ function parseAppRoute(pathname: string): ParsedRoute {
   if (clean === '/classes') return { kind: 'classes' };
   if (clean === '/graphs-atlas' || clean === '/graphs') return { kind: 'graphs-atlas' };
   if (clean === '/pyq-bank') return { kind: 'pyq-bank' };
+  if (clean === '/pyq-bank/class-10-science') return { kind: 'science10-pyq-bank' };
+  if (
+    clean === '/pyq-bank/science' ||
+    clean === '/pyq-bank/class-10' ||
+    clean === '/science-pyq'
+  ) {
+    return { kind: 'science10-redirect' };
+  }
+  const science10PyqMatch = clean.match(/^\/pyq-bank\/class-10-science\/([^/]+)$/i);
+  if (science10PyqMatch) {
+    return { kind: 'science10-pyq-reader', slug: science10PyqMatch[1].toLowerCase() };
+  }
+  if (/^\/pyq-bank\/class-10-math-(standard|basic)(\/.*)?$/i.test(clean)) {
+    return { kind: 'math10-pyq-redirect' };
+  }
   const pyqMatch = clean.match(/^\/pyq-bank\/([^/]+)$/i);
   if (pyqMatch) {
     return { kind: 'pyq-reader', slug: pyqMatch[1].toLowerCase() };
@@ -4231,8 +4292,18 @@ export default function App() {
   const isGraphsAtlasRoute = parsedRoute.kind === 'graphs-atlas';
   const isPyqBankRoute = parsedRoute.kind === 'pyq-bank';
   const isPyqReaderRoute = parsedRoute.kind === 'pyq-reader';
-  const isPyqAnyRoute = isPyqBankRoute || isPyqReaderRoute;
+  const isScience10PyqBankRoute = parsedRoute.kind === 'science10-pyq-bank';
+  const isScience10PyqReaderRoute = parsedRoute.kind === 'science10-pyq-reader';
+  const isMath10PyqRedirectRoute = parsedRoute.kind === 'math10-pyq-redirect';
+  const isPyqAnyRoute =
+    isPyqBankRoute ||
+    isPyqReaderRoute ||
+    isScience10PyqBankRoute ||
+    isScience10PyqReaderRoute ||
+    isMath10PyqRedirectRoute;
   const pyqReaderSlug = parsedRoute.kind === 'pyq-reader' ? parsedRoute.slug : null;
+  const science10PyqReaderSlug =
+    parsedRoute.kind === 'science10-pyq-reader' ? parsedRoute.slug : null;
   const isPracticeRoute = parsedRoute.kind === 'practice';
   const practiceClassSlug = parsedRoute.kind === 'practice' ? parsedRoute.classSlug : null;
   const practiceChapterSlug = parsedRoute.kind === 'practice' ? parsedRoute.chapterSlug : null;
@@ -4734,6 +4805,11 @@ export default function App() {
       return;
     }
 
+    if (parsedRoute.kind === 'science10-redirect') {
+      navigate('/pyq-bank/class-10-science', { replace: true });
+      return;
+    }
+
     if (parsedRoute.kind === 'unknown' || parsedRoute.kind === 'legacy-redirect') {
       navigate('/', { replace: true });
       return;
@@ -4854,7 +4930,13 @@ export default function App() {
       return;
     }
 
-    if (parsedRoute.kind === 'pyq-bank' || parsedRoute.kind === 'pyq-reader') {
+    if (
+      parsedRoute.kind === 'pyq-bank' ||
+      parsedRoute.kind === 'pyq-reader' ||
+      parsedRoute.kind === 'science10-pyq-bank' ||
+      parsedRoute.kind === 'science10-pyq-reader' ||
+      parsedRoute.kind === 'math10-pyq-redirect'
+    ) {
       exploreSlot?.classList.add('hidden');
       graphsAtlasSlot?.classList.add('hidden');
       practiceSlot?.classList.add('hidden');
@@ -4877,7 +4959,27 @@ export default function App() {
       if (typeof window.__exitTop25Mode__ === 'function') {
         window.__exitTop25Mode__();
       }
-      if (parsedRoute.kind === 'pyq-reader') {
+      if (parsedRoute.kind === 'math10-pyq-redirect') {
+        // Hand off directly to MathAtelier via MathPyqRedirect
+      } else if (parsedRoute.kind === 'science10-pyq-bank') {
+        updateSeoHeadTags({
+          title: 'CBSE Class X Science (086) — PYQ Bank & Interactive Quiz (2022–2027) | FluxLab',
+          description:
+            '13 rationalised NCERT chapters, 1,671 PYQs, 3,597 marks, 354 read-only WebP pages, and 726 interactive MCQ & Assertion–Reason quiz questions.',
+          canonicalPath: '/pyq-bank/class-10-science',
+        });
+      } else if (parsedRoute.kind === 'science10-pyq-reader') {
+        const s10Ch = getScience10ChapterBySlug(parsedRoute.slug);
+        updateSeoHeadTags({
+          title: s10Ch
+            ? `Ch ${s10Ch.chapterNo}: ${s10Ch.title} — Class X Science PYQ Bank | FluxLab`
+            : 'Class X Science PYQ Bank | FluxLab',
+          description: s10Ch
+            ? `Read-only topic-wise CBSE Class X Science (086) PYQ Bank for ${s10Ch.title}: ${s10Ch.pyqCount} PYQs, ${s10Ch.quizCount} interactive quiz questions, ${s10Ch.pageCount} pages (${s10Ch.yearRange}).`
+            : 'Topic-wise CBSE Class X Science (086) PYQ Bank (2022–2027).',
+          canonicalPath: `/pyq-bank/class-10-science/${parsedRoute.slug}`,
+        });
+      } else if (parsedRoute.kind === 'pyq-reader') {
         const pyqCh = getPyqChapterBySlug(parsedRoute.slug);
         updateSeoHeadTags({
           title: pyqCh
@@ -5426,6 +5528,9 @@ export default function App() {
           <PhysicsThemePicker routeKey={location.pathname} />,
           themePickerSlotEl,
         )}
+      {parsedRoute.kind === 'science10-redirect' && (
+        <Navigate to="/pyq-bank/class-10-science" replace />
+      )}
       {(parsedRoute.kind === 'unknown' || parsedRoute.kind === 'legacy-redirect') && (
         <Navigate to="/" replace />
       )}
@@ -5486,6 +5591,7 @@ export default function App() {
             }}
             onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
             onOpenPyqBank={() => navigate('/pyq-bank')}
+            onOpenScience10PyqBank={() => navigate('/pyq-bank/class-10-science')}
             onOpenRayOpticsPractice={() => navigate('/practice/class-12/ray-optics')}
           />,
           routePillSlotEl,
@@ -5527,6 +5633,7 @@ export default function App() {
             }}
             onOpenGraphsAtlas={() => navigate('/graphs-atlas')}
             onOpenPyqBank={() => navigate('/pyq-bank')}
+            onOpenScience10PyqBank={() => navigate('/pyq-bank/class-10-science')}
             onOpenRayOpticsPractice={() => navigate('/practice/class-12/ray-optics')}
             isClass12Study={isStudyRoute && isClass12}
             onOpenTop25={() => window.__activateTop25Mode__?.()}
@@ -5660,7 +5767,32 @@ export default function App() {
               </div>
             }
           >
-            {isPyqReaderRoute && pyqReaderSlug ? (
+            {isMath10PyqRedirectRoute ? (
+              <MathPyqRedirect />
+            ) : isScience10PyqBankRoute ? (
+              <LazyScience10PyqBankPage
+                onNavigateHome={() => navigate('/')}
+                onOpenChapter={(chSlug, tab) =>
+                  navigate(
+                    tab === 'quiz'
+                      ? `/pyq-bank/class-10-science/${chSlug}?tab=quiz`
+                      : `/pyq-bank/class-10-science/${chSlug}`,
+                  )
+                }
+              />
+            ) : isScience10PyqReaderRoute && science10PyqReaderSlug ? (
+              <LazyScience10PyqReaderPage
+                slug={science10PyqReaderSlug}
+                onBackToBank={() => navigate('/pyq-bank/class-10-science')}
+                onOpenChapter={(nextSlug, tab) =>
+                  navigate(
+                    tab === 'quiz'
+                      ? `/pyq-bank/class-10-science/${nextSlug}?tab=quiz`
+                      : `/pyq-bank/class-10-science/${nextSlug}`,
+                  )
+                }
+              />
+            ) : isPyqReaderRoute && pyqReaderSlug ? (
               <LazyPyqReaderPage
                 slug={pyqReaderSlug}
                 onBackToBank={() => navigate('/pyq-bank')}
@@ -5670,6 +5802,13 @@ export default function App() {
               <LazyPyqBankPage
                 onNavigateExplore={() => navigate('/')}
                 onOpenChapter={(chSlug) => navigate(`/pyq-bank/${chSlug}`)}
+                onOpenScience10Chapter={(chSlug, tab) =>
+                  navigate(
+                    tab === 'quiz'
+                      ? `/pyq-bank/class-10-science/${chSlug}?tab=quiz`
+                      : `/pyq-bank/class-10-science/${chSlug}`,
+                  )
+                }
               />
             )}
           </Suspense>,
@@ -6034,6 +6173,18 @@ export default function App() {
                   ? `/graphs-atlas?plate=${encodeURIComponent(plateId)}`
                   : '/graphs-atlas'
               );
+            }}
+            onSelectScience10Pyq={(chSlug, tab) => {
+              setIsSearchOpen(false);
+              if (!chSlug) {
+                navigate('/pyq-bank/class-10-science');
+              } else {
+                navigate(
+                  tab === 'quiz'
+                    ? `/pyq-bank/class-10-science/${chSlug}?tab=quiz`
+                    : `/pyq-bank/class-10-science/${chSlug}`,
+                );
+              }
             }}
             onSelectRayOpticsPractice={(questionNumber) => {
               setIsSearchOpen(false);

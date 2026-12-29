@@ -1,0 +1,1072 @@
+{
+  "chapterNum": 3,
+  "slug": "ch03",
+  "title": "Metals and Non-metals",
+  "branch": "Chemistry",
+  "yearRange": "2022–2027",
+  "totalQuestions": 125,
+  "totalMarks": 252,
+  "quizCount": 63,
+  "mcqCount": 52,
+  "arCount": 11,
+  "diagramCount": 3,
+  "questions": [
+    {
+      "id": "ch03-q01",
+      "qnum": 1,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "mcq",
+      "question": "Copper is used for making cooking utensils. Which of the following physical properties of copper is NOT responsible for the same?",
+      "options": [
+        "Malleability",
+        "High melting point",
+        "Thermal conductivity",
+        "High reactivity"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/1/2)",
+      "keyNote": "Cooking utensils require malleability, thermal conductivity, and a high melting point; high reactivity is undesirable (and copper has low reactivity)."
+    },
+    {
+      "id": "ch03-q02",
+      "qnum": 2,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "mcq",
+      "question": "Among the following, the metal with lowest density is:",
+      "options": [
+        "Lithium",
+        "Lead",
+        "Magnesium",
+        "Aluminium"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "Alkali metals like lithium have very low density (0.53 g/cm$^{3}$); lithium is the lightest solid metal."
+    },
+    {
+      "id": "ch03-q03",
+      "qnum": 3,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "mcq",
+      "question": "Which one of the following metals is malleable and a poor conductor of electricity?",
+      "options": [
+        "Copper",
+        "Zinc",
+        "Lead",
+        "Silver"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (31/C/1, 31/C/3)",
+      "keyNote": "Lead (Pb) is malleable yet a comparatively poor conductor of heat and electricity (NCERT Section 3.1.1)."
+    },
+    {
+      "id": "ch03-q04",
+      "qnum": 4,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "mcq",
+      "question": "The metal which melts when kept on the palm is:",
+      "options": [
+        "Sodium",
+        "Potassium",
+        "Lithium",
+        "Gallium"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 Comp (31/C/2)",
+      "keyNote": "Gallium (and caesium) have very low melting points (Ga $\\approx$ 29.8 °C) and melt from body heat on the palm."
+    },
+    {
+      "id": "ch03-q05",
+      "qnum": 5,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "mcq",
+      "question": "A metal and a non-metal that exist in liquid state at room temperature are respectively:",
+      "options": [
+        "Bromine and Mercury",
+        "Mercury and Iodine",
+        "Mercury and Bromine",
+        "Iodine and Mercury"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/1/1–3)",
+      "keyNote": "Mercury is the only metal liquid at room temperature, and bromine is the only non-metal liquid at room temperature."
+    },
+    {
+      "id": "ch03-q06",
+      "qnum": 6,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "mcq",
+      "question": "The property by virtue of which a solid material can be drawn into thin wires is called:",
+      "options": [
+        "malleability",
+        "ductility",
+        "rigidity",
+        "resistivity"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/4/1–2)",
+      "keyNote": "Ductility is the ability of metals to be drawn into thin wires (gold is the most ductile metal)."
+    },
+    {
+      "id": "ch03-q07",
+      "qnum": 7,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "mcq",
+      "question": "The most malleable metals are:",
+      "options": [
+        "Iron and gold",
+        "Copper and silver",
+        "Silver and gold",
+        "Gold and copper"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 Comp (31/S/1–2)",
+      "keyNote": "Gold and silver are the most malleable metals (NCERT Section 3.1.1)."
+    },
+    {
+      "id": "ch03-q08",
+      "qnum": 8,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "mcq",
+      "question": "Which of the following is a poor conductor of electricity?",
+      "options": [
+        "Pb",
+        "Cu",
+        "Ag",
+        "Al"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/1/1–3)",
+      "keyNote": "Lead (Pb) is a poor conductor of heat and electricity compared to Ag, Cu, and Al."
+    },
+    {
+      "id": "ch03-q09",
+      "qnum": 9,
+      "topic": "Topic 1: Physical Properties of Metals & Non-metals",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Ductility is that property of metals which enables copper to be used in making cooking utensils.\nReason (R): Copper is a metal which is ductile as well as malleable.",
+      "assertion": "Ductility is that property of metals which enables copper to be used in making cooking utensils.",
+      "reason": "Copper is a metal which is ductile as well as malleable.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/2/3)",
+      "keyNote": "A is false (malleability and high thermal conductivity, not ductility, make copper suitable for cooking utensils); R is true."
+    },
+    {
+      "id": "ch03-q14",
+      "qnum": 14,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "Which of the following statements is true for an amphoteric oxide?",
+      "options": [
+        "It reacts only with acid and does not form water.",
+        "It reacts with acid as well as base to form salt and hydrogen gas.",
+        "It reacts with both acid as well as base to form salt and water.",
+        "It reacts only with base and does not form water."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/5/1–3)",
+      "keyNote": "Amphoteric oxides (e.g., Al$_{2}$O$_{3}$, ZnO) react with both acids and bases to produce salt and water."
+    },
+    {
+      "id": "ch03-q15",
+      "qnum": 15,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "Oxides of aluminium and zinc are:",
+      "options": [
+        "Acidic",
+        "Amphoteric",
+        "Basic",
+        "Neutral"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/1/1–3), 2025 Comp (31/S/3)",
+      "keyNote": "Al$_{2}$O$_{3}$ and ZnO show both acidic and basic behaviour, forming salt and water with acids as well as bases."
+    },
+    {
+      "id": "ch03-q16",
+      "qnum": 16,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "An iron nail is placed in a solution of copper sulphate. The nail is taken out after 15 minutes. The nail will be found to be covered with:",
+      "options": [
+        "blue deposit",
+        "brown deposit",
+        "grey deposit",
+        "green deposit"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/2/3)",
+      "keyNote": "Iron is more reactive than copper and displaces reddish-brown copper onto the nail: Fe + CuSO$_{4}$ $\\rightarrow$ FeSO$_{4}$ + Cu."
+    },
+    {
+      "id": "ch03-q17",
+      "qnum": 17,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "The colour of the solution observed after 30 minutes of placing zinc metal in copper sulphate solution is:",
+      "options": [
+        "Blue",
+        "Colourless",
+        "Dirty green",
+        "Reddish brown"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Zinc displaces copper from blue CuSO$_{4}$ solution to form colourless zinc sulphate (ZnSO$_{4}$) solution."
+    },
+    {
+      "id": "ch03-q18",
+      "qnum": 18,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "On adding dilute sulphuric acid to a test tube containing a metal ‘X’, a colourless gas is produced which burns with a pop sound when a burning matchstick is brought near it. Which of the following correctly represents metal ‘X’?",
+      "options": [
+        "Sodium",
+        "Sulphur",
+        "Copper",
+        "Silver"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Sodium lies above hydrogen in the reactivity series and liberates H$_{2}$ gas with dilute H$_{2}$SO$_{4}$; Cu and Ag do not, and S is a non-metal."
+    },
+    {
+      "id": "ch03-q19",
+      "qnum": 19,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "An element with atomic number ——— will form a basic oxide.",
+      "options": [
+        "7 (2, 5)",
+        "17 (2, 8, 7)",
+        "14 (2, 8, 4)",
+        "11 (2, 8, 1)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Atomic number 11 is sodium (a metal), and metals form basic oxides (Na$_{2}$O); N, Cl, and Si form acidic oxides."
+    },
+    {
+      "id": "ch03-q20",
+      "qnum": 20,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "Match Column I with Column II and select the correct option using the given codes:",
+      "options": [
+        "a – (ii), b – (i), c – (iii), d – (iv)",
+        "a – (iii), b – (i), c – (iv), d – (ii)",
+        "a – (iv), b – (ii), c – (iii), d – (i)",
+        "a – (iii), b – (ii), c – (i), d – (iv)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Al forms amphoteric Al$_{2}$O$_{3}$; Ga melts on the palm; Mn (and Mg) evolve H$_{2}$ with very dilute HNO$_{3}$; Au cannot displace H$_{2}$ from acids.",
+      "table": {
+        "headers": [
+          "Column I",
+          "Column II"
+        ],
+        "rows": [
+          [
+            "a. A metal that forms amphoteric oxides",
+            "(i) Ga"
+          ],
+          [
+            "b. A metal which melts when kept on our palm",
+            "(ii) Au"
+          ],
+          [
+            "c. A metal that reacts with nitric acid to evolve H$_{2}$",
+            "(iii) Al"
+          ],
+          [
+            "d. A metal which cannot displace hydrogen from acids",
+            "(iv) Mn"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch03-q21",
+      "qnum": 21,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "A metal ‘X’, on treatment with sodium hydroxide liberates a gas ‘G’. It also liberates the same gas ‘G’ on treatment with dilute sulphuric acid. Based on the above information, ‘X’ and ‘G’ respectively are:",
+      "options": [
+        "Copper and Sulphur dioxide",
+        "Zinc and Sulphur dioxide",
+        "Zinc and Hydrogen",
+        "Copper and Hydrogen"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "Zinc reacts with both NaOH (forming Na$_{2}$ZnO$_{2}$ + H$_{2}$) and dilute H$_{2}$SO$_{4}$ (forming ZnSO$_{4}$ + H$_{2}$) to liberate hydrogen gas."
+    },
+    {
+      "id": "ch03-q22",
+      "qnum": 22,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "The colour of the solution observed after about 1 hour of placing iron nails in copper sulphate solution is:",
+      "options": [
+        "Blue",
+        "Pale green",
+        "Yellow",
+        "Reddish brown"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/6/1–3)",
+      "keyNote": "Fe displaces Cu from blue CuSO$_{4}$ to form pale green ferrous sulphate (FeSO$_{4}$) solution."
+    },
+    {
+      "id": "ch03-q23",
+      "qnum": 23,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "Consider the reactions of dilute hydrochloric acid with the following metals: Aluminium, Copper, Iron, Magnesium and Zinc. The correct observation is:",
+      "options": [
+        "Most vigorous reaction with aluminium and no reaction with iron",
+        "Most vigorous reaction with magnesium and no reaction with iron",
+        "Most vigorous reaction with magnesium and no reaction with copper",
+        "Most vigorous reaction with zinc and no reaction with copper"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 Comp (31/S/1, 31/S/3)",
+      "keyNote": "Reactivity order is Mg > Al > Zn > Fe > (H) > Cu, so Mg reacts most vigorously and Cu does not react with dil. HCl."
+    },
+    {
+      "id": "ch03-q24",
+      "qnum": 24,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "An iron nail is added to each of the two test tubes ‘P’ and ‘Q’ containing aqueous copper(II) sulphate and aqueous silver nitrate respectively. Which of the following observations is correct?",
+      "options": [
+        "In test tube ‘P’ iron nail is coated with a blue coating and in test tube ‘Q’ there is no reaction.",
+        "Iron nail is coated with a brown coating in test tube ‘P’ and silver coating in test tube ‘Q’.",
+        "There is no reaction in either of the test tubes ‘P’ or ‘Q’.",
+        "There is no reaction in test tube ‘P’ but a silver coating on iron nail is seen in test tube ‘Q’."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Iron is more reactive than both Cu and Ag, so it displaces reddish-brown Cu in ‘P’ and metallic Ag in ‘Q’."
+    },
+    {
+      "id": "ch03-q25",
+      "qnum": 25,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "When an element ‘X’ reacts with water, it starts floating. Identify the element ‘X’:",
+      "options": [
+        "Potassium",
+        "Calcium",
+        "Sodium",
+        "Iron"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/1/1–3)",
+      "keyNote": "Calcium reacts less violently with cold water; H$_{2}$ gas bubbles stick to the calcium surface, causing it to float."
+    },
+    {
+      "id": "ch03-q26",
+      "qnum": 26,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "When Mg metal is treated with hot water, it starts floating on the surface of the water. The reason for its different behaviour is:",
+      "options": [
+        "Mg is a lighter element than water.",
+        "Mg reacts with water to produce H$_{2}$ gas which helps in floating.",
+        "Mg reacts with water to produce N$_{2}$ gas which helps in floating.",
+        "Mg reacts with water to form CO$_{2}$ gas which helps in floating."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/2/1–3)",
+      "keyNote": "Mg reacts with hot water to form Mg(OH)$_{2}$ and H$_{2}$ gas; the H$_{2}$ bubbles stick to the surface of Mg and make it float."
+    },
+    {
+      "id": "ch03-q27",
+      "qnum": 27,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "The reaction of calcium with cold water is:",
+      "options": [
+        "Less violent, but the heat evolved is sufficient for the hydrogen to catch fire.",
+        "Very violent and exothermic and hydrogen catches fire.",
+        "Exothermic, but the heat evolved is not sufficient for the hydrogen to catch fire.",
+        "Slow and endothermic."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/3/1–3)",
+      "keyNote": "Calcium reacts with cold water exothermically, but the heat evolved is insufficient for H$_{2}$ to catch fire (NCERT Section 3.2.2)."
+    },
+    {
+      "id": "ch03-q28",
+      "qnum": 28,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "Which one of the following metals does not react with cold water?",
+      "options": [
+        "Sodium",
+        "Potassium",
+        "Calcium",
+        "Magnesium"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/4/1, 31/4/3)",
+      "keyNote": "Na, K, and Ca react with cold water, whereas magnesium reacts only with hot water."
+    },
+    {
+      "id": "ch03-q29",
+      "qnum": 29,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "Which one of the following metals neither reacts with cold water nor reacts with hot water, but reacts with steam?",
+      "options": [
+        "Sodium",
+        "Calcium",
+        "Iron",
+        "Magnesium"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/4/2)",
+      "keyNote": "Metals like Al, Fe, and Zn do not react with cold or hot water, but react with steam to form metal oxide and H$_{2}$."
+    },
+    {
+      "id": "ch03-q30",
+      "qnum": 30,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "Which of the following is an amphoteric oxide?",
+      "options": [
+        "Na$_{2}$O",
+        "K$_{2}$O",
+        "CO$_{2}$",
+        "Al$_{2}$O$_{3}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/5/1–3)",
+      "keyNote": "Al$_{2}$O$_{3}$ is amphoteric; Na$_{2}$O and K$_{2}$O are basic metal oxides, and CO$_{2}$ is an acidic non-metal oxide."
+    },
+    {
+      "id": "ch03-q31",
+      "qnum": 31,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "On reaction with dilute HCl, which of the following pairs of metals will evolve hydrogen gas?",
+      "options": [
+        "copper and zinc",
+        "copper and iron",
+        "silver and magnesium",
+        "magnesium and aluminium"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/5/2)",
+      "keyNote": "Both Mg and Al lie above hydrogen in the reactivity series and displace H$_{2}$ from dil. HCl; Cu and Ag lie below hydrogen."
+    },
+    {
+      "id": "ch03-q32",
+      "qnum": 32,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "mcq",
+      "question": "Although most of the metals form basic oxides, which of the following metals forms an amphoteric oxide?",
+      "options": [
+        "Na",
+        "Ca",
+        "Al",
+        "Cu"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 Re-Exam (31/7/1)",
+      "keyNote": "Aluminium forms Al$_{2}$O$_{3}$, an amphoteric oxide that reacts with both acids and bases."
+    },
+    {
+      "id": "ch03-q33",
+      "qnum": 33,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The colour of aqueous solution of copper sulphate turns colourless when a piece of lead is added to it.\nReason (R): Lead is more reactive than copper, and hence displaces copper from its salt solution.",
+      "assertion": "The colour of aqueous solution of copper sulphate turns colourless when a piece of lead is added to it.",
+      "reason": "Lead is more reactive than copper, and hence displaces copper from its salt solution.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/1/1–3)",
+      "keyNote": "Both A and R are true, and R explains A: Pb + CuSO$_{4}$(blue) $\\rightarrow$ PbSO$_{4}$(colourless/white) + Cu."
+    },
+    {
+      "id": "ch03-q34",
+      "qnum": 34,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Sodium oxide is an amphoteric oxide.\nReason (R): Metal oxides which react with both acids as well as bases are known as amphoteric oxides.",
+      "assertion": "Sodium oxide is an amphoteric oxide.",
+      "reason": "Metal oxides which react with both acids as well as bases are known as amphoteric oxides.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/2/1, 31/2/3)",
+      "keyNote": "A is false (Na$_{2}$O is a strictly basic oxide, not amphoteric); R is the true definition of amphoteric oxides."
+    },
+    {
+      "id": "ch03-q35",
+      "qnum": 35,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Different metals have different reactivities with water and dilute acids.\nReason (R): Extraction of a metal from its ore depends on its position in the reactivity series.",
+      "assertion": "Different metals have different reactivities with water and dilute acids.",
+      "reason": "Extraction of a metal from its ore depends on its position in the reactivity series.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/2/1)",
+      "keyNote": "Both A and R are true statements, but R (metallurgical extraction) does not explain why metals differ in reactivity with water/acids."
+    },
+    {
+      "id": "ch03-q36",
+      "qnum": 36,
+      "topic": "Topic 2: Chemical Properties of Metals & Reactivity Series",
+      "type": "assertion-reason",
+      "question": "Assertion (A): A piece of zinc metal gets a reddish-brown coating when kept in copper sulphate solution for some time.\nReason (R): Copper is a more reactive metal than zinc.",
+      "assertion": "A piece of zinc metal gets a reddish-brown coating when kept in copper sulphate solution for some time.",
+      "reason": "Copper is a more reactive metal than zinc.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/3/1, 31/3/3)",
+      "keyNote": "A is true (Zn displaces reddish-brown Cu onto its surface); R is false because zinc is more reactive than copper."
+    },
+    {
+      "id": "ch03-q52",
+      "qnum": 52,
+      "topic": "Topic 3: Ionic Compounds & Electron-Transfer Bonding",
+      "type": "mcq",
+      "question": "The number of electrons in the outermost shell of the atom of a non-metal can be:",
+      "options": [
+        "1, 2 or 3",
+        "3, 4 or 5",
+        "5, 6 or 7",
+        "5, 6 or 8"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/2/1, 31/2/3)",
+      "keyNote": "Non-metals generally have 5, 6, or 7 valence electrons (except H, He, C) and gain electrons to complete their octet."
+    },
+    {
+      "id": "ch03-q53",
+      "qnum": 53,
+      "topic": "Topic 3: Ionic Compounds & Electron-Transfer Bonding",
+      "type": "mcq",
+      "question": "The number of shells required to write the electronic configuration of Potassium (At. No. 19) is:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/2/2)",
+      "keyNote": "Potassium (Z = 19) has electronic configuration 2, 8, 8, 1, occupying 4 shells (K, L, M, N)."
+    },
+    {
+      "id": "ch03-q54",
+      "qnum": 54,
+      "topic": "Topic 3: Ionic Compounds & Electron-Transfer Bonding",
+      "type": "mcq",
+      "question": "Which one of the following correctly represents Sodium oxide?",
+      "options": [
+        "Option (A) — shown in diagram",
+        "Option (B) — shown in diagram",
+        "Option (C) — shown in diagram",
+        "Option (D) — shown in diagram"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Two Na$^{+}$ ions each transfer 1 electron to one O atom, forming 2Na$^{+}$ [O]$^{2-}$ with 8 valence electrons around oxygen.",
+      "diagram": "pyq-quiz-diagrams-science10/ch03/c3_fig5_na2o_sqp24.webp"
+    },
+    {
+      "id": "ch03-q55",
+      "qnum": 55,
+      "topic": "Topic 3: Ionic Compounds & Electron-Transfer Bonding",
+      "type": "mcq",
+      "question": "An element ‘M’ has 50% of the electrons filled in the 3rd shell as in the 2nd shell. The atomic number of ‘M’ is:",
+      "options": [
+        "10",
+        "12",
+        "14",
+        "18"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2024",
+      "keyNote": "2nd shell holds 8 electrons; 50% of 8 is 4 in the 3rd shell $\\rightarrow$ configuration 2, 8, 4 $\\rightarrow$ atomic number 14 (Silicon)."
+    },
+    {
+      "id": "ch03-q56",
+      "qnum": 56,
+      "topic": "Topic 3: Ionic Compounds & Electron-Transfer Bonding",
+      "type": "mcq",
+      "question": "The electronic configurations of three elements X, Y and Z are X: 2, 8, 7; Y: 2, 8, 2; and Z: 2, 8.",
+      "options": [
+        "Y and Z are metals",
+        "Y and X are non-metals",
+        "X is a non-metal and Y is a metal",
+        "Y is a non-metal and Z is a metal"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025",
+      "keyNote": "X (2, 8, 7 = Cl) is a non-metal, Y (2, 8, 2 = Mg) is a metal, and Z (2, 8 = Ne) is a noble gas."
+    },
+    {
+      "id": "ch03-q57",
+      "qnum": 57,
+      "topic": "Topic 3: Ionic Compounds & Electron-Transfer Bonding",
+      "type": "mcq",
+      "question": "Reaction between two elements A and B forms a compound C. A loses electrons and B gains electrons. Which one of the following properties will NOT be shown by compound C?",
+      "options": [
+        "It has high melting point.",
+        "It is highly soluble in water.",
+        "It has weak electrostatic forces of attraction between its oppositely charged ions.",
+        "It conducts electricity in its molten state or aqueous solution."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "Compound C is ionic, so it has strong—not weak—electrostatic forces of attraction between oppositely charged ions."
+    },
+    {
+      "id": "ch03-q58",
+      "qnum": 58,
+      "topic": "Topic 3: Ionic Compounds & Electron-Transfer Bonding",
+      "type": "mcq",
+      "question": "The formation of magnesium oxide is correctly shown in option:",
+      "options": [
+        "Option (A) — shown in diagram",
+        "Option (B) — shown in diagram",
+        "Option (C) — shown in diagram",
+        "Option (D) — shown in diagram"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "Mg (2, 8, 2) transfers 2 valence electrons to O (2, 6), forming Mg$^{2+}$ and [:O:]$^{2-}$ as shown in option (A).",
+      "diagram": "pyq-quiz-diagrams-science10/ch03/c3_fig8_mgo_2025.webp"
+    },
+    {
+      "id": "ch03-q59",
+      "qnum": 59,
+      "topic": "Topic 3: Ionic Compounds & Electron-Transfer Bonding",
+      "type": "mcq",
+      "question": "An element ‘M’ has 25% of the electrons filled in the third shell as in the second shell. The element ‘M’ is:",
+      "options": [
+        "Sodium",
+        "Magnesium",
+        "Aluminium",
+        "Calcium"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/4/3)",
+      "keyNote": "2nd shell has 8 electrons; 25% of 8 is 2 electrons in the 3rd shell $\\rightarrow$ configuration 2, 8, 2 $\\rightarrow$ Magnesium (Z = 12)."
+    },
+    {
+      "id": "ch03-q72",
+      "qnum": 72,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "mcq",
+      "question": "A metal ‘X’ is used in thermite process. When ‘X’ is burnt in air it gives an amphoteric oxide ‘Y’. ‘X’ and ‘Y’ are respectively:",
+      "options": [
+        "Fe and Fe$_{2}$O$_{3}$",
+        "Al and Al$_{2}$O$_{3}$",
+        "Fe and Fe$_{3}$O$_{4}$",
+        "Al and Al$_{3}$O$_{4}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/1/1)",
+      "keyNote": "Aluminium (Al) reduces Fe$_{2}$O$_{3}$ in the thermit reaction and burns in air to form amphoteric aluminium oxide (Al$_{2}$O$_{3}$)."
+    },
+    {
+      "id": "ch03-q73",
+      "qnum": 73,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "mcq",
+      "question": "The following diagram shows the electrolytic refining of copper. Which of the following statements is an incorrect description of the process?",
+      "options": [
+        "The impure metal from the anode dissolves into the electrolyte.",
+        "The pure metal from the electrolyte is deposited on the cathode.",
+        "Insoluble impurities settle down at the bottom of the anode.",
+        "On passing the current through the electrolyte, the pure metal from the anode dissolves into the electrolyte."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/1/3)",
+      "keyNote": "NCERT Section 3.4.5 states that only the pure metal from the impure anode dissolves into the electrolyte, while insoluble impurities settle as anode mud; hence (A) is incorrect.",
+      "diagram": "pyq-quiz-diagrams-science10/ch03/c3_fig1_refining_2023.webp"
+    },
+    {
+      "id": "ch03-q74",
+      "qnum": 74,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "mcq",
+      "question": "The metals which are found in both free state as well as combined state are:",
+      "options": [
+        "Gold and platinum",
+        "Platinum and silver",
+        "Copper and silver",
+        "Gold and silver"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/4/1–3)",
+      "keyNote": "Per NCERT Section 3.4.1, copper and silver are found in both free state and combined state (as sulphide or oxide ores)."
+    },
+    {
+      "id": "ch03-q75",
+      "qnum": 75,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "mcq",
+      "question": "The metals obtained from their molten chlorides by the process of electrolytic reduction are:",
+      "options": [
+        "Gold and silver",
+        "Calcium and magnesium",
+        "Aluminium and silver",
+        "Sodium and iron"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "Highly reactive metals like Na, Mg, and Ca are extracted by electrolytic reduction of their molten chlorides."
+    },
+    {
+      "id": "ch03-q76",
+      "qnum": 76,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "mcq",
+      "question": "Aluminium powder is used in thermit welding because:",
+      "options": [
+        "Its reaction with iron is highly exothermic.",
+        "When it is heated with iron(III) oxide, molten iron is obtained.",
+        "When it is heated with iron(III) oxide, molten aluminium oxide is obtained to join railway tracks.",
+        "Its melting point is low as compared to iron and a molten alloy of iron and aluminium is formed on heating which is used to join railway tracks."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "Fe$_{2}$O$_{3}$(s) + 2Al(s) $\\rightarrow$ 2Fe(l) + Al$_{2}$O$_{3}$(s) + Heat; the highly exothermic reaction produces molten iron to join railway tracks."
+    },
+    {
+      "id": "ch03-q77",
+      "qnum": 77,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "mcq",
+      "question": "The most common method of extraction of metals from their oxide ores is:",
+      "options": [
+        "Reduction with carbon",
+        "Reduction with hydrogen",
+        "Reduction with aluminium",
+        "Electrolytic reduction"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/3/1, 31/3/3)",
+      "keyNote": "Moderately reactive metal oxides (ZnO, Fe$_{2}$O$_{3}$, PbO, etc.) are most commonly reduced using carbon (coke)."
+    },
+    {
+      "id": "ch03-q78",
+      "qnum": 78,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "mcq",
+      "question": "During electrolytic refining of copper, the anode, the cathode and the electrolyte used respectively are:",
+      "options": [
+        "Impure copper, pure copper, acidified copper sulphate solution",
+        "Pure copper, impure copper, sulphuric acid",
+        "Pure copper, impure copper, acidified copper sulphate solution",
+        "Impure copper, pure copper, distilled water"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "Anode = thick block of impure Cu; Cathode = thin strip of pure Cu; Electrolyte = acidified CuSO$_{4}$ solution."
+    },
+    {
+      "id": "ch03-q79",
+      "qnum": 79,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Sodium, calcium and magnesium are obtained by the electrolysis of their molten oxides.\nReason (R): These metals have more affinity for oxygen than carbon.",
+      "assertion": "Sodium, calcium and magnesium are obtained by the electrolysis of their molten oxides.",
+      "reason": "These metals have more affinity for oxygen than carbon.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/2/2)",
+      "keyNote": "A is false (Na, Ca, Mg are obtained by electrolysis of their molten chlorides, whereas Al is obtained from molten Al$_{2}$O$_{3}$); R is true."
+    },
+    {
+      "id": "ch03-q80",
+      "qnum": 80,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Metals in the middle of the activity series are found in nature as sulphides or carbonates.\nReason (R): The sulphide ores are calcinated whereas carbonate ores are roasted to extract metals from them.",
+      "assertion": "Metals in the middle of the activity series are found in nature as sulphides or carbonates.",
+      "reason": "The sulphide ores are calcinated whereas carbonate ores are roasted to extract metals from them.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/2)",
+      "keyNote": "A is true; R is false because sulphide ores are roasted (in excess air) and carbonate ores are calcined (in limited air)."
+    },
+    {
+      "id": "ch03-q81",
+      "qnum": 81,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The extraction of metals from their sulphide ores cannot take place without roasting of the ore.\nReason (R): Roasting converts sulphide ores directly into metals.",
+      "assertion": "The extraction of metals from their sulphide ores cannot take place without roasting of the ore.",
+      "reason": "Roasting converts sulphide ores directly into metals.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/4/1–3)",
+      "keyNote": "A is true (sulphide ores must first be roasted); R is false because roasting converts sulphide ores into metal oxides, not directly into metals."
+    },
+    {
+      "id": "ch03-q82",
+      "qnum": 82,
+      "topic": "Topic 4: Occurrence, Extraction & Electrolytic Refining",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The metals high up in the reactivity series cannot be obtained from their compounds by heating with carbon.\nReason (R): Displacement reactions can also be used to obtain metal.",
+      "assertion": "The metals high up in the reactivity series cannot be obtained from their compounds by heating with carbon.",
+      "reason": "Displacement reactions can also be used to obtain metal.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/2/1)",
+      "keyNote": "Both A and R are true, but R does not explain A (carbon fails because these metals have greater affinity for oxygen than carbon)."
+    },
+    {
+      "id": "ch03-q105",
+      "qnum": 105,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Which of the following metals does not corrode in moist air?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Gold",
+        "Silver"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/1/3)",
+      "keyNote": "Gold is a noble metal at the bottom of the reactivity series and does not corrode in moist air."
+    },
+    {
+      "id": "ch03-q106",
+      "qnum": 106,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Bronze is an alloy of:",
+      "options": [
+        "Copper and Zinc",
+        "Aluminium and Tin",
+        "Copper, Tin and Zinc",
+        "Copper and Tin"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/6/1–3)",
+      "keyNote": "Bronze is an alloy of copper (Cu) and tin (Sn); brass is copper and zinc."
+    },
+    {
+      "id": "ch03-q107",
+      "qnum": 107,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Which of the following is an alloy of copper and tin?",
+      "options": [
+        "Nichrome",
+        "Brass",
+        "Constantan",
+        "Bronze"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/2/2)",
+      "keyNote": "Bronze consists of copper and tin (Cu + Sn)."
+    },
+    {
+      "id": "ch03-q108",
+      "qnum": 108,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Two metals zinc and tin are dissolved separately in definite proportions in molten copper (the primary metal) to obtain two different alloys respectively known as:",
+      "options": [
+        "Bronze and Brass",
+        "Brass and Solder",
+        "Brass and Bronze",
+        "Solder and Bronze"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "Cu + Zn = Brass; Cu + Sn = Bronze."
+    },
+    {
+      "id": "ch03-q109",
+      "qnum": 109,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Which one of the following metals is protected from corrosion by a layer of its own oxide?",
+      "options": [
+        "Aluminium",
+        "Copper",
+        "Silver",
+        "Gold"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/6/3)",
+      "keyNote": "Aluminium forms a thin, tough, non-porous protective layer of Al$_{2}$O$_{3}$ that prevents further oxidation."
+    },
+    {
+      "id": "ch03-q110",
+      "qnum": 110,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "A student notices that her silver jewellery turned dull and had a grey-black coating over it after wearing it for a few months. What results in the change in colour of the silver metal?",
+      "options": [
+        "The polish over the jewellery was removed after wearing for a few months.",
+        "The jewellery comes in contact with air, moisture and acids and corrodes.",
+        "Dust particles over the jewellery change its colour.",
+        "Its colour changes due to rusting."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/2/1–3)",
+      "keyNote": "Silver corrodes in air (reacting with sulphur compounds like H$_{2}$S to form black Ag$_{2}$S); rusting applies specifically to iron."
+    },
+    {
+      "id": "ch03-q111",
+      "qnum": 111,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Alloys are homogeneous mixtures of a metal with a metal or non-metal. Which among the following alloys contains a non-metal as one of its constituents?",
+      "options": [
+        "Brass",
+        "Bronze",
+        "Amalgam",
+        "Steel"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/4/1–2)",
+      "keyNote": "Steel is an alloy of iron (metal) with a small percentage ( 0.05%) of carbon (non-metal)."
+    },
+    {
+      "id": "ch03-q112",
+      "qnum": 112,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Solder is an alloy of:",
+      "options": [
+        "copper and zinc",
+        "lead and zinc",
+        "lead and tin",
+        "copper and tin"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/4/3)",
+      "keyNote": "Solder is an alloy of lead (Pb) and tin (Sn), valued for its low melting point."
+    },
+    {
+      "id": "ch03-q113",
+      "qnum": 113,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Galvanization is a process of coating iron articles with a thin layer of zinc to prevent iron from rusting. The iron is protected even if the zinc coating is scratched and iron is exposed. Which of the following is/are true about how zinc prevents the rusting of iron?\n{} (P) A galvanised iron article does not undergo oxidation.\n{} (Q) The zinc coating prevents contact of iron with air.\n{} (R) Zinc provides continuous protection to iron from rusting.",
+      "options": [
+        "Only (P)",
+        "Only (Q)",
+        "(Q) and (R)",
+        "(P) and (Q)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/5/3)",
+      "keyNote": "Zinc blocks air/moisture (Q) and sacrificially oxidises in preference to iron even if scratched (R); (P) is false because zinc itself oxidises."
+    },
+    {
+      "id": "ch03-q114",
+      "qnum": 114,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "mcq",
+      "question": "Electrical wires made of aluminium:",
+      "options": [
+        "corrode easily as aluminium is a very reactive metal.",
+        "corrode easily because porous flaky aluminium oxide is formed.",
+        "do not corrode easily as aluminium oxide forms a protective layer.",
+        "do not corrode easily as aluminium is less reactive than metals like sodium, magnesium and zinc."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Aluminium forms a thin, adherent, protective layer of Al$_{2}$O$_{3}$ that shields the underlying metal from further corrosion."
+    },
+    {
+      "id": "ch03-q115",
+      "qnum": 115,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Rusting of iron is endothermic in nature.\nReason (R): As the reaction is slow, the release of heat is barely evident.",
+      "assertion": "Rusting of iron is endothermic in nature.",
+      "reason": "As the reaction is slow, the release of heat is barely evident.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2024",
+      "keyNote": "A is false (rusting is an exothermic oxidation reaction); R is true because the slow rate makes heat release barely noticeable."
+    },
+    {
+      "id": "ch03-q116",
+      "qnum": 116,
+      "topic": "Topic 5: Corrosion, Prevention of Corrosion & Alloys",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Brass is prepared by first melting copper and then dissolving tin into it in a definite proportion.\nReason (R): The primary metal of brass is copper.",
+      "assertion": "Brass is prepared by first melting copper and then dissolving tin into it in a definite proportion.",
+      "reason": "The primary metal of brass is copper.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/3/3)",
+      "keyNote": "A is false (brass is copper + zinc; copper + tin is bronze); R is true (copper is the primary metal of brass)."
+    }
+  ]
+}

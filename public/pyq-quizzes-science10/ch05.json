@@ -1,0 +1,1599 @@
+{
+  "chapterNum": 5,
+  "slug": "ch05",
+  "title": "Life Processes",
+  "branch": "Biology",
+  "yearRange": "2022–2027",
+  "totalQuestions": 191,
+  "totalMarks": 359,
+  "quizCount": 93,
+  "mcqCount": 72,
+  "arCount": 21,
+  "diagramCount": 9,
+  "questions": [
+    {
+      "id": "ch05-q01",
+      "qnum": 1,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Consider the following statements about small intestine and select the\n{} one which is NOT correct :",
+      "options": [
+        "The length of the small intestine in animals differs as it depends on the type of food they eat.",
+        "The small intestine is the site of complete digestion of food.",
+        "The small intestine receives secretions from liver and pancreas.",
+        "The villi of the small intestine absorb water from the unabsorbed food before it gets removed from the body via the anus."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/1/1–3)",
+      "keyNote": "Absorption of water from unabsorbed food occurs in the large intestine, not in the villi of the small intestine."
+    },
+    {
+      "id": "ch05-q02",
+      "qnum": 2,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Sphincter muscles are present at the exit of :",
+      "options": [
+        "Stomach and small intestine",
+        "Stomach and anus",
+        "Small intestine and large intestine",
+        "Oesophagus and stomach"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "Exit of food from stomach and exit of waste from anus are regulated by sphincter muscles (NCERT Section 5.2.4)."
+    },
+    {
+      "id": "ch05-q03",
+      "qnum": 3,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "In the following diagram, identify the cells through which massive amounts of gaseous exchange takes place for photosynthesis :",
+      "options": [
+        "I",
+        "IV",
+        "III",
+        "II"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "Label IV points to the stomatal pore/guard cells in the lower epidermis where massive gaseous exchange occurs.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig03_leaf_2023.webp"
+    },
+    {
+      "id": "ch05-q04",
+      "qnum": 4,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Opening and closing of stomata is due to :",
+      "options": [
+        "High pressure of gases inside the cells.",
+        "Movement of water in and out of the guard cells.",
+        "Stimulus of light in the guard cells.",
+        "Diffusion of CO$_{2}$ in and out of the guard cells."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/4/1,3)",
+      "keyNote": "Guard cells swell when water flows in (stomata open) and shrink when water flows out (stomata close)."
+    },
+    {
+      "id": "ch05-q05",
+      "qnum": 5,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "One of the events that does not occur during photosynthesis is :",
+      "options": [
+        "Chlorophyll absorbs solar energy.",
+        "Carbon dioxide is released during the process.",
+        "Oxygen is released during the process.",
+        "Carbon dioxide is absorbed during the process."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/4/2)",
+      "keyNote": "During photosynthesis, CO$_{2}$ is absorbed and reduced to carbohydrates, while O$_{2}$ (not CO$_{2}$) is released."
+    },
+    {
+      "id": "ch05-q06",
+      "qnum": 6,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "In the given diagram of a closed stomata : (1), (2), (3) and (4) respectively are :",
+      "options": [
+        "nucleus, chloroplast, guard cell, vacuole",
+        "nucleus, chloroplast, vacuole, guard cell",
+        "chloroplast, nucleus, vacuole, guard cell",
+        "vacuole, guard cell, nucleus, chloroplast"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/6/1,3)",
+      "keyNote": "In the closed stomata diagram: (1) nucleus, (2) chloroplast, (3) vacuole, and (4) guard cell.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig05_stomata_2023.webp"
+    },
+    {
+      "id": "ch05-q07",
+      "qnum": 7,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Given below are two columns, Column I shows enzymes secreted by the glands in the alimentary canal of human beings and Column II indicates the components of food on which enzymes act. Choose the option showing correct matching :",
+      "options": [
+        "Pepsin — Starch",
+        "Trypsin — Proteins",
+        "Lipase — Proteins",
+        "Amylase — Emulsified fat"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/6/2)",
+      "keyNote": "Trypsin (from pancreas) digests proteins; pepsin digests proteins, lipase digests emulsified fats, amylase digests starch.",
+      "table": {
+        "headers": [
+          "Option",
+          "Column I (Enzymes)",
+          "Column II (Component)"
+        ],
+        "rows": [
+          [
+            "(A)",
+            "Pepsin",
+            "Starch"
+          ],
+          [
+            "(B)",
+            "Trypsin",
+            "Proteins"
+          ],
+          [
+            "(C)",
+            "Lipase",
+            "Proteins"
+          ],
+          [
+            "(D)",
+            "Amylase",
+            "Emulsified fat"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch05-q08",
+      "qnum": 8,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "A stomata closes when :\n{} (i) it needs carbon dioxide for photosynthesis.\n{} (ii) it does not need carbon dioxide for photosynthesis.\n{} (iii) water flows out of the guard cells.\n{} (iv) water flows into the guard cells.\n{} The correct reason(s) in this process is/are :",
+      "options": [
+        "(i) only",
+        "(i) and (iii)",
+        "(ii) and (iii)",
+        "(ii) and (iv)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/1/1,2)",
+      "keyNote": "Stomata close when the plant does not need CO$_{2}$ for photosynthesis (ii) and water flows out of guard cells (iii)."
+    },
+    {
+      "id": "ch05-q09",
+      "qnum": 9,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "In human beings, when the process of digestion is completed, the\n{} (i) proteins, (ii) carbohydrates, and (iii) fats are respectively finally\n{} converted into :",
+      "options": [
+        "(i) Amino acids, (ii) glucose and (iii) fatty acids",
+        "(i) Amino acids, (ii) glucose, (iii) fatty acids and glycerol",
+        "(i) Glucose, (ii) fatty acids and glycerol, (iii) amino acids",
+        "(i) Sugars, (ii) amino acids, (iii) fatty acids and glycerol"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/4/1–3)",
+      "keyNote": "Complete digestion yields (i) amino acids from proteins, (ii) glucose from carbohydrates, and (iii) fatty acids + glycerol from fats."
+    },
+    {
+      "id": "ch05-q10",
+      "qnum": 10,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "The opening and closing of stomatal pore depends upon :",
+      "options": [
+        "temperature",
+        "excess of CO$_{2}$ in the guard cells",
+        "high concentration of oxygen in the guard cells",
+        "flow of water in and out of the guard cells"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/S/2)",
+      "keyNote": "Opening and closing of stomata depends on the flow of water into and out of guard cells."
+    },
+    {
+      "id": "ch05-q11",
+      "qnum": 11,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "The opening and closing of stomata is regulated by :",
+      "options": [
+        "CO$_{2}$ concentration in stomata",
+        "Temperature in guard cells",
+        "O$_{2}$ concentration in stomata",
+        "Amount of water in guard cells"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/2/1)",
+      "keyNote": "Stomatal opening and closing is regulated by the amount of water (turgidity) in guard cells."
+    },
+    {
+      "id": "ch05-q12",
+      "qnum": 12,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "The gastric glands present in the wall of the stomach release :",
+      "options": [
+        "Mucus and Trypsin",
+        "Pepsin and Trypsin",
+        "Mucus and Pepsin",
+        "Pepsin and Salivary amylase"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/3/1)",
+      "keyNote": "Gastric glands in the stomach wall secrete HCl, pepsin (protein-digesting enzyme), and mucus."
+    },
+    {
+      "id": "ch05-q13",
+      "qnum": 13,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Temporary finger-like extensions on the cell surface to take in food is\n{} formed in :",
+      "options": [
+        "Paramoecium",
+        "Amoeba",
+        "Leishmania",
+        "Rhizopus"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/3/2)",
+      "keyNote": "Amoeba forms temporary finger-like extensions (pseudopodia) to engulf food into a food vacuole."
+    },
+    {
+      "id": "ch05-q14",
+      "qnum": 14,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Parasitic mode of nutrition is observed in :",
+      "options": [
+        "Bryophyllum",
+        "Hibiscus",
+        "Cuscuta",
+        "Helianthus"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/3/3)",
+      "keyNote": "Cuscuta (Amarbel) is a parasitic plant that derives nutrition from a host plant without killing it."
+    },
+    {
+      "id": "ch05-q15",
+      "qnum": 15,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Listed below are the steps of nutrition in Amoeba. Select the correct sequence of these steps :\n{} (i) Diffusion of simple nutrients into cytoplasm\n{} (ii) Food vacuole formation\n{} (iii) Formation of finger like temporary extensions of cell surface\n{} (iv) Complex substances broken to simpler ones\n{} (v) Undigested material thrown out of the cell surface",
+      "options": [
+        "(iv), (i), (ii), (iii), (v)",
+        "(iii), (ii), (iv), (i), (v)",
+        "(ii), (i), (iv), (v), (iii)",
+        "(iii), (iv), (i), (ii), (v)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "Correct sequence in Amoeba: (iii) pseudopodia $\\rightarrow$ (ii) food vacuole $\\rightarrow$ (iv) digestion $\\rightarrow$ (i) diffusion $\\rightarrow$ (v) egestion."
+    },
+    {
+      "id": "ch05-q16",
+      "qnum": 16,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "In human alimentary canal, the digestive juice secreted by the gastric\n{} glands are 1",
+      "options": [
+        "Bile, Trypsin, Pepsin",
+        "Hydrochloric acid, Pepsin, Mucus",
+        "Lipase, Bile, Mucus",
+        "Salivary amylase, Pepsin, Bile"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/6/1–3)",
+      "keyNote": "Gastric glands secrete hydrochloric acid (HCl), pepsin, and mucus."
+    },
+    {
+      "id": "ch05-q17",
+      "qnum": 17,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Breakdown of proteins in the stomach takes place by the enzyme :",
+      "options": [
+        "Trypsin",
+        "Lipase",
+        "Salivary Amylase",
+        "Pepsin"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/S/2)",
+      "keyNote": "Pepsin secreted by gastric glands initiates protein digestion in the acidic medium of the stomach."
+    },
+    {
+      "id": "ch05-q18",
+      "qnum": 18,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Which structure in a leaf is mainly responsible for gaseous exchange ?",
+      "options": [
+        "Xylem",
+        "Stomata",
+        "Phloem",
+        "Cuticle"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/1/1–3)",
+      "keyNote": "Stomata are tiny pores on leaf surfaces mainly responsible for gaseous exchange."
+    },
+    {
+      "id": "ch05-q19",
+      "qnum": 19,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Pancreas secretes pancreatic juice which contain certain enzyme that helps\n{} in digestion of food.\n{} Choose the correct option from the following :",
+      "options": [
+        "Trypsin digests emulsified fats and lipase digests proteins.",
+        "Trypsin digests proteins and lipase digests emulsified fats.",
+        "Trypsin and lipase both digests fats.",
+        "Trypsin digests proteins and lipase digests carbohydrates."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/1/1–3)",
+      "keyNote": "In pancreatic juice, trypsin digests proteins and lipase breaks down emulsified fats."
+    },
+    {
+      "id": "ch05-q20",
+      "qnum": 20,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "The following events occur during the process of photosynthesis. Choose\n{} the option that indicates the correct events.\n{} (i) Oxidation of carbon dioxide to carbohydrates\n{} (ii) Conversion of light energy into chemical energy\n{} (iii) Absorption of light energy by chlorophyll\n{} (iv) Conversion of hydrogen and oxygen into water\n{} Options :",
+      "options": [
+        "(i) and (ii)",
+        "(ii) and (iii)",
+        "(iii) and (iv)",
+        "(i) and (iv)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/2/1,2)",
+      "keyNote": "Photosynthesis involves (iii) absorption of light by chlorophyll and (ii) conversion of light energy to chemical energy (CO$_{2}$ is reduced, not oxidised)."
+    },
+    {
+      "id": "ch05-q21",
+      "qnum": 21,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "The carbohydrates, which are not used immediately in plants, are stored\n{} in the form of `a', which serves as an internal energy reserve. What does\n{} `a' stand for ?",
+      "options": [
+        "Starch",
+        "Sugar",
+        "Fat",
+        "Protein"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/2/1,3)",
+      "keyNote": "Unused carbohydrates in plants are stored as starch (in animals, as glycogen)."
+    },
+    {
+      "id": "ch05-q22",
+      "qnum": 22,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "If the stomatal pore is open, it indicates which situation from the\n{} following ?",
+      "options": [
+        "The guard cells have shrunk.",
+        "The water comes out of the guard cells.",
+        "Large amount of water is lost through stomata.",
+        "The guard cells have swelled due to inflow of water."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/2/2)",
+      "keyNote": "An open stomatal pore indicates that guard cells have swelled due to inflow of water."
+    },
+    {
+      "id": "ch05-q23",
+      "qnum": 23,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Select the option that represents the correct balanced equation for the process of photosynthesis :",
+      "options": [
+        "CO$_{2}$ + O$_{2}$ + H$_{2}$O —(Chlorophyll)$\\rightarrow$ C$_{6}$H$_{12}$O$_{6}$ + H$_{2}$O",
+        "6CO$_{2}$ + 6H$_{2}$O —(Chlorophyll, Sunlight)$\\rightarrow$ C$_{6}$H$_{12}$O$_{6}$ + O$_{2}$",
+        "CO$_{2}$ + H$_{2}$O —(Sunlight)$\\rightarrow$ C$_{6}$H$_{12}$O$_{6}$",
+        "6CO$_{2}$ + 12H$_{2}$O —(Chlorophyll, Sunlight)$\\rightarrow$ C$_{6}$H$_{12}$O$_{6}$ + 6O$_{2}$ + 6H$_{2}$O"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/2/3)",
+      "keyNote": "Balanced NCERT equation: 6CO$_{2}$ + 12H$_{2}$O —(Chlorophyll, Sunlight)$\\rightarrow$ C$_{6}$H$_{12}$O$_{6}$ + 6O$_{2}$ + 6H$_{2}$O."
+    },
+    {
+      "id": "ch05-q24",
+      "qnum": 24,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Observe the figure given below and identify the incorrect step for the activity set-up :",
+      "options": [
+        "Both plants are kept in the dark room for three days before placing them in separate glass jars.",
+        "Both plants are covered with separate wooden bell-jars.",
+        "Use vaseline to seal the bottom of the jars with the glass plates.",
+        "Both potted plants were kept in sunlight for a few hours before the iodine test for the presence of starch."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/3/1–3)",
+      "keyNote": "Bell-jars must be transparent glass (not opaque wooden) so sunlight can reach the plants for photosynthesis.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig15_belljar_2026.webp"
+    },
+    {
+      "id": "ch05-q25",
+      "qnum": 25,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Observe the given figure and select the statement that correctly states\n{} how these fungi obtain nutrition.",
+      "options": [
+        "By eating the bread on which it is growing.",
+        "By using nutrients from the bread to prepare their own food.",
+        "By breaking down the nutrients of bread outside the body and then absorbing them.",
+        "By allowing other organisms to grow on the bread and then consuming them."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/4/1,3)",
+      "keyNote": "Bread mould (Rhizopus) is a saprotroph that breaks down food outside the body and then absorbs it.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig16_fungi_2026.webp"
+    },
+    {
+      "id": "ch05-q26",
+      "qnum": 26,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Opening of stomata is regulated by :",
+      "options": [
+        "Entry of water into guard cells",
+        "Exit of water from guard cells",
+        "Entry of air into the stomatal pore",
+        "Entry of water into the stomatal pore"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/4/2)",
+      "keyNote": "Entry of water into guard cells makes them swell and opens the stomatal pore."
+    },
+    {
+      "id": "ch05-q27",
+      "qnum": 27,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Identify the part that controls the closing and opening of the stomatal\n{} pore in leaves of plants.\n{} Select the correct option.",
+      "options": [
+        "Stomata",
+        "Epidermal cells",
+        "Guard cells",
+        "Chloroplasts"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/5/1–3)",
+      "keyNote": "Guard cells regulate the opening and closing of the stomatal pore."
+    },
+    {
+      "id": "ch05-q28",
+      "qnum": 28,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Name the enzyme that acts on the protein-rich diet inside our stomach :",
+      "options": [
+        "Pepsin",
+        "Amylase",
+        "Trypsin",
+        "Lipase"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/7/1 Re-Exam)",
+      "keyNote": "Pepsin acts on proteins inside the stomach."
+    },
+    {
+      "id": "ch05-q29",
+      "qnum": 29,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Which of the following options is not a step in the process of photosynthesis ?",
+      "options": [
+        "Absorption of light energy by chlorophyll",
+        "Conversion of light energy to chemical energy and splitting of water molecules into hydrogen and oxygen",
+        "Reduction of carbon dioxide to carbohydrates",
+        "Storage of food in roots and stems"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/7/1 Re-Exam)",
+      "keyNote": "Storage of food in roots and stems occurs after photosynthesis; (A), (B), and (C) are the three core steps of photosynthesis."
+    },
+    {
+      "id": "ch05-q30",
+      "qnum": 30,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Which of the following groups consists entirely of substances that are broken down by an enzyme, lipase ?",
+      "options": [
+        "Carbohydrates, proteins and vitamins",
+        "Fats, oils and ghee",
+        "Minerals, starch and vitamins",
+        "Proteins, sugars and esters"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/8/1 Re-Exam)",
+      "keyNote": "Lipase breaks down emulsified fats (fats, oils, and ghee)."
+    },
+    {
+      "id": "ch05-q31",
+      "qnum": 31,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "In the given transverse section of the leaf identify the layer of cells where maximum photosynthesis occurs :",
+      "options": [
+        "I, II",
+        "II, III",
+        "III, IV",
+        "I, IV"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023",
+      "keyNote": "Layers II (palisade mesophyll) and III (spongy mesophyll) contain abundant chloroplasts where maximum photosynthesis occurs.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig01_leaf_sqp23.webp"
+    },
+    {
+      "id": "ch05-q32",
+      "qnum": 32,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Generally food is broken and absorbed within the body of organisms. In which of the 1\n{} following organisms is it done outside the body?",
+      "options": [
+        "Amoeba",
+        "Mushroom",
+        "Paramoecium",
+        "Lice"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Mushroom (a fungus) breaks down food material outside the body and then absorbs it (saprotrophic nutrition)."
+    },
+    {
+      "id": "ch05-q33",
+      "qnum": 33,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Which of the following adaptations in herbivores helps in digestions of 1\n{} cellulose?",
+      "options": [
+        "Longer large intestine",
+        "Smaller large intestine",
+        "Smaller small intestine",
+        "Longer small intestine"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Herbivores have a longer small intestine to allow complete digestion of cellulose."
+    },
+    {
+      "id": "ch05-q34",
+      "qnum": 34,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "Select the group in which all organisms have the same mode of nutrition.",
+      "options": [
+        "Cuscuta, yeast, legumes, leeches and tapeworm",
+        "Cactus, ticks, lice, leeches and cow",
+        "Cuscuta, ticks, lice, leeches and tapeworm",
+        "Cactus, grass, lice, lion and tapeworm"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Cuscuta, ticks, lice, leeches, and tapeworm are all parasites (parasitic mode of nutrition)."
+    },
+    {
+      "id": "ch05-q35",
+      "qnum": 35,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "mcq",
+      "question": "During photosynthesis, what happens to carbon dioxide and water as glucose is 1\n{} formed?",
+      "options": [
+        "Carbon dioxide gains hydrogen, while water loses electrons.",
+        "Carbon dioxide loses oxygen, while water gains oxygen.",
+        "Carbon dioxide is oxidised, while water is reduced.",
+        "Both carbon dioxide and water undergo reduction."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2027",
+      "keyNote": "During photosynthesis, CO$_{2}$ is reduced (gains hydrogen) to glucose while H$_{2}$O is oxidised (loses electrons/splits to O$_{2}$)."
+    },
+    {
+      "id": "ch05-q36",
+      "qnum": 36,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The inner walls of the small intestine have finger like projections called villi which are rich in blood.\nReason (R): These villi have a large surface area to help the small intestine in completing the digestion of food.",
+      "assertion": "The inner walls of the small intestine have finger like projections called villi which are rich in blood.",
+      "reason": "These villi have a large surface area to help the small intestine in completing the digestion of food.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/4/1–3)",
+      "keyNote": "A is true; R is false because villi increase surface area for absorption of digested food, not for completing digestion."
+    },
+    {
+      "id": "ch05-q37",
+      "qnum": 37,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Amoeba takes in food using finger like extensions of the cell surface.\nReason (R): In all unicellular organisms, the food is taken in by the entire cell surface.",
+      "assertion": "Amoeba takes in food using finger like extensions of the cell surface.",
+      "reason": "In all unicellular organisms, the food is taken in by the entire cell surface.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/6/1,2)",
+      "keyNote": "A is true (Amoeba uses pseudopodia); R is false because Paramoecium takes in food at a specific spot, not the entire surface."
+    },
+    {
+      "id": "ch05-q38",
+      "qnum": 38,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Most of the plants close their stomata at night.\nReason (R): Closing of stomata helps to conserve water as large amount of water evaporates from the leaves.",
+      "assertion": "Most of the plants close their stomata at night.",
+      "reason": "Closing of stomata helps to conserve water as large amount of water evaporates from the leaves.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/4/2)",
+      "keyNote": "Both A and R are true, and R correctly explains why most plants close stomata at night when photosynthesis does not occur."
+    },
+    {
+      "id": "ch05-q39",
+      "qnum": 39,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Animals will not get energy if they eat (consume) coal as food.\nReason (R): Specific enzymes are needed for the breakdown of a particular food.",
+      "assertion": "Animals will not get energy if they eat (consume) coal as food.",
+      "reason": "Specific enzymes are needed for the breakdown of a particular food.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "Both A and R are true, and R explains A: enzymes are specific in action, so humans lack enzymes to digest coal."
+    },
+    {
+      "id": "ch05-q40",
+      "qnum": 40,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): All organisms can make organic compounds like sugar and starch from inorganic substances using radiant energy of the sun.\nReason (R): The organisms which can produce food by photosynthesis are called producers.",
+      "assertion": "All organisms can make organic compounds like sugar and starch from inorganic substances using radiant energy of the sun.",
+      "reason": "The organisms which can produce food by photosynthesis are called producers.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "A is false because only autotrophs (green plants, some bacteria) can photosynthesise; R is true."
+    },
+    {
+      "id": "ch05-q41",
+      "qnum": 41,
+      "topic": "Topic 1: Life Processes & Nutrition (Autotrophic & Heterotrophic)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The peristaltic movements occur all along the gut.\nReason (R): The lining of the gut has muscles that contract rhythmically to push the food in regulated manner.",
+      "assertion": "The peristaltic movements occur all along the gut.",
+      "reason": "The lining of the gut has muscles that contract rhythmically to push the food in regulated manner.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/5/1,2)",
+      "keyNote": "Both A and R are true, and R directly explains peristaltic movement along the alimentary canal."
+    },
+    {
+      "id": "ch05-q78",
+      "qnum": 78,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "During vigorous exercise, the occurrence of cramps in the outer muscles\n{} of an athlete is due to the conversion of pyruvate to :",
+      "options": [
+        "Glucose",
+        "Ethanol",
+        "Lactic acid",
+        "Lactose"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "During vigorous exercise, lack of oxygen in muscle cells converts pyruvate into lactic acid, causing cramps."
+    },
+    {
+      "id": "ch05-q79",
+      "qnum": 79,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "As compared to terrestrial organisms, the rate of breathing in aquatic\n{} organisms is :",
+      "options": [
+        "faster because they need more oxygen for their survival.",
+        "faster because the amount of dissolved oxygen in water is fairly low.",
+        "slower because the amount of dissolved oxygen in water is fairly low.",
+        "slower because the capacity of water of dissolving atmospheric air is limited."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/5/1–3)",
+      "keyNote": "The amount of dissolved O$_{2}$ in water is much lower than in air, so aquatic organisms breathe faster."
+    },
+    {
+      "id": "ch05-q80",
+      "qnum": 80,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "Which one of the following molecules is produced initially when glucose\n{} breaks down in the cytoplasm of a cell in aerobic as well as anaerobic\n{} respiration ?",
+      "options": [
+        "Lactic acid",
+        "Ethanol",
+        "Carbon dioxide",
+        "Pyruvate"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/C/1,2)",
+      "keyNote": "In both aerobic and anaerobic respiration, glucose first breaks down into pyruvate (3-carbon molecule) in the cytoplasm."
+    },
+    {
+      "id": "ch05-q81",
+      "qnum": 81,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "As compared to daytime, the amount of carbon dioxide released by the\n{} plants during night is more because :",
+      "options": [
+        "It is not produced during daytime.",
+        "It is stored in the leaves of plants during daytime.",
+        "Major amount of carbon dioxide produced is used up for photosynthesis during daytime.",
+        "Plants do not respire during daytime."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/C/1–3)",
+      "keyNote": "During daytime, CO$_{2}$ produced by respiration is used up in photosynthesis; at night no photosynthesis occurs, so CO$_{2}$ is released."
+    },
+    {
+      "id": "ch05-q82",
+      "qnum": 82,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "In human respiratory system, when a person breathes in, the position of\n{} ribs and diaphragm will be :",
+      "options": [
+        "lifted ribs and curve/dome shaped diaphragm.",
+        "lifted ribs and flattened diaphragm.",
+        "relaxed ribs and flattened diaphragm.",
+        "relaxed ribs and curve/dome shaped diaphragm."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/2/1–3)",
+      "keyNote": "During inhalation, ribs lift up and the diaphragm flattens, increasing chest cavity volume."
+    },
+    {
+      "id": "ch05-q83",
+      "qnum": 83,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "In the human respiratory system, the path taken by air when we breathe in is :",
+      "options": [
+        "Nostrils $\\rightarrow$ Larynx $\\rightarrow$ Trachea $\\rightarrow$ Pharynx $\\rightarrow$ Alveoli",
+        "Nostrils $\\rightarrow$ Trachea $\\rightarrow$ Larynx $\\rightarrow$ Pharynx $\\rightarrow$ Alveoli",
+        "Nostrils $\\rightarrow$ Pharynx $\\rightarrow$ Larynx $\\rightarrow$ Trachea $\\rightarrow$ Alveoli",
+        "Nostrils $\\rightarrow$ Larynx $\\rightarrow$ Pharynx $\\rightarrow$ Trachea $\\rightarrow$ Alveoli"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/S/1,3)",
+      "keyNote": "Correct inhalation pathway: Nostrils $\\rightarrow$ Pharynx $\\rightarrow$ Larynx $\\rightarrow$ Trachea $\\rightarrow$ Alveoli."
+    },
+    {
+      "id": "ch05-q84",
+      "qnum": 84,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "The breakdown of glucose has taken the following pathway :\n{} Glucose —(a)$\\rightarrow$ Pyruvate + Energy —(b)$\\rightarrow$ Lactic acid + Energy\n{} The sites `a' and `b' respectively are :",
+      "options": [
+        "Mitochondria and Oxygen deficient muscle cells",
+        "Cytoplasm and Oxygen rich muscle cells",
+        "Cytoplasm and Yeast cells",
+        "Cytoplasm and Oxygen deficient muscle cells"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "Glucose $\\rightarrow$ pyruvate occurs in cytoplasm (a), and pyruvate $\\rightarrow$ lactic acid occurs in oxygen-deficient muscle cells (b)."
+    },
+    {
+      "id": "ch05-q85",
+      "qnum": 85,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "In aerobic respiration, the steps are : breakdown of glucose to pyruvate\n{} and its further conversion to carbon dioxide. Both processes respectively\n{} occur in —",
+      "options": [
+        "Vacuole and Cytoplasm",
+        "Chloroplast and Mitochondria",
+        "Mitochondria and Cytoplasm",
+        "Cytoplasm and Mitochondria"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "Glycolysis (glucose $\\rightarrow$ pyruvate) occurs in cytoplasm; aerobic breakdown of pyruvate to CO$_{2}$ occurs in mitochondria."
+    },
+    {
+      "id": "ch05-q86",
+      "qnum": 86,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "Pravin was given a list of characteristics associated with the process of anaerobic respiration in humans, in the table given below :\nWhich of the above characteristics is/are related to the above process ?",
+      "options": [
+        "(i) and (ii)",
+        "(i) and (iii)",
+        "(ii) and (iii)",
+        "(i) only"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/3/1,3)",
+      "keyNote": "Anaerobic respiration in humans occurs in (i) muscle cells and yields (iii) a 3-carbon molecule (lactic acid), without requiring O$_{2}$.",
+      "table": {
+        "headers": [
+          "",
+          "Location",
+          "Condition",
+          "End Product"
+        ],
+        "rows": [
+          [
+            "Characteristic",
+            "(i) Muscle Cell",
+            "(ii) Requires presence of Oxygen (O$_{2}$) and Carbon dioxide (CO$_{2}$)",
+            "(iii) 3-Carbon molecules"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch05-q87",
+      "qnum": 87,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "Choose the equation of reaction that correctly represents anaerobic respiration in muscles :",
+      "options": [
+        "Glucose $\\rightarrow$ Pyruvate —(Absence of O$_{2}$)$\\rightarrow$ Ethanol + CO$_{2}$ + Energy",
+        "Glucose —(O$_{2}$)$\\rightarrow$ Pyruvate —(O$_{2}$)$\\rightarrow$ Energy",
+        "Glucose —(O$_{2}$)$\\rightarrow$ Pyruvate —(Lack of oxygen)$\\rightarrow$ Ethanol + Energy",
+        "Glucose $\\rightarrow$ Pyruvate —(Lack of oxygen)$\\rightarrow$ Lactic acid + Energy"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/5/1–3)",
+      "keyNote": "In lack of oxygen in muscle cells: Glucose $\\rightarrow$ Pyruvate $\\rightarrow$ Lactic acid + Energy."
+    },
+    {
+      "id": "ch05-q88",
+      "qnum": 88,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "During the process of exhalation, air follows a definite path from lungs to outside. Choose the correct option showing the path of exhaled air.",
+      "options": [
+        "Alveoli $\\rightarrow$ Trachea $\\rightarrow$ Larynx $\\rightarrow$ Pharynx $\\rightarrow$ Nostril",
+        "Nasal cavity $\\rightarrow$ Pharynx $\\rightarrow$ Larynx $\\rightarrow$ Trachea $\\rightarrow$ Bronchi $\\rightarrow$ Bronchioles",
+        "Body tissue $\\rightarrow$ Blood $\\rightarrow$ Lungs $\\rightarrow$ Nose",
+        "Alveoli $\\rightarrow$ Trachea $\\rightarrow$ Pharynx $\\rightarrow$ Larynx $\\rightarrow$ Nostril"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/8/1 Re-Exam)",
+      "keyNote": "Exhaled air exits via: Alveoli $\\rightarrow$ Trachea $\\rightarrow$ Larynx $\\rightarrow$ Pharynx $\\rightarrow$ Nostril."
+    },
+    {
+      "id": "ch05-q89",
+      "qnum": 89,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "Observe the experimental setup shown below. Name the chemical indicated as `X' that\n{} can absorb the gas which is evolved as a byproduct of respiration.",
+      "options": [
+        "NaOH",
+        "KOH",
+        "Ca(OH)$_{2}$",
+        "K$_{2}$CO$_{3}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023",
+      "keyNote": "Potassium hydroxide (KOH) absorbs CO$_{2}$ evolved as a by-product of respiration.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig02_resp_sqp23.webp"
+    },
+    {
+      "id": "ch05-q90",
+      "qnum": 90,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "A sportsman, after a long break of his routine exercise, suffered muscular cramps during a 1\n{} heavy exercise session. This happened due to:",
+      "options": [
+        "lack of carbon dioxide and formation of pyruvate.",
+        "presence of oxygen and formation of ethanol.",
+        "lack of oxygen and formation of lactic acid.",
+        "lack of oxygen and formation of carbon dioxide."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Heavy exercise causes lack of oxygen in muscle cells, converting pyruvate to lactic acid and causing cramps."
+    },
+    {
+      "id": "ch05-q91",
+      "qnum": 91,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "During cellular oxidation of Glucose, ATP is produced along with formation of 1\n{} other products in this reaction. Which of the following events is associated with\n{} production of maximum ATP molecules per molecule of Glucose during this\n{} process? Synthesis of",
+      "options": [
+        "ethanol in yeast",
+        "lactic acid in muscle cells",
+        "carbon dioxide in yeast cells",
+        "carbon dioxide in human cells"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Complete aerobic oxidation of glucose to CO$_{2}$ + H$_{2}$O in human cells (mitochondria) yields maximum ATP."
+    },
+    {
+      "id": "ch05-q92",
+      "qnum": 92,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "Which of the following options indicates the products formed after breakdown 1\n{} of the glucose in our muscle cells when there is lack of oxygen?",
+      "options": [
+        "Ethanol + carbon dioxide + Energy",
+        "Lactic acid + Energy",
+        "Lactic acid + carbon monoxide + Energy",
+        "Carbon dioxide + Water + Energy"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2026",
+      "keyNote": "In lack of oxygen in muscle cells, glucose breaks down into lactic acid + energy."
+    },
+    {
+      "id": "ch05-q93",
+      "qnum": 93,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "mcq",
+      "question": "Lime water turns cloudy in the presence of a gas, which is a by-product of respiration. Shown below are four setups kept in sunlight for 24 hours. In which setup is lime water expected to be the cloudiest?",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2027",
+      "keyNote": "In Set R (black-painted tank with plant), no photosynthesis uses up CO$_{2}$, so plant respiration releases maximum CO$_{2}$ to turn lime water cloudiest.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig19_lime4_sqp27.webp"
+    },
+    {
+      "id": "ch05-q94",
+      "qnum": 94,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The anaerobic respiration which takes place in yeast, has one of the end products as an acid.\nReason (R): During anaerobic respiration, there is incomplete breakdown of glucose.",
+      "assertion": "The anaerobic respiration which takes place in yeast, has one of the end products as an acid.",
+      "reason": "During anaerobic respiration, there is incomplete breakdown of glucose.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/1/2)",
+      "keyNote": "A is false because anaerobic respiration in yeast forms ethanol and CO$_{2}$ (not an acid); R is true."
+    },
+    {
+      "id": "ch05-q95",
+      "qnum": 95,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The rate of breathing in aquatic organisms is much lower than in 1 the terrestrial organisms.\nReason (R): The amount of oxygen dissolved in water is less as compared to the amount of oxygen in air.",
+      "assertion": "The rate of breathing in aquatic organisms is much lower than in 1 the terrestrial organisms.",
+      "reason": "The amount of oxygen dissolved in water is less as compared to the amount of oxygen in air.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/1/1–3); CBSE SQP 2027",
+      "keyNote": "A is false because aquatic organisms breathe much faster than terrestrial ones; R is true (dissolved O$_{2}$ in water is low)."
+    },
+    {
+      "id": "ch05-q96",
+      "qnum": 96,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In large animals, oxygen can reach different parts of the animal's body easily.\nReason (R): Respiratory pigments take up oxygen from the air and carry it to body tissues.",
+      "assertion": "In large animals, oxygen can reach different parts of the animal's body easily.",
+      "reason": "Respiratory pigments take up oxygen from the air and carry it to body tissues.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/4/1,3)",
+      "keyNote": "Both A and R are true, and R explains A: respiratory pigment haemoglobin carries O$_{2}$ efficiently to distant body tissues."
+    },
+    {
+      "id": "ch05-q97",
+      "qnum": 97,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In human beings, the respiratory pigment is haemoglobin present in red blood cells.\nReason (R): Haemoglobin has a very high affinity for carbon dioxide.",
+      "assertion": "In human beings, the respiratory pigment is haemoglobin present in red blood cells.",
+      "reason": "Haemoglobin has a very high affinity for carbon dioxide.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/1/1,2)",
+      "keyNote": "A is true; R is false because haemoglobin has a very high affinity for oxygen (CO$_{2}$ is mainly transported dissolved in plasma)."
+    },
+    {
+      "id": "ch05-q98",
+      "qnum": 98,
+      "topic": "Topic 2: Respiration (Aerobic, Anaerobic & Human Respiratory System)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Blood plasma transports carbon dioxide in dissolved form, while oxygen is transported by respiratory pigments.\nReason (R): Carbon dioxide is more soluble in water than in oxygen.",
+      "assertion": "Blood plasma transports carbon dioxide in dissolved form, while oxygen is transported by respiratory pigments.",
+      "reason": "Carbon dioxide is more soluble in water than in oxygen.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/2/1–3)",
+      "keyNote": "A is true; R is false as stated ('in oxygen' instead of 'than oxygen'—CO$_{2}$ is more soluble in water than O$_{2}$ is)."
+    },
+    {
+      "id": "ch05-q123",
+      "qnum": 123,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Observe the following diagram and identify the process and its\n{} significance from the following options :",
+      "options": [
+        "Evaporation : maintains water contents in leaf cells.",
+        "Transpiration : creates a suction force which pulls water inside the plant.",
+        "Excretion : helps in excreting out waste water from the plant.",
+        "Translocation : helps in transporting materials from one cell to another."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/4/1,2)",
+      "keyNote": "The diagram shows transpiration (loss of water vapour from leaves), creating a suction pull that draws water upward.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig04_transp_2023.webp"
+    },
+    {
+      "id": "ch05-q124",
+      "qnum": 124,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Water in the root enters due to :",
+      "options": [
+        "the function of the root to absorb water.",
+        "difference in the concentration of ions between the root and the soil.",
+        "excess water present in the soil.",
+        "diffusion of water in the roots."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/4/3)",
+      "keyNote": "Root cells actively take up ions from soil, creating an ion concentration difference that causes water to move into roots."
+    },
+    {
+      "id": "ch05-q125",
+      "qnum": 125,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "The process in which loss of water in the form of vapours from the aerial\n{} parts of plants takes place is X, which helps in Y. Here X and Y\n{} respectively are :",
+      "options": [
+        "transpiration and photosynthesis.",
+        "transpiration and temperature regulation.",
+        "translocation and movement of soluble products of photosynthesis in phloem.",
+        "translocation and absorption of water and minerals from soil by roots."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/5/1–3)",
+      "keyNote": "X is transpiration (loss of water vapour from aerial parts), which helps in temperature regulation (Y) and upward water pull."
+    },
+    {
+      "id": "ch05-q126",
+      "qnum": 126,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Which of the following statement(s) is (are) true about human heart ?\n{} (a) Right atrium receives oxygenated blood from lungs through pulmonary artery.\n{} (b) Left atrium transfers oxygenated blood to left ventricle which sends it to various parts of the body.\n{} (c) Right atrium receives deoxygenated blood through vena cava from upper and lower body.\n{} (d) Left atrium transfers oxygenated blood to aorta which sends it to different parts of the body.",
+      "options": [
+        "(a)",
+        "(a) and (d)",
+        "(b) and (c)",
+        "(b) and (d)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/1–3); CBSE 2024 (31/3/1–3)",
+      "keyNote": "Statements (b) and (c) are true; right atrium receives deoxygenated blood via vena cava and left ventricle pumps to aorta."
+    },
+    {
+      "id": "ch05-q127",
+      "qnum": 127,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "The process in which transport of soluble products of photosynthesis\n{} takes place in plants is known as :",
+      "options": [
+        "Transpiration",
+        "Evaporation",
+        "Conduction",
+        "Translocation"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/5/1–3)",
+      "keyNote": "Transport of soluble products of photosynthesis through phloem is called translocation."
+    },
+    {
+      "id": "ch05-q128",
+      "qnum": 128,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "One-cell thick blood vessels are known as :",
+      "options": [
+        "Alveoli",
+        "Capillaries",
+        "Arteries",
+        "Veins"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "Capillaries are the smallest blood vessels with one-cell thick walls for exchange of materials."
+    },
+    {
+      "id": "ch05-q129",
+      "qnum": 129,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Select the correct option from the following statements about the\n{} functioning of the human heart.",
+      "options": [
+        "Right atrium receives deoxygenated blood from different parts of the body and sends it to pulmonary veins.",
+        "Left atrium sends oxygenated blood to right ventricle which pumps it to different parts of the body.",
+        "Right atrium receives deoxygenated blood from the body and sends it to the right ventricle.",
+        "Left atrium receives oxygenated blood from the pulmonary arteries and sends it to the left ventricle."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/3)",
+      "keyNote": "Right atrium receives deoxygenated blood from the body via vena cava and pumps it into the right ventricle."
+    },
+    {
+      "id": "ch05-q130",
+      "qnum": 130,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Select TRUE statements about lymph from the following :\n{} A. Lymph vessels carry lymph through the body and finally open into larger arteries.\n{} B. Lymph contains some amount of plasma, proteins and blood cells.\n{} C. Lymph contains some amount of plasma, proteins and red blood cells.\n{} D. Lymph vessels carry lymph through the body and finally open into larger veins.\n{} The true statements are :",
+      "options": [
+        "A and B",
+        "B and D",
+        "A and C",
+        "C and D"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/4/1–3)",
+      "keyNote": "B and D are true: lymph has plasma, proteins, and some blood cells (no RBCs), and lymphatic vessels drain into large veins."
+    },
+    {
+      "id": "ch05-q131",
+      "qnum": 131,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "The valves in the human heart ensure that :\n{} (i) Oxygen-rich blood flows from left atrium to left ventricle only.\n{} (ii) Deoxygenated blood flows from left atrium to left ventricle only.\n{} (iii) Oxygen-rich blood flows from right atrium to right ventricle only.\n{} (iv) Deoxygenated blood flows from right atrium to right ventricle only.",
+      "options": [
+        "(i) and (iii)",
+        "(ii) and (iv)",
+        "(i) and (iv)",
+        "(ii) and (iii)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/S/1,3)",
+      "keyNote": "Valves ensure unidirectional flow: (i) O$_{2}$-rich blood from left atrium $\\rightarrow$ left ventricle and (iv) deoxygenated blood from right atrium $\\rightarrow$ right ventricle."
+    },
+    {
+      "id": "ch05-q132",
+      "qnum": 132,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Study the given diagram of the heart, with blood vessels marked `1' and `2'. From the following statements, establish the relationship between heart and/or the two blood vessels :\n{} (i) Blood vessel 1 – It carries carbon dioxide rich blood to the lungs.\n{} (ii) Blood vessel 2 – It carries oxygen rich blood from the lungs.\n{} (iii) Blood vessel 2 – Left atrium relaxes as it receives blood from this blood vessel.\n{} (iv) Blood vessel 1 – Right atrium has thick wall as it has to pump blood to this vessel.\n{} The option with correct statements is :",
+      "options": [
+        "(i) and (ii)",
+        "(ii) and (iii)",
+        "(ii), (iii) and (iv)",
+        "(i), (ii) and (iii)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/1/3)",
+      "keyNote": "Vessel 1 is pulmonary artery (CO$_{2}$-rich blood to lungs) and vessel 2 is pulmonary vein (O$_{2}$-rich blood to relaxing left atrium); (i), (ii), (iii) are true.",
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig12_heart_2026.webp"
+    },
+    {
+      "id": "ch05-q133",
+      "qnum": 133,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "In human beings the oxygen rich blood is pumped out to the body by :",
+      "options": [
+        "contraction of right atrium",
+        "relaxation of left ventricle",
+        "contraction of right ventricle",
+        "contraction of left ventricle"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/4/1–3)",
+      "keyNote": "Contraction of the left ventricle pumps oxygenated blood into the aorta to all body parts."
+    },
+    {
+      "id": "ch05-q134",
+      "qnum": 134,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Four chambered heart is a characteristic of :",
+      "options": [
+        "Fishes",
+        "Amphibians",
+        "Reptiles",
+        "Mammals"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/4/3)",
+      "keyNote": "Mammals (and birds) have a four-chambered heart; fishes have 2, amphibians and most reptiles have 3."
+    },
+    {
+      "id": "ch05-q135",
+      "qnum": 135,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Translocation is the process in which plants deliver :",
+      "options": [
+        "Minerals from leaves to other parts of the plant.",
+        "Plant growth hormones from leaves to other parts of the plant.",
+        "Water and inorganic substances from leaves to other parts of the plant.",
+        "Organic substances from leaves to the other parts of the plant."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/4/3)",
+      "keyNote": "Translocation through phloem delivers organic substances (soluble products of photosynthesis) from leaves to other parts."
+    },
+    {
+      "id": "ch05-q136",
+      "qnum": 136,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Which of the following is not a function of transpiration ?",
+      "options": [
+        "It helps in regulation of temperature.",
+        "It helps in upward movement of water.",
+        "It transports food to different parts of the plant body.",
+        "It helps in movement of minerals from the roots to the leaves."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/7/1 Re-Exam)",
+      "keyNote": "Transport of food is translocation (phloem), not a function of transpiration."
+    },
+    {
+      "id": "ch05-q137",
+      "qnum": 137,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Select the correct option that shows the path of flow of only the deoxygenated blood through the human circulatory system.",
+      "options": [
+        "Body $\\rightarrow$ left atrium $\\rightarrow$ left ventricle $\\rightarrow$ lungs $\\rightarrow$ right atrium $\\rightarrow$ right ventricle $\\rightarrow$ body",
+        "Right atrium $\\rightarrow$ right ventricle $\\rightarrow$ lungs $\\rightarrow$ left atrium $\\rightarrow$ left ventricle $\\rightarrow$ body",
+        "Body $\\rightarrow$ left atrium $\\rightarrow$ left ventricle $\\rightarrow$ lungs",
+        "Body $\\rightarrow$ right atrium $\\rightarrow$ right ventricle $\\rightarrow$ lungs"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/8/1 Re-Exam)",
+      "keyNote": "Deoxygenated blood flows: Body $\\rightarrow$ right atrium $\\rightarrow$ right ventricle $\\rightarrow$ lungs."
+    },
+    {
+      "id": "ch05-q138",
+      "qnum": 138,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "mcq",
+      "question": "During which of the following stages of the circulation of blood in a normal 1\n{} human being, the oxygenated blood is pumped to all parts of the body?",
+      "options": [
+        "contraction of the left atrium",
+        "contraction of left ventricle",
+        "relaxation of the right atrium",
+        "relaxation of the right ventricle"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Contraction of the left ventricle pumps oxygenated blood to all parts of the body."
+    },
+    {
+      "id": "ch05-q139",
+      "qnum": 139,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Blood clotting prevents excessive loss of blood.\nReason (R): Blood clotting is due to blood plasma and white blood cells present in the blood.",
+      "assertion": "Blood clotting prevents excessive loss of blood.",
+      "reason": "Blood clotting is due to blood plasma and white blood cells present in the blood.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/1/1)",
+      "keyNote": "A is true; R is false because blood clotting is brought about by platelets (not WBCs and plasma)."
+    },
+    {
+      "id": "ch05-q140",
+      "qnum": 140,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Left atrium receives oxygenated blood from pulmonary vein.\nReason (R): Right atrium transfers deoxygenated blood to the right ventricle, which pumps it to the lungs for oxygenation.",
+      "assertion": "Left atrium receives oxygenated blood from pulmonary vein.",
+      "reason": "Right atrium transfers deoxygenated blood to the right ventricle, which pumps it to the lungs for oxygenation.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/1/3)",
+      "keyNote": "Both A and R are true statements about the four-chambered heart, but R does not explain A."
+    },
+    {
+      "id": "ch05-q141",
+      "qnum": 141,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The walls of atria are thicker than those of the ventricles.\nReason (R): Ventricles have to pump blood into various organs at high pressure.",
+      "assertion": "The walls of atria are thicker than those of the ventricles.",
+      "reason": "Ventricles have to pump blood into various organs at high pressure.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/5/1–3); CBSE 2024 (31/4/1)",
+      "keyNote": "A is false because ventricles have thicker muscular walls than atria; R is true."
+    },
+    {
+      "id": "ch05-q142",
+      "qnum": 142,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In the human heart ventricles have thicker muscular walls than atria.\nReason (R): Ventricles have to pump the blood into various organs.",
+      "assertion": "In the human heart ventricles have thicker muscular walls than atria.",
+      "reason": "Ventricles have to pump the blood into various organs.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/4/3)",
+      "keyNote": "Both A and R are true, and R directly explains why ventricles have thicker muscular walls than atria."
+    },
+    {
+      "id": "ch05-q143",
+      "qnum": 143,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Xylem tissue moves water and minerals obtained from the soil by the roots.\nReason (R): Xylem tissue is found only in the roots of a plant.",
+      "assertion": "Xylem tissue moves water and minerals obtained from the soil by the roots.",
+      "reason": "Xylem tissue is found only in the roots of a plant.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/6/1–3)",
+      "keyNote": "A is true; R is false because xylem forms a continuous network through roots, stems, and leaves."
+    },
+    {
+      "id": "ch05-q144",
+      "qnum": 144,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Transpirational pull helps in the absorption and upward movement of water and dissolved minerals in plants.\nReason (R): The effect of root pressure in transport of water is more significant at night.",
+      "assertion": "Transpirational pull helps in the absorption and upward movement of water and dissolved minerals in plants.",
+      "reason": "The effect of root pressure in transport of water is more significant at night.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/S/1–3)",
+      "keyNote": "Both A and R are true NCERT statements on water transport in xylem, but R (nighttime root pressure) does not explain A (daytime transpirational pull)."
+    },
+    {
+      "id": "ch05-q145",
+      "qnum": 145,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Arteries have valves as they have to withstand high pressure.\nReason (R): Arteries are vessels which carry blood away from the heart to various organs.",
+      "assertion": "Arteries have valves as they have to withstand high pressure.",
+      "reason": "Arteries are vessels which carry blood away from the heart to various organs.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/3/3)",
+      "keyNote": "A is false because arteries do not have valves (veins have valves) and withstand high pressure via thick elastic walls; R is true."
+    },
+    {
+      "id": "ch05-q146",
+      "qnum": 146,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Walls of the ventricles are thicker than those of the atria.\nReason (R): Thick walls of the ventricles help in preventing the backflow of blood.",
+      "assertion": "Walls of the ventricles are thicker than those of the atria.",
+      "reason": "Thick walls of the ventricles help in preventing the backflow of blood.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/7/1 Re-Exam)",
+      "keyNote": "A is true; R is false because valves prevent backflow, while thick ventricular walls withstand high pumping pressure."
+    },
+    {
+      "id": "ch05-q147",
+      "qnum": 147,
+      "topic": "Topic 3: Transportation in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Amphibians can tolerate mixing of oxygenated and deoxygenated blood.\nReason (R): Amphibians are animals with two chambered heart",
+      "assertion": "Amphibians can tolerate mixing of oxygenated and deoxygenated blood.",
+      "reason": "Amphibians are animals with two chambered heart",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2023",
+      "keyNote": "A is true; R is false because amphibians have a three-chambered heart (fishes have two-chambered)."
+    },
+    {
+      "id": "ch05-q172",
+      "qnum": 172,
+      "topic": "Topic 4: Excretion in Human Beings & Plants",
+      "type": "mcq",
+      "question": "In plants, waste products like resins and gums are stored in :",
+      "options": [
+        "leaves that fall off",
+        "old xylem",
+        "phloem",
+        "cellular vacuoles"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/S/1–3)",
+      "keyNote": "Plant wastes like resins and gums are stored especially in old xylem (NCERT Section 5.5.2)."
+    },
+    {
+      "id": "ch05-q173",
+      "qnum": 173,
+      "topic": "Topic 4: Excretion in Human Beings & Plants",
+      "type": "mcq",
+      "question": "The basic filtration unit of the excretory system in human beings is :",
+      "options": [
+        "Nephron",
+        "Urethra",
+        "Neuron",
+        "Urinary bladder"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/6/1–3)",
+      "keyNote": "Nephron is the basic structural and functional filtration unit of the human kidney."
+    },
+    {
+      "id": "ch05-q174",
+      "qnum": 174,
+      "topic": "Topic 4: Excretion in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Which one of the following is not an excretory product in plants ?",
+      "options": [
+        "CO$_{2}$",
+        "Starch",
+        "Resins and gums",
+        "Dead cells"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/6/3)",
+      "keyNote": "Starch is stored food (internal energy reserve) in plants, not an excretory waste product."
+    },
+    {
+      "id": "ch05-q175",
+      "qnum": 175,
+      "topic": "Topic 4: Excretion in Human Beings & Plants",
+      "type": "mcq",
+      "question": "Plants use variety of techniques to get rid of their waste materials. Some\n{} are mentioned below. Identify the incorrect one :",
+      "options": [
+        "Excess water is given out by transpiration.",
+        "Gums and Resins are wastes that are stored.",
+        "Roots secrete some wastes into the soil.",
+        "Flowers can store some waste products."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/1/3)",
+      "keyNote": "Flowers do not store waste products; plants excrete via transpiration, old xylem (resins/gums), falling leaves, and roots."
+    },
+    {
+      "id": "ch05-q176",
+      "qnum": 176,
+      "topic": "Topic 4: Excretion in Human Beings & Plants",
+      "type": "mcq",
+      "question": "During urine formation, tubular reabsorption and secretion take place in the 1\n{} kidneys. Which of the following sets correctly indicates both the substances that\n{} are reabsorbed in the kidneys?",
+      "options": [
+        "Glucose and salts",
+        "Glucose and starch",
+        "Glycogen and salts",
+        "Glycogen and starch"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Glucose, amino acids, salts, and major water are selectively reabsorbed in kidney tubules (starch/glycogen are not filtered)."
+    },
+    {
+      "id": "ch05-q177",
+      "qnum": 177,
+      "topic": "Topic 4: Excretion in Human Beings & Plants",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The basic filtration unit in the kidneys, like in the lungs, is a cluster of very thin-walled blood capillaries.\nReason (R): Each capillary cluster in the kidney is associated with the cup-shaped end of a coiled tube called Bowman's capsule.",
+      "assertion": "The basic filtration unit in the kidneys, like in the lungs, is a cluster of very thin-walled blood capillaries.",
+      "reason": "Each capillary cluster in the kidney is associated with the cup-shaped end of a coiled tube called Bowman's capsule.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/3/1,2)",
+      "keyNote": "Both A and R are true NCERT statements, but R describes Bowman's capsule rather than explaining why the filtration unit is a capillary cluster."
+    }
+  ]
+}

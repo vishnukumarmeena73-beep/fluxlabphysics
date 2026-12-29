@@ -1,0 +1,621 @@
+{
+  "chapterNum": 11,
+  "slug": "ch11",
+  "title": "Electricity",
+  "branch": "Physics",
+  "yearRange": "2022–2027",
+  "totalQuestions": 148,
+  "totalMarks": 398,
+  "quizCount": 37,
+  "mcqCount": 33,
+  "arCount": 4,
+  "diagramCount": 6,
+  "questions": [
+    {
+      "id": "ch11-q01",
+      "qnum": 1,
+      "topic": "Electric Current, Potential Difference, Circuit Diagrams & Ohm's Law",
+      "type": "mcq",
+      "question": "In the following diagram, the position of the needle is shown on the scale of a voltmeter. The least count of the voltmeter and the reading shown by it respectively are:",
+      "options": [
+        "0.15 V and 1.6 V",
+        "0.05 V and 1.6 V",
+        "0.15 V and 1.8 V",
+        "0.05 V and 1.8 V"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/1/1)",
+      "keyNote": "10 divisions = 1.5 V, so least count = 1.5/10 = 0.15 V; needle at 12th division gives 12 $\\times$ 0.15 = 1.8 V.",
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_116.webp"
+    },
+    {
+      "id": "ch11-q02",
+      "qnum": 2,
+      "topic": "Electric Current, Potential Difference, Circuit Diagrams & Ohm's Law",
+      "type": "mcq",
+      "question": "For verifying Ohm's law, we design an electric circuit diagram in which we show the arrangement of different circuit components. We find that with respect to the resistor, the:",
+      "options": [
+        "ammeter is connected in parallel and the voltmeter in series.",
+        "ammeter is connected in series and the voltmeter in parallel.",
+        "ammeter and voltmeter are both connected in series.",
+        "ammeter and voltmeter are both connected in parallel."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "An ammeter (low resistance) is always connected in series and a voltmeter (high resistance) in parallel with the resistor."
+    },
+    {
+      "id": "ch11-q03",
+      "qnum": 3,
+      "topic": "Electric Current, Potential Difference, Circuit Diagrams & Ohm's Law",
+      "type": "mcq",
+      "question": "How much work is done in moving a charge of 3 C across two points having a potential difference of 12 V?",
+      "options": [
+        "4 J",
+        "36 J",
+        "54 J",
+        "216 J"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/C/3)",
+      "keyNote": "Work done W = V $\\times$ Q = 12 V $\\times$ 3 C = 36 J."
+    },
+    {
+      "id": "ch11-q04",
+      "qnum": 4,
+      "topic": "Electric Current, Potential Difference, Circuit Diagrams & Ohm's Law",
+      "type": "mcq",
+      "question": "Study the I–V graph for three resistors of resistances R$_{1}$, R$_{2}$ and R$_{3}$ and select the correct statement from the following:",
+      "options": [
+        "R$_{1}$ = R$_{2}$ = R$_{3}$",
+        "R$_{1}$ > R$_{2}$ > R$_{3}$",
+        "R$_{3}$ > R$_{2}$ > R$_{1}$",
+        "R$_{2}$ > R$_{3}$ > R$_{1}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/1, 3)",
+      "keyNote": "On an I–V graph, slope = I/V = 1/R; steeper slope means lower resistance, so R$_{3}$ > R$_{2}$ > R$_{1}$.",
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_482.webp"
+    },
+    {
+      "id": "ch11-q05",
+      "qnum": 5,
+      "topic": "Electric Current, Potential Difference, Circuit Diagrams & Ohm's Law",
+      "type": "mcq",
+      "question": "The correct way to connect an ammeter and a voltmeter in an electric circuit is:",
+      "options": [
+        "Ammeter in parallel and voltmeter in series",
+        "Ammeter and voltmeter both in parallel",
+        "Ammeter in series and voltmeter in parallel",
+        "Ammeter and voltmeter both in series"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/3/1, 3)",
+      "keyNote": "Ammeter measures circuit current in series; voltmeter measures potential difference across a component in parallel."
+    },
+    {
+      "id": "ch11-q06",
+      "qnum": 6,
+      "topic": "Electric Current, Potential Difference, Circuit Diagrams & Ohm's Law",
+      "type": "mcq",
+      "question": "In an electric circuit carrying current I, a 2 $\\Omega$ resistor is replaced by an 8 $\\Omega$ resistor without changing the connected (ideal) battery. Then:",
+      "options": [
+        "current becomes I/4 and potential difference becomes V/4",
+        "current becomes I/4 and potential difference remains V",
+        "current becomes 4I and potential difference remains V",
+        "current becomes 4I and potential difference becomes V/4"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/3/2)",
+      "keyNote": "Ideal battery maintains constant V; increasing R fourfold (2 $\\Omega$ $\\rightarrow$ 8 $\\Omega$) reduces I = V/R to I/4."
+    },
+    {
+      "id": "ch11-q07",
+      "qnum": 7,
+      "topic": "Electric Current, Potential Difference, Circuit Diagrams & Ohm's Law",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Electrons move from lower potential to higher potential in a conductor.\nReason (R): A dry cell maintains electric potential difference across the ends of a conductor.",
+      "assertion": "Electrons move from lower potential to higher potential in a conductor.",
+      "reason": "A dry cell maintains electric potential difference across the ends of a conductor.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/5/1–3)",
+      "keyNote": "Both statements are true (negatively charged electrons drift from lower to higher potential), but R does not explain why electrons move toward higher potential."
+    },
+    {
+      "id": "ch11-q31",
+      "qnum": 31,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "mcq",
+      "question": "A complete circuit is left on for several minutes, causing the connecting copper wire to become hot. As the temperature of the wire increases, the electrical resistance of the wire:",
+      "options": [
+        "decreases.",
+        "remains the same.",
+        "increases.",
+        "increases for some time and then decreases."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2023",
+      "keyNote": "For metallic conductors like copper, electrical resistance increases with increase in temperature."
+    },
+    {
+      "id": "ch11-q32",
+      "qnum": 32,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "mcq",
+      "question": "Plastic insulation surrounds a wire having diameter d and length l as shown below. A decrease in the resistance of the wire would be produced by an increase in the:",
+      "options": [
+        "length l of the wire",
+        "diameter d of the wire",
+        "temperature of the wire",
+        "thickness of the plastic insulation"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023",
+      "keyNote": "R = $\\rho$l/A = 4$\\rho$l/($\\pi$d$^{2}$); increasing diameter d increases cross-sectional area A and decreases resistance.",
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_1626.webp"
+    },
+    {
+      "id": "ch11-q33",
+      "qnum": 33,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "mcq",
+      "question": "The resistance of a wire does not depend on its:",
+      "options": [
+        "Length",
+        "Area of cross-section",
+        "Shape",
+        "Material"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/C/1–3)",
+      "keyNote": "Resistance R = $\\rho$l/A depends on length, cross-sectional area, material (and temperature), not on overall shape/bending."
+    },
+    {
+      "id": "ch11-q34",
+      "qnum": 34,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "mcq",
+      "question": "S.I. unit of electrical resistivity is:",
+      "options": [
+        "ohm per metre$^{2}$",
+        "ohm per metre",
+        "ohm $\\cdot$ metre",
+        "ohm $\\cdot$ metre$^{2}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/2)",
+      "keyNote": "From $\\rho$ = RA/l, the SI unit is $\\Omega$ $\\times$ m$^{2}$/m = $\\Omega\\cdot$m (ohm $\\cdot$ metre)."
+    },
+    {
+      "id": "ch11-q35",
+      "qnum": 35,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "mcq",
+      "question": "In case of four wires of same material, the resistance will be minimum if the diameter and length of the wire respectively are:",
+      "options": [
+        "D/2 and L/4",
+        "D/4 and 4L",
+        "2D and L",
+        "4D and 2L"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/3/1–3)",
+      "keyNote": "R $\\propto$ L/D$^{2}$; for 4D and 2L, L/D$^{2}$ = 2L/(16D$^{2}$) = (1/8)(L/D$^{2}$), the smallest among all four options."
+    },
+    {
+      "id": "ch11-q36",
+      "qnum": 36,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "mcq",
+      "question": "Which one of the following factors affects the electrical resistivity of a conductor?",
+      "options": [
+        "Temperature",
+        "Length",
+        "Shape",
+        "Thickness"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/S/1–3)",
+      "keyNote": "Resistivity is a material property that depends only on the nature of the material and its temperature."
+    },
+    {
+      "id": "ch11-q37",
+      "qnum": 37,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "mcq",
+      "question": "The resistivity of a wire made of an alloy is generally:",
+      "options": [
+        "Lower than that of its constituent metals.",
+        "Higher than that of its constituent metals.",
+        "Decreases with increase in its area of cross-section.",
+        "Increases with increase in its length."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/2/2)",
+      "keyNote": "Alloys generally have higher resistivity than their constituent pure metals; resistivity is independent of length and area."
+    },
+    {
+      "id": "ch11-q38",
+      "qnum": 38,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "mcq",
+      "question": "A wire of length 'l' is gradually stretched so that its length increases to 3l. If its original resistance is R, then its new resistance will be:",
+      "options": [
+        "3R",
+        "6R",
+        "9R",
+        "27R"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/3/1, 2)",
+      "keyNote": "Stretching at constant volume triples length (3l) and reduces area to A/3, so R' = $\\rho$(3l)/(A/3) = 9R."
+    },
+    {
+      "id": "ch11-q39",
+      "qnum": 39,
+      "topic": "Factors on Which Resistance Depends & Resistivity",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The bending of a wire in the form of a coil of several turns does not affect its electrical resistance.\nReason (R): The electrical resistance of a wire is directly proportional to its electrical resistivity.",
+      "assertion": "The bending of a wire in the form of a coil of several turns does not affect its electrical resistance.",
+      "reason": "The electrical resistance of a wire is directly proportional to its electrical resistivity.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/2/3)",
+      "keyNote": "Both statements are true, but resistance stays unchanged on bending because length, area, and material remain unchanged (not simply because R $\\propto$ $\\rho$)."
+    },
+    {
+      "id": "ch11-q59",
+      "qnum": 59,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "If four identical resistors, of resistance 8 ohm, are first connected in series so as to give an effective resistance R———s, and then connected in parallel so as to give an effective resistance R———p, then the ratio R———s / R———p is:",
+      "options": [
+        "32",
+        "2",
+        "0.5",
+        "16"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/1/1–3)",
+      "keyNote": "R———s = 4 $\\times$ 8 = 32 $\\Omega$ and R———p = 8/4 = 2 $\\Omega$, so R———s / R———p = 32 / 2 = 16."
+    },
+    {
+      "id": "ch11-q60",
+      "qnum": 60,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "Two LED bulbs of 12 W and 6 W are connected in series. If the current through the 12 W bulb is 0.06 A, the current through the 6 W bulb will be:",
+      "options": [
+        "0.04 A",
+        "0.06 A",
+        "0.08 A",
+        "0.12 A"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/4/1, 3)",
+      "keyNote": "In a series circuit, the exact same current flows through every component, so current through the 6 W bulb is 0.06 A."
+    },
+    {
+      "id": "ch11-q61",
+      "qnum": 61,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "Two LED bulbs of 10 W and 5 W are connected in series. If the current flowing through the 5 W bulb is 0.005 A, the current flowing through the 10 W bulb is:",
+      "options": [
+        "0.02 A",
+        "0.01 A",
+        "0.005 A",
+        "0.0025 A"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/4/2)",
+      "keyNote": "In a series combination, identical current (0.005 A) flows through both bulbs regardless of their power ratings."
+    },
+    {
+      "id": "ch11-q62",
+      "qnum": 62,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "The maximum resistance of a network of five identical resistors of (1/5) $\\Omega$ each can be:",
+      "options": [
+        "1 $\\Omega$",
+        "0.5 $\\Omega$",
+        "0.25 $\\Omega$",
+        "0.1 $\\Omega$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/2/1, 3)",
+      "keyNote": "Maximum resistance is obtained in series: R———max = 5 $\\times$ (1/5) $\\Omega$ = 1 $\\Omega$."
+    },
+    {
+      "id": "ch11-q63",
+      "qnum": 63,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "The minimum resistance which can be made using five resistors each of resistance 10 $\\Omega$ is:",
+      "options": [
+        "(1/50) $\\Omega$",
+        "(1/5) $\\Omega$",
+        "2 $\\Omega$",
+        "1 $\\Omega$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/2)",
+      "keyNote": "Minimum resistance is obtained in parallel: R———min = 10 / 5 = 2 $\\Omega$."
+    },
+    {
+      "id": "ch11-q64",
+      "qnum": 64,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "In the given circuit, the total resistance between X and Y is:",
+      "options": [
+        "12 $\\Omega$",
+        "4 $\\Omega$",
+        "6 $\\Omega$",
+        "1 $\\Omega$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/3/3)",
+      "keyNote": "The 2 $\\Omega$, 3 $\\Omega$, and 6 $\\Omega$ resistors are connected in parallel between X and Y: 1/R = 1/2 + 1/3 + 1/6 = 1, so R = 1 $\\Omega$.",
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_594.webp"
+    },
+    {
+      "id": "ch11-q65",
+      "qnum": 65,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "Consider the following combinations of resistors:\n{} The combinations having equivalent resistance 1 $\\Omega$ is/are:",
+      "options": [
+        "I and IV",
+        "Only IV",
+        "I and II",
+        "I, II and III"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/4/1–3)",
+      "keyNote": "I: 2$\\parallel$2 = 1 $\\Omega$; II: 3$\\parallel$3$\\parallel$3 = 1 $\\Omega$; III: (2+4)$\\parallel$(3+3) = 6$\\parallel$6 = 3 $\\Omega$; IV: 0.5$\\parallel$0.5 = 0.25 $\\Omega$. Thus I and II give 1 $\\Omega$.",
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_615.webp"
+    },
+    {
+      "id": "ch11-q66",
+      "qnum": 66,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "Four identical resistors of 12 $\\Omega$ each are connected in series to form a square ABCD as shown in the figure. The resistance of the network between the two points 1 and 2 is:",
+      "options": [
+        "48 $\\Omega$",
+        "36 $\\Omega$",
+        "9 $\\Omega$",
+        "6 $\\Omega$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "Between A (point 1) and B (point 2), 12 $\\Omega$ is in parallel with (12+12+12) = 36 $\\Omega$: R = (12 $\\times$ 36)/(12 + 36) = 9 $\\Omega$.",
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_793.webp"
+    },
+    {
+      "id": "ch11-q67",
+      "qnum": 67,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "A piece of wire of resistance 'R' is cut lengthwise into three identical parts. These parts are then connected in parallel. If the equivalent resistance of this combination is R', then the value of R / R' is:",
+      "options": [
+        "1/9",
+        "1/3",
+        "3",
+        "9"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/4/1–3)",
+      "keyNote": "Each part has resistance R/3; in parallel R' = (R/3)/3 = R/9, hence R/R' = 9."
+    },
+    {
+      "id": "ch11-q68",
+      "qnum": 68,
+      "topic": "Resistance of a System of Resistors (Series & Parallel)",
+      "type": "mcq",
+      "question": "The minimum number of identical bulbs of rating 4 V; 6 W, that can work safely with desired brightness, when connected in series with a 240 V mains supply is:",
+      "options": [
+        "20",
+        "40",
+        "60",
+        "80"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/4/1–3)",
+      "keyNote": "In series, voltage divides equally: n = 240 V / 4 V = 60 bulbs."
+    },
+    {
+      "id": "ch11-q111",
+      "qnum": 111,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "An electric iron of 1500 W, 200 V and a flash light of 500 W, 200 V are used in homes. The rating of fuse to be used should be:",
+      "options": [
+        "5 A",
+        "10 A",
+        "15 A",
+        "20 A"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/1/2)",
+      "keyNote": "Total P = 2000 W at 200 V draws I = 2000/200 = 10 A; the fuse rating must be slightly higher than 10 A, i.e., 15 A."
+    },
+    {
+      "id": "ch11-q112",
+      "qnum": 112,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "If the current I through a resistor is increased by 100% (at constant temperature), the increase in power dissipated will be:",
+      "options": [
+        "100%",
+        "200%",
+        "300%",
+        "400%"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/1/3)",
+      "keyNote": "New current I' = 2I, so P' = (2I)$^{2}$R = 4P; percentage increase = (4P $-$ P)/P $\\times$ 100% = 300%."
+    },
+    {
+      "id": "ch11-q113",
+      "qnum": 113,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "A material used for making heating elements of electrical heating devices should have:",
+      "options": [
+        "High resistivity and high melting point.",
+        "High resistivity and low melting point.",
+        "Low resistivity and high melting point.",
+        "Low resistivity and low melting point."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/C/1, 2)",
+      "keyNote": "High resistivity produces more heat (H = I$^{2}$Rt) and high melting point prevents melting at high operating temperatures."
+    },
+    {
+      "id": "ch11-q114",
+      "qnum": 114,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "The resistance of a resistor is reduced to half of its initial value. If other parameters of the electrical circuit remain unaltered, the amount of heat produced in the resistor will become:",
+      "options": [
+        "four times",
+        "two times",
+        "half",
+        "one fourth"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/4/1–3)",
+      "keyNote": "For constant supply voltage V, H = V$^{2}$t/R; halving R doubles the heat produced (two times)."
+    },
+    {
+      "id": "ch11-q115",
+      "qnum": 115,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "An electric kettle consumes 1 kW of electric power when operated at 220 V. The minimum rating of the fuse wire to be used for it is:",
+      "options": [
+        "1 A",
+        "2 A",
+        "4 A",
+        "5 A"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/5/1–3)",
+      "keyNote": "Current I = P/V = 1000/220 $\\approx$ 4.55 A, so minimum safe fuse rating is 5 A."
+    },
+    {
+      "id": "ch11-q116",
+      "qnum": 116,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "An electric iron of resistance 20 $\\Omega$ draws a current of 5 A. The heat developed in the iron in 30 seconds is:",
+      "options": [
+        "15000 J",
+        "6000 J",
+        "1500 J",
+        "3000 J"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/4/1–3)",
+      "keyNote": "By Joule's law, H = I$^{2}$Rt = 5$^{2}$ $\\times$ 20 $\\times$ 30 = 25 $\\times$ 600 = 15000 J."
+    },
+    {
+      "id": "ch11-q117",
+      "qnum": 117,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "An electric bulb is connected to a power supply of 220 V. If the current drawn by the bulb from the supply is 500 mA, the power of the bulb is:",
+      "options": [
+        "11 W",
+        "110 W",
+        "220 W",
+        "1100 W"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/2/1, 3)",
+      "keyNote": "P = V $\\times$ I = 220 V $\\times$ 0.5 A = 110 W."
+    },
+    {
+      "id": "ch11-q118",
+      "qnum": 118,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "An electric bulb is rated 220 V; 11 W. The resistance of its filament when it glows with a power supply of 220 V is:",
+      "options": [
+        "4400 $\\Omega$",
+        "440 $\\Omega$",
+        "400 $\\Omega$",
+        "20 $\\Omega$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/4/1–3)",
+      "keyNote": "R = V$^{2}$/P = (220 $\\times$ 220) / 11 = 4400 $\\Omega$."
+    },
+    {
+      "id": "ch11-q119",
+      "qnum": 119,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "mcq",
+      "question": "An electrical appliance rated 1000 W is operated at 250 V. What current does it draw?",
+      "options": [
+        "0.25 A",
+        "2.5 A",
+        "4.0 A",
+        "10 A"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2027",
+      "keyNote": "I = P/V = 1000 W / 250 V = 4.0 A."
+    },
+    {
+      "id": "ch11-q120",
+      "qnum": 120,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The commercial unit of electric energy is kilowatt hour (kWh).\nReason (R): 1 kWh = 10$^{6}$ joule (J).",
+      "assertion": "The commercial unit of electric energy is kilowatt hour (kWh).",
+      "reason": "1 kWh = 10$^{6}$ joule (J).",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/S/1–3)",
+      "keyNote": "A is true, while R is false because 1 kWh = 1000 W $\\times$ 3600 s = 3.6 $\\times$ 10$^{6}$ J."
+    },
+    {
+      "id": "ch11-q121",
+      "qnum": 121,
+      "topic": "Heating Effect of Electric Current, Joule's Law & Electric Power",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Nichrome is an alloy which is commonly used in electrical heating devices such as electric irons, toasters, etc.\nReason (R): The resistivity of nichrome is high and its resistance decreases with increase in temperature.",
+      "assertion": "Nichrome is an alloy which is commonly used in electrical heating devices such as electric irons, toasters, etc.",
+      "reason": "The resistivity of nichrome is high and its resistance decreases with increase in temperature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/1, 2)",
+      "keyNote": "A is true, while R is false because the resistance of nichrome (a metallic alloy) increases slightly—not decreases—with temperature."
+    }
+  ]
+}

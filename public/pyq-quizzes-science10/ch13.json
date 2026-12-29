@@ -1,0 +1,1123 @@
+{
+  "chapterNum": 13,
+  "slug": "ch13",
+  "title": "Our Environment",
+  "branch": "Biology",
+  "yearRange": "2022–2027",
+  "totalQuestions": 132,
+  "totalMarks": 231,
+  "quizCount": 65,
+  "mcqCount": 44,
+  "arCount": 21,
+  "diagramCount": 2,
+  "questions": [
+    {
+      "id": "ch13-q01",
+      "qnum": 1,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "mcq",
+      "question": "Choose the option giving correct matching of the items given in Column – I & II:",
+      "options": [
+        "A–(iii), B–(i), C–(iv), D–(ii)",
+        "A–(iii), B–(iv), C–(i), D–(ii)",
+        "A–(iii), B–(iv), C–(ii), D–(i)",
+        "A–(iii), B–(i), C–(ii), D–(iv)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/6/3)",
+      "keyNote": "Physical environment = abiotic components (iii); UV = skin cancer (iv); CFCs = ozone depletion (i); decomposers = bacteria and fungi (ii).",
+      "table": {
+        "headers": [
+          "Column – I",
+          "Column – II"
+        ],
+        "rows": [
+          [
+            "A. Physical environment",
+            "(i) Ozone layer depletion"
+          ],
+          [
+            "B. Exposure to UV radiation",
+            "(ii) Bacteria and Fungi"
+          ],
+          [
+            "C. Chlorofluorocarbon compounds",
+            "(iii) Abiotic components"
+          ],
+          [
+            "D. Decomposers",
+            "(iv) Skin Cancer"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch13-q02",
+      "qnum": 2,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "mcq",
+      "question": "Which one of the following is not a natural ecosystem?",
+      "options": [
+        "Pond ecosystem",
+        "Grassland ecosystem",
+        "Forest ecosystem",
+        "Cropland ecosystem"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/5/1, 2, 3; 31/S/2); 2025 (31/1/1)",
+      "keyNote": "A cropland (crop field) is a human-made (artificial) ecosystem; ponds, grasslands and forests are natural."
+    },
+    {
+      "id": "ch13-q03",
+      "qnum": 3,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "mcq",
+      "question": "Other than the abiotic components, which of the given biotic components are not required to make an aquarium with small herbivorous fishes a self-sustaining system?\n{} (i) Aquatic plants and aquatic animals\n{} (ii) Terrestrial plants and terrestrial animals\n{} (iii) Decomposers as bacteria and fungi\n{} (iv) Consumers as clown fishes and sea urchins",
+      "options": [
+        "(i) and (iv)",
+        "(ii) and (iii)",
+        "(i) and (iii)",
+        "(ii) and (iv)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/3/1, 2, 3)",
+      "keyNote": "A freshwater aquarium needs aquatic producers and decomposers, not terrestrial organisms or marine consumers."
+    },
+    {
+      "id": "ch13-q04",
+      "qnum": 4,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "mcq",
+      "question": "Which of the following is not a role of decomposers in the ecosystem?",
+      "options": [
+        "Natural replenishment of soil.",
+        "Enrichment of oxygen in atmosphere.",
+        "Waste decomposition.",
+        "Break-down of dead remains."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Oxygen enrichment is performed by photosynthetic producers (green plants/algae), not by decomposers."
+    },
+    {
+      "id": "ch13-q05",
+      "qnum": 5,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "mcq",
+      "question": "In an ecosystem, the decomposers perform an important role. Select the option indicating the role of decomposers.",
+      "options": [
+        "Convert inorganic materials to simpler forms.",
+        "Break down complex organic substances to simple inorganic substances.",
+        "Break down inorganic substances into organic substances.",
+        "Do not act on organic compounds."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/5/1)",
+      "keyNote": "Decomposers break down complex organic dead remains into simple inorganic nutrients that replenish the soil."
+    },
+    {
+      "id": "ch13-q06",
+      "qnum": 6,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "mcq",
+      "question": "An ecosystem contains maximum number of:",
+      "options": [
+        "Producers",
+        "Herbivores",
+        "Carnivores",
+        "Omnivores"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/5/3)",
+      "keyNote": "Producers form the broad base of an ecosystem and have the greatest number of individuals."
+    },
+    {
+      "id": "ch13-q07",
+      "qnum": 7,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): An ecosystem consists of biotic components and abiotic components.\nReason (R): Biotic and abiotic components play important roles for the sustenance of life and work independently in all ecosystems.",
+      "assertion": "An ecosystem consists of biotic components and abiotic components.",
+      "reason": "Biotic and abiotic components play important roles for the sustenance of life and work independently in all ecosystems.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/6/2)",
+      "keyNote": "Assertion is true; Reason is false because biotic and abiotic components interact continuously, not independently."
+    },
+    {
+      "id": "ch13-q08",
+      "qnum": 8,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Producers are capable of using light energy from the sun to make food available in an ecosystem.\nReason (R): All food chains in an ecosystem start with a producer.",
+      "assertion": "Producers are capable of using light energy from the sun to make food available in an ecosystem.",
+      "reason": "All food chains in an ecosystem start with a producer.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/3/3)",
+      "keyNote": "Both statements are true, but food chains starting with producers is a consequence rather than the cause of photosynthesis."
+    },
+    {
+      "id": "ch13-q09",
+      "qnum": 9,
+      "topic": "Ecosystem — What are its Components? (Biotic, Abiotic, Decomposers & Natural vs Artificial Ecosystems)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): If the lions are removed from a food chain it will not affect the food chain, however if the plants are removed from a food chain it will disturb the ecosystem.\nReason (R): Plants are producers who can make food using sunlight, while lions are consumers.",
+      "assertion": "If the lions are removed from a food chain it will not affect the food chain, however if the plants are removed from a food chain it will disturb the ecosystem.",
+      "reason": "Plants are producers who can make food using sunlight, while lions are consumers.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Removing lions also disturbs the food chain (herbivores overpopulate and overgraze), so Assertion is false while Reason is true."
+    },
+    {
+      "id": "ch13-q26",
+      "qnum": 26,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Study the given figure of a Food web and identify the primary consumer in the food web:",
+      "options": [
+        "Mice and Bear",
+        "Rabbit and Cat",
+        "Rabbit and Fox",
+        "Mice and Rabbit"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/6/1, 2)",
+      "keyNote": "Mice and Rabbit feed directly on producers (Seeds, Plants, Grass), so they are the primary consumers.",
+      "diagram": "pyq-quiz-diagrams-science10/ch13/fig_350.webp"
+    },
+    {
+      "id": "ch13-q27",
+      "qnum": 27,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Identify the food chain in which the organisms of the second trophic level are missing:",
+      "options": [
+        "Grass, goat, lion",
+        "Zooplankton, Phytoplankton, small fish, large fish",
+        "Tiger, grass, snake, frog",
+        "Grasshopper, grass, snake, frog, eagle"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/1/1, 2, 3)",
+      "keyNote": "In 'Tiger, grass, snake, frog', there is no herbivore (primary consumer) to feed on grass."
+    },
+    {
+      "id": "ch13-q28",
+      "qnum": 28,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "A food chain will be more advantageous in terms of energy if it has:",
+      "options": [
+        "2 trophic levels",
+        "3 trophic levels",
+        "4 trophic levels",
+        "5 trophic levels"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/3/1, 2, 3)",
+      "keyNote": "Because 90% of energy is lost at each step, shorter food chains (2 trophic levels) retain maximum energy."
+    },
+    {
+      "id": "ch13-q29",
+      "qnum": 29,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Consider the following statements:\n{} I. Every step in a food chain is called a trophic level.\n{} II. Decomposers convert complex inorganic matter in dead remains of organisms into simple substances that go into the soil.\n{} III. In a food chain, energy level increases from lower trophic level to higher trophic level.\n{} IV. Linkages between various food chains constitute a food web.\n{} The correct statements is/are:",
+      "options": [
+        "I only",
+        "I and IV",
+        "I, II and IV",
+        "II and IV"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/S/1, 3)",
+      "keyNote": "II is false (decomposers break down organic, not inorganic matter) and III is false (energy decreases at higher levels)."
+    },
+    {
+      "id": "ch13-q30",
+      "qnum": 30,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Biomagnification refers to the increase in the:",
+      "options": [
+        "body weight of an organism.",
+        "growth of phytoplanktons.",
+        "amount of harmful chemicals in the successive trophic levels of a food chain.",
+        "number of plants and animals in an area."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/S/1, 2)",
+      "keyNote": "Biological magnification is the progressive accumulation of non-biodegradable toxic chemicals at each successive trophic level."
+    },
+    {
+      "id": "ch13-q31",
+      "qnum": 31,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Which of the following groups do not constitute a food chain?\n{} (i) Wolf, rabbit, grass, lion\n{} (ii) Plankton, man, grasshopper, fish\n{} (iii) Hawk, grass, snake, grasshopper, frog\n{} (iv) Grass, snake, wolf, tiger",
+      "options": [
+        "(i) and (iv)",
+        "(i) and (iii)",
+        "(ii) and (iii)",
+        "(ii) and (iv)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/1/1, 2, 3)",
+      "keyNote": "(ii) mixes aquatic plankton/fish with terrestrial grasshopper, and (iv) lacks a herbivore to eat grass."
+    },
+    {
+      "id": "ch13-q32",
+      "qnum": 32,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "The percentage of solar energy which is not converted into food energy by the leaves of green plants in a terrestrial ecosystem is about:",
+      "options": [
+        "1%",
+        "10%",
+        "90%",
+        "99%"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/1/2, 3)",
+      "keyNote": "Green plants capture only about 1% of incident sunlight, so roughly 99% is not converted into food energy."
+    },
+    {
+      "id": "ch13-q33",
+      "qnum": 33,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "In the food chains given below, select the most efficient food chain in terms of energy:",
+      "options": [
+        "Grass $\\rightarrow$ Grasshopper $\\rightarrow$ Frog $\\rightarrow$ Snake",
+        "Plants $\\rightarrow$ Deer $\\rightarrow$ Lion",
+        "Plants $\\rightarrow$ Man",
+        "Phytoplankton $\\rightarrow$ Zooplankton $\\rightarrow$ Small Fish $\\rightarrow$ Big Fish"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/4/1, 2, 3)",
+      "keyNote": "Plants $\\rightarrow$ Man has only two trophic levels, minimising energy loss between levels."
+    },
+    {
+      "id": "ch13-q34",
+      "qnum": 34,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Which one of the following gets biomagnified at different levels in a food chain?",
+      "options": [
+        "Carbon monoxide",
+        "CFCs",
+        "DDT",
+        "Manure"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/4/1, 2, 3)",
+      "keyNote": "DDT is a non-biodegradable pesticide that accumulates progressively along food chains."
+    },
+    {
+      "id": "ch13-q35",
+      "qnum": 35,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Consider the following food chain:\n{} Grass $\\rightarrow$ Grasshopper $\\rightarrow$ Frog $\\rightarrow$ Snake $\\rightarrow$ Eagle\n{} If the amount of energy available at third trophic level is 50 kJ, the available energy at the producer level was:",
+      "options": [
+        "0.5 kJ",
+        "5 kJ",
+        "500 kJ",
+        "5000 kJ"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/6/1, 3)",
+      "keyNote": "By the 10% law: Frog (T3) = 50 kJ $\\rightarrow$ Grasshopper (T2) = 500 kJ $\\rightarrow$ Grass (T1, producer) = 5000 kJ."
+    },
+    {
+      "id": "ch13-q36",
+      "qnum": 36,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Green plants occupy the first trophic level in every food chain because they:",
+      "options": [
+        "exist over a large area.",
+        "have very less concentration of harmful chemicals.",
+        "have to feed large number of herbivores.",
+        "can synthesize food by photosynthesis."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/6/2)",
+      "keyNote": "Green plants are autotrophs that capture solar energy to synthesize organic food via photosynthesis."
+    },
+    {
+      "id": "ch13-q37",
+      "qnum": 37,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "The organism occupying the fourth trophic level in a food chain operating in grassland is:",
+      "options": [
+        "Green plants",
+        "Frog",
+        "Grasshopper",
+        "Snake"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/S/1, 2, 3)",
+      "keyNote": "Grassland chain: Green plants (T1) $\\rightarrow$ Grasshopper (T2) $\\rightarrow$ Frog (T3) $\\rightarrow$ Snake (T4)."
+    },
+    {
+      "id": "ch13-q38",
+      "qnum": 38,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "In an ecosystem, 10% of energy available for transfer from one trophic level to the next in a food chain is in the form of:",
+      "options": [
+        "heat energy",
+        "chemical energy",
+        "mechanical energy",
+        "light energy"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/S/3)",
+      "keyNote": "Food energy passed from one trophic level to the next is stored as chemical energy in organic matter."
+    },
+    {
+      "id": "ch13-q39",
+      "qnum": 39,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Identify the incorrect statement:\n{} 'The energy available to the producers is maximum' because:",
+      "options": [
+        "It is the first trophic level which absorbs 1% of light energy directly from the source.",
+        "It utilizes most of the chemical energy for its own respiration, growth, reproduction, movement etc.",
+        "It utilizes 10% of light energy and transfers the rest to the next trophic level.",
+        "It transfers only 10% of light energy to the next trophic level."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Producers capture 1% of sunlight and transfer only 10% (not 90%) of stored energy to the next trophic level."
+    },
+    {
+      "id": "ch13-q40",
+      "qnum": 40,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "In the given figure, identify the trophic level having maximum concentration of harmful chemicals.",
+      "options": [
+        "T1",
+        "T5",
+        "T4",
+        "T3"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/2/1, 2, 3)",
+      "keyNote": "Due to biological magnification, the highest trophic level (T5) accumulates the maximum concentration of toxins.",
+      "diagram": "pyq-quiz-diagrams-science10/ch13/fig_1164.webp"
+    },
+    {
+      "id": "ch13-q41",
+      "qnum": 41,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Which of the following limits the number of trophic levels in a food chain?",
+      "options": [
+        "Availability of water",
+        "Deficient food supply",
+        "Decrease in energy at higher levels",
+        "Pollution in air"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/2/1, 2, 3)",
+      "keyNote": "Only 10% of energy passes to each next level, leaving very little usable energy beyond 3–4 trophic levels."
+    },
+    {
+      "id": "ch13-q42",
+      "qnum": 42,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Organisms of a higher trophic level which feed on several types of organisms belonging to a lower trophic level form the:",
+      "options": [
+        "Food web",
+        "Ecosystem",
+        "Ecological pyramid",
+        "Food chain"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/3/1, 2, 3)",
+      "keyNote": "Interconnected feeding relationships across multiple food chains constitute a food web."
+    },
+    {
+      "id": "ch13-q43",
+      "qnum": 43,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "In accumulation of toxic substances at higher trophic levels of an ecosystem through the food chain, which of the following organisms is affected the most?",
+      "options": [
+        "Small aquatic plants",
+        "Human beings",
+        "Small fish",
+        "Large fish"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/3/1, 2, 3)",
+      "keyNote": "Human beings occupy the top level in most food chains, experiencing maximum biological magnification."
+    },
+    {
+      "id": "ch13-q44",
+      "qnum": 44,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "In terms of various trophic levels of a food chain, which of the following organisms belong to the same level?",
+      "options": [
+        "Snake and Grasshopper",
+        "Grass and tree",
+        "Lizard and elephant",
+        "Bacteria and grass"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/4/2)",
+      "keyNote": "Both grass and tree are autotrophs (producers) occupying the first trophic level."
+    },
+    {
+      "id": "ch13-q45",
+      "qnum": 45,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "Examine the given food chains to establish the correct one in an ecosystem:",
+      "options": [
+        "Seed $\\rightarrow$ mouse $\\rightarrow$ snake $\\rightarrow$ deer",
+        "Algae $\\rightarrow$ small fish $\\rightarrow$ large fish $\\rightarrow$ hawk",
+        "Grasshopper $\\rightarrow$ frog $\\rightarrow$ snake $\\rightarrow$ elephant",
+        "Plants $\\rightarrow$ rabbit $\\rightarrow$ deer $\\rightarrow$ wolf"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/8/1 (Re-Exam))",
+      "keyNote": "Algae (producer) $\\rightarrow$ small fish (primary) $\\rightarrow$ large fish (secondary) $\\rightarrow$ hawk (tertiary consumer) is ecologically valid."
+    },
+    {
+      "id": "ch13-q46",
+      "qnum": 46,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "mcq",
+      "question": "A fish living in a pond ecosystem feeds on small aquatic insects (larvae). These insect larvae, in turn, feed on green algae and small photosynthetic bacteria. In this specific food chain, what is the trophic level classification of fish?",
+      "options": [
+        "Producer",
+        "Primary Consumer",
+        "Secondary Consumer",
+        "Tertiary Consumer"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Algae (Producer) $\\rightarrow$ Insect larvae (Primary consumer) $\\rightarrow$ Fish (Secondary consumer, 3rd trophic level)."
+    },
+    {
+      "id": "ch13-q47",
+      "qnum": 47,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The energy which passes to the herbivores does not come back to autotrophs.\nReason (R): The flow of energy in a food chain is unidirectional.",
+      "assertion": "The energy which passes to the herbivores does not come back to autotrophs.",
+      "reason": "The flow of energy in a food chain is unidirectional.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/6/1, 3)",
+      "keyNote": "Energy captured by autotrophs flows only forward to higher trophic levels and never reverts to previous levels."
+    },
+    {
+      "id": "ch13-q48",
+      "qnum": 48,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Accumulation of harmful chemicals is maximum in the organisms at the highest trophic level of a food chain.\nReason (R): Harmful chemicals are sprayed on the crops to protect them from diseases and pests.",
+      "assertion": "Accumulation of harmful chemicals is maximum in the organisms at the highest trophic level of a food chain.",
+      "reason": "Harmful chemicals are sprayed on the crops to protect them from diseases and pests.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/1/1, 2, 3)",
+      "keyNote": "Both statements are true, but spraying pesticides does not explain progressive accumulation (non-degradability does)."
+    },
+    {
+      "id": "ch13-q49",
+      "qnum": 49,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Green plants trap only 1% of the energy of sunlight that falls on their leaves.\nReason (R): All green plants are the producers in a food chain.",
+      "assertion": "Green plants trap only 1% of the energy of sunlight that falls on their leaves.",
+      "reason": "All green plants are the producers in a food chain.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/5/3)",
+      "keyNote": "Both statements are true, but being producers does not explain why capture efficiency is 1%."
+    },
+    {
+      "id": "ch13-q50",
+      "qnum": 50,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Food web is a network of several food chains operating in an ecosystem.\nReason (R): Food web decreases the stability of an ecosystem.",
+      "assertion": "Food web is a network of several food chains operating in an ecosystem.",
+      "reason": "Food web decreases the stability of an ecosystem.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/6/1, 2, 3)",
+      "keyNote": "Assertion is true; Reason is false because alternative feeding paths in a food web increase ecosystem stability."
+    },
+    {
+      "id": "ch13-q51",
+      "qnum": 51,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): There are generally a greater number of individuals at the lower trophic levels of an ecosystem.\nReason (R): The greatest number is of the producers.",
+      "assertion": "There are generally a greater number of individuals at the lower trophic levels of an ecosystem.",
+      "reason": "The greatest number is of the producers.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/2/1, 2, 3)",
+      "keyNote": "Both statements are true, but naming producers as most numerous illustrates rather than explains the energy basis."
+    },
+    {
+      "id": "ch13-q52",
+      "qnum": 52,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Highest percentage of pesticides is found in tertiary consumers in a food chain.\nReason (R): Chemicals / pesticides get accumulated progressively at each trophic level.",
+      "assertion": "Highest percentage of pesticides is found in tertiary consumers in a food chain.",
+      "reason": "Chemicals / pesticides get accumulated progressively at each trophic level.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/4/1, 2, 3)",
+      "keyNote": "Progressive non-biodegradable accumulation (biomagnification) causes peak pesticide levels in top consumers."
+    },
+    {
+      "id": "ch13-q53",
+      "qnum": 53,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The energy transferred to a lion when it eats a deer is only a small fraction of the deer's total energy content.\nReason (R): Energy transfer is efficient at all trophic levels with nearly 90% of energy passed on to the next level.",
+      "assertion": "The energy transferred to a lion when it eats a deer is only a small fraction of the deer's total energy content.",
+      "reason": "Energy transfer is efficient at all trophic levels with nearly 90% of energy passed on to the next level.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/8/1 (Re-Exam))",
+      "keyNote": "Assertion is true ( 10% transferred); Reason is false because 90% is lost and only 10% passes on."
+    },
+    {
+      "id": "ch13-q54",
+      "qnum": 54,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Vulture will always have the least amount of pesticides in a food chain.\nReason (R): Vulture occupies the last trophic level and it gets only 10% of energy of the previous trophic level.",
+      "assertion": "Vulture will always have the least amount of pesticides in a food chain.",
+      "reason": "Vulture occupies the last trophic level and it gets only 10% of energy of the previous trophic level.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Occupying the last trophic level means vulture accumulates the highest (not least) pesticide concentration."
+    },
+    {
+      "id": "ch13-q55",
+      "qnum": 55,
+      "topic": "Food Chains, Food Webs, Trophic Levels, 10% Law of Energy Flow & Biological Magnification",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In an ecosystem, 1% of energy is available for transfer from one trophic level to the next.\nReason (R): An average of 10% of the food eaten by organisms is available for flow in the form of chemical energy.",
+      "assertion": "In an ecosystem, 1% of energy is available for transfer from one trophic level to the next.",
+      "reason": "An average of 10% of the food eaten by organisms is available for flow in the form of chemical energy.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Assertion is false (10%, not 1%, transfers between trophic levels; 1% is sunlight captured by plants); Reason is true."
+    },
+    {
+      "id": "ch13-q87",
+      "qnum": 87,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Consider the following statements about ozone:\n{} (a) Ozone is poisonous gas.\n{} (b) Ozone shields the earth's surface from the infrared radiation from the sun.\n{} (c) Ozone is a product of UV radiations acting on oxygen molecule.\n{} (d) At the lower level of the earth's atmosphere, ozone performs most essential function.\n{} The correct statements are:",
+      "options": [
+        "(a) and (b)",
+        "(a) and (c)",
+        "(b) and (c)",
+        "(b) and (d)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/3/1, 2, 3)",
+      "keyNote": "Ozone is poisonous and formed by UV acting on O$_{2}$ in the upper atmosphere (where it blocks UV, not infrared)."
+    },
+    {
+      "id": "ch13-q88",
+      "qnum": 88,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "United Nations Environment Programme forged an agreement to:",
+      "options": [
+        "control CO$_{2}$ emissions in the environment",
+        "conserve biodiversity",
+        "control water pollution",
+        "reduce CFC production"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/3/2)",
+      "keyNote": "In 1987, UNEP forged an agreement to freeze CFC production at 1986 levels to protect the ozone layer."
+    },
+    {
+      "id": "ch13-q89",
+      "qnum": 89,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Some wastes are given below:\n{} (i) Garden waste\n{} (ii) Ball point pen refills\n{} (iii) Empty medicine bottles made of glass\n{} (iv) Peels of fruits and vegetables\n{} (v) Old cotton shirt\n{} The non-biodegradable wastes among these are:",
+      "options": [
+        "(i) and (ii)",
+        "(ii) and (iii)",
+        "(i), (iv) and (v)",
+        "(i), (iii) and (iv)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/4/1, 2, 3)",
+      "keyNote": "Plastic pen refills (ii) and glass bottles (iii) are non-biodegradable; garden waste, peels and cotton are biodegradable."
+    },
+    {
+      "id": "ch13-q90",
+      "qnum": 90,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Amongst the following groups of materials, the group which contains only biodegradable materials is:",
+      "options": [
+        "Polythene, Soap, Wool",
+        "Plastic, Leather, Grass",
+        "Glass, Aluminium, Neem leaves",
+        "Wood, Leather, Paper"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/S/3)",
+      "keyNote": "Wood, leather and paper are all broken down naturally by biological processes."
+    },
+    {
+      "id": "ch13-q91",
+      "qnum": 91,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "In 1987, an agreement was formulated by the United Nations Environment Programme (UNEP) to freeze the production of \"X\" to prevent depletion of \"Y\". \"X\" and \"Y\" respectively referred here are:",
+      "options": [
+        "Ozone; CFCs",
+        "CFCs; UV rays",
+        "CFCs; Ozone",
+        "UV rays; Diatomic oxygen"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2024",
+      "keyNote": "The 1987 UNEP agreement froze the production of CFCs (X) to prevent depletion of the ozone layer (Y)."
+    },
+    {
+      "id": "ch13-q92",
+      "qnum": 92,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Which of the following features relates to biodegradable substances?",
+      "options": [
+        "Broken down by biological processes",
+        "Remain inert",
+        "Persist in environment for long time",
+        "May harm the ecosystem"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Biodegradable substances are broken down into simpler harmless forms by biological processes (enzymes/microbes)."
+    },
+    {
+      "id": "ch13-q93",
+      "qnum": 93,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Identify from the following a group containing all non-biodegradable substances:",
+      "options": [
+        "Leather, Glass, Plastic",
+        "Cotton, Wood, Nylon",
+        "DDT, Polyester, Glass",
+        "Leather, Silk, Wool"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/1, 2, 3)",
+      "keyNote": "DDT, polyester and glass are all synthetic/inert non-biodegradable materials."
+    },
+    {
+      "id": "ch13-q94",
+      "qnum": 94,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Human activities that are affecting the environment are:",
+      "options": [
+        "minimising the use of chlorofluorocarbons.",
+        "excessive use of disposable cups and plates.",
+        "maximising the use of reusable utensils for eating food and drinking fluids.",
+        "segregating the wastes into biodegradable and non-biodegradable before disposal."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/5/1, 2, 3)",
+      "keyNote": "Excessive use of disposable cups and plates increases waste generation and harms the environment."
+    },
+    {
+      "id": "ch13-q95",
+      "qnum": 95,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "The incorrect statement about ozone is:",
+      "options": [
+        "It is a deadly poisonous gas.",
+        "It shields the surface of the earth from UV radiation from sun.",
+        "It is used as a refrigerant and in fire-extinguishers.",
+        "It is formed by combining oxygen molecule with free oxygen atom."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/6/1, 2)",
+      "keyNote": "CFCs (chlorofluorocarbons) — not ozone — are used as refrigerants and in fire-extinguishers."
+    },
+    {
+      "id": "ch13-q96",
+      "qnum": 96,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "In the following groups of wastes, which group contains only non-biodegradable wastes?",
+      "options": [
+        "Leather footwear, Plastic plate, Polythene bag",
+        "Empty medicine bottle, Milk packet, Aluminium can",
+        "Used tea leaves, Cardboard box, Iron nail",
+        "Plastic Syringes, Newspaper, Ball point pen"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/6/3)",
+      "keyNote": "Glass/plastic medicine bottles, plastic milk packets and aluminium cans are all non-biodegradable."
+    },
+    {
+      "id": "ch13-q97",
+      "qnum": 97,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Which one of the following statements is incorrect about the effect on our environment as a result of our activities?",
+      "options": [
+        "Improvement in our lifestyle has resulted in greater amounts of waste.",
+        "Packaging of materials has resulted in lesser amount of non-biodegradable waste.",
+        "Use of disposable cups/kulhads results in loss of fertile topsoil.",
+        "Harmful wastes that are non-biodegradable persist in the environment for a long time."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/S/1, 2)",
+      "keyNote": "Modern packaging has increased (not lessened) the amount of non-biodegradable waste."
+    },
+    {
+      "id": "ch13-q98",
+      "qnum": 98,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Which of the following group is not 'biodegradable'?",
+      "options": [
+        "Vegetable peels, dead leaves, paper",
+        "Cow dung, leather bag, water",
+        "Polythene bag, rubber band, ball pen",
+        "Paper, fruits, bones"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/1/1, 2, 3)",
+      "keyNote": "Polythene bags, synthetic rubber bands and plastic ball pens are non-biodegradable."
+    },
+    {
+      "id": "ch13-q99",
+      "qnum": 99,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Given below are some of the statements regarding our environment:\n{} (i) Change in our life-styles have resulted in greater amounts of waste material generation.\n{} (ii) Changes in attitude have resulted in use of more disposable things.\n{} (iii) Changes in packaging has resulted in much of our waste becoming non-biodegradable.\n{} (iv) Organic farming.\n{} Which amongst these is not leading to any damage of environment?",
+      "options": [
+        "(i), (ii), (iii)",
+        "(iv)",
+        "(i) and (iii)",
+        "(ii) and (iv)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/4/1, 2, 3)",
+      "keyNote": "Organic farming avoids synthetic chemical pesticides and fertilizers, preventing environmental damage."
+    },
+    {
+      "id": "ch13-q100",
+      "qnum": 100,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Which of the following is a non-biodegradable pollutant?",
+      "options": [
+        "Paper",
+        "DDT",
+        "Wood",
+        "Vegetable peel"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/5/1, 2, 3)",
+      "keyNote": "DDT is a synthetic non-biodegradable chemical pollutant; paper, wood and vegetable peels are biodegradable."
+    },
+    {
+      "id": "ch13-q101",
+      "qnum": 101,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Select the incorrect statement from the following:",
+      "options": [
+        "Ozone is a molecule formed by three atoms of oxygen.",
+        "Ozone shields earth's surface from harmful infrared radiations.",
+        "CFCs are linked to decline of O$_{3}$ layer in our atmosphere.",
+        "Ozone at higher levels is a product of UV radiations acting on oxygen molecule."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/5/3)",
+      "keyNote": "Ozone shields the Earth's surface from harmful ultraviolet (UV) radiations, not infrared radiations."
+    },
+    {
+      "id": "ch13-q102",
+      "qnum": 102,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Which are the correct statements related to ozone?\n{} (i) Ozone layer helps in increasing the UV radiations reaching earth.\n{} (ii) Ozone is a deadly poison.\n{} (iii) Ozone layer shields the earth from UV radiations.\n{} (iv) Ozone layer prevents UV rays which cause skin cancer.\n{} (v) Ozone is formed with the help of Chlorofluorocarbons.",
+      "options": [
+        "(i), (ii), (iii)",
+        "(ii), (iii), (iv)",
+        "(iii), (iv), (v)",
+        "(i), (iv), (v)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Statements (ii), (iii) and (iv) are correct; ozone blocks UV rays and CFCs deplete (not form) ozone."
+    },
+    {
+      "id": "ch13-q103",
+      "qnum": 103,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "mcq",
+      "question": "Which of the following human activities has resulted in an increase of non-biodegradable substances?",
+      "options": [
+        "Organic farming",
+        "Increase in tree plantation",
+        "Use of plastic as packaging material",
+        "Composting of kitchen waste"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Using non-biodegradable plastic for packaging directly increases persistent waste."
+    },
+    {
+      "id": "ch13-q104",
+      "qnum": 104,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The waste we generate daily may be biodegradable or non-biodegradable.\nReason (R): The waste generated, if not disposed off properly, may cause serious environmental problems.",
+      "assertion": "The waste we generate daily may be biodegradable or non-biodegradable.",
+      "reason": "The waste generated, if not disposed off properly, may cause serious environmental problems.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/3/1)",
+      "keyNote": "Both statements are true, but improper disposal impact does not explain the classification of waste."
+    },
+    {
+      "id": "ch13-q105",
+      "qnum": 105,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Oxygen is essential for all aerobic forms of life.\nReason (R): Free oxygen atoms combine with molecular oxygen to form ozone.",
+      "assertion": "Oxygen is essential for all aerobic forms of life.",
+      "reason": "Free oxygen atoms combine with molecular oxygen to form ozone.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/4/1, 2, 3)",
+      "keyNote": "Both statements are independently true, but ozone formation does not explain why aerobic life needs oxygen."
+    },
+    {
+      "id": "ch13-q106",
+      "qnum": 106,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Ozone layer protects the surface of the Earth from harmful UV radiations.\nReason (R): Chlorofluorocarbons (CFCs) are responsible for depletion of ozone layer.",
+      "assertion": "Ozone layer protects the surface of the Earth from harmful UV radiations.",
+      "reason": "Chlorofluorocarbons (CFCs) are responsible for depletion of ozone layer.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/5/1, 2)",
+      "keyNote": "Both statements are true, but CFC-driven depletion does not explain how ozone shields against UV radiation."
+    },
+    {
+      "id": "ch13-q107",
+      "qnum": 107,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Ozone (O$_{3}$) is a molecule formed by the three atoms of oxygen.\nReason (R): Ozone shields the surface of the Earth from ultraviolet (UV) radiation from the Sun.",
+      "assertion": "Ozone (O$_{3}$) is a molecule formed by the three atoms of oxygen.",
+      "reason": "Ozone shields the surface of the Earth from ultraviolet (UV) radiation from the Sun.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/S/1, 2, 3)",
+      "keyNote": "Both statements are true, but its UV-shielding function does not explain its triatomic molecular formula."
+    },
+    {
+      "id": "ch13-q108",
+      "qnum": 108,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Biodegradable substances result in the formation of compost and natural replenishment.\nReason (R): It is due to breakdown of complex inorganic substances into simple organic substances.",
+      "assertion": "Biodegradable substances result in the formation of compost and natural replenishment.",
+      "reason": "It is due to breakdown of complex inorganic substances into simple organic substances.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Assertion is true; Reason is false because decomposers break down complex organic matter into simple inorganic substances."
+    },
+    {
+      "id": "ch13-q109",
+      "qnum": 109,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The amount of ozone in the atmosphere began to drop sharply in the 1980s.\nReason (R): The oxygen atoms combine with molecular oxygen to form ozone.",
+      "assertion": "The amount of ozone in the atmosphere began to drop sharply in the 1980s.",
+      "reason": "The oxygen atoms combine with molecular oxygen to form ozone.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/1/1, 2, 3)",
+      "keyNote": "Both statements are true, but ozone formation does not explain the sharp 1980s drop caused by CFCs."
+    },
+    {
+      "id": "ch13-q110",
+      "qnum": 110,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Use of jute bags for shopping reduces pollution.\nReason (R): Jute is biodegradable and its bag may be reused as and when needed.",
+      "assertion": "Use of jute bags for shopping reduces pollution.",
+      "reason": "Jute is biodegradable and its bag may be reused as and when needed.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/3/1, 2, 3)",
+      "keyNote": "Biodegradability and reusability of jute directly explain why jute bags reduce plastic pollution."
+    },
+    {
+      "id": "ch13-q111",
+      "qnum": 111,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Ozone at higher levels of atmosphere is a product of UV radiation acting on oxygen molecule.\nReason (R): The higher energy of UV splits apart some molecular O$_{2}$.",
+      "assertion": "Ozone at higher levels of atmosphere is a product of UV radiation acting on oxygen molecule.",
+      "reason": "The higher energy of UV splits apart some molecular O$_{2}$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/1/3)",
+      "keyNote": "High-energy UV splits O$_{2}$ into free O atoms, which then combine with O$_{2}$ molecules to form ozone (O$_{3}$)."
+    },
+    {
+      "id": "ch13-q112",
+      "qnum": 112,
+      "topic": "How Do Our Activities Affect the Environment? (Ozone Layer Depletion & Managing Garbage)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Ozone (O$_{3}$) gas at higher levels of atmosphere is a product of UV radiation acting on Oxygen (O$_{2}$).\nReason (R): The amount of ozone in the atmosphere began to drop sharply in 1980s.",
+      "assertion": "Ozone (O$_{3}$) gas at higher levels of atmosphere is a product of UV radiation acting on Oxygen (O$_{2}$).",
+      "reason": "The amount of ozone in the atmosphere began to drop sharply in 1980s.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/3/2)",
+      "keyNote": "Both statements are true, but the 1980s depletion does not explain how UV forms ozone."
+    }
+  ]
+}

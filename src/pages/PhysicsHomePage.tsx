@@ -632,11 +632,7 @@ export const PhysicsHomePage: React.FC<PhysicsHomePageProps> = ({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={onOpenPyqBank}
-                    className="group rounded-[24px] p-6 border border-emerald-200/80 dark:border-emerald-400/25 bg-white/92 dark:bg-[#0b1222]/78 dark:backdrop-blur-xl hover:border-emerald-400 dark:hover:border-emerald-400/50 shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all text-left flex flex-col justify-between gap-4 cursor-pointer"
-                  >
+                  <div className="group rounded-[24px] p-6 border border-emerald-200/80 dark:border-emerald-400/25 bg-white/92 dark:bg-[#0b1222]/78 dark:backdrop-blur-xl hover:border-emerald-400 dark:hover:border-emerald-400/50 shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all text-left flex flex-col justify-between gap-4">
                     <div className="space-y-2">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-400/30 font-sans text-[10.5px] font-bold uppercase tracking-wider tabular-nums text-emerald-800 dark:text-emerald-200">
                         14 Chapters · 1,121 Qs
@@ -648,10 +644,22 @@ export const PhysicsHomePage: React.FC<PhysicsHomePageProps> = ({
                         30 official CBSE Set-1 papers organized topic-wise across NCERT Class XII Physics &amp; Class X Science.
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                      Open PYQ Bank <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                    </span>
-                  </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={onOpenPyqBank}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer"
+                      >
+                        Open PYQ Bank <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                      <Link
+                        to="/pyq-bank/class-10-science"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 border border-emerald-200/80 dark:border-emerald-400/30 text-[11px] font-bold text-emerald-800 dark:text-emerald-200 transition-colors whitespace-nowrap"
+                      >
+                        Science X (086) →
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </section>
 

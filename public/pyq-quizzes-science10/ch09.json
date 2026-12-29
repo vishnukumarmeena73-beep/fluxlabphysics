@@ -1,0 +1,601 @@
+{
+  "chapterNum": 9,
+  "slug": "ch09",
+  "title": "Light – Reflection and Refraction",
+  "branch": "Physics",
+  "yearRange": "2022–2027",
+  "totalQuestions": 118,
+  "totalMarks": 289,
+  "quizCount": 36,
+  "mcqCount": 32,
+  "arCount": 4,
+  "diagramCount": 2,
+  "questions": [
+    {
+      "id": "ch09-q01",
+      "qnum": 1,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "A student wants to obtain an erect image of an object using a concave mirror of 10 cm focal length. What will be the distance of the object from the mirror?",
+      "options": [
+        "Less than 10 cm",
+        "10 cm",
+        "Between 10 cm and 20 cm",
+        "More than 20 cm"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/6/1)",
+      "keyNote": "A concave mirror forms a virtual and erect image only when the object lies between the pole and the principal focus (u < f = 10 cm)."
+    },
+    {
+      "id": "ch09-q02",
+      "qnum": 2,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "In torch lights and headlights of vehicles, the bulb is placed:",
+      "options": [
+        "between the pole and the focus of the reflector.",
+        "very near to the focus of the reflector.",
+        "between the focus and centre of curvature of the reflector.",
+        "at the centre of curvature of the reflector."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/6/3)",
+      "keyNote": "Placing the bulb at or very near the principal focus of a concave reflector produces a powerful parallel beam of light."
+    },
+    {
+      "id": "ch09-q03",
+      "qnum": 3,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "An object is placed in front of a convex mirror. Its image is formed:",
+      "options": [
+        "at a distance equal to the object distance in front of the mirror.",
+        "at twice the distance of the object in front of the mirror.",
+        "half the distance of the object in front of the mirror.",
+        "behind the mirror and its position varies according to the object distance."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2024",
+      "keyNote": "A convex mirror always forms a virtual, erect, diminished image behind the mirror between P and F, shifting with object distance."
+    },
+    {
+      "id": "ch09-q04",
+      "qnum": 4,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "In the following cases, a ray is incident on a concave mirror. In which case is the angle of incidence equal to zero?",
+      "options": [
+        "A ray parallel to the principal axis.",
+        "A ray passing through the centre of curvature and incident obliquely.",
+        "A ray passing through the principal focus and incident obliquely.",
+        "A ray incident obliquely to the principal axis, at the pole of the mirror."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2025",
+      "keyNote": "A ray passing through the centre of curvature strikes the concave mirror along the normal (perpendicular to the surface), so angle of incidence i = 0$^\\circ$."
+    },
+    {
+      "id": "ch09-q05",
+      "qnum": 5,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "Mirror `X' is used to concentrate sunlight in a solar furnace and Mirror `Y' is fitted on the side of a vehicle to see the traffic behind the driver. Which of the following statements are true for the two mirrors?\n{} (i) The image formed by mirror `X' is real, diminished and at its focus.\n{} (ii) The image formed by mirror `Y' is virtual, diminished and erect.\n{} (iii) The image formed by mirror `X' is virtual, diminished and erect.\n{} (iv) The image formed by mirror `Y' is real, diminished and at its focus.",
+      "options": [
+        "(i) and (ii)",
+        "(ii) and (iii)",
+        "(iii) and (iv)",
+        "(i) and (iv)"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "Mirror X is concave (converges sun's rays to a real, diminished image at F) and Mirror Y is convex (forms a virtual, erect, diminished rear-view image)."
+    },
+    {
+      "id": "ch09-q06",
+      "qnum": 6,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "In order to obtain large images of the teeth of patients, the dentist holds the concave mirror in such a manner that the teeth are positioned:",
+      "options": [
+        "at the focus of the mirror.",
+        "between pole and focus of the mirror.",
+        "between focus and centre of curvature of the mirror.",
+        "at the centre of curvature of the mirror."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "When the teeth lie between P and F of a concave mirror, a virtual, erect and enlarged image is formed."
+    },
+    {
+      "id": "ch09-q07",
+      "qnum": 7,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "Identify from the following the ray diagram which shows the correct path of the reflected ray for the ray incident on a concave mirror as shown:",
+      "options": [
+        "(A)",
+        "(B)",
+        "(C)",
+        "(D)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/6/1–3)",
+      "keyNote": "A ray incident parallel to the principal axis of a concave mirror passes through the principal focus F after reflection, shown correctly in diagram (C).",
+      "diagram": "pyq-quiz-diagrams-science10/ch09/fig_1039.webp"
+    },
+    {
+      "id": "ch09-q08",
+      "qnum": 8,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "An optical device which always produces images of magnification m = +1 is:",
+      "options": [
+        "Plane mirror",
+        "Convex mirror",
+        "Concave mirror",
+        "Convex lens"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/S/1–3)",
+      "keyNote": "A plane mirror always forms a virtual, erect image of the exact same size as the object (m = +1)."
+    },
+    {
+      "id": "ch09-q09",
+      "qnum": 9,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "Concave mirror finds its application in which of the following cases?",
+      "options": [
+        "A solar furnace",
+        "A rear-view mirror in vehicles",
+        "To view full size erect image of distant tall buildings",
+        "To produce divergent beam of light"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/S/3)",
+      "keyNote": "Large concave mirrors converge sunlight to a point to produce intense heat in solar furnaces."
+    },
+    {
+      "id": "ch09-q10",
+      "qnum": 10,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "Arnav was making notes and he wrote down the following statements from his understanding of reflection from curved surfaces:\n{} I. Concave mirrors can produce both real and virtual images depending on the position of the object.\n{} II. Convex mirrors always produce real, inverted images regardless of the object's position.\n{} III. In both concave and convex mirrors, the image location can be determined using the mirror formula 1/f = 1/v + 1/u, where f is the focal length, v is the image distance, and u is the object distance.\n{} Choose from the following the correct option that lists the correct statements about reflection from curved surfaces:",
+      "options": [
+        "I and II",
+        "I, II and III",
+        "II and III",
+        "I and III"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Statements I and III are correct; II is false because convex mirrors always form virtual, erect, diminished images."
+    },
+    {
+      "id": "ch09-q11",
+      "qnum": 11,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "Pushkar was studying a light phenomenon and wrote down the following statements in that context:\n{} (i) A concave mirror can be used as a shaving mirror because it can form an enlarged, virtual image when the object is placed between the pole and focus.\n{} (ii) A convex lens always forms real, inverted images, regardless of the position of the object.\n{} (iii) The relationship between object distance (u), image distance (v) and focal length (f) of a lens is given by 1/f = 1/v – 1/u.\n{} Choose the option enlisting all the correct statements:",
+      "options": [
+        "(i) and (ii)",
+        "(i) and (iii)",
+        "(ii) and (iii)",
+        "(i), (ii) and (iii)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/7/1 Re-Exam)",
+      "keyNote": "Statements (i) and (iii) are correct; (ii) is false because a convex lens forms a virtual, erect, magnified image when the object is between O and F1."
+    },
+    {
+      "id": "ch09-q12",
+      "qnum": 12,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "When a convergent beam of light is incident on a convex mirror, the reflected rays appear to be coming from a point 20 cm behind the mirror and retrace their path. The focal length of the mirror is:",
+      "options": [
+        "20 cm",
+        "10 cm",
+        "40 cm",
+        "30 cm"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/8/1 Re-Exam)",
+      "keyNote": "Rays directed towards the centre of curvature C retrace their path; hence R = 20 cm and focal length f = R/2 = 10 cm."
+    },
+    {
+      "id": "ch09-q13",
+      "qnum": 13,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "mcq",
+      "question": "In the given ray diagram, the values of the angle of incidence and the angle of reflection are:",
+      "options": [
+        "i = 50$^\\circ$, r = 40$^\\circ$",
+        "i = 40$^\\circ$, r = 50$^\\circ$",
+        "i = 40$^\\circ$, r = 40$^\\circ$",
+        "i = 50$^\\circ$, r = 50$^\\circ$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/8/1 Re-Exam)",
+      "keyNote": "The glancing angle with the mirror surface is 40$^\\circ$, so angle of incidence i = 90$^\\circ$ – 40$^\\circ$ = 50$^\\circ$, and by the law of reflection r = i = 50$^\\circ$.",
+      "diagram": "pyq-quiz-diagrams-science10/ch09/fig_1605.webp"
+    },
+    {
+      "id": "ch09-q14",
+      "qnum": 14,
+      "topic": "Topic 1: Reflection of Light & Spherical Mirrors (Image Formation & Uses)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): A convex mirror always forms an image behind it and the image formed is virtual.\nReason (R): According to the sign convention, the focal length of a convex mirror is positive.",
+      "assertion": "A convex mirror always forms an image behind it and the image formed is virtual.",
+      "reason": "According to the sign convention, the focal length of a convex mirror is positive.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Both A and R are true, but positive focal length is a sign-convention property rather than the physical explanation for virtual image formation."
+    },
+    {
+      "id": "ch09-q33",
+      "qnum": 33,
+      "topic": "Topic 2: Mirror Formula, Magnification & Sign Convention (Numericals)",
+      "type": "mcq",
+      "question": "An object is placed in front of a convex mirror at infinity. According to the New Cartesian Sign Convention, the sign of the focal length and the sign of the image distance in this case are respectively:",
+      "options": [
+        "+, –",
+        "–, +",
+        "–, –",
+        "+, +"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/2/1–3)",
+      "keyNote": "For a convex mirror, both principal focus F and virtual image lie behind the mirror (along +x axis), so both f and v are positive (+, +)."
+    },
+    {
+      "id": "ch09-q34",
+      "qnum": 34,
+      "topic": "Topic 2: Mirror Formula, Magnification & Sign Convention (Numericals)",
+      "type": "mcq",
+      "question": "To obtain a magnification of +2 with a concave mirror of radius of curvature 60 cm, the object distance must be:",
+      "options": [
+        "–90 cm",
+        "–45 cm",
+        "–30 cm",
+        "–15 cm"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/6/2)",
+      "keyNote": "f = –30 cm; m = –v/u = +2 $\\Rightarrow$ v = –2u. Using 1/v + 1/u = 1/f: 1/(–2u) + 1/u = 1/(–30) $\\Rightarrow$ 1/(2u) = –1/30 $\\Rightarrow$ u = –15 cm."
+    },
+    {
+      "id": "ch09-q35",
+      "qnum": 35,
+      "topic": "Topic 2: Mirror Formula, Magnification & Sign Convention (Numericals)",
+      "type": "mcq",
+      "question": "The image formed by a concave mirror of focal length 50 cm is real and of magnification –1. In this case the distance between the object and its own image is:",
+      "options": [
+        "50 cm",
+        "100 cm",
+        "200 cm",
+        "Zero"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/S/1–3)",
+      "keyNote": "For m = –1, both object and real image lie at the centre of curvature C (2f = 100 cm), so the distance between them is zero."
+    },
+    {
+      "id": "ch09-q36",
+      "qnum": 36,
+      "topic": "Topic 2: Mirror Formula, Magnification & Sign Convention (Numericals)",
+      "type": "mcq",
+      "question": "An object is placed at a distance of 30 cm from the pole of a concave mirror. If its real and inverted image is formed at 60 cm in front of the mirror, the focal length of the mirror is:",
+      "options": [
+        "–15 cm",
+        "–20 cm",
+        "+20 cm",
+        "+15 cm"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "u = –30 cm, v = –60 cm $\\Rightarrow$ 1/f = 1/(–60) + 1/(–30) = –3/60 = –1/20 $\\Rightarrow$ f = –20 cm."
+    },
+    {
+      "id": "ch09-q37",
+      "qnum": 37,
+      "topic": "Topic 2: Mirror Formula, Magnification & Sign Convention (Numericals)",
+      "type": "mcq",
+      "question": "A candle flame is placed in front of the reflecting surface of a convex mirror of focal length f. If the distance of the flame from the pole of the mirror is `f', its image is formed:",
+      "options": [
+        "at infinite distance from the mirror",
+        "behind the mirror at the principal focus",
+        "behind the mirror at a distance 2f",
+        "behind the mirror at a distance f/2"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/3/3)",
+      "keyNote": "For a convex mirror, u = –f and focal length = +f $\\Rightarrow$ 1/v = 1/f – 1/(–f) = 2/f $\\Rightarrow$ v = +f/2 (behind the mirror)."
+    },
+    {
+      "id": "ch09-q38",
+      "qnum": 38,
+      "topic": "Topic 2: Mirror Formula, Magnification & Sign Convention (Numericals)",
+      "type": "mcq",
+      "question": "A 5 cm long rod is placed vertically in front of a concave mirror. If its 5 cm long image is formed at 20 cm in front of the mirror, the focal length of the mirror is:",
+      "options": [
+        "–20 cm",
+        "–10 cm",
+        "–5 cm",
+        "20 cm"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/S/1)",
+      "keyNote": "Same-sized real image in front of a concave mirror forms at C (R = 20 cm), so f = –R/2 = –10 cm."
+    },
+    {
+      "id": "ch09-q39",
+      "qnum": 39,
+      "topic": "Topic 2: Mirror Formula, Magnification & Sign Convention (Numericals)",
+      "type": "mcq",
+      "question": "From the following options choose the one which gives negative magnification greater than one:",
+      "options": [
+        "Concave mirror; Nature of image – real",
+        "Concave mirror; Nature of image – virtual",
+        "Convex mirror; Nature of image – real",
+        "Convex mirror; Nature of image – virtual"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/2/1–3)",
+      "keyNote": "Negative magnification signifies a real, inverted image; a concave mirror gives |m| > 1 when the object is between F and C."
+    },
+    {
+      "id": "ch09-q40",
+      "qnum": 40,
+      "topic": "Topic 2: Mirror Formula, Magnification & Sign Convention (Numericals)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): A point object is placed at a distance of 26 cm from a convex mirror of focal length 26 cm. The image will not form at infinity.\nReason (R): For the above given system the equation 1/f = 1/v + 1/u gives v = $\\infty$.",
+      "assertion": "A point object is placed at a distance of 26 cm from a convex mirror of focal length 26 cm. The image will not form at infinity.",
+      "reason": "For the above given system the equation 1/f = 1/v + 1/u gives v = $\\infty$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2026",
+      "keyNote": "A is true (u = –26 cm, f = +26 cm $\\Rightarrow$ 1/v = 1/26 – 1/(–26) = 2/26 $\\Rightarrow$ v = +13 cm, not $\\infty$); hence R is false."
+    },
+    {
+      "id": "ch09-q53",
+      "qnum": 53,
+      "topic": "Topic 3: Refraction of Light, Glass Slab & Refractive Index",
+      "type": "mcq",
+      "question": "The speed of light in vacuum is 3 $\\times$ 10$^{8}$ m/s. If the speed of light in a medium is 2.25 $\\times$ 10$^{8}$ m/s, the absolute refractive index of the medium is:",
+      "options": [
+        "7/6",
+        "5/4",
+        "4/3",
+        "3/2"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/2/3)",
+      "keyNote": "n = c / v = (3 $\\times$ 10$^{8}$) / (2.25 $\\times$ 10$^{8}$) = 300 / 225 = 4/3."
+    },
+    {
+      "id": "ch09-q54",
+      "qnum": 54,
+      "topic": "Topic 3: Refraction of Light, Glass Slab & Refractive Index",
+      "type": "mcq",
+      "question": "Absolute refractive index of glass and water is 3/2 and 4/3 respectively. If the speed of light in glass is 2 $\\times$ 10$^{8}$ m/s, the speed of light in water is:",
+      "options": [
+        "(9/4) $\\times$ 10$^{8}$ m/s",
+        "(5/2) $\\times$ 10$^{8}$ m/s",
+        "(7/3) $\\times$ 10$^{8}$ m/s",
+        "(16/9) $\\times$ 10$^{8}$ m/s"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/4/1–3), 2025 (31/3/1, 2)",
+      "keyNote": "c = n———g $\\times$ v———g = (3/2) $\\times$ 2 $\\times$ 10$^{8}$ = 3 $\\times$ 10$^{8}$ m/s; hence v———w = c / n———w = (3 $\\times$ 10$^{8}$) / (4/3) = (9/4) $\\times$ 10$^{8}$ m/s."
+    },
+    {
+      "id": "ch09-q55",
+      "qnum": 55,
+      "topic": "Topic 3: Refraction of Light, Glass Slab & Refractive Index",
+      "type": "mcq",
+      "question": "The colour of light for which the refractive index of glass is minimum, is:",
+      "options": [
+        "Red",
+        "Yellow",
+        "Green",
+        "Violet"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/5/1–3), 2025 (31/S/2)",
+      "keyNote": "Red light has the longest wavelength and highest speed in glass, so glass has the minimum refractive index for red light."
+    },
+    {
+      "id": "ch09-q56",
+      "qnum": 56,
+      "topic": "Topic 3: Refraction of Light, Glass Slab & Refractive Index",
+      "type": "mcq",
+      "question": "If the absolute refractive indices of two media X and Y are 6/5 and 4/3 respectively, then the refractive index of Y with respect to X will be:",
+      "options": [
+        "10/9",
+        "9/10",
+        "9/8",
+        "8/9"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "n———YX = n———Y / n———X = (4/3) / (6/5) = 20/18 = 10/9."
+    },
+    {
+      "id": "ch09-q57",
+      "qnum": 57,
+      "topic": "Topic 3: Refraction of Light, Glass Slab & Refractive Index",
+      "type": "mcq",
+      "question": "An optical device `X' is placed obliquely in the path of a narrow parallel beam of light. If the emergent beam gets displaced laterally, the device `X' is:",
+      "options": [
+        "plane mirror",
+        "convex lens",
+        "glass slab",
+        "glass prism"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/4/1–3)",
+      "keyNote": "Refraction through two parallel faces of a rectangular glass slab produces an emergent ray parallel to the incident ray, shifted laterally."
+    },
+    {
+      "id": "ch09-q58",
+      "qnum": 58,
+      "topic": "Topic 3: Refraction of Light, Glass Slab & Refractive Index",
+      "type": "assertion-reason",
+      "question": "Assertion (A): For a medium of given refractive index, the value of the angle of refraction corresponding to an angle of incidence is not a constant.\nReason (R): With change in angle of incidence, the value of angle of refraction changes. Hence, the ratio of sine of angle of incidence to sine of angle of refraction remains constant.",
+      "assertion": "For a medium of given refractive index, the value of the angle of refraction corresponding to an angle of incidence is not a constant.",
+      "reason": "With change in angle of incidence, the value of angle of refraction changes. Hence, the ratio of sine of angle of incidence to sine of angle of refraction remains constant.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/7/1 Re-Exam)",
+      "keyNote": "Both A and R are true, and R explains A via Snell's law: r varies with i so that sin i / sin r remains constant for a given pair of media."
+    },
+    {
+      "id": "ch09-q59",
+      "qnum": 59,
+      "topic": "Topic 3: Refraction of Light, Glass Slab & Refractive Index",
+      "type": "assertion-reason",
+      "question": "Assertion (A): The apparent depth of a coin in water is less than its real depth.\nReason (R): Light bends away from the normal when it travels from water to air.",
+      "assertion": "The apparent depth of a coin in water is less than its real depth.",
+      "reason": "Light bends away from the normal when it travels from water to air.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Both A and R are true, and R directly explains why rays from a submerged coin appear to come from a shallower point when viewed from air."
+    },
+    {
+      "id": "ch09-q81",
+      "qnum": 81,
+      "topic": "Topic 4: Spherical Lenses, Lens Formula, Magnification & Power of a Lens",
+      "type": "mcq",
+      "question": "When an object is placed beyond 2F of a convex lens, the nature of the image formed is:",
+      "options": [
+        "Real, inverted and diminished",
+        "Real, erect and magnified",
+        "Virtual, erect and magnified",
+        "Real, inverted and magnified"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/C/1–3)",
+      "keyNote": "An object beyond 2F1 of a convex lens forms a real, inverted and diminished image between F2 and 2F2."
+    },
+    {
+      "id": "ch09-q82",
+      "qnum": 82,
+      "topic": "Topic 4: Spherical Lenses, Lens Formula, Magnification & Power of a Lens",
+      "type": "mcq",
+      "question": "At what distance from a convex lens should an object be placed to get an image of the same size as that of the object on a screen?",
+      "options": [
+        "Beyond twice the focal length of the lens.",
+        "At the principal focus of the lens.",
+        "At twice the focal length of the lens.",
+        "Between the optical centre of the lens and its principal focus."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/1/1–3)",
+      "keyNote": "A convex lens forms a real, inverted, same-sized image on a screen when the object is placed at 2F."
+    },
+    {
+      "id": "ch09-q83",
+      "qnum": 83,
+      "topic": "Topic 4: Spherical Lenses, Lens Formula, Magnification & Power of a Lens",
+      "type": "mcq",
+      "question": "How will the image formed by a convex lens be affected, if the upper half of the lens is wrapped with a black paper?",
+      "options": [
+        "The size of the image formed will be one-half of the size of the image due to complete lens.",
+        "The image of upper half of the object will not be formed.",
+        "The brightness of the image will reduce.",
+        "The lower half of the inverted image will not be formed."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/5/1–3)",
+      "keyNote": "The uncovered lower half still refracts rays from the entire object to form a complete image, but with reduced brightness (intensity)."
+    },
+    {
+      "id": "ch09-q84",
+      "qnum": 84,
+      "topic": "Topic 4: Spherical Lenses, Lens Formula, Magnification & Power of a Lens",
+      "type": "mcq",
+      "question": "To get an image of magnification –1 on a screen using a lens of focal length 20 cm, the object distance must be:",
+      "options": [
+        "Less than 20 cm",
+        "30 cm",
+        "40 cm",
+        "80 cm"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/4/1–3)",
+      "keyNote": "A real image of magnification –1 is formed by a convex lens at u = 2f = 2 $\\times$ 20 cm = 40 cm."
+    },
+    {
+      "id": "ch09-q85",
+      "qnum": 85,
+      "topic": "Topic 4: Spherical Lenses, Lens Formula, Magnification & Power of a Lens",
+      "type": "mcq",
+      "question": "A convex lens of focal length 15 cm is forming a real image. If the size of image is same as the size of object, then position of object and position of image will be, respectively:",
+      "options": [
+        "–15 cm and –15 cm from lens",
+        "–15 cm and +15 cm from lens",
+        "–30 cm and +30 cm from lens",
+        "–30 cm and –30 cm from lens"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/1/1–3)",
+      "keyNote": "Same-sized real image occurs at 2f: u = –2f = –30 cm and v = +2f = +30 cm."
+    },
+    {
+      "id": "ch09-q86",
+      "qnum": 86,
+      "topic": "Topic 4: Spherical Lenses, Lens Formula, Magnification & Power of a Lens",
+      "type": "mcq",
+      "question": "Rays from the sun converge at a point 25 cm behind a convex lens. The distance at which an object should be placed in front of the lens to get a virtual image, is:",
+      "options": [
+        "20 cm",
+        "40 cm",
+        "50 cm",
+        "More than 50 cm"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/5/1–3)",
+      "keyNote": "Focal length f = 25 cm; to obtain a virtual image with a convex lens, the object must be placed at u < f (20 cm < 25 cm)."
+    },
+    {
+      "id": "ch09-q87",
+      "qnum": 87,
+      "topic": "Topic 4: Spherical Lenses, Lens Formula, Magnification & Power of a Lens",
+      "type": "mcq",
+      "question": "A student wants to determine the focal length of a convex lens using sunlight. Which of the following practical procedures will give the most accurate result?",
+      "options": [
+        "Move the lens close to a wall and measure the blurred circle.",
+        "Hold the lens above a sheet of paper and adjust until the smallest, brightest spot is formed.",
+        "Measure the thickness of the lens with a scale.",
+        "Look through the lens at a distant object."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2027",
+      "keyNote": "Parallel rays from the sun converge at the principal focus as the smallest, sharpest bright spot; its distance from the lens equals f."
+    }
+  ]
+}

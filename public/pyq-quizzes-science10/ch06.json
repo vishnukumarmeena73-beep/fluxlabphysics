@@ -1,0 +1,861 @@
+{
+  "chapterNum": 6,
+  "slug": "ch06",
+  "title": "Control and Coordination",
+  "branch": "Biology",
+  "yearRange": "2022–2027",
+  "totalQuestions": 107,
+  "totalMarks": 213,
+  "quizCount": 50,
+  "mcqCount": 43,
+  "arCount": 7,
+  "diagramCount": 3,
+  "questions": [
+    {
+      "id": "ch06-q01",
+      "qnum": 1,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Sensory nerve of a reflex arc carries information from the receptor cells to\n{} the :",
+      "options": [
+        "spinal cord",
+        "brain",
+        "muscles of the effector organ",
+        "bones of the receptor organ"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/4/3)",
+      "keyNote": "In a reflex arc, sensory neurons carry impulses from receptor cells directly to the spinal cord (CNS)."
+    },
+    {
+      "id": "ch06-q02",
+      "qnum": 2,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "The part in which gustatory receptors are present in our body is :",
+      "options": [
+        "inner ear",
+        "skin",
+        "tongue",
+        "inner lining of nose"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/5/1–3)",
+      "keyNote": "Gustatory receptors detect taste and are located on the tongue (olfactory receptors are in the nose)."
+    },
+    {
+      "id": "ch06-q03",
+      "qnum": 3,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Walking in a straight line and riding a bicycle are activities which are possible due to coordination of which part of the brain ?",
+      "options": [
+        "Fore-Brain — Cerebrum",
+        "Mid-Brain — Cerebellum",
+        "Hind-Brain — Cerebellum",
+        "Hind-Brain — Medulla"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (31/6/1–3); CBSE 2026 (31/3/1)",
+      "keyNote": "Cerebellum (part of the hind-brain) coordinates voluntary actions and maintains posture and balance (walking, cycling).",
+      "table": {
+        "headers": [
+          "Option",
+          "Part of the Brain",
+          "Name of the area of the Brain"
+        ],
+        "rows": [
+          [
+            "(A)",
+            "Fore-Brain",
+            "Cerebrum"
+          ],
+          [
+            "(B)",
+            "Mid-Brain",
+            "Cerebellum"
+          ],
+          [
+            "(C)",
+            "Hind-Brain",
+            "Cerebellum"
+          ],
+          [
+            "(D)",
+            "Hind-Brain",
+            "Medulla"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch06-q04",
+      "qnum": 4,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "In a nerve cell, the site where the electrical impulse is converted into a\n{} chemical signal is known as :",
+      "options": [
+        "Axon",
+        "Dendrites",
+        "Neuromuscular junction",
+        "Cell body"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/1/1–3)",
+      "keyNote": "At the neuromuscular junction (synapse between neuron and muscle), the electrical impulse is converted into a chemical signal."
+    },
+    {
+      "id": "ch06-q05",
+      "qnum": 5,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "The correct sequence of events when someone's hand touches a hot object unconsciously :",
+      "options": [
+        "Receptors in skin $\\rightarrow$ Motor neuron $\\rightarrow$ Relay neuron $\\rightarrow$ Sensory neuron $\\rightarrow$ Effector muscle in arm",
+        "Receptors in skin $\\rightarrow$ Relay neuron $\\rightarrow$ Sensory neuron $\\rightarrow$ Motor neuron $\\rightarrow$ Effector muscle in arm",
+        "Receptors in skin $\\rightarrow$ Sensory neuron $\\rightarrow$ Relay neuron $\\rightarrow$ Motor neuron $\\rightarrow$ Effector muscle in arm",
+        "Receptors in skin $\\rightarrow$ Sensory neuron $\\rightarrow$ Effector muscle in arm $\\rightarrow$ Motor neuron $\\rightarrow$ Relay neuron"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/5/1,3)",
+      "keyNote": "Correct reflex arc pathway: Receptors in skin $\\rightarrow$ Sensory neuron $\\rightarrow$ Relay neuron $\\rightarrow$ Motor neuron $\\rightarrow$ Effector muscle in arm."
+    },
+    {
+      "id": "ch06-q06",
+      "qnum": 6,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Sense organ in which olfactory receptors are present is :",
+      "options": [
+        "Nose",
+        "Skin",
+        "Tongue",
+        "Inner ear"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/5/1–3)",
+      "keyNote": "Olfactory receptors detect smell and are located in the nose."
+    },
+    {
+      "id": "ch06-q07",
+      "qnum": 7,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Identify an involuntary action from the following :",
+      "options": [
+        "Riding a bicycle",
+        "Picking up a pencil",
+        "Regular beating of heart",
+        "Walking in a straight line"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/5/2)",
+      "keyNote": "Regular beating of the heart is an involuntary action; cycling, picking up a pencil, and walking are voluntary."
+    },
+    {
+      "id": "ch06-q08",
+      "qnum": 8,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Which of the following statements is/are true about a neuron ?\n{} I. Dendrites of neuron pass the impulse to the axon.\n{} II. Axon of neuron carries the impulse from the cell body.\n{} III. Sensory neuron carries the impulse to the specific effectors.\n{} IV. Transmission of impulse from a neuron to a muscle fibre occurs through\n{} neuro-muscular junction.",
+      "options": [
+        "I only",
+        "I and III",
+        "II and III",
+        "II and IV"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/S/2)",
+      "keyNote": "II and IV are true; dendrites pass impulses to the cell body (not directly to axon), and motor neurons (not sensory) carry impulses to effectors."
+    },
+    {
+      "id": "ch06-q09",
+      "qnum": 9,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Olfactory receptors are able to detect :",
+      "options": [
+        "touch",
+        "taste",
+        "smell",
+        "light"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/S/3)",
+      "keyNote": "Olfactory receptors in the nose detect smell."
+    },
+    {
+      "id": "ch06-q10",
+      "qnum": 10,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "The part of the brain which maintains the posture and balance of the\n{} body is :",
+      "options": [
+        "Pons",
+        "Cerebrum",
+        "Cerebellum",
+        "Medulla"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/3/1)",
+      "keyNote": "Cerebellum in the hind-brain maintains posture and balance of the body."
+    },
+    {
+      "id": "ch06-q11",
+      "qnum": 11,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "The part of the hind-brain controlling involuntary actions such as\n{} salivation and vomiting in humans is :",
+      "options": [
+        "Cerebellum",
+        "Cerebrum",
+        "Pons",
+        "Medulla"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/3/2)",
+      "keyNote": "Medulla in the hind-brain controls involuntary actions including blood pressure, salivation, and vomiting."
+    },
+    {
+      "id": "ch06-q12",
+      "qnum": 12,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Which among the following is not a neural action controlled by the part of human brain labelled `X' in the figure below ?",
+      "options": [
+        "Salivation",
+        "Hunger",
+        "Vomiting",
+        "Blood Pressure"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/5/1,2)",
+      "keyNote": "Label `X' is the medulla (controls salivation, vomiting, blood pressure); hunger is controlled by a centre in the fore-brain.",
+      "diagram": "pyq-quiz-diagrams-science10/ch06/c6_fig05_brain_2025.webp"
+    },
+    {
+      "id": "ch06-q13",
+      "qnum": 13,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Electrical impulse travels in a neuron from :",
+      "options": [
+        "Nerve ending $\\rightarrow$ Axon $\\rightarrow$ Cell body $\\rightarrow$ Dendrite",
+        "Dendrite $\\rightarrow$ Cell body $\\rightarrow$ Axon $\\rightarrow$ Nerve ending",
+        "Cell body $\\rightarrow$ Dendrite $\\rightarrow$ Axon $\\rightarrow$ Nerve ending",
+        "Dendrite $\\rightarrow$ Axon $\\rightarrow$ Nerve ending $\\rightarrow$ Cell body"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/6/3)",
+      "keyNote": "Impulse travels in a neuron: Dendrite $\\rightarrow$ Cell body $\\rightarrow$ Axon $\\rightarrow$ Nerve ending (axonal end)."
+    },
+    {
+      "id": "ch06-q14",
+      "qnum": 14,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "The part of the hindbrain present immediately above the medulla is :",
+      "options": [
+        "Cerebellum",
+        "Pons",
+        "Cerebrum",
+        "Spinal cord"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/S/1–3)",
+      "keyNote": "Pons is the part of the hind-brain located immediately above the medulla (NCERT Figure 6.3)."
+    },
+    {
+      "id": "ch06-q15",
+      "qnum": 15,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Human brain has various parts or regions that help in different actions,\n{} responses and coordination. From the following, identify the part\n{} responsible for precision of voluntary actions :",
+      "options": [
+        "Cerebrum",
+        "Cerebellum",
+        "Medulla",
+        "Pons"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/1/1,2)",
+      "keyNote": "Cerebellum is responsible for precision of voluntary actions and maintaining body posture and balance."
+    },
+    {
+      "id": "ch06-q16",
+      "qnum": 16,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "In a synapse, the chemical signal is transmitted from :",
+      "options": [
+        "Dendritic end of one neuron to axonal end of another neuron.",
+        "Axon to cell body of the same neuron.",
+        "Cell body to axonal end of the same neuron.",
+        "Axonal end of one neuron to dendritic end of another neuron."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/3/1,2)",
+      "keyNote": "Across a synapse, chemical signals (neurotransmitters) travel from the axonal end of one neuron to the dendritic end of the next."
+    },
+    {
+      "id": "ch06-q17",
+      "qnum": 17,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Following are the statements about the different parts of the brain. Select\n{} the correct statements.\n{} (i) The thinking part of the brain is the forebrain.\n{} (ii) Centres for smell, hearing, memory, sight are located in forebrain.\n{} (iii) Salivation, vomiting, blood pressure are controlled by medulla in the\n{} hind brain.\n{} (iv) Cerebellum does not control the posture and balance of the body.",
+      "options": [
+        "(i), (ii) and (iii)",
+        "(ii), (iii) and (iv)",
+        "(i), (ii) and (iv)",
+        "(i), (iii) and (iv)"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/4/1,2)",
+      "keyNote": "Statements (i), (ii), and (iii) are correct; (iv) is false because cerebellum DOES control posture and balance."
+    },
+    {
+      "id": "ch06-q18",
+      "qnum": 18,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "A man underwent MRI of brain which shows some defects in the\n{} cerebellum of his brain. Which activity of that person will be affected ?",
+      "options": [
+        "Heart beat",
+        "Feeling of hunger and thirst",
+        "Reflexes",
+        "Walking in straight line"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/8/1 Re-Exam)",
+      "keyNote": "Cerebellum maintains posture, balance, and precision of voluntary actions like walking in a straight line."
+    },
+    {
+      "id": "ch06-q19",
+      "qnum": 19,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Receptors are usually located in sense organs. Gustatory receptors are present in 1",
+      "options": [
+        "tongue",
+        "nose",
+        "eye",
+        "ear"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024",
+      "keyNote": "Gustatory receptors detect taste and are present in the tongue."
+    },
+    {
+      "id": "ch06-q20",
+      "qnum": 20,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "There was a cerebellar dysfunction in a patient. Which of the following activities 1\n{} will get disturbed in this patient as a result of this?",
+      "options": [
+        "Salivation",
+        "Hunger control",
+        "Posture and balance",
+        "Regulation of blood pressure"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025",
+      "keyNote": "Cerebellar dysfunction disturbs posture and balance of the body."
+    },
+    {
+      "id": "ch06-q21",
+      "qnum": 21,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "mcq",
+      "question": "Which of the following is a correct combination of function and part of the 1\n{} brain?",
+      "options": [
+        "Posture and balance: Cerebrum",
+        "Salivation: Medulla in midbrain",
+        "Hunger: Pons in hindbrain",
+        "Blood pressure: Medulla in hindbrain"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2026",
+      "keyNote": "Medulla in the hind-brain controls involuntary actions like blood pressure, salivation, and vomiting."
+    },
+    {
+      "id": "ch06-q22",
+      "qnum": 22,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Receptors are usually located in our sense organs and perceive a particular stimulus.\nReason (R): Different sense organs have different receptors for detecting stimuli.",
+      "assertion": "Receptors are usually located in our sense organs and perceive a particular stimulus.",
+      "reason": "Different sense organs have different receptors for detecting stimuli.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/3/2)",
+      "keyNote": "Both A and R are true statements about receptors in sense organs, but R does not explain why receptors perceive a stimulus."
+    },
+    {
+      "id": "ch06-q23",
+      "qnum": 23,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In our actions of writing or talking, our nervous system communicates with the muscles.\nReason (R): Cranial nerves and spinal nerves form the peripheral nervous system.",
+      "assertion": "In our actions of writing or talking, our nervous system communicates with the muscles.",
+      "reason": "Cranial nerves and spinal nerves form the peripheral nervous system.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/3/1–3)",
+      "keyNote": "Both A and R are true statements (NCERT Section 6.1), but R (definition of PNS) does not directly explain A."
+    },
+    {
+      "id": "ch06-q24",
+      "qnum": 24,
+      "topic": "Topic 1: Animals — Nervous System, Reflex Arc & Human Brain",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Reflex actions do not involve thinking.\nReason (R): Most reflex actions are controlled by the spinal cord.",
+      "assertion": "Reflex actions do not involve thinking.",
+      "reason": "Most reflex actions are controlled by the spinal cord.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/1/1,3)",
+      "keyNote": "Both A and R are true, and R explains A: reflex arcs are formed in the spinal cord for quick responses without conscious thinking."
+    },
+    {
+      "id": "ch06-q50",
+      "qnum": 50,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "Select from the following the correct statement about tropic movement in\n{} plants :",
+      "options": [
+        "It is due to stimulus of touch and temperature.",
+        "It does not depend upon the direction of stimulus received.",
+        "It is observed only in roots and not in stems.",
+        "It is a growth related movement."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (31/1/1–3)",
+      "keyNote": "Tropic movements are directional, growth-related movements in response to stimuli like light, gravity, water, or chemicals."
+    },
+    {
+      "id": "ch06-q51",
+      "qnum": 51,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "In plants the role of cytokinin is :",
+      "options": [
+        "Promote cell division.",
+        "Wilting of leaves.",
+        "Promote the opening of stomatal pore.",
+        "Help in the growth of stem."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (31/4/1); CBSE 2026 (31/3/2)",
+      "keyNote": "Cytokinins promote cell division and are present in greater concentration in rapidly dividing areas such as fruits and seeds."
+    },
+    {
+      "id": "ch06-q52",
+      "qnum": 52,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "Select from the following a plant hormone which promotes cell division.",
+      "options": [
+        "Gibberellins",
+        "Auxins",
+        "Abscissic Acid",
+        "Cytokinins"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/3/1,3)",
+      "keyNote": "Cytokinins promote cell division in plants."
+    },
+    {
+      "id": "ch06-q53",
+      "qnum": 53,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "A plant growth inhibitor hormone which causes wilting of leaves is\n{} called :",
+      "options": [
+        "Auxin",
+        "Cytokinin",
+        "Abscisic acid",
+        "Gibberellin"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/4/1–3)",
+      "keyNote": "Abscisic acid is a plant growth-inhibiting hormone that promotes wilting of leaves."
+    },
+    {
+      "id": "ch06-q54",
+      "qnum": 54,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "The movement of sunflowers is in response to a stimulus such as :",
+      "options": [
+        "gravity",
+        "chemicals",
+        "day or night",
+        "water"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (31/S/1,3)",
+      "keyNote": "Movement of sunflowers in response to day or night (light) is a slow growth-related response (NCERT Section 6.2.1)."
+    },
+    {
+      "id": "ch06-q55",
+      "qnum": 55,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "The plant hormone whose concentration stimulates the cells to grow\n{} longer on the side of the shoot which is away from light is :",
+      "options": [
+        "Cytokinins",
+        "Gibberellins",
+        "Adrenaline",
+        "Auxins"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/1/1–3)",
+      "keyNote": "Auxins diffuse to the shady side of the shoot and stimulate cells there to grow longer, bending the shoot toward light."
+    },
+    {
+      "id": "ch06-q56",
+      "qnum": 56,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "Observe the given figures A and B. When chhui-mui (sensitive) plant is touched, its leaves fold. This is due to :",
+      "options": [
+        "Hormonal effect",
+        "Thermal effect",
+        "Change in amount of water in cells",
+        "Electromagnetic effect"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (31/2/1–3)",
+      "keyNote": "Sensitive plant (Mimosa) leaves fold quickly due to change in the amount of water in cells (turgor change), not growth.",
+      "diagram": "pyq-quiz-diagrams-science10/ch06/c6_fig03_mimosa_2025.webp"
+    },
+    {
+      "id": "ch06-q57",
+      "qnum": 57,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "The plant hormone present in greater concentration in the areas of\n{} rapidly dividing cells is :",
+      "options": [
+        "Auxin",
+        "Cytokinins",
+        "Gibberellins",
+        "Abscisic acid"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/3/1–3)",
+      "keyNote": "Cytokinins are present in greater concentration in areas of rapid cell division (fruits and seeds)."
+    },
+    {
+      "id": "ch06-q58",
+      "qnum": 58,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "The growth of the pollen tubes towards ovules is an example of :",
+      "options": [
+        "Phototropism",
+        "Hydrotropism",
+        "Geotropism",
+        "Chemotropism"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/3/3)",
+      "keyNote": "Growth of pollen tubes towards ovules in response to chemical signals is an example of chemotropism."
+    },
+    {
+      "id": "ch06-q59",
+      "qnum": 59,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "The plant hormones promoting rapid cell division in seeds and wilting of\n{} leaves respectively are",
+      "options": [
+        "Auxins and Abscisic acid",
+        "Cytokinins and Abscisic acid",
+        "Gibberellins and Auxins",
+        "Abscisic acid and Gibberellins"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/5/1–3)",
+      "keyNote": "Cytokinins promote rapid cell division in fruits/seeds, and abscisic acid causes wilting of leaves."
+    },
+    {
+      "id": "ch06-q60",
+      "qnum": 60,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "Application of Abscisic acid on plants promotes :",
+      "options": [
+        "Development of fruits",
+        "Wilting of leaves",
+        "Elongation of stem",
+        "Formation of flowers"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (31/S/1–3)",
+      "keyNote": "Abscisic acid inhibits growth and promotes wilting of leaves."
+    },
+    {
+      "id": "ch06-q61",
+      "qnum": 61,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "Identify the type of tropic movement that is responsible for the movement\n{} of the pollen tube towards an ovule from the following options.",
+      "options": [
+        "Hydrotropism",
+        "Geotropism",
+        "Chemotropism",
+        "Phototropism"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/2/1–3)",
+      "keyNote": "Movement of the pollen tube towards an ovule is chemotropism."
+    },
+    {
+      "id": "ch06-q62",
+      "qnum": 62,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "The growth of tendrils in grapes plants is due to :",
+      "options": [
+        "Effect of light",
+        "Effect of gravity",
+        "Rapid cell division in tendril cells in contact with the support",
+        "Rapid cell division in tendril cells that are away from the support"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (31/3/1–3)",
+      "keyNote": "In tendrils, the part away from the support grows faster (due to auxin) than the part in contact, causing the tendril to coil around the support."
+    },
+    {
+      "id": "ch06-q63",
+      "qnum": 63,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "The growth of tendril in pea plant is due to which of the following ?",
+      "options": [
+        "Effect of chemotropism",
+        "Effect of gravity",
+        "Rapid growth of part of the tendril away from the point of contact with the support (object)",
+        "Rapid growth of the part of the tendril in contact with the support (object)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/7/1 Re-Exam)",
+      "keyNote": "The part of the tendril away from the object grows more rapidly than the part in contact, causing it to circle around the support."
+    },
+    {
+      "id": "ch06-q64",
+      "qnum": 64,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "mcq",
+      "question": "Observe the three figures given below. Which of the following depicts tropic movements appropriately ?",
+      "options": [
+        "B and C",
+        "A and C",
+        "B only",
+        "C only"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2023",
+      "keyNote": "Only figure C shows correct geotropism: root bending downward (positively geotropic) and shoot bending upward (negatively geotropic).",
+      "diagram": "pyq-quiz-diagrams-science10/ch06/c6_fig01_tropic_sqp23.webp"
+    },
+    {
+      "id": "ch06-q65",
+      "qnum": 65,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): A hormone called abscisic acid inhibits growth in plants.\nReason (R): The role of auxins is opposite to that of abscisic acid in plants.",
+      "assertion": "A hormone called abscisic acid inhibits growth in plants.",
+      "reason": "The role of auxins is opposite to that of abscisic acid in plants.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (31/C/1,3)",
+      "keyNote": "Both A and R are true (abscisic acid inhibits growth whereas auxins promote growth), but R does not explain A."
+    },
+    {
+      "id": "ch06-q66",
+      "qnum": 66,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Chemical co-ordination is seen in both plants and animals.\nReason (R): Plant hormones control directional growth, whereas in animals, growth is never seen in one direction only.",
+      "assertion": "Chemical co-ordination is seen in both plants and animals.",
+      "reason": "Plant hormones control directional growth, whereas in animals, growth is never seen in one direction only.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (31/S/1–3)",
+      "keyNote": "Both A and R are true NCERT statements (Section 6.3), but R contrasts growth patterns rather than explaining A."
+    },
+    {
+      "id": "ch06-q67",
+      "qnum": 67,
+      "topic": "Topic 2: Coordination in Plants (Movements & Plant Hormones)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): Plants have hormones that do not control directional growth.\nReason (R): Abscisic acid inhibits growth.",
+      "assertion": "Plants have hormones that do not control directional growth.",
+      "reason": "Abscisic acid inhibits growth.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/1/2)",
+      "keyNote": "Both A and R are true (e.g., abscisic acid inhibits growth non-directionally), but R is one example rather than the general explanation of A."
+    },
+    {
+      "id": "ch06-q81",
+      "qnum": 81,
+      "topic": "Topic 3: Hormones in Animals (Endocrine System & Feedback)",
+      "type": "mcq",
+      "question": "Select out of the following a gland which does NOT occur as a pair in the\n{} human body :",
+      "options": [
+        "Pituitary",
+        "Ovary",
+        "Testis",
+        "Adrenal"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (31/2/1–3)",
+      "keyNote": "Pituitary is a single gland located at the base of the brain; ovaries, testes, and adrenal glands occur in pairs."
+    },
+    {
+      "id": "ch06-q82",
+      "qnum": 82,
+      "topic": "Topic 3: Hormones in Animals (Endocrine System & Feedback)",
+      "type": "mcq",
+      "question": "A doctor advised a person to take an injection of insulin because :",
+      "options": [
+        "his heart was beating slowly.",
+        "his blood pressure was low.",
+        "he was looking short in height.",
+        "his pancreas was not secreting the required hormone in proper amounts."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (31/S/1,2)",
+      "keyNote": "Diabetes occurs when the pancreas does not secrete insulin in proper amounts, leading to high blood sugar."
+    },
+    {
+      "id": "ch06-q83",
+      "qnum": 83,
+      "topic": "Topic 3: Hormones in Animals (Endocrine System & Feedback)",
+      "type": "mcq",
+      "question": "A pair of endocrine glands located in the human brain is 1",
+      "options": [
+        "Parathyroid and Pituitary",
+        "Pineal and Thymus",
+        "Hypothalamus and Thymus",
+        "Hypothalamus and Pineal"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (31/6/1,2)",
+      "keyNote": "Hypothalamus and pineal gland (along with pituitary) are endocrine glands located in the human brain; thymus is in the chest."
+    },
+    {
+      "id": "ch06-q84",
+      "qnum": 84,
+      "topic": "Topic 3: Hormones in Animals (Endocrine System & Feedback)",
+      "type": "mcq",
+      "question": "Identify the endocrine gland that regulates the growth of human body.",
+      "options": [
+        "Pituitary gland",
+        "Thyroid gland",
+        "Pancreas",
+        "Adrenal gland"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (31/5/1)",
+      "keyNote": "Pituitary gland secretes growth hormone, which regulates growth and development of the body."
+    },
+    {
+      "id": "ch06-q85",
+      "qnum": 85,
+      "topic": "Topic 3: Hormones in Animals (Endocrine System & Feedback)",
+      "type": "mcq",
+      "question": "Identify the hormone that regulates carbohydrate, protein and fat\n{} metabolism in the body :",
+      "options": [
+        "Growth hormone",
+        "Adrenaline",
+        "Thyroxin",
+        "Testosterone"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/7/1 Re-Exam)",
+      "keyNote": "Thyroxin (secreted by thyroid gland) regulates carbohydrate, protein, and fat metabolism for optimal growth."
+    },
+    {
+      "id": "ch06-q86",
+      "qnum": 86,
+      "topic": "Topic 3: Hormones in Animals (Endocrine System & Feedback)",
+      "type": "mcq",
+      "question": "Identify the gland that enables the human beings to deal with an emergency situation.",
+      "options": [
+        "Pineal gland",
+        "Pituitary gland",
+        "Adrenal gland",
+        "Pancreatic gland"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (31/8/1 Re-Exam)",
+      "keyNote": "Adrenal gland secretes adrenaline directly into blood to prepare the body for emergency (`fight-or-flight') situations."
+    },
+    {
+      "id": "ch06-q87",
+      "qnum": 87,
+      "topic": "Topic 3: Hormones in Animals (Endocrine System & Feedback)",
+      "type": "mcq",
+      "question": "The blood glucose level in a patient was very high. It may be due to 1\n{} inadequate secretion of:",
+      "options": [
+        "growth hormone from pituitary gland",
+        "oestrogen from ovary",
+        "insulin from pituitary gland",
+        "insulin from pancreas"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2026",
+      "keyNote": "High blood glucose (diabetes) results from inadequate secretion of insulin from the pancreas."
+    },
+    {
+      "id": "ch06-q88",
+      "qnum": 88,
+      "topic": "Topic 3: Hormones in Animals (Endocrine System & Feedback)",
+      "type": "assertion-reason",
+      "question": "Assertion (A): In case of iodine deficiency in our diet, there is a possibility that we might suffer from goitre.\nReason (R): One of the symptoms of goitre is swelling of neck.",
+      "assertion": "In case of iodine deficiency in our diet, there is a possibility that we might suffer from goitre.",
+      "reason": "One of the symptoms of goitre is swelling of neck.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (31/5/3)",
+      "keyNote": "Both A and R are true NCERT statements, but R states a symptom of goitre rather than explaining why iodine deficiency causes goitre."
+    }
+  ]
+}

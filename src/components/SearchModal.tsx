@@ -15,6 +15,11 @@ import {
   RAY_OPTICS_QUESTIONS,
   RayOpticsQuestion,
 } from '../data/rayOpticsPracticeData';
+import {
+  SCIENCE10_PYQ_CHAPTERS,
+  SCIENCE10_PYQ_SUMMARY,
+  type Science10PyqChapter,
+} from '../data/science10PyqCatalog';
 import { renderMathInText } from '../App';
 
 interface SearchModalProps {
@@ -25,6 +30,7 @@ interface SearchModalProps {
   onSelectEntry?: (entry: PhysicsEntry) => void;
   onSelectGraphsAtlas?: (plateId?: string) => void;
   onSelectRayOpticsPractice?: (questionNumber?: number) => void;
+  onSelectScience10Pyq?: (slug?: string, tab?: 'read' | 'quiz') => void;
 }
 
 type UnifiedSearchItem =
@@ -32,6 +38,8 @@ type UnifiedSearchItem =
   | { kind: 'atlas-plate'; plate: PhysicsGraphPlate }
   | { kind: 'practice-home' }
   | { kind: 'practice-question'; question: RayOpticsQuestion }
+  | { kind: 'science10-home' }
+  | { kind: 'science10-chapter'; chapter: Science10PyqChapter }
   | { kind: 'entry'; entry: PhysicsEntry };
 
 interface CrossPortalTarget {
@@ -104,6 +112,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   onSelectEntry,
   onSelectGraphsAtlas,
   onSelectRayOpticsPractice,
+  onSelectScience10Pyq,
 }) => {
   const [query, setQuery] = useState('');
   const [scope, setScope] = useState<'current' | 'all'>('all');
@@ -244,6 +253,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
     if (!trimmed) {
       const defaults: UnifiedSearchItem[] = [];
+      if (onSelectScience10Pyq) {
+        defaults.push({ kind: 'science10-home' });
+      }
       if (onSelectGraphsAtlas) {
         defaults.push({ kind: 'atlas-home' });
       }
@@ -376,6 +388,45 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       }
     }
 
+    if (onSelectScience10Pyq) {
+      const s10HomeHaystack =
+        'class x science pyq bank quiz 086 chemistry biology physics 2022 2026 2027 assertion reason mcq archive 13 chapters 726';
+      const s10Terms = trimmed.split(/\s+/).filter(Boolean);
+      if (
+        s10HomeHaystack.includes(trimmed) ||
+        (s10Terms.length > 1 && s10Terms.every((t) => s10HomeHaystack.includes(t)))
+      ) {
+        scored.push({
+          item: { kind: 'science10-home' },
+          score:
+            trimmed.includes('science') ||
+            trimmed.includes('086') ||
+            trimmed.includes('pyq') ||
+            trimmed.includes('quiz')
+              ? 122
+              : 48,
+        });
+      }
+
+      for (const ch of SCIENCE10_PYQ_CHAPTERS) {
+        const chHaystack = `${ch.title} ${ch.branch} ${ch.slug} ch ${ch.chapterNo} chapter ${ch.chapterNo} class x class 10 science 086 pyq quiz`.toLowerCase();
+        let sScore = 0;
+        if (ch.title.toLowerCase() === trimmed) sScore += 110;
+        else if (ch.title.toLowerCase().includes(trimmed)) sScore += 68;
+        else if (
+          ch.branch.toLowerCase() === trimmed &&
+          (scope !== 'current' || activeClassClean === 'X')
+        ) {
+          sScore += 36;
+        } else if (s10Terms.length > 1 && s10Terms.every((t) => chHaystack.includes(t))) {
+          sScore += 62;
+        }
+        if (sScore > 0) {
+          scored.push({ item: { kind: 'science10-chapter', chapter: ch }, score: sScore });
+        }
+      }
+    }
+
     for (const entry of pool) {
       const chTitle =
         chapterTitleMap.get(`${entry.classLevel}-${entry.chapterNum}`) ||
@@ -420,7 +471,16 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 12).map((m) => m.item);
-  }, [query, scope, currentClass, chapterTitleMap, cacheVersion, onSelectGraphsAtlas, onSelectRayOpticsPractice]);
+  }, [
+    query,
+    scope,
+    currentClass,
+    chapterTitleMap,
+    cacheVersion,
+    onSelectGraphsAtlas,
+    onSelectRayOpticsPractice,
+    onSelectScience10Pyq,
+  ]);
 
   // Cross-portal quick-jump match when typing keywords belonging to another subject
   const matchedPortals = useMemo(() => {
@@ -471,6 +531,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     }
     if (item.kind === 'practice-question') {
       onSelectRayOpticsPractice?.(item.question.questionNumber);
+      return;
+    }
+    if (item.kind === 'science10-home') {
+      onSelectScience10Pyq?.();
+      return;
+    }
+    if (item.kind === 'science10-chapter') {
+      onSelectScience10Pyq?.(item.chapter.slug);
       return;
     }
     const { entry } = item;
@@ -661,6 +729,77 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           ) : (
             results.map((item, idx) => {
               const isSelected = idx === selectedIndex;
+
+              if (item.kind === 'science10-home') {
+                return (
+                  <div
+                    key="science10-pyq-home"
+                    data-search-idx={idx}
+                    onClick={() => handleSelect(item)}
+                    onMouseEnter={() => setSelectedIndex(idx)}
+                    className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
+                      isSelected
+                        ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70'
+                        : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                          Class X · 086
+                        </span>
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                          {SCIENCE10_PYQ_SUMMARY.chapters} Chapters &bull; {SCIENCE10_PYQ_SUMMARY.pyqs.toLocaleString('en-IN')} PYQs &bull; {SCIENCE10_PYQ_SUMMARY.quizTotal} Quiz Qs
+                        </span>
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                        Class X Science PYQs &amp; Quiz (086)
+                      </h4>
+                    </div>
+                    <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </div>
+                );
+              }
+
+              if (item.kind === 'science10-chapter') {
+                const { chapter } = item;
+                return (
+                  <div
+                    key={`science10-${chapter.slug}`}
+                    data-search-idx={idx}
+                    onClick={() => handleSelect(item)}
+                    onMouseEnter={() => setSelectedIndex(idx)}
+                    className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
+                      isSelected
+                        ? 'bg-emerald-50/85 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70'
+                        : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                          Science X PYQ
+                        </span>
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                          Ch {chapter.chapterNo} &bull; {chapter.branch} &bull; {chapter.quizCount} Quiz Qs
+                        </span>
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                        {chapter.title}
+                      </h4>
+                    </div>
+                    <div className="shrink-0 pt-1 text-slate-400 dark:text-slate-500">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </div>
+                );
+              }
 
               if (item.kind === 'atlas-home') {
                 return (
