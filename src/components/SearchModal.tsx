@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useLocation } from 'react-router-dom';
+import { GlobalCommandPalette } from './GlobalCommandPalette';
 import {
   SYLLABUS,
   ensureAllClassesLoaded,
@@ -104,7 +106,15 @@ const CROSS_PORTALS: CrossPortalTarget[] = [
   },
 ];
 
-export const SearchModal: React.FC<SearchModalProps> = ({
+export const SearchModal: React.FC<SearchModalProps> = (props) => {
+  const location = useLocation();
+  if (location.pathname === '/') {
+    return <GlobalCommandPalette isOpen={props.isOpen} onClose={props.onClose} />;
+  }
+  return <PhysicsSearchModal {...props} />;
+};
+
+const PhysicsSearchModal: React.FC<SearchModalProps> = ({
   isOpen,
   onClose,
   currentClass = 'XII',

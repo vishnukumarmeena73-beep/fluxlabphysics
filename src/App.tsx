@@ -5403,12 +5403,34 @@ function AppInner() {
       searchTrigger.addEventListener('click', handleSearchClick);
     }
 
-    // 3. Global Ctrl+K / Cmd+K search shortcut listener
+    // 3. Global Ctrl+K / Cmd+K (and `/` on Home Gateway) search shortcut listener
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         syncFromPortalState();
         setIsSearchOpen((prev) => !prev);
+        return;
+      }
+      if (
+        e.key === '/' &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        window.location.pathname === '/'
+      ) {
+        const target = e.target as HTMLElement | null;
+        const tag = target?.tagName?.toUpperCase();
+        if (
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          target?.isContentEditable
+        ) {
+          return;
+        }
+        e.preventDefault();
+        syncFromPortalState();
+        setIsSearchOpen(true);
       }
     };
     window.addEventListener('keydown', handleGlobalKeyDown);

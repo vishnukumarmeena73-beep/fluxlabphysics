@@ -2671,183 +2671,275 @@ svg.c11-tikz-svg .tk-halo {
 }
 
 /* ==========================================================================
-   FluxLab Learning Hub Header Chrome (3-Zone Symmetrical Navbar)
+   FluxLab Static, Eye-Comfortable, Distraction-Free Study Palettes
+   (Warm Paper · Sage Mist · Slate Dusk · Warm Night)
    ========================================================================== */
-html[data-flux-route='hub'] #top-navbar {
-  background-color: rgba(248, 247, 244, 0.88);
-  border-bottom-color: rgba(226, 224, 217, 0.85);
-}
-html.dark[data-flux-route='hub'] body {
-  background-color: transparent;
-}
-html.dark[data-flux-route='hub'] #top-navbar {
-  background-color: rgba(7, 13, 27, 0.80);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+html[data-study-theme='warm-paper'] {
+  --study-bg: #FAF8F4;
+  --study-surface: #FFFFFF;
+  --study-panel: #F3EFE7;
+  --study-ink: #1E293B;
+  --study-ink-muted: #475569;
+  --study-border: #E5E0D5;
+  --study-accent: #0F766E;
+  --study-nav-bg: #FAF8F4;
+  --study-hero-bg: #1F2D3A;
+  color-scheme: light;
+  background-color: var(--study-bg) !important;
 }
 
-/* ==========================================================================
-   FluxLab Route-Scoped Dual UHD Backdrop Systems (Hub '/' vs Physics Portal)
-   ========================================================================== */
-html[data-theme-scope='hub'][data-hub-theme='knowledge-nexus'] {
-  background-color: #050814;
-}
-html[data-theme-scope='hub'][data-hub-theme='orbital-dawn'] {
-  background-color: #040712;
-}
-html[data-theme-scope='hub'][data-hub-theme='celestial-astrolabe'] {
-  background-color: #060918;
-}
-html[data-theme-scope='hub'][data-hub-theme='gallery-daylight'] {
-  background-color: #fafaf8;
+html[data-study-theme='sage-mist'] {
+  --study-bg: #F3F7F4;
+  --study-surface: #FFFFFF;
+  --study-panel: #E9F0EC;
+  --study-ink: #1A2E25;
+  --study-ink-muted: #466055;
+  --study-border: #D6E2DB;
+  --study-accent: #15803D;
+  --study-nav-bg: #F3F7F4;
+  --study-hero-bg: #1D3129;
+  color-scheme: light;
+  background-color: var(--study-bg) !important;
 }
 
-html[data-theme-scope='physics'][data-physics-theme='solar-horizon'] {
-  background-color: #02040d;
+html[data-study-theme='slate-dusk'] {
+  --study-bg: #14181F;
+  --study-surface: #1C222C;
+  --study-panel: #232B38;
+  --study-ink: #E2E8F0;
+  --study-ink-muted: #94A3B8;
+  --study-border: #2C3545;
+  --study-accent: #2DD4BF;
+  --study-nav-bg: #14181F;
+  --study-hero-bg: #1C222C;
+  color-scheme: dark;
+  background-color: var(--study-bg) !important;
 }
-html[data-theme-scope='physics'][data-physics-theme='spacetime-curvature'] {
-  background-color: #040711;
+
+html[data-study-theme='warm-night'] {
+  --study-bg: #171513;
+  --study-surface: #211E1B;
+  --study-panel: #2A2622;
+  --study-ink: #EAE3D5;
+  --study-ink-muted: #A89F91;
+  --study-border: #36312B;
+  --study-accent: #E5A952;
+  --study-nav-bg: #171513;
+  --study-hero-bg: #211E1B;
+  color-scheme: dark;
+  background-color: var(--study-bg) !important;
 }
-html[data-theme-scope='physics'][data-physics-theme='quantum-interference'] {
-  background-color: #060616;
-}
-html[data-theme-scope='physics'][data-physics-theme='prismatic-daylight'] {
-  background-color: #f8fafc;
-}
+
+/* Flat static body surface & high-contrast ink */
+html[data-study-theme] body,
 html[data-theme-scope] body,
 html[data-physics-theme] body {
-  background-color: transparent !important;
+  background-color: var(--study-bg, #14181F) !important;
+  background-image: none !important;
+  color: var(--study-ink, #E2E8F0);
 }
 
-/* Theme-matched subtle frosted navbar tint — Home Hub scope (/) */
-html.dark[data-theme-scope='hub'][data-hub-theme='knowledge-nexus'] #top-navbar {
-  background-color: rgba(5, 8, 20, 0.80);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-html.dark[data-theme-scope='hub'][data-hub-theme='orbital-dawn'] #top-navbar {
-  background-color: rgba(4, 7, 18, 0.78);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(148, 163, 184, 0.14);
-}
-html.dark[data-theme-scope='hub'][data-hub-theme='celestial-astrolabe'] #top-navbar {
-  background-color: rgba(6, 9, 24, 0.80);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(245, 158, 11, 0.14);
-}
-html[data-theme-scope='hub'][data-hub-theme='gallery-daylight'] #top-navbar {
-  background-color: rgba(250, 250, 248, 0.88);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(226, 232, 240, 0.90);
+/* Quiet, flat top navbar with crisp 1px hairline border (no blur noise) */
+html[data-study-theme] #top-navbar,
+html.dark[data-flux-route='hub'] #top-navbar,
+html[data-flux-route='hub'] #top-navbar {
+  background-color: var(--study-nav-bg) !important;
+  border-bottom: 1px solid var(--study-border) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
-/* Theme-matched subtle frosted navbar tint — Physics Portal scope (non-'/' routes) */
-html.dark[data-theme-scope='physics'][data-physics-theme='solar-horizon'] #top-navbar {
-  background-color: rgba(7, 13, 27, 0.80);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-html.dark[data-theme-scope='physics'][data-physics-theme='spacetime-curvature'] #top-navbar {
-  background-color: rgba(4, 7, 17, 0.80);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(148, 163, 184, 0.14);
-}
-html.dark[data-theme-scope='physics'][data-physics-theme='quantum-interference'] #top-navbar {
-  background-color: rgba(6, 6, 22, 0.80);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(167, 139, 250, 0.16);
-}
-html[data-theme-scope='physics'][data-physics-theme='prismatic-daylight'] #top-navbar {
-  background-color: rgba(248, 250, 252, 0.86);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-bottom-color: rgba(226, 232, 240, 0.85);
+/* Remove busy glassmorphism blur noise across cards & panels */
+html[data-study-theme] [class*='backdrop-blur'] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
-/* Observatory Night Backdrop Apex Beacon Pulse (disabled under reduced motion) */
-@keyframes obsBeaconPulse {
-  0%, 100% {
-    opacity: 0.32;
-  }
-  50% {
-    opacity: 1;
-  }
+/* Calm solid Hero banners — zero moving/blurry glow blobs */
+html[data-study-theme] section[aria-label='FluxLab Multi-Subject Learning Hub Hero'],
+html[data-study-theme] section[aria-label*='Hero'] {
+  background-image: none !important;
+  background-color: var(--study-hero-bg) !important;
+  border-bottom: 1px solid var(--study-border) !important;
+  box-shadow: none !important;
 }
+html[data-study-theme] section[aria-label*='Hero'] [class*='blur-3xl'],
+html[data-study-theme] section[aria-label*='Hero'] > svg {
+  display: none !important;
+}
+
+/* Solid, quiet light-mode card surfaces & crisp 1px hairline borders */
+html[data-study-theme='warm-paper'] [class*='bg-white/9'],
+html[data-study-theme='sage-mist'] [class*='bg-white/9'],
+html[data-study-theme='warm-paper'] [class*='bg-white/8'],
+html[data-study-theme='sage-mist'] [class*='bg-white/8'] {
+  background-color: var(--study-surface) !important;
+  background-image: none !important;
+  border-color: var(--study-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-study-theme='warm-paper'] [class*='bg-slate-50'],
+html[data-study-theme='sage-mist'] [class*='bg-slate-50'],
+html[data-study-theme='warm-paper'] [class*='bg-slate-100'],
+html[data-study-theme='sage-mist'] [class*='bg-slate-100'] {
+  background-color: var(--study-panel) !important;
+}
+
+html[data-study-theme='warm-paper'] [class*='border-slate-200'],
+html[data-study-theme='sage-mist'] [class*='border-slate-200'] {
+  border-color: var(--study-border) !important;
+}
+
+html[data-study-theme='warm-paper'] .text-slate-900,
+html[data-study-theme='warm-paper'] .text-slate-800,
+html[data-study-theme='sage-mist'] .text-slate-900,
+html[data-study-theme='sage-mist'] .text-slate-800 {
+  color: var(--study-ink) !important;
+}
+
+html[data-study-theme='warm-paper'] .text-slate-600,
+html[data-study-theme='warm-paper'] .text-slate-500,
+html[data-study-theme='sage-mist'] .text-slate-600,
+html[data-study-theme='sage-mist'] .text-slate-500 {
+  color: var(--study-ink-muted) !important;
+}
+
+/* Solid, quiet dark-mode card surfaces & crisp 1px hairline borders */
+html.dark[data-study-theme] [class*='dark:bg-[#0b1222]'],
+html.dark[data-study-theme] [class*='dark:bg-[#091020]'],
+html.dark[data-study-theme] [class*='dark:bg-[#0b1120]'],
+html.dark[data-study-theme] [class*='dark:bg-[#0f172a]'],
+html.dark[data-study-theme] [class*='dark:bg-[#111827]'],
+html.dark[data-study-theme] [class*='dark:bg-[#090D16]'],
+html.dark[data-study-theme] [class*='dark:from-[#0b1529]'],
+html.dark[data-study-theme] [class*='dark:bg-slate-900'],
+html.dark[data-study-theme] [class*='dark:bg-slate-950/6'] {
+  background-color: var(--study-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.dark[data-study-theme] [class*='dark:bg-white/[0.04]'],
+html.dark[data-study-theme] [class*='dark:bg-white/[0.06]'],
+html.dark[data-study-theme] [class*='dark:bg-white/[0.07]'],
+html.dark[data-study-theme] [class*='dark:bg-white/[0.08]'],
+html.dark[data-study-theme] [class*='dark:bg-slate-800'] {
+  background-color: var(--study-panel) !important;
+}
+
+html.dark[data-study-theme] [class*='dark:border-white/'],
+html.dark[data-study-theme] [class*='dark:border-slate-800'],
+html.dark[data-study-theme] [class*='dark:border-slate-700'] {
+  border-color: var(--study-border) !important;
+}
+
+html.dark[data-study-theme] .dark\:text-slate-100,
+html.dark[data-study-theme] .dark\:text-white,
+html.dark[data-study-theme] .dark\:text-slate-200 {
+  color: var(--study-ink) !important;
+}
+
+html.dark[data-study-theme] .dark\:text-slate-300,
+html.dark[data-study-theme] .dark\:text-slate-400 {
+  color: var(--study-ink-muted) !important;
+}
+
+/* Remove harsh glowing hover shadows on cards across all 4 themes */
+html[data-study-theme] article,
+html[data-study-theme] .group,
+html[data-study-theme] .chapter-card-shell {
+  --tw-shadow: 0 0 #0000 !important;
+}
+html[data-study-theme] .chapter-card-shell:hover,
+html.dark[data-study-theme] .chapter-card-shell:hover {
+  box-shadow: none !important;
+  border-color: var(--study-accent) !important;
+}
+html[data-study-theme] .chapter-card-shell:hover .chapter-card-arrow,
+html[data-study-theme] .chapter-card-shell:focus-visible .chapter-card-arrow {
+  box-shadow: none !important;
+}
+html[data-study-theme] .chapter-card-spotlight {
+  display: none !important;
+}
+
+/* Study-note boxes & figures adapt cleanly to Warm Paper, Sage Mist, Slate Dusk & Warm Night */
+html.dark[data-study-theme] .tcb-statement,
+html.dark[data-study-theme] .tcb-derivation,
+html.dark[data-study-theme] .physics-figure,
+html.dark[data-study-theme] .physics-prose .flux-flowing-deriv,
+html.dark[data-study-theme] .physics-prose details.flux-sol-drawer,
+html.dark[data-study-theme] .physics-prose details.c11-selfcheck-item {
+  background-color: var(--study-surface) !important;
+  border-color: var(--study-border) !important;
+}
+html.dark[data-study-theme] .tcb-statement .tcb-header,
+html.dark[data-study-theme] .tcb-derivation .tcb-header,
+html.dark[data-study-theme] .physics-prose .flux-where-legend,
+html.dark[data-study-theme] .physics-prose .flux-prob-statement,
+html.dark[data-study-theme] .physics-prose details.flux-sol-drawer > summary,
+html.dark[data-study-theme] .physics-prose details.c11-selfcheck-item[open] > summary {
+  background-color: var(--study-panel) !important;
+  border-color: var(--study-border) !important;
+  color: var(--study-ink) !important;
+}
+html[data-study-theme='warm-paper'] .physics-prose .flux-flowing-deriv,
+html[data-study-theme='warm-paper'] .physics-prose .flux-where-legend,
+html[data-study-theme='warm-paper'] .physics-prose .flux-prob-statement,
+html[data-study-theme='warm-paper'] .physics-prose details.flux-sol-drawer > summary,
+html[data-study-theme='sage-mist'] .physics-prose .flux-flowing-deriv,
+html[data-study-theme='sage-mist'] .physics-prose .flux-where-legend,
+html[data-study-theme='sage-mist'] .physics-prose .flux-prob-statement,
+html[data-study-theme='sage-mist'] .physics-prose details.flux-sol-drawer > summary {
+  background-color: var(--study-panel) !important;
+  border-color: var(--study-border) !important;
+}
+
+/* Crisp KaTeX equation ink matching each palette (zero harsh glare/halation) */
+html[data-study-theme] .katex {
+  color: inherit !important;
+}
+html[data-study-theme] .physics-prose,
+html[data-study-theme] .physics-prose.class10-editorial-note,
+html[data-study-theme] .physics-prose .flux-prob-wrap {
+  color: var(--study-ink) !important;
+}
+
+/* Keep diagram image frames pure matte #FFFFFF so black-ink graphs stay razor-sharp in dark themes */
+html[data-study-theme] div.bg-white:has(img[src^='/jee-physics/']),
+html[data-study-theme] div.bg-white:has(img[src*='/diagrams/']),
+html[data-study-theme] div.bg-white:has(img[src*='diagram']) {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: none !important;
+}
+
+/* Preserve readable white text inside dark Hero sections & solid accent CTAs */
+html[data-study-theme] section[aria-label*='Hero'] h1,
+html[data-study-theme] section[aria-label*='Hero'] p,
+html[data-study-theme] section[aria-label*='Hero'] [class*='text-white'] {
+  color: #F8FAFC !important;
+}
+html[data-study-theme] section[aria-label*='Hero'] button[aria-selected='true'] {
+  background-color: #FAF8F4 !important;
+  color: #0F172A !important;
+}
+
+/* Disable calm-distracting ambient pulse animations on theme surfaces */
 .obs-beacon-pulse {
-  animation: obsBeaconPulse 4s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .obs-beacon-pulse {
-    animation: none;
-    opacity: 0.72;
-  }
-}
-
-/* ==========================================================================
-   Chapter Card Luminous Glass Lighting & Pointer Spotlight (Phase 1/3)
-   ========================================================================== */
-.chapter-card-spotlight {
-  opacity: 0;
-  background: radial-gradient(
-    280px circle at var(--mx, 50%) var(--my, 35%),
-    var(--card-spotlight-light, rgba(56, 189, 248, 0.08)),
-    transparent 70%
-  );
-}
-.dark .chapter-card-spotlight {
-  background: radial-gradient(
-    300px circle at var(--mx, 50%) var(--my, 35%),
-    var(--card-spotlight-dark, rgba(56, 189, 248, 0.16)),
-    transparent 70%
-  );
-}
-@media (hover: hover) and (pointer: fine) {
-  .chapter-card-shell:hover .chapter-card-spotlight {
-    opacity: 1;
-  }
-  .chapter-card-shell:hover {
-    box-shadow: var(--card-hover-shadow-light);
-  }
-  .dark .chapter-card-shell:hover {
-    box-shadow: var(--card-hover-shadow-dark);
-    border-color: rgba(255, 255, 255, 0.18);
-  }
-}
-.chapter-card-shell:hover .chapter-card-arrow,
-.chapter-card-shell:focus-visible .chapter-card-arrow {
-  background-color: var(--card-accent, #38bdf8);
-  box-shadow: 0 0 18px -2px var(--card-accent, #38bdf8);
-}
-
-@keyframes liveLabDotPulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.48;
-    transform: scale(0.84);
-  }
+  animation: none !important;
+  opacity: 0.72;
 }
 .live-lab-dot {
-  animation: liveLabDotPulse 2.4s ease-in-out infinite;
+  animation: none !important;
+  opacity: 0.9;
 }
-@media (prefers-reduced-motion: reduce) {
-  .live-lab-dot {
-    animation: none;
-    opacity: 0.95;
-  }
-  .chapter-card-spotlight {
-    display: none;
-  }
+
+/* Maintain subtle readable link/focus accent from active palette */
+html[data-study-theme] :focus-visible {
+  outline-color: var(--study-accent);
 }
 
 /* ==========================================================================

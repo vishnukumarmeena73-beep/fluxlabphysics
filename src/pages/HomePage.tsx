@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React, { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -14,6 +14,8 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { FluxLabLogo } from '../components/FluxLabLogo';
+import { UpdatesRoadmapModal } from '../components/UpdatesRoadmapModal';
+import { COMING_SOON, LIVE_UPDATES, splitLiveUpdates } from '../data/fluxlabUpdates';
 import {
   ChemistryPortalDiagram,
   EconomicsPortalDiagram,
@@ -766,6 +768,65 @@ function PyqRowCard({
   );
 }
 
+function getFeaturedGradientClass(accent: TrackAccent): string {
+  switch (accent) {
+    case 'teal':
+      return 'bg-gradient-to-br from-white/95 via-teal-50/55 to-white/95 dark:from-[#0b1529]/85 dark:via-[#082226]/80 dark:to-[#0b1222]/85';
+    case 'violet':
+      return 'bg-gradient-to-br from-white/95 via-violet-50/55 to-white/95 dark:from-[#0b1529]/85 dark:via-[#191433]/80 dark:to-[#0b1222]/85';
+    case 'emerald':
+      return 'bg-gradient-to-br from-white/95 via-emerald-50/55 to-white/95 dark:from-[#0b1529]/85 dark:via-[#0a231b]/80 dark:to-[#0b1222]/85';
+    default:
+      return 'bg-gradient-to-br from-white/95 via-cyan-50/55 to-white/95 dark:from-[#0b1529]/85 dark:via-[#0d1f38]/80 dark:to-[#0b1222]/85';
+  }
+}
+
+function JeeFeaturedCard({ card }: { card: TrackPyqCard }) {
+  const s = PORTAL_ACCENT_STYLES[card.accent];
+  const bgClass = getFeaturedGradientClass(card.accent);
+
+  return (
+    <SmartActionLink
+      kind={card.ctaKind}
+      href={card.ctaHref}
+      className={`group h-full w-full rounded-2xl p-5 sm:p-6 border backdrop-blur-xl shadow-2xs hover:-translate-y-0.5 transition-all text-left flex flex-col justify-between gap-5 focus:outline-none focus-visible:ring-2 ${bgClass} ${s.pyqCardBorder}`}
+    >
+      <div className="space-y-2 min-w-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] ${s.pyqBadge}`}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
+            <span>{card.badge}</span>
+          </span>
+        </div>
+        <h3
+          className={`text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug transition-colors ${s.pyqTitleHover}`}
+        >
+          {card.title}
+        </h3>
+        {card.meta && (
+          <p className="font-sans text-[11.5px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+            {card.meta}
+          </p>
+        )}
+        <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+          {card.description}
+        </p>
+      </div>
+
+      <span
+        className={`w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-[13px] font-sans font-semibold shadow-xs transition-colors whitespace-nowrap ${s.pyqCta}`}
+      >
+        <span>{card.ctaLabel}</span>
+        {card.ctaKind === 'link' && (
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+        )}
+      </span>
+    </SmartActionLink>
+  );
+}
+
 function ComingSoonPyqCard({ card }: { card: TrackPyqCard }) {
   const s = PORTAL_ACCENT_STYLES[card.accent];
   return (
@@ -816,6 +877,18 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const { track, setTrack, resetTrack } = useStudentTrack();
+  const [isUpdatesOpen, setIsUpdatesOpen] = useState(false);
+
+  const { recentUpdates, latestUpdate } = splitLiveUpdates(LIVE_UPDATES, 10);
+  const hasRecentUpdates = recentUpdates.length > 0;
+  const heroUpdateItem = hasRecentUpdates ? recentUpdates[0] : latestUpdate;
+  const recentBadgeText =
+    recentUpdates.length === 1
+      ? 'NEW · 1 update in last 10 days'
+      : `NEW · ${recentUpdates.length} updates in last 10 days`;
+  const comingSoonPreview = COMING_SOON.map((item) =>
+    item.title.replace(/\s*PYQ Bank$/i, '').replace(/\s*—.*$/, ''),
+  ).join(' · ');
 
   const config = STUDENT_TRACK_CATALOG[track];
   const activePrimaryTab = getActivePrimaryTab(track);
@@ -845,6 +918,13 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const subjectsGridClass = getGridColumnsClass(config.subjects.length);
   const labsGridClass = getGridColumnsClass(config.labs.length);
+  const featuredJeeCards = config.pyqCards.filter(
+    (card) => card.isFeaturedGradient && card.id.includes('jee'),
+  );
+  const useJeeThreeColGrid = featuredJeeCards.length === 3;
+  const remainingPyqCards = useJeeThreeColGrid
+    ? config.pyqCards.filter((card) => !featuredJeeCards.includes(card))
+    : config.pyqCards;
   const comingSoonCount = config.pyqComingSoonCards?.length ?? 0;
 
   return (
@@ -992,22 +1072,51 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
 
-            {/* Track-Curated Quick-Access Chips */}
-            <div
-              aria-label={`Quick-access topics for ${config.label}`}
-              className="mt-4 w-full max-w-4xl flex flex-wrap items-center justify-center gap-2"
-            >
-              {config.quickChips.map((chip) => (
-                <SmartActionLink
-                  key={chip.id}
-                  kind={chip.kind}
-                  href={chip.href}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/18 text-[12px] font-sans font-semibold text-slate-100 hover:text-white whitespace-nowrap shrink-0 backdrop-blur-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${chip.dotClass}`} aria-hidden="true" />
-                  <span>{chip.label}</span>
-                </SmartActionLink>
-              ))}
+            {/* Static Latest Updates & Coming Soon Notice Strip */}
+            <div className="w-full max-w-3xl mx-auto mt-4">
+              <button
+                type="button"
+                id="hero-updates-strip"
+                onClick={() => setIsUpdatesOpen(true)}
+                aria-label="Open Latest Updates and Roadmap"
+                className="group w-full rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/15 px-3.5 sm:px-4 py-2.5 text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    {heroUpdateItem && (
+                      <div className="flex flex-col sm:flex-row sm:items-center items-start gap-1 sm:gap-2 min-w-0">
+                        {hasRecentUpdates ? (
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/35 text-[9.5px] font-sans font-bold uppercase tracking-[0.07em] text-emerald-200 leading-none whitespace-nowrap shrink-0">
+                            {recentBadgeText}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-white/10 border border-white/20 text-[9.5px] font-sans font-bold uppercase tracking-[0.09em] text-slate-200 leading-none whitespace-nowrap shrink-0">
+                            LATEST
+                          </span>
+                        )}
+                        <span className="text-[12px] sm:text-[12.5px] font-sans font-medium text-slate-100 leading-snug sm:truncate">
+                          {heroUpdateItem.title}
+                        </span>
+                      </div>
+                    )}
+                    {COMING_SOON.length > 0 && (
+                      <div className="flex items-start sm:items-center gap-2 min-w-0">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-[9.5px] font-sans font-bold uppercase tracking-[0.09em] text-amber-200 leading-none shrink-0 mt-0.5 sm:mt-0">
+                          SOON
+                        </span>
+                        <span className="text-[11.5px] sm:text-[12px] font-sans text-slate-200/80 leading-snug sm:truncate">
+                          {comingSoonPreview}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 self-end sm:self-center text-[11.5px] font-sans font-semibold text-teal-200 group-hover:text-white whitespace-nowrap shrink-0 transition-colors">
+                    <span>All Updates</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </span>
+                </div>
+              </button>
             </div>
           </div>
         </section>
@@ -1106,7 +1215,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="space-y-3.5">
-                {config.pyqCards.map((card) => (
+                {useJeeThreeColGrid && (
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+                    {featuredJeeCards.map((card) => (
+                      <JeeFeaturedCard key={card.id} card={card} />
+                    ))}
+                  </div>
+                )}
+                {remainingPyqCards.map((card) => (
                   <PyqRowCard
                     key={card.id}
                     card={card}
@@ -1172,6 +1288,11 @@ export const HomePage: React.FC<HomePageProps> = ({
           </footer>
         </div>
       </div>
+
+      <UpdatesRoadmapModal
+        isOpen={isUpdatesOpen}
+        onClose={() => setIsUpdatesOpen(false)}
+      />
     </div>
   );
 };

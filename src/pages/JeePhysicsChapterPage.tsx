@@ -25,6 +25,10 @@ import {
   type JeePhysicsQuestion,
 } from '../data/jeePhysicsChapters';
 import {
+  formatPhysicsSolution,
+  renderJeeSolutionLineHtml,
+} from '../utils/formatJeeSolution';
+import {
   checkNumericalAnswer,
   formatJeeShiftBadge,
   parseJeeOptionValue,
@@ -90,11 +94,14 @@ const JeeQuestionCard: React.FC<QuestionCardProps> = ({
     [question.question_text, katexReadyTick],
   );
 
-  const solutionHtml = useMemo(
-    () => renderJeePhysicsMath(question.solution),
+  const solutionLines = useMemo(() => {
+    const { lines } = formatPhysicsSolution(question.solution);
+    return lines.map((line) => ({
+      ...line,
+      html: renderJeeSolutionLineHtml(line.text),
+    }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [question.solution, katexReadyTick],
-  );
+  }, [question.solution, katexReadyTick]);
 
   const isDropped = String(question.correct_answer ?? '').trim().toUpperCase() === 'DROPPED';
   const officialMcqKeys = useMemo(
@@ -403,10 +410,21 @@ const JeeQuestionCard: React.FC<QuestionCardProps> = ({
                 Official Answer: {question.correct_answer}
               </span>
             </div>
-            <div
-              className="text-sm sm:text-[15px] leading-[1.75] text-slate-800 dark:text-slate-100 font-sans normal-case break-words"
-              dangerouslySetInnerHTML={{ __html: solutionHtml }}
-            />
+            <div className="space-y-2.5 mt-3 text-[15px] leading-7 text-slate-800 dark:text-slate-100 font-sans normal-case break-words">
+              {solutionLines.map((line, lineIdx) => (
+                <div
+                  key={lineIdx}
+                  className={
+                    line.isConclusion
+                      ? 'border-l-2 border-emerald-500 bg-emerald-500/8 pl-3 pr-2 py-1.5 rounded-r-md font-medium text-emerald-950 dark:text-emerald-100 overflow-x-auto overflow-y-hidden'
+                      : line.isEquationHeavy
+                        ? 'pl-3 py-0.5 border-l-2 border-slate-500/30 overflow-x-auto overflow-y-hidden'
+                        : undefined
+                  }
+                  dangerouslySetInnerHTML={{ __html: line.html }}
+                />
+              ))}
+            </div>
           </div>
         )}
       </div>

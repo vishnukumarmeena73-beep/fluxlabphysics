@@ -1,0 +1,177 @@
+export interface FluxLabLiveUpdate {
+  id: string;
+  /** ISO date string in 'YYYY-MM-DD' format */
+  date: string;
+  title: string;
+  summary: string;
+  href: string;
+  external?: boolean;
+  tag: 'NEW' | 'LIVE';
+}
+
+export interface FluxLabComingSoonItem {
+  id: string;
+  title: string;
+  summary: string;
+  status: 'In Progress' | 'Planned';
+  subject: string;
+}
+
+export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
+  {
+    id: 'jee-main-pyq-trilogy-2026',
+    date: '2026-12-30',
+    title: 'JEE Main 2017–2026 PYQ Trilogy (5,576 PYQs)',
+    summary:
+      'Physics (2,126), Chemistry (1,686), & Mathematics (1,764) with syllabus filters & solutions.',
+    href: '/jee-physics',
+    tag: 'NEW',
+  },
+  {
+    id: 'jee-main-math-pyq-2026',
+    date: '2026-12-29',
+    title: 'JEE Main Mathematics PYQ Bank (1,764 PYQs)',
+    summary: '14 chapters, 64 shifts.',
+    href: '/mathematics/jee-mathematics',
+    external: true,
+    tag: 'NEW',
+  },
+  {
+    id: 'jee-main-chem-pyq-2026',
+    date: '2026-12-28',
+    title: 'JEE Main Chemistry PYQ Bank (1,686 PYQs · 237 Diagrams)',
+    summary: '21 chapters, 64 shifts.',
+    href: '/chemistry/jee-chemistry',
+    external: true,
+    tag: 'NEW',
+  },
+  {
+    id: 'class-10-maths-pyq-banks',
+    date: '2026-12-24',
+    title: 'Class X Maths Standard & Basic PYQ Banks',
+    summary: 'Live in MathAtelier.',
+    href: '/mathematics/pyq-bank',
+    external: true,
+    tag: 'LIVE',
+  },
+];
+
+export const COMING_SOON: FluxLabComingSoonItem[] = [
+  {
+    id: 'class-12-maths-041-pyq',
+    title: 'Class XII Mathematics (041) PYQ Bank',
+    summary: '13 rationalised NCERT chapters.',
+    status: 'In Progress',
+    subject: 'Mathematics',
+  },
+  {
+    id: 'class-12-accountancy-055-pyq',
+    title: 'Class XII Accountancy (055) PYQ Bank',
+    summary: '11 chapters.',
+    status: 'In Progress',
+    subject: 'Commerce',
+  },
+  {
+    id: 'bioatelier-class-12-biology-044',
+    title: 'BioAtelier — Class XII Biology (044)',
+    summary: 'Dedicated Biology portal & PYQ Bank.',
+    status: 'Planned',
+    subject: 'Biology',
+  },
+];
+
+const MS_PER_DAY = 86_400_000;
+const SHORT_MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+function toLocalMidnight(isoDate: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (match) {
+    const year = Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    const local = new Date(year, month, day);
+    if (
+      local.getFullYear() === year &&
+      local.getMonth() === month &&
+      local.getDate() === day
+    ) {
+      return local;
+    }
+    return null;
+  }
+
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+}
+
+/**
+ * Pure helper checking whether an ISO date ('YYYY-MM-DD') falls within the
+ * rolling last `days` days relative to today's local date.
+ */
+export function isWithinLastDays(isoDate: string, days = 10): boolean {
+  const target = toLocalMidnight(isoDate);
+  if (!target) return false;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = (today.getTime() - target.getTime()) / MS_PER_DAY;
+  // Allow -1 day tolerance so releases published in UTC+ timezones remain visible globally on release day.
+  return diffDays >= -1 && diffDays <= days;
+}
+
+/** Formats 'YYYY-MM-DD' into a crisp label such as '30 Dec' (adds year if different). */
+export function formatUpdateDate(isoDate: string): string {
+  const target = toLocalMidnight(isoDate);
+  if (!target) return isoDate;
+  const day = target.getDate();
+  const month = SHORT_MONTHS[target.getMonth()];
+  const currentYear = new Date().getFullYear();
+  return target.getFullYear() === currentYear
+    ? `${day} ${month}`
+    : `${day} ${month} ${target.getFullYear()}`;
+}
+
+export function splitLiveUpdates(
+  updates: FluxLabLiveUpdate[] = LIVE_UPDATES,
+  days = 10,
+): {
+  recentUpdates: FluxLabLiveUpdate[];
+  earlierUpdates: FluxLabLiveUpdate[];
+  latestUpdate: FluxLabLiveUpdate | undefined;
+} {
+  const sorted = [...updates].sort((a, b) => {
+    const aTime = toLocalMidnight(a.date)?.getTime() ?? 0;
+    const bTime = toLocalMidnight(b.date)?.getTime() ?? 0;
+    return bTime - aTime;
+  });
+
+  const recentUpdates: FluxLabLiveUpdate[] = [];
+  const earlierUpdates: FluxLabLiveUpdate[] = [];
+
+  for (const item of sorted) {
+    if (isWithinLastDays(item.date, days)) {
+      recentUpdates.push(item);
+    } else {
+      earlierUpdates.push(item);
+    }
+  }
+
+  return {
+    recentUpdates,
+    earlierUpdates,
+    latestUpdate: sorted[0],
+  };
+}
