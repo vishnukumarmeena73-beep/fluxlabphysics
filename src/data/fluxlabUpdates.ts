@@ -19,6 +19,15 @@ export interface FluxLabComingSoonItem {
 
 export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
   {
+    id: 'class-12-maths-041-pyq',
+    date: '2026-12-31',
+    title: 'Class XII Mathematics (Code 041) PYQ Bank & 713 Quizzes',
+    summary: '13 chapters, 1,591 PYQs, 202 read-only pages & 713 worked-solution quizzes in MathAtelier.',
+    href: '/mathematics/pyq-bank/class-12-math',
+    external: true,
+    tag: 'LIVE',
+  },
+  {
     id: 'jee-main-pyq-trilogy-2026',
     date: '2026-12-30',
     title: 'JEE Main 2017–2026 PYQ Trilogy (5,576 PYQs)',
@@ -57,13 +66,6 @@ export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
 ];
 
 export const COMING_SOON: FluxLabComingSoonItem[] = [
-  {
-    id: 'class-12-maths-041-pyq',
-    title: 'Class XII Mathematics (041) PYQ Bank',
-    summary: '13 rationalised NCERT chapters.',
-    status: 'In Progress',
-    subject: 'Mathematics',
-  },
   {
     id: 'class-12-accountancy-055-pyq',
     title: 'Class XII Accountancy (055) PYQ Bank',

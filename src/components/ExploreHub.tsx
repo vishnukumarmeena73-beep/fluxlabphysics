@@ -787,6 +787,60 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   </span>
                 </a>
 
+                {/* 3b. CBSE Class XII Mathematics PYQ Bank (Code 041) — Cross-Portal MathAtelier */}
+                <div
+                  aria-labelledby={`${uid}-math12-pyq-bank-card`}
+                  className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-indigo-500/30 dark:border-indigo-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-indigo-600/50 dark:hover:border-indigo-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(99,102,241,0.28)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <a
+                    href="/mathematics/pyq-bank/class-12-math"
+                    className="space-y-1.5 min-w-0 flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-50/90 dark:bg-indigo-500/15 border border-indigo-300/70 dark:border-indigo-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-indigo-800 dark:text-indigo-200">
+                        MathAtelier · Code 041 + Quiz
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50/95 dark:bg-emerald-500/15 border border-emerald-300/80 dark:border-emerald-400/35 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-emerald-800 dark:text-emerald-200 whitespace-nowrap">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-300" aria-hidden="true" />
+                        <span>LIVE</span>
+                      </span>
+                    </div>
+                    <h2
+                      id={`${uid}-math12-pyq-bank-card`}
+                      className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-800 dark:group-hover:text-indigo-300 transition-colors"
+                    >
+                      Class XII Mathematics (Code 041)
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                      CBSE 2026–27 Rationalized Syllabus · Read-Only Book Viewer + Interactive Quizzes with Worked Solutions.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                      {['13 Chapters', '1,591 PYQs', '713 Quiz Qs', '202 Pages'].map((chip) => (
+                        <span
+                          key={chip}
+                          className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/[0.12] font-sans text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums"
+                        >
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  </a>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+                    <a
+                      href="/mathematics/pyq-bank/class-12-math/ch01?tab=quiz"
+                      className="inline-flex items-center justify-center px-3.5 py-2 rounded-full border border-indigo-300/80 dark:border-indigo-400/35 bg-indigo-50/90 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:hover:bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 text-xs font-sans font-semibold whitespace-nowrap transition-colors"
+                    >
+                      Start Quiz
+                    </a>
+                    <a
+                      href="/mathematics/pyq-bank/class-12-math"
+                      className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-indigo-600 group-hover:bg-indigo-700 dark:bg-indigo-400 dark:group-hover:bg-indigo-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap"
+                    >
+                      Open PYQ Bank →
+                    </a>
+                  </div>
+                </div>
+
                 {/* 4. CBSE Class X Science PYQ Bank (2022–26) — Local Route */}
                 <Link
                   to="/pyq-bank#class-10-science"
@@ -849,53 +903,15 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 </a>
               </div>
 
-              {/* 2-Column Coming Soon Row (Class XII Mathematics & Biology) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3.5">
-                {/* Left Card — Class XII Mathematics (Code 041) */}
-                <div
-                  aria-labelledby={`${uid}-math12-coming-soon-card`}
-                  className="rounded-2xl px-5 sm:px-6 py-5 border border-dashed border-indigo-400/35 dark:border-indigo-400/20 bg-indigo-50/60 dark:bg-indigo-950/20 backdrop-blur-xl transition-all hover:border-indigo-400/55 dark:hover:border-indigo-400/35 flex flex-col justify-between gap-4"
-                >
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100/80 dark:bg-indigo-500/15 border border-indigo-300/60 dark:border-indigo-400/25 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-indigo-800 dark:text-indigo-200">
-                        MathAtelier · Code 041
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-white/5 border border-indigo-300/50 dark:border-indigo-300/20 text-[10.5px] font-semibold text-indigo-700 dark:text-indigo-200 whitespace-nowrap select-none">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-300 animate-pulse" aria-hidden="true" />
-                        <span>✦ Coming Soon</span>
-                      </span>
-                    </div>
-                    <h3
-                      id={`${uid}-math12-coming-soon-card`}
-                      className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100"
-                    >
-                      CBSE Class XII Mathematics PYQ Bank
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300/90 leading-relaxed">
-                      13 rationalised NCERT chapters covering Relations, Matrices, Calculus, Vectors, 3D Geometry &amp; Probability with step-by-step PYQ solutions and KaTeX quizzes.
-                    </p>
-                  </div>
-                  <div className="pt-3 border-t border-indigo-200/70 dark:border-indigo-400/15 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/65 dark:bg-white/5 border border-indigo-200/70 dark:border-white/10 text-[11px] font-medium text-slate-600 dark:text-slate-400 select-none">
-                      In Production · 2026–27
-                    </span>
-                    <a
-                      href="/mathematics/"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 dark:text-indigo-300 dark:hover:text-indigo-200 transition-colors whitespace-nowrap"
-                    >
-                      Explore MathAtelier Labs ↗
-                    </a>
-                  </div>
-                </div>
-
-                {/* Right Card — Class XII Biology (Code 044) */}
+              {/* Coming Soon Row (Class XII Biology) */}
+              <div className="grid grid-cols-1 gap-3.5 mt-3.5">
+                {/* Class XII Biology (Code 044) */}
                 <div
                   aria-labelledby={`${uid}-bio12-coming-soon-card`}
-                  className="rounded-2xl px-5 sm:px-6 py-5 border border-dashed border-rose-400/35 dark:border-rose-400/20 bg-rose-50/60 dark:bg-rose-950/20 backdrop-blur-xl transition-all hover:border-rose-400/55 dark:hover:border-rose-400/35 flex flex-col justify-between gap-4"
+                  className="rounded-2xl px-5 sm:px-6 py-5 border border-dashed border-rose-400/35 dark:border-rose-400/20 bg-rose-50/60 dark:bg-rose-950/20 backdrop-blur-xl transition-all hover:border-rose-400/55 dark:hover:border-rose-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-2 max-w-3xl">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-100/80 dark:bg-rose-500/15 border border-rose-300/60 dark:border-rose-400/25 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-rose-800 dark:text-rose-200">
                         Biology · Code 044
                       </span>
@@ -914,8 +930,8 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                       13 rationalised NCERT chapters across Reproduction, Genetics &amp; Evolution, Biotechnology, and Ecology with diagram-based board PYQs and NCERT quizzes.
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-rose-200/70 dark:border-rose-400/15 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/65 dark:bg-white/5 border border-rose-200/70 dark:border-white/10 text-[11px] font-medium text-slate-600 dark:text-slate-400 select-none">
+                  <div className="shrink-0 self-start sm:self-center">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/65 dark:bg-white/5 border border-rose-200/70 dark:border-white/10 text-[11px] font-medium text-slate-600 dark:text-slate-400 select-none whitespace-nowrap">
                       In Production · 2026–27
                     </span>
                   </div>

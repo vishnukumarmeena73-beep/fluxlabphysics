@@ -185,11 +185,11 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
         accent: 'violet',
         diagram: 'mathematics',
         range: 'Classes IX–XII',
-        description: 'Calculus, Vectors, Matrices, visualizers & Class X Standard/Basic PYQs.',
+        description: 'Class XII (041) PYQ Bank & 713 worked-solution quizzes, Class X PYQs, Calculus & Grapher Pro.',
         primaryCta: { label: 'Enter Mathematics ↗', href: '/mathematics/', kind: 'anchor' },
         secondaryLinks: [
+          { label: 'Class XII PYQs ↗', href: '/mathematics/pyq-bank/class-12-math', kind: 'anchor' },
           { label: 'Class X PYQs ↗', href: '/mathematics/pyq-bank', kind: 'anchor' },
-          { label: 'Visualizers ↗', href: '/mathematics/', kind: 'anchor' },
         ],
       },
       {
@@ -338,6 +338,24 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
         ctaKind: 'anchor',
       },
       {
+        id: 'pyq-class12-math',
+        badge: 'MathAtelier · Code 041 + Quiz',
+        statusBadge: 'LIVE',
+        metaChips: ['13 Chapters', '1,591 PYQs', '713 Quiz Qs', '202 Pages'],
+        title: 'Class XII Mathematics (Code 041)',
+        description:
+          'CBSE 2026–27 Rationalized Syllabus · Read-Only Book Viewer + Interactive Quizzes with Worked Solutions.',
+        accent: 'indigo',
+        ctaLabel: 'Open PYQ Bank →',
+        ctaHref: '/mathematics/pyq-bank/class-12-math',
+        ctaKind: 'anchor',
+        secondaryCta: {
+          label: 'Start Quiz',
+          href: '/mathematics/pyq-bank/class-12-math/ch01?tab=quiz',
+          kind: 'anchor',
+        },
+      },
+      {
         id: 'pyq-class10-science',
         badge: 'New · Free Read-Only Archive + Quiz',
         meta: '13 Chapters · 1,671 Qs · 354 Pages · 726 Quiz Qs',
@@ -381,19 +399,6 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
       },
     ],
     pyqComingSoonCards: [
-      {
-        id: 'soon-class12-math',
-        badge: 'MathAtelier · Code 041',
-        title: 'CBSE Class XII Mathematics PYQ Bank',
-        description:
-          '13 rationalised NCERT chapters covering Relations, Matrices, Calculus, Vectors, 3D Geometry & Probability with step-by-step PYQ solutions and KaTeX quizzes.',
-        accent: 'indigo',
-        ctaLabel: 'Explore MathAtelier Labs ↗',
-        ctaHref: '/mathematics/',
-        ctaKind: 'anchor',
-        comingSoon: true,
-        comingSoonFooterNote: 'In Production · 2026–27',
-      },
       {
         id: 'soon-class12-bio',
         badge: 'Biology · Code 044',
@@ -944,10 +949,10 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
         diagram: 'mathematics',
         range: 'Class XII · Code 041',
         description:
-          'Calculus, Matrices, Determinants, Vectors, 3D Geometry & dynamic visualizers inside MathAtelier.',
+          'Class XII (041) PYQ Bank & 713 worked-solution quizzes, Calculus, Matrices, Vectors, 3D Geometry & visualizers.',
         primaryCta: { label: 'Enter Mathematics ↗', href: '/mathematics/', kind: 'anchor' },
         secondaryLinks: [
-          { label: 'Classes ↗', href: '/mathematics/classes', kind: 'anchor' },
+          { label: 'PYQ Bank ↗', href: '/mathematics/pyq-bank/class-12-math', kind: 'anchor' },
           { label: 'Visual Labs ↗', href: '/mathematics/labs', kind: 'anchor' },
         ],
       },
@@ -1081,21 +1086,26 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
         ctaHref: '/chemistry/pyq-bank',
         ctaKind: 'anchor',
       },
+      {
+        id: 'c12s-pyq-mathematics',
+        badge: 'MathAtelier · Code 041 + Quiz',
+        statusBadge: 'LIVE',
+        metaChips: ['13 Chapters', '1,591 PYQs', '713 Quiz Qs', '202 Pages'],
+        title: 'Class XII Mathematics (Code 041)',
+        description:
+          'CBSE 2026–27 Rationalized Syllabus · Read-Only Book Viewer + Interactive Quizzes with Worked Solutions.',
+        accent: 'indigo',
+        ctaLabel: 'Open PYQ Bank →',
+        ctaHref: '/mathematics/pyq-bank/class-12-math',
+        ctaKind: 'anchor',
+        secondaryCta: {
+          label: 'Start Quiz',
+          href: '/mathematics/pyq-bank/class-12-math/ch01?tab=quiz',
+          kind: 'anchor',
+        },
+      },
     ],
     pyqComingSoonCards: [
-      {
-        id: 'c12s-soon-math',
-        badge: 'MathAtelier · Code 041',
-        title: 'CBSE Class XII Mathematics PYQ Bank',
-        description:
-          '13 rationalised NCERT chapters covering Relations, Matrices, Calculus, Vectors, 3D Geometry & Probability with KaTeX quizzes.',
-        accent: 'indigo',
-        ctaLabel: 'Explore MathAtelier Labs ↗',
-        ctaHref: '/mathematics/',
-        ctaKind: 'anchor',
-        comingSoon: true,
-        comingSoonFooterNote: 'In Production · 2026–27',
-      },
       {
         id: 'c12s-soon-bio',
         badge: 'Biology · Code 044',
@@ -1172,10 +1182,10 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
         diagram: 'mathematics',
         range: 'Class XII · Code 041',
         description:
-          'Calculus, Matrices, Determinants, Linear Programming, Probability & interactive curve visualizers inside MathAtelier.',
+          'Class XII (041) PYQ Bank & 713 worked-solution quizzes, Calculus, Matrices, Linear Programming & Probability.',
         primaryCta: { label: 'Enter Mathematics ↗', href: '/mathematics/', kind: 'anchor' },
         secondaryLinks: [
-          { label: 'Classes ↗', href: '/mathematics/classes', kind: 'anchor' },
+          { label: 'PYQ Bank ↗', href: '/mathematics/pyq-bank/class-12-math', kind: 'anchor' },
           { label: 'Visual Labs ↗', href: '/mathematics/labs', kind: 'anchor' },
         ],
       },
@@ -1252,6 +1262,24 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
         ctaKind: 'anchor',
       },
       {
+        id: 'c12e-pyq-mathematics',
+        badge: 'MathAtelier · Code 041 + Quiz',
+        statusBadge: 'LIVE',
+        metaChips: ['13 Chapters', '1,591 PYQs', '713 Quiz Qs', '202 Pages'],
+        title: 'Class XII Mathematics (Code 041)',
+        description:
+          'CBSE 2026–27 Rationalized Syllabus · Read-Only Book Viewer + Interactive Quizzes with Worked Solutions.',
+        accent: 'indigo',
+        ctaLabel: 'Open PYQ Bank →',
+        ctaHref: '/mathematics/pyq-bank/class-12-math',
+        ctaKind: 'anchor',
+        secondaryCta: {
+          label: 'Start Quiz',
+          href: '/mathematics/pyq-bank/class-12-math/ch01?tab=quiz',
+          kind: 'anchor',
+        },
+      },
+      {
         id: 'c12e-pyq-studio',
         badge: 'EconAtelier · Board Arena + 20-Mark Project',
         meta: 'Interactive Curves · Board Arena · Viva Studio',
@@ -1264,20 +1292,6 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
         ctaKind: 'anchor',
       },
     ],
-    pyqComingSoonCards: [
-      {
-        id: 'c12e-soon-math',
-        badge: 'MathAtelier · Code 041',
-        title: 'CBSE Class XII Mathematics PYQ Bank',
-        description:
-          '13 rationalised NCERT chapters covering Relations, Matrices, Calculus, Linear Programming & Probability with KaTeX quizzes.',
-        accent: 'indigo',
-        ctaLabel: 'Explore MathAtelier Labs ↗',
-        ctaHref: '/mathematics/',
-        ctaKind: 'anchor',
-        comingSoon: true,
-        comingSoonFooterNote: 'In Production · 2026–27',
-      },
-    ],
+    pyqComingSoonCards: [],
   },
 };
