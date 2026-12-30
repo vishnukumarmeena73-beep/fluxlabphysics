@@ -17,7 +17,8 @@
         "zero"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Magnetic flux through a planar coil is $\\phi = BA\\cos\\theta$, where $\\theta$ is the angle between the area vector (normal to the plane) and $\\vec{B}$.\nSince the plane of the coil makes an angle $\\alpha$ with $\\vec{B}$, the angle between the normal and $\\vec{B}$ is $\\theta = 90^\\circ - \\alpha$.\n$\\phi = BA\\cos(90^\\circ - \\alpha) = BA\\sin\\alpha$.\nHence, option (A) is correct."
     },
     {
       "id": "ch06-q02",
@@ -32,7 +33,8 @@
         "$1.256\\text{ }\\mu\\text{Wb}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Area of the circular coil: $A = \\pi r^2 = 3.14 \\times (0.1\\text{ m})^2 = 3.14 \\times 10^{-2}\\text{ m}^2$.\nArea vector: $\\vec{A} = A\\hat{n} = 3.14 \\times 10^{-2}(0.6\\hat{i} + 0.8\\hat{j})\\text{ m}^2$.\nMagnetic flux: $\\phi = \\vec{B}\\cdot\\vec{A} = [(1.0\\hat{i} + 0.5\\hat{j}) \\times 10^{-3}] \\cdot [3.14 \\times 10^{-2}(0.6\\hat{i} + 0.8\\hat{j})]$.\n$\\phi = 3.14 \\times 10^{-5}(1.0 \\times 0.6 + 0.5 \\times 0.8) = 3.14 \\times 10^{-5}(1.0) = 31.4\\ \\mu\\text{Wb}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch06-q03",
@@ -47,7 +49,8 @@
         "any one or more of the factors given in (A), (B) and (C)"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Magnetic flux through a loop is given by $\\phi = BA\\cos\\theta$, where $B$ is the magnetic field, $A$ is the area of the loop, and $\\theta$ is the angle between $\\vec{B}$ and the area vector.\nChanging any one or more of $A$, $B$, or the orientation $\\theta$ changes the magnetic flux $\\phi$.\nHence, option (D) is correct."
     },
     {
       "id": "ch06-q04",
@@ -62,7 +65,8 @@
         "$\\text{Wb s}^{-1}, \\text{Wb s}^{-2}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Given $\\phi = 5At^2 + Bt - 2C$, where $\\phi$ is in $\\text{Wb}$ and $t$ is in $\\text{s}$.\nBy the principle of dimensional homogeneity, each term on the right-hand side must have the unit $\\text{Wb}$.\n$[A] = \\frac{\\text{Wb}}{\\text{s}^2} = \\text{Wb s}^{-2}$ and $[B] = \\frac{\\text{Wb}}{\\text{s}} = \\text{Wb s}^{-1}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch06-q05",
@@ -77,7 +81,8 @@
         "$[M L^2 T^{-3} A^{-2}]$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "By Faraday's law, the magnitude of rate of change of magnetic flux equals induced emf: $\\left|\\frac{d\\phi}{dt}\\right| = \\varepsilon = \\frac{W}{q}$.\n$[\\varepsilon] = \\frac{[M L^2 T^{-2}]}{[A T]} = [M L^2 T^{-3} A^{-1}]$.\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q06",
@@ -93,7 +98,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Assertion (A) is true: by definition, the elemental magnetic flux through a small area $d\\vec{S}$ is $d\\phi = \\vec{B}\\cdot d\\vec{S}$.\nReason (R) is also true: being the scalar (dot) product of two vectors, magnetic flux is a scalar quantity.\nHowever, R merely states that flux is a scalar and does not explain why its specific expression is $\\vec{B}\\cdot d\\vec{S}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q07",
@@ -108,7 +114,8 @@
         "$R^2$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Magnetic field at the centre of the larger circular loop $A$ of radius $R$ is $B_A = \\frac{\\mu_0 I}{2R}$.\nSince $r = \\frac{R}{20} \\ll R$, the field over the smaller concentric loop $B$ is nearly uniform and equals $B_A$.\nMagnetic flux through loop $B$: $\\phi_B = B_A (\\pi r^2) = \\frac{\\mu_0 I}{2R} \\cdot \\pi\\left(\\frac{R}{20}\\right)^2 = \\frac{\\mu_0 \\pi I}{800} R \\propto R$.\nHence, option (A) is correct."
     },
     {
       "id": "ch06-q08",
@@ -123,7 +130,8 @@
         "$0.8\\text{ V}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Magnetic flux through the loop: $\\phi = \\vec{B}\\cdot\\vec{A} = (4.0t^2 + 2.0)\\hat{i} \\cdot (\\hat{i} + \\sqrt{3}\\,\\hat{j}) \\times 10^{-2} = (4.0t^2 + 2.0) \\times 10^{-2}\\text{ Wb}$.\nMagnitude of induced emf: $|\\varepsilon| = \\left|\\frac{d\\phi}{dt}\\right| = 8.0t \\times 10^{-2}\\text{ V}$.\nAt $t = 1.0\\text{ s}$, $|\\varepsilon| = 8.0 \\times 10^{-2}\\text{ V} = 80\\text{ mV}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch06-q09",
@@ -138,7 +146,8 @@
         "$69\\text{ V}$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Given $\\phi = 8t^2 + 5t + 7\\text{ Wb}$.\nMagnitude of induced emf: $|\\varepsilon| = \\left|\\frac{d\\phi}{dt}\\right| = 16t + 5$.\nAt $t = 4\\text{ s}$, $|\\varepsilon| = 16(4) + 5 = 64 + 5 = 69\\text{ V}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch06-q10",
@@ -153,7 +162,8 @@
         "$1.0\\text{ V}$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Area of the square coil: $A = (0.1\\text{ m})^2 = 10^{-2}\\text{ m}^2$, $N = 100$, and $\\frac{dB}{dt} = 1\\text{ T/s}$.\nSince the coil is perpendicular to the magnetic field, $\\theta = 0^\\circ$ and $|\\varepsilon| = NA\\frac{dB}{dt}$.\n$|\\varepsilon| = 100 \\times 10^{-2} \\times 1 = 1.0\\text{ V}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch06-q11",
@@ -168,7 +178,8 @@
         "$t = nT$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Magnetic flux through the coil: $\\phi = NBA = NB_0 A\\cos\\left(\\frac{2\\pi}{T}t\\right)$.\nMagnitude of induced emf: $|\\varepsilon| = \\left|\\frac{d\\phi}{dt}\\right| = NB_0 A\\frac{2\\pi}{T}\\left|\\sin\\left(\\frac{2\\pi}{T}t\\right)\\right|$.\n$|\\varepsilon|$ is maximum when $\\left|\\sin\\left(\\frac{2\\pi}{T}t\\right)\\right| = 1$, i.e., $\\frac{2\\pi}{T}t = \\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\ldots$, giving $t = \\frac{T}{4}, \\frac{3T}{4}, \\ldots$ (matched by $t = \\frac{nT}{4}$ for odd $n$ among the given choices).\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q12",
@@ -183,7 +194,8 @@
         "$1.5\\text{ C}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Induced charge in a coil of $N$ turns and resistance $R$ is $\\Delta q = \\frac{N\\,\\Delta\\phi}{R} = \\frac{NBA}{R}$.\nSubstituting $N = 100$, $B = 90 \\times 10^{-3}\\text{ T}$, $A = 0.05\\text{ m}^2$, and $R = 1.5\\ \\Omega$:\n$\\Delta q = \\frac{100 \\times 90 \\times 10^{-3} \\times 0.05}{1.5} = \\frac{0.45}{1.5} = 0.30\\text{ C}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q13",
@@ -201,7 +213,8 @@
       "keyNote": "(d)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch06/ch6_sqp23_q11.webp"
-      ]
+      ],
+      "solution": "By Faraday's law, induced current is $I = \\frac{1}{R}\\left|\\frac{d\\phi}{dt}\\right|$, so total charge flown is $\\Delta q = \\int I\\,dt = \\frac{|\\Delta\\phi|}{R}$.\nThus $|\\Delta\\phi| = R \\times (\\text{area under the } I\\text{--}t \\text{ graph})$.\nFrom the triangular $I\\text{--}t$ plot in the figure, the area gives $\\Delta q = 2.5\\text{ C}$, so with $R = 100\\ \\Omega$, $|\\Delta\\phi| = 100 \\times 2.5 = 250\\text{ Wb}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch06-q14",
@@ -216,7 +229,8 @@
         "area of the coil"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "By Faraday's law, the magnitude of induced emf is $|\\varepsilon| = N\\left|\\frac{d\\phi}{dt}\\right|$.\nIt depends on the number of turns $N$, coil area $A$, and speed of the magnet, but is independent of the resistance $R$ of the coil (only the induced current $I = \\varepsilon/R$ depends on $R$).\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q15",
@@ -232,7 +246,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Assertion (A) is false: a large but constant magnetic flux produces zero induced emf.\nReason (R) is also false: by Faraday's law, induced emf is directly proportional to the rate of change of magnetic flux $\\left|\\frac{d\\phi}{dt}\\right|$, not to the magnetic flux $\\phi$ itself.\nHence, option (D) is correct."
     },
     {
       "id": "ch06-q16",
@@ -248,7 +263,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Assertion (A) is true: moving a magnet into a closed coil with many turns requires extra mechanical effort against an opposing magnetic force.\nReason (R) is true and directly explains A: by Lenz's law, the induced current in the closed circuit flows in a direction that opposes the approaching magnet.\nHence, option (A) is correct."
     },
     {
       "id": "ch06-q17",
@@ -266,7 +282,8 @@
       "keyNote": "(d)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch06/ch6_m22_55_4_1_q9.webp"
-      ]
+      ],
+      "solution": "When the current $I$ in the adjacent conductor increases, the magnetic flux linked with the loop $abc$ increases.\nBy Lenz's law, the induced current in the loop opposes this increase in flux, flowing along $abc$ when $I$ increases.\nHence, option (D) is correct."
     },
     {
       "id": "ch06-q18",
@@ -281,7 +298,8 @@
         "the magnet will fall with a constant velocity."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "As the magnet falls with its north pole pointing downward towards the top face of the closed solenoid, the downward magnetic flux increases.\nBy Lenz's law, the top face of the solenoid develops a north polarity to repel the approaching north pole.\nLooking down from the top, a north pole corresponds to an anticlockwise induced current.\nHence, option (A) is correct."
     },
     {
       "id": "ch06-q19",
@@ -299,7 +317,8 @@
       "keyNote": "(C)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch06/ch6_m24_55_6_1_q7.webp"
-      ]
+      ],
+      "solution": "Because the copper ring has a cut, it forms an open circuit.\nAlthough an emf is induced in the ring as the magnet falls, no induced current can flow and hence no opposing magnetic force acts on the magnet.\nTherefore, the magnet falls freely under gravity with acceleration $g$.\nHence, option (C) is correct."
     },
     {
       "id": "ch06-q20",
@@ -314,7 +333,8 @@
         "infinite."
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "As the magnet falls through the vertical copper solenoid, the changing magnetic flux induces currents in the copper windings.\nBy Lenz's law, these induced currents exert an upward opposing magnetic force on the falling magnet, reducing its downward acceleration below $g$.\nConsequently, the magnet falling through the solenoid takes more time than the identical magnet falling freely in air.\nHence, option (C) is correct."
     },
     {
       "id": "ch06-q21",
@@ -329,7 +349,8 @@
         "along the direction of the magnetic field"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "The cylinder is stationary in a uniform, time-independent magnetic field $\\vec{B}$ directed along the negative $y$-axis.\nSince the magnetic flux linked with the cylinder does not change with time $\\left(\\frac{d\\phi}{dt} = 0\\right)$, no emf or current is induced.\nHence, option (C) is correct."
     },
     {
       "id": "ch06-q22",
@@ -344,7 +365,8 @@
         "$\\frac{3}{4}$ revolution"
       ],
       "correctIndex": 1,
-      "keyNote": "(b)"
+      "keyNote": "(b)",
+      "solution": "For a planar loop rotating uniformly in a magnetic field about an axis perpendicular to $\\vec{B}$, the induced emf is $\\varepsilon = \\varepsilon_0\\sin(\\omega t)$.\nThe sine function reverses sign every half-cycle ($\\omega t = \\pi$), so the polarity of induced emf changes once every $\\frac{1}{2}$ revolution.\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q23",
@@ -359,7 +381,8 @@
         "$0.22\\text{ V}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c)"
+      "keyNote": "(c)",
+      "solution": "Maximum induced emf in a rotating coil is $\\varepsilon_0 = NBA\\omega = NB(\\pi r^2)\\omega$.\nSubstituting $N = 40$, $B = 3.0 \\times 10^{-2}\\text{ T}$, $r = 0.08\\text{ m}$, and $\\omega = \\frac{25}{\\pi}\\text{ rad s}^{-1}$:\n$\\varepsilon_0 = 40 \\times (3.0 \\times 10^{-2}) \\times \\pi(0.08)^2 \\times \\frac{25}{\\pi} = 40 \\times 0.03 \\times 0.0064 \\times 25 = 0.192\\text{ V} \\approx 0.19\\text{ V}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch06-q24",
@@ -377,7 +400,8 @@
       "keyNote": "(c)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch06/ch6_m22_55_1_1_q7.webp"
-      ]
+      ],
+      "solution": "The motional emf induced across the moving arm $PQ$ of length $l$ moving at velocity $v$ perpendicular to $\\vec{B}$ is $|\\varepsilon| = Blv$.\nThis depends on $B$, $l$, and $v$, and does not depend on the resistance $r$ of the arm.\nHence, option (C) is correct."
     },
     {
       "id": "ch06-q25",
@@ -392,7 +416,8 @@
         "$1.6\\text{ mV}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "A vertical rod moving east cuts the horizontal component $B_H$ (directed north–south) of Earth's magnetic field perpendicularly.\nGiven $l = 0.50\\text{ m}$, $v = 10\\text{ m/s}$, and $B_H = 0.4\\text{ G} = 0.4 \\times 10^{-4}\\text{ T}$:\n$|\\varepsilon| = B_H l v = (0.4 \\times 10^{-4}) \\times 0.50 \\times 10 = 2.0 \\times 10^{-4}\\text{ V} = 0.2\\text{ mV}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q26",
@@ -410,7 +435,8 @@
       "keyNote": "(A)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch06/ch6_m25_55_4_1_q5.webp"
-      ]
+      ],
+      "solution": "Moving conductor $1$ on the conducting rails in the downward magnetic field induces a current in the closed loop formed with conductor $2$.\nBy Lenz's law, the resulting magnetic force $\\vec{F} = I(\\vec{l} \\times \\vec{B})$ on conductor $2$ pulls it in the same direction as conductor $1$'s motion so as to oppose the change in flux through the loop, i.e., along $-\\hat{i}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch06-q27",
@@ -425,7 +451,8 @@
         "only the elliptical loops"
       ],
       "correctIndex": 1,
-      "keyNote": "(ii)"
+      "keyNote": "(ii)",
+      "solution": "Motional emf as a loop leaves a uniform magnetic field at constant velocity $v$ is $|\\varepsilon| = Bl_{\\text{eff}}v$, where $l_{\\text{eff}}$ is the effective length of the loop perpendicular to $\\vec{v}$ inside the field.\nFor the rectangular and square loops, $l_{\\text{eff}}$ remains constant during exit, whereas for the circular and elliptical loops, the chord length $l_{\\text{eff}}$ changes continuously.\nTherefore, the induced emf does not remain constant for the circular and elliptical loops.\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q28",
@@ -440,7 +467,8 @@
         "$[M L^2 T^{-2} A^{-2}]$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "From $|\\varepsilon| = L\\left|\\frac{dI}{dt}\\right|$, self-inductance is $L = \\frac{|\\varepsilon|}{|dI/dt|}$.\n$[L] = \\frac{[M L^2 T^{-3} A^{-1}]}{[A T^{-1}]} = [M L^2 T^{-2} A^{-2}]$.\nHence, option (D) is correct."
     },
     {
       "id": "ch06-q29",
@@ -455,7 +483,8 @@
         "$12.5\\text{ V}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Magnitude of self-induced emf: $|\\varepsilon| = L\\left|\\frac{\\Delta I}{\\Delta t}\\right|$.\nSubstituting $L = 15 \\times 10^{-3}\\text{ H}$, $\\Delta I = 4 - 0 = 4\\text{ A}$, and $\\Delta t = 0.004\\text{ s}$:\n$|\\varepsilon| = (15 \\times 10^{-3}) \\times \\frac{4}{0.004} = 15.0\\text{ V}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch06-q30",
@@ -470,7 +499,8 @@
         "both $l$ and $A$ are decreased"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Self-inductance of a solenoid with fixed number of turns $N$ is $L = \\frac{\\mu_0 N^2 A}{l}$.\nThus $L \\propto \\frac{A}{l}$, so $L$ increases if $l$ is decreased and $A$ is increased.\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q31",
@@ -485,7 +515,8 @@
         "$3140$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "For an air-filled solenoid, $L = \\frac{\\mu_0 N^2 (\\pi r^2)}{l}$, which gives $N = \\sqrt{\\frac{L l}{\\mu_0 \\pi r^2}}$.\n$N^2 = \\frac{0.016 \\times 0.81}{(4\\pi \\times 10^{-7}) \\times \\pi \\times (0.02)^2} = \\frac{0.01296}{16\\pi^2 \\times 10^{-11}} = \\frac{81 \\times 10^6}{\\pi^2}$.\n$N = \\frac{9000}{\\pi} \\approx 2865 \\approx 2866$.\nHence, option (B) is correct."
     },
     {
       "id": "ch06-q32",
@@ -500,7 +531,8 @@
         "$2.5\\text{ H}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Mutual inductance is given by $M = \\frac{|\\varepsilon|}{|dI/dt|}$.\nSubstituting $|\\varepsilon| = 2 \\times 10^{-3}\\text{ V}$ and $\\left|\\frac{dI}{dt}\\right| = 5\\text{ A/s}$:\n$M = \\frac{2 \\times 10^{-3}}{5} = 0.4 \\times 10^{-3}\\text{ H} = 0.4\\text{ mH}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch06-q33",
@@ -516,7 +548,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Assertion (A) is true: mutual inductance $M = k\\sqrt{L_1 L_2}$ attains its maximum value when the coupling coefficient $k = 1$, i.e., when the two coils are wound directly on each other.\nReason (R) is true and correctly explains A: winding the coils on each other ensures virtually all the magnetic flux of one coil links with the other.\nHence, option (A) is correct."
     }
   ]
 }

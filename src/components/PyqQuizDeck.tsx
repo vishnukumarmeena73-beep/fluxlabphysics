@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   Loader2,
   RotateCcw,
@@ -23,6 +25,7 @@ export interface PyqQuizQuestion {
   correctIndex: 0 | 1 | 2 | 3;
   keyNote: string;
   diagrams?: string[];
+  solution?: string;
 }
 
 export interface PyqQuizPayload {
@@ -126,6 +129,7 @@ export const PyqQuizDeck: React.FC<PyqQuizDeckProps> = ({ chapter }) => {
   const [mode, setMode] = useState<QuizMode>('practice');
   const [selections, setSelections] = useState<Record<string, number>>({});
   const [verified, setVerified] = useState<Record<string, boolean>>({});
+  const [collapsedSolutions, setCollapsedSolutions] = useState<Record<string, boolean>>({});
   const [testSubmitted, setTestSubmitted] = useState<boolean>(false);
 
   // Reset quiz progress when switching chapters
@@ -133,6 +137,7 @@ export const PyqQuizDeck: React.FC<PyqQuizDeckProps> = ({ chapter }) => {
     setFilter('all');
     setSelections({});
     setVerified({});
+    setCollapsedSolutions({});
     setTestSubmitted(false);
     setError(null);
 
@@ -238,7 +243,12 @@ export const PyqQuizDeck: React.FC<PyqQuizDeckProps> = ({ chapter }) => {
   const handleReset = () => {
     setSelections({});
     setVerified({});
+    setCollapsedSolutions({});
     setTestSubmitted(false);
+  };
+
+  const handleToggleSolution = (qId: string) => {
+    setCollapsedSolutions((prev) => ({ ...prev, [qId]: !prev[qId] }));
   };
 
   if (loading) {
@@ -416,6 +426,14 @@ export const PyqQuizDeck: React.FC<PyqQuizDeckProps> = ({ chapter }) => {
           const isWrong = revealed && selectedIdx !== undefined && selectedIdx !== q.correctIndex;
           const qNumLabel = `Q ${idx + 1 < 10 ? `0${idx + 1}` : idx + 1}`;
           const isAR = q.type === 'assertion-reason';
+          const solutionLines = q.solution
+            ? q.solution
+                .split('\n')
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0)
+            : [];
+          const hasSolution = solutionLines.length > 0;
+          const isSolutionExpanded = !collapsedSolutions[q.id];
 
           return (
             <article
@@ -609,6 +627,54 @@ export const PyqQuizDeck: React.FC<PyqQuizDeckProps> = ({ chapter }) => {
                       dangerouslySetInnerHTML={{ __html: renderQuizMath(q.keyNote) }}
                     />
                   </span>
+                </div>
+              )}
+
+              {/* Textbook-Style Solution Block (shown only after answer reveal) */}
+              {revealed && hasSolution && (
+                <div className="rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-[#f8f7f4] dark:bg-slate-900/70 px-4 py-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      Solution
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleSolution(q.id)}
+                      aria-expanded={isSolutionExpanded}
+                      aria-controls={`solution-${q.id}`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+                    >
+                      <span>{isSolutionExpanded ? 'Hide Solution' : 'Show Solution'}</span>
+                      {isSolutionExpanded ? (
+                        <ChevronUp className="w-3 h-3" aria-hidden="true" />
+                      ) : (
+                        <ChevronDown className="w-3 h-3" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+
+                  {isSolutionExpanded && (
+                    <div
+                      id={`solution-${q.id}`}
+                      className="space-y-1.5 text-[14.5px] leading-relaxed text-slate-800 dark:text-slate-200 overflow-x-auto pt-2 border-t border-slate-200/70 dark:border-slate-800"
+                      style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
+                    >
+                      {solutionLines.map((line, lIdx) => {
+                        const isFinalLine = lIdx === solutionLines.length - 1;
+                        return (
+                          <p
+                            key={`${q.id}-sol-${lIdx}`}
+                            className={
+                              isFinalLine
+                                ? 'font-medium text-slate-950 dark:text-slate-50 pt-0.5'
+                                : ''
+                            }
+                            dangerouslySetInnerHTML={{ __html: renderQuizMath(line) }}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
             </article>

@@ -17,7 +17,8 @@
         "$\\frac{1}{\\varepsilon_0} \\frac{d\\Phi_E}{dt}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $\\varepsilon_0 \\frac{d\\Phi_E}{dt}$ (displacement current $I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt}$)"
+      "keyNote": "(c) $\\varepsilon_0 \\frac{d\\Phi_E}{dt}$ (displacement current $I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt}$)",
+      "solution": "During charging of a capacitor, the time-varying electric flux $\\Phi_E$ between the plates produces Maxwell's displacement current.\n$I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch08-q02",
@@ -32,7 +33,8 @@
         "III"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) I (displacement current exists only where $\\vec{E}$ varies with time)"
+      "keyNote": "(A) I (displacement current exists only where $\\vec{E}$ varies with time)",
+      "solution": "Displacement current $I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt}$ exists only where the electric field varies with time $\\left(\\frac{\\partial E}{\\partial t} \\neq 0\\right)$.\nAmong the four regions, only Region I has a time-dependent electric field $E_x = E_0\\sin(kz - \\omega t)$; Regions II, III, and IV are static.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q03",
@@ -47,7 +49,8 @@
         "$9.85 \\times 10^{-3}\\text{ A}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $8.85 \\times 10^{-3}\\text{ A}$ ($I_d = \\frac{\\varepsilon_0 A}{d}\\frac{dV}{dt} = \\frac{8.85 \\times 10^{-12} \\times 10^{-3}}{10^{-4}} \\times 10^8$)"
+      "keyNote": "(A) $8.85 \\times 10^{-3}\\text{ A}$ ($I_d = \\frac{\\varepsilon_0 A}{d}\\frac{dV}{dt} = \\frac{8.85 \\times 10^{-12} \\times 10^{-3}}{10^{-4}} \\times 10^8$)",
+      "solution": "Displacement current through a parallel-plate capacitor is $I_d = C\\frac{dV}{dt} = \\frac{\\varepsilon_0 A}{d}\\frac{dV}{dt}$.\nSubstituting $\\varepsilon_0 = 8.85 \\times 10^{-12}\\text{ F m}^{-1}$, $A = 10^{-3}\\text{ m}^2$, $d = 10^{-4}\\text{ m}$, and $\\frac{dV}{dt} = 10^8\\text{ V/s}$:\n$I_d = \\frac{8.85 \\times 10^{-12} \\times 10^{-3}}{10^{-4}} \\times 10^8 = 8.85 \\times 10^{-3}\\text{ A}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q04",
@@ -62,7 +65,8 @@
         "$\\vec{B} \\times \\vec{E}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $\\vec{E} \\times \\vec{B}$"
+      "keyNote": "(c) $\\vec{E} \\times \\vec{B}$",
+      "solution": "In an electromagnetic wave, $\\vec{E}$, $\\vec{B}$, and the direction of wave propagation form a right-handed orthogonal triad.\nThe direction of propagation (Poynting vector) is along $\\vec{E} \\times \\vec{B}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch08-q05",
@@ -77,7 +81,8 @@
         "Momentum"
       ],
       "correctIndex": 1,
-      "keyNote": "(b) Speed (all EM waves travel with the same speed in vacuum / non-dispersive medium)"
+      "keyNote": "(b) Speed (all EM waves travel with the same speed in vacuum / non-dispersive medium)",
+      "solution": "X-rays, red light, and radio waves all belong to the electromagnetic spectrum and have different wavelengths, frequencies, and photon momenta.\nIn vacuum (or a given non-dispersive medium), all electromagnetic waves travel with the same speed.\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q06",
@@ -92,7 +97,8 @@
         "Both electric and magnetic field vectors are parallel to each other"
       ],
       "correctIndex": 3,
-      "keyNote": "(d) Both electric and magnetic field vectors are parallel to each other ($\\vec{E} \\perp \\vec{B}$)"
+      "keyNote": "(d) Both electric and magnetic field vectors are parallel to each other ($\\vec{E} \\perp \\vec{B}$)",
+      "solution": "Electromagnetic waves are transverse waves in which $\\vec{E}$ and $\\vec{B}$ are mutually perpendicular ($\\vec{E} \\perp \\vec{B}$), oscillate in phase, carry equal average energy densities, and require no material medium.\nTherefore, the statement that both electric and magnetic field vectors are parallel to each other is NOT true.\nHence, option (D) is correct."
     },
     {
       "id": "ch08-q07",
@@ -110,7 +116,8 @@
       "keyNote": "(a) perpendicular to $\\vec{E}$ and $\\vec{B}$ and out of plane of the paper ($\\vec{E} \\times \\vec{B}$ points out of page)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch08/ch8_sqp23_q10.webp"
-      ]
+      ],
+      "solution": "The direction of propagation of an electromagnetic wave is given by the cross product $\\vec{E} \\times \\vec{B}$.\nApplying the right-hand rule to the $\\vec{E}$ and $\\vec{B}$ vectors shown in the figure gives $\\vec{E} \\times \\vec{B}$ perpendicular to both $\\vec{E}$ and $\\vec{B}$, directed out of the plane of the paper.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q08",
@@ -125,7 +132,8 @@
         "$\\frac{\\pi}{4}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) zero ($\\vec{E}$ and $\\vec{B}$ oscillate in phase)"
+      "keyNote": "(A) zero ($\\vec{E}$ and $\\vec{B}$ oscillate in phase)",
+      "solution": "In a plane electromagnetic wave, the electric field $\\vec{E}$ and magnetic field $\\vec{B}$ attain their maxima, minima, and zero values simultaneously.\nThus the phase difference between $\\vec{E}$ and $\\vec{B}$ is zero.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q09",
@@ -140,7 +148,8 @@
         "The magnetic field $\\vec{B}$ of the wave is acting along $-x$-axis."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) The wave is propagating along $+x$-axis"
+      "keyNote": "(A) The wave is propagating along $+x$-axis",
+      "solution": "Given $E_y = E_0\\sin(kx - \\omega t)$, the phase argument $(kx - \\omega t)$ has opposite signs for $kx$ and $\\omega t$, which represents a wave propagating along the $+x$-axis.\nSince $\\vec{E}$ is along $+\\hat{j}$ and propagation is along $+\\hat{i}$, $\\vec{B}$ oscillates along $+\\hat{k}$ (since $\\hat{j} \\times \\hat{k} = \\hat{i}$).\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q10",
@@ -155,7 +164,8 @@
         "$3.33 \\times 10^{-6}\\text{ T}$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) $3.33 \\times 10^{-6}\\text{ T}$ ($B_0 = E_0/c = 1000/(3 \\times 10^8)$)"
+      "keyNote": "(D) $3.33 \\times 10^{-6}\\text{ T}$ ($B_0 = E_0/c = 1000/(3 \\times 10^8)$)",
+      "solution": "In free space, the amplitudes of electric and magnetic fields are related by $B_0 = \\frac{E_0}{c}$.\n$B_0 = \\frac{1000}{3 \\times 10^8} = 3.33 \\times 10^{-6}\\text{ T}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch08-q11",
@@ -170,7 +180,8 @@
         "$[\\text{M}^1 \\text{L}^{-1} \\text{T}^1]$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $[\\text{M}^0 \\text{L}^2 \\text{T}^{-2}]$ (since $v = 1/\\sqrt{\\mu\\varepsilon} \\Rightarrow (\\mu\\varepsilon)^{-1} = v^2$)"
+      "keyNote": "(B) $[\\text{M}^0 \\text{L}^2 \\text{T}^{-2}]$ (since $v = 1/\\sqrt{\\mu\\varepsilon} \\Rightarrow (\\mu\\varepsilon)^{-1} = v^2$)",
+      "solution": "The speed of an electromagnetic wave in a medium of permittivity $\\varepsilon$ and permeability $\\mu$ is $v = \\frac{1}{\\sqrt{\\mu\\varepsilon}}$.\nSquaring both sides gives $(\\mu\\varepsilon)^{-1} = v^2$.\n$[(\\mu\\varepsilon)^{-1}] = [v^2] = [\\text{L T}^{-1}]^2 = [\\text{M}^0 \\text{L}^2 \\text{T}^{-2}]$.\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q12",
@@ -186,7 +197,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A",
+      "solution": "Assertion (A) is true: electromagnetic waves propagate via self-sustaining mutually perpendicular oscillating electric and magnetic fields, so they do not require a material medium.\nReason (R) is also true: electromagnetic waves are transverse in nature.\nHowever, being transverse does not explain why no medium is needed (mechanical transverse waves on strings still need a medium).\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q13",
@@ -201,7 +213,8 @@
         "wavelength and frequency both will remain unchanged."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) wavelength is halved and frequency remains unchanged ($n = \\sqrt{\\varepsilon_r \\mu_r} = \\sqrt{4} = 2$)"
+      "keyNote": "(C) wavelength is halved and frequency remains unchanged ($n = \\sqrt{\\varepsilon_r \\mu_r} = \\sqrt{4} = 2$)",
+      "solution": "Refractive index of the dielectric medium: $n = \\sqrt{\\varepsilon_r \\mu_r} = \\sqrt{\\frac{3}{2} \\times \\frac{8}{3}} = \\sqrt{4} = 2$.\nFrequency depends only on the source and remains unchanged across media, whereas wavelength becomes $\\lambda' = \\frac{\\lambda}{n} = \\frac{\\lambda}{2}$.\nThus the wavelength is halved and frequency remains unchanged.\nHence, option (C) is correct."
     },
     {
       "id": "ch08-q14",
@@ -216,7 +229,8 @@
         "$\\pi$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) zero"
+      "keyNote": "(A) zero",
+      "solution": "In a plane electromagnetic wave travelling in free space, $\\vec{E}$ and $\\vec{B}$ oscillate in the same phase at every point and instant.\nTherefore, the phase difference between $\\vec{E}$ and $\\vec{B}$ is zero.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q15",
@@ -231,7 +245,8 @@
         "$2.5 \\times 10^8\\text{ m s}^{-1}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $2.0 \\times 10^8\\text{ m s}^{-1}$ ($v = \\omega/k = 3 \\times 10^{10}/150$)"
+      "keyNote": "(A) $2.0 \\times 10^8\\text{ m s}^{-1}$ ($v = \\omega/k = 3 \\times 10^{10}/150$)",
+      "solution": "Comparing $B = 5 \\times 10^{-8}\\sin(3 \\times 10^{10}\\,t - 150\\,x)$ with $B = B_0\\sin(\\omega t - kx)$ gives $\\omega = 3 \\times 10^{10}\\text{ rad s}^{-1}$ and $k = 150\\text{ m}^{-1}$.\nWave velocity: $v = \\frac{\\omega}{k} = \\frac{3 \\times 10^{10}}{150} = 2.0 \\times 10^8\\text{ m s}^{-1}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q16",
@@ -246,7 +261,8 @@
         "$5 \\times 10^{-9}\\text{ m s}^{-1}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $2 \\times 10^8\\text{ m s}^{-1}$ ($E_0/B_0 = c/n = 3 \\times 10^8 / 1.5$)"
+      "keyNote": "(B) $2 \\times 10^8\\text{ m s}^{-1}$ ($E_0/B_0 = c/n = 3 \\times 10^8 / 1.5$)",
+      "solution": "In a medium of refractive index $n$, the ratio of electric field amplitude to magnetic field amplitude equals the wave speed $v = \\frac{c}{n}$.\n$\\frac{E_0}{B_0} = \\frac{3 \\times 10^8}{1.5} = 2 \\times 10^8\\text{ m s}^{-1}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q17",
@@ -261,7 +277,8 @@
         "$1.5 \\times 10^3\\text{ m}^{-1}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $7.5 \\times 10^2\\text{ m}^{-1}$ ($\\alpha = k = \\omega/(c/n) = 1.5 \\times 10^{11}/(2 \\times 10^8)$)"
+      "keyNote": "(C) $7.5 \\times 10^2\\text{ m}^{-1}$ ($\\alpha = k = \\omega/(c/n) = 1.5 \\times 10^{11}/(2 \\times 10^8)$)",
+      "solution": "Speed of the electromagnetic wave in glass ($n = 1.5$): $v = \\frac{c}{n} = \\frac{3 \\times 10^8}{1.5} = 2 \\times 10^8\\text{ m s}^{-1}$.\nComparing with $B_y = B_0\\sin(kx + \\omega t)$ gives $\\omega = 1.5 \\times 10^{11}\\text{ rad s}^{-1}$ and $\\alpha = k$.\n$\\alpha = \\frac{\\omega}{v} = \\frac{1.5 \\times 10^{11}}{2 \\times 10^8} = 7.5 \\times 10^2\\text{ m}^{-1}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch08-q18",
@@ -276,7 +293,8 @@
         "$-y$-axis"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $z$-axis ($\\hat{i} \\times \\hat{j} = \\hat{k}$)"
+      "keyNote": "(A) $z$-axis ($\\hat{i} \\times \\hat{j} = \\hat{k}$)",
+      "solution": "Direction of propagation of an electromagnetic wave is along $\\vec{E} \\times \\vec{B}$.\nSince $\\vec{E}$ is along $\\hat{i}$ ($x$-axis) and $\\vec{B}$ is along $\\hat{j}$ ($y$-axis), $\\hat{i} \\times \\hat{j} = \\hat{k}$ ($z$-axis).\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q19",
@@ -291,7 +309,8 @@
         "$-\\hat{k}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $\\hat{i}$ (phase $(kx - \\omega t)$ represents propagation along $+x$-axis)"
+      "keyNote": "(A) $\\hat{i}$ (phase $(kx - \\omega t)$ represents propagation along $+x$-axis)",
+      "solution": "The wave phase is $(kx - \\omega t)$ with $k = 0.2\\pi \\times 10^{-4}\\text{ m}^{-1}$ and $\\omega = 0.6\\pi \\times 10^4\\text{ rad s}^{-1}$.\nBecause the $x$ and $t$ terms have opposite signs, a constant phase surface moves towards increasing $x$, i.e., along $+\\hat{i}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q20",
@@ -306,7 +325,8 @@
         "Ultraviolet rays"
       ],
       "correctIndex": 3,
-      "keyNote": "(d) Ultraviolet rays"
+      "keyNote": "(d) Ultraviolet rays",
+      "solution": "Ultraviolet (UV) rays have high photon energy capable of destroying the DNA of bacteria and viruses.\nTherefore, UV lamps are used to kill germs in water purifiers.\nHence, option (D) is correct."
     },
     {
       "id": "ch08-q21",
@@ -321,7 +341,8 @@
         "X-rays"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) Microwaves"
+      "keyNote": "(c) Microwaves",
+      "solution": "Microwaves have short wavelengths suitable for directional beams and radar tracking of aircraft and vehicles.\nHence, option (C) is correct."
     },
     {
       "id": "ch08-q22",
@@ -336,7 +357,8 @@
         "X-rays"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Gamma rays"
+      "keyNote": "(A) Gamma rays",
+      "solution": "In order of decreasing wavelength: Microwaves $>$ Visible light $>$ X-rays $>$ Gamma rays.\nThus gamma rays have the least wavelength.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q23",
@@ -351,7 +373,8 @@
         "X-rays"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Ultraviolet rays (NCERT UV range: $400\\text{ nm}$ to $1\\text{ nm}$)"
+      "keyNote": "(B) Ultraviolet rays (NCERT UV range: $400\\text{ nm}$ to $1\\text{ nm}$)",
+      "solution": "In the electromagnetic spectrum, ultraviolet rays span approximately $400\\text{ nm}$ down to $1\\text{ nm}$.\nA wavelength of $10\\text{ nm}$ lies in the ultraviolet region.\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q24",
@@ -366,7 +389,8 @@
         "Microwaves"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Gamma rays"
+      "keyNote": "(B) Gamma rays",
+      "solution": "In order of increasing frequency: Radio waves $<$ Microwaves $<$ Infrared rays $<$ Gamma rays.\nThus gamma rays have the highest frequency.\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q25",
@@ -381,7 +405,8 @@
         "Gamma rays"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Ultraviolet rays"
+      "keyNote": "(B) Ultraviolet rays",
+      "solution": "Ultraviolet (UV) radiation is germicidal and is used in water purifiers to kill harmful microorganisms.\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q26",
@@ -399,7 +424,8 @@
       "keyNote": "(A) X-rays, microwaves, UV radiation (highest energy $P$ = X-rays, lowest energy $Q$ = microwaves, intermediate $R$ = UV)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch08/ch8_m24_55_1_1_q7.webp"
-      ]
+      ],
+      "solution": "Photon energy is inversely proportional to wavelength: $E = \\frac{hc}{\\lambda}$.\nIn the given energy–wavelength curve, the highest-energy / shortest-wavelength point $P$ corresponds to X-rays, the lowest-energy / longest-wavelength point $Q$ corresponds to microwaves, and the intermediate point $R$ corresponds to UV radiation.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q27",
@@ -415,7 +441,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, but R is false (radio waves have longer wavelength and lower frequency than infrared waves)"
+      "keyNote": "(C) A is true, but R is false (radio waves have longer wavelength and lower frequency than infrared waves)",
+      "solution": "Assertion (A) is true: diffraction is more pronounced for longer wavelengths, and radio waves have much longer wavelengths than infrared waves.\nReason (R) is false: radio waves have lower frequency than infrared waves ($\\nu = c/\\lambda$).\nHence, option (C) is correct."
     },
     {
       "id": "ch08-q28",
@@ -430,7 +457,8 @@
         "Visible light rays"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Infrared rays"
+      "keyNote": "(A) Infrared rays",
+      "solution": "Infrared rays from the Sun are absorbed by water molecules, $\\text{CO}_2$, and greenhouse gases in Earth's atmosphere, maintaining Earth's warmth via the greenhouse effect.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q29",
@@ -445,7 +473,8 @@
         "TV waves"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) X-rays ($p = h/\\lambda$ is largest for smallest wavelength)"
+      "keyNote": "(A) X-rays ($p = h/\\lambda$ is largest for smallest wavelength)",
+      "solution": "Photon momentum is $p = \\frac{h}{\\lambda}$, which is largest for the radiation with the smallest wavelength.\nAmong the given waves, X-rays have the smallest wavelength and therefore the largest photon momentum.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q30",
@@ -461,7 +490,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (X-rays are produced by fast-moving electrons and consist of high-energy photons)"
+      "keyNote": "(D) Both A and R are false (X-rays are produced by fast-moving electrons and consist of high-energy photons)",
+      "solution": "Assertion (A) is false: X-rays are produced when fast-moving (high-energy) electrons are suddenly decelerated by a heavy metal target, not slow-moving electrons.\nReason (R) is also false: X-rays have very short wavelengths and consist of high-energy photons.\nHence, option (D) is correct."
     },
     {
       "id": "ch08-q31",
@@ -476,7 +506,8 @@
         "Radio waves"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Ultraviolet rays"
+      "keyNote": "(B) Ultraviolet rays",
+      "solution": "Ultraviolet rays kill bacteria and viruses and are widely used in water purifiers.\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q32",
@@ -491,7 +522,8 @@
         "1-S, 2-R, 3-P, 4-Q"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) 1-S, 2-P, 3-Q, 4-R"
+      "keyNote": "(B) 1-S, 2-P, 3-Q, 4-R",
+      "solution": "Infrared waves are produced by vibration of atoms and molecules (1–S).\nRadio waves are produced by rapid acceleration/vibration of electrons in aerials (2–P).\nVisible light is emitted when electrons in atoms transition from higher to lower energy levels (3–Q).\nMicrowaves are produced by special vacuum tubes such as a klystron or magnetron valve (4–R).\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q33",
@@ -506,7 +538,8 @@
         "$0.1\\text{ m}$ to $1\\text{ mm}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $1\\text{ nm}$ to $10^{-3}\\text{ nm}$ (X-rays)"
+      "keyNote": "(A) $1\\text{ nm}$ to $10^{-3}\\text{ nm}$ (X-rays)",
+      "solution": "X-rays are used as a diagnostic tool in medicine (radiography and CT scans) to image bones and internal organs.\nTheir standard wavelength range is $1\\text{ nm}$ to $10^{-3}\\text{ nm}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch08-q34",
@@ -521,7 +554,8 @@
         "Infrared rays"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Infrared rays"
+      "keyNote": "(D) Infrared rays",
+      "solution": "Infrared rays are readily absorbed by most materials, increasing the thermal motion of their molecules and producing a heating effect; hence they are called 'heat waves'.\nHence, option (D) is correct."
     },
     {
       "id": "ch08-q35",
@@ -536,7 +570,8 @@
         "$\\nu_X > \\nu_U > \\nu_G$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $\\nu_G > \\nu_X > \\nu_U$"
+      "keyNote": "(B) $\\nu_G > \\nu_X > \\nu_U$",
+      "solution": "In the electromagnetic spectrum, gamma rays have higher frequency than X-rays, which in turn have higher frequency than ultraviolet rays.\nTherefore, $\\nu_G > \\nu_X > \\nu_U$.\nHence, option (B) is correct."
     },
     {
       "id": "ch08-q36",
@@ -551,7 +586,8 @@
         "The energy of radio waves is lesser than that of the gamma rays."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) The energy of radio waves is lesser than that of the gamma rays"
+      "keyNote": "(D) The energy of radio waves is lesser than that of the gamma rays",
+      "solution": "Photon energy is $E = h\\nu$. Since radio waves lie at the lowest-frequency end and gamma rays at the highest-frequency end of the EM spectrum, the energy of radio waves is lesser than that of gamma rays.\nHence, option (D) is correct."
     }
   ]
 }

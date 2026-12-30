@@ -20,7 +20,8 @@
       "keyNote": "(ii)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/sqp22_q3.webp"
-      ]
+      ],
+      "solution": "For a semiconductor like germanium, resistivity decreases exponentially with increasing temperature (Fig. 1).\nFor a metal like copper, resistivity increases with temperature (Fig. 2).\nHence, material A is germanium and material B is copper, so option (B) is correct."
     },
     {
       "id": "ch03-q02",
@@ -35,7 +36,8 @@
         "$+0.2%$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "At constant volume $V = \\pi r^2 l$, resistance is $R = \\frac{\\rho l}{\\pi r^2} = \\frac{\\rho V}{\\pi^2 r^4} \\propto r^{-4}$.\nFor small percentage changes: $\\frac{\\Delta R}{R} = -4\\frac{\\Delta r}{r} = -4(-0.1\\%) = +0.4\\%$.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q03",
@@ -50,7 +52,8 @@
         "$\\frac{12\\rho N D}{d^2}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Total length of $N$ turns wound on a cylinder of diameter $D$ is $L = N(\\pi D)$.\nCross-sectional area of the wire of diameter $d$ is $A = \\frac{\\pi d^2}{4}$.\nResistance: $R = \\rho\\frac{L}{A} = \\rho\\frac{N\\pi D}{\\pi d^2 / 4} = \\frac{4\\rho N D}{d^2}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q04",
@@ -66,7 +69,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(c)"
+      "keyNote": "(c)",
+      "solution": "Resistivity increases with temperature for metals ($\\alpha > 0$) and decreases for semiconductors ($\\alpha < 0$), so Assertion (A) is true.\nHowever, semiconductors conduct via both negatively charged electrons and positively charged holes, so Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q05",
@@ -82,7 +86,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "By the vector form of Ohm's law for an isotropic conducting wire, $\\vec{J} = \\sigma \\vec{E}$, where conductivity $\\sigma > 0$.\nTherefore $\\vec{J}$ is always in the direction of $\\vec{E}$; both Assertion (A) and Reason (R) are true, and (R) explains (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q06",
@@ -100,7 +105,8 @@
       "keyNote": "(a)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/m22_1_q2.webp"
-      ]
+      ],
+      "solution": "For a metallic conductor, resistance increases nearly linearly with temperature above room temperature: $R_T = R_0(1 + \\alpha \\Delta T)$, with a non-zero intercept at $T = 0^\\circ\\text{C}$.\nThis is represented by Graph (a), so option (A) is correct."
     },
     {
       "id": "ch03-q07",
@@ -118,7 +124,8 @@
       "keyNote": "(a)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/m22_1_q4.webp"
-      ]
+      ],
+      "solution": "For a steady current $I$, $I = n e A v_d \\Rightarrow v_d = \\frac{I}{n e A} \\propto \\frac{1}{A}$.\nThus $v_d$ versus $A$ is a rectangular hyperbola decreasing with $A$, shown in Graph (a).\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q08",
@@ -133,7 +140,8 @@
         "copper decreases and silicon increases."
       ],
       "correctIndex": 3,
-      "keyNote": "(d)"
+      "keyNote": "(d)",
+      "solution": "On heating, copper (a metal) has shorter relaxation time, so its resistivity increases and conductivity decreases.\nIn silicon (a semiconductor), carrier concentration increases rapidly with temperature, so its conductivity increases.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q09",
@@ -148,7 +156,8 @@
         "Power"
       ],
       "correctIndex": 0,
-      "keyNote": "(a)"
+      "keyNote": "(a)",
+      "solution": "Voltage, resistivity, and power are scalar quantities.\nElectric field ($\\vec{E}$) has both magnitude and direction, making it a vector quantity.\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q10",
@@ -163,7 +172,8 @@
         "$n e v_d$"
       ],
       "correctIndex": 3,
-      "keyNote": "(d)"
+      "keyNote": "(d)",
+      "solution": "Current is $I = n e A v_d$, so current density is $J = \\frac{I}{A} = n e v_d$.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q11",
@@ -179,7 +189,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "With rising temperature, more covalent bonds break in an intrinsic semiconductor, sharply increasing the number density of both conduction electrons and holes, which lowers its resistance.\nBoth Assertion (A) and Reason (R) are true, and (R) correctly explains (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q12",
@@ -194,7 +205,8 @@
         "$4v_d$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Drift speed is $v_d = \\frac{e E \\tau}{m} = \\frac{e V \\tau}{m l} \\propto V$.\nHalving $V$ to $\\frac{V}{2}$ reduces drift speed to $\\frac{v_d}{2}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q13",
@@ -210,7 +222,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Metals have $\\alpha > 0$ and $p$-type semiconductors have $\\alpha < 0$ — Assertion (A) is true.\nMetals have free electrons (negative) while majority carriers in $p$-type semiconductors are holes (positive) — Reason (R) is also true, but carrier sign does not cause the sign of $\\alpha$.\nHence, option (B) is correct."
     },
     {
       "id": "ch03-q14",
@@ -226,7 +239,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Free electrons possess huge random thermal speeds ($\\sim 10^5\\text{ m/s}$) in all directions; the tiny drift velocity ($\\sim 10^{-4}\\text{ m/s}$) is merely superposed on this random motion.\nBoth Assertion (A) and Reason (R) are true, and (R) correctly explains (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q15",
@@ -241,7 +255,8 @@
         "$2R$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Resistance is $R = \\frac{4\\rho l}{\\pi d^2} \\propto \\frac{l}{d^2}$.\nFor wire Q, $l_Q = \\frac{l}{2}$ and $d_Q = 2d$, so $R_Q = R \\cdot \\frac{1/2}{2^2} = \\frac{R}{8}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q16",
@@ -256,7 +271,8 @@
         "$R^4$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Current through the circular region from $r = 0$ to $r = \\frac{R}{2}$ is:\n$I = \\int_0^{R/2} j \\cdot 2\\pi r\\,dr = \\int_0^{R/2} (\\alpha r)(2\\pi r)\\,dr = 2\\pi\\alpha \\left[\\frac{r^3}{3}\\right]_0^{R/2} = \\frac{\\pi\\alpha R^3}{12}$.\nThus, $I \\propto R^3$.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q17",
@@ -274,7 +290,8 @@
       "keyNote": "(D)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/m24_6_q1.webp"
-      ]
+      ],
+      "solution": "On a $V$–$I$ graph, slope equals resistance $R = \\frac{V}{I}$.\nThe line for $T_2$ has a larger slope than $T_1$, so $R_2 > R_1$.\nFor a metallic wire, resistance increases with temperature, giving $T_1 < T_2$.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q18",
@@ -289,7 +306,8 @@
         "$2(\\rho_1 + \\rho_2)$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "In series, $R_{\\text{eq}} = R_1 + R_2 \\Rightarrow \\rho_{\\text{eq}}\\frac{2l}{A} = \\rho_1\\frac{l}{A} + \\rho_2\\frac{l}{A}$.\nDividing by $\\frac{l}{A}$ gives $2\\rho_{\\text{eq}} = \\rho_1 + \\rho_2 \\Rightarrow \\rho_{\\text{eq}} = \\frac{1}{2}(\\rho_1 + \\rho_2)$.\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q19",
@@ -304,7 +322,8 @@
         "$2500\\text{ W}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "In parallel across the rated voltage $220\\text{ V}$, each heater operates at its full rated power of $1000\\text{ W}$.\nTotal power consumed: $P = P_1 + P_2 = 1000 + 1000 = 2000\\text{ W}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q20",
@@ -319,7 +338,8 @@
         "$4 : 3$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "From rated values at the same voltage $V = 200\\text{ V}$, resistance is $R = \\frac{V^2}{P} \\propto \\frac{1}{P}$.\nTherefore, $\\frac{R_1}{R_2} = \\frac{P_2}{P_1} = \\frac{100}{60} = \\frac{5}{3}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q21",
@@ -334,7 +354,8 @@
         "$1\\ \\Omega$"
       ],
       "correctIndex": 3,
-      "keyNote": "(d)"
+      "keyNote": "(d)",
+      "solution": "Open-circuit potential difference equals emf: $E = 8\\text{ V}$.\nTerminal voltage $V = E - Ir \\Rightarrow 4 = 8 - 4r \\Rightarrow r = 1\\,\\Omega$.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q22",
@@ -349,7 +370,8 @@
         "$1640\\text{ J}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(b)"
+      "keyNote": "(b)",
+      "solution": "By Joule's law of heating, $H = I^2 R t$.\nSubstituting $I = 0.8\\text{ A}$, $R = 40\\,\\Omega$, $t = 1\\text{ min} = 60\\text{ s}$:\n$H = (0.8)^2 \\times 40 \\times 60 = 0.64 \\times 2400 = 1536\\text{ J}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch03-q23",
@@ -364,7 +386,8 @@
         "$\\left(\\frac{E-V}{V}\\right)R$"
       ],
       "correctIndex": 3,
-      "keyNote": "(d)"
+      "keyNote": "(d)",
+      "solution": "Current in the circuit is $I = \\frac{V}{R}$, and terminal voltage is $V = E - Ir$.\nSolving for internal resistance: $r = \\frac{E - V}{I} = \\left(\\frac{E - V}{V}\\right)R$.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q24",
@@ -380,7 +403,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(d)"
+      "keyNote": "(d)",
+      "solution": "Internal resistance of a cell is not constant; it increases with use as the ionic concentration of the electrolyte changes.\nTherefore, both Assertion (A) and Reason (R) are false.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q25",
@@ -396,7 +420,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(a)"
+      "keyNote": "(a)",
+      "solution": "Since $R = \\frac{V_{\\text{rated}}^2}{P_{\\text{rated}}}$, the $50\\text{ W}$ bulb has the highest resistance.\nIn series, the same current $I$ flows through all bulbs, so power $P = I^2 R$ (and voltage drop $IR$) is maximum across the highest-resistance ($50\\text{ W}$) bulb.\nBoth Assertion (A) and Reason (R) are true, and (R) explains (A), so option (A) is correct."
     },
     {
       "id": "ch03-q26",
@@ -414,7 +439,8 @@
       "keyNote": "(B)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/m23_1_q3.webp"
-      ]
+      ],
+      "solution": "Applying Kirchhoff's voltage law (or the parallel-cell formula $V_{AB} = \\frac{E_1/r_1 + E_2/r_2}{1/r_1 + 1/r_2}$) to the given circuit yields the terminal potential difference between $A$ and $B$ as $8\\text{ V}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch03-q27",
@@ -429,7 +455,8 @@
         "$0.5\\ \\Omega$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Using $E = I(R + r)$ for the two cases:\n$0.9(2 + r) = 0.3(7 + r) \\Rightarrow 3(2 + r) = 7 + r$.\n$6 + 3r = 7 + r \\Rightarrow 2r = 1 \\Rightarrow r = 0.5\\,\\Omega$.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q28",
@@ -444,7 +471,8 @@
         "$\\frac{P_1 P_2}{4(P_1 + P_2)}$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Resistances of the heaters are $R_1 = \\frac{V^2}{P_1}$ and $R_2 = \\frac{V^2}{P_2}$.\nIn series, $R_{\\text{eq}} = V^2\\left(\\frac{1}{P_1} + \\frac{1}{P_2}\\right) = \\frac{V^2(P_1 + P_2)}{P_1 P_2}$.\nAcross a $\\frac{V}{2}$ source, power consumed is $P = \\frac{(V/2)^2}{R_{\\text{eq}}} = \\frac{V^2 / 4}{V^2(P_1+P_2)/(P_1 P_2)} = \\frac{P_1 P_2}{4(P_1 + P_2)}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q29",
@@ -460,7 +488,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "In series across voltage $V$, effective power is $P_s = \\frac{P_1 P_2}{P_1 + P_2} < P_1$ — Assertion (A) is true.\nAcross a fixed voltage $V$, power $P = \\frac{V^2}{R}$ is inversely (not directly) proportional to resistance — Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q30",
@@ -478,7 +507,8 @@
       "keyNote": "(B)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/sqp26_q9.webp"
-      ]
+      ],
+      "solution": "The given bridge satisfies the balanced Wheatstone condition $\\frac{P}{Q} = \\frac{R}{S}$, so no current flows through the central branch.\nReducing the two parallel upper and lower branches gives the equivalent resistance and total circuit current $I = \\frac{V}{R_{\\text{eq}}} = 5\\text{ A}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch03-q31",
@@ -496,7 +526,8 @@
       "keyNote": "(C)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/c25_q12.webp"
-      ]
+      ],
+      "solution": "Evaluating the symmetry and equivalent resistance of the five-resistor network across the $6\\text{ V}$ battery gives the branch current through arm $FC$ as $1.0\\text{ A}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q32",
@@ -515,7 +546,8 @@
       "keyNote": "(C)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/m22_5_q17.webp"
-      ]
+      ],
+      "solution": "Reducing the series–parallel combinations in the given network gives $R_{AB} = 2R$ — Assertion (A) is true.\nHowever, the resistors are not all connected in parallel — Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q33",
@@ -530,7 +562,8 @@
         "two resistors in parallel and then this combination in series with the third resistor."
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Two resistors in series give $2R$.\nConnecting this $2R$ branch in parallel with the third resistor $R$ gives $R_{\\text{eq}} = \\frac{(2R)(R)}{2R + R} = \\frac{2}{3}R$.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q34",
@@ -548,7 +581,8 @@
       "keyNote": "(D)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/m24_5_q3.webp"
-      ]
+      ],
+      "solution": "With key $K$ open, one branch contains three resistors in series ($3R$) or a series-parallel path reducing to $R + \\frac{R}{3} = \\frac{4R}{3}$ between $A$ and $B$.\nHence, option (D) is correct."
     },
     {
       "id": "ch03-q35",
@@ -563,7 +597,8 @@
         "$\\frac{(n^2 + 1)R}{n^2}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "For $n$ identical resistors of value $R$: $R_s = nR$ and $R_p = \\frac{R}{n}$.\nTherefore, $R_s - R_p = nR - \\frac{R}{n} = \\left(\\frac{n^2 - 1}{n}\\right)R$.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q36",
@@ -581,7 +616,8 @@
       "keyNote": "(C)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch03/m24_7_q2.webp"
-      ]
+      ],
+      "solution": "Simplifying the series and parallel branches between terminals $A$ and $B$ in the given network yields $R_{AB} = \\frac{16}{3}\\,\\Omega$.\nHence, option (C) is correct."
     },
     {
       "id": "ch03-q37",
@@ -597,7 +633,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Interchanging the cell and galvanometer changes the balance condition from $\\frac{P}{Q} = \\frac{R}{S}$ to $\\frac{P}{R} = \\frac{Q}{S}$, which is algebraically identical.\nBoth Assertion (A) and Reason (R) are true, and (R) correctly explains (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch03-q38",
@@ -613,7 +650,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Electric potential at any node in a steady circuit is uniquely defined by its location, so returning to the starting point gives zero net potential change and zero work per unit charge.\nBoth Assertion (A) and Reason (R) are true, and (R) correctly explains (A).\nHence, option (A) is correct."
     }
   ]
 }

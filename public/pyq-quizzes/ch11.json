@@ -17,7 +17,8 @@
         "lambda*h/c"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) hc/lambda"
+      "keyNote": "(B) hc/lambda",
+      "solution": "According to Planck's quantum theory, the energy of a photon of frequency $\\nu$ and wavelength $\\lambda$ is $E = h\\nu = \\frac{hc}{\\lambda}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q02",
@@ -35,7 +36,8 @@
       "keyNote": "(A) X-rays, microwaves, UV radiation (E = hc/lambda: P highest E = X-rays, Q lowest E = microwaves, R middle = UV)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch11/ch11_m24_55_1_1_q7.webp"
-      ]
+      ],
+      "solution": "Photon energy is inversely proportional to wavelength: $E = \\frac{hc}{\\lambda}$.\nIn the given diagram, point $P$ (highest energy, shortest wavelength) represents X-rays, point $Q$ (lowest energy, longest wavelength) represents microwaves, and intermediate point $R$ represents UV radiation.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q03",
@@ -50,7 +52,8 @@
         "The blue light beam has lesser energy per photon than that in the red light beam."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) The red beam has more number of photons than the blue beam (equal I = nhv and v_red < v_blue => n_red > n_blue)"
+      "keyNote": "(B) The red beam has more number of photons than the blue beam (equal I = nhv and v_red < v_blue => n_red > n_blue)",
+      "solution": "Beam intensity is $I = n h\\nu$, where $n$ is the number of photons striking per unit area per second.\nFor equal intensities ($I_{\\text{red}} = I_{\\text{blue}}$), since $\\nu_{\\text{red}} < \\nu_{\\text{blue}}$, each red photon carries less energy than a blue photon, so $n_{\\text{red}} > n_{\\text{blue}}$.\nThus the red beam has more photons than the blue beam.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q04",
@@ -65,7 +68,8 @@
         "TV waves"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) X-rays (p = h/lambda = hv/c; X-rays have highest frequency / shortest wavelength)"
+      "keyNote": "(A) X-rays (p = h/lambda = hv/c; X-rays have highest frequency / shortest wavelength)",
+      "solution": "Photon momentum is $p = \\frac{h}{\\lambda} = \\frac{h\\nu}{c}$, which is largest for the highest frequency (shortest wavelength).\nAmong the given radiations, X-rays have the shortest wavelength and hence the largest photon momentum.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q05",
@@ -80,7 +84,8 @@
         "3.978 x 10^-24"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) 1.326 x 10^-27 kg m/s (p = hv/c)"
+      "keyNote": "(B) 1.326 x 10^-27 kg m/s (p = hv/c)",
+      "solution": "Momentum of a photon of frequency $\\nu$ is $p = \\frac{h\\nu}{c}$.\nSubstituting $h = 6.63 \\times 10^{-34}\\text{ J s}$, $\\nu = 6.0 \\times 10^{14}\\text{ Hz}$, and $c = 3.0 \\times 10^8\\text{ m s}^{-1}$:\n$p = \\frac{6.63 \\times 10^{-34} \\times 6.0 \\times 10^{14}}{3.0 \\times 10^8} = 1.326 \\times 10^{-27}\\text{ kg m/s}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q06",
@@ -95,7 +100,8 @@
         "4.80 x 10^15 Hz"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) 3.20 x 10^14 Hz (v = E/h)"
+      "keyNote": "(B) 3.20 x 10^14 Hz (v = E/h)",
+      "solution": "Photon energy in joules: $E = 1.326 \\times 1.6 \\times 10^{-19}\\text{ J}$.\nFrequency: $\\nu = \\frac{E}{h} = \\frac{1.326 \\times 1.6 \\times 10^{-19}}{6.63 \\times 10^{-34}} = 0.2 \\times 1.6 \\times 10^{15} = 3.20 \\times 10^{14}\\text{ Hz}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q07",
@@ -111,7 +117,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (instantaneity is explained by one-to-one photon-electron energy transfer)"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (instantaneity is explained by one-to-one photon-electron energy transfer)",
+      "solution": "Assertion (A) is true: photoelectric emission occurs virtually instantaneously ($< 10^{-9}\\text{ s}$) once radiation of frequency $\\nu > \\nu_0$ strikes the metal.\nReason (R) is also true: classical wave theory predicts a long time lag because wave energy spreads over the entire wavefront.\nHowever, R states the failure of wave theory rather than explaining why emission is instantaneous (which is due to one-to-one photon–electron energy transfer).\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q08",
@@ -126,7 +133,8 @@
         "Blue light."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Blue light (shortest wavelength / highest frequency among given options => highest E = hc/lambda)"
+      "keyNote": "(D) Blue light (shortest wavelength / highest frequency among given options => highest E = hc/lambda)",
+      "solution": "Photon energy is $E = h\\nu = \\frac{hc}{\\lambda}$, which increases with frequency.\nAmong red, yellow, green, and blue light, blue light has the shortest wavelength (highest frequency) and therefore carries the maximum energy per photon.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q09",
@@ -141,7 +149,8 @@
         "Violet."
       ],
       "correctIndex": 3,
-      "keyNote": "(d) Violet (highest frequency / shortest wavelength in visible spectrum => largest K_max and V_0)"
+      "keyNote": "(d) Violet (highest frequency / shortest wavelength in visible spectrum => largest K_max and V_0)",
+      "solution": "From Einstein's photoelectric equation, $eV_0 = h\\nu - \\phi_0$, so stopping potential $V_0$ is maximum for the highest incident frequency.\nAmong red, yellow, green, and violet, violet light has the highest frequency and produces the maximum stopping potential.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q10",
@@ -156,7 +165,8 @@
         "threshold frequency decreases."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) Photoelectric current increases (intensity controls photon flux, not photon energy)"
+      "keyNote": "(c) Photoelectric current increases (intensity controls photon flux, not photon energy)",
+      "solution": "Since the incident frequency $1.5\\nu_0 > \\nu_0$, increasing the intensity increases the number of photons arriving per second without changing individual photon energy $h\\nu$.\nConsequently, more photoelectrons are emitted per second and the photoelectric current increases, while stopping potential, $K_{\\max}$, and threshold frequency remain unchanged.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q11",
@@ -172,7 +182,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: above threshold frequency, photocurrent increases linearly with incident intensity.\nReason (R) is true and directly explains A: higher intensity supplies more photons per second, ejecting more photoelectrons per second and increasing the photocurrent.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q12",
@@ -190,7 +201,8 @@
       "keyNote": "(C) Straight line with positive slope h starting from threshold frequency v0 on the horizontal axis",
       "diagrams": [
         "/pyq-quiz-diagrams/ch11/ch11_m23_55_3_1_q10.webp"
-      ]
+      ],
+      "solution": "By Einstein's photoelectric equation, $K_m = h\\nu - h\\nu_0$ for $\\nu \\ge \\nu_0$, and no emission occurs for $\\nu < \\nu_0$.\nThus the graph of $K_m$ versus $\\nu$ is a straight line with positive slope $h$ starting from the horizontal-axis intercept $\\nu = \\nu_0$, which matches option (C).\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q13",
@@ -208,7 +220,8 @@
       "keyNote": "(A) A (lowest threshold frequency v0 => lowest work function => highest Kmax = hv - phi0)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch11/ch11_m23_55_5_1_q8.webp"
-      ]
+      ],
+      "solution": "From $K_{\\max} = eV_0 = h(\\nu - \\nu_0)$, for a given incident frequency $\\nu$, the metal with the lowest threshold frequency $\\nu_0$ (smallest x-intercept) has the lowest work function and yields the maximum kinetic energy.\nIn the given figure, metal $A$ has the smallest threshold frequency $\\nu_0$, so photoelectrons from $A$ have the maximum kinetic energy.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q14",
@@ -223,7 +236,8 @@
         "phi_0."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) h (from K_max = h nu - phi_0, slope dK_max/dnu = h)"
+      "keyNote": "(A) h (from K_max = h nu - phi_0, slope dK_max/dnu = h)",
+      "solution": "Einstein's photoelectric equation is $K_{\\max} = h\\nu - \\phi_0$.\nComparing with $y = mx + c$, the slope of the $K_{\\max}$ versus $\\nu$ graph is $\\frac{dK_{\\max}}{d\\nu} = h$ (Planck's constant).\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q15",
@@ -239,7 +253,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (photocurrent rises because higher intensity supplies more photons per second)"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (photocurrent rises because higher intensity supplies more photons per second)",
+      "solution": "Assertion (A) is true: above threshold frequency, increasing intensity increases the number of incident photons per second and hence the photoelectric current.\nReason (R) is also true: $V_0 = \\frac{h}{e}\\nu - \\frac{\\phi_0}{e}$ increases linearly with frequency.\nHowever, R is about frequency dependence of stopping potential and does not explain why photocurrent increases with intensity.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q16",
@@ -255,7 +270,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A",
+      "solution": "Assertion (A) is true: above threshold frequency, photoelectric current is directly proportional to the intensity of incident light.\nReason (R) is also true: stopping potential depends on frequency and work function, not on intensity.\nHowever, R does not explain A.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q17",
@@ -270,7 +286,8 @@
         "threshold frequency will increase."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Cut-off potential will increase (shorter wavelength => higher frequency => higher K_max and V_0)"
+      "keyNote": "(B) Cut-off potential will increase (shorter wavelength => higher frequency => higher K_max and V_0)",
+      "solution": "Reducing the wavelength from $600\\text{ nm}$ to $400\\text{ nm}$ increases the frequency $\\nu = \\frac{c}{\\lambda}$ and photon energy $E = \\frac{hc}{\\lambda}$.\nFrom $eV_0 = \\frac{hc}{\\lambda} - \\phi_0$, the cut-off (stopping) potential $V_0$ increases, while work function and threshold frequency are fixed properties of the metal.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q18",
@@ -286,7 +303,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(a) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(a) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: for $\\nu > \\nu_0$, photoelectric current is directly proportional to incident light intensity.\nReason (R) is true and directly explains A: higher intensity means more photons strike unit area per unit time, ejecting proportionally more photoelectrons.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q19",
@@ -302,7 +320,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(b) Both A and R are true, but R is not the correct explanation of A"
+      "keyNote": "(b) Both A and R are true, but R is not the correct explanation of A",
+      "solution": "Assertion (A) is true: the existence of threshold frequency, instantaneous emission, and frequency dependence of $K_{\\max}$ confirm the particle (photon) nature of light.\nReason (R) is also true: for $\\nu > \\nu_0$, photocurrent is proportional to intensity.\nHowever, R does not specifically explain why the photoelectric effect demonstrates particle nature.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q20",
@@ -317,7 +336,8 @@
         "Caesium"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) Cadmium (alkali metals Rb, Na, Cs respond to visible light; Cd/Zn require UV)"
+      "keyNote": "(c) Cadmium (alkali metals Rb, Na, Cs respond to visible light; Cd/Zn require UV)",
+      "solution": "Alkali metals such as rubidium, sodium, and caesium have low work functions and emit photoelectrons under visible light.\nCadmium (like zinc and magnesium) has a higher work function and responds only to ultraviolet radiation, not visible light.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q21",
@@ -332,7 +352,8 @@
         "h/(2c)"
       ],
       "correctIndex": 0,
-      "keyNote": "(a) h (slope = h/e => slope x e = h)"
+      "keyNote": "(a) h (slope = h/e => slope x e = h)",
+      "solution": "From $eV_0 = h\\nu - \\phi_0$, we have $V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e}$.\nThe slope of the $V_0$ versus $\\nu$ straight line is $m = \\frac{h}{e}$.\nMultiplying the slope by the electronic charge $e$ gives $m \\cdot e = \\frac{h}{e} \\cdot e = h$.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q22",
@@ -347,7 +368,8 @@
         "0.10 eV"
       ],
       "correctIndex": 1,
-      "keyNote": "(b) 0.51 eV (hv = 2.65 eV; Kmax = 2.65 - 2.14 = 0.51 eV)"
+      "keyNote": "(b) 0.51 eV (hv = 2.65 eV; Kmax = 2.65 - 2.14 = 0.51 eV)",
+      "solution": "Energy of incident photon: $E = h\\nu = \\frac{6.63 \\times 10^{-34} \\times 6.4 \\times 10^{14}}{1.6 \\times 10^{-19}} = 2.652\\text{ eV}$.\nMaximum kinetic energy: $K_{\\max} = E - \\phi_0 = 2.652 - 2.14 = 0.512\\text{ eV} \\approx 0.51\\text{ eV}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q23",
@@ -362,7 +384,8 @@
         "4.7 eV"
       ],
       "correctIndex": 1,
-      "keyNote": "(b) 1.7 eV (phi0 = hv - eV0 = 3.2 - 1.5 = 1.7 eV)"
+      "keyNote": "(b) 1.7 eV (phi0 = hv - eV0 = 3.2 - 1.5 = 1.7 eV)",
+      "solution": "From Einstein's photoelectric equation: $eV_0 = E - \\phi_0 \\implies \\phi_0 = E - eV_0$.\n$\\phi_0 = 3.2\\text{ eV} - 1.5\\text{ eV} = 1.7\\text{ eV}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q24",
@@ -377,7 +400,8 @@
         "1/9"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) 1/3 (K_A = 1 eV, K_B = 9 eV => v_A/v_B = sqrt(1/9) = 1/3)"
+      "keyNote": "(C) 1/3 (K_A = 1 eV, K_B = 9 eV => v_A/v_B = sqrt(1/9) = 1/3)",
+      "solution": "Maximum kinetic energies: $K_A = 3.3 - 2.3 = 1.0\\text{ eV}$ and $K_B = 11.3 - 2.3 = 9.0\\text{ eV}$.\nSince $K = \\frac{1}{2}mv^2$, the ratio of maximum speeds is $\\frac{v_A}{v_B} = \\sqrt{\\frac{K_A}{K_B}} = \\sqrt{\\frac{1.0}{9.0}} = \\frac{1}{3}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q25",
@@ -393,7 +417,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (Kmax depends on frequency, not intensity; photocurrent depends on intensity above threshold)"
+      "keyNote": "(D) Both A and R are false (Kmax depends on frequency, not intensity; photocurrent depends on intensity above threshold)",
+      "solution": "Assertion (A) is false: maximum kinetic energy of photoelectrons depends on frequency and work function, not on intensity.\nReason (R) is also false: for a given frequency above threshold, photoelectric current depends on the intensity (photon flux) of incident light, not on its wavelength.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q26",
@@ -408,7 +433,8 @@
         "500 nm"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) 375 nm (lambda0 = hc/phi0 = 1242 / 3.315 = 375 nm)"
+      "keyNote": "(C) 375 nm (lambda0 = hc/phi0 = 1242 / 3.315 = 375 nm)",
+      "solution": "Cut-off (threshold) wavelength: $\\lambda_0 = \\frac{hc}{\\phi_0}$.\n$\\lambda_0 = \\frac{6.63 \\times 10^{-34} \\times 3.0 \\times 10^8}{3.315 \\times 1.6 \\times 10^{-19}} = 3.75 \\times 10^{-7}\\text{ m} = 375\\text{ nm}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q27",
@@ -424,7 +450,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, R is false (photocurrent is proportional to intensity, not frequency)"
+      "keyNote": "(C) A is true, R is false (photocurrent is proportional to intensity, not frequency)",
+      "solution": "Assertion (A) is true: photoelectric effect establishes the particle (photon) nature of light.\nReason (R) is false: above threshold frequency, photoelectric current is proportional to the intensity of incident radiation, not its frequency.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q28",
@@ -440,7 +467,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (zinc work function ~4.3 eV requires UV; yellow photon ~2.1 eV is insufficient)"
+      "keyNote": "(D) Both A and R are false (zinc work function ~4.3 eV requires UV; yellow photon ~2.1 eV is insufficient)",
+      "solution": "Assertion (A) is false: zinc has a work function of about $4.3\\text{ eV}$ and requires ultraviolet light for photoemission, so yellow light cannot eject electrons from zinc.\nReason (R) is also false: a yellow light photon carries only about $2.1\\text{ eV}$, which is less than the work function of zinc.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q29",
@@ -455,7 +483,8 @@
         "the photoelectric current is independent of the intensity of incident radiation."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) there is a minimum frequency (threshold frequency) below which no electrons are emitted (note: Kmax depends on both frequency and work function of metal)"
+      "keyNote": "(A) there is a minimum frequency (threshold frequency) below which no electrons are emitted (note: Kmax depends on both frequency and work function of metal)",
+      "solution": "In the quantum (photon) picture, an electron can escape only if a single photon supplies at least the work function $\\phi_0 = h\\nu_0$, so there is a minimum threshold frequency $\\nu_0$ below which no photoemission occurs.\nOption (B) is incomplete because $K_{\\max}$ also depends on $\\phi_0$; (C) and (D) contradict experimental laws.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q30",
@@ -471,7 +500,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (spread in KE occurs because electrons from deeper layers lose energy in collisions)"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (spread in KE occurs because electrons from deeper layers lose energy in collisions)",
+      "solution": "Assertion (A) is true: even for monochromatic light, photoelectrons emerge with kinetic energies ranging from $0$ to $K_{\\max}$.\nReason (R) is also true: different wavelengths correspond to different photon energies $E = \\frac{hc}{\\lambda}$.\nHowever, R does not explain A (the energy spread under monochromatic light is caused by energy losses of electrons coming from deeper inside the metal).\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q31",
@@ -486,7 +516,8 @@
         "1/(mh)"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) h/m (slope m = h/e => e = h/m)"
+      "keyNote": "(C) h/m (slope m = h/e => e = h/m)",
+      "solution": "From $V_0 = \\left(\\frac{h}{e}\\right)\\nu - \\frac{\\phi_0}{e}$, the slope of the $V_0$ versus $\\nu$ graph is $m = \\frac{h}{e}$.\nRearranging gives the electronic charge $e = \\frac{h}{m}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q32",
@@ -501,7 +532,8 @@
         "Neither Balmer, nor Paschen nor Lyman series"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) Lyman series (UV photons 10.2-13.6 eV > zinc work function ~4.3 eV)"
+      "keyNote": "(C) Lyman series (UV photons 10.2-13.6 eV > zinc work function ~4.3 eV)",
+      "solution": "Zinc has a work function of approximately $4.3\\text{ eV}$ and responds only to ultraviolet radiation.\nIn the hydrogen emission spectrum, Lyman series photons lie in the ultraviolet region ($10.2\\text{ eV}$ to $13.6\\text{ eV} > 4.3\\text{ eV}$), whereas Balmer ($1.89\\text{--}3.4\\text{ eV}$) and Paschen (IR) photons lack sufficient energy.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q33",
@@ -517,7 +549,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (speed spread arises from energy losses by electrons coming from below the surface)"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A (speed spread arises from energy losses by electrons coming from below the surface)",
+      "solution": "Assertion (A) is true: photoelectrons emitted under monochromatic light have speeds from $0$ up to $v_{\\max}$.\nReason (R) is also true: every metal has a characteristic work function $\\phi_0$.\nHowever, R does not explain the spread of speeds (which occurs because electrons from interior layers lose varying amounts of energy in collisions before escaping).\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q34",
@@ -532,7 +565,8 @@
         "Green light"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Red light (red photon energy ~1.65-2.0 eV < 2.21 eV; green/blue/violet > 2.21 eV)"
+      "keyNote": "(A) Red light (red photon energy ~1.65-2.0 eV < 2.21 eV; green/blue/violet > 2.21 eV)",
+      "solution": "Red light has wavelength $\\lambda \\approx 620\\text{--}750\\text{ nm}$, corresponding to photon energy $E = \\frac{1242}{\\lambda(\\text{nm})} \\approx 1.65\\text{--}2.0\\text{ eV} < 2.21\\text{ eV}$.\nGreen, blue, and violet photons all have energies greater than $2.21\\text{ eV}$, so only red light cannot produce photoelectrons.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q35",
@@ -548,7 +582,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A",
+      "solution": "Assertion (A) is true: the minimum retarding (negative) anode potential that stops the most energetic photoelectrons and reduces photocurrent to zero is the cut-off (stopping) voltage.\nReason (R) is also true: threshold frequency is the minimum frequency below which no photoemission occurs.\nHowever, R defines threshold frequency rather than explaining the definition of cut-off voltage.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q36",
@@ -564,7 +599,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (zinc responds only to ultraviolet radiation; its threshold frequency lies in the UV region)"
+      "keyNote": "(D) Both A and R are false (zinc responds only to ultraviolet radiation; its threshold frequency lies in the UV region)",
+      "solution": "Assertion (A) is false: yellow light cannot cause photoelectric emission from zinc.\nReason (R) is also false: zinc has a high work function ($\\approx 4.3\\text{ eV}$), so its threshold frequency lies in the ultraviolet region, not the visible region.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q37",
@@ -579,7 +615,8 @@
         "both work function phi_0 and frequency nu of incident radiation."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both phi_0 and nu (from Einstein's equation K_max = h nu - phi_0)"
+      "keyNote": "(D) Both phi_0 and nu (from Einstein's equation K_max = h nu - phi_0)",
+      "solution": "According to Einstein's photoelectric equation, $K_{\\max} = h\\nu - \\phi_0$.\nTherefore, $K_{\\max}$ depends on both the work function $\\phi_0$ of the metal and the frequency $\\nu$ of incident radiation.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q38",
@@ -594,7 +631,8 @@
         "2.0 eV."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) 2.0 eV (E = hc/lambda = 6.21 eV; K_max = 6.21 - 4.2 = 2.01 eV)"
+      "keyNote": "(D) 2.0 eV (E = hc/lambda = 6.21 eV; K_max = 6.21 - 4.2 = 2.01 eV)",
+      "solution": "Incident photon energy: $E = \\frac{hc}{\\lambda} = \\frac{1242\\text{ eV}\\cdot\\text{nm}}{200\\text{ nm}} = 6.21\\text{ eV}$.\nMaximum kinetic energy: $K_{\\max} = E - \\phi_0 = 6.21 - 4.2 = 2.01\\text{ eV} \\approx 2.0\\text{ eV}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q39",
@@ -609,7 +647,8 @@
         "None will show emission."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Only Mo will not show photoelectric emission (E = hc/lambda = 3.75 eV > 3.20 eV, but < 4.17 eV for Mo)"
+      "keyNote": "(B) Only Mo will not show photoelectric emission (E = hc/lambda = 3.75 eV > 3.20 eV, but < 4.17 eV for Mo)",
+      "solution": "Incident photon energy: $E = \\frac{hc}{\\lambda} = \\frac{1242\\text{ eV}\\cdot\\text{nm}}{331\\text{ nm}} \\approx 3.75\\text{ eV}$.\nPhotoemission occurs if $E > \\phi_0$: Na ($1.92\\text{ eV}$), K ($2.15\\text{ eV}$), and Ca ($3.20\\text{ eV}$) all satisfy $E > \\phi_0$, while Mo ($4.17\\text{ eV}$) has $\\phi_0 > 3.75\\text{ eV}$.\nThus only Mo will not show photoelectric emission.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q40",
@@ -624,7 +663,8 @@
         "6000 A."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) 3000 A (lambda_0 = hc/phi_0 = 12420 / 4.14 = 3000 A)"
+      "keyNote": "(c) 3000 A (lambda_0 = hc/phi_0 = 12420 / 4.14 = 3000 A)",
+      "solution": "Threshold wavelength: $\\lambda_0 = \\frac{hc}{\\phi_0} = \\frac{12420\\text{ eV}\\cdot\\text{\\AA}}{4.14\\text{ eV}} = 3000\\text{ \\AA}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q41",
@@ -640,7 +680,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(a) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(a) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: photoelectrons ejected by monochromatic light exhibit a spread of kinetic energies from $0$ up to $K_{\\max}$.\nReason (R) is true and directly explains A: electrons originating below the surface lose varying amounts of energy in collisions with atoms on their way out.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q42",
@@ -658,7 +699,8 @@
       "keyNote": "(b) Rectangular hyperbola (since P = h/lambda => P lambda = h = constant)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch11/ch11_c22_55_C_1_q7.webp"
-      ]
+      ],
+      "solution": "According to de Broglie's relation, $P = \\frac{h}{\\lambda}$, so $P\\lambda = h = \\text{constant}$.\nThe graph of momentum $P$ versus de Broglie wavelength $\\lambda$ is a rectangular hyperbola, corresponding to option (B) in the figure.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q43",
@@ -673,7 +715,8 @@
         "1/2"
       ],
       "correctIndex": 1,
-      "keyNote": "(b) 2 (lambda propto 1/sqrt(m) at equal K => lambda_p/lambda_alpha = sqrt(4) = 2)"
+      "keyNote": "(b) 2 (lambda propto 1/sqrt(m) at equal K => lambda_p/lambda_alpha = sqrt(4) = 2)",
+      "solution": "de Broglie wavelength in terms of kinetic energy $K$ is $\\lambda = \\frac{h}{\\sqrt{2mK}}$.\nFor equal kinetic energy ($K_p = K_\\alpha$) and $m_\\alpha = 4m_p$:\n$\\frac{\\lambda_p}{\\lambda_\\alpha} = \\sqrt{\\frac{m_\\alpha}{m_p}} = \\sqrt{4} = 2$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q44",
@@ -691,7 +734,8 @@
       "keyNote": "(D) Rectangular hyperbola (p = h/lambda => p propto 1/lambda)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch11/ch11_m22_55_5_1_q11.webp"
-      ]
+      ],
+      "solution": "From de Broglie's relation, $p = \\frac{h}{\\lambda} \\implies p \\propto \\frac{1}{\\lambda}$.\nThus the plot of momentum $p$ against wavelength $\\lambda$ is a rectangular hyperbola in the first quadrant, shown in option (D).\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q45",
@@ -706,7 +750,8 @@
         "energy"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) momentum (p = h/lambda)"
+      "keyNote": "(A) momentum (p = h/lambda)",
+      "solution": "By de Broglie's equation, $\\lambda = \\frac{h}{p} \\implies p = \\frac{h}{\\lambda}$.\nSince the electron and proton have the same de Broglie wavelength $\\lambda$, they must have the same linear momentum $p$.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q46",
@@ -721,7 +766,8 @@
         "All electromagnetic radiations do not have photons."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) Photons of light and electrons both exhibit dual nature"
+      "keyNote": "(C) Photons of light and electrons both exhibit dual nature",
+      "solution": "Both radiation (photons) and matter (electrons) exhibit wave–particle duality: photons have momentum ($p = h/\\lambda$) and electrons undergo diffraction (Davisson–Germer experiment).\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q47",
@@ -736,7 +782,8 @@
         "1/2"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) 1/4 (lambda_alpha/lambda_p = sqrt((m_p K_p)/(m_alpha K_alpha)) = sqrt(1/(4 x 4)) = 1/4)"
+      "keyNote": "(C) 1/4 (lambda_alpha/lambda_p = sqrt((m_p K_p)/(m_alpha K_alpha)) = sqrt(1/(4 x 4)) = 1/4)",
+      "solution": "Using $\\lambda = \\frac{h}{\\sqrt{2mK}}$ with $m_\\alpha = 4m_p$ and $K_\\alpha = 4K_p$:\n$\\frac{\\lambda_\\alpha}{\\lambda_p} = \\sqrt{\\frac{m_p K_p}{m_\\alpha K_\\alpha}} = \\sqrt{\\frac{1}{4 \\times 4}} = \\frac{1}{4}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q48",
@@ -751,7 +798,8 @@
         "1, 1."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) 4, 1 (E = p^2/(2m) => E_p/E_alpha = m_alpha/m_p = 4; lambda = h/p => lambda_p/lambda_alpha = 1)"
+      "keyNote": "(C) 4, 1 (E = p^2/(2m) => E_p/E_alpha = m_alpha/m_p = 4; lambda = h/p => lambda_p/lambda_alpha = 1)",
+      "solution": "For equal linear momentum ($p_p = p_\\alpha$), kinetic energy is $E = \\frac{p^2}{2m} \\propto \\frac{1}{m}$, so $\\frac{E_p}{E_\\alpha} = \\frac{m_\\alpha}{m_p} = 4$.\nde Broglie wavelength is $\\lambda = \\frac{h}{p}$, so equal momentum gives $\\frac{\\lambda_p}{\\lambda_\\alpha} = 1$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q49",
@@ -766,7 +814,8 @@
         "decrease by 50%."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Decrease by 50% (lambda proportional to 1/sqrt(K); K -> 4K => lambda' = lambda/2, a 50% decrease)"
+      "keyNote": "(D) Decrease by 50% (lambda proportional to 1/sqrt(K); K -> 4K => lambda' = lambda/2, a 50% decrease)",
+      "solution": "de Broglie wavelength satisfies $\\lambda = \\frac{h}{\\sqrt{2mK}} \\propto \\frac{1}{\\sqrt{K}}$.\nWhen $K$ increases to $4K$, $\\lambda' = \\frac{\\lambda}{\\sqrt{4}} = \\frac{\\lambda}{2}$.\nPercentage change: $\\frac{\\lambda' - \\lambda}{\\lambda} \\times 100\\% = -50\\%$, i.e., a decrease by $50\\%$.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q50",
@@ -782,7 +831,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A (lambda = h/p decreases as p = mgt increases)"
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A (lambda = h/p decreases as p = mgt increases)",
+      "solution": "Assertion (A) is true: as a body falls freely under gravity, its speed and momentum increase, so its de Broglie wavelength $\\lambda = \\frac{h}{p}$ decreases continuously.\nReason (R) is true and directly explains A: under constant gravitational acceleration $g$, $p = mgt$ increases continuously with time.\nHence, option (A) is correct."
     }
   ]
 }

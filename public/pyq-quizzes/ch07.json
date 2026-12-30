@@ -20,7 +20,8 @@
       "keyNote": "(d) $S$",
       "diagrams": [
         "/pyq-quiz-diagrams/ch07/ch7_m22_55_4_1_q4.webp"
-      ]
+      ],
+      "solution": "An alternating current changes its magnitude continuously and reverses its direction periodically (oscillating between positive and negative values).\nAmong the four $I\\text{--}t$ graphs shown in the figure, only graph $S$ periodically reverses polarity, representing alternating current.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q02",
@@ -35,7 +36,8 @@
         "$\\sqrt{2}\\,V_0$"
       ],
       "correctIndex": 0,
-      "keyNote": "(a) $\\frac{V_0}{\\sqrt{2}}$"
+      "keyNote": "(a) $\\frac{V_0}{\\sqrt{2}}$",
+      "solution": "The rms value over one full cycle $T$ is $V_{\\text{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T v^2\\,dt}$.\nSince $v = V_0$ for $0 \\le t \\le \\frac{T}{2}$ and $v = 0$ for $\\frac{T}{2} \\le t \\le T$:\n$V_{\\text{rms}} = \\sqrt{\\frac{1}{T}\\left(V_0^2 \\cdot \\frac{T}{2} + 0\\right)} = \\sqrt{\\frac{V_0^2}{2}} = \\frac{V_0}{\\sqrt{2}}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q03",
@@ -50,7 +52,8 @@
         "$\\frac{3}{2}X$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $\\frac{X}{6}$"
+      "keyNote": "(A) $\\frac{X}{6}$",
+      "solution": "Capacitive reactance is $X = \\frac{1}{\\omega C}$.\nWhen capacitance is doubled ($C' = 2C$) and angular frequency is tripled ($\\omega' = 3\\omega$):\n$X' = \\frac{1}{(3\\omega)(2C)} = \\frac{1}{6\\omega C} = \\frac{X}{6}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q04",
@@ -68,7 +71,8 @@
       "keyNote": "(D) $\\frac{1}{3}$",
       "diagrams": [
         "/pyq-quiz-diagrams/ch07/ch7_m23_55_4_1_q9.webp"
-      ]
+      ],
+      "solution": "Inductive reactance is $X_L = \\omega L$, so the slope of the $X_L$ versus $\\omega$ straight line equals the inductance $L$.\nFrom the inclinations shown in the figure, $\\frac{L_1}{L_2} = \\frac{\\text{slope}_1}{\\text{slope}_2} = \\frac{\\tan 30^\\circ}{\\tan 60^\\circ} = \\frac{1/\\sqrt{3}}{\\sqrt{3}} = \\frac{1}{3}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q05",
@@ -83,7 +87,8 @@
         "zero"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $198\\text{ V}$"
+      "keyNote": "(B) $198\\text{ V}$",
+      "solution": "For $220\\text{ V}$ ac mains, $V_{\\text{rms}} = 220\\text{ V}$, so peak voltage is $V_0 = \\sqrt{2}\\,V_{\\text{rms}} = 220\\sqrt{2}\\text{ V}$.\nAverage value over the positive half cycle: $V_{\\text{avg}} = \\frac{2V_0}{\\pi} = \\frac{2 \\times 220\\sqrt{2}}{\\pi} \\approx \\frac{622.25}{3.1416} \\approx 198\\text{ V}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q06",
@@ -98,7 +103,8 @@
         "$\\frac{10}{\\sqrt{2}\\,\\pi}\\text{ A}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $10\\sqrt{2}\\text{ A}$"
+      "keyNote": "(A) $10\\sqrt{2}\\text{ A}$",
+      "solution": "An ac ammeter measures the rms current, so $I_{\\text{rms}} = 10\\text{ A}$.\nMaximum (peak) current: $I_0 = \\sqrt{2}\\,I_{\\text{rms}} = 10\\sqrt{2}\\text{ A}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q07",
@@ -113,7 +119,8 @@
         "$\\left(\\frac{1}{50}\\right)\\text{ s}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $\\left(\\frac{1}{200}\\right)\\text{ s}$"
+      "keyNote": "(A) $\\left(\\frac{1}{200}\\right)\\text{ s}$",
+      "solution": "Given $I = I_0\\cos(100\\pi t)$, the current is maximum ($I = I_0$) at $t = 0$.\nIt first drops to zero when $\\cos(100\\pi t) = 0 \\implies 100\\pi t = \\frac{\\pi}{2}$.\n$t = \\frac{1}{200}\\text{ s}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q08",
@@ -131,7 +138,8 @@
       "keyNote": "(C)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch07/ch7_m24_55_2_1_q6.webp"
-      ]
+      ],
+      "solution": "Across an ideal inductor, the instantaneous voltage is $V = L\\frac{dI}{dt}$, so $V$ leads $I$ in phase by $\\frac{\\pi}{2}$.\nWhere $I$ is increasing ($\\frac{dI}{dt} > 0$), $V$ is positive; where $I$ reaches an extremum ($\\frac{dI}{dt} = 0$), $V = 0$; and where $I$ is decreasing ($\\frac{dI}{dt} < 0$), $V$ is negative.\nThis waveform corresponds to option (C) in the figure.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q09",
@@ -149,7 +157,8 @@
       "keyNote": "(D) $\\frac{1}{\\sqrt{3}}$",
       "diagrams": [
         "/pyq-quiz-diagrams/ch07/ch7_m25_55_2_1_q9.webp"
-      ]
+      ],
+      "solution": "Capacitive reactance is $X_C = \\frac{1}{C}\\left(\\frac{1}{\\omega}\\right)$, so the slope of the $X_C$ versus $\\frac{1}{\\omega}$ graph equals $\\frac{1}{C}$.\nTherefore, $\\frac{C_1}{C_2} = \\frac{\\text{slope}_2}{\\text{slope}_1}$, which from the angles given in the figure evaluates to $\\frac{1}{\\sqrt{3}}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q10",
@@ -164,7 +173,8 @@
         "$10$ and $0$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $0$ and $10$"
+      "keyNote": "(C) $0$ and $10$",
+      "solution": "Given $v = 14\\sin(314t)\\text{ V}$, the peak voltage is $V_0 = 14\\text{ V}$.\nAverage value of a pure sinusoidal voltage over one full cycle is $0$.\nEffective (rms) value: $V_{\\text{rms}} = \\frac{V_0}{\\sqrt{2}} = \\frac{14}{1.414} \\approx 10\\text{ V}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q11",
@@ -179,7 +189,8 @@
         "ac is less dangerous."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) ac is less dangerous."
+      "keyNote": "(D) ac is less dangerous.",
+      "solution": "AC is economical to generate, easily stepped up or down using transformers, and transmitted over long distances with lower $I^2 R$ losses.\nHowever, for the same nominal voltage, ac reaches a higher peak value ($V_0 = \\sqrt{2}\\,V_{\\text{rms}}$) and is actually more dangerous than dc, so saying 'ac is less dangerous' is false.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q12",
@@ -194,7 +205,8 @@
         "$V_0,\\;\\frac{V_0}{\\sqrt{2}}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $\\frac{V_0}{\\sqrt{2}},\\;0$"
+      "keyNote": "(C) $\\frac{V_0}{\\sqrt{2}},\\;0$",
+      "solution": "For the sinusoidal voltage $V = V_0\\sin\\omega t$, the rms value is $V_{\\text{rms}} = \\frac{V_0}{\\sqrt{2}}$.\nBecause the positive and negative half cycles are symmetric, the average value over one complete cycle is $0$.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q13",
@@ -212,7 +224,8 @@
       "keyNote": "(A)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch07/ch7_sqp25_q3.webp"
-      ]
+      ],
+      "solution": "From the phasor diagram in the figure, the current leads the applied voltage by $\\frac{\\pi}{2}$, identifying the device as a capacitor.\nIts capacitive reactance is $X_C = \\frac{1}{\\omega C} = \\frac{1}{2\\pi f C}$, so increasing the frequency $f$ of the AC source decreases the impedance of the device.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q14",
@@ -230,7 +243,8 @@
       "keyNote": "(A) $5 : 3$",
       "diagrams": [
         "/pyq-quiz-diagrams/ch07/ch7_sqp26_q10.webp"
-      ]
+      ],
+      "solution": "Resistance of a bulb rated $(V, P)$ is $R = \\frac{V^2}{P}$.\nSince both bulbs have the same rated voltage $V = 200\\text{ V}$:\n$\\frac{R_1}{R_2} = \\frac{P_2}{P_1} = \\frac{100\\text{ W}}{60\\text{ W}} = \\frac{5}{3}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q15",
@@ -246,7 +260,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Assertion (A) is true: Lenz's law ensures that mechanical work must be done against the opposing induced effect to produce electrical energy, upholding conservation of energy.\nReason (R) is also true: in an ideal inductor, the phase difference between voltage and current is $90^\\circ$, so average power loss $P = V_{\\text{rms}}I_{\\text{rms}}\\cos 90^\\circ = 0$.\nHowever, R does not explain A.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q16",
@@ -261,7 +276,8 @@
         "first decreases to become zero and then increases"
       ],
       "correctIndex": 3,
-      "keyNote": "(d)"
+      "keyNote": "(d)",
+      "solution": "Net reactance of a series $LC$ circuit is $X = |X_L - X_C| = \\left|\\omega L - \\frac{1}{\\omega C}\\right|$.\nAs frequency $\\omega$ increases from zero, $X_C$ decreases while $X_L$ increases, so $|X_L - X_C|$ first decreases to zero at resonance ($\\omega = \\frac{1}{\\sqrt{LC}}$) and then increases.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q17",
@@ -279,7 +295,8 @@
       "keyNote": "(d)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch07/ch7_c22_q9.webp"
-      ]
+      ],
+      "solution": "In a series $RC$ circuit, the same current $I$ flows through both $C$ and $R$.\nThe voltage across the resistor ($V_2$) is in phase with $I$, while the voltage across the capacitor ($V_1$) lags $I$ by $90^\\circ$.\nTherefore, $V_1$ lags behind $V_2$ in phase by $90^\\circ$.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q18",
@@ -294,7 +311,8 @@
         "inductor increases and the capacitor decreases."
       ],
       "correctIndex": 1,
-      "keyNote": "(b)"
+      "keyNote": "(b)",
+      "solution": "Inductive reactance is $X_L = 2\\pi f L \\propto f$, and capacitive reactance is $X_C = \\frac{1}{2\\pi f C} \\propto \\frac{1}{f}$.\nWhen the source frequency $f$ is decreased gradually, $X_L$ decreases and $X_C$ increases.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q19",
@@ -309,7 +327,8 @@
         "$X$ is a capacitor and $X_C = R$"
       ],
       "correctIndex": 3,
-      "keyNote": "(d) $X$ is a capacitor and $X_C = R$"
+      "keyNote": "(d) $X$ is a capacitor and $X_C = R$",
+      "solution": "Current $I = I_0\\sin\\left(\\omega t + \\frac{\\pi}{4}\\right)$ leads the applied voltage $v = v_0\\sin\\omega t$ by phase angle $\\phi = \\frac{\\pi}{4}$, so element $X$ must be a capacitor.\n$\\tan\\phi = \\frac{X_C}{R} \\implies \\tan\\frac{\\pi}{4} = 1 = \\frac{X_C}{R} \\implies X_C = R$.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q20",
@@ -324,7 +343,8 @@
         "At resonance, the voltage drop across the capacitor is more than that across the inductor."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Impedance of a series $LCR$ circuit is $Z = \\sqrt{R^2 + (X_L - X_C)^2}$.\nAs frequency increases, $|X_L - X_C|$ decreases to zero at resonance (where $Z$ reaches its minimum value $R$) and then increases again.\nThus the impedance first decreases and then increases.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q21",
@@ -339,7 +359,8 @@
         "$45^\\circ$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) $45^\\circ$"
+      "keyNote": "(D) $45^\\circ$",
+      "solution": "Inductive reactance: $X_L = 2\\pi f L = 2\\pi\\left(\\frac{1000}{\\pi}\\right)(10 \\times 10^{-3}) = 20\\ \\Omega$.\nPhase difference $\\phi$ between current and source voltage satisfies $\\tan\\phi = \\frac{X_L}{R} = \\frac{20}{20} = 1$.\nTherefore, $\\phi = 45^\\circ$.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q22",
@@ -354,7 +375,8 @@
         "$50\\text{ V}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $100\\text{ V}$"
+      "keyNote": "(B) $100\\text{ V}$",
+      "solution": "In a series $RL$ circuit, $V = \\sqrt{V_R^2 + V_L^2}$.\nGiven $V_R = V_L = V_1$ and $V = 100\\sqrt{2}\\text{ V}$:\n$\\sqrt{V_1^2 + V_1^2} = 100\\sqrt{2} \\implies \\sqrt{2}\\,V_1 = 100\\sqrt{2} \\implies V_1 = 100\\text{ V}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q23",
@@ -369,7 +391,8 @@
         "$16\\text{ V}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $10\\text{ V}$"
+      "keyNote": "(A) $10\\text{ V}$",
+      "solution": "In a series $RL$ circuit, $V_R$ and $V_L$ are $90^\\circ$ out of phase, so the source voltage is $V = \\sqrt{V_R^2 + V_L^2}$.\n$V = \\sqrt{8^2 + 6^2} = \\sqrt{64 + 36} = \\sqrt{100} = 10\\text{ V}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q24",
@@ -384,7 +407,8 @@
         "inductive and capacitive respectively"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) capacitive and inductive respectively"
+      "keyNote": "(C) capacitive and inductive respectively",
+      "solution": "Before resonance ($\\omega < \\omega_0$), $X_C = \\frac{1}{\\omega C} > X_L = \\omega L$, so the circuit is capacitive.\nAfter resonance ($\\omega > \\omega_0$), $X_L > X_C$, so the circuit becomes inductive.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q25",
@@ -399,7 +423,8 @@
         "$10\\sqrt{2}\\text{ V}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $5\\sqrt{2}\\text{ V}$"
+      "keyNote": "(B) $5\\sqrt{2}\\text{ V}$",
+      "solution": "Initially, $V_R = V_L = V_C = 10\\text{ V}$, which implies $R = X_L = X_C$ and source voltage $V = \\sqrt{V_R^2 + (V_L - V_C)^2} = 10\\text{ V}$.\nWhen the capacitor is short-circuited, the remaining $RL$ circuit has impedance $Z = \\sqrt{R^2 + X_L^2} = \\sqrt{2}\\,R$.\nNew current $I' = \\frac{V}{\\sqrt{2}\\,R}$, so voltage across the inductor is $V_L' = I' X_L = \\frac{10}{\\sqrt{2}\\,R} \\cdot R = \\frac{10}{\\sqrt{2}} = 5\\sqrt{2}\\text{ V}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q26",
@@ -417,7 +442,8 @@
       "keyNote": "(ii) increase",
       "diagrams": [
         "/pyq-quiz-diagrams/ch07/ch7_sqp22_q7.webp"
-      ]
+      ],
+      "solution": "When the iron core is pulled out of the coil, the magnetic permeability inside the coil decreases, lowering its self-inductance $L$ and inductive reactance $X_L = \\omega L$.\nTotal impedance $Z = \\sqrt{R^2 + X_L^2}$ decreases, so the current through the bulb increases and its brightness increases.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q27",
@@ -432,7 +458,8 @@
         "$20\\text{ V}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $\\frac{10}{\\sqrt{2}}\\text{ V}$"
+      "keyNote": "(C) $\\frac{10}{\\sqrt{2}}\\text{ V}$",
+      "solution": "Initially, $V_R = V_L = V_C = 10\\text{ V}$, so $R = X_L = X_C$ and the source voltage is $V = \\sqrt{V_R^2 + (V_L - V_C)^2} = 10\\text{ V}$.\nWhen the capacitance is short-circuited, the new impedance is $Z = \\sqrt{R^2 + X_L^2} = \\sqrt{2}\\,R$.\nVoltage across the inductance becomes $V_L' = \\frac{V}{Z}X_L = \\frac{10}{\\sqrt{2}\\,R} \\cdot R = \\frac{10}{\\sqrt{2}}\\text{ V}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q28",
@@ -448,7 +475,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Assertion (A) is true: at resonance, the net reactance $X_L - X_C = 0$, so impedance $Z = R$ and the circuit behaves as purely resistive.\nReason (R) is true and correctly explains A: setting $X_L = X_C$ gives $\\omega L = \\frac{1}{\\omega C} \\implies \\omega = \\frac{1}{\\sqrt{LC}}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q29",
@@ -463,7 +491,8 @@
         "$V^2 / \\left(\\omega L - \\frac{1}{\\omega C}\\right)$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $V^2 / R$"
+      "keyNote": "(C) $V^2 / R$",
+      "solution": "At resonance in a series $LCR$ circuit, $X_L = X_C$, so impedance $Z = R$ and power factor $\\cos\\phi = 1$.\nAverage power dissipated is $P = V I \\cos\\phi = \\frac{V^2}{R}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q30",
@@ -478,7 +507,8 @@
         "$0.22\\text{ V}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $0.19\\text{ V}$"
+      "keyNote": "(c) $0.19\\text{ V}$",
+      "solution": "Maximum induced emf in the rotating coil is $\\varepsilon_0 = NBA\\omega = NB(\\pi r^2)\\omega$.\nSubstituting $N = 40$, $B = 3.0 \\times 10^{-2}\\text{ T}$, $r = 0.08\\text{ m}$, and $\\omega = \\frac{25}{\\pi}\\text{ rad s}^{-1}$:\n$\\varepsilon_0 = 40 \\times (3.0 \\times 10^{-2}) \\times \\pi(0.08)^2 \\times \\frac{25}{\\pi} = 0.192\\text{ V} \\approx 0.19\\text{ V}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q31",
@@ -493,7 +523,8 @@
         "$\\frac{4}{7}\\text{ A}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $\\frac{5}{9}\\text{ A}$"
+      "keyNote": "(C) $\\frac{5}{9}\\text{ A}$",
+      "solution": "Secondary output power supplied to the bulb: $P_{\\text{out}} = V_s I_s = 110 \\times 1.0 = 110\\text{ W}$.\nUsing transformer efficiency $\\eta = \\frac{P_{\\text{out}}}{V_p I_p}$ with $\\eta = 0.9$ and $V_p = 220\\text{ V}$:\n$I_p = \\frac{P_{\\text{out}}}{\\eta V_p} = \\frac{110}{0.9 \\times 220} = \\frac{1}{1.8} = \\frac{5}{9}\\text{ A}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q32",
@@ -508,7 +539,8 @@
         "Magnetic flux and Power both"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Magnetic flux and Power both"
+      "keyNote": "(D) Magnetic flux and Power both",
+      "solution": "In an ideal transformer, there is no flux leakage, so the magnetic flux per turn linking the primary and secondary coils is the same.\nThere is also no energy loss, so input power equals output power ($P_p = P_s$), whereas voltage and current change according to the turns ratio.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q33",
@@ -523,7 +555,8 @@
         "The transformer is $100%$ efficient."
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "By Faraday's law, the induced emfs in the primary and secondary coils are $v_p = -N_p\\frac{d\\phi}{dt}$ and $v_s = -N_s\\frac{d\\phi}{dt}$.\nDividing the two equations yields $\\frac{v_s}{v_p} = \\frac{N_s}{N_p}$ under the assumption that the same magnetic flux $\\phi$ links both the primary and secondary coils.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q34",
@@ -538,7 +571,8 @@
         "$6750$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) $6750$"
+      "keyNote": "(D) $6750$",
+      "solution": "For a transformer, $\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$.\nSubstituting $V_p = 200\\text{ V}$, $V_s = 3000\\text{ V}$, and $N_p = 450$:\n$N_s = 450 \\times \\frac{3000}{200} = 450 \\times 15 = 6750$.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q35",
@@ -553,7 +587,8 @@
         "(a) and (c) both"
       ],
       "correctIndex": 3,
-      "keyNote": "(d) (a) and (c) both"
+      "keyNote": "(d) (a) and (c) both",
+      "solution": "For a fixed transmitted power $P = VI$, stepping up the voltage $V$ reduces the line current $I = \\frac{P}{V}$.\nLower current greatly cuts down resistive heat loss $P_{\\text{loss}} = I^2 R$ in the transmission cables.\nTherefore, both (a) and (c) are correct.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q36",
@@ -568,7 +603,8 @@
         "$V = V_0 \\sin \\omega t$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $V = 2V_0 \\sin 2\\omega t$"
+      "keyNote": "(C) $V = 2V_0 \\sin 2\\omega t$",
+      "solution": "In an AC generator, the peak emf is $V_0 = NBA\\omega$, so $V = (NBA\\omega)\\sin\\omega t$.\nWhen the angular frequency is doubled ($\\omega' = 2\\omega$), both the peak amplitude and the phase argument double:\n$V' = 2V_0\\sin 2\\omega t$.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q37",
@@ -584,7 +620,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Assertion (A) is true: by definition, an ideal transformer has $100\\%$ efficiency with no electrical energy loss.\nReason (R) is also true: in a step-down transformer, voltage decreases while current increases so that $V_p I_p = V_s I_s$.\nHowever, R describes the transformation of voltage and current rather than explaining why no energy is lost (which is due to zero winding resistance, core losses, and flux leakage).\nHence, option (B) is correct."
     }
   ]
 }

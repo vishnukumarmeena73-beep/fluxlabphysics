@@ -17,7 +17,8 @@
         "Zero"
       ],
       "correctIndex": 3,
-      "keyNote": "(iv)"
+      "keyNote": "(iv)",
+      "solution": "Every point on the equatorial line of an electric dipole is equidistant from both $+q$ and $-q$.\nTherefore, the potentials due to $+q$ and $-q$ are equal in magnitude and opposite in sign, summing to zero.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q02",
@@ -36,7 +37,8 @@
       "diagrams": [
         "/pyq-quiz-diagrams/ch02/sqp23_q15_v.webp",
         "/pyq-quiz-diagrams/ch02/sqp23_q15_opts.webp"
-      ]
+      ],
+      "solution": "Electric field is the negative spatial gradient of potential: $E = -\\frac{dV}{dX}$.\nWhere $V$ increases or decreases linearly with $X$, $E$ is a non-zero constant; where $V$ is constant (horizontal segment), $E = 0$.\nGraph (i) matches these piecewise-constant values of $|E|$, so option (A) is correct."
     },
     {
       "id": "ch02-q03",
@@ -51,7 +53,8 @@
         "They can be imaginary spheres."
       ],
       "correctIndex": 2,
-      "keyNote": "(c)"
+      "keyNote": "(c)",
+      "solution": "Equipotential surfaces are always perpendicular to electric field lines.\nFor a uniform electric field, equipotential surfaces are parallel equidistant planes (not concentric spheres, which correspond to a point charge).\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q04",
@@ -67,7 +70,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(c)"
+      "keyNote": "(c)",
+      "solution": "Potential energy of an electron is $U = (-e)V$, which is positive (higher) when $V < 0$ and negative (lower) when $V > 0$ — Assertion (A) is true.\nA free electron experiences force opposite to $\\vec{E}$, so it moves from lower potential to higher potential — Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q05",
@@ -82,7 +86,8 @@
         "$V_A > V_C$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Electric potential decreases in the direction of the electric field ($\\vec{E}$ along $+x$).\nMoving from $A(0,0)$ to $B(+1\\text{ cm}, 0)$ along $+x$ lowers the potential, so $V_A > V_B$ (while $V_A = V_C$ since $AC \\perp \\vec{E}$).\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q06",
@@ -98,7 +103,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Electrostatic force is conservative — Assertion (A) is true.\nWork done per unit positive charge between two points in a conservative field depends only on the end points, not on the path — Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q07",
@@ -113,7 +119,8 @@
         "$+1.2\\text{ V}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "For a uniformly charged sphere of radius $R$ and surface charge density $\\sigma$, surface potential is $V = \\frac{\\sigma R}{\\varepsilon_0}$.\nGiven $\\sigma = -1.6 \\times 10^{-19}\\text{ C/m}^2$, $R = 6.4 \\times 10^6\\text{ m}$, $\\varepsilon_0 = 8.85 \\times 10^{-12}\\text{ C}^2\\text{N}^{-1}\\text{m}^{-2}$:\n$V = \\frac{(-1.6 \\times 10^{-19})(6.4 \\times 10^6)}{8.85 \\times 10^{-12}} \\approx -0.116\\text{ V} \\approx -0.12\\text{ V}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q08",
@@ -128,7 +135,8 @@
         "$\\frac{1}{x^{1/2}}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(a)"
+      "keyNote": "(a)",
+      "solution": "Electric potential on the axis of a short dipole at distance $x$ is $V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{p}{x^2}$.\nThus, $V \\propto \\frac{1}{x^2}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q09",
@@ -144,7 +152,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(a)"
+      "keyNote": "(a)",
+      "solution": "Because electrostatic force is conservative, the line integral $\\oint \\vec{E}\\cdot d\\vec{l} = 0$, making work done over any closed path zero.\nBoth Assertion (A) and Reason (R) are true, and (R) correctly explains (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q10",
@@ -159,7 +168,8 @@
         "Ellipsoidal surface"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "At distances much larger than the dimensions of the charge distribution, a group of charges with net charge $Q = \\sum q \\neq 0$ behaves like a single point charge $Q$.\nEquipotential surfaces of a point charge are concentric spheres.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q11",
@@ -174,7 +184,8 @@
         "$0.8 \\times 10^{-18}\\text{ J}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Work done on the proton (charge $q = +e = 1.6 \\times 10^{-19}\\text{ C}$) with zero change in kinetic energy is:\n$W = q(V_2 - V_1) = (1.6 \\times 10^{-19})[5 - (-5)] = 1.6 \\times 10^{-18}\\text{ J}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q12",
@@ -189,7 +200,8 @@
         "$\\frac{9q^2}{8\\pi\\varepsilon_0 a}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "The three pairs have separations $2a$ (for $+q, +q$), $a$ (for $+q, -2q$), and $a$ (for $+q, -2q$).\n$U = \\frac{1}{4\\pi\\varepsilon_0}\\left[\\frac{q^2}{2a} + \\frac{q(-2q)}{a} + \\frac{q(-2q)}{a}\\right] = \\frac{q^2}{4\\pi\\varepsilon_0 a}\\left(\\frac{1}{2} - 4\\right) = -\\frac{7q^2}{8\\pi\\varepsilon_0 a}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q13",
@@ -208,7 +220,8 @@
       "keyNote": "(C)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch02/m24_5_q13.webp"
-      ]
+      ],
+      "solution": "The fields from the positive and negative halves add along $OC$, so Assertion (A) is true.\nSince all charge elements are at equal distance $R$ from $O$, the net scalar potential at $O$ is zero — Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q14",
@@ -223,7 +236,8 @@
         "$-\\frac{\\alpha}{r}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "The radial electric field is $E(r) = \\frac{\\alpha}{r^2}$.\nTaking $V(\\infty) = 0$, the potential is $V(r) = -\\int_\\infty^r \\frac{\\alpha}{r^2}\\,dr = \\frac{\\alpha}{r}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q15",
@@ -238,7 +252,8 @@
         "$50\\text{ V}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "For suspension, electric force balances weight: $q\\frac{V}{d} = mg$.\n$V = \\frac{mgd}{q} = \\frac{(5 \\times 10^{-6}\\text{ kg})(10\\text{ m/s}^2)(10^{-2}\\text{ m})}{2 \\times 10^{-9}\\text{ C}} = 250\\text{ V}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q16",
@@ -253,7 +268,8 @@
         "$50\\text{ N/C}$ along $-x$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Using $E_x = -\\frac{dV}{dx}$ with $V = 10 - 50x$:\n$E_x = -\\frac{d}{dx}(10 - 50x) = +50\\text{ N/C}$ (along $+x$-direction).\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q17",
@@ -268,7 +284,8 @@
         "$-\\frac{q^2}{\\pi\\varepsilon_0 l}$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "All three pairs of charges are separated by side length $l$:\n$U = \\frac{1}{4\\pi\\varepsilon_0 l}[(2q)(-2q) + (-2q)(q) + (2q)(q)] = \\frac{-4q^2}{4\\pi\\varepsilon_0 l} = -\\frac{q^2}{\\pi\\varepsilon_0 l}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q18",
@@ -284,7 +301,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Electric potential is a single-valued function of position in a steady circuit, so returning to the starting point gives $\\Delta V = 0$ and zero net work per unit charge.\nBoth Assertion (A) and Reason (R) are true, and (R) correctly explains (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q19",
@@ -302,7 +320,8 @@
       "keyNote": "(D)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch02/m26_5_q2.webp"
-      ]
+      ],
+      "solution": "Force on a charge $q$ is $F = |qE| = |q|\\left|\\frac{dV}{dx}\\right|$, which is maximum where the $V$–$x$ graph has the steepest slope.\nFrom the given graph, the magnitude of slope $\\left|\\frac{dV}{dx}\\right|$ is greatest at point $S$.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q20",
@@ -317,7 +336,8 @@
         "$\\frac{r_1^2}{r_2^2}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Connected spheres share the same potential $V$, and surface field is $E = \\frac{V}{r}$.\nThus, $\\frac{E_1}{E_2} = \\frac{r_2}{r_1}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q21",
@@ -332,7 +352,8 @@
         "If hollow sphere is also made up of aluminum then it will have more charge."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "In electrostatic equilibrium, charge resides solely on the outer surface of a conductor and depends on its outer geometry and potential, not on whether it is hollow/solid or its metal.\nThus both equal-radius spheres carry equal charges.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q22",
@@ -348,7 +369,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "In electrostatic equilibrium, the electric field inside a conductor is zero (not infinity), and induced free charges create an internal field opposite (not parallel) to the external field.\nTherefore, both Assertion (A) and Reason (R) are false.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q23",
@@ -363,7 +385,8 @@
         "$\\frac{r_2^2}{r_1^2}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "At common potential $V$, surface electric field is $E = \\frac{V}{r}$.\nHence, $\\frac{E_A}{E_B} = \\frac{r_2}{r_1}$, so option (B) is correct."
     },
     {
       "id": "ch02-q24",
@@ -378,7 +401,8 @@
         "The final potential of the system equals $\\frac{1}{4\\pi\\varepsilon_0}\\frac{(q_1 + q_2)(r_1 + r_2)}{r_1 r_2}$."
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "When two isolated spheres of radii $r_1, r_2$ are brought in contact, total charge $(q_1 + q_2)$ is conserved and both attain a common potential:\n$V = \\frac{q_1 + q_2}{C_1 + C_2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 + q_2}{r_1 + r_2}$.\nTherefore, the expression in option (D) is incorrect.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q25",
@@ -393,7 +417,8 @@
         "the electrostatic energy stored in the capacitor increases."
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "With the battery disconnected, charge $Q$ remains constant.\nMoving plates farther apart increases $d$, which decreases capacitance $C = \\frac{\\varepsilon_0 A}{d}$.\nStored energy $U = \\frac{Q^2}{2C}$ therefore increases (equal to the external mechanical work done in separating the plates).\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q26",
@@ -408,7 +433,8 @@
         "Two of them connected in parallel and the combination in series to the third."
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Two $4\\,\\mu\\text{F}$ capacitors in series give $C_s = \\frac{4 \\times 4}{4 + 4} = 2\\,\\mu\\text{F}$.\nConnecting this $2\\,\\mu\\text{F}$ combination in parallel with the third $4\\,\\mu\\text{F}$ capacitor gives $C_{\\text{eq}} = 2 + 4 = 6\\,\\mu\\text{F}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q27",
@@ -423,7 +449,8 @@
         "$5.0 \\times 10^{-2}\\text{ J}$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Ten $1\\,\\mu\\text{F}$ capacitors in parallel give $C_{\\text{eq}} = 10 \\times 1\\,\\mu\\text{F} = 10 \\times 10^{-6}\\text{ F}$.\nTotal energy stored: $U = \\frac{1}{2}C_{\\text{eq}} V^2 = \\frac{1}{2}(10 \\times 10^{-6})(100)^2 = 5.0 \\times 10^{-2}\\text{ J}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q28",
@@ -438,7 +465,8 @@
         "becomes zero"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Inserting a metal sheet of thickness $t < d$ reduces the effective air gap between the plates to $(d - t)$.\nNew capacitance $C' = \\frac{\\varepsilon_0 A}{d - t} > \\frac{\\varepsilon_0 A}{d} = C$.\nHence, the capacitance becomes greater than $C$, so option (B) is correct."
     }
   ]
 }

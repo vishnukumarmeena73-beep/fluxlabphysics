@@ -20,7 +20,8 @@
       "keyNote": "(ii)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch01/ch1_sqp22_q1.webp"
-      ]
+      ],
+      "solution": "The force vectors $\\vec{F}_{12}$ and $\\vec{F}_{21}$ point towards each other along the line joining $q_1$ and $q_2$, showing an attractive electrostatic force.\nBy Coulomb's law, attraction occurs only between unlike charges (one positive and one negative).\nHence, $q_1 q_2 < 0$, so option (B) is correct."
     },
     {
       "id": "ch01-q02",
@@ -35,7 +36,8 @@
         "$\\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{[d - (r_1 + r_2)]^2}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c)"
+      "keyNote": "(c)",
+      "solution": "Charge $q_2$ is enclosed inside a spherical conducting shell of radius $r_2$.\nBy electrostatic shielding, the electric field inside a hollow conductor due to any external charge ($q_1$) is zero.\nHence, the force on $q_2$ due to $q_1$ is zero, so option (C) is correct."
     },
     {
       "id": "ch01-q03",
@@ -50,7 +52,8 @@
         "$-15\\text{ pC}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "When three identical conducting balls are brought in contact and separated, the total charge divides equally among them:\n$q_{\\text{final}} = \\frac{q_1 + q_2 + q_3}{3} \\Rightarrow -2 = \\frac{-7 + 4 + q_3}{3}$.\n$-6 = -3 + q_3 \\Rightarrow q_3 = -3\\text{ pC}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q04",
@@ -68,7 +71,8 @@
       "keyNote": "(A)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch01/ch1_m24_1_q1.webp"
-      ]
+      ],
+      "solution": "From Coulomb's law, $F = k |q_a q_b| \\left(\\frac{1}{r^2}\\right)$, so the slope of the $F$ versus $\\frac{1}{r^2}$ graph is proportional to the product of the charge magnitudes.\nThe pair $(q_1, q_2)$ has a steeper slope than $(q_2, q_3)$, which gives $|q_1 q_2| > |q_2 q_3| \\Rightarrow |q_1| > |q_3|$.\nSince $q_2$ is least in magnitude, we obtain $q_2 < q_3 < q_1$.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q05",
@@ -83,7 +87,8 @@
         "increases by $9.1 \\times 10^{-23}\\text{ kg}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Acquiring a positive charge $q = +8.0 \\times 10^{-12}\\text{ C}$ means electrons are removed from the body, so its mass decreases.\nNumber of electrons removed: $n = \\frac{q}{e} = \\frac{8.0 \\times 10^{-12}}{1.6 \\times 10^{-19}} = 5 \\times 10^7$.\nDecrease in mass: $\\Delta m = n m_e = (5 \\times 10^7)(9.1 \\times 10^{-31}\\text{ kg}) = 4.55 \\times 10^{-23}\\text{ kg}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q06",
@@ -98,7 +103,8 @@
         "it will not move at all"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "At the midpoint between two equal positive charges $+Q$ at $A$ and $B$, the net force on $+q$ is zero.\nWhen $+q$ is displaced slightly towards $A$, the repulsive force from $A$ becomes greater than that from $B$, pushing $+q$ back towards the midpoint.\nBecause this restoring force always acts towards the equilibrium position, the sphere oscillates about its original position.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q07",
@@ -114,7 +120,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Electrostatic force is a conservative force, so Assertion (A) is true.\nFor a conservative field, work done per unit positive charge between two points equals the potential difference and is independent of the path followed, so Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q08",
@@ -129,7 +136,8 @@
         "If hollow sphere is also made up of aluminum then it will have more charge."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "In electrostatic equilibrium, excess charge on any conductor resides entirely on its outer surface, independent of whether it is hollow or solid and independent of the metal.\nSince both spheres have equal radii and are in electrostatic equilibrium at the same potential, they hold equal charges.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q09",
@@ -145,7 +153,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "For net force on each of three point charges to vanish, the two forces on every charge must be equal and opposite, which requires all three charges to be collinear — Assertion (A) is true.\nFor the middle charge to balance the repulsion between the outer charges, one charge must have opposite polarity — Reason (R) is also true, though it does not by itself explain collinearity.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q10",
@@ -160,7 +169,8 @@
         "attract with a force $F$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Initial attractive force: $F = \\frac{k|q(-2q)|}{r^2} = \\frac{2kq^2}{r^2}$.\nAfter contact, each identical ball gets charge $q' = \\frac{q + (-2q)}{2} = -\\frac{q}{2}$ (like charges, so they repel).\nAt separation $\\frac{r}{2}$, new force: $F' = \\frac{k(q/2)^2}{(r/2)^2} = \\frac{kq^2}{r^2} = \\frac{F}{2}$ (repulsive).\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q11",
@@ -175,7 +185,8 @@
         "$\\frac{\\vec{F}}{2}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(b)"
+      "keyNote": "(b)",
+      "solution": "The electric field on the axis of a short electric dipole varies inversely as the cube of distance: $E \\propto \\frac{1}{r^3}$.\nTherefore, force $\\vec{F} = q\\vec{E} \\propto \\frac{1}{r^3}$.\nWhen $r$ is doubled to $2r$, the new force becomes $\\frac{\\vec{F}}{2^3} = \\frac{\\vec{F}}{8}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q12",
@@ -190,7 +201,8 @@
         "$6\\text{ m}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c)"
+      "keyNote": "(c)",
+      "solution": "For a point charge, $E \\propto \\frac{1}{r^2} \\Rightarrow E_1 r_1^2 = E_2 r_2^2$.\nSubstituting $E_1 = 9\\text{ N/C}$, $r_1 = 4.0\\text{ m}$, and $E_2 = 16\\text{ N/C}$:\n$r_2^2 = \\frac{9 \\times 16}{16} = 9 \\Rightarrow r_2 = 3\\text{ m}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q13",
@@ -205,7 +217,8 @@
         "$-(1.0 \\times 10^{-3}\\text{ N/C})\\hat{i}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(b)"
+      "keyNote": "(b)",
+      "solution": "For an electron, charge $q = -e = -1.6 \\times 10^{-19}\\text{ C}$.\nUsing $\\vec{F} = q\\vec{E}$:\n$\\vec{E} = \\frac{\\vec{F}}{q} = \\frac{(1.6 \\times 10^{-16}\\text{ N})\\hat{i}}{-1.6 \\times 10^{-19}\\text{ C}} = -(1.0 \\times 10^3\\text{ N/C})\\hat{i}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q14",
@@ -220,7 +233,8 @@
         "Power"
       ],
       "correctIndex": 0,
-      "keyNote": "(a)"
+      "keyNote": "(a)",
+      "solution": "Voltage, resistivity, and electric power have magnitude only and are scalar quantities.\nElectric field ($\\vec{E}$) has both magnitude and direction, so it is a vector quantity.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q15",
@@ -235,7 +249,8 @@
         "$2\\text{ mC}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Torque on an electric dipole: $\\tau = p E \\sin\\theta = (q \\cdot 2a) E \\sin\\theta$.\nGiven $2a = 2\\text{ cm} = 2 \\times 10^{-2}\\text{ m}$, $E = 2 \\times 10^5\\text{ N/C}$, $\\theta = 30^\\circ$, $\\tau = 8 \\times 10^{-3}\\text{ N\\,m}$:\n$q = \\frac{\\tau}{(2a) E \\sin 30^\\circ} = \\frac{8 \\times 10^{-3}}{(2 \\times 10^{-2})(2 \\times 10^5)(0.5)} = 4 \\times 10^{-6}\\text{ C} = 4\\,\\mu\\text{C}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q16",
@@ -250,7 +265,8 @@
         "$5\\text{ mC}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c)"
+      "keyNote": "(c)",
+      "solution": "Torque on a dipole: $\\tau = (q \\cdot 2a) E \\sin\\theta$.\nSubstituting $\\tau = 4\\text{ N\\,m}$, $2a = 2 \\times 10^{-2}\\text{ m}$, $E = 2 \\times 10^5\\text{ N/C}$, $\\sin 30^\\circ = \\frac{1}{2}$:\n$q = \\frac{4}{(2 \\times 10^{-2})(2 \\times 10^5)(0.5)} = 2 \\times 10^{-3}\\text{ C} = 2\\text{ mC}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q17",
@@ -265,7 +281,8 @@
         "$\\frac{\\lambda}{4\\varepsilon_0 R}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "For every small charge element $dq$ on a uniformly charged circular ring, there is an identical diametrically opposite element $dq$ producing an equal and opposite electric field at the centre.\nBy symmetry, all such pairs cancel out completely.\nHence, the net electric field at the centre is zero, so option (B) is correct."
     },
     {
       "id": "ch01-q18",
@@ -280,7 +297,8 @@
         "$\\sqrt{\\frac{m_Q}{m_P}}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Acceleration of a particle of charge $q$ and mass $m$ in uniform field $E$ is $a = \\frac{qE}{m}$.\nStarting from rest to cover equal distance $s$: $s = \\frac{1}{2}at^2 = \\frac{qE}{2m}t^2 \\Rightarrow t = \\sqrt{\\frac{2ms}{qE}} \\propto \\sqrt{m}$.\nTherefore, $\\frac{t_P}{t_Q} = \\sqrt{\\frac{m_P}{m_Q}}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q19",
@@ -299,7 +317,8 @@
       "keyNote": "(C)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch01/ch1_m23_5_q13.webp"
-      ]
+      ],
+      "solution": "By symmetry, the electric fields due to the positively charged upper half and negatively charged lower half both point in the same direction along $OC$ — Assertion (A) is true.\nHowever, electric potential is scalar, and every point on the ring is at the same radius $R$ from $O$, so $V_O = \\frac{k(+q)}{R} + \\frac{k(-q)}{R} = 0$ — Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q20",
@@ -314,7 +333,8 @@
         "$\\frac{r_1^2}{r_2^2}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "When connected by a conducting wire, both spheres reach the same potential $V$.\nFor a conducting sphere of radius $r$, surface electric field is $E = \\frac{kQ}{r^2} = \\frac{V}{r}$.\nTherefore, $\\frac{E_1}{E_2} = \\frac{V/r_1}{V/r_2} = \\frac{r_2}{r_1}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q21",
@@ -329,7 +349,8 @@
         "$CM$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Since both charges at $A$ and $B$ are negative ($-q$), the electric fields $\\vec{E}_A$ and $\\vec{E}_B$ at $C$ are equal in magnitude and directed towards $A$ (along $CA$) and towards $B$ (along $CB$) respectively.\nBy symmetry of the equilateral triangle $ABC$, their resultant bisects $\\angle ACB$ and points from $C$ towards the midpoint $M$ of $AB$, i.e., along $CM$.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q22",
@@ -344,7 +365,8 @@
         "non-conservative and field lines form closed loops."
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "The electrostatic field due to static charges is conservative ($\\oint \\vec{E}\\cdot d\\vec{l} = 0$).\nBecause field lines originate on positive charges and terminate on negative charges, electrostatic field lines never form closed loops.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q23",
@@ -359,7 +381,8 @@
         "$50\\text{ V}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "For the particle to remain suspended in air, upward electric force balances its weight: $qE = mg \\Rightarrow q\\frac{V}{d} = mg$.\nGiven $m = 5\\text{ mg} = 5 \\times 10^{-6}\\text{ kg}$, $g = 10\\text{ m/s}^2$, $d = 1\\text{ cm} = 10^{-2}\\text{ m}$, $q = 2\\text{ nC} = 2 \\times 10^{-9}\\text{ C}$:\n$V = \\frac{mgd}{q} = \\frac{(5 \\times 10^{-6})(10)(10^{-2})}{2 \\times 10^{-9}} = 250\\text{ V}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q24",
@@ -374,7 +397,8 @@
         "$\\frac{r_2^2}{r_1^2}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Connected metallic spheres attain the same electrostatic potential $V$.\nSurface electric field of a sphere of radius $r$ at potential $V$ is $E = \\frac{V}{r}$.\nThus, $\\frac{E_A}{E_B} = \\frac{V/r_1}{V/r_2} = \\frac{r_2}{r_1}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q25",
@@ -389,7 +413,8 @@
         "$q^2 E_0^2 x$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "By the work–energy theorem, kinetic energy gained from rest equals the work done by the constant electric force $F = qE_0$:\n$K = W = F \\cdot x = q E_0 x$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q26",
@@ -405,7 +430,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "In electrostatic equilibrium, the net electric field inside a conductor is zero, not infinity — Assertion (A) is false.\nFree electrons rearrange so that the induced internal electric field is equal and opposite to the external field, cancelling it — Reason (R) is also false.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q27",
@@ -420,7 +446,8 @@
         "becomes twice"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "By Gauss's law, total electric flux through a closed surface is $\\Phi = \\frac{q_{\\text{enc}}}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0}$.\nFlux depends only on the enclosed charge $Q$ and not on the radius $R$ of the Gaussian surface.\nHence, the total electric flux remains the same, so option (B) is correct."
     },
     {
       "id": "ch01-q28",
@@ -438,7 +465,8 @@
       "keyNote": "(C)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch01/ch1_c25_q2.webp"
-      ]
+      ],
+      "solution": "For a charged conducting sphere of radius $R$, the electric field inside ($0 \\le x < R$) is zero.\nAt the surface ($x = R$), $E$ jumps to its maximum value $\\frac{kQ}{R^2}$, and outside ($x > R$) it decreases inversely as $x^2$ ($E = \\frac{kQ}{x^2}$).\nThis variation is shown by Graph (C), so option (C) is correct."
     },
     {
       "id": "ch01-q29",
@@ -453,7 +481,8 @@
         "become four times"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "According to Gauss's law, $\\Phi = \\frac{+Q}{\\varepsilon_0}$, which is independent of the size or radius of the enclosing Gaussian sphere.\nDoubling the radius leaves the enclosed charge unchanged.\nHence, the electric flux remains the same, so option (C) is correct."
     }
   ]
 }

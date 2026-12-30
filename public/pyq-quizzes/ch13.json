@@ -17,7 +17,8 @@
         "independent of $A$. (Variants: Ratio of nuclear densities for mass numbers $64:125$, $1:27$, or $8:27$ is $1:1$.)"
       ],
       "correctIndex": 3,
-      "keyNote": "(d) Independent of $A$; ratio $= \\mathbf{1:1}$ for all nuclei."
+      "keyNote": "(d) Independent of $A$; ratio $= \\mathbf{1:1}$ for all nuclei.",
+      "solution": "Nuclear radius is $R = R_0 A^{1/3}$, so nuclear volume is $V = \\frac{4}{3}\\pi R^3 = \\frac{4}{3}\\pi R_0^3 A$.\nNuclear mass is $M \\approx A m_u$, giving nuclear mass density $\\rho = \\frac{M}{V} = \\frac{3m_u}{4\\pi R_0^3}$, which is constant and independent of mass number $A$ (ratio $1:1$ for all nuclei).\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q02",
@@ -32,7 +33,8 @@
         "$27/64$."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $r_1/r_2 = (64/27)^{1/3} = \\mathbf{4/3}$."
+      "keyNote": "(B) $r_1/r_2 = (64/27)^{1/3} = \\mathbf{4/3}$.",
+      "solution": "Nuclear radius varies with mass number as $R = R_0 A^{1/3}$.\n$\\frac{r_1}{r_2} = \\left(\\frac{A_1}{A_2}\\right)^{1/3} = \\left(\\frac{64}{27}\\right)^{1/3} = \\frac{4}{3}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q03",
@@ -47,7 +49,8 @@
         "$150\\text{ fm}$."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $R = R_0 A^{1/3} = 1.2 \\times 125^{1/3} = \\mathbf{6.0\\text{ fm}}$."
+      "keyNote": "(A) $R = R_0 A^{1/3} = 1.2 \\times 125^{1/3} = \\mathbf{6.0\\text{ fm}}$.",
+      "solution": "Using $R = R_0 A^{1/3}$ with $R_0 = 1.2\\text{ fm}$ and $A = 125$:\n$R = 1.2 \\times (125)^{1/3} = 1.2 \\times 5 = 6.0\\text{ fm}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q04",
@@ -62,7 +65,8 @@
         "different neutron number and different mass number."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) Same number of neutrons, different atomic number ($Z$)."
+      "keyNote": "(C) Same number of neutrons, different atomic number ($Z$).",
+      "solution": "Isotones are nuclides having the same number of neutrons ($N = A - Z$) but different atomic numbers ($Z$) and mass numbers ($A$).\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q05",
@@ -77,7 +81,8 @@
         "$^{16}_7\\text{N}$."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $^{17}_8\\text{O}$ ($Z = 7+2-1 = 8$, $A = 14+4-1 = 17$)."
+      "keyNote": "(c) $^{17}_8\\text{O}$ ($Z = 7+2-1 = 8$, $A = 14+4-1 = 17$).",
+      "solution": "Conserving atomic number (charge): $7 + 2 = Z + 1 \\implies Z = 8$ (Oxygen).\nConserving mass number (nucleons): $14 + 4 = A + 1 \\implies A = 17$.\nTherefore, $X$ is $^{17}_8\\text{O}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q06",
@@ -93,7 +98,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) A is true, R is false (both have $Z = 3$ protons; $^7_3\\text{X}$ has more neutrons)."
+      "keyNote": "(c) A is true, R is false (both have $Z = 3$ protons; $^7_3\\text{X}$ has more neutrons).",
+      "solution": "Assertion (A) is true: $^7_3\\text{X}$ has a more favourable neutron-to-proton ratio ($N/Z = 4/3$) than $^4_3\\text{Y}$ ($N/Z = 1/3$), making $^7_3\\text{X}$ more stable.\nReason (R) is false: both $^7_3\\text{X}$ and $^4_3\\text{Y}$ have the same atomic number ($Z = 3$ protons); $^7_3\\text{X}$ contains more neutrons, not more protons.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q07",
@@ -108,7 +114,8 @@
         "$2.8\\text{ fm}$."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $\\mathbf{0.8\\text{ fm}}$ ($0.8 \\times 10^{-15}\\text{ m}$)."
+      "keyNote": "(A) $\\mathbf{0.8\\text{ fm}}$ ($0.8 \\times 10^{-15}\\text{ m}$).",
+      "solution": "The nuclear potential energy curve between two nucleons reaches its minimum (strongest net attraction) at a separation of $r_0 \\approx 0.8\\text{ fm}$ ($0.8 \\times 10^{-15}\\text{ m}$).\nFor $r < 0.8\\text{ fm}$, the nuclear force becomes strongly repulsive.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q08",
@@ -123,7 +130,8 @@
         "$F_{pp} = F_{pn} = F_{nn}$."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) $\\mathbf{F_{pp} = F_{pn} = F_{nn}}$ (charge-independent)."
+      "keyNote": "(D) $\\mathbf{F_{pp} = F_{pn} = F_{nn}}$ (charge-independent).",
+      "solution": "The strong nuclear force is charge-independent: it acts with equal strength between proton–proton, proton–neutron, and neutron–neutron pairs at the same separation.\nTherefore, $F_{pp} = F_{pn} = F_{nn}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q09",
@@ -139,7 +147,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, R is false (constancy is due to short-range saturation of nuclear forces)."
+      "keyNote": "(C) A is true, R is false (constancy is due to short-range saturation of nuclear forces).",
+      "solution": "Assertion (A) is true: the binding energy per nucleon stays nearly constant at $\\approx 8.0\\text{--}8.75\\text{ MeV}$ for $30 < A < 170$.\nReason (R) is false: this constancy arises precisely because nuclear forces are short-range and exhibit saturation (each nucleon interacts only with its immediate neighbours).\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q10",
@@ -155,7 +164,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (repulsive for $r < 0.8\\text{ fm}$; nuclear force is the strongest force)."
+      "keyNote": "(D) Both A and R are false (repulsive for $r < 0.8\\text{ fm}$; nuclear force is the strongest force).",
+      "solution": "Assertion (A) is false: nuclear forces are attractive for $r > 0.8\\text{ fm}$ but become strongly repulsive for $r < 0.8\\text{ fm}$ to prevent nuclear collapse.\nReason (R) is also false: the strong nuclear force is the strongest of all fundamental forces in nature.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q11",
@@ -170,7 +180,8 @@
         "radioactive."
       ],
       "correctIndex": 1,
-      "keyNote": "(B)/(d) More tightly bound and more stable than neighbouring nuclei."
+      "keyNote": "(B)/(d) More tightly bound and more stable than neighbouring nuclei.",
+      "solution": "A higher binding energy per nucleon ($BE/A$) means more energy is needed to pull a nucleon out of the nucleus.\nThus the sharp peak at $^4_2\\text{He}$ and the global maximum near $^{56}\\text{Fe}$ ($A = 56$) indicate that these nuclei are more tightly bound and more stable than neighbouring nuclei.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q12",
@@ -185,7 +196,8 @@
         "$21\\text{ u}$."
       ],
       "correctIndex": 0,
-      "keyNote": "(a) $\\Delta m / A = 21.00 / 7 = \\mathbf{3\\text{ u}}$."
+      "keyNote": "(a) $\\Delta m / A = 21.00 / 7 = \\mathbf{3\\text{ u}}$.",
+      "solution": "Given total mass defect $\\Delta m = 21.00\\text{ u}$ for mass number $A = 7$.\nBinding energy per nucleon corresponds to the mass defect per nucleon: $\\frac{\\Delta m}{A} = \\frac{21.00\\text{ u}}{7} = 3\\text{ u}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q13",
@@ -203,7 +215,8 @@
       "keyNote": "(A) Rises sharply to a broad maximum near $A = 56$ and decreases gently for heavier nuclei.",
       "diagrams": [
         "/pyq-quiz-diagrams/ch13/ch13_m24_55_1_1_q11.webp"
-      ]
+      ],
+      "solution": "The binding energy per nucleon ($BE/A$) versus mass number $A$ curve rises sharply for light nuclei, reaches a broad maximum of $\\approx 8.75\\text{ MeV}$ near $A = 56$ ($^{56}\\text{Fe}$), and then decreases gradually for heavier nuclei.\nThis shape is shown in option (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q14",
@@ -219,7 +232,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false ($A \\approx 56\\text{–}60$ are most stable; fusion increases $BE/A$)."
+      "keyNote": "(D) Both A and R are false ($A \\approx 56\\text{–}60$ are most stable; fusion increases $BE/A$).",
+      "solution": "Assertion (A) is false: nuclei around $A \\approx 56\\text{--}60$ lie at the peak of the $BE/A$ curve and are the most stable, not the least stable.\nReason (R) is also false: when light nuclei fuse into a heavier nucleus, $BE/A$ increases and energy is released.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q15",
@@ -235,7 +249,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, R is false ($BE/A$ decreases for $A > 170$)."
+      "keyNote": "(C) A is true, R is false ($BE/A$ decreases for $A > 170$).",
+      "solution": "Assertion (A) is true: by mass–energy equivalence, the mass defect $\\Delta m$ converts into the binding energy $BE = \\Delta m\\,c^2$ of the nucleus.\nReason (R) is false: $BE/A$ does not increase for all nuclei; it decreases gradually for heavy nuclei ($A > 170$).\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q16",
@@ -251,7 +266,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, R is false (binding energy is released, not absorbed, when nucleons bind)."
+      "keyNote": "(C) A is true, R is false (binding energy is released, not absorbed, when nucleons bind).",
+      "solution": "Assertion (A) is true: the actual mass of a bound nucleus is less than the sum of the masses of its free constituent nucleons by the mass defect $\\Delta m$.\nReason (R) is false: binding energy is released (not absorbed) when nucleons bind together to form a nucleus.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q17",
@@ -267,7 +283,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (nuclear fusion powers the Sun and fuses light nuclei)."
+      "keyNote": "(D) Both A and R are false (nuclear fusion powers the Sun and fuses light nuclei).",
+      "solution": "Assertion (A) is false: energy in the Sun is generated by thermonuclear fusion of hydrogen nuclei into helium, not nuclear fission.\nReason (R) is also false: light nuclei fuse together in nuclear fusion, whereas nuclear fission splits a heavy nucleus into lighter fragments.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q18",
@@ -283,7 +300,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, R is false ($BE/A$ decreases for heavy nuclei and increases for light nuclei)."
+      "keyNote": "(C) A is true, R is false ($BE/A$ decreases for heavy nuclei and increases for light nuclei).",
+      "solution": "Assertion (A) is true: both fission of heavy nuclei and fusion of light nuclei move products towards higher $BE/A$, releasing energy.\nReason (R) is false: for heavy nuclei, $BE/A$ decreases with increasing $Z$, while for light nuclei, $BE/A$ increases with increasing $Z$—the reverse of what R states.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q19",
@@ -299,7 +317,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) / (B) Note: Free neutron is unstable ($\\tau \\approx 1000\\text{ s}$) and decays as $n \\to p + e^- + \\bar{\\nu}_e$ (CBSE MS accepts (C) since antineutrino $\\bar{\\nu}_e$ is omitted, or (A)/(B) depending on strictness)."
+      "keyNote": "(C) / (B) Note: Free neutron is unstable ($\\tau \\approx 1000\\text{ s}$) and decays as $n \\to p + e^- + \\bar{\\nu}_e$ (CBSE MS accepts (C) since antineutrino $\\bar{\\nu}_e$ is omitted, or (A)/(B) depending on strictness).",
+      "solution": "Assertion (A) is true: a free neutron outside a nucleus is unstable with a mean lifetime of about $1000\\text{ s}$.\nReason (R) is incomplete/false as stated: a free neutron undergoes $\\beta^-$-decay into a proton, an electron, and an antineutrino ($n \\to p + e^- + \\bar{\\nu}_e$); omitting the antineutrino violates conservation of energy, momentum, and spin.\nHence, option (C) is correct."
     }
   ]
 }

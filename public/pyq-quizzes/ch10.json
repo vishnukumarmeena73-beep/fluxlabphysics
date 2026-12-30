@@ -18,7 +18,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(a) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(a) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: by definition, a wavefront is a locus of points oscillating in the same phase, so the phase difference between any two points on it is zero.\nReason (R) is true and explains A: in a homogeneous isotropic medium, all points on a wavefront are equidistant from the source and oscillate in phase.\nHence, option (A) is correct."
     },
     {
       "id": "ch10-q02",
@@ -33,7 +34,8 @@
         "$\\frac{R}{4}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $R/2$ (converges to focus $f = R/2$)"
+      "keyNote": "(c) $R/2$ (converges to focus $f = R/2$)",
+      "solution": "A plane wavefront consists of parallel rays incident on the concave mirror.\nAfter reflection, parallel rays converge to the principal focus at distance $f = \\frac{R}{2}$ from the mirror, so the reflected wavefront is spherical with radius of curvature $\\frac{R}{2}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q03",
@@ -48,7 +50,8 @@
         "Origin of spectra"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Origin of spectra"
+      "keyNote": "(D) Origin of spectra",
+      "solution": "Huygens' wave theory successfully explains reflection, refraction, interference, and diffraction.\nHowever, the origin of atomic line spectra requires quantum mechanics (Bohr's model / quantized energy levels) and cannot be explained by Huygens' construction.\nHence, option (D) is correct."
     },
     {
       "id": "ch10-q04",
@@ -63,7 +66,8 @@
         "cylindrical"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) plane (star is at effectively infinite distance)"
+      "keyNote": "(C) plane (star is at effectively infinite distance)",
+      "solution": "A star in a nearby galaxy lies at an effectively infinite distance from Earth.\nA small portion of a spherical wavefront of infinite radius arriving at a telescope is a plane wavefront.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q05",
@@ -79,7 +83,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A",
+      "solution": "Assertion (A) is true: in Young's double-slit experiment (under small-angle approximation), all bright and dark fringes have equal width $\\beta = \\frac{\\lambda D}{d}$.\nReason (R) is also true: $\\beta$ depends on $\\lambda$, $D$, and $d$.\nHowever, R merely lists the variables $\\beta$ depends on rather than explaining why fringe width is independent of fringe order $n$.\nHence, option (B) is correct."
     },
     {
       "id": "ch10-q06",
@@ -94,7 +99,8 @@
         "$I \\propto \\frac{1}{A^2}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $I \\propto A^2$"
+      "keyNote": "(c) $I \\propto A^2$",
+      "solution": "In the wave picture of light, intensity is proportional to the square of the wave amplitude: $I \\propto A^2$.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q07",
@@ -109,7 +115,8 @@
         "$\\frac{\\beta}{\\mu^2}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $\\beta/\\mu$ (since $\\lambda' = \\lambda/\\mu \\Rightarrow \\beta' = \\beta/\\mu$)"
+      "keyNote": "(c) $\\beta/\\mu$ (since $\\lambda' = \\lambda/\\mu \\Rightarrow \\beta' = \\beta/\\mu$)",
+      "solution": "Fringe width in air is $\\beta = \\frac{\\lambda D}{d}$.\nWhen immersed in a liquid of refractive index $\\mu$, wavelength becomes $\\lambda' = \\frac{\\lambda}{\\mu}$, so the new fringe width is $\\beta' = \\frac{\\lambda' D}{d} = \\frac{\\beta}{\\mu}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q08",
@@ -124,7 +131,8 @@
         "Both (i) and (ii) increase."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) (i) remains constant ($\\theta = \\lambda/d$), (ii) increases ($\\beta = \\lambda D/d$)"
+      "keyNote": "(C) (i) remains constant ($\\theta = \\lambda/d$), (ii) increases ($\\beta = \\lambda D/d$)",
+      "solution": "Angular fringe separation is $\\theta = \\frac{\\lambda}{d}$, which is independent of screen distance $D$, so (i) remains constant.\nLinear fringe width is $\\beta = \\frac{\\lambda D}{d} \\propto D$, so moving the screen away increases $D$ and (ii) increases.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q09",
@@ -139,7 +147,8 @@
         "zero"
       ],
       "correctIndex": 1,
-      "keyNote": "(b) $I_0/2$ (since $\\phi = \\pi/2 \\Rightarrow I = I_0\\cos^2(\\pi/4) = I_0/2$)"
+      "keyNote": "(b) $I_0/2$ (since $\\phi = \\pi/2 \\Rightarrow I = I_0\\cos^2(\\pi/4) = I_0/2$)",
+      "solution": "At path difference $\\Delta x = \\lambda$, the phase difference is $2\\pi$ (constructive interference), so $I_0 = I_{\\max}$.\nAt $\\Delta x = \\frac{\\lambda}{4}$, the phase difference is $\\phi = \\frac{2\\pi}{\\lambda}\\cdot\\frac{\\lambda}{4} = \\frac{\\pi}{2}$.\n$I = I_0\\cos^2\\left(\\frac{\\phi}{2}\\right) = I_0\\cos^2\\left(\\frac{\\pi}{4}\\right) = \\frac{I_0}{2}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch10-q10",
@@ -154,7 +163,8 @@
         "$0.85$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) $0.85$ ($\\cos^2(\\pi/8) = 0.8535 \\approx 0.85$)"
+      "keyNote": "(D) $0.85$ ($\\cos^2(\\pi/8) = 0.8535 \\approx 0.85$)",
+      "solution": "For path difference $\\Delta x = \\frac{\\lambda}{8}$, the phase difference is $\\phi = \\frac{2\\pi}{\\lambda}\\cdot\\frac{\\lambda}{8} = \\frac{\\pi}{4}$.\nRatio of intensity to central maximum intensity: $\\frac{I}{I_0} = \\cos^2\\left(\\frac{\\phi}{2}\\right) = \\cos^2\\left(\\frac{\\pi}{8}\\right) = \\frac{1 + \\cos(\\pi/4)}{2} = \\frac{1 + 0.707}{2} \\approx 0.85$.\nHence, option (D) is correct."
     },
     {
       "id": "ch10-q11",
@@ -170,7 +180,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) A is true, but R is false ($\\beta = \\lambda D/d \\propto D/d$)"
+      "keyNote": "(c) A is true, but R is false ($\\beta = \\lambda D/d \\propto D/d$)",
+      "solution": "Assertion (A) is true: fringe width is $\\beta = \\frac{\\lambda D}{d}$, so reducing both $D$ and $d$ to $\\frac{1}{3}\\text{rd}$ leaves the ratio $\\frac{D}{d}$ and $\\beta$ unchanged.\nReason (R) is false: fringe width is proportional to $\\frac{D}{d}$, not $\\frac{d}{D}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q12",
@@ -185,7 +196,8 @@
         "$10\\text{th}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $8\\text{th}$ ($n'(\\lambda/\\mu) = 6\\lambda \\Rightarrow n' = 6 \\times 4/3 = 8$)"
+      "keyNote": "(C) $8\\text{th}$ ($n'(\\lambda/\\mu) = 6\\lambda \\Rightarrow n' = 6 \\times 4/3 = 8$)",
+      "solution": "Position of the $6\\text{th}$ maximum in air: $y = \\frac{6\\lambda D}{d}$.\nIn a medium of refractive index $\\mu = \\frac{4}{3}$, the $n'$-th maximum lies at $y' = \\frac{n'(\\lambda/\\mu)D}{d}$.\nEquating $y' = y$ gives $\\frac{n'}{\\mu} = 6 \\implies n' = 6 \\times \\frac{4}{3} = 8$.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q13",
@@ -201,7 +213,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, but R is false ($\\beta \\propto 1/d$)"
+      "keyNote": "(C) A is true, but R is false ($\\beta \\propto 1/d$)",
+      "solution": "Assertion (A) is true: as slit separation $d \\to 0$, fringe width $\\beta = \\frac{\\lambda D}{d} \\to \\infty$, so fringes become infinitely wide and no distinct interference pattern is observed.\nReason (R) is false: fringe width is inversely proportional to $d$, not directly proportional.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q14",
@@ -216,7 +229,8 @@
         "$2a^2$ and $4a^2$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $0$ and $4a^2$"
+      "keyNote": "(B) $0$ and $4a^2$",
+      "solution": "When two coherent waves of equal amplitude $a$ superpose, the resultant amplitude ranges from $A_{\\min} = a - a = 0$ to $A_{\\max} = a + a = 2a$.\nSince intensity $I \\propto A^2$, the intensity varies between $0$ and $(2a)^2 = 4a^2$.\nHence, option (B) is correct."
     },
     {
       "id": "ch10-q15",
@@ -231,7 +245,8 @@
         "$4I_0$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $2I_0$ (conservation of energy: $I_{\\text{avg}} = I_1 + I_2 = 2I_0$)"
+      "keyNote": "(C) $2I_0$ (conservation of energy: $I_{\\text{avg}} = I_1 + I_2 = 2I_0$)",
+      "solution": "In interference of two coherent waves each of intensity $I_0$, $I(\\phi) = 4I_0\\cos^2(\\phi/2)$.\nSince the average value of $\\cos^2(\\phi/2)$ over a cycle is $\\frac{1}{2}$, the average intensity is $I_{\\text{avg}} = 4I_0 \\times \\frac{1}{2} = 2I_0$ (consistent with conservation of energy).\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q16",
@@ -246,7 +261,8 @@
         "hyperbolic"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) straight"
+      "keyNote": "(A) straight",
+      "solution": "Strictly, interference fringes in YDSE are hyperbolas, but when $D \\gg d$, the central region observed on a flat screen has negligible curvature and the fringes appear nearly straight.\nHence, option (A) is correct."
     },
     {
       "id": "ch10-q17",
@@ -261,7 +277,8 @@
         "All of them"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) (i), (iii) and (iv) only (same angular frequency $\\omega$)"
+      "keyNote": "(C) (i), (iii) and (iv) only (same angular frequency $\\omega$)",
+      "solution": "Sustained interference requires waves of the same frequency (constant phase difference).\nWaves (i) $A_1\\sin\\omega t$, (iii) $A_3\\cos\\omega t = A_3\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)$, and (iv) $A_4\\sin\\left(\\omega t + \\frac{\\pi}{3}\\right)$ all have the same angular frequency $\\omega$, whereas (ii) has frequency $2\\omega$.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q18",
@@ -277,7 +294,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: superposition of two coherent light waves can cancel out to produce darkness.\nReason (R) is true and directly explains A: at positions of destructive interference (phase difference $(2n+1)\\pi$), the resultant intensity is zero.\nHence, option (A) is correct."
     },
     {
       "id": "ch10-q19",
@@ -292,7 +310,8 @@
         "$2n\\pi + \\pi$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $2n\\pi$"
+      "keyNote": "(A) $2n\\pi$",
+      "solution": "Constructive interference (bright fringe) occurs when the two waves arrive in phase, i.e., with phase difference $\\phi = 2n\\pi$, where $n = 0, \\pm 1, \\pm 2, \\ldots$.\nHence, option (A) is correct."
     },
     {
       "id": "ch10-q20",
@@ -308,7 +327,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: in YDSE, dark and bright fringes are equally spaced with the same fringe width.\nReason (R) is true and explains A: both bright and dark fringe spacings equal $\\beta = \\frac{\\lambda D}{d}$, independent of fringe order.\nHence, option (A) is correct."
     },
     {
       "id": "ch10-q21",
@@ -324,7 +344,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) A is false, but R is true (similar wavelength alone does not ensure constant phase difference)"
+      "keyNote": "(D) A is false, but R is true (similar wavelength alone does not ensure constant phase difference)",
+      "solution": "Assertion (A) is false: having the same or similar wavelength alone does not make two independent light sources coherent, because their phase difference still varies randomly with time.\nReason (R) is true: by definition, coherent sources emit waves having zero or constant phase difference.\nHence, option (D) is correct."
     },
     {
       "id": "ch10-q22",
@@ -340,7 +361,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true ($\\beta = 2.0\\text{ mm}$), but R is false ($\\beta \\propto \\lambda/d$)"
+      "keyNote": "(C) A is true ($\\beta = 2.0\\text{ mm}$), but R is false ($\\beta \\propto \\lambda/d$)",
+      "solution": "Assertion (A) is true: the computed fringe width for the given YDSE setup is $\\beta = 2.0\\text{ mm}$.\nReason (R) is false: from $\\beta = \\frac{\\lambda D}{d}$, fringe width is directly proportional to wavelength $\\lambda$ and inversely proportional to slit separation $d$, the exact opposite of what R states.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q23",
@@ -355,7 +377,8 @@
         "one-fourth"
       ],
       "correctIndex": 1,
-      "keyNote": "(b) twice ($\\beta_0 = 2\\lambda D/a \\propto 1/a$)"
+      "keyNote": "(b) twice ($\\beta_0 = 2\\lambda D/a \\propto 1/a$)",
+      "solution": "Width of the central maximum in single-slit diffraction is $\\beta_0 = \\frac{2\\lambda D}{a} \\propto \\frac{1}{a}$.\nWhen the slit width $a$ is halved ($a' = a/2$), the width of the central maximum becomes twice as large.\nHence, option (B) is correct."
     },
     {
       "id": "ch10-q24",
@@ -371,7 +394,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, but R is false (energy is strictly conserved; it is only redistributed)"
+      "keyNote": "(C) A is true, but R is false (energy is strictly conserved; it is only redistributed)",
+      "solution": "Assertion (A) is true: in interference and diffraction, light energy is redistributed from dark regions to bright regions.\nReason (R) is false: total energy is strictly conserved in both interference and diffraction; it is only redistributed.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q25",
@@ -387,7 +411,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, but R is false (radio waves have longer wavelength and lower frequency)"
+      "keyNote": "(C) A is true, but R is false (radio waves have longer wavelength and lower frequency)",
+      "solution": "Assertion (A) is true: radio waves have much longer wavelengths than infrared waves, so they exhibit a much stronger diffraction effect around everyday obstacles.\nReason (R) is false: radio waves have lower frequency than infrared waves.\nHence, option (C) is correct."
     },
     {
       "id": "ch10-q26",
@@ -403,7 +428,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A"
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A",
+      "solution": "Assertion (A) is true: closing one slit converts the double-slit setup into a single-slit setup, producing a single-slit diffraction pattern.\nReason (R) is also true: interference requires the superposition of at least two coherent waves.\nHowever, R does not explain why a diffraction pattern appears from the single open slit (which is due to wave bending at the slit edges).\nHence, option (B) is correct."
     },
     {
       "id": "ch10-q27",
@@ -418,7 +444,8 @@
         "sound waves as well as light waves"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) sound waves as well as light waves"
+      "keyNote": "(D) sound waves as well as light waves",
+      "solution": "Diffraction is a fundamental property of all waves, including both mechanical waves (such as sound waves) and electromagnetic waves (such as light waves).\nHence, option (D) is correct."
     },
     {
       "id": "ch10-q28",
@@ -433,7 +460,8 @@
         "Absorption"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Diffraction"
+      "keyNote": "(B) Diffraction",
+      "solution": "The closely spaced microscopic tracks on a Compact Disk (CD) act like a reflection diffraction grating, splitting incident white light into spectral colours by diffraction.\nHence, option (B) is correct."
     },
     {
       "id": "ch10-q29",
@@ -452,7 +480,8 @@
       "diagrams": [
         "/pyq-quiz-diagrams/ch10/ch10_sqp25_q6_stem.webp",
         "/pyq-quiz-diagrams/ch10/ch10_sqp25_q6_opts.webp"
-      ]
+      ],
+      "solution": "In single-slit diffraction, the angular width of the central maximum is $\\theta = \\frac{2\\lambda}{a} \\propto \\frac{1}{a}$, while the central peak intensity increases with slit width ($I_0 \\propto a^2$) as more light passes through.\nTherefore, increasing slit width $a$ makes the central maximum narrower and taller than the original dashed curve, matching graph (D).\nHence, option (D) is correct."
     }
   ]
 }

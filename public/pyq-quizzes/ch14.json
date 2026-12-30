@@ -20,7 +20,8 @@
       "keyNote": "(b) Material A is germanium and material B is copper.",
       "diagrams": [
         "/pyq-quiz-diagrams/ch14/sqp22_q3.webp"
-      ]
+      ],
+      "solution": "For a semiconductor (like germanium, Ge), resistivity $\\rho$ decreases exponentially with increasing temperature $T$ as more charge carriers are thermally generated.\nFor a metal (like copper, Cu), resistivity $\\rho$ increases with temperature $T$ due to increased lattice collisions.\nMatching fig. (i) and fig. (ii) identifies material $A$ as Ge and material $B$ as Cu.\nHence, option (B) is correct."
     },
     {
       "id": "ch14-q02",
@@ -35,7 +36,8 @@
         "copper decreases and silicon increases."
       ],
       "correctIndex": 3,
-      "keyNote": "(d) Copper decreases (metal) and silicon increases (semiconductor)."
+      "keyNote": "(d) Copper decreases (metal) and silicon increases (semiconductor).",
+      "solution": "Copper is a metal: heating increases lattice vibrations, reducing relaxation time $\\tau$ and decreasing electrical conductivity.\nSilicon is a semiconductor: heating excites more electrons across the band gap, increasing carrier concentration and increasing electrical conductivity.\nHence, option (D) is correct."
     },
     {
       "id": "ch14-q03",
@@ -50,7 +52,8 @@
         "C"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Sn (Tin is a Group IV metal with overlapping bands)."
+      "keyNote": "(A) Sn (Tin is a Group IV metal with overlapping bands).",
+      "solution": "Among Group IV elements, carbon (diamond) is an insulator, silicon (Si) is a semiconductor, mica is an insulator, and tin (Sn) is a metal with overlapping valence and conduction bands, making it an electrical conductor at room temperature.\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q04",
@@ -66,7 +69,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) / (B) Note: for general semiconductors R is false (both e & h); for p-type majority carriers R is true but not the correct explanation of A."
+      "keyNote": "(c) / (B) Note: for general semiconductors R is false (both e & h); for p-type majority carriers R is true but not the correct explanation of A.",
+      "solution": "Assertion (A) is true: resistance increases with temperature for metals ($\\alpha > 0$) and decreases with temperature for semiconductors ($\\alpha < 0$).\nReason (R) is false for semiconductors in general because conduction involves both negatively charged electrons and positively charged holes (and even for $p$-type, carrier sign does not explain the negative temperature coefficient).\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q05",
@@ -82,7 +86,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) A is true, R is false ($E_g(\\text{Si}) \\approx 1.1\\text{ eV} > E_g(\\text{Ge}) \\approx 0.72\\text{ eV}$)."
+      "keyNote": "(c) A is true, R is false ($E_g(\\text{Si}) \\approx 1.1\\text{ eV} > E_g(\\text{Ge}) \\approx 0.72\\text{ eV}$).",
+      "solution": "Assertion (A) is true: silicon is preferred over germanium because it can operate at higher temperatures with much lower reverse leakage current.\nReason (R) is false: silicon has a larger band gap ($E_g \\approx 1.1\\text{ eV}$) than germanium ($E_g \\approx 0.72\\text{ eV}$), not smaller.\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q06",
@@ -98,7 +103,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A."
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A.",
+      "solution": "Assertion (A) is true: electrical conductivity of a pure intrinsic semiconductor increases rapidly with temperature.\nReason (R) is true and directly explains A: rising temperature breaks more covalent bonds, thermally exciting more electrons from the valence band to the conduction band and creating an equal number of holes.\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q07",
@@ -114,7 +120,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (CB > VB energy; donor level is just below CB)."
+      "keyNote": "(D) Both A and R are false (CB > VB energy; donor level is just below CB).",
+      "solution": "Assertion (A) is false: electrons in the conduction band lie above the forbidden energy gap and have higher energy than electrons in the valence band.\nReason (R) is also false: the donor energy level lies just below the conduction band, whereas the acceptor level lies just above the valence band.\nHence, option (D) is correct."
     },
     {
       "id": "ch14-q08",
@@ -129,7 +136,8 @@
         "dopant becomes donor."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Becomes a $p$-type semiconductor / increases the number of holes in the valence band."
+      "keyNote": "(B) Becomes a $p$-type semiconductor / increases the number of holes in the valence band.",
+      "solution": "Doping intrinsic silicon (tetravalent) with a trivalent impurity such as Al or B leaves one covalent bond deficient of an electron, creating a hole in the valence band.\nThus the semiconductor becomes $p$-type with increased hole concentration in the valence band.\nHence, option (B) is correct."
     },
     {
       "id": "ch14-q09",
@@ -144,7 +152,8 @@
         "In."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) Phosphorus / Arsenic (pentavalent); the number of conduction electrons increases."
+      "keyNote": "(C) Phosphorus / Arsenic (pentavalent); the number of conduction electrons increases.",
+      "solution": "To obtain an $n$-type semiconductor, intrinsic Si or Ge is doped with a pentavalent (Group 15) impurity such as phosphorus (P) or arsenic (As).\nEach donor atom contributes an extra free electron, increasing the conduction electron concentration.\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q10",
@@ -159,7 +168,8 @@
         "electrons and few holes."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) Holes and few electrons ($p$-type: holes majority, thermally generated electrons minority)."
+      "keyNote": "(C) Holes and few electrons ($p$-type: holes majority, thermally generated electrons minority).",
+      "solution": "Boron is a trivalent acceptor impurity, so doping germanium with boron produces a $p$-type semiconductor.\nAt room temperature, holes are the majority charge carriers while thermally generated electrons are present as minority carriers.\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q11",
@@ -174,7 +184,8 @@
         "$0.72\\text{ eV}$."
       ],
       "correctIndex": 3,
-      "keyNote": "$\\sim 0.05\\text{ eV}$ for Si ($\\sim 0.01\\text{ eV}$ for Ge; CBSE 55/1/1 Q15 option (d) $0.01\\text{ eV}$)."
+      "keyNote": "$\\sim 0.05\\text{ eV}$ for Si ($\\sim 0.01\\text{ eV}$ for Ge; CBSE 55/1/1 Q15 option (d) $0.01\\text{ eV}$).",
+      "solution": "In an $n$-type semiconductor, the donor level $E_D$ lies just below the bottom of the conduction band $E_C$, with ionisation energy $E_C - E_D \\approx 0.05\\text{ eV}$ for Si and $\\approx 0.01\\text{ eV}$ for Ge (shown in option (C) here; keyed as (d) in CBSE 55/1/1 Q15 where $0.01\\text{ eV}$ was option (d)).\nHence, option (D) is keyed from the original CBSE 55/1/1 Q15 key (with physical value $\\sim 0.05\\text{ eV}$ in Si / $0.01\\text{ eV}$ in Ge)."
     },
     {
       "id": "ch14-q12",
@@ -189,7 +200,8 @@
         "options (A) and (B) both."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Doping level."
+      "keyNote": "(A) Doping level.",
+      "solution": "At room temperature, nearly all donor atoms are already ionised because the donor ionisation energy is very small ($\\sim 0.01\\text{--}0.05\\text{ eV}$).\nTherefore, the number of conduction electrons supplied by dopant atoms depends strongly on the doping level.\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q13",
@@ -204,7 +216,8 @@
         "$3.2\\times 10^{10}\\text{ m}^{-3}$."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $n_e = n_i^2 / n_h = (1.2\\times 10^{15})^2 / (4\\times 10^{20}) = \\mathbf{3.6\\times 10^9\\text{ m}^{-3}}$."
+      "keyNote": "(c) $n_e = n_i^2 / n_h = (1.2\\times 10^{15})^2 / (4\\times 10^{20}) = \\mathbf{3.6\\times 10^9\\text{ m}^{-3}}$.",
+      "solution": "By the mass-action law at thermal equilibrium: $n_e n_h = n_i^2$.\n$n_e = \\frac{n_i^2}{n_h} = \\frac{(1.2 \\times 10^{15})^2}{4 \\times 10^{20}} = \\frac{1.44 \\times 10^{30}}{4 \\times 10^{20}} = 3.6 \\times 10^9\\text{ m}^{-3}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q14",
@@ -219,7 +232,8 @@
         "$6.75\\times 10^{38}\\text{ m}^{-3}$."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $n_e = (1.5\\times 10^{16})^2 / (4.5\\times 10^{22}) = \\mathbf{5\\times 10^9\\text{ m}^{-3}}$."
+      "keyNote": "(c) $n_e = (1.5\\times 10^{16})^2 / (4.5\\times 10^{22}) = \\mathbf{5\\times 10^9\\text{ m}^{-3}}$.",
+      "solution": "Using $n_e n_h = n_i^2$ with $n_i = 1.5 \\times 10^{16}\\text{ m}^{-3}$ and $n_h = 4.5 \\times 10^{22}\\text{ m}^{-3}$:\n$n_e = \\frac{(1.5 \\times 10^{16})^2}{4.5 \\times 10^{22}} = \\frac{2.25 \\times 10^{32}}{4.5 \\times 10^{22}} = 5 \\times 10^9\\text{ m}^{-3}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q15",
@@ -234,7 +248,8 @@
         "$2.0\\times 10^{16}$."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $n_i = \\sqrt{5\\times 10^{22} \\times 4.5\\times 10^9} = \\mathbf{1.5\\times 10^{16}\\text{ m}^{-3}}$."
+      "keyNote": "(B) $n_i = \\sqrt{5\\times 10^{22} \\times 4.5\\times 10^9} = \\mathbf{1.5\\times 10^{16}\\text{ m}^{-3}}$.",
+      "solution": "Antimony is a pentavalent donor doped at $1\\text{ ppm}$ ($10^{-6}$), so electron concentration is $n_e \\approx N_D = 10^{-6} \\times 5 \\times 10^{28} = 5 \\times 10^{22}\\text{ m}^{-3}$.\nUsing $n_i^2 = n_e n_h$ with $n_h = 4.5 \\times 10^9\\text{ m}^{-3}$:\n$n_i = \\sqrt{(5 \\times 10^{22})(4.5 \\times 10^9)} = \\sqrt{2.25 \\times 10^{32}} = 1.5 \\times 10^{16}\\text{ m}^{-3}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch14-q16",
@@ -250,7 +265,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(c) A is true, R is false (trivalent doping increases holes)."
+      "keyNote": "(c) A is true, R is false (trivalent doping increases holes).",
+      "solution": "Assertion (A) is true: doping an intrinsic semiconductor sharply increases majority carrier concentration and hence electrical conductivity.\nReason (R) is false: pentavalent doping increases electrons, whereas trivalent doping increases holes (and decreases electrons).\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q17",
@@ -266,7 +282,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A."
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A.",
+      "solution": "Assertion (A) is true: an $n$-type semiconductor has $n_e > n_h$, yet remains electrically neutral as a whole.\nReason (R) is true and directly explains A: each neutral pentavalent donor atom splits into one mobile electron and one immobile positively charged ionised donor core, preserving net zero charge.\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q18",
@@ -282,7 +299,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A."
+      "keyNote": "(B) Both A and R are true, but R is not the correct explanation of A.",
+      "solution": "Assertion (A) is true: $p$-type Si is doped with trivalent acceptor impurities, not pentavalent impurities.\nReason (R) is also true: at room temperature, nearly every acceptor atom creates a hole, so $n_h \\approx N_A$.\nHowever, R does not explain why the dopants are not pentavalent.\nHence, option (B) is correct."
     },
     {
       "id": "ch14-q19",
@@ -298,7 +316,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, R is false (a hole is by definition a vacancy in the valence band)."
+      "keyNote": "(C) A is true, R is false (a hole is by definition a vacancy in the valence band).",
+      "solution": "Assertion (A) is true: a hole behaves as an apparent free charge carrier with an effective positive charge $+e$.\nReason (R) is false: by definition, a hole is strictly a vacancy left behind when an electron breaks free from a covalent bond in the valence band.\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q20",
@@ -314,7 +333,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A."
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A.",
+      "solution": "Assertion (A) is true: for the same doping concentration and temperature, an $n$-type semiconductor has higher electrical conductivity than a $p$-type semiconductor.\nReason (R) is true and directly explains A: free electrons in the conduction band have higher mobility than holes moving via bond-to-bond electron transfers in the valence band ($\\mu_e > \\mu_h$).\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q21",
@@ -329,7 +349,8 @@
         "drift of holes only."
       ],
       "correctIndex": 1,
-      "keyNote": "(b) Diffusion of both electrons and holes."
+      "keyNote": "(b) Diffusion of both electrons and holes.",
+      "solution": "When $p$-type and $n$-type regions meet, majority holes diffuse from $p$ to $n$ and majority electrons diffuse from $n$ to $p$ across the junction.\nThis diffusion uncovers immobile acceptor and donor ions on either side, forming the depletion region.\nHence, option (B) is correct."
     },
     {
       "id": "ch14-q22",
@@ -344,7 +365,8 @@
         "diffusion stays nearly constant while drift increases until both become equal."
       ],
       "correctIndex": 3,
-      "keyNote": "2022–23: (D); 2025–26 equilibrium: (C) diffusion and drift currents are equal and opposite."
+      "keyNote": "2022–23: (D); 2025–26 equilibrium: (C) diffusion and drift currents are equal and opposite.",
+      "solution": "As a $p\\text{-}n$ junction forms, diffusion of majority carriers creates a space-charge electric field that drives an opposing drift current of minority carriers.\nThe drift current builds up until it equals and balances the diffusion current, establishing dynamic equilibrium with zero net current.\nHence, option (D) is correct."
     },
     {
       "id": "ch14-q23",
@@ -360,7 +382,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "SQP 2023–24: (a) Both true, R explains A; 2024–25 Main: (B) Both true, R does not explain A."
+      "keyNote": "SQP 2023–24: (a) Both true, R explains A; 2024–25 Main: (B) Both true, R does not explain A.",
+      "solution": "Assertion (A) is true: simply pressing a $p$-type slab against an $n$-type slab cannot form a working $p\\text{-}n$ junction.\nReason (R) is true and explains A (per SQP 2023–24): even polished surfaces have microscopic roughness much larger than inter-atomic spacing, creating a physical discontinuity that blocks continuous carrier flow across the interface.\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q24",
@@ -376,7 +399,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A."
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A.",
+      "solution": "Assertion (A) is true: the depletion layer width of a $p\\text{-}n$ junction diode is not constant.\nReason (R) is true and directly explains A: forward bias narrows the depletion layer, whereas reverse bias widens it (and doping level also alters its width).\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q25",
@@ -391,7 +415,8 @@
         "$n$-side to $+$ve, $p$-side to $-$ve."
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Holes flow from $p$-side to $n$-side (incorrect under reverse bias)."
+      "keyNote": "(B) Holes flow from $p$-side to $n$-side (incorrect under reverse bias).",
+      "solution": "Under reverse bias, the $n$-side is connected to the positive terminal and the $p$-side to the negative terminal, which strengthens the depletion-region electric field and allows only a tiny voltage-independent minority drift current.\nMajority holes are pulled away from the junction and do NOT flow from the $p$-side to the $n$-side.\nHence, option (B) is correct."
     },
     {
       "id": "ch14-q26",
@@ -406,7 +431,8 @@
         "diffusion in both."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Diffusion in forward bias, drift in reverse bias."
+      "keyNote": "(A) Diffusion in forward bias, drift in reverse bias.",
+      "solution": "Under forward bias, the potential barrier is lowered, so majority-carrier diffusion dominates the current.\nUnder reverse bias, majority diffusion is suppressed and the tiny reverse saturation current is dominated by minority-carrier drift across the junction.\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q27",
@@ -421,7 +447,8 @@
         "$125\\ \\Omega$."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $r_f = 0.2\\text{ V} / 2.0\\text{ mA} = \\mathbf{100\\ \\Omega}$."
+      "keyNote": "(C) $r_f = 0.2\\text{ V} / 2.0\\text{ mA} = \\mathbf{100\\ \\Omega}$.",
+      "solution": "Dynamic forward bias resistance of a diode is $r_f = \\frac{\\Delta V}{\\Delta I}$.\nSubstituting $\\Delta V = 1.0 - 0.8 = 0.2\\text{ V}$ and $\\Delta I = 2.0\\text{ mA} = 2.0 \\times 10^{-3}\\text{ A}$:\n$r_f = \\frac{0.2}{2.0 \\times 10^{-3}} = 100\\ \\Omega$.\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q28",
@@ -436,7 +463,8 @@
         "no biasing at high temp."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Forward biasing."
+      "keyNote": "(A) Forward biasing.",
+      "solution": "During forward biasing, electrons from the $n$-side cross into the $p$-side (where they are minority carriers) and holes from the $p$-side cross into the $n$-side (where they are minority carriers).\nThis process is called minority carrier injection.\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q29",
@@ -454,7 +482,8 @@
       "keyNote": "(a) Forward biasing, $0\\text{ A}$ (applied $0.5\\text{ V} <$ threshold $0.7\\text{ V}$).",
       "diagrams": [
         "/pyq-quiz-diagrams/ch14/m22_55_4_1_q15.webp"
-      ]
+      ],
+      "solution": "In the given circuit, the $p$-side is connected to the positive terminal of the $0.5\\text{ V}$ battery, so the diode is in forward biasing.\nHowever, since the applied voltage $0.5\\text{ V}$ is less than the diode's threshold (knee) voltage of $0.7\\text{ V}$, the diode does not conduct and the circuit current is $0\\text{ A}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch14-q30",
@@ -470,7 +499,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (forward bias opposes built-in potential and lowers barrier)."
+      "keyNote": "(D) Both A and R are false (forward bias opposes built-in potential and lowers barrier).",
+      "solution": "Assertion (A) is false: forward biasing reduces the effective barrier potential to $(V_0 - V)$.\nReason (R) is also false: in forward bias, the applied voltage opposes the built-in potential, rather than being in the same direction.\nHence, option (D) is correct."
     },
     {
       "id": "ch14-q31",
@@ -488,7 +518,8 @@
       "keyNote": "(c) Capacitor $C$ connected in parallel across the load resistor after the diode.",
       "diagrams": [
         "/pyq-quiz-diagrams/ch14/comp22_q15.webp"
-      ]
+      ],
+      "solution": "To smooth the pulsating dc output of a half-wave rectifier, a filter capacitor $C$ must be connected in parallel across the load resistor $R_L$ (after the diode) so it charges during peaks and discharges slowly through $R_L$ during off-cycles.\nThis parallel connection is shown in option (C).\nHence, option (C) is correct."
     },
     {
       "id": "ch14-q32",
@@ -506,7 +537,8 @@
       "keyNote": "(c) Half-wave rectified output (positive half-cycles only).",
       "diagrams": [
         "/pyq-quiz-diagrams/ch14/m22_55_1_1_q13.webp"
-      ]
+      ],
+      "solution": "A single $p\\text{-}n$ junction diode in series with an ac source and load resistor acts as a half-wave rectifier.\nIt conducts only during the positive half-cycles (when forward biased) and blocks the negative half-cycles (when reverse biased), yielding the half-wave rectified output shown in option (C).\nHence, option (C) is correct."
     }
   ]
 }

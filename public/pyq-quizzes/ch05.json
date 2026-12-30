@@ -17,7 +17,8 @@
         "magnetic moment"
       ],
       "correctIndex": 1,
-      "keyNote": "(b)"
+      "keyNote": "(b)",
+      "solution": "Cutting a bar magnet into two equal halves parallel to its axis halves both its magnetic dipole moment ($M' = M/2$) and its volume ($V' = V/2$).\nMagnetisation $I_m = \\frac{M}{V} = \\frac{M/2}{V/2}$ therefore remains unchanged.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q02",
@@ -32,7 +33,8 @@
         "$\\frac{\\mu_0}{4\\pi} \\times \\frac{2M}{r^2}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "The axial magnetic field of a short magnetic dipole of moment $M$ at distance $r$ is $B_{\\text{axial}} = \\frac{\\mu_0}{4\\pi}\\frac{2M}{r^3}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q03",
@@ -47,7 +49,8 @@
         "$75^\\circ$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Initially $\\theta_1 = 90^\\circ$, so $\\tau_1 = MB\\sin 90^\\circ = MB$.\nFor torque to become $\\frac{MB}{2}$: $MB\\sin\\theta_2 = \\frac{MB}{2} \\Rightarrow \\sin\\theta_2 = \\frac{1}{2} \\Rightarrow \\theta_2 = 30^\\circ$.\nAngle rotated: $\\Delta\\theta = 90^\\circ - 30^\\circ = 60^\\circ$.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q04",
@@ -65,7 +68,8 @@
       "keyNote": "(B)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch05/ch5_sqp25_q12.webp"
-      ]
+      ],
+      "solution": "At points $P$ and $Q$ on opposite sides of the magnetic field source shown, the magnetic field points in opposite directions, deflecting the compass needle in opposite directions.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q05",
@@ -81,7 +85,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "Atoms of diamagnetic materials have paired electrons and zero net permanent magnetic moment — Assertion (A) is false.\nEvery closed current-carrying loop always behaves as a magnetic dipole ($\\vec{m} = I\\vec{A}$) — Reason (R) is also false.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q06",
@@ -96,7 +101,8 @@
         "attracted by the north pole and repelled by the south pole."
       ],
       "correctIndex": 0,
-      "keyNote": "(a)"
+      "keyNote": "(a)",
+      "solution": "A diamagnetic substance develops a weak induced magnetic moment opposite to the applied field, so it is feebly repelled by both North and South poles of a bar magnet.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q07",
@@ -114,7 +120,8 @@
       "keyNote": "(a)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch05/ch5_m22_55_4_1_q3.webp"
-      ]
+      ],
+      "solution": "The figure shows magnetic field lines being expelled/pushed slightly away from the interior of the specimen, which is the signature of a diamagnetic material.\nAmong the options, copper is diamagnetic.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q08",
@@ -129,7 +136,8 @@
         "Nickel"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Diamagnetic materials have relative permeability $\\mu_r < 1$, meaning $\\mu < \\mu_0$.\nCopper is diamagnetic, so its permeability is less than that of free space.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q09",
@@ -144,7 +152,8 @@
         "Sodium chloride"
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Ferromagnetic materials have very large relative permeability ($\\mu_r \\gg 1$).\nNickel is ferromagnetic, so option (C) is correct."
     },
     {
       "id": "ch05-q10",
@@ -159,7 +168,8 @@
         "large and positive"
       ],
       "correctIndex": 0,
-      "keyNote": "(A)"
+      "keyNote": "(A)",
+      "solution": "Diamagnetic materials oppose the applied magnetic field weakly, so their magnetic susceptibility $\\chi$ is small and negative ($-1 \\le \\chi < 0$).\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q11",
@@ -174,7 +184,8 @@
         "Nickel and Cobalt"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Both sodium ($\\text{Na}$) and calcium ($\\text{Ca}$) are paramagnetic metals with small positive magnetic susceptibility.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q12",
@@ -189,7 +200,8 @@
         "Copper Chloride"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Sodium chloride ($\\text{NaCl}$) has all paired electrons ($\\text{Na}^+$ and $\\text{Cl}^-$ closed shells) and is diamagnetic, not paramagnetic.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q13",
@@ -204,7 +216,8 @@
         "does not move at all"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "In a uniform magnetic field, there is no field gradient ($\\frac{dB}{dx} = 0$), so the net translational force on a diamagnetic piece is zero.\nTherefore, it does not move at all, so option (D) is correct."
     },
     {
       "id": "ch05-q14",
@@ -219,7 +232,8 @@
         "Ni"
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Paramagnetic materials have small, positive magnetic susceptibility ($\\chi > 0$).\nAluminium ($\\text{Al}$) is paramagnetic, so option (B) is correct."
     },
     {
       "id": "ch05-q15",
@@ -234,7 +248,8 @@
         "first decreases and then increases"
       ],
       "correctIndex": 0,
-      "keyNote": "(i)"
+      "keyNote": "(i)",
+      "solution": "As the magnetising field $H$ increases on a ferromagnetic material, magnetisation approaches saturation, so the ratio $\\mu = \\frac{B}{H}$ decreases.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q16",
@@ -249,7 +264,8 @@
         "$X$ is diamagnetic and $Y$ is paramagnetic"
       ],
       "correctIndex": 3,
-      "keyNote": "(d)"
+      "keyNote": "(d)",
+      "solution": "For diamagnetic materials, $\\mu_r$ is slightly less than $1$; for paramagnetic materials, $\\mu_r$ is slightly greater than $1$.\nThus $X$ is diamagnetic and $Y$ is paramagnetic, so option (D) is correct."
     },
     {
       "id": "ch05-q17",
@@ -264,7 +280,8 @@
         "Away from the bar magnet; Opposite to that of the bar magnet"
       ],
       "correctIndex": 3,
-      "keyNote": "(D)"
+      "keyNote": "(D)",
+      "solution": "A superconductor cooled in liquid nitrogen exhibits the Meissner effect (perfect diamagnetism, $\\chi = -1$).\nIt develops an induced magnetic moment opposite to the magnet's field and is strongly repelled away from the bar magnet.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q18",
@@ -280,7 +297,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(d)"
+      "keyNote": "(d)",
+      "solution": "Copper is diamagnetic (not paramagnetic), so magnetic field lines are slightly expelled rather than concentrated inside it.\nTherefore, both Assertion (A) and Reason (R) are false, so option (D) is correct."
     },
     {
       "id": "ch05-q19",
@@ -296,7 +314,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 1,
-      "keyNote": "(B)"
+      "keyNote": "(B)",
+      "solution": "Diamagnetic substances exhibit weak induced magnetism in an external magnetic field — Assertion (A) is true.\nThey possess no permanent atomic dipole moment — Reason (R) is also true, though it does not explain why they exhibit magnetism (which arises from induced orbital changes).\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q20",
@@ -312,7 +331,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C)"
+      "keyNote": "(C)",
+      "solution": "Heating a ferromagnet above its Curie temperature destroys domain alignment and turns it paramagnetic — Assertion (A) is true.\nThis disappearance of magnetisation with temperature is gradual up to the Curie point, not abrupt — Reason (R) is false.\nHence, option (C) is correct."
     }
   ]
 }

@@ -17,7 +17,8 @@
         "$4f$"
       ],
       "correctIndex": 0,
-      "keyNote": "(a) zero (when object is at $C = 2f$, real image is also at $C$)"
+      "keyNote": "(a) zero (when object is at $C = 2f$, real image is also at $C$)",
+      "solution": "When an object is placed at the centre of curvature ($u = -2f$) of a concave mirror, its real and inverted image is formed at the same point ($v = -2f$).\nTherefore, the minimum distance between the object and its real image is $|v - u| = 0$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q02",
@@ -33,7 +34,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (a converging beam / virtual object gives a real image)"
+      "keyNote": "(D) Both A and R are false (a converging beam / virtual object gives a real image)",
+      "solution": "Assertion (A) is false: both plane and convex mirrors form a real image when a converging beam of light (representing a virtual object) is incident on them.\nReason (R) is also false: a virtual image from one optical element can act as a real or virtual object for another mirror or lens to produce a real image.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q03",
@@ -48,7 +50,8 @@
         "Convex and real"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) Concave and real ($m < 0 \\Rightarrow$ real & inverted; $|m| > 1 \\Rightarrow$ concave)"
+      "keyNote": "(B) Concave and real ($m < 0 \\Rightarrow$ real & inverted; $|m| > 1 \\Rightarrow$ concave)",
+      "solution": "Magnification $m = -2.0$: the negative sign indicates a real and inverted image, and $|m| = 2.0 > 1$ indicates a magnified image.\nOnly a concave mirror can form a magnified real image.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q04",
@@ -63,7 +66,8 @@
         "$33$"
       ],
       "correctIndex": 2,
-      "keyNote": "(c) $25$ (shift $= H(1 - 3/4) = H/4 = 25%$ of $H$)"
+      "keyNote": "(c) $25$ (shift $= H(1 - 3/4) = H/4 = 25%$ of $H$)",
+      "solution": "Apparent depth of the object in water ($\\mu = \\frac{4}{3}$): $h_{\\text{app}} = \\frac{H}{\\mu} = \\frac{3H}{4}$.\nApparent upward shift: $\\Delta h = H - \\frac{3H}{4} = \\frac{H}{4} = 25\\%$ of $H$, so $n = 25$.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q05",
@@ -79,7 +83,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, but R is false ($n_{\\text{core}} > n_{\\text{cladding}}$ for TIR)"
+      "keyNote": "(C) A is true, but R is false ($n_{\\text{core}} > n_{\\text{cladding}}$ for TIR)",
+      "solution": "Assertion (A) is true: light signals propagate through optical fibres via repeated total internal reflection at the core–cladding boundary.\nReason (R) is false: for total internal reflection to occur inside the core, the refractive index of the core must be greater than that of the cladding ($n_{\\text{core}} > n_{\\text{cladding}}$).\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q06",
@@ -94,7 +99,8 @@
         "$\\frac{4H}{3}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $3H/4$ ($h_{\\text{app}} = H/\\mu = 3H/4$)"
+      "keyNote": "(B) $3H/4$ ($h_{\\text{app}} = H/\\mu = 3H/4$)",
+      "solution": "For near-normal viewing, apparent depth is $h_{\\text{app}} = \\frac{\\text{real depth}}{\\mu}$.\n$h_{\\text{app}} = \\frac{H}{4/3} = \\frac{3H}{4}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q07",
@@ -109,7 +115,8 @@
         "$2.5 \\times 10^{8}\\text{ m s}^{-1}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $1.6 \\times 10^8\\text{ m s}^{-1}$ ($n = 30/16 = 15/8$; $v = c/n$)"
+      "keyNote": "(A) $1.6 \\times 10^8\\text{ m s}^{-1}$ ($n = 30/16 = 15/8$; $v = c/n$)",
+      "solution": "Refractive index of the liquid: $n = \\frac{\\text{real depth}}{\\text{apparent depth}} = \\frac{30.0}{16.0} = \\frac{15}{8}$.\nSpeed of light in the liquid: $v = \\frac{c}{n} = \\frac{3.0 \\times 10^8}{15/8} = 1.6 \\times 10^8\\text{ m s}^{-1}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q08",
@@ -124,7 +131,8 @@
         "Reflecting prism"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Twinkling of stars (due to atmospheric refraction)"
+      "keyNote": "(A) Twinkling of stars (due to atmospheric refraction)",
+      "solution": "Brilliance of diamonds, optical fibres, and reflecting prisms all operate on total internal reflection.\nTwinkling of stars is caused by continuous atmospheric refraction through turbulent layers of varying refractive index, not total internal reflection.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q09",
@@ -140,7 +148,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, but R is false (red has the largest wavelength)"
+      "keyNote": "(C) A is true, but R is false (red has the largest wavelength)",
+      "solution": "Assertion (A) is true: violet light has the highest refractive index $n$ in glass, so its critical angle $i_c = \\sin^{-1}(1/n)$ is minimum.\nReason (R) is false: red light has the largest wavelength in the visible spectrum, not blue light.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q10",
@@ -156,7 +165,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: when a lens is immersed in a liquid of the same refractive index, no refraction or reflection occurs at the lens surfaces and the lens becomes invisible.\nReason (R) is true and directly explains A: when $n_{\\text{lens}} = n_{\\text{liquid}}$, the lens maker's formula gives $\\frac{1}{f} = \\left(\\frac{n_{\\text{lens}}}{n_{\\text{liquid}}} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = 0$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q11",
@@ -171,7 +181,8 @@
         "first real and then virtual"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) first real and then virtual (focal point at $u = -2R$)"
+      "keyNote": "(D) first real and then virtual (focal point at $u = -2R$)",
+      "solution": "Using refraction at a convex spherical surface (air $n_1 = 1$ to glass $n_2 = 1.5$): $\\frac{1.5}{v} - \\frac{1}{u} = \\frac{1.5 - 1}{R} = \\frac{0.5}{R}$.\nThe image goes to infinity ($v \\to \\infty$) when $-\\frac{1}{u} = \\frac{0.5}{R} \\implies u = -2R$.\nAs the object moves from $u = -4R$ towards the surface, the image is real ($v > 0$) for $|u| > 2R$ and becomes virtual ($v < 0$) for $|u| < 2R$.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q12",
@@ -187,7 +198,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A ($R_1 = R_2 \\Rightarrow P = 0$)"
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A ($R_1 = R_2 \\Rightarrow P = 0$)",
+      "solution": "Assertion (A) is true: plain protective goggle lenses have zero optical power despite being curved.\nReason (R) is true and explains A: both surfaces curve in the same direction with equal radii ($R_1 = R_2$), so by the lens maker's formula $P = (n - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = 0$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q13",
@@ -202,7 +214,8 @@
         "$12\\text{ cm}$"
       ],
       "correctIndex": 2,
-      "keyNote": "(C) $6\\text{ cm}$ (rays strike normally and pass undeviated)"
+      "keyNote": "(C) $6\\text{ cm}$ (rays strike normally and pass undeviated)",
+      "solution": "Light rays starting from the centre of a glass sphere strike the spherical surface along its radii, i.e., at normal incidence ($i = 0^\\circ$).\nThey pass straight out without any deviation, so the virtual image coincides with the centre at a distance equal to the radius $6\\text{ cm}$ from the surface.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q14",
@@ -218,7 +231,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (real image still forms in space without the screen)"
+      "keyNote": "(D) Both A and R are false (real image still forms in space without the screen)",
+      "solution": "Assertion (A) is false: a real image is formed by actual convergence of rays in space whether or not a screen is placed there; the screen only makes it visible by diffuse reflection.\nReason (R) is also false: rays from an object placed between $f$ and $2f$ of a convex lens do converge to a real image point beyond $2f$.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q15",
@@ -233,7 +247,8 @@
         "$5\\text{ cm}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $20\\text{ cm}$ ($f' = 2f = 20\\text{ cm}$)"
+      "keyNote": "(A) $20\\text{ cm}$ ($f' = 2f = 20\\text{ cm}$)",
+      "solution": "For an equi-concave lens of focal length $f = -10\\text{ cm}$: $\\frac{1}{f} = (n - 1)\\left(-\\frac{2}{R}\\right)$.\nCutting it into two identical plano-concave lenses makes one face flat ($R_2 = \\infty$), giving $\\frac{1}{f'} = (n - 1)\\left(-\\frac{1}{R}\\right) = \\frac{1}{2f}$.\nTherefore, $|f'| = 2|f| = 2 \\times 10 = 20\\text{ cm}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q16",
@@ -251,7 +266,8 @@
       "keyNote": "(B) $-R/(\\mu - 1)$ ($1/F = (\\mu-1)/R - 2(\\mu-1)/R$)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch09/ch9_m25_55_3_1_q4.webp"
-      ]
+      ],
+      "solution": "Focal length of the thin plano-convex lens: $\\frac{1}{f_1} = (\\mu - 1)\\left(\\frac{1}{R} - \\frac{1}{\\infty}\\right) = \\frac{\\mu - 1}{R}$.\nFocal length of the thin equi-concave lens: $\\frac{1}{f_2} = (\\mu - 1)\\left(-\\frac{1}{R} - \\frac{1}{R}\\right) = -\\frac{2(\\mu - 1)}{R}$.\nFor thin lenses in contact: $\\frac{1}{F} = \\frac{1}{f_1} + \\frac{1}{f_2} = \\frac{\\mu - 1}{R} - \\frac{2(\\mu - 1)}{R} = -\\frac{\\mu - 1}{R} \\implies F = -\\frac{R}{\\mu - 1}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q17",
@@ -267,7 +283,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 3,
-      "keyNote": "(D) Both A and R are false (power decreases in water; $f$ also depends on relative $n$)"
+      "keyNote": "(D) Both A and R are false (power decreases in water; $f$ also depends on relative $n$)",
+      "solution": "Assertion (A) is false: when a glass convex lens ($n_g \\approx 1.5$) is immersed in water ($n_w \\approx 1.33$), the relative refractive index $\\frac{n_g}{n_w}$ decreases, so its focal length increases and converging power decreases.\nReason (R) is also false: by the lens maker's formula, focal length depends on both the radii of curvature and the relative refractive index of the lens with respect to the surrounding medium.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q18",
@@ -282,7 +299,8 @@
         "$100\\text{ cm}$"
       ],
       "correctIndex": 1,
-      "keyNote": "(B) $50\\text{ cm}$ ($1.5/x + 1/x = 0.5/10 \\Rightarrow x = 50\\text{ cm}$)"
+      "keyNote": "(B) $50\\text{ cm}$ ($1.5/x + 1/x = 0.5/10 \\Rightarrow x = 50\\text{ cm}$)",
+      "solution": "Let the distance of the point source and its real image from the surface each be $x$, so $u = -x$ and $v = +x$.\nUsing $\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}$ with $n_1 = 1$, $n_2 = 1.5$, and $R = +10\\text{ cm}$:\n$\\frac{1.5}{x} - \\frac{1}{-x} = \\frac{1.5 - 1}{10} \\implies \\frac{2.5}{x} = \\frac{0.5}{10} \\implies x = 50\\text{ cm}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q19",
@@ -298,7 +316,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: immersing a glass lens in water reduces $\\left(\\frac{n_g}{n_w} - 1\\right)$, thereby increasing its focal length.\nReason (R) is true and directly explains A via the lens maker's formula $\\frac{1}{f} = \\left(\\frac{n_{\\text{lens}}}{n_{\\text{medium}}} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q20",
@@ -314,7 +333,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, but R is false ($r_2 = A = i_c$, and $n$ is a material property)"
+      "keyNote": "(C) A is true, but R is false ($r_2 = A = i_c$, and $n$ is a material property)",
+      "solution": "Assertion (A) is true: for normal incidence on the first face ($i = 0^\\circ, r_1 = 0^\\circ$), the angle of incidence on the second face is $r_2 = A$; the emergent ray grazes the second face when $r_2 = i_c$, i.e., $A = i_c$.\nReason (R) is false: refractive index depends on the material of the prism and wavelength of light, not on the refracting angle $A$ of the prism.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q21",
@@ -332,7 +352,8 @@
       "keyNote": "(A) (angle of incidence on hypotenuse is $45^\\circ = i_c$, or $90^\\circ$ TIR geometry per official CBSE MS)",
       "diagrams": [
         "/pyq-quiz-diagrams/ch09/ch9_sqp25_q5_opts.webp"
-      ]
+      ],
+      "solution": "A ray entering normally through one of the perpendicular faces of a $45^\\circ\\text{--}45^\\circ\\text{--}90^\\circ$ prism strikes the hypotenuse at $45^\\circ$ (equal to the critical angle $i_c = 45^\\circ$).\nMatching the ray geometry and boundary condition with the official diagram yields option (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q22",
@@ -347,7 +368,8 @@
         "$90^\\circ$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $0^\\circ$ (from $A + \\delta = i + e \\Rightarrow 30^\\circ + 30^\\circ = 60^\\circ + e$)"
+      "keyNote": "(A) $0^\\circ$ (from $A + \\delta = i + e \\Rightarrow 30^\\circ + 30^\\circ = 60^\\circ + e$)",
+      "solution": "For a prism, the angle of deviation satisfies $A + \\delta = i + e$.\nSubstituting $A = 30^\\circ$, $\\delta = 30^\\circ$, and $i = 60^\\circ$:\n$30^\\circ + 30^\\circ = 60^\\circ + e \\implies e = 0^\\circ$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q23",
@@ -363,7 +385,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 2,
-      "keyNote": "(C) A is true, but R is false (final image is inverted w.r.t. object)"
+      "keyNote": "(C) A is true, but R is false (final image is inverted w.r.t. object)",
+      "solution": "Assertion (A) is true: the magnifying power of a compound microscope is negative because the final image is inverted relative to the object.\nReason (R) is false: the final image is inverted, not erect, with respect to the object.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q24",
@@ -378,7 +401,8 @@
         "$125$"
       ],
       "correctIndex": 3,
-      "keyNote": "(D) $125$ ($m = \\frac{L}{f_o}\\frac{D}{f_e} = \\frac{10}{1}\\times\\frac{25}{2} = 125$)"
+      "keyNote": "(D) $125$ ($m = \\frac{L}{f_o}\\frac{D}{f_e} = \\frac{10}{1}\\times\\frac{25}{2} = 125$)",
+      "solution": "For a compound microscope with final image at infinity (relaxed eye): $m = \\frac{L}{f_o} \\cdot \\frac{D}{f_e}$.\nSubstituting $L = 10\\text{ cm}$, $f_o = 1\\text{ cm}$, $D = 25\\text{ cm}$, and $f_e = 2\\text{ cm}$:\n$m = \\frac{10}{1} \\times \\frac{25}{2} = 125$.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q25",
@@ -393,7 +417,8 @@
         "$f_o$ and $f_e$ large, and $f_o > f_e$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $f_o$ and $f_e$ small, and $f_e > f_o$"
+      "keyNote": "(A) $f_o$ and $f_e$ small, and $f_e > f_o$",
+      "solution": "Magnification of a compound microscope is $m = \\frac{L}{f_o}\\frac{D}{f_e}$, which is large when both $f_o$ and $f_e$ are small.\nIn a standard compound microscope, the objective has a smaller focal length than the eyepiece ($f_e > f_o$).\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q26",
@@ -409,7 +434,8 @@
         "Both Assertion (A) and Reason (R) are false (or Assertion (A) is false, but Reason (R) is true)."
       ],
       "correctIndex": 0,
-      "keyNote": "(A) Both A and R are true and R is the correct explanation of A"
+      "keyNote": "(A) Both A and R are true and R is the correct explanation of A",
+      "solution": "Assertion (A) is true: a reflecting telescope uses a concave mirror as its objective, so the image is free from chromatic aberration.\nReason (R) is true and correctly explains A: chromatic aberration arises from dispersion during refraction through lenses, whereas the law of reflection is independent of wavelength.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q27",
@@ -424,7 +450,8 @@
         "$42, 150\\text{ cm}$"
       ],
       "correctIndex": 0,
-      "keyNote": "(A) $24, 150\\text{ cm}$ ($m = 144/6 = 24$; $L = 144 + 6 = 150\\text{ cm}$)"
+      "keyNote": "(A) $24, 150\\text{ cm}$ ($m = 144/6 = 24$; $L = 144 + 6 = 150\\text{ cm}$)",
+      "solution": "For a telescope in normal adjustment, magnifying power is $m = \\frac{f_o}{f_e} = \\frac{144}{6.0} = 24$.\nLength of the telescope tube: $L = f_o + f_e = 144 + 6.0 = 150\\text{ cm}$.\nHence, option (A) is correct."
     }
   ]
 }
