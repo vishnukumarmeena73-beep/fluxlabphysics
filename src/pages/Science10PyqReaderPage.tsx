@@ -6,6 +6,8 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   EyeOff,
   HelpCircle,
   Loader2,
@@ -51,6 +53,7 @@ interface Science10QuizQuestion {
   keyNote: string;
   diagram?: string;
   table?: Science10QuizTable;
+  solution?: string;
 }
 
 interface Science10QuizPayload {
@@ -194,12 +197,14 @@ const Science10QuizDeck: React.FC<{ chapter: Science10PyqChapter }> = ({ chapter
   const [shuffleEnabled, setShuffleEnabled] = useState<boolean>(false);
   const [shuffleSeed, setShuffleSeed] = useState<number>(() => Date.now() & 0xffff);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [collapsedSolutions, setCollapsedSolutions] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setFilter('all');
     setSelectedTopic('all');
     setShuffleEnabled(false);
     setAnswers({});
+    setCollapsedSolutions({});
     setError(null);
 
     const cached = SCIENCE10_QUIZ_CACHE.get(chapter.quizJsonUrl);
@@ -292,6 +297,11 @@ const Science10QuizDeck: React.FC<{ chapter: Science10PyqChapter }> = ({ chapter
 
   const handleReset = () => {
     setAnswers({});
+    setCollapsedSolutions({});
+  };
+
+  const handleToggleSolution = (qId: string) => {
+    setCollapsedSolutions((prev) => ({ ...prev, [qId]: !prev[qId] }));
   };
 
   if (loading) {
@@ -460,6 +470,14 @@ const Science10QuizDeck: React.FC<{ chapter: Science10PyqChapter }> = ({ chapter
             const isCorrect = revealed && selectedIdx === q.correctIndex;
             const qNumLabel = `Q ${idx + 1 < 10 ? `0${idx + 1}` : idx + 1}`;
             const isAR = q.type === 'assertion-reason';
+            const solutionLines = q.solution
+              ? q.solution
+                  .split('\n')
+                  .map((line) => line.trim())
+                  .filter((line) => line.length > 0)
+              : [];
+            const hasSolution = solutionLines.length > 0;
+            const isSolutionExpanded = !collapsedSolutions[q.id];
             const diagramSrc = q.diagram
               ? q.diagram.startsWith('/')
                 ? q.diagram
@@ -671,6 +689,54 @@ const Science10QuizDeck: React.FC<{ chapter: Science10PyqChapter }> = ({ chapter
                       <strong className="font-bold">Official CBSE Key Note: </strong>
                       <span dangerouslySetInnerHTML={{ __html: renderScienceMath(q.keyNote) }} />
                     </p>
+                  </div>
+                )}
+
+                {/* Textbook-Style Solution Block (shown only after answer selection) */}
+                {revealed && hasSolution && (
+                  <div className="rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-[#f8f7f4] dark:bg-slate-900/70 px-4 py-3 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                        Solution
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleSolution(q.id)}
+                        aria-expanded={isSolutionExpanded}
+                        aria-controls={`solution-${q.id}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+                      >
+                        <span>{isSolutionExpanded ? 'Hide Solution' : 'Show Solution'}</span>
+                        {isSolutionExpanded ? (
+                          <ChevronUp className="w-3 h-3" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="w-3 h-3" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+
+                    {isSolutionExpanded && (
+                      <div
+                        id={`solution-${q.id}`}
+                        className="space-y-1.5 text-[14.5px] leading-relaxed text-slate-800 dark:text-slate-200 overflow-x-auto pt-2 border-t border-slate-200/70 dark:border-slate-800"
+                        style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
+                      >
+                        {solutionLines.map((line, lIdx) => {
+                          const isFinalLine = lIdx === solutionLines.length - 1;
+                          return (
+                            <p
+                              key={`${q.id}-sol-${lIdx}`}
+                              className={
+                                isFinalLine
+                                  ? 'font-medium text-slate-950 dark:text-slate-50 pt-0.5'
+                                  : ''
+                              }
+                              dangerouslySetInnerHTML={{ __html: renderScienceMath(line) }}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
               </article>

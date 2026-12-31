@@ -25,7 +25,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "Melting of glaciers is a physical change (solid ice $\\rightarrow$ liquid water) with no new substance formed."
+      "keyNote": "Melting of glaciers is a physical change (solid ice $\\rightarrow$ liquid water) with no new substance formed.",
+      "solution": "Souring of milk, fermentation of grapes, and rusting of iron all form new substances with different chemical properties, so they are chemical reactions.\nMelting of glaciers is only a change of state from solid ice to liquid water ($\\text{H}_2\\text{O}(s) \\rightarrow \\text{H}_2\\text{O}(l)$) with no new substance formed.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q02",
@@ -41,7 +42,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/1/1–3)",
-      "keyNote": "Balanced equation: MnO$_{2}$ + 4HCl $\\rightarrow$ MnCl$_{2}$ + 2H$_{2}$O + Cl$_{2}$ (x = 4, y = 2, z = 1)."
+      "keyNote": "Balanced equation: MnO$_{2}$ + 4HCl $\\rightarrow$ MnCl$_{2}$ + 2H$_{2}$O + Cl$_{2}$ (x = 4, y = 2, z = 1).",
+      "solution": "Write the balanced equation by matching $\\text{Mn}$, $\\text{O}$, $\\text{H}$, and $\\text{Cl}$ atoms on both sides:\n$\\text{MnO}_2 + 4\\text{HCl} \\rightarrow \\text{MnCl}_2 + 2\\text{H}_2\\text{O} + \\text{Cl}_2$\nComparing coefficients gives $x = 4$, $y = 2$, and $z = 1$.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q03",
@@ -57,7 +59,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/2/1–3), 2024 (31/5/1, 31/5/3)",
-      "keyNote": "2Pb(NO$_{3}$)$_{2}$ $\\rightarrow$ 2PbO + 4NO$_{2}$ + O$_{2}$; balancing Pb and N gives x = 2, y = 4."
+      "keyNote": "2Pb(NO$_{3}$)$_{2}$ $\\rightarrow$ 2PbO + 4NO$_{2}$ + O$_{2}$; balancing Pb and N gives x = 2, y = 4.",
+      "solution": "Thermal decomposition of lead(II) nitrate gives lead(II) oxide, nitrogen dioxide, and oxygen:\n$2\\text{Pb(NO}_3)_2 \\xrightarrow{\\text{Heat}} 2\\text{PbO} + 4\\text{NO}_2 + \\text{O}_2$\nBalancing $2\\text{ Pb}$ and $4\\text{ N}$ atoms gives $x = 2$ and $y = 4$.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q04",
@@ -102,7 +105,8 @@
             "(aq)"
           ]
         ]
-      }
+      },
+      "solution": "Zinc reacts with sulphuric acid to form zinc sulphate and hydrogen:\n$\\text{Zn}(s) + \\text{H}_2\\text{SO}_4(aq) \\rightarrow \\text{ZnSO}_4(aq) + \\text{H}_2(g)$\nZinc sulphate stays dissolved in solution as $(aq)$ and hydrogen escapes as a gas $(g)$, so $X = (aq)$ and $Y = (g)$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q05",
@@ -118,7 +122,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/6/2)",
-      "keyNote": "2NaOH + Al$_{2}$O$_{3}$ $\\rightarrow$ 2NaAlO$_{2}$ + H$_{2}$O; balancing Al and Na gives x = 1, y = 2."
+      "keyNote": "2NaOH + Al$_{2}$O$_{3}$ $\\rightarrow$ 2NaAlO$_{2}$ + H$_{2}$O; balancing Al and Na gives x = 1, y = 2.",
+      "solution": "Aluminium oxide reacts with sodium hydroxide to form sodium aluminate and water:\n$2\\text{NaOH} + \\text{Al}_2\\text{O}_3 \\rightarrow 2\\text{NaAlO}_2 + \\text{H}_2\\text{O}$\nBalancing $\\text{Na}$ and $\\text{Al}$ atoms gives $x = 1$ and $y = 2$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q06",
@@ -134,7 +139,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/1/1–3)",
-      "keyNote": "Zinc reacts with warm NaOH to form sodium zincate (Na$_{2}$ZnO$_{2}$) and hydrogen gas (H$_{2}$)."
+      "keyNote": "Zinc reacts with warm NaOH to form sodium zincate (Na$_{2}$ZnO$_{2}$) and hydrogen gas (H$_{2}$).",
+      "solution": "Granulated zinc reacts with warm sodium hydroxide solution to form sodium zincate ($\\text{Na}_2\\text{ZnO}_2$) and hydrogen gas:\n$2\\text{NaOH} + \\text{Zn} \\rightarrow \\text{Na}_2\\text{ZnO}_2 + \\text{H}_2$\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q07",
@@ -150,7 +156,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/3/1, 31/3/2)",
-      "keyNote": "Al$_{2}$O$_{3}$ + 6HCl $\\rightarrow$ 2AlCl$_{3}$ + 3H$_{2}$O gives a = 1, b = 6, c = 2, d = 3."
+      "keyNote": "Al$_{2}$O$_{3}$ + 6HCl $\\rightarrow$ 2AlCl$_{3}$ + 3H$_{2}$O gives a = 1, b = 6, c = 2, d = 3.",
+      "solution": "Balance $\\text{Al}$, $\\text{Cl}$, $\\text{H}$, and $\\text{O}$ atoms across the equation:\n$\\text{Al}_2\\text{O}_3 + 6\\text{HCl} \\rightarrow 2\\text{AlCl}_3 + 3\\text{H}_2\\text{O}$\nThus $a = 1$, $b = 6$, $c = 2$, and $d = 3$.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q08",
@@ -166,7 +173,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/3/1–3)",
-      "keyNote": "2Al + 3H$_{2}$O $\\rightarrow$ Al$_{2}$O$_{3}$ + 3H$_{2}$ gives p = 2, q = 3, r = 1, s = 3."
+      "keyNote": "2Al + 3H$_{2}$O $\\rightarrow$ Al$_{2}$O$_{3}$ + 3H$_{2}$ gives p = 2, q = 3, r = 1, s = 3.",
+      "solution": "Aluminium reacts with steam to form aluminium oxide and hydrogen gas:\n$2\\text{Al} + 3\\text{H}_2\\text{O} \\rightarrow \\text{Al}_2\\text{O}_3 + 3\\text{H}_2$\nComparing coefficients gives $p = 2$, $q = 3$, $r = 1$, and $s = 3$.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q09",
@@ -182,7 +190,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "2Pb(NO$_{3}$)$_{2}$ $\\rightarrow$ 2PbO + 4NO$_{2}$ + O$_{2}$ gives a = 2, b = 2, c = 4, d = 1."
+      "keyNote": "2Pb(NO$_{3}$)$_{2}$ $\\rightarrow$ 2PbO + 4NO$_{2}$ + O$_{2}$ gives a = 2, b = 2, c = 4, d = 1.",
+      "solution": "The balanced equation for thermal decomposition of lead(II) nitrate is:\n$2\\text{Pb(NO}_3)_2 \\xrightarrow{\\text{Heat}} 2\\text{PbO} + 4\\text{NO}_2 + \\text{O}_2$\nTherefore $a = 2$, $b = 2$, $c = 4$, and $d = 1$.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q19",
@@ -198,7 +207,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/1/2), 2024 (31/2/3)",
-      "keyNote": "CaCO$_{3}$ requires heat energy to decompose into CaO and CO$_{2}$; the other three release heat."
+      "keyNote": "CaCO$_{3}$ requires heat energy to decompose into CaO and CO$_{2}$; the other three release heat.",
+      "solution": "Composting of vegetable matter, burning of a candle, and respiration all release heat energy (exothermic).\nDecomposition of calcium carbonate absorbs heat: $\\text{CaCO}_3(s) \\xrightarrow{\\text{Heat}} \\text{CaO}(s) + \\text{CO}_2(g)$, so it is endothermic.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q20",
@@ -214,7 +224,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/2/1, 31/2/3)",
-      "keyNote": "Dissolving NH$_{4}$Cl in water absorbs heat from the surroundings (cooling effect)."
+      "keyNote": "Dissolving NH$_{4}$Cl in water absorbs heat from the surroundings (cooling effect).",
+      "solution": "Slaking of lime, composting of vegetable matter, and digestion of food are exothermic processes that release heat.\nDissolution of ammonium chloride ($\\text{NH}_4\\text{Cl}$) in water absorbs heat from the surroundings, making it endothermic.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q21",
@@ -230,7 +241,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/1–3)",
-      "keyNote": "2Mg + O$_{2}$ $\\rightarrow$ 2MgO is a combination reaction producing dazzling white light and white MgO ash."
+      "keyNote": "2Mg + O$_{2}$ $\\rightarrow$ 2MgO is a combination reaction producing dazzling white light and white MgO ash.",
+      "solution": "Magnesium ribbon ($X = \\text{Mg}$) burns in oxygen with a dazzling white flame to form white magnesium oxide ash ($Y = \\text{MgO}$):\n$2\\text{Mg}(s) + \\text{O}_2(g) \\rightarrow 2\\text{MgO}(s)$\nSince two reactants combine to form a single product, it is a combination reaction.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q22",
@@ -246,7 +258,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "Quicklime (CaO) combines vigorously with water to form slaked lime Ca(OH)$_{2}$ and releases heat."
+      "keyNote": "Quicklime (CaO) combines vigorously with water to form slaked lime Ca(OH)$_{2}$ and releases heat.",
+      "solution": "Quicklime ($\\text{CaO}$) reacts vigorously with water to form slaked lime ($\\text{Ca(OH)}_2$) with the release of heat:\n$\\text{CaO}(s) + \\text{H}_2\\text{O}(l) \\rightarrow \\text{Ca(OH)}_2(aq) + \\text{Heat}$\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q23",
@@ -263,7 +276,8 @@
       "correctIndex": 2,
       "source": "CBSE SQP 2023",
       "keyNote": "Burning magnesium ribbon in air produces a dazzling/brilliant white light and white MgO powder.",
-      "diagram": "pyq-quiz-diagrams-science10/ch01/fig3_mg_ribbon_sqp23.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch01/fig3_mg_ribbon_sqp23.webp",
+      "solution": "In the setup, a magnesium ribbon is burnt in air to form white magnesium oxide powder: $2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$.\nThe characteristic observation is that magnesium ribbon burns with a brilliant (dazzling) white light.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q24",
@@ -279,7 +293,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/2/2)",
-      "keyNote": "Burning of coal (C + O$_{2}$ $\\rightarrow$ CO$_{2}$) combines two reactants into a single product."
+      "keyNote": "Burning of coal (C + O$_{2}$ $\\rightarrow$ CO$_{2}$) combines two reactants into a single product.",
+      "solution": "In a combination reaction, two or more substances combine to form a single product.\nBurning of coal obeys $\\text{C}(s) + \\text{O}_2(g) \\rightarrow \\text{CO}_2(g)$, producing a single product from two reactants.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q25",
@@ -295,7 +310,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/3/1–3)",
-      "keyNote": "CaO + H$_{2}$O $\\rightarrow$ Ca(OH)$_{2}$ is a combination reaction; the other three are double displacement reactions."
+      "keyNote": "CaO + H$_{2}$O $\\rightarrow$ Ca(OH)$_{2}$ is a combination reaction; the other three are double displacement reactions.",
+      "solution": "Reactions (A), (C), and (D) involve mutual exchange of ions between two reactants, so they are double displacement reactions.\nReaction (B), $\\text{CaO} + \\text{H}_2\\text{O} \\rightarrow \\text{Ca(OH)}_2$, forms a single product from two reactants and is a combination reaction.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q26",
@@ -311,7 +327,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 Comp (31/S/1, 31/S/2)",
-      "keyNote": "Only 4Na + O$_{2}$ $\\rightarrow$ 2Na$_{2}$O yields a single product from two reactants (combination reaction)."
+      "keyNote": "Only 4Na + O$_{2}$ $\\rightarrow$ 2Na$_{2}$O yields a single product from two reactants (combination reaction).",
+      "solution": "A combination reaction yields a single product from two or more reactants.\nAmong the four pairs, only III ($4\\text{Na} + \\text{O}_2 \\rightarrow 2\\text{Na}_2\\text{O}$) forms a single product; I and II are redox displacements and IV is combustion giving two products.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q27",
@@ -327,7 +344,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/1/1–3)",
-      "keyNote": "4Al + 3O$_{2}$ $\\rightarrow$ 2Al$_{2}$O$_{3}$ and 2Mg + O$_{2}$ $\\rightarrow$ 2MgO."
+      "keyNote": "4Al + 3O$_{2}$ $\\rightarrow$ 2Al$_{2}$O$_{3}$ and 2Mg + O$_{2}$ $\\rightarrow$ 2MgO.",
+      "solution": "Aluminium and magnesium burn in air to form their respective metal oxides:\n$4\\text{Al} + 3\\text{O}_2 \\rightarrow 2\\text{Al}_2\\text{O}_3$ and $2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q28",
@@ -343,7 +361,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/2/1, 31/2/2)",
-      "keyNote": "Complete balanced combustion of methane releases energy: CH$_{4}$ + 2O$_{2}$ $\\rightarrow$ CO$_{2}$ + 2H$_{2}$O + Energy."
+      "keyNote": "Complete balanced combustion of methane releases energy: CH$_{4}$ + 2O$_{2}$ $\\rightarrow$ CO$_{2}$ + 2H$_{2}$O + Energy.",
+      "solution": "Natural gas is mainly methane ($\\text{CH}_4$), which undergoes complete exothermic combustion in oxygen:\n$\\text{CH}_4(g) + 2\\text{O}_2(g) \\rightarrow \\text{CO}_2(g) + 2\\text{H}_2\\text{O}(g) + \\text{Energy}$\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q29",
@@ -359,7 +378,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "Mg burns with a dazzling white flame forming white basic MgO powder (turns red litmus blue)."
+      "keyNote": "Mg burns with a dazzling white flame forming white basic MgO powder (turns red litmus blue).",
+      "solution": "Burning magnesium ribbon in air produces a dazzling white flame and leaves behind a white powder of magnesium oxide ($\\text{MgO}$).\nMagnesium oxide is a basic oxide, so its aqueous solution turns red litmus blue (not blue to red), and the ribbon does not vapourise.\nThus only observations (i) and (ii) are correct.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q30",
@@ -375,7 +395,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/6/1, 31/6/2)",
-      "keyNote": "Burning of magnesium in air releases a large amount of heat and light, so it is exothermic, not endothermic."
+      "keyNote": "Burning of magnesium in air releases a large amount of heat and light, so it is exothermic, not endothermic.",
+      "solution": "Burning of magnesium ribbon ($2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$) is a combination reaction that produces a dazzling white flame and white $\\text{MgO}$ powder.\nBecause it releases a large amount of heat and light, it is exothermic, not endothermic.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q31",
@@ -391,7 +412,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 Comp (31/S/1, 31/S/2)",
-      "keyNote": "Dilution of acid and combustion of natural gas both release heat; evaporation and electrolysis absorb energy."
+      "keyNote": "Dilution of acid and combustion of natural gas both release heat; evaporation and electrolysis absorb energy.",
+      "solution": "Dilution of a concentrated acid and burning of natural gas both liberate heat, so (i) and (ii) are exothermic.\nEvaporation of water and electrolysis of water absorb heat or electrical energy, so (iii) and (iv) are endothermic.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q32",
@@ -407,7 +429,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2025",
-      "keyNote": "Cooking of food absorbs continuous heat energy; the other three are exothermic."
+      "keyNote": "Cooking of food absorbs continuous heat energy; the other three are exothermic.",
+      "solution": "Burning of a candle, composting of vegetable matter, and reaction of sodium with air all release heat (exothermic).\nCooking of food requires continuous absorption of heat energy, making it an endothermic process.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q33",
@@ -423,7 +446,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/2/1–3)",
-      "keyNote": "(ii) and (iii) form a single product from two reactants; (i) is decomposition and (iv) is displacement."
+      "keyNote": "(ii) and (iii) form a single product from two reactants; (i) is decomposition and (iv) is displacement.",
+      "solution": "In (ii) $\\text{MgO} + \\text{H}_2\\text{O} \\rightarrow \\text{Mg(OH)}_2$ and (iii) $4\\text{Al} + 3\\text{O}_2 \\rightarrow 2\\text{Al}_2\\text{O}_3$, two reactants combine to form a single product.\nReaction (i) is decomposition and reaction (iv) is displacement.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q34",
@@ -439,7 +463,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/4/1–3)",
-      "keyNote": "Cellular respiration oxidises glucose to release energy, making it an exothermic reaction."
+      "keyNote": "Cellular respiration oxidises glucose to release energy, making it an exothermic reaction.",
+      "solution": "The given equation represents aerobic cellular respiration, where glucose is oxidised to carbon dioxide and water with the release of energy.\nBecause heat/energy is released during the process, it is an exothermic reaction.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q35",
@@ -455,7 +480,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 Re-Exam (31/7/1)",
-      "keyNote": "Composting and dilution of acid release heat; evaporation and sublimation absorb heat."
+      "keyNote": "Composting and dilution of acid release heat; evaporation and sublimation absorb heat.",
+      "solution": "Decomposition of vegetable matter into compost (I) and dilution of an acid (II) both evolve heat, so they are exothermic.\nEvaporation of water (III) and sublimation of camphor (IV) absorb heat from the surroundings (endothermic).\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q36",
@@ -473,7 +499,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/4/1–3), 2026 (31/5/1–3)",
-      "keyNote": "Both A and R are true, and the vigorous heat release directly explains why the reaction is exothermic."
+      "keyNote": "Both A and R are true, and the vigorous heat release directly explains why the reaction is exothermic.",
+      "solution": "Assertion (A) is true because quicklime ($\\text{CaO}$) reacts with water to form slaked lime ($\\text{Ca(OH)}_2$) with evolution of heat.\nReason (R) is true and directly explains (A), since releasing a large amount of heat is the defining property of an exothermic reaction.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q37",
@@ -491,7 +518,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 Comp (31/S/1–3)",
-      "keyNote": "Both statements are individually true, but R describes endothermic decomposition and does not explain why composting is exothermic."
+      "keyNote": "Both statements are individually true, but R describes endothermic decomposition and does not explain why composting is exothermic.",
+      "solution": "Assertion (A) is true because microbial breakdown of vegetable matter into compost releases heat.\nReason (R) is also generally true for chemical decomposition reactions, but needing energy to break bonds does not explain why composting is exothermic.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q38",
@@ -509,7 +537,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 Re-Exam (31/7/1)",
-      "keyNote": "A is false because combustion of natural gas is exothermic; R is true (CH$_{4}$ + 2O$_{2}$ $\\rightarrow$ CO$_{2}$ + 2H$_{2}$O)."
+      "keyNote": "A is false because combustion of natural gas is exothermic; R is true (CH$_{4}$ + 2O$_{2}$ $\\rightarrow$ CO$_{2}$ + 2H$_{2}$O).",
+      "solution": "Assertion (A) is false because burning of natural gas releases a large amount of heat and is an exothermic reaction.\nReason (R) is true because methane combusts in oxygen according to $\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q45",
@@ -526,7 +555,8 @@
       "correctIndex": 0,
       "source": "CBSE 2023 (31/1/1–3)",
       "keyNote": "Heating Pb(NO$_{3}$)$_{2}$ causes thermal decomposition, releasing reddish-brown NO$_{2}$ fumes.",
-      "diagram": "pyq-quiz-diagrams-science10/ch01/fig1_lead_nitrate.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch01/fig1_lead_nitrate.webp",
+      "solution": "Heating lead(II) nitrate causes thermal decomposition: $2\\text{Pb(NO}_3)_2(s) \\xrightarrow{\\text{Heat}} 2\\text{PbO}(s) + 4\\text{NO}_2(g) + \\text{O}_2(g)$.\nThe reddish-brown fumes evolved are due to nitrogen dioxide ($\\text{NO}_2$) gas.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q46",
@@ -542,7 +572,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/2/2)",
-      "keyNote": "2H$_{2}$O $\\rightarrow$ 2H$_{2}$ + O$_{2}$ yields 1 volume of O$_{2}$ for every 2 volumes of H$_{2}$, so $V_{\\mathrm{O}} / V_{\\mathrm{H}}$ = 1/2."
+      "keyNote": "2H$_{2}$O $\\rightarrow$ 2H$_{2}$ + O$_{2}$ yields 1 volume of O$_{2}$ for every 2 volumes of H$_{2}$, so $V_{\\mathrm{O}} / V_{\\mathrm{H}}$ = 1/2.",
+      "solution": "Electrolysis of water follows $2\\text{H}_2\\text{O}(l) \\xrightarrow{\\text{Electricity}} 2\\text{H}_2(g) + \\text{O}_2(g)$.\nOne volume of $\\text{O}_2$ is liberated for every two volumes of $\\text{H}_2$, so $V_{\\mathrm{O}} / V_{\\mathrm{H}} = \\frac{1}{2}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q47",
@@ -558,7 +589,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 Comp (31/C/1–3)",
-      "keyNote": "Cathode collects H$_{2}$ (4 g) and anode collects O$_{2}$ (32 g) per 2 mol H$_{2}$O, so $(m_c / m_a)$2 = 4/32 = 1/8."
+      "keyNote": "Cathode collects H$_{2}$ (4 g) and anode collects O$_{2}$ (32 g) per 2 mol H$_{2}$O, so $(m_c / m_a)$2 = 4/32 = 1/8.",
+      "solution": "During electrolysis of $2\\text{ mol}$ of water ($2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2$), hydrogen collects at the cathode and oxygen at the anode.\nMass of $\\text{H}_2$ at cathode is $m_c = 2 \\times 2 = 4\\text{ g}$ and mass of $\\text{O}_2$ at anode is $m_a = 32\\text{ g}$.\nTherefore, $m_c / m_a = \\frac{4}{32} = \\frac{1}{8}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q48",
@@ -574,7 +606,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/1/1–3)",
-      "keyNote": "Silver bromide undergoes photolytic decomposition in sunlight (used in black-and-white photography)."
+      "keyNote": "Silver bromide undergoes photolytic decomposition in sunlight (used in black-and-white photography).",
+      "solution": "Silver bromide decomposes in the presence of sunlight (photolytic decomposition): $2\\text{AgBr}(s) \\xrightarrow{\\text{Sunlight}} 2\\text{Ag}(s) + \\text{Br}_2(g)$.\nReactions (A) and (D) require heat, while (B) requires electricity.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q49",
@@ -590,7 +623,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/3/3)",
-      "keyNote": "2Pb(NO$_{3}$)$_{2}$(s) $\\xrightarrow{\\text{Heat}}$ 2PbO(s) + 4NO$_{2}$(g) + O$_{2}$(g)."
+      "keyNote": "2Pb(NO$_{3}$)$_{2}$(s) $\\xrightarrow{\\text{Heat}}$ 2PbO(s) + 4NO$_{2}$(g) + O$_{2}$(g).",
+      "solution": "On heating lead(II) nitrate in a boiling tube, thermal decomposition takes place:\n$2\\text{Pb(NO}_3)_2(s) \\xrightarrow{\\text{Heat}} 2\\text{PbO}(s) + 4\\text{NO}_2(g) + \\text{O}_2(g)$\nThe three products obtained are $\\text{NO}_2$, $\\text{PbO}$, and $\\text{O}_2$.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q50",
@@ -606,7 +640,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/5/2)",
-      "keyNote": "2AgCl $\\rightarrow$ 2Ag + Cl$_{2}$ is a photolytic (sunlight-driven) decomposition, not thermal."
+      "keyNote": "2AgCl $\\rightarrow$ 2Ag + Cl$_{2}$ is a photolytic (sunlight-driven) decomposition, not thermal.",
+      "solution": "Decomposition of $\\text{FeSO}_4$, $\\text{CaCO}_3$, and $\\text{Pb(NO}_3)_2$ all require heat energy (thermal decomposition).\nDecomposition of silver chloride ($2\\text{AgCl} \\xrightarrow{\\text{Sunlight}} 2\\text{Ag} + \\text{Cl}_2$) uses light energy and is photolytic, not thermal.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q51",
@@ -622,7 +657,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 Comp (31/S/3)",
-      "keyNote": "Thermal decomposition of lead(II) nitrate forms yellow PbO, brown NO$_{2}$ gas, and O$_{2}$ gas."
+      "keyNote": "Thermal decomposition of lead(II) nitrate forms yellow PbO, brown NO$_{2}$ gas, and O$_{2}$ gas.",
+      "solution": "Thermal decomposition of lead(II) nitrate obeys:\n$2\\text{Pb(NO}_3)_2(s) \\xrightarrow{\\text{Heat}} 2\\text{PbO}(s) + 4\\text{NO}_2(g) + \\text{O}_2(g)$\nThe three substances produced are yellow $\\text{PbO}$, brown $\\text{NO}_2$ gas, and $\\text{O}_2$ gas.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q52",
@@ -638,7 +674,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/1/1–3, 31/2/3), 2026 (31/4/1, 31/4/3, 31/5/1, 31/5/2)",
-      "keyNote": "In H$_{2}$O, mass of H : mass of O = (2 $\\times$ 1) : 16 = 1 : 8."
+      "keyNote": "In H$_{2}$O, mass of H : mass of O = (2 $\\times$ 1) : 16 = 1 : 8.",
+      "solution": "From $2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2$, $2\\text{ mol}$ of $\\text{H}_2$ ($4\\text{ g}$) and $1\\text{ mol}$ of $\\text{O}_2$ ($32\\text{ g}$) are liberated.\nThe mass ratio is $M_{\\mathrm{H}} : M_{\\mathrm{O}} = 4 : 32 = 1 : 8$.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q53",
@@ -655,7 +692,8 @@
       "correctIndex": 2,
       "source": "CBSE 2025 (31/6/1, 31/6/2)",
       "keyNote": "Test tube P has smaller gas volume (O$_{2}$ at anode R); test tube Q has double gas volume (H$_{2}$ at cathode S).",
-      "diagram": "pyq-quiz-diagrams-science10/ch01/fig2_electrolysis_2025.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch01/fig2_electrolysis_2025.webp",
+      "solution": "In electrolysis of water ($2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2$), hydrogen collects at the cathode with twice the volume of oxygen collected at the anode.\nIn the diagram, test tube P has the smaller gas volume (oxygen gas at anode R) and test tube Q has double the gas volume (hydrogen gas at cathode S).\nThus (i) and (iii) are correctly matched.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q54",
@@ -671,7 +709,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/6/3)",
-      "keyNote": "CaCO$_{3}$ and KClO$_{3}$ decompose on heating; AgCl uses light and H$_{2}$O uses electricity."
+      "keyNote": "CaCO$_{3}$ and KClO$_{3}$ decompose on heating; AgCl uses light and H$_{2}$O uses electricity.",
+      "solution": "Calcium carbonate (ii) and potassium chlorate (iv) decompose upon heating, so both are thermal decomposition reactions.\nReaction (i) is photolytic (sunlight) and reaction (iii) is electrolytic (electricity).\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q55",
@@ -687,7 +726,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 Comp (31/S/3)",
-      "keyNote": "Limestone (CaCO$_{3}$) and ferrous sulphate (FeSO$_{4}$) both undergo thermal decomposition."
+      "keyNote": "Limestone (CaCO$_{3}$) and ferrous sulphate (FeSO$_{4}$) both undergo thermal decomposition.",
+      "solution": "Both $\\text{CaCO}_3 \\xrightarrow{\\text{Heat}} \\text{CaO} + \\text{CO}_2$ (i) and $2\\text{FeSO}_4 \\xrightarrow{\\text{Heat}} \\text{Fe}_2\\text{O}_3 + \\text{SO}_2 + \\text{SO}_3$ (iv) are driven by heat.\nReaction (ii) uses electricity and reaction (iii) uses sunlight.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q56",
@@ -703,7 +743,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/2/1–3)",
-      "keyNote": "Green FeSO$_{4}$·7H$_{2}$O loses water and decomposes to Fe$_{2}$O$_{3}$ + SO$_{2}$ + SO$_{3}$ (smell of burning sulphur)."
+      "keyNote": "Green FeSO$_{4}$·7H$_{2}$O loses water and decomposes to Fe$_{2}$O$_{3}$ + SO$_{2}$ + SO$_{3}$ (smell of burning sulphur).",
+      "solution": "Green ferrous sulphate crystals ($\\text{FeSO}_4\\cdot 7\\text{H}_2\\text{O}$) first lose water of crystallisation so the green colour fades, then decompose:\n$2\\text{FeSO}_4(s) \\xrightarrow{\\text{Heat}} \\text{Fe}_2\\text{O}_3(s) + \\text{SO}_2(g) + \\text{SO}_3(g)$\nThe evolved $\\text{SO}_2$ and $\\text{SO}_3$ gases give the characteristic smell of burning sulphur.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q57",
@@ -719,7 +760,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/4/2)",
-      "keyNote": "Thermal decomposition of Pb(NO$_{3}$)$_{2}$ evolves reddish-brown fumes of nitrogen dioxide (NO$_{2}$)."
+      "keyNote": "Thermal decomposition of Pb(NO$_{3}$)$_{2}$ evolves reddish-brown fumes of nitrogen dioxide (NO$_{2}$).",
+      "solution": "Heating lead(II) nitrate gives $2\\text{Pb(NO}_3)_2 \\xrightarrow{\\text{Heat}} 2\\text{PbO} + 4\\text{NO}_2 + \\text{O}_2$.\nNitrogen dioxide ($\\text{NO}_2$) escapes as prominent reddish-brown fumes.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q58",
@@ -735,7 +777,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 Re-Exam (31/7/1)",
-      "keyNote": "SO$_{2}$ and SO$_{3}$ gases liberated during heating of FeSO$_{4}$ have the sharp smell of burning sulphur."
+      "keyNote": "SO$_{2}$ and SO$_{3}$ gases liberated during heating of FeSO$_{4}$ have the sharp smell of burning sulphur.",
+      "solution": "Thermal decomposition of ferrous sulphate follows $2\\text{FeSO}_4 \\xrightarrow{\\text{Heat}} \\text{Fe}_2\\text{O}_3 + \\text{SO}_2 + \\text{SO}_3$.\nThe sulphur dioxide and sulphur trioxide gases evolved have the sharp characteristic smell of burning sulphur.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q59",
@@ -753,7 +796,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2023",
-      "keyNote": "A is true, but R is false because photolytic decomposition of AgBr absorbs light energy (endothermic)."
+      "keyNote": "A is true, but R is false because photolytic decomposition of AgBr absorbs light energy (endothermic).",
+      "solution": "Assertion (A) is true because photolytic decomposition of $\\text{AgBr}$ ($2\\text{AgBr} \\xrightarrow{\\text{Sunlight}} 2\\text{Ag} + \\text{Br}_2$) is used in black-and-white photography.\nReason (R) is false because the reaction absorbs light energy and is endothermic, not exothermic.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q60",
@@ -771,7 +815,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/1/1–3)",
-      "keyNote": "Both statements are true, but R is an exception rather than the explanation for A."
+      "keyNote": "Both statements are true, but R is an exception rather than the explanation for A.",
+      "solution": "Assertion (A) is true because most decomposition reactions absorb heat, light, or electrical energy to break reactant bonds.\nReason (R) is also true, since microbial decomposition of organic matter into compost releases heat, but it is an exception and does not explain (A).\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q61",
@@ -789,7 +834,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "Both A and R are true, and photolytic formation of grey metallic silver explains A."
+      "keyNote": "Both A and R are true, and photolytic formation of grey metallic silver explains A.",
+      "solution": "Assertion (A) is true because white silver chloride turns grey when exposed to sunlight.\nReason (R) is true and directly explains (A): sunlight decomposes $\\text{AgCl}$ ($2\\text{AgCl} \\xrightarrow{\\text{Sunlight}} 2\\text{Ag} + \\text{Cl}_2$), forming grey metallic silver.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q78",
@@ -805,7 +851,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/1–3)",
-      "keyNote": "2KI(aq) + Pb(NO$_{3}$)$_{2}$(aq) $\\rightarrow$ PbI$_{2}$(s)$\\downarrow$ (yellow ppt) + 2KNO$_{3}$(aq)."
+      "keyNote": "2KI(aq) + Pb(NO$_{3}$)$_{2}$(aq) $\\rightarrow$ PbI$_{2}$(s)$\\downarrow$ (yellow ppt) + 2KNO$_{3}$(aq).",
+      "solution": "Mixing aqueous potassium iodide and lead(II) nitrate produces a yellow insoluble precipitate of lead(II) iodide and aqueous potassium nitrate:\n$2\\text{KI}(aq) + \\text{Pb(NO}_3)_2(aq) \\rightarrow \\text{PbI}_2(s)\\downarrow + 2\\text{KNO}_3(aq)$\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q79",
@@ -821,7 +868,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/6/1–3)",
-      "keyNote": "Mg displaces H$_{2}$ from HCl (displacement); NaOH + HCl exchanges ions (double displacement/neutralisation)."
+      "keyNote": "Mg displaces H$_{2}$ from HCl (displacement); NaOH + HCl exchanges ions (double displacement/neutralisation).",
+      "solution": "In equation I, magnesium displaces hydrogen from hydrochloric acid, so it is a displacement reaction.\nIn equation II, $\\text{Na}^+$ and $\\text{H}^+$ exchange anions between $\\text{NaOH}$ and $\\text{HCl}$, making it a double displacement (neutralisation) reaction.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q80",
@@ -837,7 +885,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2023",
-      "keyNote": "Copper is less reactive than iron and cannot displace Fe from FeSO$_{4}$ solution."
+      "keyNote": "Copper is less reactive than iron and cannot displace Fe from FeSO$_{4}$ solution.",
+      "solution": "In the reactivity series, copper lies below iron ($\\text{Fe} > \\text{Cu}$), so copper cannot displace iron from $\\text{FeSO}_4$ solution.\nTherefore no reaction occurs: the solution remains green and the copper coin stays unchanged.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q81",
@@ -853,7 +902,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/2/1, 31/2/3)",
-      "keyNote": "Ca > Cu and Mg > Zn in the reactivity series, so displacement occurs only in (b) and (d)."
+      "keyNote": "Ca > Cu and Mg > Zn in the reactivity series, so displacement occurs only in (b) and (d).",
+      "solution": "A more reactive metal displaces a less reactive metal from its salt solution.\nChecking the reactivity series ($\\text{Ca} > \\text{Mg} > \\text{Al} > \\text{Zn} > \\text{Fe} > \\text{Cu}$): $\\text{Ca} > \\text{Cu}$ in (b) and $\\text{Mg} > \\text{Zn}$ in (d), whereas $\\text{Al} < \\text{Ca}$ in (a) and $\\text{Cu} < \\text{Fe}$ in (c).\nThus new products form only in (b) and (d).\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q82",
@@ -869,7 +919,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/4/1, 31/4/3)",
-      "keyNote": "Zinc displaces hydrogen from acetic acid to form zinc acetate and H$_{2}$ gas."
+      "keyNote": "Zinc displaces hydrogen from acetic acid to form zinc acetate and H$_{2}$ gas.",
+      "solution": "In $\\text{Zn} + 2\\text{CH}_3\\text{COOH} \\rightarrow (\\text{CH}_3\\text{COO})_2\\text{Zn} + \\text{H}_2$, zinc replaces hydrogen from acetic acid.\nBecause a more reactive element displaces another element from its compound, it is a displacement reaction.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q83",
@@ -885,7 +936,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/4/2)",
-      "keyNote": "By definition, double displacement reactions involve mutual exchange of ions between two reactants."
+      "keyNote": "By definition, double displacement reactions involve mutual exchange of ions between two reactants.",
+      "solution": "A reaction in which two reactant compounds mutually exchange their ions to form two new compounds is defined as a double displacement reaction.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q84",
@@ -901,7 +953,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 Comp (31/S/1–3)",
-      "keyNote": "BaCl$_{2}$(aq) + Na$_{2}$SO$_{4}$(aq) $\\rightarrow$ BaSO$_{4}$(s)$\\downarrow$ + 2NaCl(aq) is a double displacement (precipitation) reaction."
+      "keyNote": "BaCl$_{2}$(aq) + Na$_{2}$SO$_{4}$(aq) $\\rightarrow$ BaSO$_{4}$(s)$\\downarrow$ + 2NaCl(aq) is a double displacement (precipitation) reaction.",
+      "solution": "Aqueous barium chloride and sodium sulphate exchange ions to form insoluble white barium sulphate and aqueous sodium chloride:\n$\\text{BaCl}_2(aq) + \\text{Na}_2\\text{SO}_4(aq) \\rightarrow \\text{BaSO}_4(s)\\downarrow + 2\\text{NaCl}(aq)$\nSince ions are exchanged between two reactants, it is a double displacement reaction.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q85",
@@ -917,7 +970,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/3/2), 2025 Comp (31/S/2)",
-      "keyNote": "Mg displaces Cu and Ca displaces Zn; Pb < Fe and Al < Ca so (ii) and (iii) give no reaction."
+      "keyNote": "Mg displaces Cu and Ca displaces Zn; Pb < Fe and Al < Ca so (ii) and (iii) give no reaction.",
+      "solution": "Using the reactivity series ($\\text{Ca} > \\text{Mg} > \\text{Al} > \\text{Zn} > \\text{Fe} > \\text{Pb} > \\text{Cu}$):\n$\\text{Mg} > \\text{Cu}$ in (i) and $\\text{Ca} > \\text{Zn}$ in (iv), so both produce displacement reactions.\nSince $\\text{Pb} < \\text{Fe}$ in (ii) and $\\text{Al} < \\text{Ca}$ in (iii), no reaction occurs in those cases.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q86",
@@ -933,7 +987,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "Zinc lies between Al and Fe in the reactivity series (Al > Zn > Fe)."
+      "keyNote": "Zinc lies between Al and Fe in the reactivity series (Al > Zn > Fe).",
+      "solution": "Metal $M$ displaces $\\text{Fe}$ from $\\text{FeSO}_4$ but cannot displace $\\text{Al}$ from $\\text{Al}_2(\\text{SO}_4)_3$, which means $\\text{Al} > M > \\text{Fe}$.\nIn the reactivity series, zinc lies directly between aluminium and iron ($\\text{Al} > \\text{Zn} > \\text{Fe}$).\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q87",
@@ -949,7 +1004,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/1/1–3)",
-      "keyNote": "Both exchange ions and form insoluble white precipitates (AgCl and BaSO$_{4}$)."
+      "keyNote": "Both exchange ions and form insoluble white precipitates (AgCl and BaSO$_{4}$).",
+      "solution": "Both reactions involve mutual exchange of ions between two aqueous salts, so both are double displacement reactions.\nEach also produces an insoluble white precipitate ($\\text{AgCl}$ in (i) and $\\text{BaSO}_4$ in (ii)), making both precipitation reactions as well.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q88",
@@ -965,7 +1021,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/3/1–3)",
-      "keyNote": "A reactive metal displaces hydrogen from a dilute acid (e.g., Zn + 2HCl $\\rightarrow$ ZnCl$_{2}$ + H$_{2}$)."
+      "keyNote": "A reactive metal displaces hydrogen from a dilute acid (e.g., Zn + 2HCl $\\rightarrow$ ZnCl$_{2}$ + H$_{2}$).",
+      "solution": "A reactive metal displaces hydrogen from a dilute acid (for example, $\\text{Zn} + 2\\text{HCl} \\rightarrow \\text{ZnCl}_2 + \\text{H}_2$), which is a displacement reaction.\nCombustion of natural gas is oxidation, electrolysis of water is decomposition, and slaking of lime is combination.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q89",
@@ -981,7 +1038,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2026",
-      "keyNote": "BaSO$_{4}$ precipitates out as a solid, leaving NaCl(aq) in solution."
+      "keyNote": "BaSO$_{4}$ precipitates out as a solid, leaving NaCl(aq) in solution.",
+      "solution": "The reaction is $\\text{BaCl}_2(aq) + \\text{Na}_2\\text{SO}_4(aq) \\rightarrow \\text{BaSO}_4(s)\\downarrow + 2\\text{NaCl}(aq)$.\nBarium sulphate separates as an insoluble white precipitate while sodium chloride ($\\text{NaCl}$) remains in aqueous solution.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q90",
@@ -999,7 +1057,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 Comp (31/C/1, 31/C/3)",
-      "keyNote": "A is false because barium sulphate (BaSO$_{4}$) is precipitated while NaCl remains soluble; R is true."
+      "keyNote": "A is false because barium sulphate (BaSO$_{4}$) is precipitated while NaCl remains soluble; R is true.",
+      "solution": "Assertion (A) is false because barium sulphate ($\\text{BaSO}_4$) forms the insoluble white precipitate, whereas $\\text{NaCl}$ remains dissolved in water.\nReason (R) is true as it accurately defines a precipitate.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q107",
@@ -1015,7 +1074,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "Sodium gets oxidised to NaOH (gains oxygen/loses electrons) and reduces H$_{2}$O to H$_{2}$."
+      "keyNote": "Sodium gets oxidised to NaOH (gains oxygen/loses electrons) and reduces H$_{2}$O to H$_{2}$.",
+      "solution": "In $2\\text{Na}(s) + 2\\text{H}_2\\text{O}(l) \\rightarrow 2\\text{NaOH}(aq) + \\text{H}_2(g)$, sodium gains oxygen (is oxidised) to form $\\text{NaOH}$ while reducing water to $\\text{H}_2$.\nThe substance that gets oxidised acts as the reducing agent, so $\\text{Na}$ is the reducing agent.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q108",
@@ -1031,7 +1091,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2023",
-      "keyNote": "MnO$_{2}$ loses oxygen (reduced to MnCl$_{2}$) while HCl loses hydrogen (oxidised to Cl$_{2}$)."
+      "keyNote": "MnO$_{2}$ loses oxygen (reduced to MnCl$_{2}$) while HCl loses hydrogen (oxidised to Cl$_{2}$).",
+      "solution": "In $\\text{MnO}_2 + 4\\text{HCl} \\rightarrow \\text{MnCl}_2 + 2\\text{H}_2\\text{O} + \\text{Cl}_2$, $\\text{MnO}_2$ loses oxygen and is reduced to $\\text{MnCl}_2$.\nSimultaneously, $\\text{HCl}$ loses hydrogen and is oxidised to $\\text{Cl}_2$.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q109",
@@ -1047,7 +1108,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/1/1–3)",
-      "keyNote": "Both reduction (MnO$_{2}$ $\\rightarrow$ MnCl$_{2}$) and oxidation (HCl $\\rightarrow$ Cl$_{2}$) occur simultaneously."
+      "keyNote": "Both reduction (MnO$_{2}$ $\\rightarrow$ MnCl$_{2}$) and oxidation (HCl $\\rightarrow$ Cl$_{2}$) occur simultaneously.",
+      "solution": "In $\\text{MnO}_2 + 4\\text{HCl} \\rightarrow \\text{MnCl}_2 + 2\\text{H}_2\\text{O} + \\text{Cl}_2$, $\\text{MnO}_2$ loses oxygen (reduction) and $\\text{HCl}$ loses hydrogen (oxidation).\nBecause reduction and oxidation occur simultaneously, it is a redox reaction.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q110",
@@ -1063,7 +1125,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/1, 31/2/3)",
-      "keyNote": "H$_{2}$S loses H (oxidised $\\rightarrow$ reducing agent) while SO$_{2}$ loses O (reduced $\\rightarrow$ oxidising agent)."
+      "keyNote": "H$_{2}$S loses H (oxidised $\\rightarrow$ reducing agent) while SO$_{2}$ loses O (reduced $\\rightarrow$ oxidising agent).",
+      "solution": "In $2\\text{H}_2\\text{S} + \\text{SO}_2 \\rightarrow 2\\text{H}_2\\text{O} + 3\\text{S}$, $\\text{H}_2\\text{S}$ loses hydrogen (is oxidised to $\\text{S}$), so $\\text{H}_2\\text{S}$ is the reducing agent.\n$\\text{SO}_2$ loses oxygen (is reduced to $\\text{S}$), so $\\text{SO}_2$ is the oxidising agent.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q111",
@@ -1079,7 +1142,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/5/1–3)",
-      "keyNote": "Fe$_{2}$O$_{3}$ + 3CO $\\rightarrow$ 2Fe + 3CO$_{2}$ is a redox reaction with two products (not a combination reaction)."
+      "keyNote": "Fe$_{2}$O$_{3}$ + 3CO $\\rightarrow$ 2Fe + 3CO$_{2}$ is a redox reaction with two products (not a combination reaction).",
+      "solution": "Equations (A), (B), and (C) are all combination reactions because each yields a single product.\nIn $\\text{Fe}_2\\text{O}_3 + 3\\text{CO} \\rightarrow 2\\text{Fe} + 3\\text{CO}_2$, $\\text{Fe}_2\\text{O}_3$ is reduced to $\\text{Fe}$ and $\\text{CO}$ is oxidised to $\\text{CO}_2$, giving two products—so it is a redox reaction but not a combination reaction.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q112",
@@ -1095,7 +1159,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 Comp (31/S/1–3)",
-      "keyNote": "H$_{2}$ gains oxygen to form H$_{2}$O (oxidised) and CuO loses oxygen to form Cu (reduced)."
+      "keyNote": "H$_{2}$ gains oxygen to form H$_{2}$O (oxidised) and CuO loses oxygen to form Cu (reduced).",
+      "solution": "In $\\text{CuO} + \\text{H}_2 \\rightarrow \\text{Cu} + \\text{H}_2\\text{O}$, hydrogen gains oxygen to form $\\text{H}_2\\text{O}$, so $\\text{H}_2$ is oxidised.\nCopper(II) oxide loses oxygen to form $\\text{Cu}$, so $\\text{CuO}$ is reduced.\nHence, option (B) is correct."
     },
     {
       "id": "ch01-q113",
@@ -1111,7 +1176,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2026",
-      "keyNote": "Both thermite and combustion are redox reactions; balancing gives p = 2 Fe and q = 10 H$_{2}$O."
+      "keyNote": "Both thermite and combustion are redox reactions; balancing gives p = 2 Fe and q = 10 H$_{2}$O.",
+      "solution": "In Equation 1 (thermite reaction), $\\text{Fe}_2\\text{O}_3$ is reduced to $\\text{Fe}$ and $\\text{Al}$ is oxidised to $\\text{Al}_2\\text{O}_3$; balancing $\\text{Fe}$ gives $p = 2$.\nIn Equation 2 (combustion of butane), $\\text{C}_4\\text{H}_{10}$ is oxidised and $\\text{O}_2$ is reduced; balancing $20\\text{ H}$ atoms gives $q = 10$.\nThus both are redox reactions with $p = 2$ and $q = 10$.\nHence, option (D) is correct."
     },
     {
       "id": "ch01-q114",
@@ -1127,7 +1193,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 Re-Exam (31/8/1)",
-      "keyNote": "MnO$_{2}$ is reduced (hence acts as oxidising agent) while HCl is oxidised to Cl$_{2}$."
+      "keyNote": "MnO$_{2}$ is reduced (hence acts as oxidising agent) while HCl is oxidised to Cl$_{2}$.",
+      "solution": "In $\\text{MnO}_2 + 4\\text{HCl} \\rightarrow \\text{MnCl}_2 + \\text{Cl}_2 + 2\\text{H}_2\\text{O}$, $\\text{MnO}_2$ loses oxygen (is reduced) and therefore acts as an oxidising agent, while $\\text{HCl}$ loses hydrogen (is oxidised to $\\text{Cl}_2$).\nThus statements (i), (ii), and (iii) are correct while (iv) is false.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q115",
@@ -1144,7 +1211,8 @@
       "correctIndex": 2,
       "source": "CBSE SQP 2027",
       "keyNote": "E304 and E307b are antioxidants preventing rancidity; nitrogen gas is flushed into food packets for the same purpose.",
-      "diagram": "pyq-quiz-diagrams-science10/ch01/fig4_food_label_sqp27.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch01/fig4_food_label_sqp27.webp",
+      "solution": "Additives E304 and E307b are antioxidants added to packaged foods to prevent oxidation of fats and oils (rancidity).\nFood packets such as chips are flushed with inert nitrogen gas ($\\text{N}_2$) to displace oxygen and prevent rancidity.\nHence, option (C) is correct."
     },
     {
       "id": "ch01-q116",
@@ -1162,7 +1230,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "Both A and R are true; carbon removes oxygen from ZnO, explaining its reduction to Zn."
+      "keyNote": "Both A and R are true; carbon removes oxygen from ZnO, explaining its reduction to Zn.",
+      "solution": "Assertion (A) is true because $\\text{ZnO}$ loses oxygen to form $\\text{Zn}$, which is reduction.\nReason (R) is true and correctly explains (A), as carbon removes oxygen from $\\text{ZnO}$ to form $\\text{CO}$, acting as the reducing agent.\nHence, option (A) is correct."
     },
     {
       "id": "ch01-q117",
@@ -1180,7 +1249,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 Comp (31/C/2)",
-      "keyNote": "Both A and R are true, and simultaneous oxidation of HCl and reduction of MnO$_{2}$ explains why it is redox."
+      "keyNote": "Both A and R are true, and simultaneous oxidation of HCl and reduction of MnO$_{2}$ explains why it is redox.",
+      "solution": "Assertion (A) is true because oxidation and reduction occur together in the reaction.\nReason (R) is true and directly explains (A): $\\text{HCl}$ loses hydrogen (oxidised to $\\text{Cl}_2$) while $\\text{MnO}_2$ loses oxygen (reduced to $\\text{MnCl}_2$).\nHence, option (A) is correct."
     }
   ]
 }

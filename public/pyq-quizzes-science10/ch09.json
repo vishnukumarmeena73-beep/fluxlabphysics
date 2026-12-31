@@ -25,7 +25,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/6/1)",
-      "keyNote": "A concave mirror forms a virtual and erect image only when the object lies between the pole and the principal focus (u < f = 10 cm)."
+      "keyNote": "A concave mirror forms a virtual and erect image only when the object lies between the pole and the principal focus (u < f = 10 cm).",
+      "solution": "A concave mirror produces a virtual and erect image only when the object is placed between the pole ($P$) and the principal focus ($F$).\nSince $f = 10\\text{ cm}$, the object distance must be less than $10\\text{ cm}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q02",
@@ -41,7 +42,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/6/3)",
-      "keyNote": "Placing the bulb at or very near the principal focus of a concave reflector produces a powerful parallel beam of light."
+      "keyNote": "Placing the bulb at or very near the principal focus of a concave reflector produces a powerful parallel beam of light.",
+      "solution": "Rays starting from the principal focus of a concave mirror become parallel to the principal axis after reflection.\nTherefore, placing the bulb at or very near the focus of the concave reflector in torches and headlights produces a strong parallel beam of light.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q03",
@@ -57,7 +59,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2024",
-      "keyNote": "A convex mirror always forms a virtual, erect, diminished image behind the mirror between P and F, shifting with object distance."
+      "keyNote": "A convex mirror always forms a virtual, erect, diminished image behind the mirror between P and F, shifting with object distance.",
+      "solution": "For any position of an object in front of a convex mirror, the reflected rays diverge as if coming from a point behind the mirror between $P$ and $F$.\nThus the image is always formed behind the mirror, and its exact position shifts with the object distance.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q04",
@@ -73,7 +76,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2025",
-      "keyNote": "A ray passing through the centre of curvature strikes the concave mirror along the normal (perpendicular to the surface), so angle of incidence i = 0$^\\circ$."
+      "keyNote": "A ray passing through the centre of curvature strikes the concave mirror along the normal (perpendicular to the surface), so angle of incidence i = 0$^\\circ$.",
+      "solution": "A ray passing through the centre of curvature ($C$) of a spherical mirror strikes the mirror surface along the radius, which is normal (perpendicular) to the surface.\nBecause the ray coincides with the normal, the angle of incidence is $i = 0^{\\circ}$ and it retraces its path.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q05",
@@ -89,7 +93,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/1/1–3)",
-      "keyNote": "Mirror X is concave (converges sun's rays to a real, diminished image at F) and Mirror Y is convex (forms a virtual, erect, diminished rear-view image)."
+      "keyNote": "Mirror X is concave (converges sun's rays to a real, diminished image at F) and Mirror Y is convex (forms a virtual, erect, diminished rear-view image).",
+      "solution": "Mirror X (solar furnace) is a concave mirror that converges parallel rays from the distant sun to form a real, diminished image at its focus $F$ (i).\nMirror Y (vehicle side mirror) is a convex mirror that always forms a virtual, erect, and diminished image behind the mirror (ii).\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q06",
@@ -105,7 +110,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "When the teeth lie between P and F of a concave mirror, a virtual, erect and enlarged image is formed."
+      "keyNote": "When the teeth lie between P and F of a concave mirror, a virtual, erect and enlarged image is formed.",
+      "solution": "A concave mirror forms a virtual, erect, and magnified image when the object lies between its pole ($P$) and principal focus ($F$).\nHence a dentist holds the mirror so the patient's teeth lie between the pole and focus.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q07",
@@ -122,7 +128,8 @@
       "correctIndex": 2,
       "source": "CBSE 2025 (31/6/1–3)",
       "keyNote": "A ray incident parallel to the principal axis of a concave mirror passes through the principal focus F after reflection, shown correctly in diagram (C).",
-      "diagram": "pyq-quiz-diagrams-science10/ch09/fig_1039.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch09/fig_1039.webp",
+      "solution": "By the rules of reflection for a concave mirror, an incident ray travelling parallel to the principal axis always passes through the principal focus ($F$) after reflection.\nDiagram (C) shows the reflected ray passing cleanly through $F$.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q08",
@@ -138,7 +145,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/S/1–3)",
-      "keyNote": "A plane mirror always forms a virtual, erect image of the exact same size as the object (m = +1)."
+      "keyNote": "A plane mirror always forms a virtual, erect image of the exact same size as the object (m = +1).",
+      "solution": "A magnification of $m = +1$ means the image is virtual and erect ($+$) and has the exact same size as the object ($|m| = 1$).\nAmong all optical devices listed, only a plane mirror always forms images with $m = +1$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q09",
@@ -154,7 +162,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/S/3)",
-      "keyNote": "Large concave mirrors converge sunlight to a point to produce intense heat in solar furnaces."
+      "keyNote": "Large concave mirrors converge sunlight to a point to produce intense heat in solar furnaces.",
+      "solution": "A concave mirror converges parallel rays of sunlight to its principal focus, generating intense heat in a solar furnace.\nRear-view mirrors, wide views of distant tall buildings, and diverging beams use convex mirrors.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q10",
@@ -170,7 +179,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2026",
-      "keyNote": "Statements I and III are correct; II is false because convex mirrors always form virtual, erect, diminished images."
+      "keyNote": "Statements I and III are correct; II is false because convex mirrors always form virtual, erect, diminished images.",
+      "solution": "Concave mirrors form both real and virtual images depending on object position (I), and the mirror formula $\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}$ holds for both concave and convex mirrors (III).\nStatement II is false because convex mirrors always produce virtual, erect, and diminished images.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q11",
@@ -186,7 +196,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/7/1 Re-Exam)",
-      "keyNote": "Statements (i) and (iii) are correct; (ii) is false because a convex lens forms a virtual, erect, magnified image when the object is between O and F1."
+      "keyNote": "Statements (i) and (iii) are correct; (ii) is false because a convex lens forms a virtual, erect, magnified image when the object is between O and F1.",
+      "solution": "A concave mirror forms an enlarged, virtual image when the face is between $P$ and $F$, making it ideal as a shaving mirror (i), and the thin-lens formula is $\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}$ (iii).\nStatement (ii) is false because a convex lens forms a virtual, erect, magnified image when the object is placed within its focal length.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q12",
@@ -202,7 +213,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/8/1 Re-Exam)",
-      "keyNote": "Rays directed towards the centre of curvature C retrace their path; hence R = 20 cm and focal length f = R/2 = 10 cm."
+      "keyNote": "Rays directed towards the centre of curvature C retrace their path; hence R = 20 cm and focal length f = R/2 = 10 cm.",
+      "solution": "A ray directed toward the centre of curvature ($C$) of a convex mirror strikes normally and retraces its path.\nHence the radius of curvature is $R = 20\\text{ cm}$, and the focal length is $f = \\frac{R}{2} = \\frac{20}{2} = 10\\text{ cm}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q13",
@@ -219,7 +231,8 @@
       "correctIndex": 3,
       "source": "CBSE 2026 (31/8/1 Re-Exam)",
       "keyNote": "The glancing angle with the mirror surface is 40$^\\circ$, so angle of incidence i = 90$^\\circ$ – 40$^\\circ$ = 50$^\\circ$, and by the law of reflection r = i = 50$^\\circ$.",
-      "diagram": "pyq-quiz-diagrams-science10/ch09/fig_1605.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch09/fig_1605.webp",
+      "solution": "In the diagram, the incident ray makes a glancing angle of $40^{\\circ}$ with the mirror surface, so the angle of incidence measured from the normal is:\n$i = 90^{\\circ} - 40^{\\circ} = 50^{\\circ}$\nBy the law of reflection, $r = i = 50^{\\circ}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q14",
@@ -237,7 +250,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2025",
-      "keyNote": "Both A and R are true, but positive focal length is a sign-convention property rather than the physical explanation for virtual image formation."
+      "keyNote": "Both A and R are true, but positive focal length is a sign-convention property rather than the physical explanation for virtual image formation.",
+      "solution": "Assertion (A) is true because a convex mirror always diverges incident rays so the image forms virtually behind the mirror.\nReason (R) is also true under the New Cartesian Sign Convention, but having a positive focal length is a convention rather than the physical reason why reflected rays diverge to form a virtual image.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q33",
@@ -253,7 +267,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/2/1–3)",
-      "keyNote": "For a convex mirror, both principal focus F and virtual image lie behind the mirror (along +x axis), so both f and v are positive (+, +)."
+      "keyNote": "For a convex mirror, both principal focus F and virtual image lie behind the mirror (along +x axis), so both f and v are positive (+, +).",
+      "solution": "For a convex mirror, both the principal focus ($F$) and the virtual image of an object at infinity lie behind the mirror (to the right of the pole, along the $+x$-axis).\nBy the New Cartesian Sign Convention, both $f$ and $v$ are positive ($+, +$).\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q34",
@@ -269,7 +284,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/6/2)",
-      "keyNote": "f = –30 cm; m = –v/u = +2 $\\Rightarrow$ v = –2u. Using 1/v + 1/u = 1/f: 1/(–2u) + 1/u = 1/(–30) $\\Rightarrow$ 1/(2u) = –1/30 $\\Rightarrow$ u = –15 cm."
+      "keyNote": "f = –30 cm; m = –v/u = +2 $\\Rightarrow$ v = –2u. Using 1/v + 1/u = 1/f: 1/(–2u) + 1/u = 1/(–30) $\\Rightarrow$ 1/(2u) = –1/30 $\\Rightarrow$ u = –15 cm.",
+      "solution": "For a concave mirror with $R = 60\\text{ cm}$, focal length $f = -\\frac{R}{2} = -30\\text{ cm}$.\nGiven $m = -\\frac{v}{u} = +2 \\Rightarrow v = -2u$.\nSubstituting into $\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$: $\\frac{1}{-2u} + \\frac{1}{u} = \\frac{1}{-30} \\Rightarrow \\frac{1}{2u} = -\\frac{1}{30} \\Rightarrow u = -15\\text{ cm}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q35",
@@ -285,7 +301,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/S/1–3)",
-      "keyNote": "For m = –1, both object and real image lie at the centre of curvature C (2f = 100 cm), so the distance between them is zero."
+      "keyNote": "For m = –1, both object and real image lie at the centre of curvature C (2f = 100 cm), so the distance between them is zero.",
+      "solution": "A real image of magnification $m = -1$ (same size, inverted) is formed by a concave mirror when the object is placed at the centre of curvature $C$ ($u = -2f = -100\\text{ cm}$).\nThe image is also formed at the exact same point $C$ ($v = -100\\text{ cm}$), so the distance between the object and its image is $0$.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q36",
@@ -301,7 +318,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/2/1–3)",
-      "keyNote": "u = –30 cm, v = –60 cm $\\Rightarrow$ 1/f = 1/(–60) + 1/(–30) = –3/60 = –1/20 $\\Rightarrow$ f = –20 cm."
+      "keyNote": "u = –30 cm, v = –60 cm $\\Rightarrow$ 1/f = 1/(–60) + 1/(–30) = –3/60 = –1/20 $\\Rightarrow$ f = –20 cm.",
+      "solution": "By sign convention for a concave mirror, $u = -30\\text{ cm}$ and real image distance $v = -60\\text{ cm}$.\nUsing the mirror formula: $\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u} = \\frac{1}{-60} + \\frac{1}{-30} = \\frac{-1 - 2}{60} = -\\frac{3}{60} = -\\frac{1}{20}$.\nThus $f = -20\\text{ cm}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q37",
@@ -317,7 +335,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/3/3)",
-      "keyNote": "For a convex mirror, u = –f and focal length = +f $\\Rightarrow$ 1/v = 1/f – 1/(–f) = 2/f $\\Rightarrow$ v = +f/2 (behind the mirror)."
+      "keyNote": "For a convex mirror, u = –f and focal length = +f $\\Rightarrow$ 1/v = 1/f – 1/(–f) = 2/f $\\Rightarrow$ v = +f/2 (behind the mirror).",
+      "solution": "For a convex mirror, focal length is $+f$ and the object distance is $u = -f$.\nUsing $\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$: $\\frac{1}{v} = \\frac{1}{f} - \\frac{1}{-f} = \\frac{2}{f} \\Rightarrow v = +\\frac{f}{2}$.\nThe positive sign shows the image forms behind the mirror at distance $f/2$.\nHence, option (D) is correct."
     },
     {
       "id": "ch09-q38",
@@ -333,7 +352,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/S/1)",
-      "keyNote": "Same-sized real image in front of a concave mirror forms at C (R = 20 cm), so f = –R/2 = –10 cm."
+      "keyNote": "Same-sized real image in front of a concave mirror forms at C (R = 20 cm), so f = –R/2 = –10 cm.",
+      "solution": "Since a $5\\text{ cm}$ rod produces a $5\\text{ cm}$ real image in front of the concave mirror, both object and image lie at the centre of curvature ($R = 20\\text{ cm}$).\nBy sign convention for a concave mirror, $f = -\\frac{R}{2} = -\\frac{20}{2} = -10\\text{ cm}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch09-q39",
@@ -349,7 +369,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/2/1–3)",
-      "keyNote": "Negative magnification signifies a real, inverted image; a concave mirror gives |m| > 1 when the object is between F and C."
+      "keyNote": "Negative magnification signifies a real, inverted image; a concave mirror gives |m| > 1 when the object is between F and C.",
+      "solution": "Negative magnification ($m < 0$) corresponds to a real and inverted image.\nA concave mirror produces a real, magnified image ($|m| > 1$, so $m < -1$) when the object is placed between $F$ and $C$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q40",
@@ -367,7 +388,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2026",
-      "keyNote": "A is true (u = –26 cm, f = +26 cm $\\Rightarrow$ 1/v = 1/26 – 1/(–26) = 2/26 $\\Rightarrow$ v = +13 cm, not $\\infty$); hence R is false."
+      "keyNote": "A is true (u = –26 cm, f = +26 cm $\\Rightarrow$ 1/v = 1/26 – 1/(–26) = 2/26 $\\Rightarrow$ v = +13 cm, not $\\infty$); hence R is false.",
+      "solution": "For a convex mirror, $u = -26\\text{ cm}$ and $f = +26\\text{ cm}$.\nUsing the mirror formula: $\\frac{1}{v} = \\frac{1}{f} - \\frac{1}{u} = \\frac{1}{26} - \\frac{1}{-26} = \\frac{2}{26} = \\frac{1}{13} \\Rightarrow v = +13\\text{ cm}$ (not $\\infty$).\nThus Assertion (A) is true, while Reason (R) is false.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q53",
@@ -383,7 +405,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/3)",
-      "keyNote": "n = c / v = (3 $\\times$ 10$^{8}$) / (2.25 $\\times$ 10$^{8}$) = 300 / 225 = 4/3."
+      "keyNote": "n = c / v = (3 $\\times$ 10$^{8}$) / (2.25 $\\times$ 10$^{8}$) = 300 / 225 = 4/3.",
+      "solution": "Absolute refractive index of a medium is $n = \\frac{c}{v}$.\n$n = \\frac{3 \\times 10^8}{2.25 \\times 10^8} = \\frac{300}{225} = \\frac{4}{3}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q54",
@@ -399,7 +422,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/4/1–3), 2025 (31/3/1, 2)",
-      "keyNote": "c = n———g $\\times$ v———g = (3/2) $\\times$ 2 $\\times$ 10$^{8}$ = 3 $\\times$ 10$^{8}$ m/s; hence v———w = c / n———w = (3 $\\times$ 10$^{8}$) / (4/3) = (9/4) $\\times$ 10$^{8}$ m/s."
+      "keyNote": "c = n———g $\\times$ v———g = (3/2) $\\times$ 2 $\\times$ 10$^{8}$ = 3 $\\times$ 10$^{8}$ m/s; hence v———w = c / n———w = (3 $\\times$ 10$^{8}$) / (4/3) = (9/4) $\\times$ 10$^{8}$ m/s.",
+      "solution": "From $n_g = \\frac{c}{v_g}$, the speed of light in vacuum is $c = n_g v_g = \\frac{3}{2} \\times 2 \\times 10^8 = 3 \\times 10^8\\text{ m/s}$.\nSpeed of light in water is $v_w = \\frac{c}{n_w} = \\frac{3 \\times 10^8}{4/3} = \\frac{9}{4} \\times 10^8\\text{ m/s}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q55",
@@ -415,7 +439,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/5/1–3), 2025 (31/S/2)",
-      "keyNote": "Red light has the longest wavelength and highest speed in glass, so glass has the minimum refractive index for red light."
+      "keyNote": "Red light has the longest wavelength and highest speed in glass, so glass has the minimum refractive index for red light.",
+      "solution": "Refractive index $n = c/v$ is inversely proportional to the speed of light in glass.\nRed light has the longest visible wavelength and travels fastest in glass, so the refractive index of glass is minimum for red light.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q56",
@@ -431,7 +456,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/2/1–3)",
-      "keyNote": "n———YX = n———Y / n———X = (4/3) / (6/5) = 20/18 = 10/9."
+      "keyNote": "n———YX = n———Y / n———X = (4/3) / (6/5) = 20/18 = 10/9.",
+      "solution": "The refractive index of medium $Y$ with respect to medium $X$ is:\n$n_{YX} = \\frac{n_Y}{n_X} = \\frac{4/3}{6/5} = \\frac{4}{3} \\times \\frac{5}{6} = \\frac{20}{18} = \\frac{10}{9}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q57",
@@ -447,7 +473,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "Refraction through two parallel faces of a rectangular glass slab produces an emergent ray parallel to the incident ray, shifted laterally."
+      "keyNote": "Refraction through two parallel faces of a rectangular glass slab produces an emergent ray parallel to the incident ray, shifted laterally.",
+      "solution": "When a parallel beam of light strikes a rectangular glass slab obliquely, refraction at its two opposite parallel faces makes the emergent ray parallel to the incident ray but laterally displaced.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q58",
@@ -465,7 +492,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/7/1 Re-Exam)",
-      "keyNote": "Both A and R are true, and R explains A via Snell's law: r varies with i so that sin i / sin r remains constant for a given pair of media."
+      "keyNote": "Both A and R are true, and R explains A via Snell's law: r varies with i so that sin i / sin r remains constant for a given pair of media.",
+      "solution": "Assertion (A) is true because the angle of refraction $r$ varies whenever the angle of incidence $i$ changes.\nReason (R) is true and directly explains (A): by Snell's law, $\\frac{\\sin i}{\\sin r} = \\text{constant}$ for a given pair of media, so $r$ must change with $i$ to keep the sine ratio constant.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q59",
@@ -483,7 +511,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE SQP 2027",
-      "keyNote": "Both A and R are true, and R directly explains why rays from a submerged coin appear to come from a shallower point when viewed from air."
+      "keyNote": "Both A and R are true, and R directly explains why rays from a submerged coin appear to come from a shallower point when viewed from air.",
+      "solution": "Assertion (A) is true because a coin at the bottom of a water tank appears raised above its actual depth.\nReason (R) is true and directly explains (A): light rays emerging from denser water into rarer air bend away from the normal, so when traced backward they intersect at a shallower apparent point.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q81",
@@ -499,7 +528,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/C/1–3)",
-      "keyNote": "An object beyond 2F1 of a convex lens forms a real, inverted and diminished image between F2 and 2F2."
+      "keyNote": "An object beyond 2F1 of a convex lens forms a real, inverted and diminished image between F2 and 2F2.",
+      "solution": "When an object is placed beyond $2F_1$ of a convex lens, the refracted rays converge between $F_2$ and $2F_2$ on the opposite side.\nThe resulting image is real, inverted, and diminished.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q82",
@@ -515,7 +545,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/1/1–3)",
-      "keyNote": "A convex lens forms a real, inverted, same-sized image on a screen when the object is placed at 2F."
+      "keyNote": "A convex lens forms a real, inverted, same-sized image on a screen when the object is placed at 2F.",
+      "solution": "A convex lens produces a real, inverted image of the exact same size as the object on a screen when the object is placed at $2F$ (twice the focal length).\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q83",
@@ -531,7 +562,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/5/1–3)",
-      "keyNote": "The uncovered lower half still refracts rays from the entire object to form a complete image, but with reduced brightness (intensity)."
+      "keyNote": "The uncovered lower half still refracts rays from the entire object to form a complete image, but with reduced brightness (intensity).",
+      "solution": "Every part of a convex lens refracts rays from the entire object to form the complete image.\nCovering the upper half with black paper still allows the lower half to form a full-sized image, but with fewer rays passing through, so the brightness (intensity) of the image decreases.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q84",
@@ -547,7 +579,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "A real image of magnification –1 is formed by a convex lens at u = 2f = 2 $\\times$ 20 cm = 40 cm."
+      "keyNote": "A real image of magnification –1 is formed by a convex lens at u = 2f = 2 $\\times$ 20 cm = 40 cm.",
+      "solution": "A real image of magnification $m = -1$ is formed on a screen by a convex lens when the object is placed at $u = 2f$.\nFor $f = 20\\text{ cm}$, the object distance is $2 \\times 20 = 40\\text{ cm}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q85",
@@ -563,7 +596,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/1/1–3)",
-      "keyNote": "Same-sized real image occurs at 2f: u = –2f = –30 cm and v = +2f = +30 cm."
+      "keyNote": "Same-sized real image occurs at 2f: u = –2f = –30 cm and v = +2f = +30 cm.",
+      "solution": "A same-sized real image is formed by a convex lens when the object is at $2F_1$ and the image forms at $2F_2$.\nWith $f = 15\\text{ cm}$ and New Cartesian Sign Convention, $u = -2f = -30\\text{ cm}$ and $v = +2f = +30\\text{ cm}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch09-q86",
@@ -579,7 +613,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/5/1–3)",
-      "keyNote": "Focal length f = 25 cm; to obtain a virtual image with a convex lens, the object must be placed at u < f (20 cm < 25 cm)."
+      "keyNote": "Focal length f = 25 cm; to obtain a virtual image with a convex lens, the object must be placed at u < f (20 cm < 25 cm).",
+      "solution": "Parallel rays from the sun converge at the principal focus, so the focal length of the convex lens is $f = 25\\text{ cm}$.\nTo obtain a virtual image, the object must be placed within the focal length ($u < 25\\text{ cm}$), which matches $20\\text{ cm}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch09-q87",
@@ -595,7 +630,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2027",
-      "keyNote": "Parallel rays from the sun converge at the principal focus as the smallest, sharpest bright spot; its distance from the lens equals f."
+      "keyNote": "Parallel rays from the sun converge at the principal focus as the smallest, sharpest bright spot; its distance from the lens equals f.",
+      "solution": "Rays from the distant sun arrive virtually parallel to the principal axis and converge at the principal focus of a convex lens.\nAdjusting the lens above paper until the smallest, sharpest bright spot forms locates the focus precisely; its distance from the optical centre equals the focal length $f$.\nHence, option (B) is correct."
     }
   ]
 }

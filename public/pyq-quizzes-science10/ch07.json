@@ -25,7 +25,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/1/1)",
-      "keyNote": "Rose is vegetatively propagated by stem cuttings, not by roots."
+      "keyNote": "Rose is vegetatively propagated by stem cuttings, not by roots.",
+      "solution": "Bryophyllum propagates vegetatively by leaf buds, potato by underground stem tubers, and money-plant by stem cuttings.\nRose is also propagated vegetatively through stem cuttings or grafting—not through roots—so (D) is incorrect.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q02",
@@ -42,7 +43,8 @@
       "correctIndex": 3,
       "source": "CBSE 2023 (31/6/1,2)",
       "keyNote": "Nuclear division (I$\\rightarrow$II$\\rightarrow$III) is followed by longitudinal cytoplasmic cleavage from the flagellar end (V) to near-complete separation (IV).",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_351.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_351.webp",
+      "solution": "Leishmania undergoes binary fission along a definite longitudinal orientation relative to its whip-like flagellum.\nFirst the nucleus elongates and divides (I $\\rightarrow$ II $\\rightarrow$ III), then the cytoplasm constricts longitudinally from the flagellar end (V) until two daughter cells nearly separate (IV).\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q03",
@@ -58,7 +60,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/6/3)",
-      "keyNote": "Hyphae are the non-reproductive thread-like structures of bread mould (Rhizopus); sporangia are the blob-like reproductive structures."
+      "keyNote": "Hyphae are the non-reproductive thread-like structures of bread mould (Rhizopus); sporangia are the blob-like reproductive structures.",
+      "solution": "In bread mould (Rhizopus), the non-reproductive thread-like filaments that spread over moist bread are called hyphae.\nThe tiny blob-on-a-stick reproductive structures at their tips are sporangia.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q04",
@@ -74,7 +77,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/1/1–3)",
-      "keyNote": "The malarial parasite Plasmodium divides into many daughter cells simultaneously by multiple fission."
+      "keyNote": "The malarial parasite Plasmodium divides into many daughter cells simultaneously by multiple fission.",
+      "solution": "The malarial parasite Plasmodium divides its nucleus repeatedly inside a single parent cell and then breaks into many daughter cells simultaneously.\nThis mode of asexual reproduction is called multiple fission.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q05",
@@ -91,7 +95,8 @@
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/1)",
       "keyNote": "The diagram shows Hydra developing an outgrowth (bud) that matures and detaches as a new individual.",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_478.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_478.webp",
+      "solution": "The diagram shows Hydra using regenerative cells to grow a small lateral outgrowth (bud) at one specific site.\nOnce mature, the bud detaches from the parent body to live as an independent individual—this process is budding.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q06",
@@ -108,7 +113,8 @@
       "correctIndex": 3,
       "source": "CBSE 2024 (31/2/2)",
       "keyNote": "The diagram shows hyphae and sporangia releasing spores, characteristic of Rhizopus (bread mould).",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_511.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_511.webp",
+      "solution": "The diagram depicts thread-like hyphae bearing upright stalks topped with spore-filled sporangia that burst to release spores.\nThis is the characteristic structure of Rhizopus (bread mould).\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q07",
@@ -125,7 +131,8 @@
       "correctIndex": 3,
       "source": "CBSE 2024 (31/2/3)",
       "keyNote": "Bryophyllum produces adventitious buds in the notches along its leaf margin for vegetative propagation.",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_525.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_525.webp",
+      "solution": "The leaf shown bears small plantlets developing from adventitious buds along the notches of its margin.\nThis mode of vegetative propagation by leaves is characteristic of Bryophyllum.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q08",
@@ -141,7 +148,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/3/2)",
-      "keyNote": "Amoeba is unicellular while Hydra and Spirogyra are multicellular, and all three reproduce asexually."
+      "keyNote": "Amoeba is unicellular while Hydra and Spirogyra are multicellular, and all three reproduce asexually.",
+      "solution": "Amoeba is unicellular while Hydra and Spirogyra are multicellular, so neither (A) nor (B) holds for all three.\nAll three reproduce asexually (Amoeba by binary fission, Hydra by budding/regeneration, and Spirogyra by fragmentation).\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q09",
@@ -157,7 +165,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/4/1,2)",
-      "keyNote": "Sugarcane, roses and grapes are commonly propagated vegetatively (mustard and papaya are grown from seeds)."
+      "keyNote": "Sugarcane, roses and grapes are commonly propagated vegetatively (mustard and papaya are grown from seeds).",
+      "solution": "Sugarcane, roses, and grapes are routinely propagated vegetatively using stem cuttings or layering.\nMustard and papaya are grown from seeds, ruling out options (B), (C), and (D).\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q10",
@@ -173,7 +182,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/5/1–3)",
-      "keyNote": "Abundant spores along with moisture and nutrients in bread enable rapid germination and spread of Rhizopus."
+      "keyNote": "Abundant spores along with moisture and nutrients in bread enable rapid germination and spread of Rhizopus.",
+      "solution": "Rhizopus spreads rapidly on moist bread because sporangia release a very large number of hardy spores (i) that germinate quickly when moisture and nutrients are available in the bread (ii).\nLow temperature slows fungal growth, and hyphae develop only after spores germinate.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q11",
@@ -189,7 +199,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/2/1)",
-      "keyNote": "Buds formed in the leaf-margin notches of Bryophyllum fall on moist soil and develop into new plants."
+      "keyNote": "Buds formed in the leaf-margin notches of Bryophyllum fall on moist soil and develop into new plants.",
+      "solution": "Bryophyllum develops vegetative buds in the notches along its leaf margins.\nWhen a leaf falls onto moist soil, these buds grow into independent new plants.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q12",
@@ -205,7 +216,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/2/2)",
-      "keyNote": "Vegetative propagation is asexual and produces genetically similar offspring with minimal variation."
+      "keyNote": "Vegetative propagation is asexual and produces genetically similar offspring with minimal variation.",
+      "solution": "Vegetative propagation allows earlier flowering/fruiting, propagation of seedless plants, and production of genetically identical offspring.\nBecause it is an asexual process involving a single parent, offspring show minimal—not more—variations compared to the parent, making (C) incorrect.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q13",
@@ -221,7 +233,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "Spirogyra breaks into fragments upon maturation (fragmentation), whereas Planaria regrows from cut body parts (regeneration)."
+      "keyNote": "Spirogyra breaks into fragments upon maturation (fragmentation), whereas Planaria regrows from cut body parts (regeneration).",
+      "solution": "Spirogyra filaments simply break into smaller pieces upon maturation, each growing into a new individual (fragmentation).\nPlanaria can be cut into pieces and each piece regrows the missing body parts using specialised cells (regeneration).\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q14",
@@ -265,7 +278,8 @@
             "5. Budding"
           ]
         ]
-      }
+      },
+      "solution": "Matching each organism with its mode of asexual reproduction:\nP. Leishmania $\\rightarrow$ Binary Fission (3); Q. Spirogyra $\\rightarrow$ Fragmentation (4); R. Planaria $\\rightarrow$ Regeneration (1); S. Plasmodium $\\rightarrow$ Multiple Fission (2).\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q15",
@@ -282,7 +296,8 @@
       "correctIndex": 3,
       "source": "CBSE 2026 (31/1/1)",
       "keyNote": "The diagram depicts an Amoeba undergoing nuclear division followed by cytoplasmic division into two daughter cells (binary fission).",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1091.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1091.webp",
+      "solution": "The diagram shows an Amoeba elongating its nucleus, dividing the nucleus into two, and splitting the cytoplasm into two identical daughter cells.\nThis process is binary fission.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q16",
@@ -298,7 +313,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/1/1–3)",
-      "keyNote": "Leishmania is unicellular while Spirogyra and Hydra are multicellular, and all three reproduce asexually."
+      "keyNote": "Leishmania is unicellular while Spirogyra and Hydra are multicellular, and all three reproduce asexually.",
+      "solution": "Leishmania is unicellular whereas Spirogyra and Hydra are multicellular, eliminating (B) and (C).\nAll three reproduce asexually (binary fission, fragmentation, and budding respectively).\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q17",
@@ -314,7 +330,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2024; CBSE 2026 (31/1/2)",
-      "keyNote": "Banana has lost the capacity to produce viable seeds and is grown vegetatively to retain parental traits."
+      "keyNote": "Banana has lost the capacity to produce viable seeds and is grown vegetatively to retain parental traits.",
+      "solution": "Banana plants have lost the ability to produce viable seeds.\nVegetative propagation produces new banana plants that are genetically similar to the existing parent plants.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q18",
@@ -330,7 +347,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/2/1–3)",
-      "keyNote": "Mature Spirogyra filaments simply break into smaller pieces (fragments), each growing into a new individual."
+      "keyNote": "Mature Spirogyra filaments simply break into smaller pieces (fragments), each growing into a new individual.",
+      "solution": "Spirogyra has a simple filamentous body organisation without complex tissues.\nUpon maturation, its filaments break up into smaller fragments, and each fragment grows into a new individual (asexual fragmentation).\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q19",
@@ -346,7 +364,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/5/2)",
-      "keyNote": "Yeast reproduces asexually by budding, where a small outgrowth develops on the parent cell and detaches."
+      "keyNote": "Yeast reproduces asexually by budding, where a small outgrowth develops on the parent cell and detaches.",
+      "solution": "Yeast is a unicellular fungus that reproduces asexually by budding: a small bud grows out from the parent cell, receives a daughter nucleus, and detaches.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q20",
@@ -363,7 +382,8 @@
       "correctIndex": 2,
       "source": "CBSE 2024 (31/S/1,2)",
       "keyNote": "A indicates the thread-like hyphae and B indicates the blob-like sporangium containing spores.",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1426.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1426.webp",
+      "solution": "In the diagram of bread mould (Rhizopus), A labels the thread-like hyphae growing on the bread and B labels the knob-like sporangium that produces spores.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q21",
@@ -379,7 +399,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/C/1–3)",
-      "keyNote": "Yeast reproduces by budding, forming a small bud (outgrowth) on the parent cell that grows into a new individual."
+      "keyNote": "Yeast reproduces by budding, forming a small bud (outgrowth) on the parent cell that grows into a new individual.",
+      "solution": "Development of a small outgrowth (bud) on the parent body that matures into a new individual is budding.\nAmong the choices, yeast reproduces by budding (Amoeba and Paramecium use binary fission; Rhizopus uses spore formation).\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q22",
@@ -397,7 +418,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/2/1–3)",
-      "keyNote": "Both are true and R explains why the daughter bacteria are almost (not 100%) identical due to minor DNA-copying variations."
+      "keyNote": "Both are true and R explains why the daughter bacteria are almost (not 100%) identical due to minor DNA-copying variations.",
+      "solution": "Assertion (A) is true because repeated binary fission yields daughter bacteria that are very similar, though not 100% identical.\nReason (R) is true and directly explains (A): biochemical DNA copying is not completely exact, introducing tiny variations each generation.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q23",
@@ -415,7 +437,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/3/1,3)",
-      "keyNote": "Both are true; since DNA comes from a single parent without gamete fusion, offspring are genetically similar."
+      "keyNote": "Both are true; since DNA comes from a single parent without gamete fusion, offspring are genetically similar.",
+      "solution": "Assertion (A) is true because offspring formed by asexual reproduction closely resemble their parent genetically.\nReason (R) is true and explains (A): a single parent copies its own DNA directly without gamete fusion or recombination.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q24",
@@ -433,7 +456,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/4/1,3)",
-      "keyNote": "A is true, but R is false because DNA replication produces copies that are very similar to the original DNA."
+      "keyNote": "A is true, but R is false because DNA replication produces copies that are very similar to the original DNA.",
+      "solution": "Assertion (A) is true because asexual reproduction produces minimal variation.\nReason (R) is false because DNA replication produces copies that are very similar (not dissimilar) to the original DNA.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q25",
@@ -451,7 +475,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/4/2)",
-      "keyNote": "A is false (reproduction is not essential to keep an individual alive, only for species continuity); R is true."
+      "keyNote": "A is false (reproduction is not essential to keep an individual alive, only for species continuity); R is true.",
+      "solution": "Assertion (A) is false because unlike nutrition, respiration, or excretion, reproduction is not required to keep an individual organism alive—it is needed only for the continuity of a species.\nReason (R) is true because reproduction involves copying DNA and creating additional cellular apparatus.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q26",
@@ -469,7 +494,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/5/2)",
-      "keyNote": "Both are true and R directly explains why asexually produced bacteria are very similar with only minor variations."
+      "keyNote": "Both are true and R directly explains why asexually produced bacteria are very similar with only minor variations.",
+      "solution": "Assertion (A) is true because bacteria produced asexually by binary fission are closely similar.\nReason (R) is true and directly explains (A): only minor differences arise from small inaccuracies during DNA replication.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q27",
@@ -487,7 +513,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/8/1 (Re-Exam))",
-      "keyNote": "Both statements are true, but R merely lists examples rather than explaining the specialised-cell mechanism of regeneration."
+      "keyNote": "Both statements are true, but R merely lists examples rather than explaining the specialised-cell mechanism of regeneration.",
+      "solution": "Assertion (A) is true because regeneration allows certain organisms to grow into complete individuals from cut body parts.\nReason (R) is also true (Hydra and Planaria show regeneration), but listing examples does not explain how specialised regenerative cells carry out the process.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q28",
@@ -505,7 +532,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/C/3)",
-      "keyNote": "Both are true; R explains how variations arise during DNA copying, not why variations aid species survival in changing niches."
+      "keyNote": "Both are true; R explains how variations arise during DNA copying, not why variations aid species survival in changing niches.",
+      "solution": "Assertion (A) is true because variations help some individuals survive if environmental conditions change drastically.\nReason (R) is also true (biochemical DNA copying introduces small inaccuracies), but it explains the source of variations rather than why variations help a species survive over time.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q55",
@@ -521,7 +549,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/2/1–3)",
-      "keyNote": "Papaya and watermelon bear unisexual flowers (either stamen or pistil); hibiscus and mustard are bisexual."
+      "keyNote": "Papaya and watermelon bear unisexual flowers (either stamen or pistil); hibiscus and mustard are bisexual.",
+      "solution": "Unisexual flowers contain either stamens or a pistil, not both.\nWatermelon and papaya bear unisexual flowers, whereas hibiscus and mustard bear bisexual flowers.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q56",
@@ -537,7 +566,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/4/1,2); CBSE 2026 (31/3/2)",
-      "keyNote": "Meiosis halves the chromosome number in germ cells (gametes), so fusion of male and female gametes restores the original diploid count."
+      "keyNote": "Meiosis halves the chromosome number in germ cells (gametes), so fusion of male and female gametes restores the original diploid count.",
+      "solution": "During gamete formation (meiosis), the chromosome number is halved from diploid ($2n$) to haploid ($n$).\nWhen male and female gametes fuse at fertilisation, the original chromosome number ($n + n = 2n$) is restored in the zygote.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q57",
@@ -554,7 +584,8 @@
       "correctIndex": 2,
       "source": "CBSE 2023 (31/6/1–3)",
       "keyNote": "Only flowers with an ovary (pistil) can form fruit: X is bisexual and Y is pistillate (female), whereas Z has only stamens.",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_354.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_354.webp",
+      "solution": "A fruit develops from the fertilised ovary of a pistil.\nIn the figure, flower X is bisexual (has both stamens and pistil) and flower Y has a pistil, whereas flower Z has only stamens (no ovary).\nTherefore only X and Y can develop into fruits.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q58",
@@ -570,7 +601,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/1/1–3)",
-      "keyNote": "Statements (i), (ii) and (iv) are true; (iii) is false because human reproductive cells (gametes) have unpaired (haploid) chromosomes."
+      "keyNote": "Statements (i), (ii) and (iv) are true; (iii) is false because human reproductive cells (gametes) have unpaired (haploid) chromosomes.",
+      "solution": "Chromosomes are thread-like nuclear structures (ii) that carry hereditary information (i) and separate accurately during cell division (iv).\nStatement (iii) is false because human reproductive cells (gametes) are haploid ($23$ unpaired chromosomes), not paired.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q59",
@@ -586,7 +618,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/3/1,2; 31/4/3)",
-      "keyNote": "Brightly coloured petals attract insect pollinators to the flower."
+      "keyNote": "Brightly coloured petals attract insect pollinators to the flower.",
+      "solution": "Petals are brightly coloured (and often scented) specifically to attract insects and other animal pollinators to the flower.\nSepals mainly protect the flower in the bud stage.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q60",
@@ -602,7 +635,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/3/3)",
-      "keyNote": "Combining DNA from two different individuals of the same species generates novel combinations of variations."
+      "keyNote": "Combining DNA from two different individuals of the same species generates novel combinations of variations.",
+      "solution": "Sexual reproduction combines DNA from two different individuals of the same species, creating fresh combinations of alleles and greater genetic variation in offspring.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q61",
@@ -618,7 +652,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/4/1–3)",
-      "keyNote": "Cotyledons store reserve food material to nourish the developing embryo during seed germination."
+      "keyNote": "Cotyledons store reserve food material to nourish the developing embryo during seed germination.",
+      "solution": "Cotyledons (seed leaves) store reserve food material that nourishes the growing radicle and plumule during seed germination.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q62",
@@ -634,7 +669,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/1/1–3)",
-      "keyNote": "Bisexual flowers have both stamen and pistil and can undergo either self-pollination or cross-pollination."
+      "keyNote": "Bisexual flowers have both stamen and pistil and can undergo either self-pollination or cross-pollination.",
+      "solution": "A bisexual flower contains both male (stamen) and female (pistil) reproductive parts (i).\nBecause both organs are present, it can undergo either self-pollination or cross-pollination (iii) and can produce fruits on its own.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q63",
@@ -650,7 +686,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/2/3)",
-      "keyNote": "From top to base, the pistil comprises stigma (top), elongated style (middle), swollen ovary (base), and ovules inside the ovary."
+      "keyNote": "From top to base, the pistil comprises stigma (top), elongated style (middle), swollen ovary (base), and ovules inside the ovary.",
+      "solution": "From top to bottom, the female reproductive part (pistil/carpel) consists of the terminal sticky stigma, the elongated middle style, the swollen basal ovary, and the ovules enclosed inside the ovary.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q64",
@@ -666,7 +703,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/4/1,3)",
-      "keyNote": "Pollen grains containing male germ cells are produced inside the anther of the stamen."
+      "keyNote": "Pollen grains containing male germ cells are produced inside the anther of the stamen.",
+      "solution": "In a flowering plant, the anther at the tip of the stamen produces pollen grains, which contain the male gametes (germ cells).\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q65",
@@ -682,7 +720,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/4/2)",
-      "keyNote": "Both male and female germ cells (gametes) are formed by meiosis and carry half the chromosome number and DNA content."
+      "keyNote": "Both male and female germ cells (gametes) are formed by meiosis and carry half the chromosome number and DNA content.",
+      "solution": "Both male and female germ cells (gametes) are formed by meiosis and carry half the chromosome number and half the DNA amount of normal somatic body cells.\nWhen they fuse, the zygote regains the full diploid complement.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q66",
@@ -698,7 +737,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/6/2)",
-      "keyNote": "Plumule is the future shoot (grows upward) and radicle is the future root (grows downward)."
+      "keyNote": "Plumule is the future shoot (grows upward) and radicle is the future root (grows downward).",
+      "solution": "In a germinating seed, the radicle grows downward to form the future root and the plumule grows upward to form the future shoot.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q67",
@@ -714,7 +754,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/3/3)",
-      "keyNote": "Pollination leads to fertilization (zygote), which divides to form an embryo inside the ovule that develops into a seed."
+      "keyNote": "Pollination leads to fertilization (zygote), which divides to form an embryo inside the ovule that develops into a seed.",
+      "solution": "Sexual reproduction in flowering plants proceeds in the order: transfer of pollen (Pollination) $\\rightarrow$ fusion of gametes (Fertilization) $\\rightarrow$ division of zygote to form an Embryo $\\rightarrow$ development of the ovule into a Seed.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q68",
@@ -731,7 +772,8 @@
       "correctIndex": 3,
       "source": "CBSE 2026 (31/4/1–3)",
       "keyNote": "Part `P' labels the ovules inside the ovary; since ovules develop into seeds after fertilization, removing `P' prevents seed formation.",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1292.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1292.webp",
+      "solution": "In the flower diagram, part P points to the ovules inside the ovary.\nAfter fertilisation, ovules develop into seeds, so removing part P prevents seed formation.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q69",
@@ -747,7 +789,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/S/1–3)",
-      "keyNote": "Meiosis in pollen mother cells of the anther produces haploid pollen grains."
+      "keyNote": "Meiosis in pollen mother cells of the anther produces haploid pollen grains.",
+      "solution": "In flowering plants, meiosis in reproductive cells of the anther produces haploid pollen grains.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q70",
@@ -764,7 +807,8 @@
       "correctIndex": 1,
       "source": "CBSE SQP 2023",
       "keyNote": "B and D depict cross-pollination between two different plants, generating maximum genetic variation (A and C are self-pollination).",
-      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1622.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch07/fig_1622.webp",
+      "solution": "Arrows A and C show self-pollination (within the same flower or between flowers of the same plant), which produces limited variation.\nArrows B and D show cross-pollination between two separate plants, mixing genes from two parents and yielding maximum variation.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q71",
@@ -780,7 +824,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2027",
-      "keyNote": "Removing anthers prevents self-pollination and bagging prevents cross-pollination; without fertilization, no seeds or fruits form."
+      "keyNote": "Removing anthers prevents self-pollination and bagging prevents cross-pollination; without fertilization, no seeds or fruits form.",
+      "solution": "Removing the immature anthers eliminates self-pollination, and covering the bud with a paper bag blocks pollen from other flowers (cross-pollination).\nBecause neither pollination nor fertilisation can occur, the flowers will not produce any seeds or fruits.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q72",
@@ -798,7 +843,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE SQP 2024",
-      "keyNote": "Both are true; sexual reproduction generates greater variation, which increases adaptability and survival probability."
+      "keyNote": "Both are true; sexual reproduction generates greater variation, which increases adaptability and survival probability.",
+      "solution": "Assertion (A) is true because sexually reproduced organisms generally have a higher probability of surviving environmental changes than asexually reproduced clones.\nReason (R) is true and directly explains (A): sexual reproduction generates greater genetic variation, giving some individuals survival advantages.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q98",
@@ -814,7 +860,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/1/3)",
-      "keyNote": "Vas deferens is a male reproductive duct that carries sperms from the testis."
+      "keyNote": "Vas deferens is a male reproductive duct that carries sperms from the testis.",
+      "solution": "The ovary, uterus, and fallopian tube (oviduct) are parts of the human female reproductive system.\nThe vas deferens is a male reproductive duct that transports sperms from the testis.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q99",
@@ -830,7 +877,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/4/1–3)",
-      "keyNote": "Fusion of a haploid sperm (23) and a haploid egg (23) restores the diploid number of 46 chromosomes in the human zygote."
+      "keyNote": "Fusion of a haploid sperm (23) and a haploid egg (23) restores the diploid number of 46 chromosomes in the human zygote.",
+      "solution": "A human sperm carries $23$ chromosomes and a human egg carries $23$ chromosomes.\nTheir fusion during fertilisation produces a diploid zygote with $23 + 23 = 46$ chromosomes.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q100",
@@ -846,7 +894,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/5/1–3)",
-      "keyNote": "Placental villi provide a very large surface area (not small) for the exchange of glucose, oxygen and wastes."
+      "keyNote": "Placental villi provide a very large surface area (not small) for the exchange of glucose, oxygen and wastes.",
+      "solution": "The placenta is a disc embedded in the uterine wall with villi on the embryo's side that nourish the embryo from maternal blood.\nThese villi create a very large—not small—surface area for exchange of glucose, oxygen, and wastes, making (C) incorrect.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q101",
@@ -862,7 +911,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/2/1–3)",
-      "keyNote": "Meiosis (reduction division) occurs in both primary reproductive organs — ovaries and testes — to form haploid gametes."
+      "keyNote": "Meiosis (reduction division) occurs in both primary reproductive organs — ovaries and testes — to form haploid gametes.",
+      "solution": "Reduction division (meiosis), which halves the chromosome number to produce haploid gametes, takes place in both primary reproductive organs: the ovary (producing eggs) and the testis (producing sperms).\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q102",
@@ -906,7 +956,8 @@
             "(v) Cervix"
           ]
         ]
-      }
+      },
+      "solution": "Matching each reproductive function with its site:\n(a) Fertilisation occurs in the oviduct (iii); (b) Implantation occurs in the uterus (ii); (c) Sperms enter via the vagina (i); (d) Embryonic wastes are removed through the placenta (iv).\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q103",
@@ -922,7 +973,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/5/1–3)",
-      "keyNote": "The dividing embryo gets implanted in the thickened lining of the uterus for further development."
+      "keyNote": "The dividing embryo gets implanted in the thickened lining of the uterus for further development.",
+      "solution": "After fertilisation in the oviduct, the dividing embryo travels down and gets implanted in the thickened, blood-rich inner lining of the uterus.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q104",
@@ -940,7 +992,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/6/3)",
-      "keyNote": "Both are true and R explains why testes are located in the scrotum outside the abdominal cavity."
+      "keyNote": "Both are true and R explains why testes are located in the scrotum outside the abdominal cavity.",
+      "solution": "Assertion (A) is true because human testes lie outside the abdominal cavity inside the scrotum.\nReason (R) is true and directly explains (A): sperm formation requires a temperature $2\\text{--}3^{\\circ}\\text{C}$ lower than normal internal body temperature, which the scrotum maintains.\nHence, option (A) is correct."
     },
     {
       "id": "ch07-q105",
@@ -958,7 +1011,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "Both statements are true, but R describes the shape and location of the placenta rather than how villi transfer nutrients."
+      "keyNote": "Both statements are true, but R describes the shape and location of the placenta rather than how villi transfer nutrients.",
+      "solution": "Assertion (A) is true because the developing embryo receives glucose and oxygen from maternal blood via the placenta.\nReason (R) is also true (the placenta is a disc embedded in the uterine wall), but stating its shape and position does not explain how its villi and maternal blood spaces transfer nutrients.\nHence, option (B) is correct."
     },
     {
       "id": "ch07-q126",
@@ -974,7 +1028,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "Syphilis (and gonorrhoea) are bacterial STDs, whereas warts (and HIV-AIDS) are viral STDs."
+      "keyNote": "Syphilis (and gonorrhoea) are bacterial STDs, whereas warts (and HIV-AIDS) are viral STDs.",
+      "solution": "Bacterial STDs include gonorrhoea and syphilis, whereas viral STDs include warts and HIV-AIDS.\nTherefore syphilis (bacterial) and warts (viral) is the correct respective pair.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q127",
@@ -990,7 +1045,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/3/3)",
-      "keyNote": "Gonorrhoea is a bacterial STD; AIDS and warts are viral STDs, while diarrhoea is not an STD."
+      "keyNote": "Gonorrhoea is a bacterial STD; AIDS and warts are viral STDs, while diarrhoea is not an STD.",
+      "solution": "Gonorrhoea is a sexually transmitted disease caused by bacteria.\nAIDS and warts are viral STDs, and diarrhoea is not an STD.\nHence, option (C) is correct."
     },
     {
       "id": "ch07-q128",
@@ -1006,7 +1062,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/7/1 (Re-Exam))",
-      "keyNote": "Gonorrhoea (ii) and syphilis (iv) are bacterial STDs; warts and AIDS are viral."
+      "keyNote": "Gonorrhoea (ii) and syphilis (iv) are bacterial STDs; warts and AIDS are viral.",
+      "solution": "Among the listed STDs, gonorrhoea (ii) and syphilis (iv) are caused by bacteria.\nWarts (i) and AIDS (iii) are caused by viruses.\nHence, option (D) is correct."
     },
     {
       "id": "ch07-q129",
@@ -1022,7 +1079,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2027",
-      "keyNote": "Blocking the vas deferens or oviduct stops gamete transport so sperm and egg cannot meet and fuse (fertilisation is prevented)."
+      "keyNote": "Blocking the vas deferens or oviduct stops gamete transport so sperm and egg cannot meet and fuse (fertilisation is prevented).",
+      "solution": "Blocking the vas deferens (vasectomy) prevents sperm transfer, and blocking the oviduct (tubectomy) prevents the egg from reaching the uterus.\nIn both cases gametes and hormones continue to be produced, but the sperm and egg are prevented from meeting and fusing (fertilisation).\nHence, option (C) is correct."
     }
   ]
 }

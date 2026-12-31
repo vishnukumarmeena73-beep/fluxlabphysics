@@ -25,7 +25,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/1/1–3)",
-      "keyNote": "Absorption of water from unabsorbed food occurs in the large intestine, not in the villi of the small intestine."
+      "keyNote": "Absorption of water from unabsorbed food occurs in the large intestine, not in the villi of the small intestine.",
+      "solution": "The small intestine is the site of complete digestion, receives bile and pancreatic secretions, and varies in length according to diet (longer in herbivores for cellulose).\nHowever, absorption of water from unabsorbed food takes place in the large intestine, not in the villi of the small intestine (which absorb digested nutrients).\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q02",
@@ -41,7 +42,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/2/1–3)",
-      "keyNote": "Exit of food from stomach and exit of waste from anus are regulated by sphincter muscles (NCERT Section 5.2.4)."
+      "keyNote": "Exit of food from stomach and exit of waste from anus are regulated by sphincter muscles (NCERT Section 5.2.4).",
+      "solution": "Sphincter muscles regulate the controlled release of food and waste along the alimentary canal.\nSpecifically, a sphincter muscle regulates the exit of food from the stomach into the small intestine, and the anal sphincter regulates the exit of waste material via the anus.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q03",
@@ -58,7 +60,8 @@
       "correctIndex": 1,
       "source": "CBSE 2023 (31/2/1–3)",
       "keyNote": "Label IV points to the stomatal pore/guard cells in the lower epidermis where massive gaseous exchange occurs.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig03_leaf_2023.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig03_leaf_2023.webp",
+      "solution": "Massive gaseous exchange ($\\text{CO}_2$ uptake and $\\text{O}_2$ release) for photosynthesis occurs through the stomata on the leaf surface.\nIn the given leaf cross-section, label IV points to the stomatal pore and guard cells in the lower epidermis.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q04",
@@ -74,7 +77,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/1,3)",
-      "keyNote": "Guard cells swell when water flows in (stomata open) and shrink when water flows out (stomata close)."
+      "keyNote": "Guard cells swell when water flows in (stomata open) and shrink when water flows out (stomata close).",
+      "solution": "Stomatal opening and closing is controlled by guard cells changing their turgidity.\nWhen water flows into guard cells, they swell and curve open; when water flows out, they shrink and close the pore.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q05",
@@ -90,7 +94,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/2)",
-      "keyNote": "During photosynthesis, CO$_{2}$ is absorbed and reduced to carbohydrates, while O$_{2}$ (not CO$_{2}$) is released."
+      "keyNote": "During photosynthesis, CO$_{2}$ is absorbed and reduced to carbohydrates, while O$_{2}$ (not CO$_{2}$) is released.",
+      "solution": "During photosynthesis, chlorophyll absorbs light energy, $\\text{CO}_2$ is absorbed and reduced to carbohydrates, and $\\text{O}_2$ is released as a by-product.\nCarbon dioxide is consumed—not released—during photosynthesis.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q06",
@@ -107,7 +112,8 @@
       "correctIndex": 1,
       "source": "CBSE 2023 (31/6/1,3)",
       "keyNote": "In the closed stomata diagram: (1) nucleus, (2) chloroplast, (3) vacuole, and (4) guard cell.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig05_stomata_2023.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig05_stomata_2023.webp",
+      "solution": "In the labelled diagram of a closed stoma, (1) is the nucleus, (2) is the chloroplast, (3) is the central vacuole, and (4) is the guard cell.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q07",
@@ -152,7 +158,8 @@
             "Emulsified fat"
           ]
         ]
-      }
+      },
+      "solution": "Trypsin secreted by the pancreas digests proteins into smaller peptides.\nThe other pairings are wrong: pepsin digests proteins (not starch), lipase digests emulsified fats (not proteins), and amylase digests starch (not fats).\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q08",
@@ -168,7 +175,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/1/1,2)",
-      "keyNote": "Stomata close when the plant does not need CO$_{2}$ for photosynthesis (ii) and water flows out of guard cells (iii)."
+      "keyNote": "Stomata close when the plant does not need CO$_{2}$ for photosynthesis (ii) and water flows out of guard cells (iii).",
+      "solution": "Plants close their stomata when they do not need $\\text{CO}_2$ for photosynthesis (ii) to prevent unnecessary water loss.\nPhysically, the stomatal pore closes when water flows out of the guard cells (iii), causing them to shrink.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q09",
@@ -184,7 +192,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/4/1–3)",
-      "keyNote": "Complete digestion yields (i) amino acids from proteins, (ii) glucose from carbohydrates, and (iii) fatty acids + glycerol from fats."
+      "keyNote": "Complete digestion yields (i) amino acids from proteins, (ii) glucose from carbohydrates, and (iii) fatty acids + glycerol from fats.",
+      "solution": "Intestinal enzymes complete digestion of all three major nutrients in the small intestine:\nProteins are broken down into amino acids, complex carbohydrates into glucose, and fats into fatty acids and glycerol.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q10",
@@ -200,7 +209,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/S/2)",
-      "keyNote": "Opening and closing of stomata depends on the flow of water into and out of guard cells."
+      "keyNote": "Opening and closing of stomata depends on the flow of water into and out of guard cells.",
+      "solution": "The opening and closing of the stomatal pore is governed by the movement of water into and out of the surrounding guard cells.\nInflow of water makes guard cells turgid (open), while outflow makes them flaccid (closed).\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q11",
@@ -216,7 +226,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/2/1)",
-      "keyNote": "Stomatal opening and closing is regulated by the amount of water (turgidity) in guard cells."
+      "keyNote": "Stomatal opening and closing is regulated by the amount of water (turgidity) in guard cells.",
+      "solution": "Guard cells control the stomatal aperture by regulating the amount of water inside them.\nHigher water content swells guard cells to open the pore; lower water content shrinks them to close it.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q12",
@@ -232,7 +243,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/3/1)",
-      "keyNote": "Gastric glands in the stomach wall secrete HCl, pepsin (protein-digesting enzyme), and mucus."
+      "keyNote": "Gastric glands in the stomach wall secrete HCl, pepsin (protein-digesting enzyme), and mucus.",
+      "solution": "Gastric glands present in the wall of the stomach secrete hydrochloric acid ($\\text{HCl}$), the protein-digesting enzyme pepsin, and protective mucus.\nTrypsin comes from the pancreas and salivary amylase comes from salivary glands.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q13",
@@ -248,7 +260,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/3/2)",
-      "keyNote": "Amoeba forms temporary finger-like extensions (pseudopodia) to engulf food into a food vacuole."
+      "keyNote": "Amoeba forms temporary finger-like extensions (pseudopodia) to engulf food into a food vacuole.",
+      "solution": "Amoeba takes in food by forming temporary finger-like extensions of its cell surface called pseudopodia, which fuse around the food particle to form a food vacuole.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q14",
@@ -264,7 +277,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/3/3)",
-      "keyNote": "Cuscuta (Amarbel) is a parasitic plant that derives nutrition from a host plant without killing it."
+      "keyNote": "Cuscuta (Amarbel) is a parasitic plant that derives nutrition from a host plant without killing it.",
+      "solution": "Cuscuta (Amarbel) lacks chlorophyll and derives nutrition directly from a living host plant without killing it, which is parasitic nutrition.\nBryophyllum, Hibiscus, and Helianthus are green autotrophic plants.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q15",
@@ -280,7 +294,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "Correct sequence in Amoeba: (iii) pseudopodia $\\rightarrow$ (ii) food vacuole $\\rightarrow$ (iv) digestion $\\rightarrow$ (i) diffusion $\\rightarrow$ (v) egestion."
+      "keyNote": "Correct sequence in Amoeba: (iii) pseudopodia $\\rightarrow$ (ii) food vacuole $\\rightarrow$ (iv) digestion $\\rightarrow$ (i) diffusion $\\rightarrow$ (v) egestion.",
+      "solution": "Nutrition in Amoeba proceeds in the order: (iii) pseudopodia surround the food $\\rightarrow$ (ii) food vacuole forms $\\rightarrow$ (iv) complex food breaks into simpler substances $\\rightarrow$ (i) simple nutrients diffuse into cytoplasm $\\rightarrow$ (v) undigested material is thrown out.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q16",
@@ -296,7 +311,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/6/1–3)",
-      "keyNote": "Gastric glands secrete hydrochloric acid (HCl), pepsin, and mucus."
+      "keyNote": "Gastric glands secrete hydrochloric acid (HCl), pepsin, and mucus.",
+      "solution": "Gastric glands in the stomach lining secrete hydrochloric acid (to create an acidic medium and kill germs), pepsin (to digest proteins), and mucus (to protect the stomach wall).\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q17",
@@ -312,7 +328,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/S/2)",
-      "keyNote": "Pepsin secreted by gastric glands initiates protein digestion in the acidic medium of the stomach."
+      "keyNote": "Pepsin secreted by gastric glands initiates protein digestion in the acidic medium of the stomach.",
+      "solution": "Pepsin is the gastric enzyme that breaks down proteins into simpler peptides in the acidic medium of the stomach.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q18",
@@ -328,7 +345,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/1/1–3)",
-      "keyNote": "Stomata are tiny pores on leaf surfaces mainly responsible for gaseous exchange."
+      "keyNote": "Stomata are tiny pores on leaf surfaces mainly responsible for gaseous exchange.",
+      "solution": "Stomata are tiny pores on the epidermis of leaves that serve as the primary sites of gaseous exchange ($\\text{CO}_2$ and $\\text{O}_2$) and transpiration.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q19",
@@ -344,7 +362,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/1/1–3)",
-      "keyNote": "In pancreatic juice, trypsin digests proteins and lipase breaks down emulsified fats."
+      "keyNote": "In pancreatic juice, trypsin digests proteins and lipase breaks down emulsified fats.",
+      "solution": "Pancreatic juice contains trypsin, which digests proteins, and lipase, which breaks down emulsified fats.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q20",
@@ -360,7 +379,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/2/1,2)",
-      "keyNote": "Photosynthesis involves (iii) absorption of light by chlorophyll and (ii) conversion of light energy to chemical energy (CO$_{2}$ is reduced, not oxidised)."
+      "keyNote": "Photosynthesis involves (iii) absorption of light by chlorophyll and (ii) conversion of light energy to chemical energy (CO$_{2}$ is reduced, not oxidised).",
+      "solution": "Photosynthesis involves absorption of light energy by chlorophyll (iii), conversion of light energy into chemical energy with splitting of water (ii), and reduction (not oxidation) of $\\text{CO}_2$ to carbohydrates.\nThus only (ii) and (iii) are correct events.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q21",
@@ -376,7 +396,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/2/1,3)",
-      "keyNote": "Unused carbohydrates in plants are stored as starch (in animals, as glycogen)."
+      "keyNote": "Unused carbohydrates in plants are stored as starch (in animals, as glycogen).",
+      "solution": "Carbohydrates not used immediately by plants are stored as starch, which serves as an internal energy reserve (animals store excess carbohydrates as glycogen).\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q22",
@@ -392,7 +413,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/2/2)",
-      "keyNote": "An open stomatal pore indicates that guard cells have swelled due to inflow of water."
+      "keyNote": "An open stomatal pore indicates that guard cells have swelled due to inflow of water.",
+      "solution": "When water flows into the guard cells, they swell and curve outward, opening the stomatal pore.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q23",
@@ -408,7 +430,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/2/3)",
-      "keyNote": "Balanced NCERT equation: 6CO$_{2}$ + 12H$_{2}$O —(Chlorophyll, Sunlight)$\\rightarrow$ C$_{6}$H$_{12}$O$_{6}$ + 6O$_{2}$ + 6H$_{2}$O."
+      "keyNote": "Balanced NCERT equation: 6CO$_{2}$ + 12H$_{2}$O —(Chlorophyll, Sunlight)$\\rightarrow$ C$_{6}$H$_{12}$O$_{6}$ + 6O$_{2}$ + 6H$_{2}$O.",
+      "solution": "The complete balanced chemical equation for photosynthesis in the presence of chlorophyll and sunlight is:\n$6\\text{CO}_2 + 12\\text{H}_2\\text{O} \\xrightarrow{\\text{Chlorophyll, Sunlight}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 + 6\\text{H}_2\\text{O}$\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q24",
@@ -425,7 +448,8 @@
       "correctIndex": 1,
       "source": "CBSE 2026 (31/3/1–3)",
       "keyNote": "Bell-jars must be transparent glass (not opaque wooden) so sunlight can reach the plants for photosynthesis.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig15_belljar_2026.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig15_belljar_2026.webp",
+      "solution": "In the experiment testing the necessity of $\\text{CO}_2$ for photosynthesis, both destarched plants must be covered with transparent glass bell-jars so sunlight can reach the leaves.\nCovering them with opaque wooden bell-jars would block light completely, making step (B) incorrect.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q25",
@@ -442,7 +466,8 @@
       "correctIndex": 2,
       "source": "CBSE 2026 (31/4/1,3)",
       "keyNote": "Bread mould (Rhizopus) is a saprotroph that breaks down food outside the body and then absorbs it.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig16_fungi_2026.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig16_fungi_2026.webp",
+      "solution": "The figure shows bread mould (Rhizopus), a saprotrophic fungus.\nSaprotrophs secrete digestive enzymes to break down complex food materials outside their body and then absorb the digested nutrients.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q26",
@@ -458,7 +483,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/4/2)",
-      "keyNote": "Entry of water into guard cells makes them swell and opens the stomatal pore."
+      "keyNote": "Entry of water into guard cells makes them swell and opens the stomatal pore.",
+      "solution": "When water enters the guard cells, their turgor pressure increases and they swell, causing the stomatal pore to open.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q27",
@@ -474,7 +500,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/5/1–3)",
-      "keyNote": "Guard cells regulate the opening and closing of the stomatal pore."
+      "keyNote": "Guard cells regulate the opening and closing of the stomatal pore.",
+      "solution": "Guard cells surrounding each stomatal pore swell or shrink with water movement to control the opening and closing of the pore.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q28",
@@ -490,7 +517,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/7/1 Re-Exam)",
-      "keyNote": "Pepsin acts on proteins inside the stomach."
+      "keyNote": "Pepsin acts on proteins inside the stomach.",
+      "solution": "Inside the stomach, gastric glands secrete pepsin, which digests proteins in the acidic medium created by $\\text{HCl}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q29",
@@ -506,7 +534,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/7/1 Re-Exam)",
-      "keyNote": "Storage of food in roots and stems occurs after photosynthesis; (A), (B), and (C) are the three core steps of photosynthesis."
+      "keyNote": "Storage of food in roots and stems occurs after photosynthesis; (A), (B), and (C) are the three core steps of photosynthesis.",
+      "solution": "The three core events of photosynthesis are absorption of light by chlorophyll, conversion of light energy to chemical energy with splitting of water, and reduction of $\\text{CO}_2$ to carbohydrates.\nStorage of food in roots and stems occurs afterward via translocation, not as a step of photosynthesis itself.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q30",
@@ -522,7 +551,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/8/1 Re-Exam)",
-      "keyNote": "Lipase breaks down emulsified fats (fats, oils, and ghee)."
+      "keyNote": "Lipase breaks down emulsified fats (fats, oils, and ghee).",
+      "solution": "Lipase is a fat-digesting enzyme that breaks down emulsified lipids into fatty acids and glycerol.\nFats, oils, and ghee are all lipids broken down by lipase.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q31",
@@ -539,7 +569,8 @@
       "correctIndex": 1,
       "source": "CBSE SQP 2023",
       "keyNote": "Layers II (palisade mesophyll) and III (spongy mesophyll) contain abundant chloroplasts where maximum photosynthesis occurs.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig01_leaf_sqp23.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig01_leaf_sqp23.webp",
+      "solution": "In a leaf cross-section, the palisade mesophyll (II) and spongy mesophyll (III) cells contain the highest density of chloroplasts.\nHence maximum photosynthesis occurs in layers II and III.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q32",
@@ -555,7 +586,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2024",
-      "keyNote": "Mushroom (a fungus) breaks down food material outside the body and then absorbs it (saprotrophic nutrition)."
+      "keyNote": "Mushroom (a fungus) breaks down food material outside the body and then absorbs it (saprotrophic nutrition).",
+      "solution": "Mushrooms are saprotrophic fungi that secrete enzymes to digest food outside their body and then absorb the simple nutrients.\nAmoeba, Paramoecium, and lice break down food inside their bodies.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q33",
@@ -571,7 +603,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2025",
-      "keyNote": "Herbivores have a longer small intestine to allow complete digestion of cellulose."
+      "keyNote": "Herbivores have a longer small intestine to allow complete digestion of cellulose.",
+      "solution": "Cellulose in plant cell walls is difficult to digest and requires more time and surface area.\nTherefore herbivores possess a longer small intestine than carnivores.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q34",
@@ -587,7 +620,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2026",
-      "keyNote": "Cuscuta, ticks, lice, leeches, and tapeworm are all parasites (parasitic mode of nutrition)."
+      "keyNote": "Cuscuta, ticks, lice, leeches, and tapeworm are all parasites (parasitic mode of nutrition).",
+      "solution": "Cuscuta, ticks, lice, leeches, and tapeworm all derive nutrition from living hosts without killing them, so all five exhibit the parasitic mode of nutrition.\nEach of the other groups mixes autotrophs, saprotrophs, or holozoic organisms.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q35",
@@ -603,7 +637,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE SQP 2027",
-      "keyNote": "During photosynthesis, CO$_{2}$ is reduced (gains hydrogen) to glucose while H$_{2}$O is oxidised (loses electrons/splits to O$_{2}$)."
+      "keyNote": "During photosynthesis, CO$_{2}$ is reduced (gains hydrogen) to glucose while H$_{2}$O is oxidised (loses electrons/splits to O$_{2}$).",
+      "solution": "During photosynthesis, carbon dioxide is reduced by gaining hydrogen to form glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$), while water is oxidised (loses electrons and splits to release $\\text{O}_2$).\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q36",
@@ -621,7 +656,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/4/1–3)",
-      "keyNote": "A is true; R is false because villi increase surface area for absorption of digested food, not for completing digestion."
+      "keyNote": "A is true; R is false because villi increase surface area for absorption of digested food, not for completing digestion.",
+      "solution": "Assertion (A) is true because the inner lining of the small intestine has numerous blood-rich finger-like projections called villi.\nReason (R) is false because villi increase the surface area for absorption of digested food, not for completing digestion.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q37",
@@ -639,7 +675,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/6/1,2)",
-      "keyNote": "A is true (Amoeba uses pseudopodia); R is false because Paramoecium takes in food at a specific spot, not the entire surface."
+      "keyNote": "A is true (Amoeba uses pseudopodia); R is false because Paramoecium takes in food at a specific spot, not the entire surface.",
+      "solution": "Assertion (A) is true because Amoeba uses temporary finger-like pseudopodia to engulf food.\nReason (R) is false because not all unicellular organisms take in food across the entire surface; for example, Paramoecium has a definite shape and takes in food at a specific spot.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q38",
@@ -657,7 +694,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/4/2)",
-      "keyNote": "Both A and R are true, and R correctly explains why most plants close stomata at night when photosynthesis does not occur."
+      "keyNote": "Both A and R are true, and R correctly explains why most plants close stomata at night when photosynthesis does not occur.",
+      "solution": "Assertion (A) is true because most plants close their stomata at night when light is absent and photosynthesis stops.\nReason (R) is true and directly explains (A): closing stomata reduces excessive transpiration and conserves water.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q39",
@@ -675,7 +713,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/2/1–3)",
-      "keyNote": "Both A and R are true, and R explains A: enzymes are specific in action, so humans lack enzymes to digest coal."
+      "keyNote": "Both A and R are true, and R explains A: enzymes are specific in action, so humans lack enzymes to digest coal.",
+      "solution": "Assertion (A) is true because animals cannot extract metabolic energy by eating coal.\nReason (R) is true and explains (A): digestive enzymes are highly specific, and animal bodies lack enzymes capable of breaking down coal.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q40",
@@ -693,7 +732,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "A is false because only autotrophs (green plants, some bacteria) can photosynthesise; R is true."
+      "keyNote": "A is false because only autotrophs (green plants, some bacteria) can photosynthesise; R is true.",
+      "solution": "Assertion (A) is false because only autotrophs (such as green plants and certain bacteria) can synthesise organic food from inorganic substances using sunlight—not all organisms.\nReason (R) is true because photosynthetic organisms that produce food are called producers.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q41",
@@ -711,7 +751,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/5/1,2)",
-      "keyNote": "Both A and R are true, and R directly explains peristaltic movement along the alimentary canal."
+      "keyNote": "Both A and R are true, and R directly explains peristaltic movement along the alimentary canal.",
+      "solution": "Assertion (A) is true because peristaltic movements push food forward along the entire alimentary canal.\nReason (R) is true and directly explains (A): rhythmic contractions of smooth muscles lining the gut wall produce peristalsis.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q78",
@@ -727,7 +768,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/2/1–3)",
-      "keyNote": "During vigorous exercise, lack of oxygen in muscle cells converts pyruvate into lactic acid, causing cramps."
+      "keyNote": "During vigorous exercise, lack of oxygen in muscle cells converts pyruvate into lactic acid, causing cramps.",
+      "solution": "During vigorous exercise, oxygen supply to muscle cells becomes insufficient, so pyruvate is converted anaerobically into lactic acid.\nAccumulation of lactic acid in muscle cells causes muscular cramps.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q79",
@@ -743,7 +785,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "The amount of dissolved O$_{2}$ in water is much lower than in air, so aquatic organisms breathe faster."
+      "keyNote": "The amount of dissolved O$_{2}$ in water is much lower than in air, so aquatic organisms breathe faster.",
+      "solution": "The concentration of dissolved oxygen in water is much lower than the concentration of oxygen in air.\nTo obtain enough oxygen for respiration, aquatic organisms must breathe much faster than terrestrial organisms.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q80",
@@ -759,7 +802,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/C/1,2)",
-      "keyNote": "In both aerobic and anaerobic respiration, glucose first breaks down into pyruvate (3-carbon molecule) in the cytoplasm."
+      "keyNote": "In both aerobic and anaerobic respiration, glucose first breaks down into pyruvate (3-carbon molecule) in the cytoplasm.",
+      "solution": "The first step of both aerobic and anaerobic respiration takes place in the cytoplasm, where $6$-carbon glucose breaks down into two $3$-carbon pyruvate molecules.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q81",
@@ -775,7 +819,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/C/1–3)",
-      "keyNote": "During daytime, CO$_{2}$ produced by respiration is used up in photosynthesis; at night no photosynthesis occurs, so CO$_{2}$ is released."
+      "keyNote": "During daytime, CO$_{2}$ produced by respiration is used up in photosynthesis; at night no photosynthesis occurs, so CO$_{2}$ is released.",
+      "solution": "Plants respire continuously both day and night, producing $\\text{CO}_2$.\nDuring the day, most of the $\\text{CO}_2$ generated by respiration is immediately consumed in photosynthesis, whereas at night photosynthesis stops so $\\text{CO}_2$ elimination is the major exchange.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q82",
@@ -791,7 +836,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/2/1–3)",
-      "keyNote": "During inhalation, ribs lift up and the diaphragm flattens, increasing chest cavity volume."
+      "keyNote": "During inhalation, ribs lift up and the diaphragm flattens, increasing chest cavity volume.",
+      "solution": "During inhalation, the rib muscles contract to lift the ribs upward and outward while the diaphragm contracts and flattens.\nThis enlarges the chest cavity so air is sucked into the lungs.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q83",
@@ -807,7 +853,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/S/1,3)",
-      "keyNote": "Correct inhalation pathway: Nostrils $\\rightarrow$ Pharynx $\\rightarrow$ Larynx $\\rightarrow$ Trachea $\\rightarrow$ Alveoli."
+      "keyNote": "Correct inhalation pathway: Nostrils $\\rightarrow$ Pharynx $\\rightarrow$ Larynx $\\rightarrow$ Trachea $\\rightarrow$ Alveoli.",
+      "solution": "During inhalation, air enters through the nostrils, passes through the pharynx and larynx (voice box), travels down the trachea (windpipe) and bronchi, and reaches the alveoli.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q84",
@@ -823,7 +870,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/1/1–3)",
-      "keyNote": "Glucose $\\rightarrow$ pyruvate occurs in cytoplasm (a), and pyruvate $\\rightarrow$ lactic acid occurs in oxygen-deficient muscle cells (b)."
+      "keyNote": "Glucose $\\rightarrow$ pyruvate occurs in cytoplasm (a), and pyruvate $\\rightarrow$ lactic acid occurs in oxygen-deficient muscle cells (b).",
+      "solution": "Breakdown of glucose into pyruvate occurs in the cytoplasm ($a$).\nConversion of pyruvate into lactic acid occurs in oxygen-deficient human muscle cells ($b$).\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q85",
@@ -839,7 +887,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/5/1–3)",
-      "keyNote": "Glycolysis (glucose $\\rightarrow$ pyruvate) occurs in cytoplasm; aerobic breakdown of pyruvate to CO$_{2}$ occurs in mitochondria."
+      "keyNote": "Glycolysis (glucose $\\rightarrow$ pyruvate) occurs in cytoplasm; aerobic breakdown of pyruvate to CO$_{2}$ occurs in mitochondria.",
+      "solution": "In aerobic respiration, glucose first breaks down to pyruvate in the cytoplasm.\nPyruvate is then completely oxidised to $\\text{CO}_2$, $\\text{H}_2\\text{O}$, and energy inside the mitochondria.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q86",
@@ -871,7 +920,8 @@
             "(iii) 3-Carbon molecules"
           ]
         ]
-      }
+      },
+      "solution": "Anaerobic respiration in humans occurs in muscle cells during lack of oxygen (i) and produces lactic acid, a $3$-carbon molecule (iii).\nCharacteristic (ii) is wrong because anaerobic respiration occurs without oxygen.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q87",
@@ -887,7 +937,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/5/1–3)",
-      "keyNote": "In lack of oxygen in muscle cells: Glucose $\\rightarrow$ Pyruvate $\\rightarrow$ Lactic acid + Energy."
+      "keyNote": "In lack of oxygen in muscle cells: Glucose $\\rightarrow$ Pyruvate $\\rightarrow$ Lactic acid + Energy.",
+      "solution": "In human muscle cells under lack of oxygen, glucose first converts to pyruvate in the cytoplasm and then pyruvate converts to lactic acid and energy:\n$\\text{Glucose} \\rightarrow \\text{Pyruvate} \\xrightarrow{\\text{Lack of oxygen}} \\text{Lactic acid} + \\text{Energy}$\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q88",
@@ -903,7 +954,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/8/1 Re-Exam)",
-      "keyNote": "Exhaled air exits via: Alveoli $\\rightarrow$ Trachea $\\rightarrow$ Larynx $\\rightarrow$ Pharynx $\\rightarrow$ Nostril."
+      "keyNote": "Exhaled air exits via: Alveoli $\\rightarrow$ Trachea $\\rightarrow$ Larynx $\\rightarrow$ Pharynx $\\rightarrow$ Nostril.",
+      "solution": "Exhalation reverses the inhalation pathway: air moves out from the alveoli through bronchioles and bronchi into the trachea, then through the larynx and pharynx, and finally out through the nostrils.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q89",
@@ -920,7 +972,8 @@
       "correctIndex": 1,
       "source": "CBSE SQP 2023",
       "keyNote": "Potassium hydroxide (KOH) absorbs CO$_{2}$ evolved as a by-product of respiration.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig02_resp_sqp23.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig02_resp_sqp23.webp",
+      "solution": "Respiration by germinating seeds releases carbon dioxide ($\\text{CO}_2$).\nPotassium hydroxide ($\\text{KOH}$) solution placed in the small test tube absorbs this $\\text{CO}_2$, creating a partial vacuum that pulls water up the delivery tube.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q90",
@@ -936,7 +989,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2024",
-      "keyNote": "Heavy exercise causes lack of oxygen in muscle cells, converting pyruvate to lactic acid and causing cramps."
+      "keyNote": "Heavy exercise causes lack of oxygen in muscle cells, converting pyruvate to lactic acid and causing cramps.",
+      "solution": "During sudden heavy exercise, muscles experience a lack of oxygen.\nPyruvate is converted to lactic acid instead of undergoing complete aerobic breakdown, causing muscle cramps.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q91",
@@ -952,7 +1006,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2025",
-      "keyNote": "Complete aerobic oxidation of glucose to CO$_{2}$ + H$_{2}$O in human cells (mitochondria) yields maximum ATP."
+      "keyNote": "Complete aerobic oxidation of glucose to CO$_{2}$ + H$_{2}$O in human cells (mitochondria) yields maximum ATP.",
+      "solution": "Complete aerobic oxidation of glucose to $\\text{CO}_2$ and $\\text{H}_2\\text{O}$ in mitochondria of human cells yields far more ATP per glucose molecule than partial anaerobic breakdown to ethanol or lactic acid.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q92",
@@ -968,7 +1023,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2026",
-      "keyNote": "In lack of oxygen in muscle cells, glucose breaks down into lactic acid + energy."
+      "keyNote": "In lack of oxygen in muscle cells, glucose breaks down into lactic acid + energy.",
+      "solution": "When there is a lack of oxygen in human muscle cells, pyruvate breaks down anaerobically to form lactic acid and a small amount of energy.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q93",
@@ -985,7 +1041,8 @@
       "correctIndex": 2,
       "source": "CBSE SQP 2027",
       "keyNote": "In Set R (black-painted tank with plant), no photosynthesis uses up CO$_{2}$, so plant respiration releases maximum CO$_{2}$ to turn lime water cloudiest.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig19_lime4_sqp27.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig19_lime4_sqp27.webp",
+      "solution": "Lime water turns cloudiest where the highest net amount of $\\text{CO}_2$ is released.\nIn setup R (the black-painted tank enclosing a plant), light cannot enter so photosynthesis cannot consume $\\text{CO}_2$, allowing maximum net $\\text{CO}_2$ release from respiration.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q94",
@@ -1003,7 +1060,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/1/2)",
-      "keyNote": "A is false because anaerobic respiration in yeast forms ethanol and CO$_{2}$ (not an acid); R is true."
+      "keyNote": "A is false because anaerobic respiration in yeast forms ethanol and CO$_{2}$ (not an acid); R is true.",
+      "solution": "Assertion (A) is false because anaerobic respiration (fermentation) in yeast produces ethanol (an alcohol) and $\\text{CO}_2$, not an acid.\nReason (R) is true because anaerobic respiration involves incomplete breakdown of glucose.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q95",
@@ -1021,7 +1079,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/1/1–3); CBSE SQP 2027",
-      "keyNote": "A is false because aquatic organisms breathe much faster than terrestrial ones; R is true (dissolved O$_{2}$ in water is low)."
+      "keyNote": "A is false because aquatic organisms breathe much faster than terrestrial ones; R is true (dissolved O$_{2}$ in water is low).",
+      "solution": "Assertion (A) is false because aquatic organisms breathe much faster—not slower—than terrestrial organisms.\nReason (R) is true because the concentration of dissolved oxygen in water is much lower than in atmospheric air.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q96",
@@ -1039,7 +1098,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/4/1,3)",
-      "keyNote": "Both A and R are true, and R explains A: respiratory pigment haemoglobin carries O$_{2}$ efficiently to distant body tissues."
+      "keyNote": "Both A and R are true, and R explains A: respiratory pigment haemoglobin carries O$_{2}$ efficiently to distant body tissues.",
+      "solution": "Assertion (A) is true because large animals distribute oxygen effectively to deep tissues despite diffusion being too slow over large distances.\nReason (R) is true and directly explains (A): respiratory pigments (like haemoglobin) bind oxygen in the lungs and transport it via blood to oxygen-deficient tissues.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q97",
@@ -1057,7 +1117,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/1/1,2)",
-      "keyNote": "A is true; R is false because haemoglobin has a very high affinity for oxygen (CO$_{2}$ is mainly transported dissolved in plasma)."
+      "keyNote": "A is true; R is false because haemoglobin has a very high affinity for oxygen (CO$_{2}$ is mainly transported dissolved in plasma).",
+      "solution": "Assertion (A) is true because haemoglobin in red blood corpuscles is the human respiratory pigment.\nReason (R) is false because haemoglobin has a very high affinity for oxygen, whereas $\\text{CO}_2$ is mostly transported dissolved in blood plasma.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q98",
@@ -1075,7 +1136,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/2/1–3)",
-      "keyNote": "A is true; R is false as stated ('in oxygen' instead of 'than oxygen'—CO$_{2}$ is more soluble in water than O$_{2}$ is)."
+      "keyNote": "A is true; R is false as stated ('in oxygen' instead of 'than oxygen'—CO$_{2}$ is more soluble in water than O$_{2}$ is).",
+      "solution": "Assertion (A) is true: $\\text{CO}_2$ travels mainly dissolved in plasma while $\\text{O}_2$ is carried by haemoglobin.\nReason (R) is false as written because $\\text{CO}_2$ is more soluble in water than $\\text{O}_2$ is (not 'more soluble in water than in oxygen').\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q123",
@@ -1092,7 +1154,8 @@
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/1,2)",
       "keyNote": "The diagram shows transpiration (loss of water vapour from leaves), creating a suction pull that draws water upward.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig04_transp_2023.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig04_transp_2023.webp",
+      "solution": "The diagram illustrates loss of water vapour from leaves—transpiration.\nEvaporation of water from leaf cells creates a suction pull (transpirational pull) that draws water upward from the roots through xylem.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q124",
@@ -1108,7 +1171,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/3)",
-      "keyNote": "Root cells actively take up ions from soil, creating an ion concentration difference that causes water to move into roots."
+      "keyNote": "Root cells actively take up ions from soil, creating an ion concentration difference that causes water to move into roots.",
+      "solution": "Root cells in contact with soil actively take up ions, creating a difference in ion concentration between the root and the soil.\nTo eliminate this concentration difference, water moves continuously into the root from the soil.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q125",
@@ -1124,7 +1188,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "X is transpiration (loss of water vapour from aerial parts), which helps in temperature regulation (Y) and upward water pull."
+      "keyNote": "X is transpiration (loss of water vapour from aerial parts), which helps in temperature regulation (Y) and upward water pull.",
+      "solution": "Loss of water in the form of vapour from aerial parts of a plant is called transpiration ($X$).\nIn addition to pulling water and minerals upward, transpiration cools the plant and helps in temperature regulation ($Y$).\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q126",
@@ -1140,7 +1205,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/1–3); CBSE 2024 (31/3/1–3)",
-      "keyNote": "Statements (b) and (c) are true; right atrium receives deoxygenated blood via vena cava and left ventricle pumps to aorta."
+      "keyNote": "Statements (b) and (c) are true; right atrium receives deoxygenated blood via vena cava and left ventricle pumps to aorta.",
+      "solution": "Statement (b) is true: the left atrium transfers oxygenated blood to the left ventricle, which pumps it via the aorta to the body.\nStatement (c) is true: the right atrium receives deoxygenated blood from the upper and lower body via the vena cava.\nStatements (a) and (d) are false (right atrium receives deoxygenated blood via vena cava; left ventricle—not left atrium—pumps into the aorta).\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q127",
@@ -1156,7 +1222,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/5/1–3)",
-      "keyNote": "Transport of soluble products of photosynthesis through phloem is called translocation."
+      "keyNote": "Transport of soluble products of photosynthesis through phloem is called translocation.",
+      "solution": "Transport of soluble products of photosynthesis (sugars and amino acids) through phloem to all parts of the plant is called translocation.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q128",
@@ -1172,7 +1239,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/2/1–3)",
-      "keyNote": "Capillaries are the smallest blood vessels with one-cell thick walls for exchange of materials."
+      "keyNote": "Capillaries are the smallest blood vessels with one-cell thick walls for exchange of materials.",
+      "solution": "Capillaries are the smallest blood vessels with walls that are only one cell thick, enabling rapid exchange of gases, nutrients, and wastes between blood and surrounding cells.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q129",
@@ -1188,7 +1256,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/2/3)",
-      "keyNote": "Right atrium receives deoxygenated blood from the body via vena cava and pumps it into the right ventricle."
+      "keyNote": "Right atrium receives deoxygenated blood from the body via vena cava and pumps it into the right ventricle.",
+      "solution": "Deoxygenated blood from the body enters the right atrium through the vena cava and is pumped down into the right ventricle (which then sends it to the lungs via the pulmonary artery).\nAll other options mix up chambers, oxygenation, or vessels.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q130",
@@ -1204,7 +1273,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "B and D are true: lymph has plasma, proteins, and some blood cells (no RBCs), and lymphatic vessels drain into large veins."
+      "keyNote": "B and D are true: lymph has plasma, proteins, and some blood cells (no RBCs), and lymphatic vessels drain into large veins.",
+      "solution": "Lymph (tissue fluid) escapes from capillary pores and contains plasma, some proteins, and white blood cells—but no red blood cells, making B true and C false.\nLymphatic vessels drain into larger veins (not arteries), making D true and A false.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q131",
@@ -1220,7 +1290,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/S/1,3)",
-      "keyNote": "Valves ensure unidirectional flow: (i) O$_{2}$-rich blood from left atrium $\\rightarrow$ left ventricle and (iv) deoxygenated blood from right atrium $\\rightarrow$ right ventricle."
+      "keyNote": "Valves ensure unidirectional flow: (i) O$_{2}$-rich blood from left atrium $\\rightarrow$ left ventricle and (iv) deoxygenated blood from right atrium $\\rightarrow$ right ventricle.",
+      "solution": "Heart valves prevent backflow and maintain one-way circulation.\nThe left side carries oxygenated blood from left atrium to left ventricle (i), and the right side carries deoxygenated blood from right atrium to right ventricle (iv).\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q132",
@@ -1237,7 +1308,8 @@
       "correctIndex": 3,
       "source": "CBSE 2026 (31/1/3)",
       "keyNote": "Vessel 1 is pulmonary artery (CO$_{2}$-rich blood to lungs) and vessel 2 is pulmonary vein (O$_{2}$-rich blood to relaxing left atrium); (i), (ii), (iii) are true.",
-      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig12_heart_2026.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch05/c5_fig12_heart_2026.webp",
+      "solution": "In the diagram, vessel 1 is the pulmonary artery carrying $\\text{CO}_2$-rich blood to the lungs (i), and vessel 2 is the pulmonary vein bringing $\\text{O}_2$-rich blood from the lungs (ii) into the relaxing left atrium (iii).\nStatement (iv) is false because the right ventricle (not right atrium) has the thick wall that pumps blood into the pulmonary artery.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q133",
@@ -1253,7 +1325,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/4/1–3)",
-      "keyNote": "Contraction of the left ventricle pumps oxygenated blood into the aorta to all body parts."
+      "keyNote": "Contraction of the left ventricle pumps oxygenated blood into the aorta to all body parts.",
+      "solution": "Oxygen-rich blood from the left atrium enters the left ventricle; when the thick muscular left ventricle contracts, it pumps blood into the aorta to all body parts.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q134",
@@ -1269,7 +1342,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/4/3)",
-      "keyNote": "Mammals (and birds) have a four-chambered heart; fishes have 2, amphibians and most reptiles have 3."
+      "keyNote": "Mammals (and birds) have a four-chambered heart; fishes have 2, amphibians and most reptiles have 3.",
+      "solution": "Mammals (and birds) have a four-chambered heart that completely separates oxygenated and deoxygenated blood to meet high energy needs.\nFishes have a $2$-chambered heart, while amphibians and most reptiles have a $3$-chambered heart.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q135",
@@ -1285,7 +1359,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/4/3)",
-      "keyNote": "Translocation through phloem delivers organic substances (soluble products of photosynthesis) from leaves to other parts."
+      "keyNote": "Translocation through phloem delivers organic substances (soluble products of photosynthesis) from leaves to other parts.",
+      "solution": "Translocation is the phloem-mediated transport of soluble organic products of photosynthesis (sucrose and other organic substances) from leaves to storage organs and growing parts.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q136",
@@ -1301,7 +1376,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/7/1 Re-Exam)",
-      "keyNote": "Transport of food is translocation (phloem), not a function of transpiration."
+      "keyNote": "Transport of food is translocation (phloem), not a function of transpiration.",
+      "solution": "Transpiration creates suction for upward movement of water and dissolved minerals in xylem and regulates leaf temperature.\nTransport of food to different parts of the plant is translocation via phloem, not a function of transpiration.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q137",
@@ -1317,7 +1393,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/8/1 Re-Exam)",
-      "keyNote": "Deoxygenated blood flows: Body $\\rightarrow$ right atrium $\\rightarrow$ right ventricle $\\rightarrow$ lungs."
+      "keyNote": "Deoxygenated blood flows: Body $\\rightarrow$ right atrium $\\rightarrow$ right ventricle $\\rightarrow$ lungs.",
+      "solution": "Deoxygenated blood returns from body tissues via vena cava to the right atrium, flows into the right ventricle, and is pumped through the pulmonary artery to the lungs for oxygenation:\nBody $\\rightarrow$ right atrium $\\rightarrow$ right ventricle $\\rightarrow$ lungs.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q138",
@@ -1333,7 +1410,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2025",
-      "keyNote": "Contraction of the left ventricle pumps oxygenated blood to all parts of the body."
+      "keyNote": "Contraction of the left ventricle pumps oxygenated blood to all parts of the body.",
+      "solution": "Oxygenated blood is pumped out through the aorta to all organs of the body when the left ventricle contracts.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q139",
@@ -1351,7 +1429,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/1/1)",
-      "keyNote": "A is true; R is false because blood clotting is brought about by platelets (not WBCs and plasma)."
+      "keyNote": "A is true; R is false because blood clotting is brought about by platelets (not WBCs and plasma).",
+      "solution": "Assertion (A) is true because blood clotting seals injured vessels and prevents excessive blood loss.\nReason (R) is false because clotting is brought about by platelets (thrombocytes), not white blood cells.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q140",
@@ -1369,7 +1448,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/1/3)",
-      "keyNote": "Both A and R are true statements about the four-chambered heart, but R does not explain A."
+      "keyNote": "Both A and R are true statements about the four-chambered heart, but R does not explain A.",
+      "solution": "Assertion (A) is true: the pulmonary vein delivers oxygenated blood from the lungs into the left atrium.\nReason (R) is also true (describing the right-side pulmonary circuit), but it does not explain why the left atrium receives blood from the pulmonary vein.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q141",
@@ -1387,7 +1467,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/5/1–3); CBSE 2024 (31/4/1)",
-      "keyNote": "A is false because ventricles have thicker muscular walls than atria; R is true."
+      "keyNote": "A is false because ventricles have thicker muscular walls than atria; R is true.",
+      "solution": "Assertion (A) is false because ventricles have thicker muscular walls than atria, not thinner.\nReason (R) is true because ventricles pump blood to the lungs and entire body at high pressure.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q142",
@@ -1405,7 +1486,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/4/3)",
-      "keyNote": "Both A and R are true, and R directly explains why ventricles have thicker muscular walls than atria."
+      "keyNote": "Both A and R are true, and R directly explains why ventricles have thicker muscular walls than atria.",
+      "solution": "Assertion (A) is true because ventricular walls are noticeably thicker and more muscular than atrial walls.\nReason (R) is true and directly explains (A): ventricles must generate high pressure to pump blood to distant organs, whereas atria only push blood into adjacent ventricles.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q143",
@@ -1423,7 +1505,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/6/1–3)",
-      "keyNote": "A is true; R is false because xylem forms a continuous network through roots, stems, and leaves."
+      "keyNote": "A is true; R is false because xylem forms a continuous network through roots, stems, and leaves.",
+      "solution": "Assertion (A) is true because xylem vessels and tracheids transport water and minerals absorbed by roots upward.\nReason (R) is false because xylem forms a continuous conducting network throughout roots, stems, and leaves, not just in roots.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q144",
@@ -1441,7 +1524,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/S/1–3)",
-      "keyNote": "Both A and R are true NCERT statements on water transport in xylem, but R (nighttime root pressure) does not explain A (daytime transpirational pull)."
+      "keyNote": "Both A and R are true NCERT statements on water transport in xylem, but R (nighttime root pressure) does not explain A (daytime transpirational pull).",
+      "solution": "Assertion (A) is true because transpirational pull is the major driving force for upward water movement during the day.\nReason (R) is also true because root pressure becomes more significant at night when stomata are closed, but it does not explain transpirational pull.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q145",
@@ -1459,7 +1543,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/3/3)",
-      "keyNote": "A is false because arteries do not have valves (veins have valves) and withstand high pressure via thick elastic walls; R is true."
+      "keyNote": "A is false because arteries do not have valves (veins have valves) and withstand high pressure via thick elastic walls; R is true.",
+      "solution": "Assertion (A) is false because arteries do not contain valves (veins have valves to prevent backflow); arteries withstand high pressure via thick, elastic walls.\nReason (R) is true because arteries carry blood away from the heart to body organs.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q146",
@@ -1477,7 +1562,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/7/1 Re-Exam)",
-      "keyNote": "A is true; R is false because valves prevent backflow, while thick ventricular walls withstand high pumping pressure."
+      "keyNote": "A is true; R is false because valves prevent backflow, while thick ventricular walls withstand high pumping pressure.",
+      "solution": "Assertion (A) is true because ventricles have thicker muscular walls than atria.\nReason (R) is false because heart valves—not thick ventricular walls—prevent backflow of blood; thick walls withstand high pumping pressure.\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q147",
@@ -1495,7 +1581,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2023",
-      "keyNote": "A is true; R is false because amphibians have a three-chambered heart (fishes have two-chambered)."
+      "keyNote": "A is true; R is false because amphibians have a three-chambered heart (fishes have two-chambered).",
+      "solution": "Assertion (A) is true because amphibians have lower energy needs and can tolerate some mixing of oxygenated and deoxygenated blood.\nReason (R) is false because amphibians have a three-chambered heart (fishes have a two-chambered heart).\nHence, option (C) is correct."
     },
     {
       "id": "ch05-q172",
@@ -1511,7 +1598,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/S/1–3)",
-      "keyNote": "Plant wastes like resins and gums are stored especially in old xylem (NCERT Section 5.5.2)."
+      "keyNote": "Plant wastes like resins and gums are stored especially in old xylem (NCERT Section 5.5.2).",
+      "solution": "Plants store solid waste products such as resins and gums especially in old, non-functional xylem tissue.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q173",
@@ -1527,7 +1615,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/6/1–3)",
-      "keyNote": "Nephron is the basic structural and functional filtration unit of the human kidney."
+      "keyNote": "Nephron is the basic structural and functional filtration unit of the human kidney.",
+      "solution": "Each human kidney contains about a million nephrons; the nephron is the basic structural and functional filtration unit of the excretory system.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q174",
@@ -1543,7 +1632,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/6/3)",
-      "keyNote": "Starch is stored food (internal energy reserve) in plants, not an excretory waste product."
+      "keyNote": "Starch is stored food (internal energy reserve) in plants, not an excretory waste product.",
+      "solution": "Plants eliminate $\\text{CO}_2$, resins and gums, and dead cells/leaves as wastes.\nStarch is the plant's stored carbohydrate food reserve, not an excretory waste product.\nHence, option (B) is correct."
     },
     {
       "id": "ch05-q175",
@@ -1559,7 +1649,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/1/3)",
-      "keyNote": "Flowers do not store waste products; plants excrete via transpiration, old xylem (resins/gums), falling leaves, and roots."
+      "keyNote": "Flowers do not store waste products; plants excrete via transpiration, old xylem (resins/gums), falling leaves, and roots.",
+      "solution": "Plants remove wastes via transpiration (excess water), storage of gums and resins in old xylem, shedding leaves, and secreting some wastes into soil through roots.\nFlowers are reproductive organs and do not serve as waste-storage sites, so (D) is incorrect.\nHence, option (D) is correct."
     },
     {
       "id": "ch05-q176",
@@ -1575,7 +1666,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE SQP 2027",
-      "keyNote": "Glucose, amino acids, salts, and major water are selectively reabsorbed in kidney tubules (starch/glycogen are not filtered)."
+      "keyNote": "Glucose, amino acids, salts, and major water are selectively reabsorbed in kidney tubules (starch/glycogen are not filtered).",
+      "solution": "As initial filtrate flows along the renal tubule of a nephron, useful substances—glucose, amino acids, salts, and a major amount of water—are selectively reabsorbed into the blood.\nLarge macromolecules like starch and glycogen are not present in glomerular filtrate.\nHence, option (A) is correct."
     },
     {
       "id": "ch05-q177",
@@ -1593,7 +1685,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/3/1,2)",
-      "keyNote": "Both A and R are true NCERT statements, but R describes Bowman's capsule rather than explaining why the filtration unit is a capillary cluster."
+      "keyNote": "Both A and R are true NCERT statements, but R describes Bowman's capsule rather than explaining why the filtration unit is a capillary cluster.",
+      "solution": "Assertion (A) is true because the glomerulus in each nephron is a cluster of very thin-walled capillaries for filtration.\nReason (R) is also true because Bowman's capsule surrounds each capillary cluster to collect filtrate, but it describes the collecting structure rather than explaining why the filtration unit is a capillary cluster.\nHence, option (B) is correct."
     }
   ]
 }

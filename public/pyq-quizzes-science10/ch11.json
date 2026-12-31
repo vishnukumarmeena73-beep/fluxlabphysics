@@ -26,7 +26,8 @@
       "correctIndex": 2,
       "source": "CBSE 2023 (31/1/1)",
       "keyNote": "10 divisions = 1.5 V, so least count = 1.5/10 = 0.15 V; needle at 12th division gives 12 $\\times$ 0.15 = 1.8 V.",
-      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_116.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_116.webp",
+      "solution": "On the voltmeter scale, $10$ small divisions correspond to $1.5\\text{ V}$, so the least count is:\n$\\text{Least count} = \\frac{1.5\\text{ V}}{10} = 0.15\\text{ V}$\nThe needle points to the $12\\text{th}$ division ($2$ divisions past $1.5\\text{ V}$): $12 \\times 0.15\\text{ V} = 1.8\\text{ V}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q02",
@@ -42,7 +43,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/2/1–3)",
-      "keyNote": "An ammeter (low resistance) is always connected in series and a voltmeter (high resistance) in parallel with the resistor."
+      "keyNote": "An ammeter (low resistance) is always connected in series and a voltmeter (high resistance) in parallel with the resistor.",
+      "solution": "An ammeter has very low resistance and is connected in series so the full circuit current flows through it.\nA voltmeter has very high resistance and is connected in parallel across the resistor to measure potential difference.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q03",
@@ -58,7 +60,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/C/3)",
-      "keyNote": "Work done W = V $\\times$ Q = 12 V $\\times$ 3 C = 36 J."
+      "keyNote": "Work done W = V $\\times$ Q = 12 V $\\times$ 3 C = 36 J.",
+      "solution": "Work done in moving charge $Q$ across potential difference $V$ is $W = V \\times Q$.\n$W = 12\\text{ V} \\times 3\\text{ C} = 36\\text{ J}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q04",
@@ -75,7 +78,8 @@
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/1, 3)",
       "keyNote": "On an I–V graph, slope = I/V = 1/R; steeper slope means lower resistance, so R$_{3}$ > R$_{2}$ > R$_{1}$.",
-      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_482.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_482.webp",
+      "solution": "On an $I\\text{--}V$ graph (with $I$ on the vertical axis and $V$ on the horizontal axis), the slope is $\\frac{I}{V} = \\frac{1}{R}$.\nA smaller slope corresponds to a larger resistance; since slope of $R_1 > R_2 > R_3$, we have $R_3 > R_2 > R_1$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q05",
@@ -91,7 +95,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/3/1, 3)",
-      "keyNote": "Ammeter measures circuit current in series; voltmeter measures potential difference across a component in parallel."
+      "keyNote": "Ammeter measures circuit current in series; voltmeter measures potential difference across a component in parallel.",
+      "solution": "To measure electric current without altering it, an ammeter is always connected in series with the circuit.\nTo measure potential difference across a component, a voltmeter is always connected in parallel with it.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q06",
@@ -107,7 +112,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/3/2)",
-      "keyNote": "Ideal battery maintains constant V; increasing R fourfold (2 $\\Omega$ $\\rightarrow$ 8 $\\Omega$) reduces I = V/R to I/4."
+      "keyNote": "Ideal battery maintains constant V; increasing R fourfold (2 $\\Omega$ $\\rightarrow$ 8 $\\Omega$) reduces I = V/R to I/4.",
+      "solution": "An ideal battery maintains a constant potential difference $V$ across the resistor regardless of load.\nBy Ohm's law $I = \\frac{V}{R}$; replacing $2\\,\\Omega$ with $8\\,\\Omega$ multiplies resistance by $4$, so current becomes $I/4$ while potential difference stays $V$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q07",
@@ -125,7 +131,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/5/1–3)",
-      "keyNote": "Both statements are true (negatively charged electrons drift from lower to higher potential), but R does not explain why electrons move toward higher potential."
+      "keyNote": "Both statements are true (negatively charged electrons drift from lower to higher potential), but R does not explain why electrons move toward higher potential.",
+      "solution": "Assertion (A) is true because negatively charged electrons drift from lower potential (negative terminal) to higher potential (positive terminal).\nReason (R) is also true (a dry cell maintains potential difference), but it explains the source of potential difference rather than why negative charges move toward higher potential.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q31",
@@ -141,7 +148,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2023",
-      "keyNote": "For metallic conductors like copper, electrical resistance increases with increase in temperature."
+      "keyNote": "For metallic conductors like copper, electrical resistance increases with increase in temperature.",
+      "solution": "For pure metallic conductors such as copper, rising temperature increases lattice vibrations, which impedes free electron flow.\nTherefore the electrical resistance of the copper wire increases as its temperature increases.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q32",
@@ -158,7 +166,8 @@
       "correctIndex": 1,
       "source": "CBSE SQP 2023",
       "keyNote": "R = $\\rho$l/A = 4$\\rho$l/($\\pi$d$^{2}$); increasing diameter d increases cross-sectional area A and decreases resistance.",
-      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_1626.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_1626.webp",
+      "solution": "Resistance of a cylindrical wire is $R = \\rho\\frac{l}{A} = \\frac{4\\rho l}{\\pi d^2}$.\nIncreasing the diameter $d$ increases cross-sectional area $A$ and therefore decreases the resistance $R$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q33",
@@ -174,7 +183,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/C/1–3)",
-      "keyNote": "Resistance R = $\\rho$l/A depends on length, cross-sectional area, material (and temperature), not on overall shape/bending."
+      "keyNote": "Resistance R = $\\rho$l/A depends on length, cross-sectional area, material (and temperature), not on overall shape/bending.",
+      "solution": "Electrical resistance $R = \\rho\\frac{l}{A}$ depends on length, cross-sectional area, nature of the material, and temperature.\nIt does not depend on the geometric shape or bending of the wire.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q34",
@@ -190,7 +200,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/2)",
-      "keyNote": "From $\\rho$ = RA/l, the SI unit is $\\Omega$ $\\times$ m$^{2}$/m = $\\Omega\\cdot$m (ohm $\\cdot$ metre)."
+      "keyNote": "From $\\rho$ = RA/l, the SI unit is $\\Omega$ $\\times$ m$^{2}$/m = $\\Omega\\cdot$m (ohm $\\cdot$ metre).",
+      "solution": "From $R = \\rho\\frac{l}{A}$, resistivity is $\\rho = \\frac{R A}{l}$.\nSubstituting SI units gives $\\frac{\\Omega \\cdot \\text{m}^2}{\\text{m}} = \\Omega\\cdot\\text{m}$ (ohm $\\cdot$ metre).\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q35",
@@ -206,7 +217,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/3/1–3)",
-      "keyNote": "R $\\propto$ L/D$^{2}$; for 4D and 2L, L/D$^{2}$ = 2L/(16D$^{2}$) = (1/8)(L/D$^{2}$), the smallest among all four options."
+      "keyNote": "R $\\propto$ L/D$^{2}$; for 4D and 2L, L/D$^{2}$ = 2L/(16D$^{2}$) = (1/8)(L/D$^{2}$), the smallest among all four options.",
+      "solution": "For wires of the same material, $R = \\frac{4\\rho L}{\\pi D^2} \\propto \\frac{L}{D^2}$.\nComparing $L/D^2$: (A) $\\frac{L/4}{D^2/4} = 1$, (B) $\\frac{4L}{D^2/16} = 64$, (C) $\\frac{L}{4D^2} = \\frac{1}{4}$, and (D) $\\frac{2L}{16D^2} = \\frac{1}{8}$.\nOption (D) has the smallest factor ($\\frac{1}{8}$), giving minimum resistance.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q36",
@@ -222,7 +234,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/S/1–3)",
-      "keyNote": "Resistivity is a material property that depends only on the nature of the material and its temperature."
+      "keyNote": "Resistivity is a material property that depends only on the nature of the material and its temperature.",
+      "solution": "Electrical resistivity ($\\rho$) is an intrinsic property of a material that depends only on the nature of the material and its temperature—not on length, shape, or thickness.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q37",
@@ -238,7 +251,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/2/2)",
-      "keyNote": "Alloys generally have higher resistivity than their constituent pure metals; resistivity is independent of length and area."
+      "keyNote": "Alloys generally have higher resistivity than their constituent pure metals; resistivity is independent of length and area.",
+      "solution": "Alloys generally have higher electrical resistivity than their constituent pure metals (and do not oxidise readily at high temperatures).\nResistivity is independent of wire length or cross-sectional area.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q38",
@@ -254,7 +268,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/3/1, 2)",
-      "keyNote": "Stretching at constant volume triples length (3l) and reduces area to A/3, so R' = $\\rho$(3l)/(A/3) = 9R."
+      "keyNote": "Stretching at constant volume triples length (3l) and reduces area to A/3, so R' = $\\rho$(3l)/(A/3) = 9R.",
+      "solution": "When a wire is stretched to length $l' = 3l$ at constant volume ($A'l' = Al$), its cross-sectional area becomes $A' = A/3$.\nIts new resistance is $R' = \\rho\\frac{l'}{A'} = \\rho\\frac{3l}{A/3} = 9\\left(\\rho\\frac{l}{A}\\right) = 9R$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q39",
@@ -272,7 +287,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/2/3)",
-      "keyNote": "Both statements are true, but resistance stays unchanged on bending because length, area, and material remain unchanged (not simply because R $\\propto$ $\\rho$)."
+      "keyNote": "Both statements are true, but resistance stays unchanged on bending because length, area, and material remain unchanged (not simply because R $\\propto$ $\\rho$).",
+      "solution": "Assertion (A) is true because bending a wire into a coil does not change its length, cross-sectional area, or material, so resistance stays unchanged.\nReason (R) is also true ($R \\propto \\rho$), but proportionality to resistivity does not explain why bending leaves resistance unaffected.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q59",
@@ -288,7 +304,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/1/1–3)",
-      "keyNote": "R———s = 4 $\\times$ 8 = 32 $\\Omega$ and R———p = 8/4 = 2 $\\Omega$, so R———s / R———p = 32 / 2 = 16."
+      "keyNote": "R———s = 4 $\\times$ 8 = 32 $\\Omega$ and R———p = 8/4 = 2 $\\Omega$, so R———s / R———p = 32 / 2 = 16.",
+      "solution": "For four identical $8\\,\\Omega$ resistors in series: $R_s = 4 \\times 8 = 32\\,\\Omega$.\nIn parallel: $R_p = \\frac{8}{4} = 2\\,\\Omega$.\nTherefore $\\frac{R_s}{R_p} = \\frac{32}{2} = 16$.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q60",
@@ -304,7 +321,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/1, 3)",
-      "keyNote": "In a series circuit, the exact same current flows through every component, so current through the 6 W bulb is 0.06 A."
+      "keyNote": "In a series circuit, the exact same current flows through every component, so current through the 6 W bulb is 0.06 A.",
+      "solution": "In a series circuit, there is only a single path for charge flow, so the exact same current passes through every component.\nThus the current through the $6\\text{ W}$ bulb is also $0.06\\text{ A}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q61",
@@ -320,7 +338,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/4/2)",
-      "keyNote": "In a series combination, identical current (0.005 A) flows through both bulbs regardless of their power ratings."
+      "keyNote": "In a series combination, identical current (0.005 A) flows through both bulbs regardless of their power ratings.",
+      "solution": "Components connected in series carry identical current regardless of their individual wattage ratings.\nHence the current through the $10\\text{ W}$ bulb is also $0.005\\text{ A}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q62",
@@ -336,7 +355,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/2/1, 3)",
-      "keyNote": "Maximum resistance is obtained in series: R———max = 5 $\\times$ (1/5) $\\Omega$ = 1 $\\Omega$."
+      "keyNote": "Maximum resistance is obtained in series: R———max = 5 $\\times$ (1/5) $\\Omega$ = 1 $\\Omega$.",
+      "solution": "Maximum equivalent resistance is obtained by connecting all five resistors in series:\n$R_{\\max} = 5 \\times \\frac{1}{5}\\,\\Omega = 1\\,\\Omega$.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q63",
@@ -352,7 +372,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/2)",
-      "keyNote": "Minimum resistance is obtained in parallel: R———min = 10 / 5 = 2 $\\Omega$."
+      "keyNote": "Minimum resistance is obtained in parallel: R———min = 10 / 5 = 2 $\\Omega$.",
+      "solution": "Minimum equivalent resistance is obtained by connecting all five $10\\,\\Omega$ resistors in parallel:\n$R_{\\min} = \\frac{10}{5} = 2\\,\\Omega$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q64",
@@ -369,7 +390,8 @@
       "correctIndex": 3,
       "source": "CBSE 2024 (31/3/3)",
       "keyNote": "The 2 $\\Omega$, 3 $\\Omega$, and 6 $\\Omega$ resistors are connected in parallel between X and Y: 1/R = 1/2 + 1/3 + 1/6 = 1, so R = 1 $\\Omega$.",
-      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_594.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_594.webp",
+      "solution": "Between terminals $X$ and $Y$, the $2\\,\\Omega$, $3\\,\\Omega$, and $6\\,\\Omega$ resistors are connected in parallel:\n$\\frac{1}{R} = \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = \\frac{3 + 2 + 1}{6} = 1 \\Rightarrow R = 1\\,\\Omega$.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q65",
@@ -386,7 +408,8 @@
       "correctIndex": 2,
       "source": "CBSE 2024 (31/4/1–3)",
       "keyNote": "I: 2$\\parallel$2 = 1 $\\Omega$; II: 3$\\parallel$3$\\parallel$3 = 1 $\\Omega$; III: (2+4)$\\parallel$(3+3) = 6$\\parallel$6 = 3 $\\Omega$; IV: 0.5$\\parallel$0.5 = 0.25 $\\Omega$. Thus I and II give 1 $\\Omega$.",
-      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_615.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_615.webp",
+      "solution": "Evaluate each combination: I gives $2\\,\\Omega \\parallel 2\\,\\Omega = 1\\,\\Omega$; II gives $3\\,\\Omega \\parallel 3\\,\\Omega \\parallel 3\\,\\Omega = 1\\,\\Omega$.\nIII gives $(2+4)\\parallel(3+3) = 6\\parallel 6 = 3\\,\\Omega$, and IV gives $0.5\\parallel 0.5 = 0.25\\,\\Omega$.\nThus only combinations I and II have equivalent resistance $1\\,\\Omega$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q66",
@@ -403,7 +426,8 @@
       "correctIndex": 2,
       "source": "CBSE 2025 (31/2/1–3)",
       "keyNote": "Between A (point 1) and B (point 2), 12 $\\Omega$ is in parallel with (12+12+12) = 36 $\\Omega$: R = (12 $\\times$ 36)/(12 + 36) = 9 $\\Omega$.",
-      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_793.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch11/fig_793.webp",
+      "solution": "Between adjacent corners 1 ($A$) and 2 ($B$) of the square, one $12\\,\\Omega$ side is in parallel with the remaining three sides in series ($12 + 12 + 12 = 36\\,\\Omega$).\n$R = \\frac{12 \\times 36}{12 + 36} = \\frac{432}{48} = 9\\,\\Omega$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q67",
@@ -419,7 +443,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "Each part has resistance R/3; in parallel R' = (R/3)/3 = R/9, hence R/R' = 9."
+      "keyNote": "Each part has resistance R/3; in parallel R' = (R/3)/3 = R/9, hence R/R' = 9.",
+      "solution": "Cutting a uniform wire of resistance $R$ into three equal lengths gives three pieces of resistance $R/3$ each.\nConnecting them in parallel gives $R' = \\frac{R/3}{3} = \\frac{R}{9}$, so $\\frac{R}{R'} = 9$.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q68",
@@ -435,7 +460,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "In series, voltage divides equally: n = 240 V / 4 V = 60 bulbs."
+      "keyNote": "In series, voltage divides equally: n = 240 V / 4 V = 60 bulbs.",
+      "solution": "When $n$ identical $4\\text{ V}$ bulbs are connected in series across a $240\\text{ V}$ supply, the voltage divides equally across each bulb.\n$n = \\frac{240\\text{ V}}{4\\text{ V}} = 60\\text{ bulbs}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q111",
@@ -451,7 +477,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/1/2)",
-      "keyNote": "Total P = 2000 W at 200 V draws I = 2000/200 = 10 A; the fuse rating must be slightly higher than 10 A, i.e., 15 A."
+      "keyNote": "Total P = 2000 W at 200 V draws I = 2000/200 = 10 A; the fuse rating must be slightly higher than 10 A, i.e., 15 A.",
+      "solution": "Total power drawn in parallel at $200\\text{ V}$ is $P = 1500 + 500 = 2000\\text{ W}$.\nTotal current is $I = \\frac{P}{V} = \\frac{2000}{200} = 10\\text{ A}$.\nA fuse rating slightly higher than the normal operating current of $10\\text{ A}$ is required, so a $15\\text{ A}$ fuse should be used.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q112",
@@ -467,7 +494,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/1/3)",
-      "keyNote": "New current I' = 2I, so P' = (2I)$^{2}$R = 4P; percentage increase = (4P $-$ P)/P $\\times$ 100% = 300%."
+      "keyNote": "New current I' = 2I, so P' = (2I)$^{2}$R = 4P; percentage increase = (4P $-$ P)/P $\\times$ 100% = 300%.",
+      "solution": "Increasing current $I$ by $100\\%$ doubles it to $I' = 2I$.\nPower dissipated becomes $P' = (2I)^2 R = 4I^2 R = 4P$.\nPercentage increase in power $= \\frac{4P - P}{P} \\times 100\\% = 300\\%$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q113",
@@ -483,7 +511,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/C/1, 2)",
-      "keyNote": "High resistivity produces more heat (H = I$^{2}$Rt) and high melting point prevents melting at high operating temperatures."
+      "keyNote": "High resistivity produces more heat (H = I$^{2}$Rt) and high melting point prevents melting at high operating temperatures.",
+      "solution": "Heating elements require high resistivity to generate substantial heat ($H = I^2 Rt$) and a high melting point so they do not melt or burn at red-hot temperatures.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q114",
@@ -499,7 +528,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/1–3)",
-      "keyNote": "For constant supply voltage V, H = V$^{2}$t/R; halving R doubles the heat produced (two times)."
+      "keyNote": "For constant supply voltage V, H = V$^{2}$t/R; halving R doubles the heat produced (two times).",
+      "solution": "With supply voltage $V$ and time $t$ unaltered, heat produced is $H = \\frac{V^2 t}{R}$.\nReducing resistance to $R/2$ gives $H' = \\frac{V^2 t}{R/2} = 2H$ (two times).\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q115",
@@ -515,7 +545,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "Current I = P/V = 1000/220 $\\approx$ 4.55 A, so minimum safe fuse rating is 5 A."
+      "keyNote": "Current I = P/V = 1000/220 $\\approx$ 4.55 A, so minimum safe fuse rating is 5 A.",
+      "solution": "Current drawn by the kettle is $I = \\frac{P}{V} = \\frac{1000\\text{ W}}{220\\text{ V}} \\approx 4.55\\text{ A}$.\nThe fuse must safely carry $4.55\\text{ A}$ without blowing, so the minimum rating required is $5\\text{ A}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch11-q116",
@@ -531,7 +562,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/4/1–3)",
-      "keyNote": "By Joule's law, H = I$^{2}$Rt = 5$^{2}$ $\\times$ 20 $\\times$ 30 = 25 $\\times$ 600 = 15000 J."
+      "keyNote": "By Joule's law, H = I$^{2}$Rt = 5$^{2}$ $\\times$ 20 $\\times$ 30 = 25 $\\times$ 600 = 15000 J.",
+      "solution": "By Joule's law of heating, $H = I^2 R t$.\n$H = (5)^2 \\times 20 \\times 30 = 25 \\times 600 = 15000\\text{ J}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q117",
@@ -547,7 +579,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/2/1, 3)",
-      "keyNote": "P = V $\\times$ I = 220 V $\\times$ 0.5 A = 110 W."
+      "keyNote": "P = V $\\times$ I = 220 V $\\times$ 0.5 A = 110 W.",
+      "solution": "Convert current to amperes: $I = 500\\text{ mA} = 0.5\\text{ A}$.\nElectric power is $P = V \\times I = 220\\text{ V} \\times 0.5\\text{ A} = 110\\text{ W}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch11-q118",
@@ -563,7 +596,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "R = V$^{2}$/P = (220 $\\times$ 220) / 11 = 4400 $\\Omega$."
+      "keyNote": "R = V$^{2}$/P = (220 $\\times$ 220) / 11 = 4400 $\\Omega$.",
+      "solution": "Using $P = \\frac{V^2}{R}$, the filament resistance is:\n$R = \\frac{V^2}{P} = \\frac{220 \\times 220}{11} = 20 \\times 220 = 4400\\,\\Omega$.\nHence, option (A) is correct."
     },
     {
       "id": "ch11-q119",
@@ -579,7 +613,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2027",
-      "keyNote": "I = P/V = 1000 W / 250 V = 4.0 A."
+      "keyNote": "I = P/V = 1000 W / 250 V = 4.0 A.",
+      "solution": "Using $P = V I$, the current drawn is:\n$I = \\frac{P}{V} = \\frac{1000\\text{ W}}{250\\text{ V}} = 4.0\\text{ A}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q120",
@@ -597,7 +632,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/S/1–3)",
-      "keyNote": "A is true, while R is false because 1 kWh = 1000 W $\\times$ 3600 s = 3.6 $\\times$ 10$^{6}$ J."
+      "keyNote": "A is true, while R is false because 1 kWh = 1000 W $\\times$ 3600 s = 3.6 $\\times$ 10$^{6}$ J.",
+      "solution": "Assertion (A) is true because the commercial unit of electrical energy is kilowatt hour ($\\text{kWh}$).\nReason (R) is false because $1\\text{ kWh} = 1000\\text{ W} \\times 3600\\text{ s} = 3.6 \\times 10^6\\text{ J}$ (not $10^6\\text{ J}$).\nHence, option (C) is correct."
     },
     {
       "id": "ch11-q121",
@@ -615,7 +651,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/2/1, 2)",
-      "keyNote": "A is true, while R is false because the resistance of nichrome (a metallic alloy) increases slightly—not decreases—with temperature."
+      "keyNote": "A is true, while R is false because the resistance of nichrome (a metallic alloy) increases slightly—not decreases—with temperature.",
+      "solution": "Assertion (A) is true because nichrome has high resistivity and does not oxidise easily, making it ideal for heating elements.\nReason (R) is false because the resistance of metallic alloys like nichrome increases slightly—not decreases—with rise in temperature.\nHence, option (C) is correct."
     }
   ]
 }

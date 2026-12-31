@@ -25,7 +25,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/2/1–2)",
-      "keyNote": "Ethyne (H–C$\\equiv$C–H) has 5 covalent bonds (two C–H single bonds + one C$\\equiv$C triple bond) = 5 $\\times$ 2 = 10 shared electrons."
+      "keyNote": "Ethyne (H–C$\\equiv$C–H) has 5 covalent bonds (two C–H single bonds + one C$\\equiv$C triple bond) = 5 $\\times$ 2 = 10 shared electrons.",
+      "solution": "Ethyne ($\\text{H}-\\text{C}\\equiv\\text{C}-\\text{H}$) contains two $\\text{C}-\\text{H}$ single bonds ($2 \\times 2 = 4$ electrons) and one $\\text{C}\\equiv\\text{C}$ triple bond ($3 \\times 2 = 6$ electrons).\nTotal shared electrons $= 4 + 6 = 10$.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q02",
@@ -42,7 +43,8 @@
       "correctIndex": 2,
       "source": "CBSE 2023 (31/4/1–3)",
       "keyNote": "Each Cl atom (2, 8, 7) shares 1 electron with the other Cl atom (single covalent bond, 1 shared pair + 3 lone pairs each).",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig3_cl2_2023.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig3_cl2_2023.webp",
+      "solution": "Each chlorine atom ($2, 8, 7$) has $7$ valence electrons and needs $1$ more to complete its octet.\nTwo chlorine atoms share one pair of electrons (single covalent bond), leaving $3$ lone pairs ($6$ unshared electrons) on each $\\text{Cl}$ atom—matching diagram (C).\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q03",
@@ -59,7 +61,8 @@
       "correctIndex": 0,
       "source": "CBSE 2023 (31/5/1–3)",
       "keyNote": "Each O atom (2, 6) shares 2 electrons to form a double covalent bond (4 shared electrons in the overlap + 4 unshared electrons on each O).",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig15_o2_2023.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig15_o2_2023.webp",
+      "solution": "Each oxygen atom ($2, 6$) has $6$ valence electrons and shares $2$ electrons with the other oxygen atom to complete its octet.\nThis gives $4$ shared electrons (a double bond) in the overlapping region and $4$ unshared electrons on each oxygen atom, shown in diagram (A).\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q04",
@@ -75,7 +78,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/1/1, 31/1/3)",
-      "keyNote": "Covalent carbon compounds lack free ions (poor conductors) and have weak intermolecular forces (low melting/boiling points)."
+      "keyNote": "Covalent carbon compounds lack free ions (poor conductors) and have weak intermolecular forces (low melting/boiling points).",
+      "solution": "Carbon compounds are covalent and do not form free ions, so they are bad conductors of electricity (ii).\nTheir molecules are held together by weak intermolecular forces of attraction (iv), resulting in low melting and boiling points.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q05",
@@ -91,7 +95,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 Comp (31/S/1, 31/S/3)",
-      "keyNote": "Each N atom (2, 5) shares 3 electrons to complete its octet, forming a triple covalent bond (N$\\equiv$N), i.e., 3 covalent bonds."
+      "keyNote": "Each N atom (2, 5) shares 3 electrons to complete its octet, forming a triple covalent bond (N$\\equiv$N), i.e., 3 covalent bonds.",
+      "solution": "Nitrogen ($Z = 7$, configuration $2, 5$) has $5$ valence electrons and needs $3$ more electrons to complete its octet.\nTwo nitrogen atoms share $3$ pairs of electrons to form a triple covalent bond ($\\text{N}\\equiv\\text{N}$), i.e., $3$ covalent bonds.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q06",
@@ -107,7 +112,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 Re-Exam (31/8/1)",
-      "keyNote": "Carbon has 4 valence electrons (tetravalency) and forms 4 covalent bonds to attain a noble gas octet."
+      "keyNote": "Carbon has 4 valence electrons (tetravalency) and forms 4 covalent bonds to attain a noble gas octet.",
+      "solution": "Carbon ($Z = 6$, configuration $2, 4$) has $4$ valence electrons (tetravalency).\nTo achieve a stable noble gas octet, each carbon atom shares electrons to form $4$ covalent bonds.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q07",
@@ -125,7 +131,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/6/1–3)",
-      "keyNote": "Both A and R are true, and R explains A: ionic NaCl has strong electrostatic forces whereas covalent ethanol has weak intermolecular forces."
+      "keyNote": "Both A and R are true, and R explains A: ionic NaCl has strong electrostatic forces whereas covalent ethanol has weak intermolecular forces.",
+      "solution": "Assertion (A) is true because covalent ethanol has much lower melting and boiling points than ionic sodium chloride.\nReason (R) is true and directly explains (A): ionic compounds like $\\text{NaCl}$ have very strong electrostatic forces of attraction requiring high energy to overcome, whereas ethanol has weak intermolecular forces.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q08",
@@ -143,7 +150,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/1/1–3)",
-      "keyNote": "Both A and R are true and R directly explains why carbon forms covalent bonds by electron sharing (NCERT Section 4.1)."
+      "keyNote": "Both A and R are true and R directly explains why carbon forms covalent bonds by electron sharing (NCERT Section 4.1).",
+      "solution": "Assertion (A) is true because carbon forms covalent bonds by sharing its $4$ valence electrons.\nReason (R) is true and explains (A): shared electrons count toward the outermost shells of both bonded atoms, enabling both to attain stable noble gas configurations.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q21",
@@ -160,7 +168,8 @@
       "correctIndex": 2,
       "source": "CBSE 2023 (31/1/1–3)",
       "keyNote": "A is cyclohexane (C$_{6}$H$_{12}$, saturated ring), B is benzene (C$_{6}$H$_{6}$, 3 double bonds), and C is cyclohexene (C$_{6}$H$_{10}$, 1 double bond) — both B and C are unsaturated.",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig2_cyclic_2023.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig2_cyclic_2023.webp",
+      "solution": "In the diagram, A is cyclohexane ($\\text{C}_6\\text{H}_{12}$, only single bonds in the ring), B is benzene ($\\text{C}_6\\text{H}_6$, three double bonds), and C is cyclohexene ($\\text{C}_6\\text{H}_{10}$, one double bond).\nTherefore A is a saturated cyclic hydrocarbon while B and C are unsaturated cyclic hydrocarbons.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q22",
@@ -176,7 +185,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 Comp (31/C/1–3)",
-      "keyNote": "Catenation, tetravalency, and isomerism produce millions of carbon compounds; allotropy refers to different physical forms of pure elemental carbon."
+      "keyNote": "Catenation, tetravalency, and isomerism produce millions of carbon compounds; allotropy refers to different physical forms of pure elemental carbon.",
+      "solution": "Catenation (self-linking), tetravalency (forming $4$ bonds), and isomerism all contribute to the huge number of carbon compounds.\nAllotropy describes different physical forms of pure elemental carbon (diamond, graphite, fullerene), not compound formation.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q23",
@@ -192,7 +202,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/1/2)",
-      "keyNote": "Alkyne series (C$_{n}$H$_{2n-2}$): 1st = Ethyne (C$_{2}$H$_{2}$), 2nd = Propyne (C$_{3}$H$_{4}$), 3rd = Butyne (C$_{4}$H$_{6}$)."
+      "keyNote": "Alkyne series (C$_{n}$H$_{2n-2}$): 1st = Ethyne (C$_{2}$H$_{2}$), 2nd = Propyne (C$_{3}$H$_{4}$), 3rd = Butyne (C$_{4}$H$_{6}$).",
+      "solution": "Alkynes follow the general formula $\\text{C}_n\\text{H}_{2n-2}$ starting from $n = 2$:\n1st member: Ethyne ($\\text{C}_2\\text{H}_2$); 2nd member: Propyne ($\\text{C}_3\\text{H}_4$); 3rd member: Butyne ($\\text{C}_4\\text{H}_6$).\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q24",
@@ -208,7 +219,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/2/1–3)",
-      "keyNote": "(a) and (b) are true; (c) is false (mass difference is 14 u for –CH$_{2}$, not 16 u) and (d) is false (C$_{2}$H$_{2}$ and C$_{3}$H$_{4}$ are successive alkynes)."
+      "keyNote": "(a) and (b) are true; (c) is false (mass difference is 14 u for –CH$_{2}$, not 16 u) and (d) is false (C$_{2}$H$_{2}$ and C$_{3}$H$_{4}$ are successive alkynes).",
+      "solution": "Successive members of a homologous series differ by a $-\\text{CH}_2-$ unit (a) and their melting and boiling points increase with molecular mass (b).\nStatement (c) is false because $-\\text{CH}_2-$ has mass $12 + 2 = 14\\text{ u}$ (not $16\\text{ u}$), and (d) is false because $\\text{C}_2\\text{H}_2$ and $\\text{C}_3\\text{H}_4$ are successive alkynes.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q25",
@@ -225,7 +237,8 @@
       "correctIndex": 1,
       "source": "CBSE 2024 (31/3/1, 31/3/3)",
       "keyNote": "Cyclohexane (C$_{6}$H$_{12}$) has a 6-carbon saturated ring with only C–C single bonds and two H atoms on every carbon, shown in (B).",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig5_cyclohex_2024.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig5_cyclohex_2024.webp",
+      "solution": "Cyclohexane ($\\text{C}_6\\text{H}_{12}$) is a saturated six-carbon ring containing only $\\text{C}-\\text{C}$ single bonds, with two hydrogen atoms bonded to each carbon.\nThis structure corresponds to diagram (B).\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q26",
@@ -241,7 +254,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/3/1–2)",
-      "keyNote": "C$_{4}$H$_{10}$, C$_{5}$H$_{12}$, and C$_{2}$H$_{6}$ are alkanes (C$_{n}$H$_{2n+2}$), whereas C$_{7}$H$_{14}$ is an alkene (C$_{n}$H$_{2n}$)."
+      "keyNote": "C$_{4}$H$_{10}$, C$_{5}$H$_{12}$, and C$_{2}$H$_{6}$ are alkanes (C$_{n}$H$_{2n+2}$), whereas C$_{7}$H$_{14}$ is an alkene (C$_{n}$H$_{2n}$).",
+      "solution": "$\\text{C}_4\\text{H}_{10}$, $\\text{C}_5\\text{H}_{12}$, and $\\text{C}_2\\text{H}_6$ all satisfy the alkane formula $\\text{C}_n\\text{H}_{2n+2}$.\n$\\text{C}_7\\text{H}_{14}$ follows $\\text{C}_n\\text{H}_{2n}$ (an alkene), so it is different from the other three.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q27",
@@ -257,7 +271,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/3/3)",
-      "keyNote": "Alkenes and alkynes (butyne, ethene, propyne) contain C=C or C$\\equiv$C multiple bonds and are unsaturated."
+      "keyNote": "Alkenes and alkynes (butyne, ethene, propyne) contain C=C or C$\\equiv$C multiple bonds and are unsaturated.",
+      "solution": "Unsaturated hydrocarbons contain at least one carbon–carbon double ($\\text{C}=\\text{C}$) or triple ($\\text{C}\\equiv\\text{C}$) bond.\nButyne, ethene, and propyne are all alkenes or alkynes, whereas options (A), (B), and (C) include saturated alkanes or cycloalkanes.\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q28",
@@ -273,7 +288,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/4/1–3), 2025 Comp (31/S/2)",
-      "keyNote": "Benzene has 6 C–H single bonds + 3 C–C single bonds = 9 single bonds, and 3 alternating C=C double bonds."
+      "keyNote": "Benzene has 6 C–H single bonds + 3 C–C single bonds = 9 single bonds, and 3 alternating C=C double bonds.",
+      "solution": "In benzene ($\\text{C}_6\\text{H}_6$), the six-carbon ring has $3$ alternating $\\text{C}=\\text{C}$ double bonds and $3$ $\\text{C}-\\text{C}$ single bonds.\nEach carbon is also bonded to one hydrogen atom ($6$ $\\text{C}-\\text{H}$ single bonds), giving $3 + 6 = 9$ single bonds and $3$ double bonds.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q29",
@@ -289,7 +305,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 Comp (31/S/1–3)",
-      "keyNote": "Butyne (e.g., CH$_{3}$–CH$_{2}$–C$\\equiv$CH or CH$_{3}$–C$\\equiv$C–CH$_{3}$) has 4 carbon atoms linked by two C–C single bonds and one C$\\equiv$C triple bond."
+      "keyNote": "Butyne (e.g., CH$_{3}$–CH$_{2}$–C$\\equiv$CH or CH$_{3}$–C$\\equiv$C–CH$_{3}$) has 4 carbon atoms linked by two C–C single bonds and one C$\\equiv$C triple bond.",
+      "solution": "A hydrocarbon with two $\\text{C}-\\text{C}$ single bonds and one $\\text{C}\\equiv\\text{C}$ triple bond has $4$ carbon atoms in its chain.\nFor example, $\\text{CH}_3-\\text{CH}_2-\\text{C}\\equiv\\text{CH}$ (or $\\text{CH}_3-\\text{C}\\equiv\\text{C}-\\text{CH}_3$) is butyne ($\\text{C}_4\\text{H}_6$).\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q30",
@@ -306,7 +323,8 @@
       "correctIndex": 2,
       "source": "CBSE 2025 (31/3/1–3)",
       "keyNote": "(ii) n-butane and (iii) 2-methylpropane (isobutane) are structural isomers with the same molecular formula C$_{4}$H$_{10}$.",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig16_hydro_2025.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig16_hydro_2025.webp",
+      "solution": "Structures (ii) n-butane and (iii) 2-methylpropane (isobutane) both have the molecular formula $\\text{C}_4\\text{H}_{10}$ with different carbon chain arrangements.\nTherefore (ii) and (iii) are structural isomers related to each other.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q31",
@@ -322,7 +340,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "Propyne (CH$_{3}$–C$\\equiv$CH) has 3 carbons with one C–C single bond and one C$\\equiv$C triple bond."
+      "keyNote": "Propyne (CH$_{3}$–C$\\equiv$CH) has 3 carbons with one C–C single bond and one C$\\equiv$C triple bond.",
+      "solution": "Propyne ($\\text{CH}_3-\\text{C}\\equiv\\text{CH}$) has $3$ carbon atoms connected by one $\\text{C}-\\text{C}$ single bond and one $\\text{C}\\equiv\\text{C}$ triple bond.\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q32",
@@ -339,7 +358,8 @@
       "correctIndex": 1,
       "source": "CBSE 2025 (31/5/1–3)",
       "keyNote": "Four carbon atoms form either a straight chain (C–C–C–C) or a branched T-shaped chain (central C bonded to 3 C atoms), shown in (B).",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig9_skel_2025.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig9_skel_2025.webp",
+      "solution": "Four carbon atoms can be arranged in two distinct skeletons: a straight chain ($\\text{C}-\\text{C}-\\text{C}-\\text{C}$) and a branched T-shaped chain (one central carbon attached to three carbons).\nThese two skeletons are shown in option (B).\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q33",
@@ -355,7 +375,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/6/1–3)",
-      "keyNote": "C$_{4}$H$_{10}$, C$_{6}$H$_{14}$, and C$_{10}$H$_{22}$ follow the alkane formula C$_{n}$H$_{2n+2}$, whereas C$_{7}$H$_{14}$ is an alkene (C$_{n}$H$_{2n}$)."
+      "keyNote": "C$_{4}$H$_{10}$, C$_{6}$H$_{14}$, and C$_{10}$H$_{22}$ follow the alkane formula C$_{n}$H$_{2n+2}$, whereas C$_{7}$H$_{14}$ is an alkene (C$_{n}$H$_{2n}$).",
+      "solution": "$\\text{C}_4\\text{H}_{10}$, $\\text{C}_6\\text{H}_{14}$, and $\\text{C}_{10}\\text{H}_{22}$ all fit the alkane homologous series $\\text{C}_n\\text{H}_{2n+2}$.\n$\\text{C}_7\\text{H}_{14}$ fits $\\text{C}_n\\text{H}_{2n}$ (alkene) and does not belong to the alkane series.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q34",
@@ -371,7 +392,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/1/1)",
-      "keyNote": "Aldehydes contain the terminal –CHO functional group; –COOH is carboxylic acid, >C=O is ketone, and –OH is alcohol."
+      "keyNote": "Aldehydes contain the terminal –CHO functional group; –COOH is carboxylic acid, >C=O is ketone, and –OH is alcohol.",
+      "solution": "The aldehyde functional group is $-\\text{CHO}$ (a terminal carbonyl group bonded to hydrogen).\n$-\\text{COOH}$ is carboxylic acid, $>\\text{C}=\\text{O}$ is ketone, and $-\\text{OH}$ is alcohol.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q35",
@@ -388,7 +410,8 @@
       "correctIndex": 1,
       "source": "CBSE 2026 (31/1/2)",
       "keyNote": "Carboxylic acid has the –C(=O)–OH (–COOH) group shown in (B).",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig10_cooh_2026.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig10_cooh_2026.webp",
+      "solution": "A carboxylic acid contains the $-\\text{COOH}$ functional group, written structurally as $-\\text{C}(=\\text{O})-\\text{OH}$.\nThis structure matches diagram (B).\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q36",
@@ -404,7 +427,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/1/3)",
-      "keyNote": "Alkenes have the general formula C$_{n}$H$_{2n}$ (alkanes: C$_{n}$H$_{2n+2}$, alkynes: C$_{n}$H$_{2n-2}$)."
+      "keyNote": "Alkenes have the general formula C$_{n}$H$_{2n}$ (alkanes: C$_{n}$H$_{2n+2}$, alkynes: C$_{n}$H$_{2n-2}$).",
+      "solution": "Alkenes (hydrocarbons with one $\\text{C}=\\text{C}$ double bond) have the general formula $\\text{C}_n\\text{H}_{2n}$.\nAlkanes follow $\\text{C}_n\\text{H}_{2n+2}$ and alkynes follow $\\text{C}_n\\text{H}_{2n-2}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q37",
@@ -421,7 +445,8 @@
       "correctIndex": 3,
       "source": "CBSE 2026 (31/3/1)",
       "keyNote": "Both `X' (n-butane) and `Y' (isobutane) have the same molecular formula C$_{4}$H$_{10}$ but different structures, so they are structural isomers.",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig11_isom_2026.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig11_isom_2026.webp",
+      "solution": "Structures X (n-butane) and Y (isobutane) both have the identical molecular formula $\\text{C}_4\\text{H}_{10}$ but different structural arrangements (iii).\nCompounds with the same molecular formula and different structures are structural isomers (iv).\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q38",
@@ -437,7 +462,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/5/1–3)",
-      "keyNote": "C$_{4}$H$_{8}$ is an alkene (C$_{n}$H$_{2n}$) while C$_{5}$H$_{12}$ is an alkane (C$_{n}$H$_{2n+2}$); all other pairs are alkanes."
+      "keyNote": "C$_{4}$H$_{8}$ is an alkene (C$_{n}$H$_{2n}$) while C$_{5}$H$_{12}$ is an alkane (C$_{n}$H$_{2n+2}$); all other pairs are alkanes.",
+      "solution": "In (A), (B), and (C), both members obey the alkane formula $\\text{C}_n\\text{H}_{2n+2}$.\nIn (D), $\\text{C}_4\\text{H}_8$ is an alkene ($\\text{C}_n\\text{H}_{2n}$) while $\\text{C}_5\\text{H}_{12}$ is an alkane ($\\text{C}_n\\text{H}_{2n+2}$), so they belong to different homologous series.\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q39",
@@ -453,7 +479,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 Re-Exam (31/7/1)",
-      "keyNote": "The IUPAC suffix `-al' denotes an aldehyde functional group (–CHO)."
+      "keyNote": "The IUPAC suffix `-al' denotes an aldehyde functional group (–CHO).",
+      "solution": "In IUPAC nomenclature, the suffix `-al` identifies an aldehyde ($-\\text{CHO}$) functional group.\nThus butanal ($\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CHO}$) is a four-carbon aldehyde.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q40",
@@ -469,7 +496,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 Re-Exam (31/7/1)",
-      "keyNote": "Catenation is the unique self-linking ability of carbon atoms to form long chains, branches, and rings."
+      "keyNote": "Catenation is the unique self-linking ability of carbon atoms to form long chains, branches, and rings.",
+      "solution": "Catenation is the unique self-linking property of carbon atoms that enables them to bond with other carbon atoms to form long straight chains, branched chains, and rings.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q41",
@@ -485,7 +513,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 Re-Exam (31/8/1)",
-      "keyNote": "Propene (C=C double bond) and propyne (C$\\equiv$C triple bond) are unsaturated; propane and chloropropane have only single bonds."
+      "keyNote": "Propene (C=C double bond) and propyne (C$\\equiv$C triple bond) are unsaturated; propane and chloropropane have only single bonds.",
+      "solution": "Propene ($\\text{C}_3\\text{H}_6$, one $\\text{C}=\\text{C}$ double bond) and propyne ($\\text{C}_3\\text{H}_4$, one $\\text{C}\\equiv\\text{C}$ triple bond) are unsaturated compounds.\nPropane and chloropropane contain only single covalent bonds and are saturated.\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q42",
@@ -501,7 +530,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 Re-Exam (31/8/1)",
-      "keyNote": "CH$_{3}$–CO–CH$_{3}$ (propanone) contains the internal carbonyl (>C=O) ketone functional group."
+      "keyNote": "CH$_{3}$–CO–CH$_{3}$ (propanone) contains the internal carbonyl (>C=O) ketone functional group.",
+      "solution": "In $\\text{CH}_3-\\text{CO}-\\text{CH}_3$ (propanone), the carbonyl group ($>\\text{C}=\\text{O}$) is bonded to two carbon atoms.\nAn internal carbonyl group is the ketone functional group.\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q43",
@@ -518,7 +548,8 @@
       "correctIndex": 1,
       "source": "CBSE SQP 2027",
       "keyNote": "Pair (B) shows n-pentane and 2-methylbutane, both having molecular formula C$_{5}$H$_{12}$ with different carbon skeletons.",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig12_isom_sqp27.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig12_isom_sqp27.webp",
+      "solution": "Structural isomers share the same molecular formula but differ in the arrangement of their atoms.\nDiagram (B) depicts n-pentane and 2-methylbutane, both having molecular formula $\\text{C}_5\\text{H}_{12}$ with different carbon chains.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q44",
@@ -536,7 +567,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/2/2)",
-      "keyNote": "Both A and R are true (both are C$_{3}$H$_{6}$O), but R alone does not explain structural isomerism without stating that they have different structural formulae (aldehyde vs ketone)."
+      "keyNote": "Both A and R are true (both are C$_{3}$H$_{6}$O), but R alone does not explain structural isomerism without stating that they have different structural formulae (aldehyde vs ketone).",
+      "solution": "Assertion (A) is true because propanal ($\\text{CH}_3\\text{CH}_2\\text{CHO}$) and propanone ($\\text{CH}_3\\text{COCH}_3$) are structural isomers.\nReason (R) is true (both have molecular formula $\\text{C}_3\\text{H}_6\\text{O}$), but having the same molecular formula alone is incomplete without mentioning their different structural formulae—so (R) is not a full explanation of (A).\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q45",
@@ -554,7 +586,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2026",
-      "keyNote": "A is false (C$_{4}$H$_{10}$ is an alkane, C$_{4}$H$_{8}$ an alkene, C$_{4}$H$_{6}$ an alkyne — three different series); R is true (all listed are alkenes/alkynes)."
+      "keyNote": "A is false (C$_{4}$H$_{10}$ is an alkane, C$_{4}$H$_{8}$ an alkene, C$_{4}$H$_{6}$ an alkyne — three different series); R is true (all listed are alkenes/alkynes).",
+      "solution": "Assertion (A) is false because $\\text{C}_4\\text{H}_{10}$ (alkane), $\\text{C}_4\\text{H}_8$ (alkene), and $\\text{C}_4\\text{H}_6$ (alkyne) belong to three different homologous series.\nReason (R) is true because all six listed hydrocarbons follow $\\text{C}_n\\text{H}_{2n}$ or $\\text{C}_n\\text{H}_{2n-2}$ and are unsaturated.\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q46",
@@ -572,7 +605,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/2/1)",
-      "keyNote": "Both A and R are true, and catenation (strong C–C self-linking) directly explains why carbon forms straight, branched, and cyclic structures."
+      "keyNote": "Both A and R are true, and catenation (strong C–C self-linking) directly explains why carbon forms straight, branched, and cyclic structures.",
+      "solution": "Assertion (A) is true because carbon forms straight chains, branched chains, and closed rings.\nReason (R) is true and directly explains (A), since catenation is the ability of carbon atoms to form strong covalent bonds with one another.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q47",
@@ -590,7 +624,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/2/2)",
-      "keyNote": "A is true; R is false because carbon's small atomic size enables its nucleus to hold shared electrons tightly, making the C–C bond very strong."
+      "keyNote": "A is true; R is false because carbon's small atomic size enables its nucleus to hold shared electrons tightly, making the C–C bond very strong.",
+      "solution": "Assertion (A) is true because carbon exhibits extensive catenation.\nReason (R) is false because carbon's small atomic size allows its nucleus to hold shared electron pairs tightly, making the $\\text{C}-\\text{C}$ bond very strong, not weak.\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q48",
@@ -608,7 +643,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/2/3)",
-      "keyNote": "Both A and R are true, and the strong, stable C–C covalent bond explains carbon's extensive catenation."
+      "keyNote": "Both A and R are true, and the strong, stable C–C covalent bond explains carbon's extensive catenation.",
+      "solution": "Assertion (A) is true because carbon readily links with other carbon atoms (catenation).\nReason (R) is true and directly explains (A): the strong, stable $\\text{C}-\\text{C}$ covalent bond enables long carbon chains to exist stably.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q49",
@@ -626,7 +662,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/3/1–3)",
-      "keyNote": "Both A and R are true, and the strong, stable C–C bond explains the formation of long-chain carbon compounds."
+      "keyNote": "Both A and R are true, and the strong, stable C–C bond explains the formation of long-chain carbon compounds.",
+      "solution": "Assertion (A) is true because carbon forms millions of compounds with many linked carbon atoms.\nReason (R) is true and directly explains (A), as the strength and stability of the $\\text{C}-\\text{C}$ bond allows extensive catenation.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q81",
@@ -643,7 +680,8 @@
       "correctIndex": 2,
       "source": "CBSE SQP 2023",
       "keyNote": "A is ethene (C$_{2}$H$_{4}$) and C is ethane (C$_{2}$H$_{6}$); catalytic hydrogenation (Ni/Pd) converts ethene (A) into ethane (C).",
-      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig20_four_sqp23.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch04/c4_fig20_four_sqp23.webp",
+      "solution": "In the diagram, A is ethene ($\\text{C}_2\\text{H}_4$, unsaturated) and C is ethane ($\\text{C}_2\\text{H}_6$, saturated).\nCatalytic hydrogenation (addition of $\\text{H}_2$ in the presence of $\\text{Ni}$ or $\\text{Pd}$ catalyst) converts ethene (A) into ethane (C).\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q82",
@@ -659,7 +697,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 Comp (31/C/1–3)",
-      "keyNote": "Alkaline KMnO$_{4}$ and acidified K$_{2}$Cr$_{2}$O$_{7}$ are the standard oxidising agents for converting alcohols to carboxylic acids (NCERT Section 4.3.2)."
+      "keyNote": "Alkaline KMnO$_{4}$ and acidified K$_{2}$Cr$_{2}$O$_{7}$ are the standard oxidising agents for converting alcohols to carboxylic acids (NCERT Section 4.3.2).",
+      "solution": "Acidified potassium dichromate ($\\text{K}_2\\text{Cr}_2\\text{O}_7$) and alkaline potassium permanganate ($\\text{KMnO}_4$) are the standard chemical oxidising agents used to oxidise alcohols into carboxylic acids.\nThus (i) and (ii) are the commonly used oxidising agents.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q83",
@@ -675,7 +714,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/3/1–3)",
-      "keyNote": "Hydrogenation of unsaturated vegetable oils uses a metal catalyst (Ni or Pd), not an acid catalyst."
+      "keyNote": "Hydrogenation of unsaturated vegetable oils uses a metal catalyst (Ni or Pd), not an acid catalyst.",
+      "solution": "Hydrogenation of vegetable oils is an addition reaction carried out using a metal catalyst such as nickel ($\\text{Ni}$) or palladium ($\\text{Pd}$), converting unsaturated double bonds into saturated single bonds.\nStatement (D) is incorrect because it does not use an acid catalyst.\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q84",
@@ -691,7 +731,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/3/2)",
-      "keyNote": "Only unsaturated hydrocarbons undergo addition reactions; C$_{4}$H$_{8}$ (butene) is an alkene while the other three are saturated alkanes."
+      "keyNote": "Only unsaturated hydrocarbons undergo addition reactions; C$_{4}$H$_{8}$ (butene) is an alkene while the other three are saturated alkanes.",
+      "solution": "Addition reactions are characteristic of unsaturated hydrocarbons (alkenes and alkynes).\n$\\text{C}_4\\text{H}_8$ (butene, $\\text{C}_n\\text{H}_{2n}$) is unsaturated and undergoes addition, whereas $\\text{C}_4\\text{H}_{10}$, $\\text{C}_3\\text{H}_8$, and $\\text{CH}_4$ are saturated alkanes.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q85",
@@ -707,7 +748,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/3/3, 31/5/1–3)",
-      "keyNote": "C$_{3}$H$_{8}$ (propane) is a saturated alkane and undergoes substitution, not addition; C$_{4}$H$_{8}$, C$_{2}$H$_{2}$, and C$_{5}$H$_{10}$ are unsaturated."
+      "keyNote": "C$_{3}$H$_{8}$ (propane) is a saturated alkane and undergoes substitution, not addition; C$_{4}$H$_{8}$, C$_{2}$H$_{2}$, and C$_{5}$H$_{10}$ are unsaturated.",
+      "solution": "Saturated hydrocarbons (alkanes, $\\text{C}_n\\text{H}_{2n+2}$) have only single bonds and undergo substitution rather than addition reactions.\n$\\text{C}_3\\text{H}_8$ (propane) is a saturated alkane, whereas $\\text{C}_4\\text{H}_8$, $\\text{C}_2\\text{H}_2$, and $\\text{C}_5\\text{H}_{10}$ are unsaturated.\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q86",
@@ -725,7 +767,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/5/1–3)",
-      "keyNote": "Both A and R are true, and R explains A (NCERT Section 4.3.3: oils containing unsaturated fatty acids should be chosen for cooking)."
+      "keyNote": "Both A and R are true, and R explains A (NCERT Section 4.3.3: oils containing unsaturated fatty acids should be chosen for cooking).",
+      "solution": "Assertion (A) is true because vegetable oils are generally healthier for cooking than saturated animal fats.\nReason (R) is true and explains (A): vegetable oils contain long unsaturated carbon chains (unsaturated fatty acids), which are recommended over saturated fats.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q87",
@@ -743,7 +786,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/6/1–3)",
-      "keyNote": "Both A and R are true, and R directly explains why carbon compounds are used as fuels (NCERT Section 4.3.1)."
+      "keyNote": "Both A and R are true, and R directly explains why carbon compounds are used as fuels (NCERT Section 4.3.1).",
+      "solution": "Assertion (A) is true because coal, petroleum, natural gas, and alcohols are our major fuels.\nReason (R) is true and directly explains (A): combustion of carbon compounds in oxygen is highly exothermic, releasing large amounts of heat and light.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q93",
@@ -759,7 +803,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/2/2)",
-      "keyNote": "2C$_{2}$H$_{5}$OH + 2Na $\\rightarrow$ 2C$_{2}$H$_{5}$ONa (sodium ethoxide) + H$_{2}\\uparrow$."
+      "keyNote": "2C$_{2}$H$_{5}$OH + 2Na $\\rightarrow$ 2C$_{2}$H$_{5}$ONa (sodium ethoxide) + H$_{2}\\uparrow$.",
+      "solution": "Ethanol reacts with sodium metal to form sodium ethoxide and hydrogen gas:\n$2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{Na} \\rightarrow 2\\text{C}_2\\text{H}_5\\text{ONa} + \\text{H}_2\\uparrow$\nHence, option (D) is correct."
     },
     {
       "id": "ch04-q94",
@@ -775,7 +820,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/3/2)",
-      "keyNote": "Saponification is alkaline hydrolysis of an ester (CH$_{3}$COOC$_{2}$H$_{5}$ + NaOH $\\rightarrow$ CH$_{3}$COONa + C$_{2}$H$_{5}$OH)."
+      "keyNote": "Saponification is alkaline hydrolysis of an ester (CH$_{3}$COOC$_{2}$H$_{5}$ + NaOH $\\rightarrow$ CH$_{3}$COONa + C$_{2}$H$_{5}$OH).",
+      "solution": "Saponification is the alkaline hydrolysis of an ester with $\\text{NaOH}$ to form an alcohol and the sodium salt of a carboxylic acid:\n$\\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{NaOH} \\rightarrow \\text{CH}_3\\text{COONa} + \\text{C}_2\\text{H}_5\\text{OH}$\nHence, option (C) is correct."
     },
     {
       "id": "ch04-q95",
@@ -793,7 +839,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/4/1–3)",
-      "keyNote": "Both A and R are true, and freezing into ice-like crystals at 290 K (17 $^\\circ$C) in winter is why it is called glacial acetic acid."
+      "keyNote": "Both A and R are true, and freezing into ice-like crystals at 290 K (17 $^\\circ$C) in winter is why it is called glacial acetic acid.",
+      "solution": "Assertion (A) is true because pure ethanoic acid is commonly called glacial acetic acid.\nReason (R) is true and explains (A): its melting point is $290\\text{ K}$ ($17^{\\circ}\\text{C}$), so it freezes into ice-like crystals during winter in cold climates.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q116",
@@ -809,7 +856,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 Comp (31/C/1–3)",
-      "keyNote": "Water hardness is caused by dissolved calcium and magnesium salts (MgSO$_{4}$, CaCl$_{2}$), not sodium salts."
+      "keyNote": "Water hardness is caused by dissolved calcium and magnesium salts (MgSO$_{4}$, CaCl$_{2}$), not sodium salts.",
+      "solution": "Hardness of water is caused by dissolved calcium and magnesium salts (specifically $\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$ ions).\nDissolving magnesium sulphate (ii) and calcium chloride (iii) makes pure water hard, whereas sodium salts do not cause hardness.\nHence, option (B) is correct."
     },
     {
       "id": "ch04-q117",
@@ -825,7 +873,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/4/1–3)",
-      "keyNote": "In a soap micelle, hydrophobic hydrocarbon tails point inward toward the oily dirt while hydrophilic ionic heads face outward into water."
+      "keyNote": "In a soap micelle, hydrophobic hydrocarbon tails point inward toward the oily dirt while hydrophilic ionic heads face outward into water.",
+      "solution": "In water, soap molecules arrange into spherical clusters called micelles.\nThe hydrophobic hydrocarbon tails cluster inward toward the oily dirt in the interior, while the hydrophilic ionic heads stay on the outer surface facing water.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q118",
@@ -841,7 +890,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 Re-Exam (31/7/1)",
-      "keyNote": "A soap molecule consists of a water-loving (hydrophilic) ionic head (–COO$^{-}$Na$^{+}$) and a water-repelling (hydrophobic) hydrocarbon tail."
+      "keyNote": "A soap molecule consists of a water-loving (hydrophilic) ionic head (–COO$^{-}$Na$^{+}$) and a water-repelling (hydrophobic) hydrocarbon tail.",
+      "solution": "A soap molecule ($\\text{RCOO}^-\\text{Na}^+$) has a water-attracting (hydrophilic) ionic head ($-\\text{COO}^-\\text{Na}^+$) and a water-repelling (hydrophobic) long hydrocarbon tail.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q119",
@@ -857,7 +907,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE SQP 2027",
-      "keyNote": "Soaps precipitate with Ca$^{2+}$ and Mg$^{2+}$ ions in hard water to form insoluble scum, whereas detergent sulphonate/ammonium salts remain soluble."
+      "keyNote": "Soaps precipitate with Ca$^{2+}$ and Mg$^{2+}$ ions in hard water to form insoluble scum, whereas detergent sulphonate/ammonium salts remain soluble.",
+      "solution": "In hard water, $\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$ ions react with soap molecules to form insoluble precipitates (scum), preventing lather.\nDetergents (sulphonate or ammonium salts) do not form insoluble precipitates with $\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$ ions, so they lather easily.\nHence, option (A) is correct."
     },
     {
       "id": "ch04-q120",
@@ -875,7 +926,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 Comp (31/S/1–3)",
-      "keyNote": "Both A and R are true, and R directly explains why soaps fail to lather efficiently in hard water."
+      "keyNote": "Both A and R are true, and R directly explains why soaps fail to lather efficiently in hard water.",
+      "solution": "Assertion (A) is true because soaps fail to produce good lather in hard water.\nReason (R) is true and directly explains (A): dissolved calcium and magnesium salts react with soap to form insoluble curdy scum, consuming the soap.\nHence, option (A) is correct."
     }
   ]
 }

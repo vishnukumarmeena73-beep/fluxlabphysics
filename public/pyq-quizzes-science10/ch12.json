@@ -25,7 +25,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/3/1, 2, 3)",
-      "keyNote": "Inside a bar magnet, magnetic field lines run from South pole to North pole (outside, from North to South)."
+      "keyNote": "Inside a bar magnet, magnetic field lines run from South pole to North pole (outside, from North to South).",
+      "solution": "A freely suspended bar magnet aligns in the north–south direction, attracts iron filings, and produces closed magnetic field lines.\nOutside the magnet, field lines emerge from the north pole and merge at the south pole, whereas inside the magnet they run from the south pole to the north pole—so (D) is not true.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q02",
@@ -43,7 +44,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/2/1, 2, 3)",
-      "keyNote": "Intersection would imply two tangents (two directions) at a single point, which is impossible."
+      "keyNote": "Intersection would imply two tangents (two directions) at a single point, which is impossible.",
+      "solution": "Assertion (A) is true because two magnetic field lines never cross each other.\nReason (R) is true and directly explains (A): the tangent at any point gives the unique direction of the magnetic field, so intersection would imply two different directions at the same point, which is impossible.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q03",
@@ -61,7 +63,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/5/1, 2, 3)",
-      "keyNote": "Both statements are true, but field strength increasing with current does not explain non-intersection."
+      "keyNote": "Both statements are true, but field strength increasing with current does not explain non-intersection.",
+      "solution": "Assertion (A) is true because magnetic field lines never intersect.\nReason (R) is also true (field magnitude increases with current), but current dependence does not explain why two field lines cannot intersect.\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q04",
@@ -79,7 +82,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/4/1, 2, 3)",
-      "keyNote": "A magnetic field has a unique direction at every point, so a compass needle cannot point two ways."
+      "keyNote": "A magnetic field has a unique direction at every point, so a compass needle cannot point two ways.",
+      "solution": "Assertion (A) is true because no two magnetic field lines ever intersect.\nReason (R) is true and directly explains (A): at an intersection point, a compass needle would have to point in two directions simultaneously, which is physically impossible.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q05",
@@ -97,7 +101,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/1/1, 2, 3)",
-      "keyNote": "Non-intersection follows directly from the uniqueness of field direction at any point."
+      "keyNote": "Non-intersection follows directly from the uniqueness of field direction at any point.",
+      "solution": "Assertion (A) is true because magnetic field lines never cross each other.\nReason (R) is true and directly explains (A): the magnetic field has a single unique direction at any point, so a compass needle cannot point in two directions at once.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q06",
@@ -115,7 +120,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/3/1, 2, 3)",
-      "keyNote": "Both statements are true, but being a vector quantity alone does not explicitly explain why two lines cannot cross."
+      "keyNote": "Both statements are true, but being a vector quantity alone does not explicitly explain why two lines cannot cross.",
+      "solution": "Assertion (A) is true because magnetic field lines around a bar magnet never intersect.\nReason (R) is also true (magnetic field is a vector with magnitude and direction), but stating it is a vector does not by itself explicitly explain non-intersection.\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q07",
@@ -133,7 +139,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/3/1–3; 31/5/1–3)",
-      "keyNote": "In an external magnetic field, a compass needle aligns along the net external field, not Earth's N-S direction."
+      "keyNote": "In an external magnetic field, a compass needle aligns along the net external field, not Earth's N-S direction.",
+      "solution": "Assertion (A) is false because when placed in an external magnetic field, a compass needle aligns along the resultant external magnetic field rather than Earth's geographic north–south direction.\nReason (R) is true because a compass needle behaves like a small freely suspended bar magnet.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q08",
@@ -151,7 +158,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/4/1, 2, 3)",
-      "keyNote": "Tracing the north pole of a small compass needle maps field lines emerging from N and merging at S."
+      "keyNote": "Tracing the north pole of a small compass needle maps field lines emerging from N and merging at S.",
+      "solution": "Assertion (A) is true because a small plotting compass can trace magnetic field lines outside a bar magnet.\nReason (R) is true and explains (A): the north pole of the compass needle is repelled by the magnet's north pole and points toward its south pole, mapping out field lines from N to S.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q20",
@@ -168,7 +176,8 @@
       "correctIndex": 2,
       "source": "CBSE 2023 (31/1/1, 2, 3)",
       "keyNote": "By Right-Hand Thumb Rule, the two equal parallel currents produce equal and opposite magnetic fields at midpoint P, cancelling to zero.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_143.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_143.webp",
+      "solution": "By the Right-Hand Thumb Rule, the two parallel wires carrying equal steady currents $I$ in the same direction produce magnetic fields of equal magnitude at midpoint $P$, but one points vertically upward and the other vertically downward.\nBecause the two fields are equal and opposite, the resultant magnetic field at $P$ is zero.\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q21",
@@ -185,7 +194,8 @@
       "correctIndex": 2,
       "source": "CBSE 2023 (31/4/1, 2, 3)",
       "keyNote": "Concentric circles around both wire sections and all curved field lines align in the same S-to-N direction through the loop.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_239.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_239.webp",
+      "solution": "Around every section of a current-carrying circular loop, the magnetic field lines form concentric circles that become larger and straighter near the centre of the loop, all pointing in the same direction through the loop's face.\nDiagram (c) depicts this consistent circular-loop field pattern correctly.\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q22",
@@ -202,7 +212,8 @@
       "correctIndex": 1,
       "source": "CBSE 2023 (31/5/1, 2, 3)",
       "keyNote": "By Right-Hand Thumb Rule (thumb East to West), field lines point North-to-South directly below the wire.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_299.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_299.webp",
+      "solution": "Point the thumb of your right hand along the current direction (East to West).\nYour curled fingers wrap around the wire such that directly below the wire they point from North to South (and directly above from South to North).\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q23",
@@ -218,7 +229,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/5/1, 2, 3)",
-      "keyNote": "The magnetic field pattern of a current-carrying solenoid is identical (similar) to that of a bar magnet."
+      "keyNote": "The magnetic field pattern of a current-carrying solenoid is identical (similar) to that of a bar magnet.",
+      "solution": "Inside a long solenoid, the magnetic field is uniform (parallel straight lines), can magnetise soft iron into an electromagnet, and reverses polarity when current reverses.\nStatement (C) is incorrect because the magnetic field pattern of a current-carrying solenoid is identical to that of a bar magnet, not different.\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q24",
@@ -234,7 +246,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/6/1, 2, 3)",
-      "keyNote": "Parallel, equidistant straight field lines inside a long solenoid indicate a uniform magnetic field."
+      "keyNote": "Parallel, equidistant straight field lines inside a long solenoid indicate a uniform magnetic field.",
+      "solution": "Magnetic field lines inside a long straight current-carrying solenoid are parallel, straight, and equidistant.\nThis indicates that the magnetic field is uniform—the same at all points inside the solenoid.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q25",
@@ -250,7 +263,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2023",
-      "keyNote": "Magnetic field lines around a straight current-carrying conductor form concentric circles centred on the wire."
+      "keyNote": "Magnetic field lines around a straight current-carrying conductor form concentric circles centred on the wire.",
+      "solution": "Around a long straight current-carrying wire, magnetic field lines form closed concentric circles lying in planes perpendicular to the wire and centred on it.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q26",
@@ -266,7 +280,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/C/2, 3)",
-      "keyNote": "Field lines inside a solenoid are parallel straight lines; around a straight wire they are concentric circles."
+      "keyNote": "Field lines inside a solenoid are parallel straight lines; around a straight wire they are concentric circles.",
+      "solution": "Inside a long current-carrying solenoid, magnetic field lines are parallel straight lines (i).\nAround a straight current-carrying conductor, magnetic field lines are concentric circular loops (ii).\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q27",
@@ -283,7 +298,8 @@
       "correctIndex": 0,
       "source": "CBSE 2024 (31/1/1, 2, 3)",
       "keyNote": "Inside a long solenoid, field lines are uniform, parallel, equidistant straight lines.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_421.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_421.webp",
+      "solution": "Inside a long current-carrying solenoid, the magnetic field is uniform, represented by parallel, equidistant straight lines running along its axis.\nThis matches pattern (a).\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q28",
@@ -299,7 +315,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/2/1, 2); 2025 (31/3/1, 3)",
-      "keyNote": "Reversing current direction only reverses the N/S polarity; it does not alter magnetic field strength."
+      "keyNote": "Reversing current direction only reverses the N/S polarity; it does not alter magnetic field strength.",
+      "solution": "The magnetic field strength inside a solenoid depends on the number of turns per unit length, current magnitude, and core material.\nReversing the direction of current only swaps the North and South poles; it does not change the strength of the magnetic field.\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q29",
@@ -315,7 +332,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/C/1); 2024 (31/5/1, 2, 3)",
-      "keyNote": "A current-carrying solenoid acts like a bar magnet with distinct North and South poles."
+      "keyNote": "A current-carrying solenoid acts like a bar magnet with distinct North and South poles.",
+      "solution": "A current-carrying solenoid produces a uniform internal field and external dipole field lines emerging from one end (North pole) and entering the other (South pole), closely matching a bar magnet.\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q30",
@@ -331,7 +349,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/3/2)",
-      "keyNote": "Current direction determines polarity (N/S ends), not the magnitude of the magnetic field."
+      "keyNote": "Current direction determines polarity (N/S ends), not the magnitude of the magnetic field.",
+      "solution": "The magnitude (strength) of the magnetic field inside a long solenoid depends on current magnitude, turns per unit length, and core material.\nThe direction of current only determines which end acts as North or South pole, not the field strength.\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q31",
@@ -347,7 +366,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/S/1, 2, 3)",
-      "keyNote": "Field lines inside a long straight solenoid are parallel and equidistant, showing uniform strength."
+      "keyNote": "Field lines inside a long straight solenoid are parallel and equidistant, showing uniform strength.",
+      "solution": "Parallel, equally spaced magnetic field lines inside a long straight current-carrying solenoid indicate that the magnetic field strength is uniform throughout its interior.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q32",
@@ -363,7 +383,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/7/1 (Re-Exam))",
-      "keyNote": "All three properties of a current-carrying solenoid are correct."
+      "keyNote": "All three properties of a current-carrying solenoid are correct.",
+      "solution": "A current-carrying solenoid has a bar-magnet-like field pattern (i), its North and South poles can be found using the Right-Hand Thumb Rule (ii), and placing a soft iron core inside creates an electromagnet (iii).\nAll three statements (i), (ii), and (iii) are correct.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q33",
@@ -381,7 +402,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/1/1, 2, 3)",
-      "keyNote": "Each turn contributes a magnetic field in the same direction, so the net field scales with the number of turns."
+      "keyNote": "Each turn contributes a magnetic field in the same direction, so the net field scales with the number of turns.",
+      "solution": "Assertion (A) is true because increasing the number of turns in a circular coil increases the magnetic field at its centre.\nReason (R) is true and directly explains (A): current flows in the same sense in every turn, so the magnetic fields of all turns point in the same direction and add up.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q34",
@@ -399,7 +421,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE SQP 2023",
-      "keyNote": "Because a current-carrying solenoid behaves as a bar magnet with N and S poles, it aligns along Earth's N-S direction."
+      "keyNote": "Because a current-carrying solenoid behaves as a bar magnet with N and S poles, it aligns along Earth's N-S direction.",
+      "solution": "Assertion (A) is true because a freely suspended current-carrying solenoid aligns in the geographic north–south direction.\nReason (R) is true and directly explains (A): its two ends behave as distinct North and South magnetic poles just like a bar magnet.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q35",
@@ -417,7 +440,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/2/1, 2, 3; SQP 2024)",
-      "keyNote": "Higher current produces a stronger magnetic field, so compass deflection increases, not decreases."
+      "keyNote": "Higher current produces a stronger magnetic field, so compass deflection increases, not decreases.",
+      "solution": "Assertion (A) is false because increasing the current increases the magnetic field strength around the wire, causing a larger—not smaller—deflection of the compass needle.\nReason (R) is true because magnetic field strength at a point is directly proportional to the current.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q36",
@@ -435,7 +459,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/5/1, 2, 3)",
-      "keyNote": "The field pattern strongly depends on conductor shape (straight wire vs circular loop vs solenoid)."
+      "keyNote": "The field pattern strongly depends on conductor shape (straight wire vs circular loop vs solenoid).",
+      "solution": "Assertion (A) is true because a current-carrying solenoid produces a bar-magnet-like magnetic field.\nReason (R) is false because the magnetic field pattern depends strongly on the shape of the conductor (concentric circles for a straight wire vs dipole loops for a solenoid).\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q37",
@@ -453,7 +478,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/8/1 (Re-Exam))",
-      "keyNote": "Both statements are true, but factors affecting field strength do not explain why the geometric pattern changes."
+      "keyNote": "Both statements are true, but factors affecting field strength do not explain why the geometric pattern changes.",
+      "solution": "Assertion (A) is true because bending a straight wire into a circular coil changes its field pattern from simple concentric circles to loop-centred dipole field lines.\nReason (R) is also true (field strength depends on turns and current), but it addresses field magnitude rather than explaining why the geometric pattern changes.\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q69",
@@ -470,7 +496,8 @@
       "correctIndex": 2,
       "source": "CBSE 2023 (31/2/1, 2, 3; 31/4/2)",
       "keyNote": "Positron is positively charged (current upward), field to the right; by Fleming's Left-Hand Rule, force acts into the page.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_206.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_206.webp",
+      "solution": "A positron carries a positive charge, so conventional current is in the same direction as its motion (upward in the figure), while the magnetic field points to the right.\nBy Fleming's Left-Hand Rule (forefinger right, middle finger upward), the thumb points into the page.\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q70",
@@ -487,7 +514,8 @@
       "correctIndex": 3,
       "source": "CBSE 2023 (31/4/1)",
       "keyNote": "Alpha particle (positive) moves downward, field is to the right; by Fleming's Left-Hand Rule, force acts out of the page.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_241.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_241.webp",
+      "solution": "An alpha particle is positively charged, so its downward velocity represents downward conventional current, while the magnetic field is directed to the right.\nApplying Fleming's Left-Hand Rule (forefinger right, middle finger downward), the thumb points out of the page.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q71",
@@ -504,7 +532,8 @@
       "correctIndex": 3,
       "source": "CBSE 2023 (31/4/3)",
       "keyNote": "Alpha particle (positive) moves upward, field is to the left; by Fleming's Left-Hand Rule, force/deflection is out of the page.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_277.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_277.webp",
+      "solution": "The positively charged alpha particle moves upward (conventional current upward) into a magnetic field pointing to the left.\nBy Fleming's Left-Hand Rule (forefinger left, middle finger upward), the magnetic force deflects the alpha particle out of the page.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q72",
@@ -521,7 +550,8 @@
       "correctIndex": 1,
       "source": "CBSE SQP 2023",
       "keyNote": "Force is perpendicular to both field and wire, so reversing current or poles gives only 2 opposite directions (North or South).",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_1625.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_1625.webp",
+      "solution": "By Fleming's Left-Hand Rule, the magnetic force on the wire must be perpendicular to both the magnetic field and the current.\nReversing either the current or the magnet poles simply reverses this perpendicular line of action, giving only $2$ possible opposite directions.\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q73",
@@ -538,7 +568,8 @@
       "correctIndex": 1,
       "source": "CBSE 2024 (31/4/1, 2, 3)",
       "keyNote": "Parallel currents in the same direction (XY and nearer side AB) attract, dominating the weaker repulsion from farther side CD.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_617.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_617.webp",
+      "solution": "The straight conductor $XY$ and the nearer side $AB$ of the loop carry parallel currents in the same direction, so they attract each other.\nAlthough the farther side $CD$ carries an antiparallel current (repulsion), $AB$ is much closer so the attractive force dominates, pulling $XY$ toward side $AB$.\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q74",
@@ -555,7 +586,8 @@
       "correctIndex": 0,
       "source": "CBSE 2024 (31/5/1, 2, 3)",
       "keyNote": "Downward e$^{-}$ and upward p$^{+}$ both correspond to upward conventional current; with field right, both forces point into the paper.",
-      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_676.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch12/fig_676.webp",
+      "solution": "A negatively charged electron ($e^-$) moving downward corresponds to upward conventional current, and a positively charged positron ($p^+$) moving upward also corresponds to upward conventional current.\nWith the magnetic field pointing to the right for both, Fleming's Left-Hand Rule shows both forces point into the plane of the paper.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q75",
@@ -573,7 +605,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/1, 2, 3)",
-      "keyNote": "Both statements are true, but zero net charge does not explain the magnetic force on moving charges."
+      "keyNote": "Both statements are true, but zero net charge does not explain the magnetic force on moving charges.",
+      "solution": "Assertion (A) is true because a current-carrying conductor placed perpendicular to a magnetic field experiences maximum magnetic force.\nReason (R) is also true (a current-carrying wire has equal numbers of protons and electrons, so net charge is zero), but electrical neutrality does not explain the magnetic force acting on moving electrons.\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q76",
@@ -591,7 +624,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/2/1, 2, 3)",
-      "keyNote": "Assertion is true (double reversal leaves force unchanged); Reason is false (direction is found by Fleming's Left-Hand Rule)."
+      "keyNote": "Assertion is true (double reversal leaves force unchanged); Reason is false (direction is found by Fleming's Left-Hand Rule).",
+      "solution": "Assertion (A) is true because reversing both magnetic field and current reverses the force twice, leaving its direction unchanged.\nReason (R) is false because the direction of force on a current-carrying conductor is determined by Fleming's Left-Hand Rule, not by a magnetic compass.\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q93",
@@ -607,7 +641,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/1/1, 2, 3)",
-      "keyNote": "15 A circuits supply high-power appliances (geysers, air coolers, ovens), whereas 5 A circuits supply bulbs and fans."
+      "keyNote": "15 A circuits supply high-power appliances (geysers, air coolers, ovens), whereas 5 A circuits supply bulbs and fans.",
+      "solution": "Domestic circuits use two separate current ratings: $5\\text{ A}$ for low-power devices (bulbs, fans) and $15\\text{ A}$ for high-power appliances such as geysers, air coolers, and room heaters.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q94",
@@ -623,7 +658,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/3)",
-      "keyNote": "Parallel appliances share the same voltage (not current) and lower total resistance, so only (a) and (c) are correct."
+      "keyNote": "Parallel appliances share the same voltage (not current) and lower total resistance, so only (a) and (c) are correct.",
+      "solution": "A fuse melts to break the circuit and prevent damage from overloading (a), and during short-circuiting the circuit resistance drops nearly to zero so current increases abruptly (c).\nStatements (b) and (d) are false because adding parallel appliances decreases total resistance and gives each appliance the same voltage (not the same current).\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q95",
@@ -639,7 +675,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/S/1)",
-      "keyNote": "Connecting too many appliances in parallel lowers net resistance and causes total current to exceed the rated limit (overloading)."
+      "keyNote": "Connecting too many appliances in parallel lowers net resistance and causes total current to exceed the rated limit (overloading).",
+      "solution": "Connecting too many appliances to a single socket puts them in parallel, lowering the net resistance and drawing a combined current that exceeds the circuit's safe rated value (overloading).\nHence, option (C) is correct."
     },
     {
       "id": "ch12-q96",
@@ -655,7 +692,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/S/3)",
-      "keyNote": "Adding parallel loads reduces equivalent resistance, causing the total current drawn from the mains to increase."
+      "keyNote": "Adding parallel loads reduces equivalent resistance, causing the total current drawn from the mains to increase.",
+      "solution": "Appliances connected to a domestic socket operate in parallel across $220\\text{ V}$; adding too many decreases equivalent resistance, causing the total current drawn in the circuit to increase.\nHence, option (D) is correct."
     },
     {
       "id": "ch12-q97",
@@ -671,7 +709,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/3/3)",
-      "keyNote": "Standard Indian/NCERT colour code: Red = Live, Black = Neutral, Green = Earth."
+      "keyNote": "Standard Indian/NCERT colour code: Red = Live, Black = Neutral, Green = Earth.",
+      "solution": "Under the standard Indian/NCERT domestic wiring colour code, the live wire has red insulation, the neutral wire has black insulation, and the earth wire has green insulation.\nHence, option (B) is correct."
     },
     {
       "id": "ch12-q98",
@@ -689,7 +728,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/6/1, 2, 3)",
-      "keyNote": "Earthing provides a low-resistance conducting path to ground, keeping metallic casings at earth potential."
+      "keyNote": "Earthing provides a low-resistance conducting path to ground, keeping metallic casings at earth potential.",
+      "solution": "Assertion (A) is true because the green earth wire in domestic wiring is connected to a deep metal plate in the ground.\nReason (R) is true and directly explains (A): earthing provides a low-resistance path so any leakage current flows safely to ground, keeping the metallic casing at earth potential and preventing electric shock.\nHence, option (A) is correct."
     },
     {
       "id": "ch12-q99",
@@ -707,7 +747,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/S/1, 2, 3)",
-      "keyNote": "Neutral wire has black insulation (green is earth wire), so Assertion is false while Reason (220 V) is true."
+      "keyNote": "Neutral wire has black insulation (green is earth wire), so Assertion is false while Reason (220 V) is true.",
+      "solution": "Assertion (A) is false because the neutral wire has black insulation (green insulation is used for the earth wire, not neutral).\nReason (R) is true because the domestic AC supply in India has a potential difference of $220\\text{ V}$ between live and neutral wires.\nHence, option (D) is correct."
     }
   ]
 }

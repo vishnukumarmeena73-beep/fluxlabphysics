@@ -49,7 +49,8 @@
             "(iv) Skin Cancer"
           ]
         ]
-      }
+      },
+      "solution": "Matching Column I with Column II:\nA. Physical environment $\\rightarrow$ Abiotic components (iii); B. Exposure to UV radiation $\\rightarrow$ Skin Cancer (iv); C. Chlorofluorocarbon compounds $\\rightarrow$ Ozone layer depletion (i); D. Decomposers $\\rightarrow$ Bacteria and Fungi (ii).\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q02",
@@ -65,7 +66,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/5/1, 2, 3; 31/S/2); 2025 (31/1/1)",
-      "keyNote": "A cropland (crop field) is a human-made (artificial) ecosystem; ponds, grasslands and forests are natural."
+      "keyNote": "A cropland (crop field) is a human-made (artificial) ecosystem; ponds, grasslands and forests are natural.",
+      "solution": "Ponds, grasslands, and forests occur naturally without human creation.\nA cropland (crop field) is a human-made (artificial) ecosystem maintained by farming.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q03",
@@ -81,7 +83,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/3/1, 2, 3)",
-      "keyNote": "A freshwater aquarium needs aquatic producers and decomposers, not terrestrial organisms or marine consumers."
+      "keyNote": "A freshwater aquarium needs aquatic producers and decomposers, not terrestrial organisms or marine consumers.",
+      "solution": "A self-sustaining freshwater aquarium with small herbivorous fishes requires aquatic producers (plants/algae) and decomposers (bacteria and fungi) to recycle waste.\nTerrestrial plants/animals (ii) and marine organisms like clown fishes and sea urchins (iv) cannot survive in or sustain a freshwater aquarium.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q04",
@@ -97,7 +100,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2025",
-      "keyNote": "Oxygen enrichment is performed by photosynthetic producers (green plants/algae), not by decomposers."
+      "keyNote": "Oxygen enrichment is performed by photosynthetic producers (green plants/algae), not by decomposers.",
+      "solution": "Decomposers break down dead remains and wastes into simple inorganic nutrients that replenish soil fertility.\nEnrichment of atmospheric oxygen is carried out by photosynthetic producers (green plants and algae), not by decomposers.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q05",
@@ -113,7 +117,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/5/1)",
-      "keyNote": "Decomposers break down complex organic dead remains into simple inorganic nutrients that replenish the soil."
+      "keyNote": "Decomposers break down complex organic dead remains into simple inorganic nutrients that replenish the soil.",
+      "solution": "Decomposers (bacteria and fungi) break down complex organic substances in dead organisms and wastes into simple inorganic substances that return to the soil for reuse by plants.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q06",
@@ -129,7 +134,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/5/3)",
-      "keyNote": "Producers form the broad base of an ecosystem and have the greatest number of individuals."
+      "keyNote": "Producers form the broad base of an ecosystem and have the greatest number of individuals.",
+      "solution": "Because only about $10\\%$ of energy transfers to each successive trophic level, the broad base of any ecosystem supports the maximum number of individuals—the producers.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q07",
@@ -147,7 +153,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/6/2)",
-      "keyNote": "Assertion is true; Reason is false because biotic and abiotic components interact continuously, not independently."
+      "keyNote": "Assertion is true; Reason is false because biotic and abiotic components interact continuously, not independently.",
+      "solution": "Assertion (A) is true because every ecosystem comprises living (biotic) and non-living (abiotic) components.\nReason (R) is false because biotic and abiotic components interact continuously and depend on one another rather than working independently.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q08",
@@ -165,7 +172,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/3/3)",
-      "keyNote": "Both statements are true, but food chains starting with producers is a consequence rather than the cause of photosynthesis."
+      "keyNote": "Both statements are true, but food chains starting with producers is a consequence rather than the cause of photosynthesis.",
+      "solution": "Assertion (A) is true because producers capture solar energy through photosynthesis to manufacture food.\nReason (R) is also true (every food chain begins with a producer), but this is a consequence of producers making food rather than the explanation of how they use sunlight.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q09",
@@ -183,7 +191,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2025",
-      "keyNote": "Removing lions also disturbs the food chain (herbivores overpopulate and overgraze), so Assertion is false while Reason is true."
+      "keyNote": "Removing lions also disturbs the food chain (herbivores overpopulate and overgraze), so Assertion is false while Reason is true.",
+      "solution": "Assertion (A) is false because removing lions (top carnivores) also severely disturbs the food chain by allowing herbivore populations to explode and overgraze plants.\nReason (R) is true because plants are autotrophic producers while lions are consumers.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q26",
@@ -200,7 +209,8 @@
       "correctIndex": 3,
       "source": "CBSE 2023 (31/6/1, 2)",
       "keyNote": "Mice and Rabbit feed directly on producers (Seeds, Plants, Grass), so they are the primary consumers.",
-      "diagram": "pyq-quiz-diagrams-science10/ch13/fig_350.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch13/fig_350.webp",
+      "solution": "Primary consumers (herbivores) feed directly on producers (plants, seeds, and grass).\nIn the given food web, mice and rabbits feed directly on the producers, making them the primary consumers.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q27",
@@ -216,7 +226,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/1/1, 2, 3)",
-      "keyNote": "In 'Tiger, grass, snake, frog', there is no herbivore (primary consumer) to feed on grass."
+      "keyNote": "In 'Tiger, grass, snake, frog', there is no herbivore (primary consumer) to feed on grass.",
+      "solution": "The second trophic level consists of herbivores (primary consumers) that feed directly on producers.\nIn 'Tiger, grass, snake, frog', there is no herbivore (such as a grasshopper or deer) to eat grass, so the second trophic level is missing.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q28",
@@ -232,7 +243,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/3/1, 2, 3)",
-      "keyNote": "Because 90% of energy is lost at each step, shorter food chains (2 trophic levels) retain maximum energy."
+      "keyNote": "Because 90% of energy is lost at each step, shorter food chains (2 trophic levels) retain maximum energy.",
+      "solution": "By the $10\\%$ law, roughly $90\\%$ of energy is lost as heat and metabolic work at every trophic transfer.\nTherefore, a shorter food chain with only $2$ trophic levels retains the maximum energy for the consumer.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q29",
@@ -248,7 +260,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/S/1, 3)",
-      "keyNote": "II is false (decomposers break down organic, not inorganic matter) and III is false (energy decreases at higher levels)."
+      "keyNote": "II is false (decomposers break down organic, not inorganic matter) and III is false (energy decreases at higher levels).",
+      "solution": "Each step in a food chain is a trophic level (I) and interconnected food chains form a food web (IV).\nII is false (decomposers break down complex organic—not inorganic—matter) and III is false (available energy decreases at higher trophic levels).\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q30",
@@ -264,7 +277,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/S/1, 2)",
-      "keyNote": "Biological magnification is the progressive accumulation of non-biodegradable toxic chemicals at each successive trophic level."
+      "keyNote": "Biological magnification is the progressive accumulation of non-biodegradable toxic chemicals at each successive trophic level.",
+      "solution": "Biomagnification (biological magnification) is the progressive increase in the concentration of non-biodegradable harmful chemicals (like pesticides) at each successive trophic level of a food chain.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q31",
@@ -280,7 +294,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/1/1, 2, 3)",
-      "keyNote": "(ii) mixes aquatic plankton/fish with terrestrial grasshopper, and (iv) lacks a herbivore to eat grass."
+      "keyNote": "(ii) mixes aquatic plankton/fish with terrestrial grasshopper, and (iv) lacks a herbivore to eat grass.",
+      "solution": "Group (ii) mixes aquatic organisms (plankton, fish) with a terrestrial insect (grasshopper), and group (iv) lacks a herbivore to consume grass.\nGroups (i) and (iii) can be ordered into valid chains (Grass $\\rightarrow$ Rabbit $\\rightarrow$ Wolf $\\rightarrow$ Lion; Grass $\\rightarrow$ Grasshopper $\\rightarrow$ Frog $\\rightarrow$ Snake $\\rightarrow$ Hawk), so (ii) and (iv) do not constitute food chains.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q32",
@@ -296,7 +311,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/1/2, 3)",
-      "keyNote": "Green plants capture only about 1% of incident sunlight, so roughly 99% is not converted into food energy."
+      "keyNote": "Green plants capture only about 1% of incident sunlight, so roughly 99% is not converted into food energy.",
+      "solution": "Green plants in a terrestrial ecosystem capture only about $1\\%$ of the solar energy falling on their leaves and convert it into food energy.\nTherefore about $100\\% - 1\\% = 99\\%$ of incident solar energy is not converted into food energy.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q33",
@@ -312,7 +328,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/4/1, 2, 3)",
-      "keyNote": "Plants $\\rightarrow$ Man has only two trophic levels, minimising energy loss between levels."
+      "keyNote": "Plants $\\rightarrow$ Man has only two trophic levels, minimising energy loss between levels.",
+      "solution": "Because only $10\\%$ of energy passes from one trophic level to the next, the food chain with the fewest trophic levels loses the least energy.\nPlants $\\rightarrow$ Man has only $2$ trophic levels, making it the most energy-efficient.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q34",
@@ -328,7 +345,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/4/1, 2, 3)",
-      "keyNote": "DDT is a non-biodegradable pesticide that accumulates progressively along food chains."
+      "keyNote": "DDT is a non-biodegradable pesticide that accumulates progressively along food chains.",
+      "solution": "DDT is a persistent, non-biodegradable pesticide that is not broken down or excreted easily.\nAs organisms eat contaminated food, DDT accumulates progressively (biomagnifies) at higher trophic levels.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q35",
@@ -344,7 +362,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/6/1, 3)",
-      "keyNote": "By the 10% law: Frog (T3) = 50 kJ $\\rightarrow$ Grasshopper (T2) = 500 kJ $\\rightarrow$ Grass (T1, producer) = 5000 kJ."
+      "keyNote": "By the 10% law: Frog (T3) = 50 kJ $\\rightarrow$ Grasshopper (T2) = 500 kJ $\\rightarrow$ Grass (T1, producer) = 5000 kJ.",
+      "solution": "By the $10\\%$ law, each lower trophic level has $10$ times the energy of the level above it:\nFrog ($T_3$) $= 50\\text{ kJ} \\Rightarrow$ Grasshopper ($T_2$) $= 50 \\times 10 = 500\\text{ kJ} \\Rightarrow$ Grass ($T_1$, producer) $= 500 \\times 10 = 5000\\text{ kJ}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q36",
@@ -360,7 +379,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/6/2)",
-      "keyNote": "Green plants are autotrophs that capture solar energy to synthesize organic food via photosynthesis."
+      "keyNote": "Green plants are autotrophs that capture solar energy to synthesize organic food via photosynthesis.",
+      "solution": "Green plants are autotrophs that capture sunlight and synthesise organic food from inorganic substances by photosynthesis, forming the entry point of energy into every food chain (first trophic level).\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q37",
@@ -376,7 +396,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/S/1, 2, 3)",
-      "keyNote": "Grassland chain: Green plants (T1) $\\rightarrow$ Grasshopper (T2) $\\rightarrow$ Frog (T3) $\\rightarrow$ Snake (T4)."
+      "keyNote": "Grassland chain: Green plants (T1) $\\rightarrow$ Grasshopper (T2) $\\rightarrow$ Frog (T3) $\\rightarrow$ Snake (T4).",
+      "solution": "In a typical grassland food chain: Green plants ($T_1$) $\\rightarrow$ Grasshopper ($T_2$) $\\rightarrow$ Frog ($T_3$) $\\rightarrow$ Snake ($T_4$).\nThus the snake occupies the fourth trophic level.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q38",
@@ -392,7 +413,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/S/3)",
-      "keyNote": "Food energy passed from one trophic level to the next is stored as chemical energy in organic matter."
+      "keyNote": "Food energy passed from one trophic level to the next is stored as chemical energy in organic matter.",
+      "solution": "Producers convert solar energy into chemical energy stored in organic molecules.\nThe $10\\%$ of energy transferred from one trophic level to the next passes as chemical energy in food.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q39",
@@ -408,7 +430,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2025",
-      "keyNote": "Producers capture 1% of sunlight and transfer only 10% (not 90%) of stored energy to the next trophic level."
+      "keyNote": "Producers capture 1% of sunlight and transfer only 10% (not 90%) of stored energy to the next trophic level.",
+      "solution": "Producers capture only $1\\%$ of incident sunlight, use most of it for their own life processes, and pass only $10\\%$ of their stored energy to the next trophic level.\nStatement (C) wrongly claims that producers utilise $10\\%$ of light energy and transfer the remaining $90\\%$.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q40",
@@ -425,7 +448,8 @@
       "correctIndex": 1,
       "source": "CBSE 2026 (31/2/1, 2, 3)",
       "keyNote": "Due to biological magnification, the highest trophic level (T5) accumulates the maximum concentration of toxins.",
-      "diagram": "pyq-quiz-diagrams-science10/ch13/fig_1164.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch13/fig_1164.webp",
+      "solution": "Non-biodegradable toxic chemicals accumulate progressively at each higher trophic level (biological magnification).\nTherefore, the highest trophic level in the pyramid ($T_5$) has the maximum concentration of harmful chemicals.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q41",
@@ -441,7 +465,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/2/1, 2, 3)",
-      "keyNote": "Only 10% of energy passes to each next level, leaving very little usable energy beyond 3–4 trophic levels."
+      "keyNote": "Only 10% of energy passes to each next level, leaving very little usable energy beyond 3–4 trophic levels.",
+      "solution": "Only about $10\\%$ of energy reaches each successive trophic level while $90\\%$ is lost.\nThis sharp decrease in available energy limits most food chains to $3\\text{--}4$ trophic levels.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q42",
@@ -457,7 +482,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/3/1, 2, 3)",
-      "keyNote": "Interconnected feeding relationships across multiple food chains constitute a food web."
+      "keyNote": "Interconnected feeding relationships across multiple food chains constitute a food web.",
+      "solution": "When organisms at a higher trophic level feed on multiple species from lower trophic levels, several food chains interconnect to form a branching network called a food web.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q43",
@@ -473,7 +499,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/3/1, 2, 3)",
-      "keyNote": "Human beings occupy the top level in most food chains, experiencing maximum biological magnification."
+      "keyNote": "Human beings occupy the top level in most food chains, experiencing maximum biological magnification.",
+      "solution": "Because non-biodegradable toxins biomagnify at each successive trophic level, organisms at the top of food chains accumulate the highest concentrations.\nHuman beings occupy the top level in most food chains and are therefore affected the most.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q44",
@@ -489,7 +516,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/4/2)",
-      "keyNote": "Both grass and tree are autotrophs (producers) occupying the first trophic level."
+      "keyNote": "Both grass and tree are autotrophs (producers) occupying the first trophic level.",
+      "solution": "Both grass and trees are photosynthetic autotrophs (producers), so both belong to the first trophic level ($T_1$).\nEach other pair mixes organisms from different trophic levels.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q45",
@@ -505,7 +533,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/8/1 (Re-Exam))",
-      "keyNote": "Algae (producer) $\\rightarrow$ small fish (primary) $\\rightarrow$ large fish (secondary) $\\rightarrow$ hawk (tertiary consumer) is ecologically valid."
+      "keyNote": "Algae (producer) $\\rightarrow$ small fish (primary) $\\rightarrow$ large fish (secondary) $\\rightarrow$ hawk (tertiary consumer) is ecologically valid.",
+      "solution": "In option (B), Algae (producer) $\\rightarrow$ small fish (primary consumer) $\\rightarrow$ large fish (secondary consumer) $\\rightarrow$ hawk (tertiary consumer) represents an ecologically valid feeding sequence.\nOptions (A), (C), and (D) place herbivores (deer, elephant) as carnivores or predators.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q46",
@@ -521,7 +550,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2027",
-      "keyNote": "Algae (Producer) $\\rightarrow$ Insect larvae (Primary consumer) $\\rightarrow$ Fish (Secondary consumer, 3rd trophic level)."
+      "keyNote": "Algae (Producer) $\\rightarrow$ Insect larvae (Primary consumer) $\\rightarrow$ Fish (Secondary consumer, 3rd trophic level).",
+      "solution": "The pond food chain is: Green algae/photosynthetic bacteria (Producer, $T_1$) $\\rightarrow$ Insect larvae (Primary Consumer, $T_2$) $\\rightarrow$ Fish (Secondary Consumer, $T_3$).\nThus the fish is a secondary consumer.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q47",
@@ -539,7 +569,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/6/1, 3)",
-      "keyNote": "Energy captured by autotrophs flows only forward to higher trophic levels and never reverts to previous levels."
+      "keyNote": "Energy captured by autotrophs flows only forward to higher trophic levels and never reverts to previous levels.",
+      "solution": "Assertion (A) is true because energy passed to herbivores never returns to autotrophs.\nReason (R) is true and directly explains (A): energy flow in an ecosystem is strictly unidirectional from the sun to producers and onward to higher trophic levels.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q48",
@@ -557,7 +588,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/1/1, 2, 3)",
-      "keyNote": "Both statements are true, but spraying pesticides does not explain progressive accumulation (non-degradability does)."
+      "keyNote": "Both statements are true, but spraying pesticides does not explain progressive accumulation (non-degradability does).",
+      "solution": "Assertion (A) is true because biomagnification concentrates non-biodegradable chemicals most strongly at the highest trophic level.\nReason (R) is also true (pesticides are sprayed on crops), but it explains how chemicals enter the food chain rather than why they accumulate maximally at the top level.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q49",
@@ -575,7 +607,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/5/3)",
-      "keyNote": "Both statements are true, but being producers does not explain why capture efficiency is 1%."
+      "keyNote": "Both statements are true, but being producers does not explain why capture efficiency is 1%.",
+      "solution": "Assertion (A) is true because terrestrial green plants capture only about $1\\%$ of incident solar energy.\nReason (R) is also true (green plants are producers), but being producers does not explain why their solar capture efficiency is $1\\%$.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q50",
@@ -593,7 +626,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/6/1, 2, 3)",
-      "keyNote": "Assertion is true; Reason is false because alternative feeding paths in a food web increase ecosystem stability."
+      "keyNote": "Assertion is true; Reason is false because alternative feeding paths in a food web increase ecosystem stability.",
+      "solution": "Assertion (A) is true because a food web consists of several interconnected food chains.\nReason (R) is false because alternative feeding pathways in a food web increase—not decrease—the stability of an ecosystem.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q51",
@@ -611,7 +645,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/2/1, 2, 3)",
-      "keyNote": "Both statements are true, but naming producers as most numerous illustrates rather than explains the energy basis."
+      "keyNote": "Both statements are true, but naming producers as most numerous illustrates rather than explains the energy basis.",
+      "solution": "Assertion (A) is true because lower trophic levels support far more individuals than higher levels.\nReason (R) is also true (producers have the greatest number), but naming producers merely illustrates the trend rather than explaining the underlying energy pyramid.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q52",
@@ -629,7 +664,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/4/1, 2, 3)",
-      "keyNote": "Progressive non-biodegradable accumulation (biomagnification) causes peak pesticide levels in top consumers."
+      "keyNote": "Progressive non-biodegradable accumulation (biomagnification) causes peak pesticide levels in top consumers.",
+      "solution": "Assertion (A) is true because tertiary consumers at the top of a food chain accumulate the highest pesticide levels.\nReason (R) is true and directly explains (A): non-biodegradable pesticides accumulate progressively at each successive trophic level (biomagnification).\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q53",
@@ -647,7 +683,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/8/1 (Re-Exam))",
-      "keyNote": "Assertion is true ( 10% transferred); Reason is false because 90% is lost and only 10% passes on."
+      "keyNote": "Assertion is true ( 10% transferred); Reason is false because 90% is lost and only 10% passes on.",
+      "solution": "Assertion (A) is true because only about $10\\%$ of a deer's energy is passed on to a lion.\nReason (R) is false because about $90\\%$ of energy is lost at each trophic level and only $10\\%$—not $90\\%$—is transferred.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q54",
@@ -665,7 +702,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2026",
-      "keyNote": "Occupying the last trophic level means vulture accumulates the highest (not least) pesticide concentration."
+      "keyNote": "Occupying the last trophic level means vulture accumulates the highest (not least) pesticide concentration.",
+      "solution": "Assertion (A) is false because as a top-level consumer, a vulture accumulates the highest—not the least—concentration of non-biodegradable pesticides via biomagnification.\nReason (R) is true because it occupies the last trophic level and receives only about $10\\%$ of the previous level's energy.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q55",
@@ -683,7 +721,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2027",
-      "keyNote": "Assertion is false (10%, not 1%, transfers between trophic levels; 1% is sunlight captured by plants); Reason is true."
+      "keyNote": "Assertion is false (10%, not 1%, transfers between trophic levels; 1% is sunlight captured by plants); Reason is true.",
+      "solution": "Assertion (A) is false because $10\\%$ (not $1\\%$) of energy is available for transfer from one trophic level to the next ($1\\%$ is the sunlight captured by green plants).\nReason (R) is true because an average of $10\\%$ of food eaten is stored as chemical energy available to the next level.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q87",
@@ -699,7 +738,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/3/1, 2, 3)",
-      "keyNote": "Ozone is poisonous and formed by UV acting on O$_{2}$ in the upper atmosphere (where it blocks UV, not infrared)."
+      "keyNote": "Ozone is poisonous and formed by UV acting on O$_{2}$ in the upper atmosphere (where it blocks UV, not infrared).",
+      "solution": "Ozone ($\\text{O}_3$) is a deadly poisonous gas (a) formed in the upper atmosphere by UV radiation acting on oxygen molecules (c).\nStatement (b) is false (ozone blocks UV, not infrared radiation) and (d) is false (ozone performs its protective role at higher levels of the atmosphere, not lower).\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q88",
@@ -715,7 +755,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/3/2)",
-      "keyNote": "In 1987, UNEP forged an agreement to freeze CFC production at 1986 levels to protect the ozone layer."
+      "keyNote": "In 1987, UNEP forged an agreement to freeze CFC production at 1986 levels to protect the ozone layer.",
+      "solution": "In 1987, the United Nations Environment Programme (UNEP) forged an international agreement to freeze and reduce CFC production at 1986 levels to curb ozone depletion.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q89",
@@ -731,7 +772,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/4/1, 2, 3)",
-      "keyNote": "Plastic pen refills (ii) and glass bottles (iii) are non-biodegradable; garden waste, peels and cotton are biodegradable."
+      "keyNote": "Plastic pen refills (ii) and glass bottles (iii) are non-biodegradable; garden waste, peels and cotton are biodegradable.",
+      "solution": "Plastic ball point pen refills (ii) and glass medicine bottles (iii) cannot be broken down by biological decomposers and are non-biodegradable.\nGarden waste, fruit/vegetable peels, and cotton cloth are biodegradable.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q90",
@@ -747,7 +789,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/S/3)",
-      "keyNote": "Wood, leather and paper are all broken down naturally by biological processes."
+      "keyNote": "Wood, leather and paper are all broken down naturally by biological processes.",
+      "solution": "Wood, leather, and paper are natural organic materials that can be broken down by decomposers, so all three are biodegradable.\nOptions (A), (B), and (C) each include non-biodegradable polythene, plastic, glass, or aluminium.\nHence, option (D) is correct."
     },
     {
       "id": "ch13-q91",
@@ -763,7 +806,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2024",
-      "keyNote": "The 1987 UNEP agreement froze the production of CFCs (X) to prevent depletion of the ozone layer (Y)."
+      "keyNote": "The 1987 UNEP agreement froze the production of CFCs (X) to prevent depletion of the ozone layer (Y).",
+      "solution": "The 1987 UNEP agreement froze the production of chlorofluorocarbons ($X = \\text{CFCs}$) in order to prevent depletion of the stratospheric ozone layer ($Y = \\text{Ozone}$).\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q92",
@@ -779,7 +823,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE SQP 2024",
-      "keyNote": "Biodegradable substances are broken down into simpler harmless forms by biological processes (enzymes/microbes)."
+      "keyNote": "Biodegradable substances are broken down into simpler harmless forms by biological processes (enzymes/microbes).",
+      "solution": "Biodegradable substances are defined as materials that can be broken down into simpler, harmless substances by biological processes (enzymes of bacteria and fungi).\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q93",
@@ -795,7 +840,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/2/1, 2, 3)",
-      "keyNote": "DDT, polyester and glass are all synthetic/inert non-biodegradable materials."
+      "keyNote": "DDT, polyester and glass are all synthetic/inert non-biodegradable materials.",
+      "solution": "DDT, polyester, and glass are all synthetic or inert materials that resist microbial breakdown and are non-biodegradable.\nEvery other option includes biodegradable natural materials (leather, cotton, wood, silk, or wool).\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q94",
@@ -811,7 +857,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/5/1, 2, 3)",
-      "keyNote": "Excessive use of disposable cups and plates increases waste generation and harms the environment."
+      "keyNote": "Excessive use of disposable cups and plates increases waste generation and harms the environment.",
+      "solution": "Excessive use of disposable cups and plates generates huge volumes of waste and harms the environment.\nMinimising CFCs, reusing utensils, and segregating waste are all eco-friendly practices.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q95",
@@ -827,7 +874,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/6/1, 2)",
-      "keyNote": "CFCs (chlorofluorocarbons) — not ozone — are used as refrigerants and in fire-extinguishers."
+      "keyNote": "CFCs (chlorofluorocarbons) — not ozone — are used as refrigerants and in fire-extinguishers.",
+      "solution": "Ozone is a deadly poisonous gas formed by $\\text{O}_2 + \\text{O} \\rightarrow \\text{O}_3$ that shields Earth from UV radiation.\nStatement (C) is incorrect because CFCs—not ozone—were used as refrigerants and in fire-extinguishers.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q96",
@@ -843,7 +891,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/6/3)",
-      "keyNote": "Glass/plastic medicine bottles, plastic milk packets and aluminium cans are all non-biodegradable."
+      "keyNote": "Glass/plastic medicine bottles, plastic milk packets and aluminium cans are all non-biodegradable.",
+      "solution": "Empty glass/plastic medicine bottles, plastic milk packets, and aluminium cans are all non-biodegradable wastes.\nOptions (A), (C), and (D) each contain biodegradable items (leather, tea leaves, cardboard, or newspaper).\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q97",
@@ -859,7 +908,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/S/1, 2)",
-      "keyNote": "Modern packaging has increased (not lessened) the amount of non-biodegradable waste."
+      "keyNote": "Modern packaging has increased (not lessened) the amount of non-biodegradable waste.",
+      "solution": "Modern commercial packaging relies heavily on plastics and multilayer foils, which has greatly increased—not reduced—non-biodegradable waste.\nHence statement (B) is incorrect.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q98",
@@ -875,7 +925,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/1/1, 2, 3)",
-      "keyNote": "Polythene bags, synthetic rubber bands and plastic ball pens are non-biodegradable."
+      "keyNote": "Polythene bags, synthetic rubber bands and plastic ball pens are non-biodegradable.",
+      "solution": "Polythene bags, synthetic rubber bands, and plastic ball pens cannot be decomposed by microbes and are non-biodegradable.\nAll items in options (A), (B), and (D) are biodegradable.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q99",
@@ -891,7 +942,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/4/1, 2, 3)",
-      "keyNote": "Organic farming avoids synthetic chemical pesticides and fertilizers, preventing environmental damage."
+      "keyNote": "Organic farming avoids synthetic chemical pesticides and fertilizers, preventing environmental damage.",
+      "solution": "Changing lifestyles (i), disposable items (ii), and non-biodegradable packaging (iii) all increase pollution and waste.\nOrganic farming (iv) avoids synthetic pesticides and fertilisers, so it does not damage the environment.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q100",
@@ -907,7 +959,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/5/1, 2, 3)",
-      "keyNote": "DDT is a synthetic non-biodegradable chemical pollutant; paper, wood and vegetable peels are biodegradable."
+      "keyNote": "DDT is a synthetic non-biodegradable chemical pollutant; paper, wood and vegetable peels are biodegradable.",
+      "solution": "DDT is a persistent synthetic chemical pesticide that cannot be broken down by decomposers (non-biodegradable).\nPaper, wood, and vegetable peels are biodegradable.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q101",
@@ -923,7 +976,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/5/3)",
-      "keyNote": "Ozone shields the Earth's surface from harmful ultraviolet (UV) radiations, not infrared radiations."
+      "keyNote": "Ozone shields the Earth's surface from harmful ultraviolet (UV) radiations, not infrared radiations.",
+      "solution": "Ozone ($\\text{O}_3$) is formed in the upper atmosphere by UV acting on $\\text{O}_2$, is depleted by CFCs, and shields Earth from harmful ultraviolet (UV) radiation—not infrared radiation.\nHence statement (B) is incorrect.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q102",
@@ -939,7 +993,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE SQP 2026",
-      "keyNote": "Statements (ii), (iii) and (iv) are correct; ozone blocks UV rays and CFCs deplete (not form) ozone."
+      "keyNote": "Statements (ii), (iii) and (iv) are correct; ozone blocks UV rays and CFCs deplete (not form) ozone.",
+      "solution": "Ozone is a deadly poison (ii), shields Earth from UV radiation (iii), and prevents UV-induced skin cancer (iv).\nStatements (i) and (v) are false because ozone blocks UV rays and CFCs destroy (not form) ozone.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q103",
@@ -955,7 +1010,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2026",
-      "keyNote": "Using non-biodegradable plastic for packaging directly increases persistent waste."
+      "keyNote": "Using non-biodegradable plastic for packaging directly increases persistent waste.",
+      "solution": "Using non-biodegradable plastic for packaging directly increases the accumulation of persistent waste in the environment.\nOrganic farming, tree plantation, and composting all benefit the environment.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q104",
@@ -973,7 +1029,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/3/1)",
-      "keyNote": "Both statements are true, but improper disposal impact does not explain the classification of waste."
+      "keyNote": "Both statements are true, but improper disposal impact does not explain the classification of waste.",
+      "solution": "Assertion (A) is true because daily waste falls into biodegradable and non-biodegradable categories.\nReason (R) is also true (improper disposal causes serious pollution), but it describes the consequence of poor waste management rather than explaining the classification in (A).\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q105",
@@ -991,7 +1048,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/4/1, 2, 3)",
-      "keyNote": "Both statements are independently true, but ozone formation does not explain why aerobic life needs oxygen."
+      "keyNote": "Both statements are independently true, but ozone formation does not explain why aerobic life needs oxygen.",
+      "solution": "Assertion (A) is true because all aerobic organisms depend on $\\text{O}_2$ for respiration.\nReason (R) is also true ($\\text{O} + \\text{O}_2 \\rightarrow \\text{O}_3$), but ozone formation does not explain why aerobic life needs oxygen.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q106",
@@ -1009,7 +1067,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/5/1, 2)",
-      "keyNote": "Both statements are true, but CFC-driven depletion does not explain how ozone shields against UV radiation."
+      "keyNote": "Both statements are true, but CFC-driven depletion does not explain how ozone shields against UV radiation.",
+      "solution": "Assertion (A) is true because stratospheric ozone absorbs harmful solar UV radiation.\nReason (R) is also true (CFCs deplete the ozone layer), but CFC-induced depletion does not explain how ozone shields Earth from UV rays.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q107",
@@ -1027,7 +1086,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/S/1, 2, 3)",
-      "keyNote": "Both statements are true, but its UV-shielding function does not explain its triatomic molecular formula."
+      "keyNote": "Both statements are true, but its UV-shielding function does not explain its triatomic molecular formula.",
+      "solution": "Assertion (A) is true because one ozone molecule ($\\text{O}_3$) contains three oxygen atoms.\nReason (R) is also true (ozone absorbs UV radiation), but its protective role does not explain its triatomic structure.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q108",
@@ -1045,7 +1105,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2024",
-      "keyNote": "Assertion is true; Reason is false because decomposers break down complex organic matter into simple inorganic substances."
+      "keyNote": "Assertion is true; Reason is false because decomposers break down complex organic matter into simple inorganic substances.",
+      "solution": "Assertion (A) is true because biodegradable wastes decompose into nutrient-rich compost that replenishes soil.\nReason (R) is false because decomposers break down complex organic substances into simple inorganic substances, not the reverse.\nHence, option (C) is correct."
     },
     {
       "id": "ch13-q109",
@@ -1063,7 +1124,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/1/1, 2, 3)",
-      "keyNote": "Both statements are true, but ozone formation does not explain the sharp 1980s drop caused by CFCs."
+      "keyNote": "Both statements are true, but ozone formation does not explain the sharp 1980s drop caused by CFCs.",
+      "solution": "Assertion (A) is true because atmospheric ozone levels dropped sharply in the 1980s due to synthetic chemicals like CFCs.\nReason (R) is also true (describing natural ozone formation), but it does not explain the 1980s ozone depletion.\nHence, option (B) is correct."
     },
     {
       "id": "ch13-q110",
@@ -1081,7 +1143,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/3/1, 2, 3)",
-      "keyNote": "Biodegradability and reusability of jute directly explain why jute bags reduce plastic pollution."
+      "keyNote": "Biodegradability and reusability of jute directly explain why jute bags reduce plastic pollution.",
+      "solution": "Assertion (A) is true because using jute bags instead of plastic bags reduces environmental pollution.\nReason (R) is true and directly explains (A): jute is naturally biodegradable and reusable, preventing persistent plastic waste.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q111",
@@ -1099,7 +1162,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/1/3)",
-      "keyNote": "High-energy UV splits O$_{2}$ into free O atoms, which then combine with O$_{2}$ molecules to form ozone (O$_{3}$)."
+      "keyNote": "High-energy UV splits O$_{2}$ into free O atoms, which then combine with O$_{2}$ molecules to form ozone (O$_{3}$).",
+      "solution": "Assertion (A) is true because upper-atmospheric ozone forms via UV radiation acting on oxygen molecules.\nReason (R) is true and directly explains (A): high-energy UV splits $\\text{O}_2 \\xrightarrow{\\text{UV}} \\text{O} + \\text{O}$, and free oxygen atoms then combine with $\\text{O}_2$ to form $\\text{O}_3$.\nHence, option (A) is correct."
     },
     {
       "id": "ch13-q112",
@@ -1117,7 +1181,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/3/2)",
-      "keyNote": "Both statements are true, but the 1980s depletion does not explain how UV forms ozone."
+      "keyNote": "Both statements are true, but the 1980s depletion does not explain how UV forms ozone.",
+      "solution": "Assertion (A) is true because UV radiation acting on $\\text{O}_2$ produces stratospheric $\\text{O}_3$.\nReason (R) is also true (ozone dropped sharply in the 1980s due to CFCs), but depletion does not explain how UV forms ozone.\nHence, option (B) is correct."
     }
   ]
 }

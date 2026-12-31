@@ -26,7 +26,8 @@
       "correctIndex": 1,
       "source": "CBSE 2023 (31/1/1–3)",
       "keyNote": "CO$_{2}$ turns lime water milky by forming insoluble CaCO$_{3}$; excess CO$_{2}$ forms soluble Ca(HCO$_{3}$)$_{2}$, turning it colourless.",
-      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig1_co2_2023.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig1_co2_2023.webp",
+      "solution": "Passing $\\text{CO}_2$ through aqueous calcium hydroxide (lime water) first forms insoluble white calcium carbonate, turning it milky:\n$\\text{Ca(OH)}_2(aq) + \\text{CO}_2(g) \\rightarrow \\text{CaCO}_3(s)\\downarrow + \\text{H}_2\\text{O}(l)$\nOn passing excess $\\text{CO}_2$, water-soluble calcium hydrogen carbonate forms, making the solution colourless again:\n$\\text{CaCO}_3(s) + \\text{H}_2\\text{O}(l) + \\text{CO}_2(g) \\rightarrow \\text{Ca(HCO}_3)_2(aq)$\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q02",
@@ -42,7 +43,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/2/1–3)",
-      "keyNote": "Zn + 2NaOH $\\rightarrow$ Na$_{2}$ZnO$_{2}$ (sodium zincate) + H$_{2}\\uparrow$."
+      "keyNote": "Zn + 2NaOH $\\rightarrow$ Na$_{2}$ZnO$_{2}$ (sodium zincate) + H$_{2}\\uparrow$.",
+      "solution": "Zinc reacts with sodium hydroxide solution to form sodium zincate and hydrogen gas:\n$\\text{Zn} + 2\\text{NaOH} \\rightarrow \\text{Na}_2\\text{ZnO}_2 + \\text{H}_2\\uparrow$\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q03",
@@ -58,7 +60,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/4/1–3)",
-      "keyNote": "NaHCO$_{3}$ + HCl $\\rightarrow$ NaCl + H$_{2}$O + CO$_{2}\\uparrow$; CO$_{2}$ turns lime water milky."
+      "keyNote": "NaHCO$_{3}$ + HCl $\\rightarrow$ NaCl + H$_{2}$O + CO$_{2}\\uparrow$; CO$_{2}$ turns lime water milky.",
+      "solution": "Sodium bicarbonate reacts with dilute hydrochloric acid to liberate carbon dioxide gas:\n$\\text{NaHCO}_3 + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O} + \\text{CO}_2\\uparrow$\nCarbon dioxide is confirmed because it turns lime water milky.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q04",
@@ -74,7 +77,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "Clove oil and vanilla essence change odour in acidic/basic media; turmeric, litmus, and methyl orange are visual indicators."
+      "keyNote": "Clove oil and vanilla essence change odour in acidic/basic media; turmeric, litmus, and methyl orange are visual indicators.",
+      "solution": "Olfactory indicators show a change in odour in acidic and basic media.\nClove oil and vanilla essence are both olfactory indicators, whereas turmeric, litmus, and methyl orange are visual colour indicators.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q05",
@@ -90,7 +94,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/6/2)",
-      "keyNote": "Turning turmeric reddish brown confirms a base, which turns universal indicator blue/violet (CBSE key: blue)."
+      "keyNote": "Turning turmeric reddish brown confirms a base, which turns universal indicator blue/violet (CBSE key: blue).",
+      "solution": "Turmeric turns reddish-brown only in a basic solution.\nOn universal indicator, a basic solution shifts the colour to blue (or violet for very strong bases; blue matches the standard basic response here).\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q06",
@@ -106,7 +111,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 Comp (31/C/1–3)",
-      "keyNote": "SO$_{2}$ is a non-metallic acidic oxide; in water it forms H$_{2}$SO$_{3}$, turning blue litmus red."
+      "keyNote": "SO$_{2}$ is a non-metallic acidic oxide; in water it forms H$_{2}$SO$_{3}$, turning blue litmus red.",
+      "solution": "Burning sulphur produces sulphur dioxide ($\\text{S} + \\text{O}_2 \\rightarrow \\text{SO}_2$), which is an acidic non-metallic oxide.\nIn water it forms sulphurous acid ($\\text{SO}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{H}_2\\text{SO}_3$), which turns blue litmus red and leaves red litmus red.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q07",
@@ -122,7 +128,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 Comp (31/C/1–3)",
-      "keyNote": "Sodium sulphate (Na$_{2}$SO$_{4}$) is a neutral salt, whereas NaOH, Ca(OH)$_{2}$, and ZnO act as bases."
+      "keyNote": "Sodium sulphate (Na$_{2}$SO$_{4}$) is a neutral salt, whereas NaOH, Ca(OH)$_{2}$, and ZnO act as bases.",
+      "solution": "Sodium hydroxide ($\\text{NaOH}$), calcium hydroxide ($\\text{Ca(OH)}_2$), and zinc oxide ($\\text{ZnO}$, amphoteric metal oxide) neutralize acids and act as bases.\nSodium sulphate ($\\text{Na}_2\\text{SO}_4$) is a neutral salt formed from strong acid $\\text{H}_2\\text{SO}_4$ and strong base $\\text{NaOH}$, not a base.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q08",
@@ -138,7 +145,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 (31/3/1–3)",
-      "keyNote": "Both turmeric and litmus (extracted from lichen) are natural indicators; methyl orange and phenolphthalein are synthetic."
+      "keyNote": "Both turmeric and litmus (extracted from lichen) are natural indicators; methyl orange and phenolphthalein are synthetic.",
+      "solution": "Turmeric (from a plant root) and litmus (extracted from lichen) are both natural indicators.\nPhenolphthalein and methyl orange are synthetic laboratory indicators.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q09",
@@ -154,7 +162,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/5/3)",
-      "keyNote": "Phenolphthalein is pink in basic medium ('A'), colourless in acidic medium ('B'), and pink again when 'A' is re-added."
+      "keyNote": "Phenolphthalein is pink in basic medium ('A'), colourless in acidic medium ('B'), and pink again when 'A' is re-added.",
+      "solution": "Phenolphthalein turns pink in basic medium, so solution 'A' is basic.\nAdding solution 'B' makes the pink colour disappear, showing the mixture becomes acidic (or neutralised past the endpoint by acid 'B').\nAdding more 'A' restores the pink colour, returning the mixture to basic: basic $\\rightarrow$ acidic $\\rightarrow$ basic.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q10",
@@ -170,7 +179,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 Comp (31/S/1, 31/S/3)",
-      "keyNote": "Turmeric turns reddish-brown only in basic solutions; NH$_{4}$OH is a base."
+      "keyNote": "Turmeric turns reddish-brown only in basic solutions; NH$_{4}$OH is a base.",
+      "solution": "Turmeric turns reddish-brown (red) in basic solutions and stays yellow in acidic or neutral media.\nAmong the options, only ammonium hydroxide ($\\text{NH}_4\\text{OH}$) is basic.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q11",
@@ -186,7 +196,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/1/1–3)",
-      "keyNote": "All three are acid–base / basic-oxide–acid / acidic-oxide–base neutralisation reactions forming salt and water."
+      "keyNote": "All three are acid–base / basic-oxide–acid / acidic-oxide–base neutralisation reactions forming salt and water.",
+      "solution": "Acid + base ($\\text{HCl} + \\text{NaOH} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$), basic metal oxide + acid ($\\text{MgO} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2\\text{O}$), and acidic non-metal oxide + base ($\\text{CO}_2 + 2\\text{NaOH} \\rightarrow \\text{Na}_2\\text{CO}_3 + \\text{H}_2\\text{O}$) are all neutralisation reactions.\nIn every case, salt and water are formed.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q12",
@@ -202,7 +213,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/2/2), 2026 (31/3/1–3)",
-      "keyNote": "Zn + 2NaOH $\\xrightarrow{\\text{Heat}}$ Na$_{2}$ZnO$_{2}$ (sodium zincate) + H$_{2}\\uparrow$."
+      "keyNote": "Zn + 2NaOH $\\xrightarrow{\\text{Heat}}$ Na$_{2}$ZnO$_{2}$ (sodium zincate) + H$_{2}\\uparrow$.",
+      "solution": "Warming granulated zinc with sodium hydroxide solution produces sodium zincate and hydrogen gas:\n$\\text{Zn} + 2\\text{NaOH} \\xrightarrow{\\text{Heat}} \\text{Na}_2\\text{ZnO}_2 + \\text{H}_2\\uparrow$\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q13",
@@ -218,7 +230,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2025",
-      "keyNote": "A is basic (pH > 7, pink with phenolphthalein) and B is acidic (pH < 7, neutralises A so pink disappears)."
+      "keyNote": "A is basic (pH > 7, pink with phenolphthalein) and B is acidic (pH < 7, neutralises A so pink disappears).",
+      "solution": "Solution 'A' turns phenolphthalein pink, so 'A' is basic ($\\text{pH} > 7$).\nAdding solution 'B' discharges the pink colour by neutralising the base, so 'B' is acidic ($\\text{pH} < 7$).\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q14",
@@ -234,7 +247,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/1/1–3)",
-      "keyNote": "Vanilla essence is an olfactory indicator detected by change in smell rather than colour."
+      "keyNote": "Vanilla essence is an olfactory indicator detected by change in smell rather than colour.",
+      "solution": "A visually impaired student can use an olfactory indicator, which signals acidity or basicity through a change in smell rather than colour.\nVanilla essence is an olfactory indicator, whereas turmeric, methyl orange, and litmus rely on colour change.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q15",
@@ -250,7 +264,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/3/1–3)",
-      "keyNote": "CuO + 2HCl $\\rightarrow$ CuCl$_{2}$ + H$_{2}$O; copper(II) chloride imparts a blue-green colour to the solution."
+      "keyNote": "CuO + 2HCl $\\rightarrow$ CuCl$_{2}$ + H$_{2}$O; copper(II) chloride imparts a blue-green colour to the solution.",
+      "solution": "Black copper(II) oxide dissolves in dilute hydrochloric acid to form copper(II) chloride and water:\n$\\text{CuO}(s) + 2\\text{HCl}(aq) \\rightarrow \\text{CuCl}_2(aq) + \\text{H}_2\\text{O}(l)$\nThe resulting copper(II) chloride solution has a characteristic blue-green colour.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q16",
@@ -266,7 +281,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/4/1–3)",
-      "keyNote": "The original solution is basic; excess strong acid (HCl) neutralises it and turns blue litmus red."
+      "keyNote": "The original solution is basic; excess strong acid (HCl) neutralises it and turns blue litmus red.",
+      "solution": "An aqueous solution that turns red litmus blue is basic.\nAdding excess strong acid such as hydrochloric acid ($\\text{HCl}$) neutralises the base and makes the solution acidic, reversing the change so blue litmus turns red.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q17",
@@ -283,7 +299,8 @@
       "correctIndex": 1,
       "source": "CBSE 2026 (31/5/3)",
       "keyNote": "Mg forms basic MgO; dissolving MgO in water gives Mg(OH)$_{2}$ which turns red litmus blue.",
-      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig5_mg_2026.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig5_mg_2026.webp",
+      "solution": "Magnesium burns in oxygen to form white magnesium oxide powder: $2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$.\nDissolving $\\text{MgO}$ in water yields magnesium hydroxide ($\\text{Mg(OH)}_2$), a basic solution that turns red litmus blue.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q18",
@@ -299,7 +316,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 Re-Exam (31/7/1)",
-      "keyNote": "Acids are sour in taste and turn blue litmus paper red."
+      "keyNote": "Acids are sour in taste and turn blue litmus paper red.",
+      "solution": "Acids have a sour taste and turn blue litmus paper red.\nBases, by contrast, are bitter and turn red litmus blue.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q19",
@@ -315,7 +333,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 Re-Exam (31/8/1)",
-      "keyNote": "Clove oil is an olfactory indicator whose odour changes between acidic and basic media."
+      "keyNote": "Clove oil is an olfactory indicator whose odour changes between acidic and basic media.",
+      "solution": "Clove oil is an olfactory indicator whose smell changes in acidic versus basic media, allowing a visually challenged student to detect acids.\nBlue litmus, red cabbage extract, and methyl orange are visual colour indicators.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q20",
@@ -360,7 +379,8 @@
             "Red"
           ]
         ]
-      }
+      },
+      "solution": "Methyl orange is a synthetic indicator that turns red in acidic solutions (dilute $\\text{HCl}$) and yellow in basic solutions (aqueous $\\text{NaOH}$).\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q21",
@@ -378,7 +398,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/3/2)",
-      "keyNote": "Both A and R are true; neutralising acids to form salt and water confirms the basic nature of metal oxides."
+      "keyNote": "Both A and R are true; neutralising acids to form salt and water confirms the basic nature of metal oxides.",
+      "solution": "Assertion (A) is true because metallic oxides such as $\\text{CuO}$ and $\\text{MgO}$ are basic in nature.\nReason (R) is true and directly explains (A): reacting with an acid to produce salt and water is the defining behaviour of a base.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q22",
@@ -396,7 +417,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE SQP 2025",
-      "keyNote": "A is true (metal + dil. HCl $\\rightarrow$ H$_{2}$ gas burning with pop sound), but R is false because metal 'X' displaces hydrogen, not vice versa."
+      "keyNote": "A is true (metal + dil. HCl $\\rightarrow$ H$_{2}$ gas burning with pop sound), but R is false because metal 'X' displaces hydrogen, not vice versa.",
+      "solution": "Assertion (A) is true because a reactive metal reacts with dilute $\\text{HCl}$ to release $\\text{H}_2$ gas, which burns with a pop sound.\nReason (R) is false because the metal 'X' displaces hydrogen from the acid, not the other way around.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q23",
@@ -414,7 +436,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE SQP 2027",
-      "keyNote": "Both A and R are true; onion is an olfactory indicator that loses its characteristic smell in bases (baking soda) and retains it in acids (lemon juice)."
+      "keyNote": "Both A and R are true; onion is an olfactory indicator that loses its characteristic smell in bases (baking soda) and retains it in acids (lemon juice).",
+      "solution": "Assertion (A) is true: onion extract loses its characteristic odour in basic baking soda solution but retains it in acidic lemon juice.\nReason (R) is true and correctly explains (A), because onion is an olfactory indicator.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q36",
@@ -431,7 +454,8 @@
       "correctIndex": 2,
       "source": "CBSE 2023 (31/2/1, 31/2/2)",
       "keyNote": "Dilute HCl and H$_{2}$SO$_{4}$ ionise in water to produce free H$^{+}$ ions and conduct electricity; glucose and alcohol do not.",
-      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig2_bulb_2023.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig2_bulb_2023.webp",
+      "solution": "Electrical conduction in solution requires free mobile ions.\nDilute $\\text{HCl}$ and dilute $\\text{H}_2\\text{SO}_4$ dissociate in water to produce $\\text{H}^+(aq)$ and anions, so the bulb glows in (i) and (ii).\nGlucose and alcohol are covalent compounds that do not ionise in water, so they do not conduct electricity.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q37",
@@ -447,7 +471,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 (31/4/1–3)",
-      "keyNote": "Only water-soluble bases are called alkalis; NaOH dissolves in water whereas Fe(OH)$_{3}$ is insoluble."
+      "keyNote": "Only water-soluble bases are called alkalis; NaOH dissolves in water whereas Fe(OH)$_{3}$ is insoluble.",
+      "solution": "Alkalis are defined specifically as bases that are soluble in water.\nSodium hydroxide ($\\text{NaOH}$) dissolves readily in water (so it is an alkali), whereas ferric hydroxide ($\\text{Fe(OH)}_3$) is an insoluble base.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q38",
@@ -463,7 +488,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2023 Comp (31/C/3)",
-      "keyNote": "Only aqueous dil. H$_{2}$SO$_{4}$ dissociates into free ions; dry HCl gas, glucose, and alcohol lack mobile ions."
+      "keyNote": "Only aqueous dil. H$_{2}$SO$_{4}$ dissociates into free ions; dry HCl gas, glucose, and alcohol lack mobile ions.",
+      "solution": "Only solutions containing free ions conduct electricity.\nDilute $\\text{H}_2\\text{SO}_4$ dissociates in water into $\\text{H}^+$ and $\\text{SO}_4^{2-}$ ions, whereas glucose, alcohol, and dry $\\text{HCl}$ gas do not produce free ions.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q39",
@@ -480,7 +506,8 @@
       "correctIndex": 2,
       "source": "CBSE SQP 2023",
       "keyNote": "HCl gas produces H$^{+}$(aq) ions only in the presence of moisture on the wet litmus paper.",
-      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig6_sqp23_q1.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig6_sqp23_q1.webp",
+      "solution": "Dry $\\text{HCl}$ gas does not change dry litmus paper because it cannot ionise without water.\nOn moist litmus paper, $\\text{HCl}$ dissolves in moisture to produce $\\text{H}^+(aq)$ (hydronium) ions, which cause the colour change.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q40",
@@ -497,7 +524,8 @@
       "correctIndex": 1,
       "source": "CBSE SQP 2025",
       "keyNote": "The bulb does not glow because ethanol (C$_{2}$H$_{5}$OH) is a non-electrolyte that does not produce ions in water.",
-      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig7_sqp25_q3.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig7_sqp25_q3.webp",
+      "solution": "In the setup, the bulb does not glow because the test liquid does not dissociate into ions.\nEthanol ($\\text{C}_2\\text{H}_5\\text{OH}$) is a covalent non-electrolyte, whereas $\\text{HNO}_3$, $\\text{H}_2\\text{SO}_4$, and aqueous $\\text{CO}_2$ ($\\text{H}_2\\text{CO}_3$) all produce ions.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q41",
@@ -513,7 +541,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/4/1, 31/4/2)",
-      "keyNote": "Adding acid slowly to water with constant stirring allows the large volume of water to absorb the exothermic heat safely."
+      "keyNote": "Adding acid slowly to water with constant stirring allows the large volume of water to absorb the exothermic heat safely.",
+      "solution": "Diluting a concentrated acid is highly exothermic.\nAdding acid slowly to water with constant stirring lets the large volume of water absorb the heat safely without splashing.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q42",
@@ -531,7 +560,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/6/1–3)",
-      "keyNote": "A is false (acid must always be added to water, never water to acid); R is true."
+      "keyNote": "A is false (acid must always be added to water, never water to acid); R is true.",
+      "solution": "Assertion (A) is false because one must always add acid slowly to water—never water to acid—to avoid violent splashing of hot acid.\nReason (R) is true because dissolving an acid in water releases a large amount of heat (highly exothermic).\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q43",
@@ -549,7 +579,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/4/1–3)",
-      "keyNote": "A is false (acid is added slowly to water to prevent splashing from exothermic heat); R is true."
+      "keyNote": "A is false (acid is added slowly to water to prevent splashing from exothermic heat); R is true.",
+      "solution": "Assertion (A) is false because concentrated nitric acid must be diluted by adding acid slowly to water, not water to acid.\nReason (R) is true because concentrated nitric acid is miscible (easily soluble) in water.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q51",
@@ -604,7 +635,8 @@
             "Neutral"
           ]
         ]
-      }
+      },
+      "solution": "Milk of magnesia ($\\text{Mg(OH)}_2$) is a mild base with $\\text{pH} \\approx 10$, turning pH paper blue.\nThe other rows are incorrect: lemon juice is acidic (not basic), gastric juice has $\\text{pH} \\approx 1.2$ (not 6), and pure water turns pH paper green (not yellow).\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q52",
@@ -649,7 +681,8 @@
             "Methanoic acid"
           ]
         ]
-      }
+      },
+      "solution": "Tamarind contains tartaric acid (i) and nettle sting contains methanoic acid (iv), so both (i) and (iv) are correct.\nTomato contains oxalic acid (not acetic acid) and ant sting contains methanoic acid (not oxalic acid).\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q53",
@@ -665,7 +698,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/4/1–3)",
-      "keyNote": "Tomato is a natural source of oxalic acid."
+      "keyNote": "Tomato is a natural source of oxalic acid.",
+      "solution": "Tomatoes naturally contain oxalic acid.\nMethanoic acid is in ant/nettle stings, acetic acid in vinegar, and lactic acid in curd.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q54",
@@ -681,7 +715,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2023 (31/5/1–3)",
-      "keyNote": "Adding a small amount of mild base NaHCO$_{3}$ shifts milk pH slightly alkaline, delaying lactic acid curdling."
+      "keyNote": "Adding a small amount of mild base NaHCO$_{3}$ shifts milk pH slightly alkaline, delaying lactic acid curdling.",
+      "solution": "Fresh milk ($\\text{pH} \\approx 6$) curdles when bacteria convert lactose into lactic acid, lowering the pH.\nAdding a pinch of mild, edible baking soda ($\\text{NaHCO}_3$) makes the milk slightly alkaline so it takes longer to turn sour and curdle.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q55",
@@ -697,7 +732,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/2/1, 31/2/2)",
-      "keyNote": "Heat liberation makes it exothermic, and Ca(OH)$_{2}$ is a base so its aqueous solution has pH > 7."
+      "keyNote": "Heat liberation makes it exothermic, and Ca(OH)$_{2}$ is a base so its aqueous solution has pH > 7.",
+      "solution": "The reaction $\\text{CaO}(s) + \\text{H}_2\\text{O}(l) \\rightarrow \\text{Ca(OH)}_2(aq) + \\text{Heat}$ liberates heat, so it is exothermic.\nCalcium hydroxide is a base, so the resulting aqueous solution has $\\text{pH} > 7$.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q56",
@@ -713,7 +749,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/2/1, 31/2/3), 2025 (31/6/1, 31/6/3), 2026 (31/2/2, 31/2/3)",
-      "keyNote": "Tamarind naturally contains tartaric acid."
+      "keyNote": "Tamarind naturally contains tartaric acid.",
+      "solution": "Tamarind naturally contains tartaric acid, which is responsible for its sour taste and turning blue litmus red.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q57",
@@ -729,7 +766,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/2/2)",
-      "keyNote": "Tooth enamel starts corroding when mouth pH falls below 5.5; among the choices, 5.1 is below 5.5."
+      "keyNote": "Tooth enamel starts corroding when mouth pH falls below 5.5; among the choices, 5.1 is below 5.5.",
+      "solution": "Tooth enamel (calcium hydroxyapatite) begins to corrode when the pH in the mouth falls below $5.5$.\nAmong the given values, only $5.1$ is below $5.5$.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q58",
@@ -745,7 +783,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 Comp (31/S/1, 31/S/2)",
-      "keyNote": "Stinging hair of nettle leaves inject methanoic (formic) acid causing burning pain."
+      "keyNote": "Stinging hair of nettle leaves inject methanoic (formic) acid causing burning pain.",
+      "solution": "Stinging hair of nettle leaves inject methanoic acid (formic acid, $\\text{HCOOH}$) into the skin, causing burning pain.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q59",
@@ -762,7 +801,8 @@
       "correctIndex": 3,
       "source": "CBSE 2025 (31/1/1)",
       "keyNote": "From the scale: A = 5 (weak acid), B = 7 (neutral), C = 13 (strong base), D = 3 (strong acid).",
-      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig3_phscale_2025.webp"
+      "diagram": "pyq-quiz-diagrams-science10/ch02/c2_fig3_phscale_2025.webp",
+      "solution": "Reading the pH scale values from the figure: $A = 5$ (weak acid), $B = 7$ (neutral), $C = 13$ (strong base), and $D = 3$ (strong acid).\nThus A, B, C, and D correspond to weak acid, neutral, strong base, and strong acid respectively.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q60",
@@ -778,7 +818,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/2/1, 31/2/3)",
-      "keyNote": "Per NCERT Section 2.3.1, the human body operates within the narrow pH range of 7.0 to 7.8."
+      "keyNote": "Per NCERT Section 2.3.1, the human body operates within the narrow pH range of 7.0 to 7.8.",
+      "solution": "Living organisms can survive only within a narrow pH range; the human body works within the pH range of $7.0$ to $7.8$.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q61",
@@ -794,7 +835,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/1/1–3)",
-      "keyNote": "Oxalic acid is in tomato, lactic acid in curd (sour milk), and methanoic acid in ant-sting."
+      "keyNote": "Oxalic acid is in tomato, lactic acid in curd (sour milk), and methanoic acid in ant-sting.",
+      "solution": "Oxalic acid is present in tomato, lactic acid in curd (sour milk), and methanoic acid in ant-sting.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q62",
@@ -810,7 +852,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 (31/2/1)",
-      "keyNote": "Gastric juice contains dilute HCl (pH $\\approx$ 1.2), which is strongly acidic (less than 7)."
+      "keyNote": "Gastric juice contains dilute HCl (pH $\\approx$ 1.2), which is strongly acidic (less than 7).",
+      "solution": "Gastric juice secreted in the stomach contains dilute hydrochloric acid ($\\text{pH} \\approx 1.2$), which is strongly acidic.\nTherefore its pH is less than $7$.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q63",
@@ -826,7 +869,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 (31/2/2)",
-      "keyNote": "Rainwater with pH less than 5.6 is classified as acid rain (NCERT 2.3.1)."
+      "keyNote": "Rainwater with pH less than 5.6 is classified as acid rain (NCERT 2.3.1).",
+      "solution": "When dissolved acidic oxides such as $\\text{SO}_2$ and $\\text{NO}_2$ lower the pH of rainwater below $5.6$, it is called acid rain.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q64",
@@ -842,7 +886,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2026",
-      "keyNote": "Sodium hydroxide (NaOH) is a strong alkali that dissociates completely to give the highest OH$^{-}$ concentration and highest pH."
+      "keyNote": "Sodium hydroxide (NaOH) is a strong alkali that dissociates completely to give the highest OH$^{-}$ concentration and highest pH.",
+      "solution": "Higher $\\text{pH}$ corresponds to a stronger base with a higher $\\text{OH}^-$ ion concentration.\nSodium hydroxide ($\\text{NaOH}$) is a strong alkali that ionises completely, giving a higher pH than weak base $\\text{Mg(OH)}_2$ or acids $\\text{H}_2\\text{SO}_4$ and $\\text{CH}_3\\text{COOH}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q81",
@@ -897,7 +942,8 @@
             "Acidic"
           ]
         ]
-      }
+      },
+      "solution": "Sodium carbonate ($\\text{Na}_2\\text{CO}_3$) is formed from weak carbonic acid ($\\text{H}_2\\text{CO}_3$) and strong base sodium hydroxide ($\\text{NaOH}$), making it a basic salt.\nIn the other rows, sodium acetate is basic (not neutral), while $\\text{NaCl}$ and $\\text{NaNO}_3$ are neutral (not acidic).\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q82",
@@ -947,7 +993,8 @@
             "7"
           ]
         ]
-      }
+      },
+      "solution": "Ammonium chloride ($\\text{NH}_4\\text{Cl}$) is formed from strong acid $\\text{HCl}$ and weak base $\\text{NH}_4\\text{OH}$.\nHence its aqueous solution is acidic with $\\text{pH} < 7$ (turning universal indicator pink/red).\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q83",
@@ -992,7 +1039,8 @@
             "Na$_{2}$SO$_{4}$"
           ]
         ]
-      }
+      },
+      "solution": "Solution 'X' turns phenolphthalein pink, so 'X' must be a basic salt such as $\\text{Na}_2\\text{CO}_3$ (weak acid + strong base).\nSolution 'Y' leaves phenolphthalein colourless, so 'Y' is acidic or neutral—matching $\\text{NH}_4\\text{Cl}$ (strong acid + weak base).\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q84",
@@ -1008,7 +1056,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/4/1, 31/4/2)",
-      "keyNote": "Strong acid (HCl) + weak base (NH$_{4}$OH) gives an acidic salt (NH$_{4}$Cl) that turns blue litmus red."
+      "keyNote": "Strong acid (HCl) + weak base (NH$_{4}$OH) gives an acidic salt (NH$_{4}$Cl) that turns blue litmus red.",
+      "solution": "Turning blue litmus red indicates an acidic salt, which forms from a strong acid and a weak base.\nAmong the choices, $\\text{HCl}$ (strong acid) + $\\text{NH}_4\\text{OH}$ (weak base) gives acidic $\\text{NH}_4\\text{Cl}$.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q85",
@@ -1024,7 +1073,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 (31/5/1–3)",
-      "keyNote": "NaCl is a neutral salt of strong acid (HCl) and strong base (NaOH), so its aqueous pH is 7."
+      "keyNote": "NaCl is a neutral salt of strong acid (HCl) and strong base (NaOH), so its aqueous pH is 7.",
+      "solution": "Sodium chloride ($\\text{NaCl}$) is a neutral salt formed from strong acid $\\text{HCl}$ and strong base $\\text{NaOH}$.\nIts aqueous solution in distilled water has $\\text{pH} = 7$.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q86",
@@ -1040,7 +1090,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/3/1–3)",
-      "keyNote": "K$_{2}$SO$_{4}$, Na$_{2}$SO$_{4}$, and CaSO$_{4}$ all share the same sulphate (SO$_{4}^{2-}$) anion and belong to the sulphate salt family."
+      "keyNote": "K$_{2}$SO$_{4}$, Na$_{2}$SO$_{4}$, and CaSO$_{4}$ all share the same sulphate (SO$_{4}^{2-}$) anion and belong to the sulphate salt family.",
+      "solution": "Salts sharing the same positive or negative radical belong to the same family.\n$\\text{K}_2\\text{SO}_4$, $\\text{Na}_2\\text{SO}_4$, and $\\text{CaSO}_4$ all contain the sulphate radical ($\\text{SO}_4^{2-}$) and form the sulphate salt family.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q87",
@@ -1056,7 +1107,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2025 (31/6/1, 31/6/3)",
-      "keyNote": "NH$_{4}$Cl (B) is acidic (pH < 7), KNO$_{3}$ (A) is neutral (pH = 7), and Na$_{2}$CO$_{3}$ (C) is basic (pH > 7), so B < A < C."
+      "keyNote": "NH$_{4}$Cl (B) is acidic (pH < 7), KNO$_{3}$ (A) is neutral (pH = 7), and Na$_{2}$CO$_{3}$ (C) is basic (pH > 7), so B < A < C.",
+      "solution": "Ammonium chloride (B) is an acidic salt ($\\text{pH} < 7$), potassium nitrate (A) is a neutral salt ($\\text{pH} = 7$), and sodium carbonate (C) is a basic salt ($\\text{pH} > 7$).\nArranging them in ascending order of pH gives $B < A < C$.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q88",
@@ -1072,7 +1124,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/6/2)",
-      "keyNote": "KNO$_{3}$ is formed from strong acid (HNO$_{3}$) and strong base (KOH), hence neutral."
+      "keyNote": "KNO$_{3}$ is formed from strong acid (HNO$_{3}$) and strong base (KOH), hence neutral.",
+      "solution": "Potassium nitrate ($\\text{KNO}_3$) is formed from strong acid $\\text{HNO}_3$ and strong base $\\text{KOH}$.\nTherefore its aqueous solution is neutral ($\\text{pH} = 7$).\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q89",
@@ -1127,7 +1180,8 @@
             "Basic"
           ]
         ]
-      }
+      },
+      "solution": "Sodium acetate ($\\text{CH}_3\\text{COONa}$) is formed from weak acetic acid ($\\text{CH}_3\\text{COOH}$) and strong base $\\text{NaOH}$, so it is a basic salt.\nIn the other rows, $\\text{NaCl}$ and $\\text{Na}_2\\text{SO}_4$ are neutral while $\\text{Na}_2\\text{CO}_3$ is basic.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q90",
@@ -1145,7 +1199,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2026 Re-Exam (31/8/1)",
-      "keyNote": "Both A and R are true; CH$_{3}$COONa derives from weak CH$_{3}$COOH and strong NaOH, explaining its basic nature."
+      "keyNote": "Both A and R are true; CH$_{3}$COONa derives from weak CH$_{3}$COOH and strong NaOH, explaining its basic nature.",
+      "solution": "Assertion (A) is true because aqueous sodium acetate ($\\text{CH}_3\\text{COONa}$) has $\\text{pH} > 7$.\nReason (R) is true and correctly explains (A), since $\\text{CH}_3\\text{COONa}$ is formed from weak acid $\\text{CH}_3\\text{COOH}$ and strong base $\\text{NaOH}$.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q93",
@@ -1161,7 +1216,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/1/1–3), 2025 (31/6/2)",
-      "keyNote": "Washing soda is sodium carbonate decahydrate, Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O."
+      "keyNote": "Washing soda is sodium carbonate decahydrate, Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O.",
+      "solution": "Washing soda is hydrated sodium carbonate containing ten molecules of water of crystallisation: $\\text{Na}_2\\text{CO}_3\\cdot 10\\text{H}_2\\text{O}$.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q94",
@@ -1177,7 +1233,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2023 (31/4/1–3)",
-      "keyNote": "Washing soda (Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O) precipitates Ca$^{2+}$/Mg$^{2+}$ ions to remove permanent hardness of water."
+      "keyNote": "Washing soda (Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O) precipitates Ca$^{2+}$/Mg$^{2+}$ ions to remove permanent hardness of water.",
+      "solution": "Permanent hardness of water is caused by dissolved calcium and magnesium chlorides/sulphates.\nSodium carbonate decahydrate (washing soda, $\\text{Na}_2\\text{CO}_3\\cdot 10\\text{H}_2\\text{O}$) precipitates $\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$ as insoluble carbonates, softening the water.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q95",
@@ -1193,7 +1250,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 (31/1/1–3)",
-      "keyNote": "Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O has 10 water molecules, compared with FeSO$_{4}\\cdot$7H$_{2}$O (7), CuSO$_{4}\\cdot$5H$_{2}$O (5), and CaSO$_{4}\\cdot$2H$_{2}$O (2)."
+      "keyNote": "Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O has 10 water molecules, compared with FeSO$_{4}\\cdot$7H$_{2}$O (7), CuSO$_{4}\\cdot$5H$_{2}$O (5), and CaSO$_{4}\\cdot$2H$_{2}$O (2).",
+      "solution": "Compare the number of water of crystallisation molecules per formula unit: $\\text{FeSO}_4\\cdot 7\\text{H}_2\\text{O}$ (7), $\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}$ (5), $\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$ (2), and $\\text{Na}_2\\text{CO}_3\\cdot 10\\text{H}_2\\text{O}$ (10).\nSodium carbonate ($\\text{Na}_2\\text{CO}_3$) has the maximum number (10).\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q96",
@@ -1209,7 +1267,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2024 (31/3/1–3)",
-      "keyNote": "Washing soda (Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O) is widely used in glass, soap, and paper industries."
+      "keyNote": "Washing soda (Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O) is widely used in glass, soap, and paper industries.",
+      "solution": "Washing soda ($\\text{Na}_2\\text{CO}_3\\cdot 10\\text{H}_2\\text{O}$) is a key industrial chemical used in the manufacture of glass, soap, and paper.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q97",
@@ -1225,7 +1284,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2024 Comp (31/S/1, 31/S/3)",
-      "keyNote": "Solvay reaction produces baking soda, sodium hydrogen carbonate (NaHCO$_{3}$)."
+      "keyNote": "Solvay reaction produces baking soda, sodium hydrogen carbonate (NaHCO$_{3}$).",
+      "solution": "In the Solvay process, brine reacts with ammonia, water, and carbon dioxide:\n$\\text{NaCl} + \\text{NH}_3 + \\text{H}_2\\text{O} + \\text{CO}_2 \\rightarrow \\text{NaHCO}_3 + \\text{NH}_4\\text{Cl}$\nCompound 'A' is sodium hydrogen carbonate (baking soda).\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q98",
@@ -1241,7 +1301,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2024 Comp (31/S/2)",
-      "keyNote": "Ca(OH)$_{2}$ (dry slaked lime) + Cl$_{2}$ $\\rightarrow$ CaOCl$_{2}$ (bleaching powder) + H$_{2}$O."
+      "keyNote": "Ca(OH)$_{2}$ (dry slaked lime) + Cl$_{2}$ $\\rightarrow$ CaOCl$_{2}$ (bleaching powder) + H$_{2}$O.",
+      "solution": "Bleaching powder ($\\text{CaOCl}_2$) is produced by the action of chlorine gas on dry slaked lime:\n$\\text{Ca(OH)}_2 + \\text{Cl}_2 \\rightarrow \\text{CaOCl}_2 + \\text{H}_2\\text{O}$\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q99",
@@ -1257,7 +1318,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 Comp (31/S/2)",
-      "keyNote": "Gypsum (CaSO$_{4}\\cdot$2H$_{2}$O) has only 2 water molecules, fewer than CuSO$_{4}\\cdot$5H$_{2}$O (5), FeSO$_{4}\\cdot$7H$_{2}$O (7), and Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O (10)."
+      "keyNote": "Gypsum (CaSO$_{4}\\cdot$2H$_{2}$O) has only 2 water molecules, fewer than CuSO$_{4}\\cdot$5H$_{2}$O (5), FeSO$_{4}\\cdot$7H$_{2}$O (7), and Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O (10).",
+      "solution": "Water of crystallisation counts are: washing soda ($10$), ferrous sulphate ($7$), copper sulphate ($5$), and gypsum ($\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$, $2$).\nGypsum has the minimum number of water molecules ($2$).\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q100",
@@ -1273,7 +1335,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2024 Comp (31/S/3)",
-      "keyNote": "Gypsum is calcium sulphate dihydrate, CaSO$_{4}\\cdot$2H$_{2}$O."
+      "keyNote": "Gypsum is calcium sulphate dihydrate, CaSO$_{4}\\cdot$2H$_{2}$O.",
+      "solution": "Gypsum is calcium sulphate dihydrate, with chemical formula $\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q101",
@@ -1289,7 +1352,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE SQP 2024",
-      "keyNote": "Baking soda (NaHCO$_{3}$) is a mild non-corrosive basic salt (NCERT Section 2.4.3)."
+      "keyNote": "Baking soda (NaHCO$_{3}$) is a mild non-corrosive basic salt (NCERT Section 2.4.3).",
+      "solution": "Baking soda ($\\text{NaHCO}_3$) is a mild, non-corrosive basic salt used in cooking and antacids.\n$\\text{NaOH}$ and $\\text{Ca(OH)}_2$ are caustic/stronger bases, while $\\text{NaCl}$ is a neutral salt.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q102",
@@ -1305,7 +1369,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/1/2)",
-      "keyNote": "Green vitriol / ferrous sulphate crystals have formula FeSO$_{4}\\cdot$7H$_{2}$O."
+      "keyNote": "Green vitriol / ferrous sulphate crystals have formula FeSO$_{4}\\cdot$7H$_{2}$O.",
+      "solution": "Green ferrous sulphate crystals have the hydrated formula $\\text{FeSO}_4\\cdot 7\\text{H}_2\\text{O}$, containing seven molecules of water of crystallisation per formula unit.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q103",
@@ -1321,7 +1386,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2025 (31/5/1)",
-      "keyNote": "All four are hydrated crystalline salts containing a fixed number of water of crystallisation molecules."
+      "keyNote": "All four are hydrated crystalline salts containing a fixed number of water of crystallisation molecules.",
+      "solution": "Washing soda ($\\text{Na}_2\\text{CO}_3\\cdot 10\\text{H}_2\\text{O}$), copper sulphate ($\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}$), gypsum ($\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$), and ferrous sulphate ($\\text{FeSO}_4\\cdot 7\\text{H}_2\\text{O}$) are all hydrated salts.\nEach contains a fixed number of water of crystallisation molecules in one formula unit.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q104",
@@ -1337,7 +1403,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/5/2)",
-      "keyNote": "Cl$_{2}$ from the chlor-alkali process is used in water treatment, PVC, CFCs, pesticides, and disinfectants."
+      "keyNote": "Cl$_{2}$ from the chlor-alkali process is used in water treatment, PVC, CFCs, pesticides, and disinfectants.",
+      "solution": "In the chlor-alkali process ($2\\text{NaCl} + 2\\text{H}_2\\text{O} \\rightarrow 2\\text{NaOH} + \\text{Cl}_2 + \\text{H}_2$), chlorine gas is evolved at the anode.\nChlorine is used in water treatment, swimming pools, PVC, pesticides, and the manufacture of disinfectants.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q105",
@@ -1353,7 +1420,8 @@
       ],
       "correctIndex": 0,
       "source": "CBSE 2025 (31/5/3)",
-      "keyNote": "CO$_{2}$ gas liberated during baking causes dough/batter to rise, making breads and cakes soft and spongy."
+      "keyNote": "CO$_{2}$ gas liberated during baking causes dough/batter to rise, making breads and cakes soft and spongy.",
+      "solution": "When baking powder (baking soda + tartaric acid) is heated or mixed with water, carbon dioxide gas is liberated:\n$\\text{NaHCO}_3 + \\text{H}^+ \\rightarrow \\text{CO}_2\\uparrow + \\text{H}_2\\text{O} + \\text{Sodium salt of acid}$\nTrapped $\\text{CO}_2$ bubbles make bread and cakes rise and become soft and spongy.\nHence, option (A) is correct."
     },
     {
       "id": "ch02-q106",
@@ -1369,7 +1437,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2025 (31/6/1–3)",
-      "keyNote": "Plaster of Paris (CaSO$_{4}\\cdot\\frac{1}{2}$H$_{2}$O) and washing soda (Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O) contain water of crystallisation; bleaching powder and baking soda do not."
+      "keyNote": "Plaster of Paris (CaSO$_{4}\\cdot\\frac{1}{2}$H$_{2}$O) and washing soda (Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O) contain water of crystallisation; bleaching powder and baking soda do not.",
+      "solution": "Plaster of Paris ($\\text{CaSO}_4\\cdot \\frac{1}{2}\\text{H}_2\\text{O}$) and washing soda ($\\text{Na}_2\\text{CO}_3\\cdot 10\\text{H}_2\\text{O}$) contain water of crystallisation.\nBleaching powder ($\\text{CaOCl}_2$) and baking soda ($\\text{NaHCO}_3$) are anhydrous salts.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q107",
@@ -1385,7 +1454,8 @@
       ],
       "correctIndex": 2,
       "source": "CBSE 2026 (31/2/1)",
-      "keyNote": "Baking powder is a mixture of baking soda (NaHCO$_{3}$) and a mild edible acid such as tartaric acid."
+      "keyNote": "Baking powder is a mixture of baking soda (NaHCO$_{3}$) and a mild edible acid such as tartaric acid.",
+      "solution": "Baking powder is a mixture of baking soda (sodium hydrogen carbonate, $\\text{NaHCO}_3$) and a mild edible acid such as tartaric acid.\nHence, option (C) is correct."
     },
     {
       "id": "ch02-q108",
@@ -1401,7 +1471,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/2/3)",
-      "keyNote": "Washing soda (Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O) is used to soften hard water."
+      "keyNote": "Washing soda (Na$_{2}$CO$_{3}\\cdot$10H$_{2}$O) is used to soften hard water.",
+      "solution": "Washing soda ($\\text{Na}_2\\text{CO}_3\\cdot 10\\text{H}_2\\text{O}$) removes permanent hardness of water by precipitating dissolved calcium and magnesium ions as insoluble carbonates.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q109",
@@ -1417,7 +1488,8 @@
       ],
       "correctIndex": 1,
       "source": "CBSE 2026 (31/4/3)",
-      "keyNote": "NaHCO$_{3}$ reacts with acid in soda-acid fire extinguishers to release CO$_{2}$ that cuts off oxygen supply."
+      "keyNote": "NaHCO$_{3}$ reacts with acid in soda-acid fire extinguishers to release CO$_{2}$ that cuts off oxygen supply.",
+      "solution": "Soda-acid fire extinguishers use sodium hydrogen carbonate ($\\text{NaHCO}_3$) and sulphuric acid.\nTheir reaction rapidly generates $\\text{CO}_2$ gas, which blankets the fire and cuts off oxygen supply.\nHence, option (B) is correct."
     },
     {
       "id": "ch02-q110",
@@ -1433,7 +1505,8 @@
       ],
       "correctIndex": 3,
       "source": "CBSE 2026 Re-Exam (31/8/1), SQP 2027",
-      "keyNote": "Plaster of Paris ($\\frac{1}{2}$H$_{2}$O), washing soda (10H$_{2}$O), and gypsum (2H$_{2}$O) are hydrated; baking soda (NaHCO$_{3}$) is anhydrous."
+      "keyNote": "Plaster of Paris ($\\frac{1}{2}$H$_{2}$O), washing soda (10H$_{2}$O), and gypsum (2H$_{2}$O) are hydrated; baking soda (NaHCO$_{3}$) is anhydrous.",
+      "solution": "Plaster of Paris ($\\text{CaSO}_4\\cdot \\frac{1}{2}\\text{H}_2\\text{O}$), washing soda ($\\text{Na}_2\\text{CO}_3\\cdot 10\\text{H}_2\\text{O}$), and gypsum ($\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$) all contain water of crystallisation.\nBaking soda ($\\text{NaHCO}_3$) has no water of crystallisation.\nHence, option (D) is correct."
     },
     {
       "id": "ch02-q111",
@@ -1483,7 +1556,8 @@
             "To make bleaching powder"
           ]
         ]
-      }
+      },
+      "solution": "In the chlor-alkali process, $\\text{H}_2$ forms at the cathode (used as fuel and for margarine), $\\text{Cl}_2$ forms at the anode (used for water treatment and bleaching powder), and $\\text{NaOH}$ forms near the cathode (used to make soap and paper).\nThus rows I and III are correctly matched, while II and IV have incorrect uses/locations.\nHence, option (B) is correct."
     }
   ]
 }
