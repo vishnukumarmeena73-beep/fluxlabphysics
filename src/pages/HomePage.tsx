@@ -14,8 +14,8 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { FluxLabLogo } from '../components/FluxLabLogo';
+import { HeroUpdatesBar } from '../components/HeroUpdatesBar';
 import { UpdatesRoadmapModal } from '../components/UpdatesRoadmapModal';
-import { COMING_SOON, LIVE_UPDATES, splitLiveUpdates } from '../data/fluxlabUpdates';
 import {
   ChemistryPortalDiagram,
   EconomicsPortalDiagram,
@@ -879,17 +879,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { track, setTrack, resetTrack } = useStudentTrack();
   const [isUpdatesOpen, setIsUpdatesOpen] = useState(false);
 
-  const { recentUpdates, latestUpdate } = splitLiveUpdates(LIVE_UPDATES, 10);
-  const hasRecentUpdates = recentUpdates.length > 0;
-  const heroUpdateItem = hasRecentUpdates ? recentUpdates[0] : latestUpdate;
-  const recentBadgeText =
-    recentUpdates.length === 1
-      ? 'NEW · 1 update in last 10 days'
-      : `NEW · ${recentUpdates.length} updates in last 10 days`;
-  const comingSoonPreview = COMING_SOON.map((item) =>
-    item.title.replace(/\s*PYQ Bank$/i, '').replace(/\s*—.*$/, ''),
-  ).join(' · ');
-
   const config = STUDENT_TRACK_CATALOG[track];
   const activePrimaryTab = getActivePrimaryTab(track);
   const isClass12Active = activePrimaryTab === 'class12';
@@ -1072,52 +1061,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
 
-            {/* Static Latest Updates & Coming Soon Notice Strip */}
-            <div className="w-full max-w-3xl mx-auto mt-4">
-              <button
-                type="button"
-                id="hero-updates-strip"
-                onClick={() => setIsUpdatesOpen(true)}
-                aria-label="Open Latest Updates and Roadmap"
-                className="group w-full rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/15 px-3.5 sm:px-4 py-2.5 text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    {heroUpdateItem && (
-                      <div className="flex flex-col sm:flex-row sm:items-center items-start gap-1 sm:gap-2 min-w-0">
-                        {hasRecentUpdates ? (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/35 text-[9.5px] font-sans font-bold uppercase tracking-[0.07em] text-emerald-200 leading-none whitespace-nowrap shrink-0">
-                            {recentBadgeText}
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-white/10 border border-white/20 text-[9.5px] font-sans font-bold uppercase tracking-[0.09em] text-slate-200 leading-none whitespace-nowrap shrink-0">
-                            LATEST
-                          </span>
-                        )}
-                        <span className="text-[12px] sm:text-[12.5px] font-sans font-medium text-slate-100 leading-snug sm:truncate">
-                          {heroUpdateItem.title}
-                        </span>
-                      </div>
-                    )}
-                    {COMING_SOON.length > 0 && (
-                      <div className="flex items-start sm:items-center gap-2 min-w-0">
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-[9.5px] font-sans font-bold uppercase tracking-[0.09em] text-amber-200 leading-none shrink-0 mt-0.5 sm:mt-0">
-                          SOON
-                        </span>
-                        <span className="text-[11.5px] sm:text-[12px] font-sans text-slate-200/80 leading-snug sm:truncate">
-                          {comingSoonPreview}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <span className="inline-flex items-center gap-1 self-end sm:self-center text-[11.5px] font-sans font-semibold text-teal-200 group-hover:text-white whitespace-nowrap shrink-0 transition-colors">
-                    <span>All Updates</span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  </span>
-                </div>
-              </button>
-            </div>
+            {/* Interactive Release & Updates Bar */}
+            <HeroUpdatesBar
+              onOpenModal={() => setIsUpdatesOpen(true)}
+              isModalOpen={isUpdatesOpen}
+            />
           </div>
         </section>
 

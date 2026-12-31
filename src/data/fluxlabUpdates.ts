@@ -4,6 +4,8 @@ export interface FluxLabLiveUpdate {
   date: string;
   title: string;
   summary: string;
+  /** Optional concise inline metadata chip shown beside the headline in the hero ticker */
+  metaTag?: string;
   href: string;
   external?: boolean;
   tag: 'NEW' | 'LIVE';
@@ -24,6 +26,7 @@ export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
     title: 'Class XII Accountancy (Code 055) — 2026–27 PYQ Bank',
     summary:
       '11 chapters, 1,600 PYQs, 4,196 marks, 371 pages & 790 interactive quiz Qs (760 MCQ + 30 A–R) in EconAtelier.',
+    metaTag: '11 Ch • 790 Quiz Qs',
     href: '/economics/pyq-bank/class-12-accountancy',
     external: true,
     tag: 'LIVE',
@@ -33,6 +36,7 @@ export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
     date: '2026-12-31',
     title: 'Class XII Mathematics (Code 041) PYQ Bank & 713 Quizzes',
     summary: '13 chapters, 1,591 PYQs, 202 read-only pages & 713 worked-solution quizzes in MathAtelier.',
+    metaTag: '13 Ch • 713 Quiz Qs',
     href: '/mathematics/pyq-bank/class-12-math',
     external: true,
     tag: 'LIVE',
@@ -43,6 +47,7 @@ export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
     title: 'JEE Main 2017–2026 PYQ Trilogy (5,576 PYQs)',
     summary:
       'Physics (2,126), Chemistry (1,686), & Mathematics (1,764) with syllabus filters & solutions.',
+    metaTag: '5,576 PYQs',
     href: '/jee-physics',
     tag: 'NEW',
   },
@@ -51,6 +56,7 @@ export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
     date: '2026-12-29',
     title: 'JEE Main Mathematics PYQ Bank (1,764 PYQs)',
     summary: '14 chapters, 64 shifts.',
+    metaTag: '14 Ch • 64 Shifts',
     href: '/mathematics/jee-mathematics',
     external: true,
     tag: 'NEW',
@@ -60,6 +66,7 @@ export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
     date: '2026-12-28',
     title: 'JEE Main Chemistry PYQ Bank (1,686 PYQs · 237 Diagrams)',
     summary: '21 chapters, 64 shifts.',
+    metaTag: '21 Ch • 237 Diagrams',
     href: '/chemistry/jee-chemistry',
     external: true,
     tag: 'NEW',
@@ -69,6 +76,7 @@ export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
     date: '2026-12-24',
     title: 'Class X Maths Standard & Basic PYQ Banks',
     summary: 'Live in MathAtelier.',
+    metaTag: 'Std (041) & Basic (241)',
     href: '/mathematics/pyq-bank',
     external: true,
     tag: 'LIVE',

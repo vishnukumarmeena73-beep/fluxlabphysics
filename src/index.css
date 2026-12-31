@@ -3044,3 +3044,63 @@ html[data-study-theme] :focus-visible {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Hero Updates Release Bar (Frosted Surface + Ambient Glow + 180ms Ticker)
+   Scoped strictly to #hero-updates-strip / .flux-updates-bar so theme rules
+   across Warm Paper, Sage Mist, Slate Dusk & Warm Night stay crisp.
+   ========================================================================== */
+.flux-updates-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.045) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 28px -18px rgba(0, 0, 0, 0.65);
+  transition: border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.flux-updates-bar:hover,
+.flux-updates-bar:focus-within {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.flux-updates-glow {
+  position: absolute;
+  top: -28px;
+  left: -12px;
+  width: 240px;
+  height: 110px;
+  background: radial-gradient(
+    ellipse at 32% 45%,
+    rgba(52, 211, 153, 0.22) 0%,
+    rgba(16, 185, 129, 0.08) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes fluxTickerIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flux-ticker-item {
+  animation: fluxTickerIn 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flux-ticker-item {
+    animation: none;
+  }
+}
