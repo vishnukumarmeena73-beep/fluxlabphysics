@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { FluxLabLogo } from '../components/FluxLabLogo';
 import { HeroUpdatesBar } from '../components/HeroUpdatesBar';
+import { NewYear2027Banner } from '../components/NewYear2027Banner';
 import { UpdatesRoadmapModal } from '../components/UpdatesRoadmapModal';
 import {
   ChemistryPortalDiagram,
@@ -920,6 +921,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="relative min-h-screen w-full bg-transparent text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-16">
       <div className="relative z-10">
+        {/* Auto-expiring New Year 2027 greeting strip (Home / only, expires Jan 7 2027) */}
+        <NewYear2027Banner />
+
         {/* ==================== SECTION A: TRACK-AWARE HERO & SEARCH ==================== */}
         <section
           aria-label="FluxLab Multi-Subject Learning Hub Hero"
