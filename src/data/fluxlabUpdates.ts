@@ -19,6 +19,16 @@ export interface FluxLabComingSoonItem {
 
 export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
   {
+    id: 'class-12-accountancy-055-pyq',
+    date: '2026-12-31',
+    title: 'Class XII Accountancy (Code 055) — 2026–27 PYQ Bank',
+    summary:
+      '11 chapters, 1,600 PYQs, 4,196 marks, 371 pages & 790 interactive quiz Qs (760 MCQ + 30 A–R) in EconAtelier.',
+    href: '/economics/pyq-bank/class-12-accountancy',
+    external: true,
+    tag: 'LIVE',
+  },
+  {
     id: 'class-12-maths-041-pyq',
     date: '2026-12-31',
     title: 'Class XII Mathematics (Code 041) PYQ Bank & 713 Quizzes',
@@ -66,13 +76,6 @@ export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
 ];
 
 export const COMING_SOON: FluxLabComingSoonItem[] = [
-  {
-    id: 'class-12-accountancy-055-pyq',
-    title: 'Class XII Accountancy (055) PYQ Bank',
-    summary: '11 chapters.',
-    status: 'In Progress',
-    subject: 'Commerce',
-  },
   {
     id: 'bioatelier-class-12-biology-044',
     title: 'BioAtelier — Class XII Biology (044)',

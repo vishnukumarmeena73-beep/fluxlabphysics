@@ -698,6 +698,41 @@ const ECONOMICS_PORTAL_ITEMS: GlobalSearchItem[] = [
     external: true,
   },
   {
+    id: 'econ-pyq-bank-acc-12',
+    title: 'Class XII Accountancy (Code 055) — 2026–27 PYQ Bank',
+    subtitle: '11 Chapters · 1,600 PYQs · 4,196 Marks · 371 Pages · 790 Interactive Quiz Qs (760 MCQ + 30 A–R)',
+    subject: 'Economics',
+    category: 'CBSE PYQ',
+    classLevel: '12',
+    keywords: [
+      'accountancy',
+      'accounting',
+      'accounts',
+      'commerce',
+      '055',
+      'pyq',
+      'pyqs',
+      'class 12',
+      'class xii',
+      '12th',
+      'cbse',
+      'board',
+      'quiz',
+      'mcq',
+      'assertion reason',
+      'partnership',
+      'goodwill',
+      'share capital',
+      'debentures',
+      'accounting ratios',
+      'cash flow statement',
+      'financial statements',
+      'econatelier',
+    ],
+    href: '/economics/pyq-bank/class-12-accountancy',
+    external: true,
+  },
+  {
     id: 'econ-sst-pyq-10',
     title: 'Class X Social Science PYQ Bank (087)',
     subtitle: 'All 19 chapters · History, Geography, Civics & Economics quizzes',
@@ -767,6 +802,41 @@ const ECON_12_UNIT_ITEMS: GlobalSearchItem[] = ECON_12_UNITS.map((u) => ({
   external: true,
 }));
 
+const ACC_12_CHAPTERS: Array<{
+  num: number;
+  slug: string;
+  title: string;
+  section: string;
+  qs: number;
+  marks: number;
+  quiz: number;
+  kw: string[];
+}> = [
+  { num: 1, slug: 'partnership-fundamentals', title: 'Accounting for Partnership Firms — Fundamentals', section: 'Partnership', qs: 206, marks: 320, quiz: 150, kw: ['partnership', 'fundamentals', 'deed', 'appropriation', 'interest on capital', 'drawings', 'past adjustments', 'guarantee'] },
+  { num: 2, slug: 'goodwill-nature-and-valuation', title: 'Goodwill: Nature and Valuation', section: 'Partnership', qs: 54, marks: 128, quiz: 17, kw: ['partnership', 'goodwill', 'valuation', 'average profit', 'super profit', 'capitalisation'] },
+  { num: 3, slug: 'change-in-profit-sharing-ratio', title: 'Change in Profit-Sharing Ratio among Existing Partners', section: 'Partnership', qs: 72, marks: 144, quiz: 42, kw: ['partnership', 'profit sharing ratio', 'reconstitution', 'sacrificing ratio', 'gaining ratio', 'revaluation', 'reserves', 'workmen compensation'] },
+  { num: 4, slug: 'admission-of-a-partner', title: 'Admission of a Partner', section: 'Partnership', qs: 145, marks: 328, quiz: 96, kw: ['partnership', 'admission', 'new partner', 'goodwill', 'revaluation', 'sacrificing ratio', 'capital adjustment'] },
+  { num: 5, slug: 'retirement-and-death-of-a-partner', title: 'Retirement and Death of a Partner', section: 'Partnership', qs: 185, marks: 558, quiz: 73, kw: ['partnership', 'retirement', 'death', 'gaining ratio', 'executor', 'loan account', 'goodwill'] },
+  { num: 6, slug: 'dissolution-of-partnership-firm', title: 'Dissolution of a Partnership Firm', section: 'Partnership', qs: 118, marks: 421, quiz: 49, kw: ['partnership', 'dissolution', 'realisation account', 'realization', 'settlement', 'winding up'] },
+  { num: 7, slug: 'accounting-for-share-capital', title: 'Accounting for Share Capital', section: 'Company Accounts', qs: 229, marks: 727, quiz: 114, kw: ['share capital', 'shares', 'company accounts', 'forfeiture', 'reissue', 'pro rata', 'oversubscription', 'calls in arrears', 'securities premium', 'equity'] },
+  { num: 8, slug: 'issue-of-debentures', title: 'Issue of Debentures', section: 'Company Accounts', qs: 199, marks: 552, quiz: 89, kw: ['debentures', 'issue of debentures', 'company accounts', 'collateral security', 'redemption', 'discount', 'interest', 'writing off'] },
+  { num: 9, slug: 'financial-statements-and-analysis', title: 'Financial Statements of a Company & Tools of Analysis', section: 'Financial Statement Analysis', qs: 149, marks: 421, quiz: 20, kw: ['financial statements', 'schedule iii', 'balance sheet', 'profit and loss', 'comparative statements', 'common size', 'analysis'] },
+  { num: 10, slug: 'accounting-ratios', title: 'Accounting Ratios', section: 'Financial Statement Analysis', qs: 123, marks: 307, quiz: 54, kw: ['accounting ratios', 'ratio analysis', 'liquidity', 'solvency', 'current ratio', 'quick ratio', 'debt equity', 'turnover', 'profitability', 'roi', 'gross profit'] },
+  { num: 11, slug: 'cash-flow-statement', title: 'Cash Flow Statement', section: 'Financial Statement Analysis', qs: 120, marks: 290, quiz: 86, kw: ['cash flow statement', 'cash flow', 'as-3', 'operating activities', 'investing activities', 'financing activities', 'indirect method'] },
+];
+
+const ACC_12_CHAPTER_ITEMS: GlobalSearchItem[] = ACC_12_CHAPTERS.map((ch) => ({
+  id: `acc12-ch${ch.num}-${ch.slug}`,
+  title: ch.title,
+  subtitle: `Class XII Accountancy (055) · ${ch.section} · Ch ${ch.num} · ${ch.qs} PYQs · ${ch.marks} Marks · ${ch.quiz} Quiz Qs`,
+  subject: 'Economics' as const,
+  category: 'CBSE PYQ' as const,
+  classLevel: '12',
+  keywords: ['accountancy', 'accounting', 'accounts', 'commerce', 'class 12', '12th', '055', 'pyq', `ch ${ch.num}`, `chapter ${ch.num}`, ch.section.toLowerCase(), ...ch.kw],
+  href: '/economics/pyq-bank/class-12-accountancy',
+  external: true,
+}));
+
 const SST10_HIGHLIGHT_ITEMS: GlobalSearchItem[] = [
   { slug: 'development', title: 'Development (Class X Economics)', unit: 'Economics' },
   { slug: 'sectors-of-the-indian-economy', title: 'Sectors of the Indian Economy', unit: 'Economics' },
@@ -798,6 +868,7 @@ export const GLOBAL_SEARCH_INDEX: GlobalSearchItem[] = [
   ...PHYSICS_PYQ_CHAPTER_ITEMS,
   ...CHEM_CBSE12_PYQ_ITEMS,
   ...ECON_12_UNIT_ITEMS,
+  ...ACC_12_CHAPTER_ITEMS,
   ...SCIENCE10_PYQ_CHAPTER_ITEMS,
   ...SST10_HIGHLIGHT_ITEMS,
 ];

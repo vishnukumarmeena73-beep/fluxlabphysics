@@ -210,7 +210,7 @@ export const GlobalCommandPalette: React.FC<GlobalCommandPaletteProps> = ({
       setRecentIds(saveRecentId(item.id));
       onClose();
       if (item.external) {
-        window.location.href = item.href;
+        window.location.assign(item.href);
       } else {
         navigate(item.href);
       }

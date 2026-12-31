@@ -787,6 +787,66 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                   </span>
                 </a>
 
+                {/* 3a. CBSE Class XII Accountancy PYQ Bank (Code 055) — Cross-Portal EconAtelier */}
+                <div
+                  aria-labelledby={`${uid}-acc12-pyq-bank-card`}
+                  className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-emerald-500/30 dark:border-emerald-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-emerald-600/50 dark:hover:border-emerald-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(16,185,129,0.28)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <a
+                    href="/economics/pyq-bank/class-12-accountancy"
+                    className="space-y-1.5 min-w-0 flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50/90 dark:bg-emerald-500/15 border border-emerald-300/70 dark:border-emerald-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-emerald-800 dark:text-emerald-200">
+                        EconAtelier · Code 055 + Quiz
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50/95 dark:bg-emerald-500/15 border border-emerald-300/80 dark:border-emerald-400/35 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-emerald-800 dark:text-emerald-200 whitespace-nowrap">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-300" aria-hidden="true" />
+                        <span>LIVE</span>
+                      </span>
+                    </div>
+                    <h2
+                      id={`${uid}-acc12-pyq-bank-card`}
+                      className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors"
+                    >
+                      Class XII Accountancy (Code 055) — 2026–27 PYQ Bank
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                      Read-only chapter-wise PYQ viewer and interactive quizzes spanning Partnership Firms, Company Accounts &amp; Financial Statement Analysis — hosted natively inside EconAtelier.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                      {[
+                        '11 Chapters',
+                        '1,600 PYQs',
+                        '4,196 Marks',
+                        '371 Pages',
+                        '790 Interactive Quiz Qs (760 MCQ + 30 A–R)',
+                      ].map((chip) => (
+                        <span
+                          key={chip}
+                          className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/[0.12] font-sans text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums"
+                        >
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  </a>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+                    <a
+                      href="/economics/pyq-bank/class-12-accountancy/partnership-fundamentals?tab=quiz"
+                      className="inline-flex items-center justify-center px-3.5 py-2 rounded-full border border-emerald-300/80 dark:border-emerald-400/35 bg-emerald-50/90 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-xs font-sans font-semibold whitespace-nowrap transition-colors"
+                    >
+                      Start Quiz
+                    </a>
+                    <a
+                      href="/economics/pyq-bank/class-12-accountancy"
+                      className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-emerald-700 group-hover:bg-emerald-800 dark:bg-emerald-400 dark:group-hover:bg-emerald-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap"
+                    >
+                      Open PYQ Bank →
+                    </a>
+                  </div>
+                </div>
+
                 {/* 3b. CBSE Class XII Mathematics PYQ Bank (Code 041) — Cross-Portal MathAtelier */}
                 <div
                   aria-labelledby={`${uid}-math12-pyq-bank-card`}
