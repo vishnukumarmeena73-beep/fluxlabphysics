@@ -95,6 +95,11 @@ const LazyScience10PyqReaderPage = lazy(() =>
     default: m.Science10PyqReaderPage,
   })),
 );
+const LazyScience10DiagramPyqPage = lazy(() =>
+  import('./pages/Science10DiagramPyqPage').then((m) => ({
+    default: m.Science10DiagramPyqPage,
+  })),
+);
 const LazyJeePhysicsHubPage = lazy(() =>
   import('./pages/JeePhysicsHubPage').then((m) => ({
     default: m.JeePhysicsHubPage,
@@ -3986,6 +3991,7 @@ type ParsedRoute =
   | { kind: 'pyq-reader'; slug: string }
   | { kind: 'science10-pyq-bank' }
   | { kind: 'science10-pyq-reader'; slug: string }
+  | { kind: 'science10-diagrams' }
   | { kind: 'jee-physics-hub' }
   | { kind: 'jee-physics-chapter'; slug: string }
   | { kind: 'science10-redirect' }
@@ -4009,6 +4015,7 @@ function parseAppRoute(pathname: string): ParsedRoute {
     return { kind: 'jee-physics-chapter', slug: jeePhysicsMatch[1].toLowerCase() };
   }
   if (clean === '/pyq-bank/class-10-science') return { kind: 'science10-pyq-bank' };
+  if (clean === '/pyq-bank/class-10-science-diagrams') return { kind: 'science10-diagrams' };
   if (
     clean === '/pyq-bank/science' ||
     clean === '/pyq-bank/class-10' ||
@@ -4314,6 +4321,7 @@ function AppInner() {
   const isPyqReaderRoute = parsedRoute.kind === 'pyq-reader';
   const isScience10PyqBankRoute = parsedRoute.kind === 'science10-pyq-bank';
   const isScience10PyqReaderRoute = parsedRoute.kind === 'science10-pyq-reader';
+  const isScience10DiagramsRoute = parsedRoute.kind === 'science10-diagrams';
   const isJeePhysicsHubRoute = parsedRoute.kind === 'jee-physics-hub';
   const isJeePhysicsChapterRoute = parsedRoute.kind === 'jee-physics-chapter';
   const isMath10PyqRedirectRoute = parsedRoute.kind === 'math10-pyq-redirect';
@@ -4322,6 +4330,7 @@ function AppInner() {
     isPyqReaderRoute ||
     isScience10PyqBankRoute ||
     isScience10PyqReaderRoute ||
+    isScience10DiagramsRoute ||
     isJeePhysicsHubRoute ||
     isJeePhysicsChapterRoute ||
     isMath10PyqRedirectRoute;
@@ -4962,6 +4971,7 @@ function AppInner() {
       parsedRoute.kind === 'pyq-reader' ||
       parsedRoute.kind === 'science10-pyq-bank' ||
       parsedRoute.kind === 'science10-pyq-reader' ||
+      parsedRoute.kind === 'science10-diagrams' ||
       parsedRoute.kind === 'jee-physics-hub' ||
       parsedRoute.kind === 'jee-physics-chapter' ||
       parsedRoute.kind === 'math10-pyq-redirect'
@@ -5007,6 +5017,13 @@ function AppInner() {
             ? `Practice official JEE Main Physics PYQs for Class ${jeeCh.classLevel} Ch ${jeeCh.ncertNum}: ${jeeCh.chapter} with interactive checking, syllabus filter, and step-by-step KaTeX solutions.`
             : 'Practice chapter-wise official JEE Main Physics PYQs (2017–2026) on FluxLab.',
           canonicalPath: `/jee-physics/${parsedRoute.slug}`,
+        });
+      } else if (parsedRoute.kind === 'science10-diagrams') {
+        updateSeoHeadTags({
+          title: 'Class X Science Diagram-Based PYQ Bank & Interactive Quiz | FluxLab',
+          description:
+            '236 verified diagram-based CBSE Class X Science PYQs (2022–2027) across Biology, Physics & Chemistry with 251 cropped diagrams, free 104-page PDF download, and 68 interactive diagram MCQs with instant solutions.',
+          canonicalPath: '/pyq-bank/class-10-science-diagrams',
         });
       } else if (parsedRoute.kind === 'science10-pyq-bank') {
         updateSeoHeadTags({
@@ -5848,6 +5865,10 @@ function AppInner() {
               <LazyJeePhysicsHubPage />
             ) : isJeePhysicsChapterRoute && jeePhysicsSlug ? (
               <LazyJeePhysicsChapterPage slug={jeePhysicsSlug} />
+            ) : isScience10DiagramsRoute ? (
+              <LazyScience10DiagramPyqPage
+                onBackToScience10={() => navigate('/pyq-bank/class-10-science')}
+              />
             ) : isScience10PyqBankRoute ? (
               <LazyScience10PyqBankPage
                 onNavigateHome={() => navigate('/')}

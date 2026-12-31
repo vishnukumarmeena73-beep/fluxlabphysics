@@ -902,12 +902,12 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                 </div>
 
                 {/* 4. CBSE Class X Science PYQ Bank (2022–26) — Local Route */}
-                <Link
-                  to="/pyq-bank#class-10-science"
-                  aria-labelledby={`${uid}-science10-pyq-bank-card`}
-                  className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-emerald-500/25 dark:border-emerald-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-emerald-600/50 dark:hover:border-emerald-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(34,197,94,0.28)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                >
-                  <div className="space-y-1.5 min-w-0">
+                <div className="group w-full rounded-2xl px-5 sm:px-6 py-5 border border-emerald-500/25 dark:border-emerald-400/25 bg-white/85 dark:bg-slate-950/65 backdrop-blur-xl hover:border-emerald-600/50 dark:hover:border-emerald-300/60 shadow-2xs hover:shadow-[0_12px_32px_-12px_rgba(34,197,94,0.28)] hover:-translate-y-0.5 transition-all text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <Link
+                    to="/pyq-bank#class-10-science"
+                    aria-labelledby={`${uid}-science10-pyq-bank-card`}
+                    className="space-y-1.5 min-w-0 flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                  >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50/90 dark:bg-emerald-500/15 border border-emerald-300/70 dark:border-emerald-400/30 font-sans text-[10.5px] font-bold uppercase tracking-[0.11em] text-emerald-800 dark:text-emerald-200">
                         New · Free Read-Only Archive + Quiz
@@ -925,12 +925,23 @@ export const ExploreHub: React.FC<ExploreHubProps> = ({
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
                       All-zone CBSE Main, Compartment &amp; SQP papers across Chemistry, Biology &amp; Physics, organized topic-wise for the rationalised 2026–27 syllabus.
                     </p>
+                  </Link>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+                    <Link
+                      to="/pyq-bank/class-10-science-diagrams"
+                      className="inline-flex items-center justify-center px-3.5 py-2 rounded-full border border-emerald-300/80 dark:border-emerald-400/35 bg-emerald-50/90 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-xs font-sans font-semibold whitespace-nowrap transition-colors"
+                    >
+                      Diagram PYQs + Quiz
+                    </Link>
+                    <Link
+                      to="/pyq-bank#class-10-science"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-400 dark:hover:bg-emerald-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap"
+                    >
+                      <span>Open Science PYQ Bank</span>
+                      <ArrowRight className="w-4 h-4 transition-transform" aria-hidden="true" />
+                    </Link>
                   </div>
-                  <span className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-emerald-700 group-hover:bg-emerald-800 dark:bg-emerald-400 dark:group-hover:bg-emerald-300 text-white dark:text-slate-950 text-xs sm:text-[13px] font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 self-start sm:self-center">
-                    <span>Open Science PYQ Bank</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                  </span>
-                </Link>
+                </div>
 
                 {/* 5. CBSE Class X Mathematics PYQ Bank (Standard & Basic) — Cross-Portal MathAtelier */}
                 <a

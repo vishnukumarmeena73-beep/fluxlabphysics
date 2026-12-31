@@ -4,9 +4,11 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Download,
   FileText,
   FlaskConical,
   HelpCircle,
+  Image as ImageIcon,
   Search,
   ShieldCheck,
   X,
@@ -193,6 +195,65 @@ export const Science10PyqBankPage: React.FC<Science10PyqBankPageProps> = ({
             </div>
           </div>
         </header>
+
+        {/* Featured Diagram-Based PYQ Bank & Interactive Quiz Banner */}
+        <section
+          aria-label="Diagram-Based PYQ Bank and Interactive Quiz"
+          className="rounded-[26px] border border-emerald-300/80 dark:border-emerald-500/35 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/75 dark:from-emerald-950/40 dark:via-[#111827] dark:to-cyan-950/35 p-6 sm:p-7 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+        >
+          <div className="space-y-3 min-w-0 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white dark:bg-emerald-400 dark:text-slate-950 text-[10.5px] font-bold uppercase tracking-[0.11em]">
+                <ImageIcon className="w-3 h-3" aria-hidden="true" />
+                NEW • Free PDF + Quiz
+              </span>
+              <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 tabular-nums">
+                2022–2027 CBSE Board Archive
+              </span>
+            </div>
+
+            <h2
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug"
+              style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
+            >
+              Diagram-Based PYQ Bank &amp; Interactive Quiz (Biology • Physics • Chemistry)
+            </h2>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                '236 Diagram PYQs',
+                '251 Cropped Diagrams',
+                '104-Page Free PDF',
+                '68 Quiz Qs with Solutions',
+              ].map((pill) => (
+                <span
+                  key={pill}
+                  className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/75 border border-emerald-200/80 dark:border-emerald-700/60 text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums"
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              to="/pyq-bank/class-10-science-diagrams"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-400 dark:hover:bg-emerald-300 text-white dark:text-slate-950 text-xs sm:text-sm font-bold shadow-xs transition-colors whitespace-nowrap"
+            >
+              <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Start Diagram Quiz Mode</span>
+            </Link>
+            <a
+              href="/downloads/FluxLab_Class10_Science_Diagram_Based_PYQs.pdf"
+              download="FluxLab_Class10_Science_Diagram_Based_PYQs.pdf"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-emerald-300 dark:border-emerald-600/70 bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold transition-colors whitespace-nowrap"
+            >
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Download Free PDF (3.7 MB)</span>
+            </a>
+          </div>
+        </section>
 
         {/* Responsive 1 / 2 / 3 Column Grid of All 13 Class X Science Chapter Cards */}
         <section aria-label="Class X Science chapter-wise PYQ Bank index">

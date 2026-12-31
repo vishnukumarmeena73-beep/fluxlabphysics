@@ -1,0 +1,50 @@
+{
+  "title": "CBSE Class X Science (Code 086) — Diagram-Based PYQ Bank",
+  "watermark": "fluxlabphysics.com",
+  "siteUrl": "https://fluxlabphysics.com",
+  "yearRange": "2022–2027",
+  "pdfDownloadUrl": "/downloads/FluxLab_Class10_Science_Diagram_Based_PYQs.pdf",
+  "pdfFileName": "FluxLab_Class10_Science_Diagram_Based_PYQs.pdf",
+  "pdfPages": 104,
+  "pdfSizeMB": 3.68,
+  "totalDiagramPYQs": 236,
+  "totalDiagrams": 251,
+  "totalMarks": 641,
+  "interactiveQuizCount": 68,
+  "sections": [
+    {
+      "id": "biology",
+      "title": "Section A: Biology",
+      "branch": "Biology",
+      "totalQuestions": 61,
+      "objectiveQuizCount": 23,
+      "subjectiveCount": 38,
+      "diagramCount": 67,
+      "totalMarks": 160,
+      "quizJsonUrl": "/pyq-diagram-quizzes-science10/biology.json"
+    },
+    {
+      "id": "physics",
+      "title": "Section B: Physics",
+      "branch": "Physics",
+      "totalQuestions": 125,
+      "objectiveQuizCount": 22,
+      "subjectiveCount": 103,
+      "diagramCount": 134,
+      "totalMarks": 366,
+      "quizJsonUrl": "/pyq-diagram-quizzes-science10/physics.json"
+    },
+    {
+      "id": "chemistry",
+      "title": "Section C: Chemistry",
+      "branch": "Chemistry",
+      "totalQuestions": 50,
+      "objectiveQuizCount": 23,
+      "subjectiveCount": 27,
+      "diagramCount": 50,
+      "totalMarks": 115,
+      "quizJsonUrl": "/pyq-diagram-quizzes-science10/chemistry.json"
+    }
+  ],
+  "allQuizJsonUrl": "/pyq-diagram-quizzes-science10/all.json"
+}

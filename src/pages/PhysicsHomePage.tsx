@@ -663,6 +663,12 @@ export const PhysicsHomePage: React.FC<PhysicsHomePageProps> = ({
                       >
                         Science X (086) →
                       </Link>
+                      <Link
+                        to="/pyq-bank/class-10-science-diagrams"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-50 hover:bg-teal-100 dark:bg-teal-500/15 dark:hover:bg-teal-500/25 border border-teal-200/80 dark:border-teal-400/30 text-[11px] font-bold text-teal-800 dark:text-teal-200 transition-colors whitespace-nowrap"
+                      >
+                        Diagram PYQs + Quiz
+                      </Link>
                     </div>
                   </div>
 

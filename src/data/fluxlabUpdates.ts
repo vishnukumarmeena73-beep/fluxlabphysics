@@ -9,6 +9,13 @@ export interface FluxLabLiveUpdate {
   href: string;
   external?: boolean;
   tag: 'NEW' | 'LIVE';
+  badgeLabel?: string;
+  primaryCtaLabel?: string;
+  secondaryCta?: {
+    label: string;
+    href: string;
+    download?: string;
+  };
 }
 
 export interface FluxLabComingSoonItem {
@@ -20,6 +27,23 @@ export interface FluxLabComingSoonItem {
 }
 
 export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
+  {
+    id: 'class-10-science-diagram-pyq-bank',
+    date: '2026-12-31',
+    title: 'Class X Science Diagram-Based PYQ Bank PDF & Interactive Quiz Mode',
+    summary:
+      '236 verified diagram-based CBSE PYQs (2022–2027) across Biology, Physics & Chemistry with 251 cropped diagrams, free 104-page watermarked PDF download, and 68 interactive diagram MCQs with instant solutions.',
+    metaTag: '104-Page PDF • 68 Quiz Qs',
+    href: '/pyq-bank/class-10-science-diagrams',
+    tag: 'NEW',
+    badgeLabel: 'NEW • CLASS X SCIENCE',
+    primaryCtaLabel: 'Open Quiz & PDF',
+    secondaryCta: {
+      label: 'Download Free PDF (3.7 MB)',
+      href: '/downloads/FluxLab_Class10_Science_Diagram_Based_PYQs.pdf',
+      download: 'FluxLab_Class10_Science_Diagram_Based_PYQs.pdf',
+    },
+  },
   {
     id: 'class-12-accountancy-055-pyq',
     date: '2026-12-31',

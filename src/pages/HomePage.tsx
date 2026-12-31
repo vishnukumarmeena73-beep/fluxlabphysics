@@ -1220,6 +1220,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Link to="/pyq-bank/class-10-science" className="text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">
                 Science X PYQs
               </Link>
+              <Link to="/pyq-bank/class-10-science-diagrams" className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 transition-colors">
+                Diagram PYQs + Quiz
+              </Link>
               <a href="/chemistry/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 transition-colors">
                 Chemistry PYQs ↗
               </a>

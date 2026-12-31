@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, ExternalLink, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Download, ExternalLink, X } from 'lucide-react';
 import {
   COMING_SOON,
   type FluxLabLiveUpdate,
@@ -93,6 +93,68 @@ function ReleaseItemCard({
       </span>
     </div>
   );
+
+  if (item.secondaryCta) {
+    return (
+      <div className="rounded-xl border px-4 py-3.5 space-y-3" style={cardStyle}>
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-sans font-bold uppercase tracking-[0.1em] border ${badgeClasses}`}
+            >
+              {badgeLabel}
+            </span>
+            <span
+              className="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-sans font-medium tabular-nums border"
+              style={{
+                backgroundColor: 'var(--study-surface, #FFFFFF)',
+                borderColor: 'var(--study-border, #E5E0D5)',
+                color: 'var(--study-ink-muted, #475569)',
+              }}
+            >
+              {formatUpdateDate(item.date)}
+            </span>
+          </div>
+          <h4
+            className="text-sm font-bold font-sans leading-snug"
+            style={{ color: 'var(--study-ink, #1E293B)' }}
+          >
+            {item.title}
+          </h4>
+          <p
+            className="text-xs font-sans leading-relaxed"
+            style={{ color: 'var(--study-ink-muted, #475569)' }}
+          >
+            {item.summary}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to={item.href}
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-400 dark:hover:bg-emerald-300 text-white dark:text-slate-950 text-[11.5px] font-sans font-bold transition-colors whitespace-nowrap"
+          >
+            <span>{item.primaryCtaLabel ?? 'Open'}</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
+          <a
+            href={item.secondaryCta.href}
+            download={item.secondaryCta.download}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[11.5px] font-sans font-semibold transition-colors whitespace-nowrap hover:border-emerald-600/50 dark:hover:border-emerald-400/50"
+            style={{
+              backgroundColor: 'var(--study-surface, #FFFFFF)',
+              borderColor: 'var(--study-border, #E5E0D5)',
+              color: 'var(--study-ink, #1E293B)',
+            }}
+          >
+            <Download className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+            <span>{item.secondaryCta.label}</span>
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   if (item.external) {
     return (
@@ -232,7 +294,7 @@ export const UpdatesRoadmapModal: React.FC<UpdatesRoadmapModalProps> = ({
                   <ReleaseItemCard
                     key={item.id}
                     item={item}
-                    badgeLabel="NEW"
+                    badgeLabel={item.badgeLabel ?? 'NEW'}
                     badgeVariant="new"
                     onClose={onClose}
                   />
