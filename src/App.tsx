@@ -110,6 +110,11 @@ const LazyJeePhysicsChapterPage = lazy(() =>
     default: m.JeePhysicsChapterPage,
   })),
 );
+const LazyJeeCbtTestPage = lazy(() =>
+  import('./pages/JeeCbtTestPage').then((m) => ({
+    default: m.JeeCbtTestPage,
+  })),
+);
 import { getPyqChapterByNumber, getPyqChapterBySlug } from './data/pyqBankCatalog';
 import { getScience10ChapterBySlug } from './data/science10PyqCatalog';
 import { getJeeChapterBySlug } from './data/jeePhysicsChapters';
@@ -3994,6 +3999,7 @@ type ParsedRoute =
   | { kind: 'science10-diagrams' }
   | { kind: 'jee-physics-hub' }
   | { kind: 'jee-physics-chapter'; slug: string }
+  | { kind: 'jee-test' }
   | { kind: 'science10-redirect' }
   | { kind: 'math10-pyq-redirect' }
   | { kind: 'legacy-redirect' }
@@ -4010,6 +4016,7 @@ function parseAppRoute(pathname: string): ParsedRoute {
   if (clean === '/graphs-atlas' || clean === '/graphs') return { kind: 'graphs-atlas' };
   if (clean === '/pyq-bank') return { kind: 'pyq-bank' };
   if (clean === '/jee-physics') return { kind: 'jee-physics-hub' };
+  if (clean === '/jee-test') return { kind: 'jee-test' };
   const jeePhysicsMatch = clean.match(/^\/jee-physics\/([^/]+)$/i);
   if (jeePhysicsMatch) {
     return { kind: 'jee-physics-chapter', slug: jeePhysicsMatch[1].toLowerCase() };
@@ -4324,6 +4331,7 @@ function AppInner() {
   const isScience10DiagramsRoute = parsedRoute.kind === 'science10-diagrams';
   const isJeePhysicsHubRoute = parsedRoute.kind === 'jee-physics-hub';
   const isJeePhysicsChapterRoute = parsedRoute.kind === 'jee-physics-chapter';
+  const isJeeTestRoute = parsedRoute.kind === 'jee-test';
   const isMath10PyqRedirectRoute = parsedRoute.kind === 'math10-pyq-redirect';
   const isPyqAnyRoute =
     isPyqBankRoute ||
@@ -4333,6 +4341,7 @@ function AppInner() {
     isScience10DiagramsRoute ||
     isJeePhysicsHubRoute ||
     isJeePhysicsChapterRoute ||
+    isJeeTestRoute ||
     isMath10PyqRedirectRoute;
   const pyqReaderSlug = parsedRoute.kind === 'pyq-reader' ? parsedRoute.slug : null;
   const science10PyqReaderSlug =
@@ -4974,6 +4983,7 @@ function AppInner() {
       parsedRoute.kind === 'science10-diagrams' ||
       parsedRoute.kind === 'jee-physics-hub' ||
       parsedRoute.kind === 'jee-physics-chapter' ||
+      parsedRoute.kind === 'jee-test' ||
       parsedRoute.kind === 'math10-pyq-redirect'
     ) {
       exploreSlot?.classList.add('hidden');
@@ -5000,6 +5010,13 @@ function AppInner() {
       }
       if (parsedRoute.kind === 'math10-pyq-redirect') {
         // Hand off directly to MathAtelier via MathPyqRedirect
+      } else if (parsedRoute.kind === 'jee-test') {
+        updateSeoHeadTags({
+          title: 'NTA JEE Main CBT Mock & Quiz Engine (PCM) | FluxLab',
+          description:
+            'Authentic NTA JEE Main Computer-Based Test simulator with Full PCM 75-question mocks (180 min), Subject-wise mocks (60 min), and Chapter/Topic quizzes across Physics, Chemistry & Mathematics.',
+          canonicalPath: '/jee-test',
+        });
       } else if (parsedRoute.kind === 'jee-physics-hub') {
         updateSeoHeadTags({
           title: 'JEE Main Physics PYQ Bank (2017–2026) | FluxLab',
@@ -5861,6 +5878,8 @@ function AppInner() {
           >
             {isMath10PyqRedirectRoute ? (
               <MathPyqRedirect />
+            ) : isJeeTestRoute ? (
+              <LazyJeeCbtTestPage />
             ) : isJeePhysicsHubRoute ? (
               <LazyJeePhysicsHubPage />
             ) : isJeePhysicsChapterRoute && jeePhysicsSlug ? (

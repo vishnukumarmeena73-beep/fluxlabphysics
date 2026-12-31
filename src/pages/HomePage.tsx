@@ -8,6 +8,7 @@ import {
   FlaskConical,
   Globe2,
   LineChart,
+  MonitorCheck,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -1164,11 +1165,41 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="space-y-3.5">
                 {useJeeThreeColGrid && (
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
-                    {featuredJeeCards.map((card) => (
-                      <JeeFeaturedCard key={card.id} card={card} />
-                    ))}
-                  </div>
+                  <>
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+                      {featuredJeeCards.map((card) => (
+                        <JeeFeaturedCard key={card.id} card={card} />
+                      ))}
+                    </div>
+
+                    {/* Prominent NTA JEE Main CBT Mock Test Engine Launcher */}
+                    <Link
+                      to="/jee-test"
+                      className="group w-full rounded-[22px] p-5 sm:p-6 bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#0f766e] hover:from-[#0c1426] hover:via-[#1d4ed8] hover:to-[#0d9488] border border-blue-400/35 text-white shadow-[0_14px_36px_-18px_rgba(29,78,216,0.55)] hover:-translate-y-0.5 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    >
+                      <div className="space-y-1.5 max-w-3xl">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10.5px] font-sans font-bold uppercase tracking-wider text-amber-200">
+                            <MonitorCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                            NEW · Authentic NTA Interface
+                          </span>
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10.5px] font-sans font-semibold tabular-nums text-blue-100">
+                            +4 / −1 • 5-State Palette • On-Screen Keypad
+                          </span>
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-snug">
+                          NTA JEE Main CBT Mock Test (Full PCM 75 Qs • Subject-Wise 25 Qs • Topic-Wise)
+                        </h3>
+                        <p className="text-xs sm:text-sm text-blue-100/95 leading-relaxed">
+                          Take timed JEE Main Paper 1 mocks powered by all 5,576 live Physics, Chemistry &amp; Mathematics PYQs — complete with countdown timer, scorecard breakdown, and stacked KaTeX solutions.
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0f172a] group-hover:bg-amber-300 text-xs sm:text-sm font-extrabold shadow-sm transition-colors whitespace-nowrap shrink-0 self-start lg:self-center">
+                        <span>Launch CBT Mock Test</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </>
                 )}
                 {remainingPyqCards.map((card) => (
                   <PyqRowCard

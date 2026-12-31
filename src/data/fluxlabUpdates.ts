@@ -28,6 +28,18 @@ export interface FluxLabComingSoonItem {
 
 export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
   {
+    id: 'jee-main-cbt-mock-engine',
+    date: '2026-12-31',
+    title: 'NTA JEE Main CBT Mock Engine — Full PCM, Subject & Topic Tests',
+    summary:
+      'Authentic NTA Paper 1 simulator with 75-Q Full PCM mocks (180m), 25-Q Subject mocks (60m), Topic quizzes, 5-state palette, numeric keypad, live timer, scorecard & worked solutions.',
+    metaTag: 'Full PCM • 75 Qs • 180m',
+    href: '/jee-test',
+    tag: 'NEW',
+    badgeLabel: 'NEW • NTA CBT ENGINE',
+    primaryCtaLabel: 'Start Mock Test',
+  },
+  {
     id: 'class-10-science-diagram-pyq-bank',
     date: '2026-12-31',
     title: 'Class X Science Diagram-Based PYQ Bank PDF & Interactive Quiz Mode',

@@ -433,7 +433,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- JEE Main Physics PYQ Bank (29) -->
+  <!-- JEE Main Physics PYQ Bank & CBT Simulator (30) -->
+  <url>
+    <loc>https://fluxlabphysics.com/jee-test</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
   <url>
     <loc>https://fluxlabphysics.com/jee-physics</loc>
     <lastmod>2026-12-29</lastmod>

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Image as ImageIcon,
   Layers,
+  MonitorCheck,
   RotateCcw,
   Search,
   Sparkles,
@@ -314,6 +315,38 @@ export const JeePhysicsHubPage: React.FC = () => {
                 </button>
               </div>
             </div>
+          </div>
+
+          <div className="pt-4 border-t border-slate-200/75 dark:border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl">
+            <div className="inline-flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0c3b46] text-white dark:bg-cyan-400 dark:text-slate-950 text-xs font-sans font-bold shadow-xs">
+                <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                Chapter-Wise PYQ Bank
+              </span>
+              <Link
+                to="/jee-test"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1d4ed8] hover:bg-blue-800 text-white text-xs font-sans font-bold shadow-sm transition-colors whitespace-nowrap"
+              >
+                <MonitorCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>NTA CBT Test Mode</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/jee-test?mode=subject&subject=physics"
+                className="inline-flex items-center px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 border border-blue-200/90 dark:border-blue-400/30 text-[11px] sm:text-xs font-sans font-bold text-blue-800 dark:text-blue-200 transition-colors whitespace-nowrap"
+              >
+                Physics Mock (60m)
+              </Link>
+              <Link
+                to="/jee-test?mode=full"
+                className="inline-flex items-center px-3 py-1.5 rounded-full bg-teal-50 dark:bg-teal-500/15 hover:bg-teal-100 dark:hover:bg-teal-500/25 border border-teal-200/90 dark:border-teal-400/30 text-[11px] sm:text-xs font-sans font-bold text-teal-800 dark:text-teal-200 transition-colors whitespace-nowrap"
+              >
+                Full PCM Mock (180m)
+              </Link>
+            </div>
+            <span className="text-[11px] font-sans font-medium text-slate-500 dark:text-slate-400">
+              Official +4 / −1 NTA Paper 1 interface with Section B numeric keypad
+            </span>
           </div>
 
           {/* Search & Class Filter Bar */}

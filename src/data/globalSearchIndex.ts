@@ -151,6 +151,32 @@ const PHYSICS_PORTAL_ITEMS: GlobalSearchItem[] = [
     href: '/jee-physics',
     external: false,
   },
+  {
+    id: 'jee-cbt-test',
+    title: 'NTA JEE Main CBT Mock & Quiz Engine',
+    subtitle: 'Full PCM (75 Qs / 180m), Subject Mocks (60m) & Chapter Quizzes with official palette',
+    subject: 'Physics',
+    category: 'Lab & Tool',
+    classLevel: 'JEE',
+    keywords: [
+      'jee',
+      'jee main',
+      'cbt',
+      'nta',
+      'mock',
+      'mock test',
+      'test',
+      'quiz',
+      'full pcm',
+      'timer',
+      'jee-test',
+      'simulator',
+      'paper 1',
+      'scorecard',
+    ],
+    href: '/jee-test',
+    external: false,
+  },
 ];
 
 const PHYSICS_NCERT_ITEMS: GlobalSearchItem[] = PHYSICS_CLASS_MAP.flatMap(({ key, slug, level }) => {
@@ -885,6 +911,7 @@ export const QUICK_JUMP_IDS: string[] = [
 ];
 
 export const JEE_TRILOGY_IDS: string[] = [
+  'jee-cbt-test',
   'jee-physics-hub',
   'jee-chem-hub',
   'jee-math-hub',
