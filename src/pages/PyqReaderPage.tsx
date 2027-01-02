@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,13 +7,19 @@ import {
   EyeOff,
   HelpCircle,
   Lock,
+  ScrollText,
 } from 'lucide-react';
 import {
   PYQ_BANK_CHAPTERS,
   getPyqChapterBySlug,
 } from '../data/pyqBankCatalog';
 import { PyqQuizDeck } from '../components/PyqQuizDeck';
-import { PyqBookViewer } from '../components/PyqBookViewer';
+import {
+  PyqBookViewer,
+  readStoredReaderMode,
+  writeStoredReaderMode,
+  type ReaderMode,
+} from '../components/PyqBookViewer';
 
 export interface PyqReaderPageProps {
   slug: string;
@@ -30,16 +36,33 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
 }) => {
   const chapter = getPyqChapterBySlug(slug);
   const [activeTab, setActiveTab] = useState<ReaderTab>('read');
+  const [readerMode, setReaderMode] = useState<ReaderMode>(() => readStoredReaderMode());
   const [spreadLabel, setSpreadLabel] = useState<string>('');
+  const [progress, setProgress] = useState<{ page: number; total: number }>({
+    page: 1,
+    total: chapter?.pageCount ?? 1,
+  });
   const [isTabInactive, setIsTabInactive] = useState<boolean>(false);
 
   const protectedRef = useRef<HTMLDivElement>(null);
 
-  // Reset viewer state cleanly whenever switching chapters
+  const handleReaderModeChange = useCallback((mode: ReaderMode) => {
+    writeStoredReaderMode(mode);
+    setReaderMode(mode);
+  }, []);
+
+  const handleProgressChange = useCallback((page: number, total: number) => {
+    setProgress((prev) =>
+      prev.page === page && prev.total === total ? prev : { page, total },
+    );
+  }, []);
+
+  // Reset viewer tab cleanly whenever switching chapters (preserve readerMode preference)
   useEffect(() => {
     setActiveTab('read');
     setSpreadLabel('');
-  }, [slug]);
+    setProgress({ page: 1, total: chapter?.pageCount ?? 1 });
+  }, [slug, chapter?.pageCount]);
 
   const { prevChapter, nextChapter } = useMemo(() => {
     if (!chapter) return { prevChapter: null, nextChapter: null };
@@ -126,14 +149,18 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
 
   const hasCheckout = Boolean(chapter.checkoutUrl && chapter.checkoutUrl.trim().length > 0);
   const chCode = `Ch ${chapter.chapterNo < 10 ? `0${chapter.chapterNo}` : chapter.chapterNo}`;
+  const progressPct =
+    progress.total > 0
+      ? Math.min(100, Math.round((progress.page / progress.total) * 100))
+      : 0;
 
   return (
     <div className="min-h-[calc(100vh-4rem)] w-full bg-[#f8f7f4] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Sticky Top Reader Toolbar */}
       <div className="sticky top-16 z-30 border-b border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-col xl:flex-row xl:items-center justify-between gap-2">
           {/* Left: Back + Chapter Title & Stats */}
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={onBackToBank}
@@ -159,39 +186,78 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
           </div>
 
           {/* Center: Clean 2-Tab Toggle */}
-          <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 self-start lg:self-auto shrink-0">
+          <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 self-start xl:self-auto shrink-0 max-w-full overflow-x-auto">
             <button
               type="button"
               onClick={() => setActiveTab('read')}
               aria-pressed={activeTab === 'read'}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'read'
                   ? 'bg-[#0c3b46] text-white dark:bg-cyan-400 dark:text-slate-950 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Read PYQ Bank</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('quiz')}
               aria-pressed={activeTab === 'quiz'}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'quiz'
                   ? 'bg-[#0c3b46] text-white dark:bg-cyan-400 dark:text-slate-950 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <HelpCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>MCQ &amp; A–R Quiz ({chapter.quizCount})</span>
             </button>
           </div>
 
-          {/* Right: Live Spread Badge + Preserved Printable PDF Coming Soon Button */}
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {/* Right: Dual-Mode Toggle + Live Page/Spread Badge + Printable PDF Coming Soon Button */}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            {activeTab === 'read' && (
+              <div
+                className="inline-flex items-center p-0.5 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700"
+                role="group"
+                aria-label="Reading layout mode"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleReaderModeChange('scroll')}
+                  aria-pressed={readerMode === 'scroll'}
+                  title="Scroll Mode (continuous vertical reading)"
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    readerMode === 'scroll'
+                      ? 'bg-[#0c3b46] text-white dark:bg-cyan-400 dark:text-slate-950 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <ScrollText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="hidden sm:inline">Scroll Mode</span>
+                  <span className="sm:hidden">Scroll</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleReaderModeChange('book')}
+                  aria-pressed={readerMode === 'book'}
+                  title="Book Mode (page-by-page / two-page spread)"
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    readerMode === 'book'
+                      ? 'bg-[#0c3b46] text-white dark:bg-cyan-400 dark:text-slate-950 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="hidden sm:inline">Book Mode</span>
+                  <span className="sm:hidden">Book</span>
+                </button>
+              </div>
+            )}
+
             {activeTab === 'read' && spreadLabel && (
-              <span className="hidden xl:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[11.5px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums whitespace-nowrap">
+              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums whitespace-nowrap">
                 {spreadLabel}
               </span>
             )}
@@ -209,14 +275,32 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
             ) : (
               <span
                 aria-disabled="true"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap select-none"
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[10.5px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap select-none"
               >
-                <Lock className="w-3 h-3" aria-hidden="true" />
-                <span>Printable PDF — Coming Soon</span>
+                <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span className="hidden sm:inline">Printable PDF — Coming Soon</span>
+                <span className="sm:hidden">PDF Soon</span>
               </span>
             )}
           </div>
         </div>
+
+        {/* Live Reading Progress Bar along the bottom edge of sticky toolbar */}
+        {activeTab === 'read' && (
+          <div
+            role="progressbar"
+            aria-label="Reading progress"
+            aria-valuemin={1}
+            aria-valuemax={progress.total}
+            aria-valuenow={progress.page}
+            className="w-full h-[2.5px] bg-slate-200/70 dark:bg-slate-800/80 overflow-hidden"
+          >
+            <div
+              className="h-full bg-gradient-to-r from-[#0c3b46] to-teal-500 dark:from-cyan-400 dark:to-emerald-400 transition-[width] duration-200 ease-out"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        )}
       </div>
 
       {/* Main Content Area */}
@@ -254,8 +338,11 @@ export const PyqReaderPage: React.FC<PyqReaderPageProps> = ({
               chapter={chapter}
               isActive={activeTab === 'read'}
               isTabInactive={isTabInactive}
+              readerMode={readerMode}
+              onReaderModeChange={handleReaderModeChange}
               onJumpToQuiz={() => setActiveTab('quiz')}
               onSpreadChange={setSpreadLabel}
+              onProgressChange={handleProgressChange}
             />
           </div>
         )}
