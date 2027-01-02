@@ -32,9 +32,12 @@ const QTYPE_LABELS: Record<QuestionType, string> = {
 };
 
 const UNIT_BADGES: Record<string, string> = {
-  'Unit I': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-  'Unit II': 'bg-violet-500/15 text-violet-300 border-violet-500/30',
-  'Unit III': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  'Unit I':
+    'bg-cyan-50 text-cyan-800 border-cyan-300/80 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-500/30',
+  'Unit II':
+    'bg-violet-50 text-violet-800 border-violet-300/80 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30',
+  'Unit III':
+    'bg-amber-50 text-amber-900 border-amber-300/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -199,30 +202,30 @@ export const Class12CsPyqStudio: React.FC = () => {
   }, [mcqAnswers, bookmarks]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-[var(--study-bg)] text-[var(--study-ink)] transition-colors">
       {/* Top Studio Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950 shadow-md shadow-black/40">
+      <header className="sticky top-0 z-30 border-b border-[var(--study-border)] bg-[var(--study-bg)] shadow-sm dark:shadow-md dark:shadow-black/30">
         <div className="mx-auto max-w-6xl px-4 py-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-cyan-700 dark:text-cyan-400">
               <span>FLUXLAB · CBSE 2026–27</span>
               <span>•</span>
               <span>CODE 083</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-0.5">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--study-ink)] mt-0.5">
               Class XII Computer Science Interactive PYQ Studio
             </h1>
           </div>
 
           {manifest && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 font-mono text-slate-300">
+              <span className="rounded-lg border border-[var(--study-border)] bg-[var(--study-surface)] px-3 py-1.5 font-mono text-[var(--study-ink)]">
                 {manifest.totalPapersIndexed} Papers · {manifest.totalQuestions} Qs
               </span>
-              <span className="rounded-lg border border-emerald-500/30 bg-emerald-950/30 px-3 py-1.5 font-mono text-emerald-300">
+              <span className="rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/35 px-3 py-1.5 font-mono dark:text-emerald-300">
                 MCQs: {stats.correct}/{stats.attempted}
               </span>
-              <span className="rounded-lg border border-amber-500/30 bg-amber-950/30 px-3 py-1.5 font-mono text-amber-300">
+              <span className="rounded-lg border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/35 px-3 py-1.5 font-mono dark:text-amber-300">
                 ★ {stats.bookmarked} Saved
               </span>
             </div>
@@ -244,20 +247,22 @@ export const Class12CsPyqStudio: React.FC = () => {
                       setTypeFilter('all');
                       setMarksFilter('all');
                     }}
-                    className={`min-w-0 rounded-xl border px-3 py-2 text-left transition-all ${
+                    className={`min-w-0 rounded-xl border px-3 py-2 text-left transition-all cursor-pointer ${
                       isActive
-                        ? 'border-cyan-400 bg-cyan-500/15 text-white shadow-sm shadow-cyan-500/20'
-                        : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                        ? 'border-cyan-600 bg-cyan-50 text-[var(--study-ink)] shadow-sm dark:border-cyan-400 dark:bg-cyan-500/15 dark:shadow-cyan-500/20'
+                        : 'border-[var(--study-border)] bg-[var(--study-surface)] text-[var(--study-ink-muted)] hover:border-cyan-600/50 hover:text-[var(--study-ink)] dark:hover:border-cyan-400/50'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase">
-                      <span className="text-cyan-400">Ch {ch.chapterNumber}</span>
+                      <span className="font-semibold text-cyan-700 dark:text-cyan-400">
+                        Ch {ch.chapterNumber}
+                      </span>
                       <span>·</span>
                       <span>{ch.unit}</span>
                       <span>·</span>
                       <span>{ch.questionCount} Qs</span>
                     </div>
-                    <div className="text-xs font-semibold mt-0.5 truncate">
+                    <div className="text-xs font-semibold mt-0.5 truncate text-[var(--study-ink)]">
                       {ch.title}
                     </div>
                   </button>
@@ -270,22 +275,22 @@ export const Class12CsPyqStudio: React.FC = () => {
 
       <main className="mx-auto max-w-6xl px-4 py-6 space-y-5">
         {/* Filter Toolbar */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-3.5 space-y-3">
+        <div className="rounded-2xl border border-[var(--study-border)] bg-[var(--study-surface)] p-3.5 space-y-3 shadow-xs">
           <div className="flex flex-col sm:flex-row gap-2.5">
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search topic, Python/SQL keyword, year (e.g. 2026-27 SQP, stack, JOIN)..."
-              className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+              className="flex-1 rounded-xl border border-[var(--study-border)] bg-[var(--study-bg)] px-3.5 py-2 text-sm text-[var(--study-ink)] placeholder:text-[var(--study-ink-muted)] focus:border-cyan-600 dark:focus:border-cyan-400 focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setOnlyBookmarked((b) => !b)}
-              className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 onlyBookmarked
-                  ? 'border-amber-400 bg-amber-500/20 text-amber-200'
-                  : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-600'
+                  ? 'border-amber-500 bg-amber-100 text-amber-900 dark:border-amber-400 dark:bg-amber-500/20 dark:text-amber-200'
+                  : 'border-[var(--study-border)] bg-[var(--study-bg)] text-[var(--study-ink)] hover:border-amber-500/60'
               }`}
             >
               ★ Bookmarked Only
@@ -293,14 +298,14 @@ export const Class12CsPyqStudio: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-slate-500 font-medium">Type:</span>
+            <span className="text-[var(--study-ink-muted)] font-medium">Type:</span>
             <button
               type="button"
               onClick={() => setTypeFilter('all')}
-              className={`rounded-full px-2.5 py-1 transition-colors ${
+              className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
                 typeFilter === 'all'
-                  ? 'bg-cyan-500 text-slate-950 font-semibold'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  ? 'bg-cyan-700 text-white font-semibold dark:bg-cyan-500 dark:text-slate-950'
+                  : 'bg-[var(--study-panel)] text-[var(--study-ink)] border border-[var(--study-border)] hover:border-cyan-600/50'
               }`}
             >
               All ({activeQuestions.length})
@@ -310,25 +315,25 @@ export const Class12CsPyqStudio: React.FC = () => {
                 key={t}
                 type="button"
                 onClick={() => setTypeFilter(t)}
-                className={`rounded-full px-2.5 py-1 transition-colors ${
+                className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
                   typeFilter === t
-                    ? 'bg-cyan-500 text-slate-950 font-semibold'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    ? 'bg-cyan-700 text-white font-semibold dark:bg-cyan-500 dark:text-slate-950'
+                    : 'bg-[var(--study-panel)] text-[var(--study-ink)] border border-[var(--study-border)] hover:border-cyan-600/50'
                 }`}
               >
                 {QTYPE_LABELS[t]}
               </button>
             ))}
 
-            <span className="text-slate-700 mx-1">|</span>
-            <span className="text-slate-500 font-medium">Marks:</span>
+            <span className="text-[var(--study-border)] mx-1">|</span>
+            <span className="text-[var(--study-ink-muted)] font-medium">Marks:</span>
             <button
               type="button"
               onClick={() => setMarksFilter('all')}
-              className={`rounded-full px-2.5 py-1 transition-colors ${
+              className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
                 marksFilter === 'all'
-                  ? 'bg-amber-500 text-slate-950 font-semibold'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  ? 'bg-amber-600 text-white font-semibold dark:bg-amber-500 dark:text-slate-950'
+                  : 'bg-[var(--study-panel)] text-[var(--study-ink)] border border-[var(--study-border)] hover:border-amber-500/60'
               }`}
             >
               All
@@ -338,10 +343,10 @@ export const Class12CsPyqStudio: React.FC = () => {
                 key={m}
                 type="button"
                 onClick={() => setMarksFilter(m)}
-                className={`rounded-full px-2.5 py-1 font-mono transition-colors ${
+                className={`rounded-full px-2.5 py-1 font-mono transition-colors cursor-pointer ${
                   marksFilter === m
-                    ? 'bg-amber-500 text-slate-950 font-semibold'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    ? 'bg-amber-600 text-white font-semibold dark:bg-amber-500 dark:text-slate-950'
+                    : 'bg-[var(--study-panel)] text-[var(--study-ink)] border border-[var(--study-border)] hover:border-amber-500/60'
                 }`}
               >
                 {m}M
@@ -352,20 +357,20 @@ export const Class12CsPyqStudio: React.FC = () => {
 
         {/* Status States */}
         {error && (
-          <div className="rounded-xl border border-rose-500/40 bg-rose-950/40 p-4 text-sm text-rose-200">
+          <div className="rounded-xl border border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/40 p-4 text-sm dark:text-rose-200">
             Could not load PYQ data: {error}. Verify that <code>public/pyq-cs12/manifest.json</code>{' '}
             is present in your project.
           </div>
         )}
 
         {loading && !error && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-[var(--study-border)] bg-[var(--study-surface)] p-10 text-center text-sm text-[var(--study-ink-muted)]">
             Loading {activeMeta?.title ?? 'chapter'} interactive questions...
           </div>
         )}
 
         {!loading && !error && filteredQuestions.length === 0 && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-[var(--study-border)] bg-[var(--study-surface)] p-10 text-center text-sm text-[var(--study-ink-muted)]">
             No questions match the current filters. Try clearing your search or type filter.
           </div>
         )}
@@ -380,25 +385,28 @@ export const Class12CsPyqStudio: React.FC = () => {
               return (
                 <article
                   key={q.id}
-                  className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-6 shadow-sm"
+                  className="rounded-2xl border border-[var(--study-border)] bg-[var(--study-surface)] p-4 sm:p-6 shadow-xs"
                 >
                   {/* Card Meta Header */}
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-lg bg-slate-800 px-2.5 py-1 font-mono text-xs font-semibold text-slate-200">
+                      <span className="rounded-lg bg-[var(--study-panel)] border border-[var(--study-border)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--study-ink)]">
                         #{idx + 1}
                       </span>
                       <span
                         className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${
-                          UNIT_BADGES[q.unit] ?? 'border-slate-700 text-slate-300'
+                          UNIT_BADGES[q.unit] ??
+                          'border-[var(--study-border)] text-[var(--study-ink-muted)]'
                         }`}
                       >
                         {QTYPE_LABELS[q.questionType]}
                       </span>
-                      <span className="rounded-lg bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
+                      <span className="rounded-lg bg-amber-50 border border-amber-300 text-amber-900 dark:bg-amber-500/15 dark:border-amber-500/30 px-2 py-0.5 font-mono text-[11px] font-semibold dark:text-amber-300">
                         {q.marks}M
                       </span>
-                      <span className="text-xs font-medium text-slate-300">{q.topic}</span>
+                      <span className="text-xs font-medium text-[var(--study-ink-muted)]">
+                        {q.topic}
+                      </span>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -406,7 +414,7 @@ export const Class12CsPyqStudio: React.FC = () => {
                         {q.years.map((yr) => (
                           <span
                             key={yr}
-                            className="rounded-md bg-slate-800/90 px-2 py-0.5 font-mono text-[10px] text-slate-400"
+                            className="rounded-md bg-[var(--study-panel)] border border-[var(--study-border)] px-2 py-0.5 font-mono text-[10px] text-[var(--study-ink-muted)]"
                           >
                             {yr}
                           </span>
@@ -416,10 +424,10 @@ export const Class12CsPyqStudio: React.FC = () => {
                         type="button"
                         onClick={() => toggleBookmark(q.id)}
                         aria-label="Toggle bookmark"
-                        className={`rounded-lg px-2 py-1 text-sm transition-colors ${
+                        className={`rounded-lg px-2 py-1 text-sm transition-colors cursor-pointer ${
                           isBookmarked
-                            ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-slate-800/70 text-slate-500 hover:text-slate-300'
+                            ? 'bg-amber-100 text-amber-700 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30'
+                            : 'bg-[var(--study-panel)] text-[var(--study-ink-muted)] border border-[var(--study-border)] hover:text-[var(--study-ink)]'
                         }`}
                       >
                         {isBookmarked ? '★' : '☆'}
@@ -428,7 +436,7 @@ export const Class12CsPyqStudio: React.FC = () => {
                   </div>
 
                   {/* Question Prompt */}
-                  <div className="text-sm sm:text-[15px] leading-relaxed text-slate-100 whitespace-pre-line mb-4">
+                  <div className="text-sm sm:text-[15px] leading-relaxed text-[var(--study-ink)] whitespace-pre-line mb-4">
                     {renderInlineMarkdown(q.questionText)}
                   </div>
 

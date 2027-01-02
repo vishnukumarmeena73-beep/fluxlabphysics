@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import type { NetworkPayload, NetworkEdge } from '../../types/pyq-cs12';
+import { usePhysicsTheme } from '../../context/PhysicsThemeContext';
 
 interface NetworkCaseStudyLabProps {
   networkPayload: NetworkPayload;
@@ -12,6 +13,7 @@ function edgeKey(a: string, b: string): string {
 export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
   networkPayload,
 }) => {
+  const { isDark } = usePhysicsTheme();
   const [showServer, setShowServer] = useState(false);
   const [showMst, setShowMst] = useState(false);
   const [showRepeaters, setShowRepeaters] = useState(false);
@@ -67,14 +69,14 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
   return (
     <div className="space-y-3">
       {/* Header & Interactive Toggles */}
-      <div className="rounded-xl border border-violet-500/30 bg-slate-900/80 p-3.5 space-y-3">
+      <div className="rounded-xl border border-violet-300 dark:border-violet-500/30 bg-[var(--study-panel)] p-3.5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-xs font-semibold text-violet-300">
+            <div className="text-xs font-semibold text-violet-800 dark:text-violet-300">
               Interactive Campus Topology Lab — {organization}
             </div>
             {hqLocation && (
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-[var(--study-ink-muted)]">
                 Remote Head Office: {hqLocation}
               </div>
             )}
@@ -83,10 +85,10 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
             <button
               type="button"
               onClick={() => setShowServer((s) => !s)}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 showServer
                   ? 'bg-amber-500 text-slate-950 font-semibold'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  : 'bg-[var(--study-surface)] border border-[var(--study-border)] text-[var(--study-ink)] hover:border-amber-500/50'
               }`}
             >
               {showServer ? '★ Server Block Shown' : 'Highlight Server Block'}
@@ -94,10 +96,10 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
             <button
               type="button"
               onClick={() => setShowMst((s) => !s)}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 showMst
-                  ? 'bg-emerald-500 text-slate-950 font-semibold'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold'
+                  : 'bg-[var(--study-surface)] border border-[var(--study-border)] text-[var(--study-ink)] hover:border-emerald-500/50'
               }`}
             >
               {showMst ? `MST Cable: ${verifiedMstTotalM}m` : 'Show Optimal MST Cable'}
@@ -105,10 +107,10 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
             <button
               type="button"
               onClick={() => setShowRepeaters((s) => !s)}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 showRepeaters
-                  ? 'bg-rose-500 text-white font-semibold'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  ? 'bg-rose-600 text-white dark:bg-rose-500 font-semibold'
+                  : 'bg-[var(--study-surface)] border border-[var(--study-border)] text-[var(--study-ink)] hover:border-rose-500/50'
               }`}
             >
               {showRepeaters
@@ -119,7 +121,7 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
         </div>
 
         {/* SVG Campus Graph */}
-        <div className="rounded-xl border border-slate-800 bg-slate-950/95 p-2 overflow-x-auto">
+        <div className="rounded-xl border border-[var(--study-border)] bg-[var(--study-bg)] p-2 overflow-x-auto">
           <svg
             viewBox="0 0 520 300"
             className="w-full max-w-[560px] mx-auto h-auto select-none"
@@ -134,22 +136,22 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
               const inMst = isEdgeHighlighted(edge);
               const needsRep = isRepeaterEdge(edge);
 
-              let stroke = '#334155';
+              let stroke = isDark ? '#475569' : '#94a3b8';
               let strokeWidth = 1.5;
               let dash = '4 3';
-              let opacity = 0.65;
+              let opacity = 0.75;
 
               if (showMst && inMst) {
-                stroke = '#10b981';
+                stroke = isDark ? '#10b981' : '#059669';
                 strokeWidth = 3.5;
                 dash = '';
                 opacity = 1;
               } else if (showMst && !inMst) {
-                opacity = 0.2;
+                opacity = 0.22;
               }
 
               if (showRepeaters && needsRep) {
-                stroke = '#f43f5e';
+                stroke = isDark ? '#f43f5e' : '#e11d48';
                 strokeWidth = 3;
                 dash = '6 3';
                 opacity = 1;
@@ -157,6 +159,17 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
 
               const mx = (p1.x + p2.x) / 2;
               const my = (p1.y + p2.y) / 2;
+
+              const labelFill =
+                showRepeaters && needsRep
+                  ? isDark
+                    ? '#fda4af'
+                    : '#9f1239'
+                  : showMst && inMst
+                  ? isDark
+                    ? '#6ee7b7'
+                    : '#065f46'
+                  : 'var(--study-ink)';
 
               return (
                 <g key={idx}>
@@ -176,22 +189,16 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
                     width={44}
                     height={18}
                     rx={5}
-                    fill="#0f172a"
+                    style={{ fill: 'var(--study-surface)' }}
                     stroke={stroke}
                     strokeWidth={1}
-                    opacity={opacity < 0.4 ? 0.35 : 0.95}
+                    opacity={opacity < 0.4 ? 0.35 : 0.96}
                   />
                   <text
                     x={mx}
                     y={my + 4}
                     textAnchor="middle"
-                    fill={
-                      showRepeaters && needsRep
-                        ? '#fda4af'
-                        : showMst && inMst
-                        ? '#6ee7b7'
-                        : '#cbd5e1'
-                    }
+                    style={{ fill: labelFill }}
                     fontSize="10"
                     fontFamily="monospace"
                     fontWeight="600"
@@ -210,6 +217,27 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
               const isServer = showServer && blk === verifiedServerBlock;
               const count = computerCounts[blk];
 
+              const nodeFill = isServer
+                ? isDark
+                  ? '#451a03'
+                  : '#fef3c7'
+                : 'var(--study-surface)';
+              const nodeStroke = isServer
+                ? isDark
+                  ? '#f59e0b'
+                  : '#d97706'
+                : 'var(--study-border)';
+              const titleFill = isServer
+                ? isDark
+                  ? '#fcd34d'
+                  : '#78350f'
+                : 'var(--study-ink)';
+              const subFill = isServer
+                ? isDark
+                  ? '#fde68a'
+                  : '#92400e'
+                : 'var(--study-ink-muted)';
+
               return (
                 <g key={blk} transform={`translate(${p.x}, ${p.y})`}>
                   <rect
@@ -218,15 +246,14 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
                     width={108}
                     height={44}
                     rx={10}
-                    fill={isServer ? '#451a03' : '#1e293b'}
-                    stroke={isServer ? '#f59e0b' : '#475569'}
+                    style={{ fill: nodeFill, stroke: nodeStroke }}
                     strokeWidth={isServer ? 2.5 : 1.5}
                   />
                   <text
                     x={0}
                     y={-3}
                     textAnchor="middle"
-                    fill={isServer ? '#fcd34d' : '#f8fafc'}
+                    style={{ fill: titleFill }}
                     fontSize="10.5"
                     fontWeight="700"
                   >
@@ -236,7 +263,7 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
                     x={0}
                     y={13}
                     textAnchor="middle"
-                    fill={isServer ? '#fde68a' : '#94a3b8'}
+                    style={{ fill: subFill }}
                     fontSize="9.5"
                     fontFamily="monospace"
                   >
@@ -253,8 +280,8 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
         {(showServer || showMst || showRepeaters) && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
             {showServer && (
-              <div className="rounded-lg border border-amber-500/30 bg-amber-950/30 px-3 py-2 text-amber-200">
-                <div className="text-[10px] uppercase text-amber-400 font-semibold">
+              <div className="rounded-lg border border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 px-3 py-2 dark:text-amber-200">
+                <div className="text-[10px] uppercase text-amber-800 dark:text-amber-400 font-semibold">
                   Best Server Location (80–20 Rule)
                 </div>
                 <div className="font-semibold mt-0.5">
@@ -263,8 +290,8 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
               </div>
             )}
             {showMst && (
-              <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/30 px-3 py-2 text-emerald-200">
-                <div className="text-[10px] uppercase text-emerald-400 font-semibold">
+              <div className="rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-950/30 px-3 py-2 dark:text-emerald-200">
+                <div className="text-[10px] uppercase text-emerald-800 dark:text-emerald-400 font-semibold">
                   Minimum Cable Length (MST)
                 </div>
                 <div className="font-mono font-semibold mt-0.5">
@@ -273,8 +300,8 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
               </div>
             )}
             {showRepeaters && (
-              <div className="rounded-lg border border-rose-500/30 bg-rose-950/30 px-3 py-2 text-rose-200">
-                <div className="text-[10px] uppercase text-rose-400 font-semibold">
+              <div className="rounded-lg border border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-500/30 dark:bg-rose-950/30 px-3 py-2 dark:text-rose-200">
+                <div className="text-[10px] uppercase text-rose-800 dark:text-rose-400 font-semibold">
                   Repeater Links (&gt; 100m)
                 </div>
                 <div className="mt-0.5">
@@ -290,16 +317,16 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
 
       {/* Compact Distance & Computer Count Tables */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 overflow-hidden">
-          <div className="border-b border-slate-800 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-xl border border-[var(--study-border)] bg-[var(--study-bg)] overflow-hidden">
+          <div className="border-b border-[var(--study-border)] bg-[var(--study-panel)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--study-ink-muted)]">
             Block-to-Block Distances
           </div>
           <table className="w-full text-xs">
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-[var(--study-border)]">
               {distanceMatrix.map((e, i) => (
-                <tr key={i} className="text-slate-300">
+                <tr key={i} className="text-[var(--study-ink)]">
                   <td className="px-3 py-1.5">{e.from} ↔ {e.to}</td>
-                  <td className="px-3 py-1.5 text-right font-mono text-cyan-300">
+                  <td className="px-3 py-1.5 text-right font-mono font-semibold text-cyan-800 dark:text-cyan-300">
                     {e.distanceM} m
                   </td>
                 </tr>
@@ -308,16 +335,16 @@ export const NetworkCaseStudyLab: React.FC<NetworkCaseStudyLabProps> = ({
           </table>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 overflow-hidden">
-          <div className="border-b border-slate-800 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-xl border border-[var(--study-border)] bg-[var(--study-bg)] overflow-hidden">
+          <div className="border-b border-[var(--study-border)] bg-[var(--study-panel)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--study-ink-muted)]">
             Computers per Block
           </div>
           <table className="w-full text-xs">
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-[var(--study-border)]">
               {Object.entries(computerCounts).map(([blk, cnt]) => (
-                <tr key={blk} className="text-slate-300">
+                <tr key={blk} className="text-[var(--study-ink)]">
                   <td className="px-3 py-1.5">{blk}</td>
-                  <td className="px-3 py-1.5 text-right font-mono text-amber-300">
+                  <td className="px-3 py-1.5 text-right font-mono font-semibold text-amber-800 dark:text-amber-300">
                     {cnt}
                   </td>
                 </tr>

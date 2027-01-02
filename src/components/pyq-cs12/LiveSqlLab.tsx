@@ -95,20 +95,20 @@ export const LiveSqlLab: React.FC<LiveSqlLabProps> = ({ sqlPayload }) => {
   return (
     <div className="space-y-3">
       {/* Schema & Sample Rows Collapsible */}
-      <details className="rounded-xl border border-slate-700/80 bg-slate-950/80 overflow-hidden">
-        <summary className="cursor-pointer px-3.5 py-2.5 text-xs font-mono text-cyan-300 hover:bg-slate-900/80">
+      <details className="rounded-xl border border-[var(--study-border)] bg-[var(--study-bg)] overflow-hidden">
+        <summary className="cursor-pointer px-3.5 py-2.5 text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-300 bg-[var(--study-panel)] hover:bg-[var(--study-surface)] transition-colors">
           Schema &amp; Sample Data ({sqlPayload.databaseName ?? 'SQLite / MySQL Sandbox'})
         </summary>
-        <div className="border-t border-slate-800 p-3 space-y-2 font-mono text-[11px] text-slate-300 overflow-x-auto">
-          <pre className="whitespace-pre-wrap text-cyan-200/90">{sqlPayload.sqlSchema}</pre>
-          <pre className="whitespace-pre-wrap text-slate-400">{sqlPayload.sampleRows}</pre>
+        <div className="border-t border-[var(--study-border)] p-3 space-y-2 font-mono text-[11px] text-[var(--study-ink)] overflow-x-auto">
+          <pre className="whitespace-pre-wrap text-cyan-800 dark:text-cyan-200">{sqlPayload.sqlSchema}</pre>
+          <pre className="whitespace-pre-wrap text-[var(--study-ink-muted)]">{sqlPayload.sampleRows}</pre>
         </div>
       </details>
 
       {/* Interactive SQL Editor */}
-      <div className="rounded-xl border border-sky-500/30 bg-slate-950/95 overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-sky-950/30 px-3.5 py-2">
-          <span className="font-mono text-xs text-sky-300">
+      <div className="rounded-xl border border-sky-300 dark:border-sky-500/30 bg-[var(--study-bg)] overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--study-border)] bg-sky-50 dark:bg-sky-950/30 px-3.5 py-2">
+          <span className="font-mono text-xs font-semibold text-sky-800 dark:text-sky-300">
             Live Browser SQL Runner (sql.js)
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -117,7 +117,7 @@ export const LiveSqlLab: React.FC<LiveSqlLabProps> = ({ sqlPayload }) => {
                 key={idx}
                 type="button"
                 onClick={() => setQuery(q)}
-                className="rounded-md bg-slate-800 px-2 py-1 font-mono text-[11px] text-slate-300 hover:bg-slate-700"
+                className="rounded-md bg-[var(--study-surface)] border border-[var(--study-border)] px-2 py-1 font-mono text-[11px] text-[var(--study-ink)] hover:border-sky-500/50 cursor-pointer"
                 title={q}
               >
                 Load Q{idx + 1}
@@ -127,7 +127,7 @@ export const LiveSqlLab: React.FC<LiveSqlLabProps> = ({ sqlPayload }) => {
               type="button"
               disabled={running}
               onClick={handleRunSql}
-              className="rounded-md bg-sky-500 px-3 py-1 text-xs font-semibold text-slate-950 hover:bg-sky-400 disabled:opacity-50"
+              className="rounded-md bg-sky-700 hover:bg-sky-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 px-3 py-1 text-xs font-semibold dark:text-slate-950 disabled:opacity-50 cursor-pointer"
             >
               {running ? 'Running...' : '▶ Run SQL'}
             </button>
@@ -139,12 +139,12 @@ export const LiveSqlLab: React.FC<LiveSqlLabProps> = ({ sqlPayload }) => {
           onChange={(e) => setQuery(e.target.value)}
           rows={3}
           spellCheck={false}
-          className="w-full resize-y bg-slate-950 p-3.5 font-mono text-xs sm:text-sm text-sky-100 focus:outline-none"
+          className="w-full resize-y bg-[var(--study-bg)] p-3.5 font-mono text-xs sm:text-sm text-[var(--study-ink)] focus:outline-none focus:ring-1 focus:ring-inset focus:ring-sky-500/50"
           placeholder="Write your SQL query here..."
         />
 
         {sqlPayload.dialectNote && (
-          <div className="border-t border-slate-800/80 px-3.5 py-1.5 text-[11px] text-amber-300/90 bg-amber-950/20">
+          <div className="border-t border-[var(--study-border)] px-3.5 py-1.5 text-[11px] text-amber-900 bg-amber-50 dark:text-amber-300 dark:bg-amber-950/25">
             Note: {sqlPayload.dialectNote}
           </div>
         )}
@@ -152,7 +152,7 @@ export const LiveSqlLab: React.FC<LiveSqlLabProps> = ({ sqlPayload }) => {
 
       {/* Live Execution Error */}
       {errorMsg && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-950/40 px-3.5 py-2.5 font-mono text-xs text-rose-200">
+        <div className="rounded-xl border border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-500/40 dark:bg-rose-950/40 px-3.5 py-2.5 font-mono text-xs dark:text-rose-200">
           SQL Error: {errorMsg}
         </div>
       )}
@@ -172,7 +172,7 @@ export const LiveSqlLab: React.FC<LiveSqlLabProps> = ({ sqlPayload }) => {
           <button
             type="button"
             onClick={() => setShowExpected((s) => !s)}
-            className="text-xs font-medium text-cyan-300 hover:text-cyan-200 underline underline-offset-4"
+            className="text-xs font-medium text-cyan-800 hover:text-cyan-950 dark:text-cyan-300 dark:hover:text-cyan-200 underline underline-offset-4 cursor-pointer"
           >
             {showExpected ? 'Hide' : 'Compare with'} Verified CBSE Expected Output Tables (
             {sqlPayload.expectedOutput.length})
@@ -194,14 +194,17 @@ const ResultTableCard: React.FC<{
   table: SqlResultTable;
   accent: 'emerald' | 'cyan';
 }> = ({ table, accent }) => {
-  const borderCls = accent === 'emerald' ? 'border-emerald-500/30' : 'border-cyan-500/30';
+  const borderCls =
+    accent === 'emerald'
+      ? 'border-emerald-300 dark:border-emerald-500/30'
+      : 'border-cyan-300 dark:border-cyan-500/30';
   const hdrCls =
     accent === 'emerald'
-      ? 'bg-emerald-950/30 text-emerald-300'
-      : 'bg-cyan-950/30 text-cyan-300';
+      ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/35 dark:text-emerald-300'
+      : 'bg-cyan-50 text-cyan-800 dark:bg-cyan-950/35 dark:text-cyan-300';
 
   return (
-    <div className={`rounded-xl border ${borderCls} bg-slate-950/90 overflow-hidden`}>
+    <div className={`rounded-xl border ${borderCls} bg-[var(--study-bg)] overflow-hidden`}>
       {table.partLabel && (
         <div className={`px-3.5 py-1.5 text-xs font-semibold ${hdrCls}`}>
           {table.partLabel}
@@ -209,7 +212,7 @@ const ResultTableCard: React.FC<{
       )}
       <div className="overflow-x-auto">
         <table className="w-full text-left font-mono text-xs">
-          <thead className="border-b border-slate-800 bg-slate-900/80 text-slate-300">
+          <thead className="border-b border-[var(--study-border)] bg-[var(--study-panel)] text-[var(--study-ink)]">
             <tr>
               {table.columns.map((c, i) => (
                 <th key={i} className="px-3 py-2 font-semibold">
@@ -218,12 +221,16 @@ const ResultTableCard: React.FC<{
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/70 text-slate-200">
+          <tbody className="divide-y divide-[var(--study-border)] text-[var(--study-ink)]">
             {table.rows.map((row, rIdx) => (
-              <tr key={rIdx} className="hover:bg-slate-900/50">
+              <tr key={rIdx} className="hover:bg-[var(--study-panel)]">
                 {row.map((cell, cIdx) => (
                   <td key={cIdx} className="px-3 py-1.5">
-                    {cell === null ? <span className="text-slate-500 italic">NULL</span> : String(cell)}
+                    {cell === null ? (
+                      <span className="text-[var(--study-ink-muted)] italic">NULL</span>
+                    ) : (
+                      String(cell)
+                    )}
                   </td>
                 ))}
               </tr>

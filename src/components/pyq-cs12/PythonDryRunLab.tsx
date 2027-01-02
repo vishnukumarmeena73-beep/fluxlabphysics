@@ -100,14 +100,14 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
     <div className="space-y-3">
       {/* Virtual Sample Files Viewer for File Handling questions */}
       {sampleFiles && sampleFiles.length > 0 && (
-        <div className="rounded-xl border border-indigo-500/30 bg-slate-950/90 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-indigo-950/30 px-3.5 py-2">
+        <div className="rounded-xl border border-indigo-300 dark:border-indigo-500/30 bg-[var(--study-bg)] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--study-border)] bg-indigo-50 dark:bg-indigo-950/35 px-3.5 py-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-indigo-300">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-indigo-800 dark:text-indigo-300">
                 Virtual Sample Files
               </span>
               {mountedFileNames.length > 0 && (
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-950/40 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+                <span className="rounded-full border border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/40 px-2 py-0.5 font-mono text-[10px] font-medium dark:text-emerald-300">
                   Mounted in Python runtime
                 </span>
               )}
@@ -118,10 +118,10 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                   key={f.filename}
                   type="button"
                   onClick={() => setActiveFileIdx(idx)}
-                  className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                  className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors cursor-pointer ${
                     activeFileIdx === idx
-                      ? 'bg-indigo-500 text-white font-semibold'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      ? 'bg-indigo-600 text-white font-semibold dark:bg-indigo-500'
+                      : 'bg-[var(--study-surface)] text-[var(--study-ink)] border border-[var(--study-border)] hover:border-indigo-500/50'
                   }`}
                 >
                   {f.filename}
@@ -129,7 +129,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
               ))}
             </div>
           </div>
-          <pre className="overflow-x-auto p-3.5 font-mono text-xs text-indigo-100 leading-relaxed whitespace-pre-wrap">
+          <pre className="overflow-x-auto p-3.5 font-mono text-xs text-[var(--study-ink)] leading-relaxed whitespace-pre-wrap">
             {sampleFiles[activeFileIdx]?.content}
           </pre>
         </div>
@@ -137,12 +137,14 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
 
       {/* Main Python Code Snippet */}
       {codeSnippet && (
-        <div className="rounded-xl border border-slate-700/80 bg-slate-950/95 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-3.5 py-2">
+        <div className="rounded-xl border border-[var(--study-border)] bg-[var(--study-bg)] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--study-border)] bg-[var(--study-panel)] px-3.5 py-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs text-cyan-300">{modeLabel}</span>
+              <span className="font-mono text-xs font-semibold text-cyan-800 dark:text-cyan-300">
+                {modeLabel}
+              </span>
               {mountedFileNames.length > 0 && (
-                <span className="rounded-full border border-indigo-500/30 bg-indigo-950/40 px-2 py-0.5 font-mono text-[10px] text-indigo-300">
+                <span className="rounded-full border border-indigo-300 bg-indigo-50 text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-950/40 px-2 py-0.5 font-mono text-[10px] dark:text-indigo-300">
                   {mountedFileNames.length} virtual file{mountedFileNames.length === 1 ? '' : 's'} mounted
                 </span>
               )}
@@ -151,10 +153,10 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
               <button
                 type="button"
                 onClick={() => setEditMode((m) => !m)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   editMode
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    ? 'bg-cyan-50 text-cyan-800 border border-cyan-400 dark:bg-cyan-500/20 dark:text-cyan-300 dark:border-cyan-500/30'
+                    : 'bg-[var(--study-surface)] text-[var(--study-ink)] border border-[var(--study-border)] hover:border-cyan-500/50'
                 }`}
               >
                 {editMode ? 'View (Line Numbers)' : 'Edit Code'}
@@ -166,7 +168,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                     setCode(codeSnippet ?? '');
                     setRunResult(null);
                   }}
-                  className="rounded-md bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-medium text-amber-300 hover:bg-amber-500/25 transition-colors"
+                  className="rounded-md bg-amber-50 border border-amber-300 text-amber-900 hover:bg-amber-100 dark:bg-amber-500/15 dark:border-amber-500/30 px-2.5 py-1 text-xs font-medium dark:text-amber-300 dark:hover:bg-amber-500/25 transition-colors cursor-pointer"
                 >
                   Reset
                 </button>
@@ -174,7 +176,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300 hover:bg-slate-700 transition-colors"
+                className="rounded-md bg-[var(--study-surface)] border border-[var(--study-border)] px-2.5 py-1 text-xs text-[var(--study-ink)] hover:border-cyan-500/50 transition-colors cursor-pointer"
               >
                 {copied ? 'Copied!' : 'Copy Code'}
               </button>
@@ -182,7 +184,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowOutput((o) => !o)}
-                  className="rounded-md bg-slate-800 border border-emerald-500/30 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                  className="rounded-md bg-emerald-50 border border-emerald-300 text-emerald-800 hover:bg-emerald-100 dark:bg-slate-800 dark:border-emerald-500/30 px-2.5 py-1 text-xs font-medium dark:text-emerald-300 dark:hover:bg-emerald-500/20 transition-colors cursor-pointer"
                 >
                   {showOutput ? 'Hide Verified' : 'Verified Output'}
                 </button>
@@ -191,7 +193,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                 type="button"
                 disabled={runStatus !== 'idle' || !code.trim()}
                 onClick={handleRunLivePython}
-                className="rounded-md bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 px-3 py-1 text-xs font-semibold text-slate-950 transition-colors cursor-pointer"
+                className="rounded-md bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-500 dark:hover:bg-cyan-400 disabled:opacity-60 px-3 py-1 text-xs font-semibold dark:text-slate-950 transition-colors cursor-pointer"
               >
                 {runStatus === 'loading'
                   ? 'Loading Python 3...'
@@ -209,13 +211,13 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
               spellCheck={false}
               aria-label="Editable Python 3 code"
               rows={Math.max(6, Math.min(24, code.split('\n').length + 2))}
-              className="w-full resize-y bg-slate-950 p-4 font-mono text-xs sm:text-sm text-slate-100 leading-relaxed focus:outline-none focus:ring-1 focus:ring-inset focus:ring-cyan-500/60"
+              className="w-full resize-y bg-[var(--study-bg)] p-4 font-mono text-xs sm:text-sm text-[var(--study-ink)] leading-relaxed focus:outline-none focus:ring-1 focus:ring-inset focus:ring-cyan-500/60"
             />
           ) : (
-            <pre className="overflow-x-auto p-4 font-mono text-xs sm:text-sm text-slate-100 leading-relaxed">
+            <pre className="overflow-x-auto p-4 font-mono text-xs sm:text-sm text-[var(--study-ink)] leading-relaxed">
               {code.split('\n').map((line, i) => (
                 <div key={i} className="flex gap-3">
-                  <span className="w-6 shrink-0 select-none text-right text-slate-600">
+                  <span className="w-6 shrink-0 select-none text-right text-[var(--study-ink-muted)] opacity-70">
                     {i + 1}
                   </span>
                   <span className="whitespace-pre">{line}</span>
@@ -226,19 +228,19 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
 
           {/* Live Python 3 Console */}
           {(runStatus !== 'idle' || runResult !== null) && (
-            <div className="border-t border-slate-800 bg-slate-900/90 px-4 py-3 space-y-2">
+            <div className="border-t border-[var(--study-border)] bg-[var(--study-panel)] px-4 py-3 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] uppercase tracking-wider font-semibold text-cyan-300">
+                  <span className="text-[11px] uppercase tracking-wider font-semibold text-cyan-800 dark:text-cyan-300">
                     Live Python 3 Console
                   </span>
                   {runResult !== null && (
-                    <span className="rounded-full bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-slate-300 tabular-nums">
+                    <span className="rounded-full bg-[var(--study-surface)] border border-[var(--study-border)] px-2 py-0.5 font-mono text-[10px] text-[var(--study-ink-muted)] tabular-nums">
                       {runResult.durationMs} ms
                     </span>
                   )}
                   {matchesVerified && (
-                    <span className="rounded-full border border-emerald-500/40 bg-emerald-950/60 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                    <span className="rounded-full border border-emerald-400 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-semibold dark:text-emerald-300">
                       Matches Verified Output ✓
                     </span>
                   )}
@@ -247,7 +249,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                   <button
                     type="button"
                     onClick={() => setRunResult(null)}
-                    className="text-[11px] text-slate-400 hover:text-slate-200 transition-colors"
+                    className="text-[11px] text-[var(--study-ink-muted)] hover:text-[var(--study-ink)] transition-colors cursor-pointer"
                   >
                     Clear
                   </button>
@@ -255,23 +257,23 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
               </div>
 
               {runStatus !== 'idle' ? (
-                <p className="font-mono text-xs text-slate-400">
+                <p className="font-mono text-xs text-[var(--study-ink-muted)]">
                   {runStatus === 'loading'
                     ? 'Downloading Pyodide Python 3 runtime (first run only, cached afterward)...'
                     : 'Executing Python 3 in isolated browser sandbox...'}
                 </p>
               ) : runResult !== null ? (
                 <div className="space-y-2">
-                  <pre className="overflow-x-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-xs sm:text-sm text-emerald-200 whitespace-pre-wrap">
+                  <pre className="overflow-x-auto rounded-lg border border-[var(--study-border)] bg-[var(--study-bg)] p-3 font-mono text-xs sm:text-sm text-emerald-800 dark:text-emerald-200 whitespace-pre-wrap">
                     {runResult.stdout || (runResult.stderr || runResult.error ? '(no stdout)' : '(no output)')}
                   </pre>
                   {runResult.stderr && (
-                    <pre className="overflow-x-auto rounded-lg border border-rose-500/35 bg-rose-950/35 p-3 font-mono text-xs text-rose-200 whitespace-pre-wrap">
+                    <pre className="overflow-x-auto rounded-lg border border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-500/35 dark:bg-rose-950/35 p-3 font-mono text-xs dark:text-rose-200 whitespace-pre-wrap">
                       {runResult.stderr}
                     </pre>
                   )}
                   {runResult.error && (
-                    <pre className="overflow-x-auto rounded-lg border border-rose-500/40 bg-rose-950/45 p-3 font-mono text-xs text-rose-300 whitespace-pre-wrap">
+                    <pre className="overflow-x-auto rounded-lg border border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-500/40 dark:bg-rose-950/45 p-3 font-mono text-xs dark:text-rose-300 whitespace-pre-wrap">
                       {runResult.error}
                     </pre>
                   )}
@@ -281,11 +283,11 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
           )}
 
           {showOutput && expectedStdout !== undefined && (
-            <div className="border-t border-slate-800 bg-emerald-950/30 px-4 py-3">
-              <div className="text-[11px] uppercase tracking-wider font-semibold text-emerald-400 mb-1">
+            <div className="border-t border-[var(--study-border)] bg-emerald-50/70 dark:bg-emerald-950/30 px-4 py-3">
+              <div className="text-[11px] uppercase tracking-wider font-semibold text-emerald-800 dark:text-emerald-400 mb-1">
                 Verified Python 3 Output (stdout)
               </div>
-              <pre className="font-mono text-xs sm:text-sm text-emerald-200 whitespace-pre-wrap">
+              <pre className="font-mono text-xs sm:text-sm text-emerald-900 dark:text-emerald-200 whitespace-pre-wrap">
                 {expectedStdout || '(no output)'}
               </pre>
             </div>
@@ -295,13 +297,13 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
 
       {/* Interactive Dry-Run Trace Stepper */}
       {trace.length > 0 && currentStep && (
-        <div className="rounded-xl border border-cyan-500/30 bg-slate-900/80 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-cyan-950/30 px-3.5 py-2.5">
+        <div className="rounded-xl border border-cyan-300 dark:border-cyan-500/30 bg-[var(--study-surface)] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--study-border)] bg-cyan-50/70 dark:bg-cyan-950/30 px-3.5 py-2.5">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-cyan-300">
+              <span className="text-xs font-semibold text-cyan-800 dark:text-cyan-300">
                 Dry-Run Trace Stepper
               </span>
-              <span className="rounded-full bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+              <span className="rounded-full bg-[var(--study-surface)] border border-[var(--study-border)] px-2 py-0.5 font-mono text-[11px] text-[var(--study-ink-muted)]">
                 Step {stepIdx + 1} / {trace.length}
               </span>
             </div>
@@ -313,7 +315,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                   setAutoPlaying(false);
                   setStepIdx((s) => Math.max(0, s - 1));
                 }}
-                className="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700 disabled:opacity-40"
+                className="rounded-md bg-[var(--study-surface)] border border-[var(--study-border)] px-2.5 py-1 text-xs text-[var(--study-ink)] hover:bg-[var(--study-panel)] disabled:opacity-40 cursor-pointer"
               >
                 ← Prev
               </button>
@@ -323,7 +325,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                   if (stepIdx >= trace.length - 1) setStepIdx(0);
                   setAutoPlaying((p) => !p);
                 }}
-                className="rounded-md bg-cyan-500/20 px-2.5 py-1 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/30"
+                className="rounded-md border border-cyan-300 bg-cyan-100 text-cyan-900 hover:bg-cyan-200/70 dark:border-cyan-500/30 dark:bg-cyan-500/20 px-2.5 py-1 text-xs font-semibold dark:text-cyan-300 dark:hover:bg-cyan-500/30 cursor-pointer"
               >
                 {autoPlaying ? '⏸ Pause' : '▶ Auto'}
               </button>
@@ -334,7 +336,7 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                   setAutoPlaying(false);
                   setStepIdx((s) => Math.min(trace.length - 1, s + 1));
                 }}
-                className="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700 disabled:opacity-40"
+                className="rounded-md bg-[var(--study-surface)] border border-[var(--study-border)] px-2.5 py-1 text-xs text-[var(--study-ink)] hover:bg-[var(--study-panel)] disabled:opacity-40 cursor-pointer"
               >
                 Next →
               </button>
@@ -342,8 +344,8 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
           </div>
 
           <div className="p-3.5 space-y-3">
-            <div className="rounded-lg bg-slate-950/90 border border-slate-800 px-3 py-2 font-mono text-xs text-amber-300">
-              <span className="text-slate-500 mr-2">Executing:</span>
+            <div className="rounded-lg bg-[var(--study-bg)] border border-[var(--study-border)] px-3 py-2 font-mono text-xs text-amber-800 dark:text-amber-300">
+              <span className="text-[var(--study-ink-muted)] mr-2">Executing:</span>
               {currentStep.line}
             </div>
 
@@ -352,21 +354,21 @@ export const PythonDryRunLab: React.FC<PythonDryRunLabProps> = ({
                 {Object.entries(currentStep.state).map(([k, v]) => (
                   <div
                     key={k}
-                    className="rounded-lg border border-slate-700/80 bg-slate-950/70 px-2.5 py-1.5 font-mono text-xs"
+                    className="rounded-lg border border-[var(--study-border)] bg-[var(--study-bg)] px-2.5 py-1.5 font-mono text-xs"
                   >
-                    <span className="text-slate-400">{k}</span>
-                    <span className="text-slate-600 mx-1.5">=</span>
-                    <span className="text-cyan-300 font-semibold">{v}</span>
+                    <span className="text-[var(--study-ink-muted)]">{k}</span>
+                    <span className="text-[var(--study-ink-muted)] opacity-60 mx-1.5">=</span>
+                    <span className="text-cyan-800 dark:text-cyan-300 font-semibold">{v}</span>
                   </div>
                 ))}
               </div>
             )}
 
-            <p className="text-xs text-slate-300 leading-relaxed">{currentStep.note}</p>
+            <p className="text-xs text-[var(--study-ink)] leading-relaxed">{currentStep.note}</p>
 
             {currentStep.output !== undefined && (
-              <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/30 px-3 py-1.5 font-mono text-xs text-emerald-300">
-                <span className="text-slate-400 mr-2">Output:</span>
+              <div className="rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-950/35 px-3 py-1.5 font-mono text-xs dark:text-emerald-300">
+                <span className="text-[var(--study-ink-muted)] mr-2">Output:</span>
                 {currentStep.output}
               </div>
             )}
