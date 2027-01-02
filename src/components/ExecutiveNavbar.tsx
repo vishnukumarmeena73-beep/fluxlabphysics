@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Atom,
   BookOpenCheck,
@@ -248,8 +248,11 @@ export const CenterSubjectCapsule: React.FC<CenterSubjectCapsuleProps> = ({
   onGoHome,
   onGoPhysics,
 }) => {
+  const { pathname } = useLocation();
   const isHomeActive = activePortal === 'home';
-  const isPhysicsActive = activePortal === 'physics';
+  const isPhysicsActive =
+    activePortal === 'physics' &&
+    !pathname.startsWith('/pyq-bank/class-12-computer-science');
 
   return (
     <nav
@@ -337,8 +340,11 @@ export const MobileSubjectStrip: React.FC<MobileSubjectStripProps> = ({
   onGoHome,
   onGoPhysics,
 }) => {
+  const { pathname } = useLocation();
   const isHomeActive = activePortal === 'home';
-  const isPhysicsActive = activePortal === 'physics';
+  const isPhysicsActive =
+    activePortal === 'physics' &&
+    !pathname.startsWith('/pyq-bank/class-12-computer-science');
 
   return (
     <div className="lg:hidden border-t border-slate-200/70 dark:border-white/[0.07] px-2.5 py-1.5 flex justify-center overflow-x-auto no-scrollbar">

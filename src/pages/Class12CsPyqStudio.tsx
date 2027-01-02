@@ -67,6 +67,15 @@ export const Class12CsPyqStudio: React.FC = () => {
     readStorage(STORAGE_KEY_BOOKMARKS, {})
   );
 
+  // Set page title for Class XII Computer Science PYQ Studio
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = 'Class XII Computer Science PYQ Studio | FluxLab';
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
+
   // Load manifest.json on mount
   useEffect(() => {
     let cancelled = false;
@@ -222,8 +231,8 @@ export const Class12CsPyqStudio: React.FC = () => {
 
         {/* Chapter Tabs */}
         {manifest && (
-          <div className="mx-auto max-w-6xl px-4 pb-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="flex gap-2 min-w-max">
+          <div className="mx-auto max-w-6xl px-4 pb-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {manifest.chapters.map((ch) => {
                 const isActive = ch.id === activeChapterId;
                 return (
@@ -235,7 +244,7 @@ export const Class12CsPyqStudio: React.FC = () => {
                       setTypeFilter('all');
                       setMarksFilter('all');
                     }}
-                    className={`rounded-xl border px-3 py-2 text-left transition-all ${
+                    className={`min-w-0 rounded-xl border px-3 py-2 text-left transition-all ${
                       isActive
                         ? 'border-cyan-400 bg-cyan-500/15 text-white shadow-sm shadow-cyan-500/20'
                         : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
@@ -248,7 +257,7 @@ export const Class12CsPyqStudio: React.FC = () => {
                       <span>·</span>
                       <span>{ch.questionCount} Qs</span>
                     </div>
-                    <div className="text-xs font-semibold mt-0.5 whitespace-nowrap">
+                    <div className="text-xs font-semibold mt-0.5 truncate">
                       {ch.title}
                     </div>
                   </button>
