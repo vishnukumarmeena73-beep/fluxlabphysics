@@ -1,0 +1,2057 @@
+[
+  {
+    "id": "cs12-ch01-01",
+    "topic": "Operator Precedence (Right-Associative **)",
+    "questionType": "find_output",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP",
+      "2025-26 SQP",
+      "2026-27 SQP"
+    ],
+    "questionText": "Evaluate the following CBSE Python arithmetic expressions:\n(a) `print(3 - 2**2**3 + 99/11)` [2023-24 SQP]\n(b) `print(10 - 3**2**2 + 144/12)` [2025-26 SQP]\n(c) `print(25 + 100**1**3 / 5)` [2026-27 SQP]",
+    "codeSnippet": "print(3 - 2**2**3 + 99/11)\nprint(10 - 3**2**2 + 144/12)\nprint(25 + 100**1**3 / 5)",
+    "expectedStdout": "-244.0\n-59.0\n45.0",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "2**2**3",
+        "state": {
+          "2**3": "8",
+          "2**8": "256"
+        },
+        "note": "** is right-associative: 2**(2**3) = 2**8 = 256."
+      },
+      {
+        "step": 2,
+        "line": "3 - 256 + 99/11",
+        "state": {
+          "99/11": "9.0"
+        },
+        "output": "-244.0",
+        "note": "Division '/' always produces float: 3 - 256 + 9.0 = -244.0."
+      },
+      {
+        "step": 3,
+        "line": "10 - 3**2**2 + 144/12",
+        "state": {
+          "3**4": "81",
+          "144/12": "12.0"
+        },
+        "output": "-59.0",
+        "note": "10 - 81 + 12.0 = -59.0."
+      },
+      {
+        "step": 4,
+        "line": "25 + 100**1**3 / 5",
+        "state": {
+          "100**1": "100",
+          "100/5": "20.0"
+        },
+        "output": "45.0",
+        "note": "25 + 20.0 = 45.0."
+      }
+    ],
+    "solution": "Exponentiation (`**`) is right-associative and `/` returns a `float`: **(a) `-244.0`**, **(b) `-59.0`**, **(c) `45.0`**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Exact float output respecting right-associative ** and float division /"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-02",
+    "topic": "String Negative Slicing",
+    "questionType": "find_output",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP",
+      "2024-25 SQP",
+      "2026 Main",
+      "2026-27 SQP"
+    ],
+    "questionText": "Predict the output of these CBSE negative-step string slices:\n(a) `pride = '#G20 Presidency'; print(pride[-2:2:-2])`\n(b) `message = 'World Peace'; print(message[-2::-2])`\n(c) `print('PythonProgram'[-1:2:-2])`\n(d) `text = 'Drone Expo'; print(text[-2::-4])`",
+    "codeSnippet": "print('#G20 Presidency'[-2:2:-2])\nprint('World Peace'[-2::-2])\nprint('PythonProgram'[-1:2:-2])\nprint('Drone Expo'[-2::-4])",
+    "expectedStdout": "ceieP0\nce lo\nmroPo\npeD",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "'#G20 Presidency'[-2:2:-2]",
+        "state": {
+          "indices": "13, 11, 9, 7, 5, 3"
+        },
+        "output": "ceieP0",
+        "note": "Starts at index 13 ('c'), steps -2 down to index 3 ('0'), stopping before index 2."
+      },
+      {
+        "step": 2,
+        "line": "'World Peace'[-2::-2]",
+        "state": {
+          "indices": "9, 7, 5, 3, 1"
+        },
+        "output": "ce lo",
+        "note": "Starts at index 9 ('c'), steps -2 through index 1 ('o')."
+      },
+      {
+        "step": 3,
+        "line": "'PythonProgram'[-1:2:-2]",
+        "state": {
+          "indices": "12, 10, 8, 6, 4"
+        },
+        "output": "mroPo",
+        "note": "Starts at index 12 ('m'), steps -2 down to index 4 ('o')."
+      },
+      {
+        "step": 4,
+        "line": "'Drone Expo'[-2::-4]",
+        "state": {
+          "indices": "8, 4, 0"
+        },
+        "output": "peD",
+        "note": "Starts at index 8 ('p'), steps -4 through index 4 ('e') and index 0 ('D')."
+      }
+    ],
+    "solution": "Negative-step slices traverse right-to-left from `start` down to (excluding) `stop`: **(a) `ceieP0`**, **(b) `ce lo`**, **(c) `mroPo`**, **(d) `peD`**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Exact sliced string output"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-03",
+    "topic": "String partition() & List Slicing",
+    "questionType": "find_output",
+    "marks": 1,
+    "years": [
+      "2025 Comp",
+      "2026 Main"
+    ],
+    "questionText": "Predict the output of:\n(a) `s = 'War and Peace by Leo Tolstoy'; print(s.partition('by'))` [2026 Main]\n(b) `p = list('Session 2024-25'); print(p[10:20:])` [2025 Comp]",
+    "codeSnippet": "s = 'War and Peace by Leo Tolstoy'\nprint(s.partition('by'))\np = list('Session 2024-25')\nprint(p[10:20:])",
+    "expectedStdout": "('War and Peace ', 'by', ' Leo Tolstoy')\n['2', '4', '-', '2', '5']",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "s.partition('by')",
+        "state": {
+          "return_type": "3-tuple"
+        },
+        "output": "('War and Peace ', 'by', ' Leo Tolstoy')",
+        "note": "partition() splits at first occurrence into (before, sep, after)."
+      },
+      {
+        "step": 2,
+        "line": "p[10:20:]",
+        "state": {
+          "len(p)": "15"
+        },
+        "output": "['2', '4', '-', '2', '5']",
+        "note": "Out-of-bounds stop index 20 safely clamps to end of list."
+      }
+    ],
+    "solution": "`partition('by')` returns a 3-tuple `('War and Peace ', 'by', ' Leo Tolstoy')`, and `p[10:20:]` safely slices to the end giving `['2', '4', '-', '2', '5']`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Exact tuple / list output"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-04",
+    "topic": "Dictionary pop(), update(), and Key Errors",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main",
+      "2023 Comp"
+    ],
+    "questionText": "Given `Day = {1: 'Monday', 2: 'Tuesday', 3: 'Wednesday'}` and `Stud = {'Murugan': 100, 'Mithu': 95}`, which statement returns `'Tuesday'` without error, and which calls on `Stud` raise errors?",
+    "options": [
+      "(A) Day.pop(2) returns 'Tuesday'; Stud[95] (KeyError) and Stud.pop() (TypeError) raise errors",
+      "(B) Day.pop() returns 'Tuesday'; Stud['Murugan'] = 99 raises error",
+      "(C) Day.pop('Tuesday') returns 'Tuesday'; Stud.pop() removes last item",
+      "(D) Day.pop(1) returns 'Tuesday'; only Stud[95] raises error"
+    ],
+    "correctOption": "A",
+    "solution": "`dict.pop(key)` requires at least one argument (the key); `Day.pop(2)` removes and returns `'Tuesday'`. `Stud[95]` raises `KeyError` (95 is a value, not a key), and `Stud.pop()` with no argument raises `TypeError`. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-05",
+    "topic": "List Methods: insert(), sort(), extend()",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main",
+      "2025 Comp"
+    ],
+    "questionText": "Which list method accepts **exactly 2 parameters** (`index, element`), and which list method sorts elements in-place in ascending order?",
+    "options": [
+      "(A) insert() and sort()",
+      "(B) append() and arrange()",
+      "(C) extend() and asort()",
+      "(D) pop() and ascending()"
+    ],
+    "correctOption": "A",
+    "solution": "`list.insert(index, obj)` takes exactly 2 parameters, and `list.sort()` arranges elements in ascending order in place. Correct option: **(A) insert() and sort()**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A) insert() and sort()"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-06",
+    "topic": "Immutability: Strings, Tuples & Sequence Concatenation",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2024 Main",
+      "2025-26 SQP",
+      "2026 Main"
+    ],
+    "questionText": "Assertion (A): `[1, 2, 3] + '123'` raises `TypeError`, `'HELLO'.sort()` raises `AttributeError`, and `(1, 2, 3, 4).append(5)` raises `AttributeError`.\nReason (R): Python does not allow concatenating a list with a string, and strings/tuples are immutable types lacking in-place mutating methods like `sort()` and `append()`.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "A",
+    "solution": "Both (A) and (R) are true and (R) directly explains why all three operations raise errors. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-07",
+    "topic": "Object Identity (id)",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "Assertion (A): Every object in Python is assigned a unique identity (ID).\nReason (R): The ID remains the same for the lifetime of that object.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "B",
+    "solution": "Both statements are true properties of Python's `id()`, though constancy over lifetime (R) is an additional property rather than the reason every object receives an ID. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-08",
+    "topic": "Dictionary Iteration & Formatting Output",
+    "questionType": "find_output",
+    "marks": 2,
+    "years": [
+      "2024 Main",
+      "2024 Comp",
+      "2024-25 SQP"
+    ],
+    "questionText": "Predict the output of the following Python code [2024 Main Q22]:",
+    "codeSnippet": "LS = [\"HIMALAYA\", \"NILGIRI\", \"ALASKA\", \"ALPS\"]\nD = {}\nfor S in LS:\n    if len(S) % 4 == 0:\n        D[S] = len(S)\nfor K in D:\n    print(K, D[K], sep=\"#\")",
+    "expectedStdout": "HIMALAYA#8\nALPS#4",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "S = 'HIMALAYA'",
+        "state": {
+          "len(S)": "8",
+          "8 % 4 == 0": "True",
+          "D": "{'HIMALAYA': 8}"
+        },
+        "note": "Added to D."
+      },
+      {
+        "step": 2,
+        "line": "S = 'NILGIRI' / 'ALASKA'",
+        "state": {
+          "len": "7, 6"
+        },
+        "note": "Neither divisible by 4; skipped."
+      },
+      {
+        "step": 3,
+        "line": "S = 'ALPS'",
+        "state": {
+          "len(S)": "4",
+          "D": "{'HIMALAYA': 8, 'ALPS': 4}"
+        },
+        "note": "Added to D."
+      },
+      {
+        "step": 4,
+        "line": "for K in D: print(K, D[K], sep='#')",
+        "state": {},
+        "output": "HIMALAYA#8\nALPS#4",
+        "note": "Prints key#value pairs."
+      }
+    ],
+    "solution": "Only `'HIMALAYA'` (length 8) and `'ALPS'` (length 4) satisfy `len(S) % 4 == 0`, producing:\n`HIMALAYA#8`\n`ALPS#4`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "First line: HIMALAYA#8"
+      },
+      {
+        "mark": "1M",
+        "point": "Second line: ALPS#4"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-09",
+    "topic": "Dictionary Tuple Values & Average Filter Output",
+    "questionType": "find_output",
+    "marks": 2,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "Predict the output of the following Python code:",
+    "codeSnippet": "emp = {\"Arv\": (85000, 90000), \"Ria\": (78000, 88000), \"Jay\": (72000, 80000), \"Tia\": (80000, 70000)}\nselected = []\nfor name in emp:\n    salary = emp[name]\n    average = (salary[0] + salary[1]) / 2\n    if average > 80000:\n        selected.append(name)\nprint(selected)",
+    "expectedStdout": "['Arv', 'Ria']",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "name='Arv'",
+        "state": {
+          "average": "87500.0",
+          "selected": "['Arv']"
+        },
+        "note": "87500 > 80000 -> appended."
+      },
+      {
+        "step": 2,
+        "line": "name='Ria'",
+        "state": {
+          "average": "83000.0",
+          "selected": "['Arv', 'Ria']"
+        },
+        "note": "83000 > 80000 -> appended."
+      },
+      {
+        "step": 3,
+        "line": "name='Jay' / 'Tia'",
+        "state": {
+          "averages": "76000.0, 75000.0"
+        },
+        "output": "['Arv', 'Ria']",
+        "note": "Both <= 80000 -> skipped."
+      }
+    ],
+    "solution": "Averages are Arv=87500, Ria=83000, Jay=76000, Tia=75000. Only `'Arv'` and `'Ria'` exceed 80000, printing `['Arv', 'Ria']`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correctly selecting 'Arv'"
+      },
+      {
+        "mark": "1M",
+        "point": "Correctly selecting 'Ria' in list format ['Arv', 'Ria']"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-10",
+    "topic": "While Loop String & Digit Transformation Output",
+    "questionType": "find_output",
+    "marks": 2,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "Predict the output of the following Python code:",
+    "codeSnippet": "code = \"gLaD5\"\nresult = []\ni = 0\nwhile i < len(code):\n    if code[i].isupper():\n        result.append(code[i].lower())\n    elif code[i].isdigit():\n        result.append(int(code[i]) * 2)\n    else:\n        result.append(code[i].upper())\n    i += 1\nprint(result)",
+    "expectedStdout": "['G', 'l', 'A', 'd', 10]",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "i=0 ('g')",
+        "state": {
+          "result": "['G']"
+        },
+        "note": "Lowercase -> else appends 'G'."
+      },
+      {
+        "step": 2,
+        "line": "i=1 ('L')",
+        "state": {
+          "result": "['G', 'l']"
+        },
+        "note": "Uppercase -> appends 'l'."
+      },
+      {
+        "step": 3,
+        "line": "i=2 ('a'), i=3 ('D')",
+        "state": {
+          "result": "['G', 'l', 'A', 'd']"
+        },
+        "note": "Toggles case of each letter."
+      },
+      {
+        "step": 4,
+        "line": "i=4 ('5')",
+        "state": {
+          "result": "['G', 'l', 'A', 'd', 10]"
+        },
+        "output": "['G', 'l', 'A', 'd', 10]",
+        "note": "Digit '5' -> int('5')*2 = 10."
+      }
+    ],
+    "solution": "Each alphabet swaps case while digit `'5'` becomes integer `10`, outputting `['G', 'l', 'A', 'd', 10]`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct case-swapped letters 'G', 'l', 'A', 'd'"
+      },
+      {
+        "mark": "1M",
+        "point": "Correct integer 10 and list formatting"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-11",
+    "topic": "Palindrome Word Split & Character Loop Output",
+    "questionType": "find_output",
+    "marks": 3,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "Write the output on execution of the following Python code:",
+    "codeSnippet": "S = \"Racecar Car Radar\"\nL = S.split()\nfor W in L:\n    x = W.upper()\n    if x == x[::-1]:\n        for I in x:\n            print(I, end=\"*\")\n    else:\n        for I in W:\n            print(I, end=\"#\")\n    print()",
+    "expectedStdout": "R*A*C*E*C*A*R*\nC#a#r#\nR*A*D*A*R*",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "W = 'Racecar'",
+        "state": {
+          "x": "'RACECAR'",
+          "palindrome": "True"
+        },
+        "output": "R*A*C*E*C*A*R*",
+        "note": "Palindrome -> uppercase letters separated by '*'."
+      },
+      {
+        "step": 2,
+        "line": "W = 'Car'",
+        "state": {
+          "x": "'CAR'",
+          "palindrome": "False"
+        },
+        "output": "C#a#r#",
+        "note": "Not palindrome -> original case separated by '#'."
+      },
+      {
+        "step": 3,
+        "line": "W = 'Radar'",
+        "state": {
+          "x": "'RADAR'",
+          "palindrome": "True"
+        },
+        "output": "R*A*D*A*R*",
+        "note": "Palindrome -> uppercase letters separated by '*'."
+      }
+    ],
+    "solution": "`Racecar` and `Radar` are palindromes (printed uppercase with `*`), while `Car` is not (printed in original case with `#`):\n`R*A*C*E*C*A*R*`\n`C#a#r#`\n`R*A*D*A*R*`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Line 1: R*A*C*E*C*A*R*"
+      },
+      {
+        "mark": "1M",
+        "point": "Line 2: C#a#r#"
+      },
+      {
+        "mark": "1M",
+        "point": "Line 3: R*A*D*A*R*"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-12",
+    "topic": "Spot the Error: Reverse List Printing",
+    "questionType": "spot_error",
+    "marks": 2,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "The Python program below tries to print the list in reverse. Rewrite it after removing all syntax and logical errors, underlining all corrections made.",
+    "buggyLines": [
+      {
+        "lineNo": 1,
+        "code": "words = [\"Class Test\", \"Term Exams\", \"Pre-board Exam\", \"Board Exam']",
+        "hasError": true,
+        "underlinedTokens": [
+          "'"
+        ],
+        "reason": "Mismatched closing single quote for double-quoted string."
+      },
+      {
+        "lineNo": 2,
+        "code": "L = len(words)",
+        "hasError": false
+      },
+      {
+        "lineNo": 3,
+        "code": "for i in range(L, -1, -1)",
+        "hasError": true,
+        "underlinedTokens": [
+          "L",
+          ")"
+        ],
+        "reason": "Starts at L (IndexError; should be L-1) and missing colon ':'."
+      },
+      {
+        "lineNo": 4,
+        "code": "    Print(words[i], end=\" \")",
+        "hasError": true,
+        "underlinedTokens": [
+          "Print"
+        ],
+        "reason": "Python is case-sensitive; must be lowercase print."
+      }
+    ],
+    "fixedLines": [
+      {
+        "lineNo": 1,
+        "code": "words = [\"Class Test\", \"Term Exams\", \"Pre-board Exam\", \"Board Exam\"]",
+        "hasError": true,
+        "underlinedTokens": [
+          "\""
+        ]
+      },
+      {
+        "lineNo": 2,
+        "code": "L = len(words)",
+        "hasError": false
+      },
+      {
+        "lineNo": 3,
+        "code": "for i in range(L - 1, -1, -1):",
+        "hasError": true,
+        "underlinedTokens": [
+          "L - 1",
+          ":"
+        ]
+      },
+      {
+        "lineNo": 4,
+        "code": "    print(words[i], end=\" \")",
+        "hasError": true,
+        "underlinedTokens": [
+          "print"
+        ]
+      }
+    ],
+    "expectedStdout": "Board Exam Pre-board Exam Term Exams Class Test ",
+    "solution": "Four corrections: (1) close `\"Board Exam\"` with double quote, (2) start range at `L - 1` to avoid `IndexError`, (3) add trailing `:` on `for` header, (4) lowercase `print`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Fixed closing quote on 'Board Exam'"
+      },
+      {
+        "mark": "½M",
+        "point": "Changed range start from L to L - 1"
+      },
+      {
+        "mark": "½M",
+        "point": "Added missing colon ':' after for statement"
+      },
+      {
+        "mark": "½M",
+        "point": "Changed Print to lowercase print"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-13",
+    "topic": "Spot the Error: Count Factors of a Positive Integer",
+    "questionType": "spot_error",
+    "marks": 2,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "The code below is intended to input a positive integer and display the total number of its factors. Rewrite after removing all syntax and logical errors and underline all corrections.",
+    "buggyLines": [
+      {
+        "lineNo": 1,
+        "code": "n = int(input(\"Enter a positive integer:\")",
+        "hasError": true,
+        "underlinedTokens": [
+          ")"
+        ],
+        "reason": "Missing closing parenthesis ')' for int()."
+      },
+      {
+        "lineNo": 2,
+        "code": "c = 0",
+        "hasError": false
+      },
+      {
+        "lineNo": 3,
+        "code": "for i in range(n+1):",
+        "hasError": true,
+        "underlinedTokens": [
+          "range(n+1)"
+        ],
+        "reason": "Starts at 0 causing ZeroDivisionError; must be range(1, n+1)."
+      },
+      {
+        "lineNo": 4,
+        "code": "    if n%i=0:",
+        "hasError": true,
+        "underlinedTokens": [
+          "="
+        ],
+        "reason": "Assignment '=' used instead of equality '=='."
+      },
+      {
+        "lineNo": 5,
+        "code": "    c+=1",
+        "hasError": true,
+        "underlinedTokens": [
+          "c+=1"
+        ],
+        "reason": "Missing indentation inside if block."
+      },
+      {
+        "lineNo": 6,
+        "code": "print(c)",
+        "hasError": false
+      }
+    ],
+    "fixedLines": [
+      {
+        "lineNo": 1,
+        "code": "n = 12  # int(input('Enter a positive integer:'))",
+        "hasError": true,
+        "underlinedTokens": [
+          "))"
+        ]
+      },
+      {
+        "lineNo": 2,
+        "code": "c = 0",
+        "hasError": false
+      },
+      {
+        "lineNo": 3,
+        "code": "for i in range(1, n + 1):",
+        "hasError": true,
+        "underlinedTokens": [
+          "1,"
+        ]
+      },
+      {
+        "lineNo": 4,
+        "code": "    if n % i == 0:",
+        "hasError": true,
+        "underlinedTokens": [
+          "=="
+        ]
+      },
+      {
+        "lineNo": 5,
+        "code": "        c += 1",
+        "hasError": true,
+        "underlinedTokens": [
+          "        c += 1"
+        ]
+      },
+      {
+        "lineNo": 6,
+        "code": "print(c)",
+        "hasError": false
+      }
+    ],
+    "expectedStdout": "6",
+    "solution": "Four corrections: (1) add closing `)` in `int(input(...))`, (2) change `range(n+1)` to `range(1, n+1)` to prevent `ZeroDivisionError`, (3) replace `=` with `==`, (4) indent `c += 1` inside the `if` block.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Closing parenthesis on int(input(...))"
+      },
+      {
+        "mark": "½M",
+        "point": "range(1, n + 1) to avoid division by 0"
+      },
+      {
+        "mark": "½M",
+        "point": "Equality operator == instead of ="
+      },
+      {
+        "mark": "½M",
+        "point": "Correct indentation of c += 1"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-14",
+    "topic": "Built-In Functions & Statements (Lists, Tuples, Dicts, Strings)",
+    "questionType": "write_python",
+    "marks": 2,
+    "years": [
+      "2023-24 SQP",
+      "2024 Main",
+      "2024 Comp",
+      "2026 Main",
+      "2026 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "Write single-line Python statements using built-in functions/methods for:\n(i) Create new sorted list `L1` from `L` without modifying `L`.\n(ii) Check if string `username` starts with `'admin'`.\n(iii) Check if character `ch` is alphanumeric.\n(iv) Add `'RNo': 12` to dict `D1` only if `'RNo'` is absent (`setdefault`).",
+    "codeSnippet": "L = [40, 10, 30, 20]\nL1 = sorted(L)\nusername = 'admin_user'\nch = 'A'\nD1 = {'Name': 'Ria'}\nD1.setdefault('RNo', 12)\nprint(L1, username.startswith('admin'), ch.isalnum(), D1)",
+    "expectedStdout": "[10, 20, 30, 40] True True {'Name': 'Ria', 'RNo': 12}",
+    "solution": "(i) `L1 = sorted(L)`\n(ii) `username.startswith('admin')`\n(iii) `ch.isalnum()`\n(iv) `D1.setdefault('RNo', 12)`",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "sorted(L) (non-mutating)"
+      },
+      {
+        "mark": "½M",
+        "point": "username.startswith('admin')"
+      },
+      {
+        "mark": "½M",
+        "point": "ch.isalnum()"
+      },
+      {
+        "mark": "½M",
+        "point": "D1.setdefault('RNo', 12)"
+      }
+    ],
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch01-15",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Python Keywords (Case Sensitivity)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "Which of the following is a valid keyword in Python?",
+    "options": [
+      "(A) Break",
+      "(B) None",
+      "(C) For",
+      "(D) Class"
+    ],
+    "correctOption": "B",
+    "solution": "Python keywords are case-sensitive: `break`, `for`, and `class` must be lowercase, whereas `None` (along with `True` and `False`) starts with a capital letter. Correct option: **(B) None**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-16",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Python Keywords (return)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "Which of the following is a valid keyword in Python?",
+    "options": [
+      "(A) false",
+      "(B) return",
+      "(C) non_local",
+      "(D) none"
+    ],
+    "correctOption": "B",
+    "solution": "`return` is a reserved keyword in Python. `False`, `None`, and `nonlocal` (no underscore) are the exact spellings of the other keywords. Correct option: **(B) return**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-17",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Valid Python Identifiers",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp",
+      "2025 Main"
+    ],
+    "questionText": "Identify the valid Python identifier from the following:",
+    "options": [
+      "(A) 2user",
+      "(B) user@2",
+      "(C) user_2",
+      "(D) user 2"
+    ],
+    "correctOption": "C",
+    "solution": "An identifier must start with a letter or underscore and contain only letters, digits, or underscores (no spaces, special symbols like `@`, or leading digits). Similarly, `Break` is a valid identifier (unlike lowercase keywords `global`, `def`, `with`). Correct option: **(C) user_2**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-18",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Sequential vs Mapped Data Types",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Comp",
+      "2025 Comp"
+    ],
+    "questionText": "Which of the following is a **mapped** data type (and **not** a sequential data type) in Python?",
+    "options": [
+      "(A) Dictionary",
+      "(B) String",
+      "(C) List",
+      "(D) Tuple"
+    ],
+    "correctOption": "A",
+    "solution": "Strings, Lists, and Tuples are ordered sequence types indexed by integer positions, whereas a **Dictionary** is a mapping type storing `key: value` pairs. Correct option: **(A) Dictionary**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-19",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Built-in Data Types & Mutability",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2026-27 SQP"
+    ],
+    "questionText": "Which of the following Python data types is **mutable** (and note that `Real` is not a built-in Python datatype)?",
+    "options": [
+      "(A) Tuple",
+      "(B) String",
+      "(C) Integer",
+      "(D) List"
+    ],
+    "correctOption": "D",
+    "solution": "A **List** allows in-place modification of its elements, whereas `tuple`, `str`, and `int` are immutable. (Python uses `float`, not `Real`, for floating-point numbers.) Correct option: **(D) List**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-20",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Integer vs Float Literals (74 vs 74.0)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "State True or False: In Python, the data type of `74` is the same as the data type of `74.0`.",
+    "options": [
+      "(A) True",
+      "(B) False"
+    ],
+    "correctOption": "B",
+    "solution": "`type(74)` is `<class 'int'>`, while `type(74.0)` is `<class 'float'>`, so their data types are different (`type(74) == type(74.0)` is `False`). Correct option: **(B) False**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "print(type(74) == type(74.0))",
+    "expectedStdout": "False"
+  },
+  {
+    "id": "cs12-ch01-21",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Floor Division (//) Return Type",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "What is the data type of the result when the expression `5 // 2` is evaluated in Python?",
+    "options": [
+      "(A) float",
+      "(B) int",
+      "(C) string",
+      "(D) None"
+    ],
+    "correctOption": "B",
+    "solution": "Integer floor division `5 // 2` evaluates to `2`, whose type is `int`. Correct option: **(B) int**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "print(type(5 // 2).__name__)",
+    "expectedStdout": "int"
+  },
+  {
+    "id": "cs12-ch01-22",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "True Division (/) vs Floor Division (//) Equality",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "What will be the output of `print(18/3 == 18//3)`?",
+    "options": [
+      "(A) 0",
+      "(B) False",
+      "(C) 1",
+      "(D) True"
+    ],
+    "correctOption": "D",
+    "solution": "`18 / 3` evaluates to `6.0` (float) and `18 // 3` evaluates to `6` (int). In Python, `6.0 == 6` compares numeric value and returns `True`. Correct option: **(D) True**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ],
+    "codeSnippet": "print(18/3 == 18//3)",
+    "expectedStdout": "True"
+  },
+  {
+    "id": "cs12-ch01-23",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Single-Element Parentheses vs Tuple Trap",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "For the Python statement `N = (25)`, what is the data type of `N`?",
+    "options": [
+      "(A) Integer",
+      "(B) String",
+      "(C) Tuple",
+      "(D) List"
+    ],
+    "correctOption": "A",
+    "solution": "Without a trailing comma (`(25,)`), parentheses merely group an expression, so `N = (25)` has type `int` (Integer). Correct option: **(A) Integer**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "N = (25)\nprint(type(N).__name__)",
+    "expectedStdout": "int"
+  },
+  {
+    "id": "cs12-ch01-24",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Tuple Packing & Float Promotion",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "What is the value of the Python expression `3 + 3.00, 3**3.0`?",
+    "options": [
+      "(A) [6.0, 27.0]",
+      "(B) (6.0, 9.0)",
+      "(C) (6, 27)",
+      "(D) (6.0, 27.0)"
+    ],
+    "correctOption": "D",
+    "solution": "Comma-separated expressions pack into a tuple, and mixing `int` with `float` promotes both results to `float`: `(6.0, 27.0)`. Correct option: **(D) (6.0, 27.0)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ],
+    "codeSnippet": "print((3 + 3.00, 3**3.0))",
+    "expectedStdout": "(6.0, 27.0)"
+  },
+  {
+    "id": "cs12-ch01-25",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Arithmetic Operator Precedence (Parentheses & /)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "What will `print(15.0 / 4 + (8 + 3.0))` output in Python?",
+    "options": [
+      "(A) 14.75",
+      "(B) 14.0",
+      "(C) 15",
+      "(D) 15.5"
+    ],
+    "correctOption": "A",
+    "solution": "Parentheses evaluate first (`8 + 3.0 = 11.0`), then division (`15.0 / 4 = 3.75`), and finally addition (`3.75 + 11.0 = 14.75`). Correct option: **(A) 14.75**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "print(15.0 / 4 + (8 + 3.0))",
+    "expectedStdout": "14.75"
+  },
+  {
+    "id": "cs12-ch01-26",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Arithmetic Operator Precedence (*, /, %)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "What will `print(4 + 3 * 5 / 3 - 5 % 2)` evaluate to in Python?",
+    "options": [
+      "(A) 8.5",
+      "(B) 8.0",
+      "(C) 10.2",
+      "(D) 10.0"
+    ],
+    "correctOption": "B",
+    "solution": "`*`, `/`, and `%` have equal precedence and evaluate left-to-right: `3 * 5 = 15`, `15 / 3 = 5.0`, `5 % 2 = 1`; then `4 + 5.0 - 1 = 8.0`. Correct option: **(B) 8.0**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "print(4 + 3 * 5 / 3 - 5 % 2)",
+    "expectedStdout": "8.0"
+  },
+  {
+    "id": "cs12-ch01-27",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Left-to-Right Associativity of * and /",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "What will be the output of `print(16 * 5 / 4 * 2 / 5 - 8)`?",
+    "options": [
+      "(A) -3.33",
+      "(B) 6.0",
+      "(C) 0.0",
+      "(D) -13.33"
+    ],
+    "correctOption": "C",
+    "solution": "`*` and `/` associate left-to-right: `16*5 = 80`, `80/4 = 20.0`, `20.0*2 = 40.0`, `40.0/5 = 8.0`, and `8.0 - 8 = 0.0`. Correct option: **(C) 0.0**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "print(16 * 5 / 4 * 2 / 5 - 8)",
+    "expectedStdout": "0.0"
+  },
+  {
+    "id": "cs12-ch01-28",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Precedence of **, /, and //",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "What will be the output of `print(6 + 5 / 4**2 // 5 + 8)`?",
+    "options": [
+      "(A) -14.0",
+      "(B) 14.0",
+      "(C) 14",
+      "(D) -14"
+    ],
+    "correctOption": "B",
+    "solution": "`4**2 = 16`, then `5 / 16 = 0.3125`, then `0.3125 // 5 = 0.0`, and finally `6 + 0.0 + 8 = 14.0`. Correct option: **(B) 14.0**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "print(6 + 5 / 4**2 // 5 + 8)",
+    "expectedStdout": "14.0"
+  },
+  {
+    "id": "cs12-ch01-29",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Precedence of **, %, and *",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "What will be the output of `print(14 % 3**2 * 4)`?",
+    "options": [
+      "(A) 16",
+      "(B) 64",
+      "(C) 20",
+      "(D) 256"
+    ],
+    "correctOption": "C",
+    "solution": "`3**2 = 9`, then `14 % 9 = 5`, then `5 * 4 = 20`. Correct option: **(C) 20**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "print(14 % 3**2 * 4)",
+    "expectedStdout": "20"
+  },
+  {
+    "id": "cs12-ch01-30",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Logical Operator Precedence (not > and > or)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2023 Main",
+      "2023 Comp"
+    ],
+    "questionText": "What will the Python expression `7 < 4 or 6 > 3 and not 10 == 10 or 17 > 4` evaluate to?",
+    "options": [
+      "(A) True",
+      "(B) False",
+      "(C) NONE",
+      "(D) NULL"
+    ],
+    "correctOption": "A",
+    "solution": "Evaluating relational ops gives `False or True and not True or True`. `not True` is `False`, `True and False` is `False`, and `False or False or True` evaluates to `True`. (Same `not > and > or` rule yields `True` for `not True and False or True` and `5<10 and 12>7 or not 7>4`.) Correct option: **(A) True**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "print(7 < 4 or 6 > 3 and not 10 == 10 or 17 > 4)",
+    "expectedStdout": "True"
+  },
+  {
+    "id": "cs12-ch01-31",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Logical Expression Evaluating to False",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "What will be the output of `print(19 < 11 and 29 > 19 or not 75 > 30)`?",
+    "options": [
+      "(A) True",
+      "(B) False",
+      "(C) Null",
+      "(D) No output"
+    ],
+    "correctOption": "B",
+    "solution": "`19 < 11` is `False`, `29 > 19` is `True`, `not (75 > 30)` is `False`. Thus `False and True or False` evaluates to `False`. Correct option: **(B) False**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "print(19 < 11 and 29 > 19 or not 75 > 30)",
+    "expectedStdout": "False"
+  },
+  {
+    "id": "cs12-ch01-32",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Short-Circuiting & Truthy Evaluation with and",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "Which of the following expressions in Python evaluates to the boolean value `True`?",
+    "options": [
+      "(A) 2 > 3 and 2 < 3",
+      "(B) 3 > 1 and 2",
+      "(C) 3 > 1 and 3 > 2",
+      "(D) 3 > 1 and 3 < 2"
+    ],
+    "correctOption": "C",
+    "solution": "`3 > 1 and 3 > 2` evaluates to `True`. Note that `3 > 1 and 2` returns the integer `2` (last evaluated operand), not `True`. Correct option: **(C) 3 > 1 and 3 > 2**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "print((3 > 1 and 3 > 2) is True, 3 > 1 and 2)",
+    "expectedStdout": "True 2"
+  },
+  {
+    "id": "cs12-ch01-33",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Identity Operator (is)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Comp",
+      "2025 Main"
+    ],
+    "questionText": "Which operator evaluates to `True` if variables on both sides point to the exact same memory location (identity) and `False` otherwise?",
+    "options": [
+      "(A) is",
+      "(B) is not",
+      "(C) in",
+      "(D) not in"
+    ],
+    "correctOption": "A",
+    "solution": "The identity operator `is` compares object memory identities (`id(x) == id(y)`), whereas `in` / `not in` are membership operators. Correct option: **(A) is**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-34",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "print() with sep and end Keyword Arguments",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "What will be the output of `print(\"X\"*2, \"Y\", end=2*\"X\", sep=\"#\")`?",
+    "options": [
+      "(A) Error",
+      "(B) YY#XX",
+      "(C) XXYY#",
+      "(D) XX#YXX"
+    ],
+    "correctOption": "D",
+    "solution": "`\"X\"*2` is `\"XX\"`, joined with `\"Y\"` using `sep=\"#\"` to form `\"XX#Y\"`, followed by `end=\"XX\"`, producing `XX#YXX`. Correct option: **(D) XX#YXX**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ],
+    "codeSnippet": "print(\"X\"*2, \"Y\", end=2*\"X\", sep=\"#\")",
+    "expectedStdout": "XX#YXX"
+  },
+  {
+    "id": "cs12-ch01-35",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Invalid Keyword/Positional Argument Order in print()",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "Identify the **invalid** Python statement out of the following options:",
+    "options": [
+      "(A) print(\"A\", 10, end=\"*\")",
+      "(B) print(\"A\", sep=\"*\", 10)",
+      "(C) print(\"A\", 10, sep=\"*\")",
+      "(D) print(\"A\" * 10)"
+    ],
+    "correctOption": "B",
+    "solution": "In Python, positional arguments (`10`) cannot appear after keyword arguments (`sep=\"*\"`); `print(\"A\", sep=\"*\", 10)` raises a `SyntaxError`. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "print(\"A\", sep=\"*\", 10)"
+  },
+  {
+    "id": "cs12-ch01-36",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "break Statement in Nested Loops",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP"
+    ],
+    "questionText": "State True or False: In a Python program, if a `break` statement is given inside a nested loop, it terminates the execution of all loops in one go.",
+    "options": [
+      "(A) True",
+      "(B) False"
+    ],
+    "correctOption": "B",
+    "solution": "A `break` statement terminates only the **innermost** enclosing loop; outer loops continue executing normally. Correct option: **(B) False**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-37",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "String Immutability & Missing append() Method",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2023 Comp"
+    ],
+    "questionText": "Which statement raises an error in:\n```python\nS = \"Happy\"         # Statement 1\nprint(S * 2)        # Statement 2\nS += \"Independence\" # Statement 3\nS.append(\"Day\")     # Statement 4\nprint(S)            # Statement 5\n```",
+    "options": [
+      "(A) Statement 2",
+      "(B) Statement 3",
+      "(C) Statement 4",
+      "(D) Statement 3 and 4"
+    ],
+    "correctOption": "C",
+    "solution": "Strings are immutable and do not have an `append()` method (`S.append(\"Day\")` raises `AttributeError`). Similarly, item assignment `S[0] = \"@\"` raises `TypeError`. Correct option: **(C) Statement 4**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "S = \"Happy\"\nS += \"Independence\"\nS.append(\"Day\")"
+  },
+  {
+    "id": "cs12-ch01-38",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "String Slicing Concatenation (MISSISSIPPI)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "What will be the output of:\n```python\nmyStr = \"MISSISSIPPI\"\nprint(myStr[:4] + \"#\" + myStr[-5:])\n```",
+    "options": [
+      "(A) MISSI#SIPPI",
+      "(B) MISS#SIPPI",
+      "(C) MISS#IPPIS",
+      "(D) MISSI#IPPIS"
+    ],
+    "correctOption": "B",
+    "solution": "`myStr[:4]` gives `\"MISS\"` (indices 0–3) and `myStr[-5:]` gives the last 5 characters `\"SIPPI\"`, yielding `MISS#SIPPI`. Correct option: **(B) MISS#SIPPI**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "myStr = \"MISSISSIPPI\"\nprint(myStr[:4] + \"#\" + myStr[-5:])",
+    "expectedStdout": "MISS#SIPPI"
+  },
+  {
+    "id": "cs12-ch01-39",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Reverse String Slicing (Game[-6::-1])",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "What will be the output of:\n```python\nGame = \"World Cup 2023\"\nprint(Game[-6::-1])\n```",
+    "options": [
+      "(A) CdrW",
+      "(B) ce o",
+      "(C) puC dlroW",
+      "(D) Error"
+    ],
+    "correctOption": "C",
+    "solution": "Index `-6` is `\"p\"` in `\"Cup\"`. Slicing backwards with step `-1` to the start reverses `\"World Cup\"` to `puC dlroW`. Correct option: **(C) puC dlroW**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "Game = \"World Cup 2023\"\nprint(Game[-6::-1])",
+    "expectedStdout": "puC dlroW"
+  },
+  {
+    "id": "cs12-ch01-40",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Negative Step String Slicing (Soft Skills)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\ns = \"Soft Skills\"\nprint(s[-3::-3])\n```",
+    "options": [
+      "(A) lSf",
+      "(B) Stkl",
+      "(C) StKi",
+      "(D) l"
+    ],
+    "correctOption": "A",
+    "solution": "Index `-3` is `\"l\"` (index 8). Stepping by `-3` visits indices 8 (`\"l\"`), 5 (`\"S\"`), and 2 (`\"f\"`), printing `lSf`. Correct option: **(A) lSf**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "s = \"Soft Skills\"\nprint(s[-3::-3])",
+    "expectedStdout": "lSf"
+  },
+  {
+    "id": "cs12-ch01-41",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Negative Stop Index Slicing (STRING[:-3])",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "Which of the following statements returns the substring `\"STR\"` (the first 3 characters) from `\"STRING\"`?",
+    "options": [
+      "(A) \"STRING\"[:-3]",
+      "(B) \"STRING\"[-3::-1]",
+      "(C) \"STRING\"[3:]",
+      "(D) \"STRING\".startswith(3)"
+    ],
+    "correctOption": "A",
+    "solution": "`\"STRING\"[:-3]` slices from index `0` up to (excluding) index `-3` (`\"I\"`), returning `\"STR\"`. Correct option: **(A) \"STRING\"[:-3]**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "print(\"STRING\"[:-3])",
+    "expectedStdout": "STR"
+  },
+  {
+    "id": "cs12-ch01-42",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "String find(sub, start)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "Identify the output of:\n```python\ns = \"an apple. a toy.\"\ns = s.find('a', 2)\nprint(s)\n```",
+    "options": [
+      "(A) 0",
+      "(B) 1",
+      "(C) 3",
+      "(D) 'a'"
+    ],
+    "correctOption": "C",
+    "solution": "`find('a', 2)` searches starting from index `2` (`' '`). The next `'a'` is at index `3` (start of `'apple'`). Correct option: **(C) 3**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "s = 'an apple. a toy.'\ns = s.find('a', 2)\nprint(s)",
+    "expectedStdout": "3"
+  },
+  {
+    "id": "cs12-ch01-43",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "String replace(), capitalize(), and strip()",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp",
+      "2024-25 SQP",
+      "2026 Main"
+    ],
+    "questionText": "What is the output of:\n```python\nprint(\"PYTHONPROGRAM\".replace(\"PY\", \"#\"))\nprint(\"the Truth\".capitalize())\nprint(\"text#next\".strip(\"t\"))\n```",
+    "options": [
+      "(A) #THONPROGRAM, The truth, ext#nex",
+      "(B) #THON#ROGRAM, The Truth, ext#next",
+      "(C) #THONPROGRAM, The Truth, ex#nex",
+      "(D) ##THON#ROGRAM, THE TRUTH, text#nex"
+    ],
+    "correctOption": "A",
+    "solution": "`replace('PY', '#')` replaces the exact substring `'PY'` -> `#THONPROGRAM`; `capitalize()` uppercases index 0 and lowercases the rest -> `The truth`; `strip('t')` removes leading and trailing `'t'` only -> `ext#nex`. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "print(\"PYTHONPROGRAM\".replace(\"PY\", \"#\"))\nprint(\"the Truth\".capitalize())\nprint(\"text#next\".strip(\"t\"))",
+    "expectedStdout": "#THONPROGRAM\nThe truth\next#nex"
+  },
+  {
+    "id": "cs12-ch01-44",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "String split() Return Type & Consecutive Delimiters",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP",
+      "2025 Comp",
+      "2025-26 SQP",
+      "2026-27 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\nMsg = \"programming is amazing\"\nprint(Msg.split(\"m\"))\n```",
+    "options": [
+      "(A) ['progra', '', 'ing is a', 'azing']",
+      "(B) ['progra', 'ming is a', 'azing']",
+      "(C) ('progra', '', 'ing is amazing')",
+      "(D) ['program', 'ing is a', 'zing']"
+    ],
+    "correctOption": "A",
+    "solution": "`split(sep)` always returns a **list** and omits the delimiter. Consecutive delimiters (`'mm'` in `'programming'`) produce an empty string `''` between them. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "Msg = \"programming is amazing\"\nprint(Msg.split(\"m\"))",
+    "expectedStdout": "['progra', '', 'ing is a', 'azing']"
+  },
+  {
+    "id": "cs12-ch01-45",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "String split(sep, maxsplit)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "Select the correct output of:\n```python\nS = \"Amrit Mahotsav @ 75\"\nA = S.split(\" \", 2)\nprint(A)\n```",
+    "options": [
+      "(A) ('Amrit', 'Mahotsav', '@', '75')",
+      "(B) ['Amrit', 'Mahotsav', '@ 75']",
+      "(C) ('Amrit', 'Mahotsav', '@ 75')",
+      "(D) ['Amrit', 'Mahotsav', '@', '75']"
+    ],
+    "correctOption": "B",
+    "solution": "`maxsplit=2` performs at most 2 splits on `' '`, leaving the remainder `'@ 75'` intact as the 3rd list element. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "S = \"Amrit Mahotsav @ 75\"\nA = S.split(\" \", 2)\nprint(A)",
+    "expectedStdout": "['Amrit', 'Mahotsav', '@ 75']"
+  },
+  {
+    "id": "cs12-ch01-46",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Nested List & String Indexing",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\nL = [\"India\", \"Incredible\", \"Bharat\"]\nprint(L[1][0] + L[2][-1])\n```",
+    "options": [
+      "(A) IT",
+      "(B) it",
+      "(C) It",
+      "(D) iT"
+    ],
+    "correctOption": "C",
+    "solution": "`L[1][0]` is `\"I\"` (first char of `\"Incredible\"`) and `L[2][-1]` is `\"t\"` (last char of `\"Bharat\"`), concatenating to `It`. Correct option: **(C) It**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "L = [\"India\", \"Incredible\", \"Bharat\"]\nprint(L[1][0] + L[2][-1])",
+    "expectedStdout": "It"
+  },
+  {
+    "id": "cs12-ch01-47",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "List Reverse Slicing (L[::-1])",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "What will be the output of:\n```python\nL = [\"TIC\", \"TAC\"]\nprint(L[::-1])\n```",
+    "options": [
+      "(A) ['CIT', 'CAT']",
+      "(B) ['TIC', 'TAC']",
+      "(C) ['CAT', 'CIT']",
+      "(D) ['TAC', 'TIC']"
+    ],
+    "correctOption": "D",
+    "solution": "`L[::-1]` reverses the order of elements in the list without reversing the characters inside each string: `['TAC', 'TIC']`. Correct option: **(D)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ],
+    "codeSnippet": "L = [\"TIC\", \"TAC\"]\nprint(L[::-1])",
+    "expectedStdout": "['TAC', 'TIC']"
+  },
+  {
+    "id": "cs12-ch01-48",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "List extend() vs append()",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "What will be the output of:\n```python\nL = [\"A\", \"B\"]\nS = [\"C\", \"D\"]\nL.extend(S)\nprint(L)\n```",
+    "options": [
+      "(A) ['A', 'B', 'C', 'D']",
+      "(B) ['A', 'B', 'CD']",
+      "(C) ['A', 'B', ['CD']]",
+      "(D) ['A', 'B', ['C', 'D']]"
+    ],
+    "correctOption": "A",
+    "solution": "`L.extend(S)` unpacks and appends each element of `S` individually to `L`, producing a flat list `['A', 'B', 'C', 'D']` (whereas `append(S)` would nest `['C', 'D']`). Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "L = [\"A\", \"B\"]\nS = [\"C\", \"D\"]\nL.extend(S)\nprint(L)",
+    "expectedStdout": "['A', 'B', 'C', 'D']"
+  },
+  {
+    "id": "cs12-ch01-49",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "List remove(x) Behavior",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "What does the `list.remove(x)` method do in Python?",
+    "options": [
+      "(A) Removes the element at index x from the list",
+      "(B) Removes the first occurrence of value x from the list",
+      "(C) Removes all occurrences of value x from the list",
+      "(D) Removes the last occurrence of value x from the list"
+    ],
+    "correctOption": "B",
+    "solution": "`list.remove(x)` searches by value and deletes only the **first** matching occurrence of `x` (raising `ValueError` if absent). Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-50",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "List Built-in Functions: sum() & Invalid length()",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main",
+      "2023 Comp"
+    ],
+    "questionText": "Which built-in function returns the sum of all numeric elements of a list (and note that `length()` is NOT a valid list method)?",
+    "options": [
+      "(A) count()",
+      "(B) sum()",
+      "(C) total()",
+      "(D) add()"
+    ],
+    "correctOption": "B",
+    "solution": "`sum(L)` computes the arithmetic sum of numeric elements in list `L`. (Python uses `len(L)`, not `length()`.) Correct option: **(B) sum()**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "print(sum([10, 20, 30]))",
+    "expectedStdout": "60"
+  },
+  {
+    "id": "cs12-ch01-51",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Invalid Sequence Concatenation (List + String / Tuple + List)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Comp",
+      "2026 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "If `L` is an empty list `[]`, which of the following expressions is **invalid** and raises a `TypeError`?",
+    "options": [
+      "(A) L + 'Hello'",
+      "(B) L + []",
+      "(C) L + [2]",
+      "(D) L * 2"
+    ],
+    "correctOption": "A",
+    "solution": "The `+` operator requires both operands to be the same sequence type; concatenating a list with a string (`L + 'Hello'`) or a tuple with a list (`t + l`) raises `TypeError`. Correct option: **(A) L + 'Hello'**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "L = []\nL + 'Hello'"
+  },
+  {
+    "id": "cs12-ch01-52",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Tuple Rebinding with += (Identity vs Equality)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\ntuple1 = (1, 2, 3)\ntuple2 = tuple1\ntuple1 += (4,)\nprint(tuple1 == tuple2)\n```",
+    "options": [
+      "(A) True",
+      "(B) False",
+      "(C) tuple1",
+      "(D) Error"
+    ],
+    "correctOption": "B",
+    "solution": "Because tuples are immutable, `tuple1 += (4,)` creates a brand-new tuple `(1, 2, 3, 4)` and rebinds `tuple1`, leaving `tuple2` as `(1, 2, 3)`. Thus `tuple1 == tuple2` is `False`. Correct option: **(B) False**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "tuple1 = (1, 2, 3)\ntuple2 = tuple1\ntuple1 += (4,)\nprint(tuple1 == tuple2)",
+    "expectedStdout": "False"
+  },
+  {
+    "id": "cs12-ch01-53",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Tuple Creation from String & Single-Element Tuple Concatenation",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "What will be the output of:\n```python\nt = tuple('tuple')\nt2 = t[2],\nt += t2\nprint(t)\n```",
+    "options": [
+      "(A) ('tuple')",
+      "(B) ('tuple', 'p')",
+      "(C) ('t', 'u', 'p', 'l', 'e', 'p')",
+      "(D) ('t', 'u', 'p', 'l', 'e')"
+    ],
+    "correctOption": "C",
+    "solution": "`tuple('tuple')` unpacks characters into `('t', 'u', 'p', 'l', 'e')`. The trailing comma makes `t2 = ('p',)`, so `t += t2` produces `('t', 'u', 'p', 'l', 'e', 'p')`. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "t = tuple('tuple')\nt2 = t[2],\nt += t2\nprint(t)",
+    "expectedStdout": "('t', 'u', 'p', 'l', 'e', 'p')"
+  },
+  {
+    "id": "cs12-ch01-54",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Dictionary Creation, Merging (update) & Deleting Keys (del)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2023-24 SQP",
+      "2024 Main",
+      "2025 Comp"
+    ],
+    "questionText": "Given `D1 = {1: 'a', 2: 'b'}`, which of the following statements is **incorrect** and will result in a `SyntaxError`?",
+    "options": [
+      "(A) D1.get(1)",
+      "(B) D1.get(3)",
+      "(C) D1.del(1)",
+      "(D) D1.clear()"
+    ],
+    "correctOption": "C",
+    "solution": "`del` is a Python keyword statement (`del D1[1]`), not a dictionary method, so `D1.del(1)` raises `SyntaxError`. (`D1.get(3)` safely returns `None`; `dict_exam.update(dict_result)` merges dicts; `g = dict{}` is also invalid syntax.) Correct option: **(C) D1.del(1)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "D1 = {1: 'a', 2: 'b'}\nD1.del(1)"
+  },
+  {
+    "id": "cs12-ch01-55",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Dictionary get() with Default Fallback",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\nmy_dict = {\"name\": \"Alicia\", \"age\": 27, \"city\": \"DELHI\"}\nprint(my_dict.get(\"profession\", \"Not Specified\"))\n```",
+    "options": [
+      "(A) Alicia",
+      "(B) DELHI",
+      "(C) None",
+      "(D) Not Specified"
+    ],
+    "correctOption": "D",
+    "solution": "Since `\"profession\"` is not a key in `my_dict`, `get()` returns the provided default value `\"Not Specified\"` instead of raising `KeyError`. Correct option: **(D) Not Specified**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ],
+    "codeSnippet": "my_dict = {\"name\": \"Alicia\", \"age\": 27, \"city\": \"DELHI\"}\nprint(my_dict.get(\"profession\", \"Not Specified\"))",
+    "expectedStdout": "Not Specified"
+  },
+  {
+    "id": "cs12-ch01-56",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Dictionary fromkeys() Method",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "What will be the output of:\n```python\nK = ('A', 'B')\nV = 'TEST'\nD = dict.fromkeys(K, V)\nprint(D)\n```",
+    "options": [
+      "(A) {'A': 'TEST', 'B': None}",
+      "(B) {'A': None, 'B': 'TEST'}",
+      "(C) {'A': 'TEST', 'B': 'TEST'}",
+      "(D) Error"
+    ],
+    "correctOption": "C",
+    "solution": "`dict.fromkeys(K, V)` creates a new dictionary assigning the same value `V` (`'TEST'`) to every key in `K`. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "K = ('A', 'B')\nV = 'TEST'\nD = dict.fromkeys(K, V)\nprint(D)",
+    "expectedStdout": "{'A': 'TEST', 'B': 'TEST'}"
+  },
+  {
+    "id": "cs12-ch01-57",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Dictionary clear(), Membership (in), and Key Iteration",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main",
+      "2026 Main",
+      "2026 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\nD1 = {\"Pen\": 12, \"Pencil\": 6, \"Scale\": 5, \"InkPen\": 20}\nprint(12 in D1)\n```",
+    "options": [
+      "(A) False",
+      "(B) Error",
+      "(C) None",
+      "(D) True"
+    ],
+    "correctOption": "A",
+    "solution": "The `in` operator on a dictionary checks only **keys**, not values. `12` is a value, not a key, so `12 in D1` returns `False`. (Similarly, `for k in D:` iterates over keys, and `D.clear()` empties `D` to `{}` without deleting the variable.) Correct option: **(A) False**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "D1 = {\"Pen\": 12, \"Pencil\": 6, \"Scale\": 5, \"InkPen\": 20}\nprint(12 in D1)",
+    "expectedStdout": "False"
+  },
+  {
+    "id": "cs12-ch01-58",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "statistics.mode() Standard Library Function",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "Predict the output of:\n```python\nimport statistics as s\nprint(s.mode([10, 20, 10, 30, 10, 20, 30]))\n```",
+    "options": [
+      "(A) 30",
+      "(B) 20",
+      "(C) 10",
+      "(D) 18.57"
+    ],
+    "correctOption": "C",
+    "solution": "`10` occurs 3 times (highest frequency), so `statistics.mode()` returns `10`. Correct option: **(C) 10**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "import statistics as s\nprint(s.mode([10, 20, 10, 30, 10, 20, 30]))",
+    "expectedStdout": "10"
+  },
+  {
+    "id": "cs12-ch01-59",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Assertion-Reason: String upper() & Immutability",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "Assertion (A): The `upper()` method in Python returns a string with all lowercase letters of the given string converted to uppercase.\nReason (R): Strings are mutable objects in Python.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "C",
+    "solution": "`upper()` indeed returns a new uppercase copy of the string, so (A) is true; however, strings are **immutable** in Python, so (R) is false. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch01-60",
+    "chapterId": "ch01-python-revision",
+    "unit": "Unit I",
+    "topic": "Assertion-Reason: List Mutability vs Immutable Rebinding",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP"
+    ],
+    "questionText": "Assertion (A): List is an immutable data type.\nReason (R): When an attempt is made to update the value of an immutable variable, the old variable is destroyed and a new variable is created by the same name in memory.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "D",
+    "solution": "Lists are **mutable**, so (A) is false. Reassigning an immutable variable creates a new object bound to the same name, so (R) is true. Correct option: **(D)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ]
+  }
+]

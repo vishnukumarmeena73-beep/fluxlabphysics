@@ -1,0 +1,664 @@
+[
+  {
+    "id": "cs12-ch05-01",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Stack Principle (LIFO vs FIFO)",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "Assertion (A): In Python, a stack can be implemented using a list.\nReason (R): A stack is an ordered linear list of elements that works on the principle of First In First Out (FIFO).",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "C",
+    "solution": "Python lists naturally implement stacks via `append()` and `pop()`, so **(A) is true**. A stack follows **LIFO (Last In First Out)**, not FIFO (which describes a Queue), so **(R) is false**. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-02",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Stack Principle (LIFO)",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "Assertion (A): A stack is a LIFO structure.\nReason (R): Any new element pushed into the stack always gets positioned at the index after the last existing element in the stack.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "A",
+    "solution": "Both statements are true, and pushing each new element at the top (after the last existing element) ensures it is the first element removed on `pop()`, which directly establishes the LIFO property. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-03",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Push vs Pop Operations",
+    "questionType": "stack_code",
+    "marks": 2,
+    "years": [
+      "2022 Comp (Term 2)"
+    ],
+    "questionText": "Differentiate between Push and Pop operations in the context of stacks.",
+    "codeSnippet": "stack = [10, 20]\nstack.append(30)   # Push\nprint('After Push:', stack)\ntop = stack.pop()  # Pop\nprint('Popped:', top, '| Stack:', stack)",
+    "expectedStdout": "After Push: [10, 20, 30]\nPopped: 30 | Stack: [10, 20]",
+    "solution": "**Push** inserts a new element at the top of the stack (using `list.append(item)` in Python) and can cause *Overflow* in fixed-size stacks. **Pop** removes and returns the topmost element from the stack (using `list.pop()` in Python) and causes *Underflow* if the stack is empty.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct definition/behaviour of Push (insertion at top / append)"
+      },
+      {
+        "mark": "1M",
+        "point": "Correct definition/behaviour of Pop (deletion from top / pop)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-04",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "LIFO Order & List pop()",
+    "questionType": "stack_code",
+    "marks": 2,
+    "years": [
+      "2022 Main (Term 2)"
+    ],
+    "questionText": "“Stack is a linear data structure which follows a particular order in which the operations are performed.” What is the order in which the operations are performed in a Stack? Name the List method available in Python used to remove the last element from a list-implemented stack, and write an example using Python statements.",
+    "codeSnippet": "S = [10, 20, 30, 40]\nremoved = S.pop()\nprint('Removed:', removed, '| Remaining:', S)",
+    "expectedStdout": "Removed: 40 | Remaining: [10, 20, 30]",
+    "solution": "A Stack follows **LIFO (Last In First Out)** order. Python's `pop()` list method removes and returns the last element from a list-implemented stack (e.g., `S = [10, 20, 30, 40]; S.pop()` removes `40`).",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "LIFO (Last In First Out)"
+      },
+      {
+        "mark": "½M",
+        "point": "Correct list method: pop()"
+      },
+      {
+        "mark": "1M",
+        "point": "Valid Python example removing last element via pop()"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-05",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "String Filter Stack (No Vowels)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2022 Main (Term 2)"
+    ],
+    "questionText": "Write a user-defined function `PushNV(N)` that accepts a list of strings `N` and pushes all strings containing no vowels into a stack list named `NoVowel`. Write a program to input 5 words into list `All`, call `PushNV(All)`, and pop each word from `NoVowel` displaying the popped word, followed by `'EmptyStack'` when empty.\nExample: `All = ['DRY', 'LIKE', 'RHYTHM', 'WORK', 'GYM']` → Output: `GYM RHYTHM DRY EmptyStack`.",
+    "codeSnippet": "NoVowel = []\n\ndef PushNV(N):\n    for word in N:\n        if not any(ch in 'AEIOUaeiou' for ch in word):\n            NoVowel.append(word)\n\n# Driver with CBSE sample data\nAll = ['DRY', 'LIKE', 'RHYTHM', 'WORK', 'GYM']\nPushNV(All)\nwhile NoVowel:\n    print(NoVowel.pop(), end=' ')\nprint('EmptyStack')",
+    "expectedStdout": "GYM RHYTHM DRY EmptyStack",
+    "solution": "`PushNV(N)` checks each word for absence of vowels (`AEIOUaeiou`) and appends qualifying words to `NoVowel`. The driver pops elements in LIFO order and prints `EmptyStack` once empty.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct vowel-absence check for each word in N"
+      },
+      {
+        "mark": "½M",
+        "point": "Pushing qualifying words into NoVowel using append()"
+      },
+      {
+        "mark": "1M",
+        "point": "Popping and displaying elements in LIFO order"
+      },
+      {
+        "mark": "½M",
+        "point": "Displaying 'EmptyStack' when stack becomes empty"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-06",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Numeric Filter Stack (Divisible by 3 or 5)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2022 Main (Term 2)"
+    ],
+    "questionText": "(OR) Write a user-defined function `Push3_5(N)` that accepts a list of integers `N` and pushes all integers divisible by 3 or 5 into a stack `Only3_5`. Pop and display each integer from `Only3_5` and display `'StackEmpty'` when empty.\nExample: `NUM = [10, 6, 14, 18, 30]` → Output: `30 18 6 10 StackEmpty`.",
+    "codeSnippet": "Only3_5 = []\n\ndef Push3_5(N):\n    for x in N:\n        if x % 3 == 0 or x % 5 == 0:\n            Only3_5.append(x)\n\nNUM = [10, 6, 14, 18, 30]\nPush3_5(NUM)\nwhile Only3_5:\n    print(Only3_5.pop(), end=' ')\nprint('StackEmpty')",
+    "expectedStdout": "30 18 6 10 StackEmpty",
+    "solution": "`Push3_5(N)` filters integers satisfying `x % 3 == 0 or x % 5 == 0` into `Only3_5`, then pops and prints them in LIFO order followed by `StackEmpty`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Divisibility condition (x % 3 == 0 or x % 5 == 0)"
+      },
+      {
+        "mark": "½M",
+        "point": "Pushing matching numbers onto Only3_5"
+      },
+      {
+        "mark": "1M",
+        "point": "Popping and printing each element in LIFO order"
+      },
+      {
+        "mark": "½M",
+        "point": "Printing 'StackEmpty' when stack is empty"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-07",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "String Filter Stack (Contains 'A')",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2022 Comp (Term 2)"
+    ],
+    "questionText": "Write separate user-defined functions: (i) `PUSH(N)` accepting a list of names `N` and pushing only names containing `'A'` into stack `OnlyA`; (ii) `POPA(OnlyA)` popping and displaying each name, printing `'EMPTY'` when empty.\nExample: `['ANKITA', 'NITISH', 'ANWAR', 'DIMPLE', 'HARKIRAT']` → `HARKIRAT ANWAR ANKITA EMPTY`.",
+    "codeSnippet": "OnlyA = []\n\ndef PUSH(N):\n    for name in N:\n        if 'A' in name:\n            OnlyA.append(name)\n\ndef POPA(OnlyA):\n    while OnlyA:\n        print(OnlyA.pop(), end=' ')\n    print('EMPTY')\n\nPUSH(['ANKITA', 'NITISH', 'ANWAR', 'DIMPLE', 'HARKIRAT'])\nPOPA(OnlyA)",
+    "expectedStdout": "HARKIRAT ANWAR ANKITA EMPTY",
+    "solution": "`PUSH(N)` appends names containing `'A'` to `OnlyA`. `POPA(OnlyA)` pops until empty and prints `'EMPTY'`.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "PUSH(N): iterating N, checking 'A' in name, appending to OnlyA"
+      },
+      {
+        "mark": "1½M",
+        "point": "POPA(OnlyA): popping & displaying in LIFO order + 'EMPTY' on underflow"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-08",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Even Numbers Stack",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2022 Comp (Term 2)",
+      "2024-25 SQP"
+    ],
+    "questionText": "Write user-defined functions: (i) `pushEven(N)` accepting a list of integers `N` and pushing even numbers into stack `EVEN`; (ii) `popEven(EVEN)` popping and displaying each integer, printing `'Stack Empty'` when empty.\nExample: `[10, 5, 3, 8, 15, 4]` → `4 8 10 Stack Empty`.",
+    "codeSnippet": "EVEN = []\n\ndef pushEven(N):\n    for num in N:\n        if num % 2 == 0:\n            EVEN.append(num)\n\ndef popEven(EVEN):\n    while EVEN:\n        print(EVEN.pop(), end=' ')\n    print('Stack Empty')\n\npushEven([10, 5, 3, 8, 15, 4])\npopEven(EVEN)",
+    "expectedStdout": "4 8 10 Stack Empty",
+    "solution": "`pushEven(N)` checks `num % 2 == 0` and appends even values to `EVEN`. `popEven(EVEN)` pops and prints each value in reverse order before printing `'Stack Empty'`.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "pushEven(N): loop, even check (num % 2 == 0), append to stack"
+      },
+      {
+        "mark": "1½M",
+        "point": "popEven(EVEN): while loop with pop(), display, and 'Stack Empty' message"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-09",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Nested List Record Stack (Customer / Goa)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "A list contains customer records `[Customer_name, Phone_number, City]`. Write functions on stack `status`: (i) `Push_element(Cust)` to push `[Customer_name, Phone_number]` for customers living in `'Goa'`; (ii) `Pop_element()` to pop and display objects, printing `'Stack Empty'` when empty.",
+    "codeSnippet": "status = []\n\ndef Push_element(cust_list):\n    for rec in cust_list:\n        if rec[2] == 'Goa':\n            status.append([rec[0], rec[1]])\n\ndef Pop_element():\n    while status:\n        print(status.pop())\n    print('Stack Empty')\n\ndata = [\n    ['Gurdas', '9999999999', 'Goa'],\n    ['Julee', '8888888888', 'Mumbai'],\n    ['Murugan', '7777777777', 'Cochin'],\n    ['Ashmit', '1010101010', 'Goa']\n]\nPush_element(data)\nPop_element()",
+    "expectedStdout": "['Ashmit', '1010101010']\n['Gurdas', '9999999999']\nStack Empty",
+    "solution": "`Push_element()` checks `rec[2] == 'Goa'` and pushes `[rec[0], rec[1]]` onto `status`. `Pop_element()` pops each pair in LIFO order and prints `'Stack Empty'` once exhausted.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "Push_element(): filtering City == 'Goa' and pushing [name, phone]"
+      },
+      {
+        "mark": "1½M",
+        "point": "Pop_element(): popping & displaying until empty + 'Stack Empty'"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-10",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Dictionary Filter Stack (Stationery Price > 75)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "(OR) Write a function `Push(SItem)` where `SItem` is a dictionary `{Sname: price}`. Push names of items with price > 75 into a stack and display the count of elements pushed.\nExample: `{'Pen': 106, 'Pencil': 59, 'Notebook': 80, 'Eraser': 25}` → count is `2`.",
+    "codeSnippet": "stack = []\n\ndef Push(SItem):\n    for name, price in SItem.items():\n        if price > 75:\n            stack.append(name)\n    print('The count of elements in the stack is', len(stack))\n\nPush({'Pen': 106, 'Pencil': 59, 'Notebook': 80, 'Eraser': 25})",
+    "expectedStdout": "The count of elements in the stack is 2",
+    "solution": "Iterating over `SItem.items()`, every key whose value exceeds `75` is appended to `stack`, followed by displaying `len(stack)`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Iterating dictionary items and checking price > 75"
+      },
+      {
+        "mark": "1M",
+        "point": "Pushing item names onto stack using append()"
+      },
+      {
+        "mark": "1M",
+        "point": "Displaying exact count of pushed elements"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-11",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Nested List Record Stack (Hotel Delux)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "A list contains customer records `[Customer_name, Room_Type]`. Write functions on stack `Hotel`: (i) `Push_Cust(cust_list)` to push names of customers staying in `'Delux'` rooms; (ii) `Pop_Cust()` to pop and display names and print `'Underflow'` when empty.",
+    "codeSnippet": "Hotel = []\n\ndef Push_Cust(cust_list):\n    for name, room in cust_list:\n        if room == 'Delux':\n            Hotel.append(name)\n\ndef Pop_Cust():\n    while Hotel:\n        print(Hotel.pop())\n    print('Underflow')\n\nPush_Cust([['Siddarth', 'Delux'], ['Rahul', 'Standard'], ['Jerry', 'Delux']])\nPop_Cust()",
+    "expectedStdout": "Jerry\nSiddarth\nUnderflow",
+    "solution": "`Push_Cust()` pushes only names whose room type is `'Delux'` into `Hotel`. `Pop_Cust()` pops and prints in LIFO order and displays `'Underflow'` when empty.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "Push_Cust(): checking room == 'Delux' and appending customer name"
+      },
+      {
+        "mark": "1½M",
+        "point": "Pop_Cust(): popping & printing until empty + 'Underflow'"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-12",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Case-Insensitive Dictionary Stack (TATA Vehicles)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "(OR) Write a function `Push(Vehicle)` where `Vehicle` is a dictionary `{Car_Name: Maker}`. Push names of cars manufactured by `'TATA'` (case-insensitive: `'Tata'`, `'TaTa'`, etc.) onto a stack and display them in LIFO order.",
+    "codeSnippet": "VStack = []\n\ndef Push(Vehicle):\n    for car, maker in Vehicle.items():\n        if maker.upper() == 'TATA':\n            VStack.append(car)\n    while VStack:\n        print(VStack.pop())\n\nPush({'Santro': 'Hyundai', 'Nexon': 'TATA', 'Safari': 'Tata'})",
+    "expectedStdout": "Safari\nNexon",
+    "solution": "Normalising `maker.upper() == 'TATA'` handles all case variations (`TATA`, `Tata`, `TaTa`). Matching car names are appended to `VStack` and popped in LIFO order.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Case-insensitive check using .upper() == 'TATA' or .lower() == 'tata'"
+      },
+      {
+        "mark": "1M",
+        "point": "Pushing car names onto stack"
+      },
+      {
+        "mark": "1M",
+        "point": "Displaying stack elements in LIFO order"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-13",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Nested List Record Stack (University Fees > 100000)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "A list contains course records `[Course_name, Fees, Duration]`. Write user-defined functions on stack `Univ`: (i) `Push_element(courses)` to push `[Course_name, Fees, Duration]` where `Fees > 100000`; (ii) `Pop_element()` to pop and display each object, printing `'Underflow'` when empty.",
+    "codeSnippet": "Univ = []\n\ndef Push_element(courses):\n    for rec in courses:\n        if rec[1] > 100000:\n            Univ.append(rec)\n\ndef Pop_element():\n    while Univ:\n        print(Univ.pop())\n    print('Underflow')\n\nPush_element([['MCA', 200000, 3], ['MBA', 500000, 2], ['BBA', 80000, 3]])\nPop_element()",
+    "expectedStdout": "['MBA', 500000, 2]\n['MCA', 200000, 3]\nUnderflow",
+    "solution": "`Push_element()` checks `rec[1] > 100000` and pushes the qualifying course record onto `Univ`. `Pop_element()` pops and displays records in LIFO order.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "Push_element(): condition rec[1] > 100000 and append to Univ"
+      },
+      {
+        "mark": "1½M",
+        "point": "Pop_element(): LIFO pop loop and empty-stack handling"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-14",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Nested List Multi-Condition Stack (Travel)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2023-24 SQP"
+    ],
+    "questionText": "A nested list `NList` stores `[City, Country, distance_from_Delhi]`. Write functions on stack `travel`: (i) `Push_element(NList)` to push `[City, Country]` for cities NOT in `'India'` with distance `< 3500` km; (ii) `Pop_element()` to pop and display objects, printing `'Stack Empty'` when empty.",
+    "codeSnippet": "travel = []\n\ndef Push_element(NList):\n    for city, country, dist in NList:\n        if country != 'India' and dist < 3500:\n            travel.append([city, country])\n\ndef Pop_element():\n    while travel:\n        print(travel.pop())\n    print('Stack Empty')\n\nNList = [\n    ['New York', 'U.S.A.', 11734],\n    ['Naypyidaw', 'Myanmar', 3219],\n    ['Dubai', 'UAE', 2194],\n    ['London', 'England', 6693],\n    ['Gangtok', 'India', 1580],\n    ['Columbo', 'Sri Lanka', 3405]\n]\nPush_element(NList)\nPop_element()",
+    "expectedStdout": "['Columbo', 'Sri Lanka']\n['Dubai', 'UAE']\n['Naypyidaw', 'Myanmar']\nStack Empty",
+    "solution": "`Push_element(NList)` unpacks each triple, checks `country != 'India' and dist < 3500`, and pushes `[city, country]` to `travel`. `Pop_element()` pops and prints until empty.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "Push_element(): compound condition (country != 'India' and dist < 3500) + append [city, country]"
+      },
+      {
+        "mark": "1½M",
+        "point": "Pop_element(): LIFO pop & display + 'Stack Empty'"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-15",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "5-Digit Integer Filter Stack (BigNums)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "Consider a list `Nums` of random integers. Write functions on stack `BigNums`: (i) `PushBig()` pushing numbers with 5 or more digits into `BigNums`; (ii) `PopBig()` popping and displaying numbers, then displaying `'Stack Empty'` when empty.",
+    "codeSnippet": "Nums = [213, 10025, 167, 254923, 14, 1297653, 31498, 386, 92765]\nBigNums = []\n\ndef PushBig():\n    for n in Nums:\n        if abs(n) >= 10000:\n            BigNums.append(n)\n\ndef PopBig():\n    while BigNums:\n        print(BigNums.pop())\n    print('Stack Empty')\n\nPushBig()\nPopBig()",
+    "expectedStdout": "92765\n31498\n1297653\n254923\n10025\nStack Empty",
+    "solution": "Checking `abs(n) >= 10000` (or `len(str(abs(n))) >= 5`) selects all integers with 5 or more digits. `PopBig()` pops them in LIFO order and prints `'Stack Empty'`.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "PushBig(): iterating Nums, checking >= 5 digits, appending to BigNums"
+      },
+      {
+        "mark": "1½M",
+        "point": "PopBig(): popping & displaying until empty + 'Stack Empty'"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-16",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Dictionary Key-Length Stack (State > 4 chars)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "A dictionary `d_city` stores `{state: city}`. Define: (i) `push_city(d_city)` pushing all cities into stack `CITY` whose state names have more than 4 characters; (ii) `pop_city()` popping cities and displaying `'Stack empty'` when empty.",
+    "codeSnippet": "CITY = []\n\ndef push_city(d_city):\n    for state, city in d_city.items():\n        if len(state) > 4:\n            CITY.append(city)\n\ndef pop_city():\n    while CITY:\n        print(CITY.pop())\n    print('Stack empty')\n\npush_city({'Goa': 'Panaji', 'Gujarat': 'Gandhinagar', 'Bihar': 'Patna'})\npop_city()",
+    "expectedStdout": "Patna\nGandhinagar\nStack empty",
+    "solution": "`push_city()` checks `len(state) > 4` and pushes the corresponding `city` onto `CITY`. `pop_city()` pops and displays each city before printing `'Stack empty'`.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "push_city(): iterating d_city, checking len(state) > 4, appending city"
+      },
+      {
+        "mark": "1½M",
+        "point": "pop_city(): LIFO pop loop and 'Stack empty' message"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-17",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Complete Stack ADT (Push, Pop, Peek/isEmpty)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2024-25 SQP",
+      "2025 Main",
+      "2025 Comp"
+    ],
+    "questionText": "A stack (e.g., `BooksStack` / `ClrStack` / `KeyStack`) stores record lists/tuples. Write three user-defined functions: (I) `push_item(Stack, new_rec)` to push `new_rec` onto `Stack`; (II) `pop_item(Stack)` to pop and return the topmost record, displaying `'Underflow'` if empty; (III) `isEmpty(Stack)` returning `True` if empty else `False` (or `peep(Stack)` displaying top element / `'None'` if empty).",
+    "codeSnippet": "def push_item(Stack, new_rec):\n    Stack.append(new_rec)\n\ndef isEmpty(Stack):\n    return len(Stack) == 0\n\ndef pop_item(Stack):\n    if isEmpty(Stack):\n        print('Underflow')\n        return None\n    return Stack.pop()\n\ndef peep(Stack):\n    print('None' if isEmpty(Stack) else Stack[-1])\n\nS = []\npush_item(S, ('Yellow', 237, 250, 68))\npeep(S)\nprint(pop_item(S))\npop_item(S)",
+    "expectedStdout": "('Yellow', 237, 250, 68)\n('Yellow', 237, 250, 68)\nUnderflow",
+    "solution": "`push_item()` uses `append()`, `isEmpty()` checks `len(Stack) == 0`, `pop_item()` guards against underflow before returning `Stack.pop()`, and `peep()` reads `Stack[-1]` without removing it.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "push_item(): Stack.append(new_rec)"
+      },
+      {
+        "mark": "1M",
+        "point": "pop_item(): empty check -> 'Underflow', else return Stack.pop()"
+      },
+      {
+        "mark": "1M",
+        "point": "isEmpty() / peep(): correct boolean return or Stack[-1] without deletion"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-18",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Stack Slice Push & Non-Destructive Display",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "(OR) Write functions: (i) `push_trail(N, myStack)` pushing the last 5 elements of list `N` onto `myStack`; (ii) `pop_one(myStack)` popping and returning the top element (printing `'Stack Underflow'` and returning `None` if empty); (iii) `display_all(myStack)` displaying all elements without deleting them (printing `'Empty Stack'` if empty).",
+    "codeSnippet": "def push_trail(N, myStack):\n    for x in N[-5:]:\n        myStack.append(x)\n\ndef pop_one(myStack):\n    if not myStack:\n        print('Stack Underflow')\n        return None\n    return myStack.pop()\n\ndef display_all(myStack):\n    if not myStack:\n        print('Empty Stack')\n    else:\n        for x in reversed(myStack):\n            print(x, end=' ')\n        print()\n\nst = []\npush_trail([1, 2, 3, 4, 5, 6, 7], st)\nprint('Stack:', st)\ndisplay_all(st)\nprint('Popped:', pop_one(st))",
+    "expectedStdout": "Stack: [3, 4, 5, 6, 7]\n7 6 5 4 3 \nPopped: 7",
+    "solution": "Slicing `N[-5:]` yields the last 5 elements in order. `pop_one()` checks emptiness before popping, and `display_all()` iterates `reversed(myStack)` so elements appear top-to-bottom without mutating the stack.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "push_trail(): slicing N[-5:] and pushing each element"
+      },
+      {
+        "mark": "1M",
+        "point": "pop_one(): empty guard ('Stack Underflow', return None) else return pop()"
+      },
+      {
+        "mark": "1M",
+        "point": "display_all(): non-destructive traversal + 'Empty Stack' check"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-19",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Vowel Stack & Non-Destructive Display",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "(OR) Write functions: (I) `push_vowels(S, St)` pushing all vowels from string `S` onto stack `St`; (II) `pop_one(St)` popping and returning top element (`'Stack Underflow'` + `None` if empty); (III) `display_all(St)` displaying all elements without deleting (`'Empty Stack'` if empty).",
+    "codeSnippet": "def push_vowels(S, St):\n    for ch in S:\n        if ch in 'AEIOUaeiou':\n            St.append(ch)\n\ndef pop_one(St):\n    if not St:\n        print('Stack Underflow')\n        return None\n    return St.pop()\n\ndef display_all(St):\n    if not St:\n        print('Empty Stack')\n    else:\n        for ch in reversed(St):\n            print(ch, end=' ')\n        print()\n\nst = []\npush_vowels('Easy Concepts', st)\nprint(st)\ndisplay_all(st)",
+    "expectedStdout": "['E', 'a', 'o', 'e']\ne o a E ",
+    "solution": "`push_vowels()` checks membership in `'AEIOUaeiou'` and appends matching characters to `St`. `pop_one()` and `display_all()` handle empty stacks gracefully.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "push_vowels(): case-insensitive vowel check and append"
+      },
+      {
+        "mark": "1M",
+        "point": "pop_one(): underflow check returning None, else return St.pop()"
+      },
+      {
+        "mark": "1M",
+        "point": "display_all(): displaying elements without deleting + empty check"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-20",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Dictionary Record Stack (FruitStack Price < 100)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "A stack `FruitStack` stores fruit dictionaries `{'Name', 'Origin', 'Price', 'Expiry'}`. Write: (i) `push_fruit(FruitStack, Fruit)` pushing `Fruit` if `Price < 100`; (ii) `pop_fruit(FruitStack)` popping and returning top record (`'UNDERFLOW'` if empty); (iii) `display(FruitStack)` displaying elements from top to bottom (`'EMPTY STACK'` if empty).",
+    "codeSnippet": "def push_fruit(FruitStack, Fruit):\n    if Fruit['Price'] < 100:\n        FruitStack.append(Fruit)\n\ndef pop_fruit(FruitStack):\n    if not FruitStack:\n        print('UNDERFLOW')\n        return None\n    return FruitStack.pop()\n\ndef display(FruitStack):\n    if not FruitStack:\n        print('EMPTY STACK')\n    else:\n        for item in reversed(FruitStack):\n            print(item)\n\nfs = []\npush_fruit(fs, {'Name': 'Apple', 'Origin': 'France', 'Price': 120, 'Expiry': '12-08-2025'})\npush_fruit(fs, {'Name': 'Banana', 'Origin': 'India', 'Price': 60, 'Expiry': '20-08-2025'})\ndisplay(fs)\nprint('Popped:', pop_fruit(fs)['Name'])\npop_fruit(fs)",
+    "expectedStdout": "{'Name': 'Banana', 'Origin': 'India', 'Price': 60, 'Expiry': '20-08-2025'}\nPopped: Banana\nUNDERFLOW",
+    "solution": "`push_fruit()` filters by `Fruit['Price'] < 100`. `pop_fruit()` checks underflow before popping, and `display()` traverses `reversed(FruitStack)` from topmost element.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "push_fruit(): Price < 100 condition + append"
+      },
+      {
+        "mark": "1M",
+        "point": "pop_fruit(): empty check ('UNDERFLOW') else return pop()"
+      },
+      {
+        "mark": "1M",
+        "point": "display(): top-to-bottom traversal + 'EMPTY STACK'"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-21",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "3-Digit Even Integer Stack",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "(OR) Write a Python program to accept 10 integers from the user. Push every three-digit even integer onto a stack, then pop and display all elements from the stack.\nExample input: `12, 31, 320, 457, 6, 92, 924, 220, 1, 218` → Output: `218 220 924 320`.",
+    "codeSnippet": "nums = [12, 31, 320, 457, 6, 92, 924, 220, 1, 218]  # simulated 10 user inputs\nstack = []\nfor n in nums:\n    if 100 <= abs(n) <= 999 and n % 2 == 0:\n        stack.append(n)\nwhile stack:\n    print(stack.pop(), end=' ')\nprint()",
+    "expectedStdout": "218 220 924 320 ",
+    "solution": "Checking `100 <= abs(n) <= 999 and n % 2 == 0` identifies 3-digit even integers, pushes them onto `stack`, and pops them in LIFO order.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Loop accepting 10 integers"
+      },
+      {
+        "mark": "1M",
+        "point": "3-digit even check (100 <= n <= 999 and n % 2 == 0) + push"
+      },
+      {
+        "mark": "1M",
+        "point": "Popping and displaying all stacked elements in LIFO order"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-22",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Tuple Record Stack (Price Filter)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2025-26 SQP",
+      "2026-27 SQP"
+    ],
+    "questionText": "Given a list of tuples `B = [('Machine Learning Basics', 550), ('World Geography', 450), ('Wonder World', 140), ('AI Revolution', 750)]` (or `Product` list with threshold > 50 in 2025–26 SQP), write `Push_element()` to push items with price > 250 onto stack `Books`, and `Pop_element()` to pop and display them followed by `'Stack Empty'`.",
+    "codeSnippet": "B = [\n    ('Machine Learning Basics', 550),\n    ('World Geography', 450),\n    ('Wonder World', 140),\n    ('AI Revolution', 750)\n]\nBooks = []\n\ndef Push_element():\n    for rec in B:\n        if rec[1] > 250:\n            Books.append(rec)\n\ndef Pop_element():\n    while Books:\n        print(Books.pop())\n    print('Stack Empty')\n\nPush_element()\nPop_element()",
+    "expectedStdout": "('AI Revolution', 750)\n('World Geography', 450)\n('Machine Learning Basics', 550)\nStack Empty",
+    "solution": "`Push_element()` checks `rec[1] > 250` and appends qualifying tuples to `Books`. `Pop_element()` pops and prints each tuple in LIFO order and ends with `'Stack Empty'`.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "Push_element(): loop, price > 250 check, append tuple to Books"
+      },
+      {
+        "mark": "1½M",
+        "point": "Pop_element(): while loop pop + print, followed by 'Stack Empty'"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-23",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Global Dictionary Stack (High Performers >= 90)",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "Using global dictionary `EMPLOYEE_PERFORMANCE` (`{emp_id: score}`) and global stack `TOP_PERFORMERS_LIST`, write: (I) `PushHighPerformers()` pushing IDs with score >= 90; (II) `IsPerformanceListEmpty()` returning `True`/`False`; (III) `PopPerformer()` calling `IsPerformanceListEmpty()` and returning popped ID or printing `'Stack Underflow: No top performer to pop.'`.",
+    "codeSnippet": "EMPLOYEE_PERFORMANCE = {'E101': 85, 'E102': 92, 'E103': 78, 'E104': 95, 'E105': 80, 'E106': 70}\nTOP_PERFORMERS_LIST = []\n\ndef PushHighPerformers():\n    for eid, score in EMPLOYEE_PERFORMANCE.items():\n        if score >= 90:\n            TOP_PERFORMERS_LIST.append(eid)\n\ndef IsPerformanceListEmpty():\n    return len(TOP_PERFORMERS_LIST) == 0\n\ndef PopPerformer():\n    if IsPerformanceListEmpty():\n        print('Stack Underflow: No top performer to pop.')\n        return None\n    return TOP_PERFORMERS_LIST.pop()\n\nPushHighPerformers()\nprint(TOP_PERFORMERS_LIST)\nprint(PopPerformer())\nprint(PopPerformer())\nPopPerformer()",
+    "expectedStdout": "['E102', 'E104']\nE104\nE102\nStack Underflow: No top performer to pop.",
+    "solution": "`PushHighPerformers()` filters `score >= 90`, `IsPerformanceListEmpty()` checks `len(...) == 0`, and `PopPerformer()` delegates the empty check to `IsPerformanceListEmpty()` before popping.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "PushHighPerformers(): score >= 90 filter and append"
+      },
+      {
+        "mark": "1M",
+        "point": "IsPerformanceListEmpty(): returns True if empty else False"
+      },
+      {
+        "mark": "1M",
+        "point": "PopPerformer(): uses IsPerformanceListEmpty(), pops/returns or prints underflow message"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch05-24",
+    "chapterId": "ch05-stack-data-structure",
+    "unit": "Unit I",
+    "topic": "Discount Prices Stack & LIFO Show",
+    "questionType": "stack_code",
+    "marks": 3,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "(OR) Using global list `PRODUCT_PRICES` and global stack `DISCOUNT_PRICES`, write: (I) `PushDiscPrices()` pushing prices <= 100.00; (II) `PopDiscPrices()` popping and displaying top price (`'No More Discount Prices to Pop'` and `return None` if empty); (III) `ShowDiscPrices()` displaying all prices in LIFO order without deleting (`'Stack is Empty: No discount prices to show'` if empty).",
+    "codeSnippet": "PRODUCT_PRICES = [150.75, 85.00, 299.99, 50.50, 120.00, 99.95, 450.00]\nDISCOUNT_PRICES = []\n\ndef PushDiscPrices():\n    for p in PRODUCT_PRICES:\n        if p <= 100.00:\n            DISCOUNT_PRICES.append(p)\n\ndef PopDiscPrices():\n    if not DISCOUNT_PRICES:\n        print('No More Discount Prices to Pop')\n        return None\n    val = DISCOUNT_PRICES.pop()\n    print(val)\n    return val\n\ndef ShowDiscPrices():\n    if not DISCOUNT_PRICES:\n        print('Stack is Empty: No discount prices to show')\n    else:\n        for p in reversed(DISCOUNT_PRICES):\n            print(p)\n\nPushDiscPrices()\nShowDiscPrices()\nprint('---')\nPopDiscPrices()",
+    "expectedStdout": "99.95\n50.5\n85.0\n---\n99.95",
+    "solution": "`PushDiscPrices()` selects `p <= 100.00`, `ShowDiscPrices()` prints top-to-bottom via `reversed()`, and `PopDiscPrices()` pops and displays or handles underflow.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "PushDiscPrices(): p <= 100.00 filter and append"
+      },
+      {
+        "mark": "1M",
+        "point": "PopDiscPrices(): underflow message + return None, else pop & display"
+      },
+      {
+        "mark": "1M",
+        "point": "ShowDiscPrices(): LIFO non-destructive display + empty message"
+      }
+    ]
+  }
+]

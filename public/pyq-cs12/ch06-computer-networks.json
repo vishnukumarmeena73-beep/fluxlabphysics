@@ -1,0 +1,1988 @@
+[
+  {
+    "id": "cs12-ch06-01",
+    "topic": "Switching Techniques (Circuit Switching)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Comp",
+      "2023-24 SQP",
+      "2026-27 SQP"
+    ],
+    "questionText": "In ________ switching, before a communication starts, a dedicated path is identified between the sender and the receiver.",
+    "options": [
+      "(A) Graph",
+      "(B) Plot",
+      "(C) Circuit",
+      "(D) Packet"
+    ],
+    "correctOption": "C",
+    "solution": "**Circuit switching** establishes a dedicated physical communication path between sender and receiver before data transmission begins. Correct option: **(C) Circuit**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C) Circuit"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-02",
+    "topic": "Switching Techniques (Packet Switching)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "Which switching technique breaks data into smaller packets for transmission, allowing multiple packets to share the same network resources?",
+    "options": [
+      "(A) Circuit Switching",
+      "(B) Packet Switching",
+      "(C) Message Switching",
+      "(D) Line Switching"
+    ],
+    "correctOption": "B",
+    "solution": "**Packet switching** divides messages into fixed-size packets that travel independently across shared network links and are reassembled at the destination. Correct option: **(B) Packet Switching**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) Packet Switching"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-03",
+    "topic": "Network Devices (Gateway)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP",
+      "2025 Comp",
+      "2026 Main"
+    ],
+    "questionText": "Which network device serves as the entry and exit point of a network (connecting two networks that use different protocols), so all data coming in or going out must first pass through it?",
+    "options": [
+      "(A) Modem",
+      "(B) Gateway",
+      "(C) Switch",
+      "(D) Repeater"
+    ],
+    "correctOption": "B",
+    "solution": "A **Gateway** acts as the entry/exit node and protocol translator between dissimilar networks. Correct option: **(B) Gateway**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) Gateway"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-04",
+    "topic": "Network Devices (NIC / Ethernet Card & MAC Address)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp",
+      "2025 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "An Ethernet card (essential to set up a wired LAN) is also known as ________, and every such card comes with its own unique ________ address.",
+    "options": [
+      "(A) NIC, Physical (MAC)",
+      "(B) Modem, IP",
+      "(C) Switch, Domain",
+      "(D) Repeater, OSI"
+    ],
+    "correctOption": "A",
+    "solution": "An Ethernet card is a **NIC (Network Interface Card)**, and every NIC has a factory-burned 48-bit **Physical (MAC) address**. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A) NIC, Physical (MAC)"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-05",
+    "topic": "Network Devices (Repeater)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "Which of the following networking devices is used to regenerate and transmit a weakened signal ahead?",
+    "options": [
+      "(A) Hub",
+      "(B) Ethernet Card",
+      "(C) Repeater",
+      "(D) Modem"
+    ],
+    "correctOption": "C",
+    "solution": "A **Repeater** receives an attenuated signal, regenerates it to its original strength, and retransmits it (typically required beyond 100 m on Ethernet cables). Correct option: **(C) Repeater**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C) Repeater"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-06",
+    "topic": "Network Devices (Hub vs Switch)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "Which of the following is correct about using a Hub and Switch in a computer network?",
+    "options": [
+      "(A) A hub broadcasts data to all connected devices, while a switch forwards data only to the intended destination device.",
+      "(B) A switch broadcasts data to all devices, while a hub sends data selectively.",
+      "(C) Both hub and switch only work in wireless networks.",
+      "(D) A hub connects dissimilar networks, while a switch regenerates signals."
+    ],
+    "correctOption": "A",
+    "solution": "A **Hub** is a dumb broadcast device that sends incoming frames to all ports, whereas a **Switch** uses MAC addresses to forward frames only to the intended destination port. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-07",
+    "topic": "Network Devices (Modem & RJ-45)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP",
+      "2026 Main"
+    ],
+    "questionText": "At the sender's end, a Modem acts as a ________; and in wired Ethernet networks, RJ-45 stands for ________.",
+    "options": [
+      "(A) Demodulator; Radio Jack 45",
+      "(B) Modulator; Registered Jack 45",
+      "(C) Convertor; Registered Jockey 45",
+      "(D) Amplifier; Relay Jack 45"
+    ],
+    "correctOption": "B",
+    "solution": "At the sender's end, a Modem converts digital data to analog (**Modulator**; demodulates at receiver). **RJ-45** stands for **Registered Jack 45**. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) Modulator; Registered Jack 45"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-08",
+    "topic": "Protocols (VoIP, HTTP, FTP, SMTP, POP3)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2024 Main",
+      "2024-25 SQP",
+      "2025 Main",
+      "2025-26 SQP",
+      "2026 Comp"
+    ],
+    "questionText": "Match each Internet protocol to its primary function:\n1. Voice/multimedia calls over Internet → ?\n2. Transferring files between client and server → ?\n3. Sending emails → ?\n4. Retrieving emails from a mail server → ?\n5. Accessing web pages → ?",
+    "options": [
+      "(A) 1-VoIP, 2-FTP, 3-SMTP, 4-POP3, 5-HTTP",
+      "(B) 1-SMTP, 2-HTTP, 3-POP3, 4-FTP, 5-VoIP",
+      "(C) 1-PPP, 2-FTP, 3-HTTP, 4-SMTP, 5-VoIP",
+      "(D) 1-VoIP, 2-HTTP, 3-POP3, 4-SMTP, 5-FTP"
+    ],
+    "correctOption": "A",
+    "solution": "**VoIP** handles voice/video calls over IP, **FTP** transfers files, **SMTP** sends mail, **POP3** retrieves mail from a server, and **HTTP** fetches web pages. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-09",
+    "topic": "Wireless Transmission Media (Microwave vs Radio Waves)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main",
+      "2026 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "Which wireless medium is **uni-directional** (line-of-sight) for point-to-point/satellite links, and which supports long-distance **omnidirectional** communication without line-of-sight?",
+    "options": [
+      "(A) Infrared; X-rays",
+      "(B) Microwaves; Radio waves",
+      "(C) Radio waves; Infrared",
+      "(D) Bluetooth; Ultraviolet"
+    ],
+    "correctOption": "B",
+    "solution": "**Microwaves** are uni-directional and require line-of-sight (used in radar/satellite/tower links), whereas **Radio waves** are omnidirectional and travel long distances without line-of-sight. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) Microwaves; Radio waves"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-10",
+    "topic": "Network Types (PAN via Bluetooth)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022 Main (Term 2)",
+      "2023-24 SQP"
+    ],
+    "questionText": "Riya transfers pictures from her mobile phone to her laptop using Bluetooth technology. Which type of network is formed?",
+    "options": [
+      "(A) LAN",
+      "(B) MAN",
+      "(C) PAN",
+      "(D) WAN"
+    ],
+    "correctOption": "C",
+    "solution": "Short-range device-to-device connectivity (up to ~10 m) using Bluetooth forms a **PAN (Personal Area Network)**. Correct option: **(C) PAN**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C) PAN"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-11",
+    "topic": "Valid IPv4 Address Format",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "Which of the following IPv4 addresses is valid?",
+    "options": [
+      "(A) 122.94.96.212",
+      "(B) 212.254.258.210",
+      "(C) 210.10.12.156.209",
+      "(D) 122.294.56.68"
+    ],
+    "correctOption": "A",
+    "solution": "A valid IPv4 address consists of exactly **4 octets** separated by dots, each in the range **0–255**. Options (B) and (D) exceed 255 (`258`, `294`) and (C) has 5 octets. Correct option: **(A) 122.94.96.212**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A) 122.94.96.212"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-12",
+    "topic": "Bandwidth Unit & Protocol Definition",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "Which of the following is the correct unit of measurement for network bandwidth?",
+    "options": [
+      "(A) KB",
+      "(B) Bit",
+      "(C) Hz",
+      "(D) Km"
+    ],
+    "correctOption": "C",
+    "solution": "Network bandwidth (range of frequencies of a channel) is measured in **Hertz (Hz)** (or bits per second, bps, for data transfer rate). Correct option: **(C) Hz**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C) Hz"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-13",
+    "topic": "Web Technologies (HTML, XML, WWW, ARPANET)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp",
+      "2025 Main",
+      "2025-26 SQP",
+      "2026 Main",
+      "2026 Comp"
+    ],
+    "questionText": "Which markup language defines the structure of a web page (`HTML`), and what is the correct expansion of `XML` and `ARPANET`?",
+    "options": [
+      "(A) HTML (HyperText Markup Language); XML = eXtensible Markup Language; ARPANET = Advanced Research Projects Agency Network",
+      "(B) CSS; XML = Expert Manipulating Language; ARPANET = Advanced Regional Protocol Area Network",
+      "(C) JavaScript; XML = Extra Markup Link; ARPANET = Applied Research Packet Agency Net",
+      "(D) FTP; XML = Extended Media Language; ARPANET = Automated Routing Protocol Network"
+    ],
+    "correctOption": "A",
+    "solution": "**HTML** structures web pages, **XML** stands for **eXtensible Markup Language** (used to store/transport structured data with user-defined tags), and **ARPANET** stands for **Advanced Research Projects Agency Network**. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-14",
+    "topic": "Circuit Switching vs Packet Switching",
+    "questionType": "mcq",
+    "marks": 2,
+    "years": [
+      "2022-23 SQP",
+      "2024 Main",
+      "2026 Comp"
+    ],
+    "questionText": "Write two key differences between Circuit Switching and Packet Switching.",
+    "options": [
+      "(A) Circuit: dedicated physical path & reserved bandwidth; Packet: data split into independent packets sharing links dynamically",
+      "(B) Circuit: connectionless; Packet: dedicated path reserved before sending"
+    ],
+    "correctOption": "A",
+    "solution": "1. **Path setup:** Circuit switching establishes a dedicated end-to-end physical path before transmission; Packet switching is connectionless and routes each packet independently.\n2. **Bandwidth efficiency:** Circuit switching reserves fixed bandwidth even during silence (less efficient); Packet switching shares network links dynamically across multiple users (more efficient).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Difference 1: Dedicated path vs independent packet routing"
+      },
+      {
+        "mark": "1M",
+        "point": "Difference 2: Reserved bandwidth vs shared/dynamic bandwidth utilization"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-15",
+    "topic": "HTML vs XML & Web Server vs Web Browser",
+    "questionType": "mcq",
+    "marks": 2,
+    "years": [
+      "2022 Main (Term 2)",
+      "2022-23 SQP",
+      "2023-24 SQP",
+      "2025-26 SQP",
+      "2026 Comp"
+    ],
+    "questionText": "State two differences between HTML and XML, and distinguish between a Web Server and a Web Browser.",
+    "options": [
+      "(A) HTML displays data with predefined case-insensitive tags; XML stores/transports data with user-defined case-sensitive tags. Web server hosts/serves pages; browser requests/renders them.",
+      "(B) HTML is case-sensitive and stores data; XML only styles web pages."
+    ],
+    "correctOption": "A",
+    "solution": "**HTML vs XML:** HTML focuses on *displaying* web content using predefined, case-insensitive tags; XML focuses on *storing and transporting* structured data using user-defined, case-sensitive tags.\n**Web Server vs Web Browser:** A Web Server (e.g., Apache, Nginx) stores website files and responds to HTTP requests; a Web Browser (e.g., Chrome, Firefox) is client software that requests and renders web pages for the user.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "HTML (display, predefined tags) vs XML (data transport, user-defined tags)"
+      },
+      {
+        "mark": "1M",
+        "point": "Web Server (hosts/serves pages) vs Web Browser (client that renders pages)"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-16",
+    "topic": "Network Topologies (Bus, Star, Tree)",
+    "questionType": "mcq",
+    "marks": 2,
+    "years": [
+      "2022 Main (Term 2)",
+      "2024-25 SQP",
+      "2026 Main",
+      "2026-27 SQP"
+    ],
+    "questionText": "State one advantage and one disadvantage each for **Bus**, **Star**, and **Tree** topologies.",
+    "options": [
+      "(A) Bus: low cable cost / single backbone failure stops network; Star: easy fault isolation / central hub failure halts network; Tree: scalable hierarchy / backbone failure isolates branches.",
+      "(B) Bus requires a central switch; Star uses the least cable."
+    ],
+    "correctOption": "A",
+    "solution": "- **Bus:** *Advantage* — requires minimal cable and is inexpensive for small LANs. *Disadvantage* — a break in the main backbone brings down the entire network.\n- **Star:** *Advantage* — easy fault detection and isolation (one node failure does not affect others). *Disadvantage* — failure of the central hub/switch disables the whole network.\n- **Tree:** *Advantage* — easily scalable hierarchical structure combining star and bus. *Disadvantage* — failure of the root/backbone disrupts connected sub-networks.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct advantage of the asked topology"
+      },
+      {
+        "mark": "1M",
+        "point": "Correct disadvantage of the asked topology"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-17",
+    "topic": "Wired vs Wireless & Fiber-Optic vs Coaxial Cable",
+    "questionType": "mcq",
+    "marks": 2,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "Write two differences between Optical Fiber cable and Coaxial cable.",
+    "options": [
+      "(A) Optical fiber transmits light pulses at very high bandwidth immune to EMI; coaxial transmits electrical signals at lower speed/distance and is cheaper.",
+      "(B) Coaxial cable uses light pulses and is faster than optical fiber."
+    ],
+    "correctOption": "A",
+    "solution": "1. **Signal medium:** Optical fiber carries data as **light pulses** through glass/plastic core; coaxial cable carries **electrical signals** through a copper conductor.\n2. **Performance & cost:** Optical fiber offers far higher bandwidth, longer distance, and immunity to electromagnetic interference (EMI), but is costlier and harder to install than coaxial cable.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Signal type (light pulses vs electrical signals)"
+      },
+      {
+        "mark": "1M",
+        "point": "Bandwidth / EMI immunity / cost comparison"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-18",
+    "topic": "Networking Protocols & Web Concepts (URL, PPP, HTTP vs HTTPS, TELNET, SMTP)",
+    "questionType": "mcq",
+    "marks": 2,
+    "years": [
+      "2022 Comp (Term 2)",
+      "2022-23 SQP",
+      "2023 Main",
+      "2023 Comp",
+      "2023-24 SQP",
+      "2024 Comp",
+      "2024-25 SQP",
+      "2025 Main",
+      "2025 Comp",
+      "2025-26 SQP",
+      "2026 Main"
+    ],
+    "questionText": "Briefly explain the role of: (i) URL, (ii) PPP, (iii) HTTP vs HTTPS, (iv) TELNET, and (v) Web Hosting.",
+    "options": [
+      "(A) URL locates web resources; PPP connects two nodes directly; HTTPS adds SSL/TLS encryption over HTTP; TELNET enables remote login; Web Hosting stores sites on Internet-connected servers.",
+      "(B) TELNET sends emails; PPP encrypts web pages."
+    ],
+    "correctOption": "A",
+    "solution": "- **URL (Uniform Resource Locator):** Unique address of a resource on the web.\n- **PPP (Point-to-Point Protocol):** Establishes a direct data-link connection between two nodes (e.g., dial-up/ISP links).\n- **HTTP vs HTTPS:** HTTPS encrypts HTTP traffic using SSL/TLS for secure transactions.\n- **TELNET:** Protocol for remote command-line login to another computer over a network.\n- **Web Hosting:** Service that stores website files on a 24×7 web server accessible via the Internet.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct full form(s) of asked acronyms"
+      },
+      {
+        "mark": "1M",
+        "point": "Accurate functional explanation or difference"
+      }
+    ],
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II"
+  },
+  {
+    "id": "cs12-ch06-19",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 4,
+    "years": [
+      "2022 Main (Term 2)"
+    ],
+    "questionText": "Galaxy Provider Ltd. plans to connect its Texas HQ (14,000 km) with its Mumbai branch (ADMIN, SALES, ACCOUNTS). Answer: (a) Device to refresh attenuated signals between blocks; (b) Device to connect computers within each block; (c) Protocol for live interactions between Mumbai & Texas; (d) Optimal block-to-block cable layout.",
+    "networkPayload": {
+      "organization": "Galaxy Provider Ltd. (Mumbai Branch & Texas HQ)",
+      "hqLocation": "Texas, USA (14,000 km)",
+      "networkBlocks": [
+        "ADMIN",
+        "SALES",
+        "ACCOUNTS"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "ADMIN",
+          "to": "SALES",
+          "distanceM": 300
+        },
+        {
+          "from": "SALES",
+          "to": "ACCOUNTS",
+          "distanceM": 175
+        },
+        {
+          "from": "ADMIN",
+          "to": "ACCOUNTS",
+          "distanceM": 350
+        }
+      ],
+      "computerCounts": {
+        "ADMIN": 255,
+        "ACCOUNTS": 75,
+        "SALES": 30,
+        "TEXAS Head Office": 90
+      },
+      "verifiedServerBlock": "ADMIN",
+      "verifiedMstEdges": [
+        {
+          "from": "SALES",
+          "to": "ACCOUNTS",
+          "distanceM": 175
+        },
+        {
+          "from": "ADMIN",
+          "to": "SALES",
+          "distanceM": 300
+        }
+      ],
+      "verifiedMstTotalM": 475,
+      "repeaterLinks": [
+        {
+          "from": "SALES",
+          "to": "ACCOUNTS",
+          "distanceM": 175
+        },
+        {
+          "from": "ADMIN",
+          "to": "SALES",
+          "distanceM": 300
+        }
+      ]
+    },
+    "solution": "(a) **Repeater** (distances > 100 m cause signal attenuation).\n(b) **Switch** (connects computers within each block efficiently).\n(c) **VoIP** (live voice/video interaction over Internet).\n(d) **Optimal MST Cable Layout:** `ADMIN —(300m)— SALES —(175m)— ACCOUNTS` (total = **475 m**; star from ADMIN also valid for centralized management, with repeaters on links > 100 m).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(a) Repeater"
+      },
+      {
+        "mark": "1M",
+        "point": "(b) Switch"
+      },
+      {
+        "mark": "1M",
+        "point": "(c) VoIP"
+      },
+      {
+        "mark": "1M",
+        "point": "(d) Optimal cable layout (ADMIN–SALES–ACCOUNTS, 475 m)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-20",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 4,
+    "years": [
+      "2022 Comp (Term 2)"
+    ],
+    "questionText": "A government initiative connects a City Head Office to 3 nearby Village Training Centers (distances in km: City–V1 2 km, City–V2 1.5 km, City–V3 3 km, V1–V2 3.5 km, V1–V3 4.5 km, V2–V3 3.5 km). Answer: (a) Device to refresh weakened signals; (b) Optimal cable layout; (c) Device inside each center; (d) Protocol for live online expert interaction.",
+    "networkPayload": {
+      "organization": "Rural Digital Training Centers & City Head Office",
+      "hqLocation": "City Head Office",
+      "networkBlocks": [
+        "City Head Office",
+        "Village 1",
+        "Village 2",
+        "Village 3"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "City Head Office",
+          "to": "Village 1",
+          "distanceM": 2000
+        },
+        {
+          "from": "City Head Office",
+          "to": "Village 2",
+          "distanceM": 1500
+        },
+        {
+          "from": "City Head Office",
+          "to": "Village 3",
+          "distanceM": 3000
+        },
+        {
+          "from": "Village 1",
+          "to": "Village 2",
+          "distanceM": 3500
+        },
+        {
+          "from": "Village 1",
+          "to": "Village 3",
+          "distanceM": 4500
+        },
+        {
+          "from": "Village 2",
+          "to": "Village 3",
+          "distanceM": 3500
+        }
+      ],
+      "computerCounts": {
+        "City Head Office": 100,
+        "Village 1": 10,
+        "Village 2": 15,
+        "Village 3": 15
+      },
+      "verifiedServerBlock": "City Head Office",
+      "verifiedMstEdges": [
+        {
+          "from": "City Head Office",
+          "to": "Village 2",
+          "distanceM": 1500
+        },
+        {
+          "from": "City Head Office",
+          "to": "Village 1",
+          "distanceM": 2000
+        },
+        {
+          "from": "City Head Office",
+          "to": "Village 3",
+          "distanceM": 3000
+        }
+      ],
+      "verifiedMstTotalM": 6500,
+      "repeaterLinks": [
+        {
+          "from": "City Head Office",
+          "to": "Village 2",
+          "distanceM": 1500
+        },
+        {
+          "from": "City Head Office",
+          "to": "Village 1",
+          "distanceM": 2000
+        },
+        {
+          "from": "City Head Office",
+          "to": "Village 3",
+          "distanceM": 3000
+        }
+      ]
+    },
+    "solution": "(a) **Repeater**.\n(b) **Optimal Star/MST Layout:** Connect **City Head Office** directly to Village 1 (2 km), Village 2 (1.5 km), and Village 3 (3 km) — total **6.5 km** (6,500 m), which is both the Minimum Spanning Tree and Star centered at the server.\n(c) **Switch**.\n(d) **VoIP**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(a) Repeater"
+      },
+      {
+        "mark": "1M",
+        "point": "(b) Star/MST layout from City Head Office (6.5 km total)"
+      },
+      {
+        "mark": "1M",
+        "point": "(c) Switch"
+      },
+      {
+        "mark": "1M",
+        "point": "(d) VoIP"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-21",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "MakeInIndia Corporation is setting up its Kashipur campus (App Development, Web Designing, Movie Editing) linked to Mussoorie Campus (232 km). Answer: (i) Best server block; (ii) Security device/software; (iii) Best wired medium & cable layout; (iv) Placement of Switch/Hub & Repeater; (v) Protocol for video conferencing.",
+    "networkPayload": {
+      "organization": "MakeInIndia Corporation (Kashipur Campus & Mussoorie HQ)",
+      "hqLocation": "Mussoorie Campus (232 km)",
+      "networkBlocks": [
+        "App Development",
+        "Web Designing",
+        "Movie Editing"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "App Development",
+          "to": "Web Designing",
+          "distanceM": 28
+        },
+        {
+          "from": "App Development",
+          "to": "Movie Editing",
+          "distanceM": 55
+        },
+        {
+          "from": "Web Designing",
+          "to": "Movie Editing",
+          "distanceM": 32
+        }
+      ],
+      "computerCounts": {
+        "App Development": 75,
+        "Web Designing": 50,
+        "Movie Editing": 80
+      },
+      "verifiedServerBlock": "Movie Editing",
+      "verifiedMstEdges": [
+        {
+          "from": "App Development",
+          "to": "Web Designing",
+          "distanceM": 28
+        },
+        {
+          "from": "Web Designing",
+          "to": "Movie Editing",
+          "distanceM": 32
+        }
+      ],
+      "verifiedMstTotalM": 60,
+      "repeaterLinks": []
+    },
+    "solution": "(i) **Movie Editing** — houses the maximum number of computers (**80**), minimizing inter-block traffic (80–20 rule).\n(ii) **Firewall**.\n(iii) **Ethernet (Cat-6 Twisted Pair) or Optical Fiber**; optimal MST layout: `App Development —(28m)— Web Designing —(32m)— Movie Editing` (total = **60 m**).\n(iv) **Switch/Hub:** in every block to interconnect local PCs. **Repeater:** *not required* because all inter-block distances are ≤ 55 m (< 100 m).\n(v) **VoIP** (or H.323 / SIP).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) Movie Editing (max computers = 80)"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) Firewall"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) Ethernet/Optical Fiber + MST layout (60 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) Switch in each block; Repeater not needed (<100 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(v) VoIP"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-22",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "Quickdev (Delhi) connects 4 branches (A, B, C, D) and its Kanpur Marketing Dept (300 km). Answer: (i) Server location; (ii) Ideal cable layout within Delhi; (iii) Device inside each branch; (iv) Network type between Delhi & Kanpur; (v) Protocol for transferring files between Delhi & Kanpur.",
+    "networkPayload": {
+      "organization": "Quickdev IT Firm (Delhi Branch & Kanpur Marketing Dept)",
+      "hqLocation": "Kanpur Marketing Dept (300 km)",
+      "networkBlocks": [
+        "Branch A",
+        "Branch B",
+        "Branch C",
+        "Branch D"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "Branch A",
+          "to": "Branch B",
+          "distanceM": 40
+        },
+        {
+          "from": "Branch A",
+          "to": "Branch C",
+          "distanceM": 80
+        },
+        {
+          "from": "Branch A",
+          "to": "Branch D",
+          "distanceM": 65
+        },
+        {
+          "from": "Branch B",
+          "to": "Branch C",
+          "distanceM": 30
+        },
+        {
+          "from": "Branch B",
+          "to": "Branch D",
+          "distanceM": 35
+        },
+        {
+          "from": "Branch C",
+          "to": "Branch D",
+          "distanceM": 15
+        }
+      ],
+      "computerCounts": {
+        "Branch A": 15,
+        "Branch B": 25,
+        "Branch C": 40,
+        "Branch D": 115
+      },
+      "verifiedServerBlock": "Branch D",
+      "verifiedMstEdges": [
+        {
+          "from": "Branch C",
+          "to": "Branch D",
+          "distanceM": 15
+        },
+        {
+          "from": "Branch B",
+          "to": "Branch C",
+          "distanceM": 30
+        },
+        {
+          "from": "Branch A",
+          "to": "Branch B",
+          "distanceM": 40
+        }
+      ],
+      "verifiedMstTotalM": 85,
+      "repeaterLinks": []
+    },
+    "solution": "(i) **Branch D** — has the maximum number of computers (**115**).\n(ii) **Optimal MST Layout:** `Branch A —(40m)— Branch B —(30m)— Branch C —(15m)— Branch D` (total = **85 m**; Star from Branch D is 115 m).\n(iii) **Switch** (in each branch).\n(iv) **WAN (Wide Area Network)** — spans 300 km across two different cities.\n(v) **FTP (File Transfer Protocol)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) Branch D (max computers = 115)"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) MST layout A–B–C–D (85 m) or Star from Branch D"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) Switch"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) WAN (inter-city, 300 km)"
+      },
+      {
+        "mark": "1M",
+        "point": "(v) FTP"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-23",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "ABC Consultants (Noida campus: Buildings 1, 2, 3) links to Bengaluru HQ (1,500 km). Answer: (i) Server location; (ii) Campus cable layout; (iii) Placement of Switch & Repeater; (iv) High-speed wired medium to Bengaluru; (v) Protocol for remote login by System Administrator.",
+    "networkPayload": {
+      "organization": "ABC Consultants (Noida Branch & Bengaluru HQ)",
+      "hqLocation": "Bengaluru Head Office (1,500 km)",
+      "networkBlocks": [
+        "Building 1",
+        "Building 2",
+        "Building 3"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "Building 1",
+          "to": "Building 3",
+          "distanceM": 120
+        },
+        {
+          "from": "Building 1",
+          "to": "Building 2",
+          "distanceM": 50
+        },
+        {
+          "from": "Building 2",
+          "to": "Building 3",
+          "distanceM": 65
+        }
+      ],
+      "computerCounts": {
+        "Building 1": 25,
+        "Building 2": 51,
+        "Building 3": 150,
+        "Head Office": 10
+      },
+      "verifiedServerBlock": "Building 3",
+      "verifiedMstEdges": [
+        {
+          "from": "Building 1",
+          "to": "Building 2",
+          "distanceM": 50
+        },
+        {
+          "from": "Building 2",
+          "to": "Building 3",
+          "distanceM": 65
+        }
+      ],
+      "verifiedMstTotalM": 115,
+      "repeaterLinks": []
+    },
+    "solution": "(i) **Building 3** — maximum number of computers (**150**).\n(ii) **Optimal MST Layout:** `Building 1 —(50m)— Building 2 —(65m)— Building 3` (total = **115 m**).\n(iii) **Switch:** in every building. **Repeater:** *not required* in the MST layout since both links (50 m, 65 m) are < 100 m (only needed if Building 1–Building 3 direct 120 m link is laid).\n(iv) **Optical Fiber Cable**.\n(v) **TELNET** (or **SSH**).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) Building 3 (max computers = 150)"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) MST layout B1–B2–B3 (115 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) Switch in each building; Repeater not needed on MST (<100 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) Optical Fiber Cable"
+      },
+      {
+        "mark": "1M",
+        "point": "(v) TELNET / SSH"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-24",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2023-24 SQP"
+    ],
+    "questionText": "Meticulous EduServe connects 4 Chennai campus buildings (ADMIN, ENGINEERING, BUSINESS, MEDIA) with Delhi HQ (2,175 km). Answer: (a) Optimal cable layout; (b) Device inside each block; (c) Server block; (d) Fast wireless medium to Delhi HQ; (e) Whether a repeater is required.",
+    "networkPayload": {
+      "organization": "Meticulous EduServe (Chennai Campus & Delhi HQ)",
+      "hqLocation": "Delhi Head Office (2,175 km)",
+      "networkBlocks": [
+        "ADMIN",
+        "ENGINEERING",
+        "BUSINESS",
+        "MEDIA"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "ADMIN",
+          "to": "ENGINEERING",
+          "distanceM": 55
+        },
+        {
+          "from": "ADMIN",
+          "to": "BUSINESS",
+          "distanceM": 90
+        },
+        {
+          "from": "ADMIN",
+          "to": "MEDIA",
+          "distanceM": 50
+        },
+        {
+          "from": "ENGINEERING",
+          "to": "BUSINESS",
+          "distanceM": 55
+        },
+        {
+          "from": "ENGINEERING",
+          "to": "MEDIA",
+          "distanceM": 50
+        },
+        {
+          "from": "BUSINESS",
+          "to": "MEDIA",
+          "distanceM": 45
+        }
+      ],
+      "computerCounts": {
+        "ADMIN": 110,
+        "ENGINEERING": 75,
+        "BUSINESS": 40,
+        "MEDIA": 12,
+        "DELHI HEAD": 20
+      },
+      "verifiedServerBlock": "ADMIN",
+      "verifiedMstEdges": [
+        {
+          "from": "BUSINESS",
+          "to": "MEDIA",
+          "distanceM": 45
+        },
+        {
+          "from": "ADMIN",
+          "to": "MEDIA",
+          "distanceM": 50
+        },
+        {
+          "from": "ENGINEERING",
+          "to": "MEDIA",
+          "distanceM": 50
+        }
+      ],
+      "verifiedMstTotalM": 145,
+      "repeaterLinks": []
+    },
+    "solution": "(a) **Optimal MST Layout:** `MEDIA —(45m)— BUSINESS`, `MEDIA —(50m)— ADMIN`, `MEDIA —(50m)— ENGINEERING` (total = **145 m**; Star from ADMIN is 195 m).\n(b) **Switch**.\n(c) **ADMIN** — maximum number of computers (**110**).\n(d) **Satellite communication** (2,175 km wireless link).\n(e) **No**, because every inter-block cable segment is ≤ 90 m (< 100 m).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(a) MST layout centered at MEDIA (145 m) or Star from ADMIN"
+      },
+      {
+        "mark": "1M",
+        "point": "(b) Switch"
+      },
+      {
+        "mark": "1M",
+        "point": "(c) ADMIN (max computers = 110)"
+      },
+      {
+        "mark": "1M",
+        "point": "(d) Satellite link"
+      },
+      {
+        "mark": "1M",
+        "point": "(e) No repeater required (all links < 100 m)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-25",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "Infotainment Ltd. connects 3 Chennai division blocks (Vajra, Trishula, Sudershana) with its Bengaluru prime office (2,000 km). Answer: (i) Optimal cable layout; (ii) Server block in Chennai; (iii) Fast wired medium to Bengaluru; (iv) Device within each block; (v) Device to reduce data loss between Chennai blocks.",
+    "networkPayload": {
+      "organization": "Infotainment Ltd. (Chennai Division & Bengaluru Prime Office)",
+      "hqLocation": "Bengaluru Office (2,000 km)",
+      "networkBlocks": [
+        "Vajra",
+        "Trishula",
+        "Sudershana"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "Vajra",
+          "to": "Trishula",
+          "distanceM": 350
+        },
+        {
+          "from": "Trishula",
+          "to": "Sudershana",
+          "distanceM": 415
+        },
+        {
+          "from": "Sudershana",
+          "to": "Vajra",
+          "distanceM": 300
+        }
+      ],
+      "computerCounts": {
+        "Vajra": 120,
+        "Sudershana": 75,
+        "Trishula": 65,
+        "Bengaluru Office": 250
+      },
+      "verifiedServerBlock": "Vajra",
+      "verifiedMstEdges": [
+        {
+          "from": "Sudershana",
+          "to": "Vajra",
+          "distanceM": 300
+        },
+        {
+          "from": "Vajra",
+          "to": "Trishula",
+          "distanceM": 350
+        }
+      ],
+      "verifiedMstTotalM": 650,
+      "repeaterLinks": [
+        {
+          "from": "Sudershana",
+          "to": "Vajra",
+          "distanceM": 300
+        },
+        {
+          "from": "Vajra",
+          "to": "Trishula",
+          "distanceM": 350
+        }
+      ]
+    },
+    "solution": "(i) **Optimal MST / Star Layout:** `Sudershana —(300m)— Vajra —(350m)— Trishula` (total = **650 m**, centered at Vajra).\n(ii) **Vajra** — highest computer count in Chennai division (**120**).\n(iii) **Optical Fiber Cable**.\n(iv) **Switch**.\n(v) **Repeater** (distances 300 m and 350 m exceed 100 m).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) Layout Sudershana–Vajra–Trishula (650 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) Vajra (max computers in Chennai = 120)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) Optical Fiber Cable"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) Switch"
+      },
+      {
+        "mark": "1M",
+        "point": "(v) Repeater"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-26",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "Logistic Technologies Ltd. expands from Delhi HQ (220 km) to Ambala (HR, Accounts, Logistics blocks). Answer: (i) Server block; (ii) Best wired medium within Ambala; (iii) Ideal block-to-block cable layout; (iv) Protocol for online voice conference; (v) Type of network between Delhi and Ambala.",
+    "networkPayload": {
+      "organization": "Logistic Technologies Ltd. (Ambala Office & Delhi HQ)",
+      "hqLocation": "Delhi Head Office (220 km)",
+      "networkBlocks": [
+        "HR",
+        "Accounts",
+        "Logistics"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "HR",
+          "to": "Accounts",
+          "distanceM": 400
+        },
+        {
+          "from": "Accounts",
+          "to": "Logistics",
+          "distanceM": 200
+        },
+        {
+          "from": "Logistics",
+          "to": "HR",
+          "distanceM": 150
+        }
+      ],
+      "computerCounts": {
+        "HR": 70,
+        "Accounts": 40,
+        "Logistics": 30
+      },
+      "verifiedServerBlock": "HR",
+      "verifiedMstEdges": [
+        {
+          "from": "Logistics",
+          "to": "HR",
+          "distanceM": 150
+        },
+        {
+          "from": "Accounts",
+          "to": "Logistics",
+          "distanceM": 200
+        }
+      ],
+      "verifiedMstTotalM": 350,
+      "repeaterLinks": [
+        {
+          "from": "Logistics",
+          "to": "HR",
+          "distanceM": 150
+        },
+        {
+          "from": "Accounts",
+          "to": "Logistics",
+          "distanceM": 200
+        }
+      ]
+    },
+    "solution": "(i) **HR Block** — houses the maximum number of computers (**70**).\n(ii) **Optical Fiber Cable** (distances 150–200 m exceed 100 m Ethernet limit, so optical fiber gives minimal attenuation).\n(iii) **Optimal MST Layout:** `HR —(150m)— Logistics —(200m)— Accounts` (total = **350 m**).\n(iv) **VoIP**.\n(v) **WAN (Wide Area Network)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) HR Block (max computers = 70)"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) Optical Fiber Cable"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) MST layout HR–Logistics–Accounts (350 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) VoIP"
+      },
+      {
+        "mark": "1M",
+        "point": "(v) WAN"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-27",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "Event Horizon Enterprises sets up its Mumbai campus (ADMIN, FOOD, MEDIA, DECORATORS) linked to Delhi HQ (1,500 km). Answer: (I) Server location; (II) Device inside each building; (III) Cable layout & best cable; (IV) Repeater requirement; (V) Live visual communication option OR Mumbai campus network type.",
+    "networkPayload": {
+      "organization": "Event Horizon Enterprises (Mumbai Campus & Delhi HQ)",
+      "hqLocation": "Delhi Head Office (1,500 km)",
+      "networkBlocks": [
+        "ADMIN",
+        "FOOD",
+        "MEDIA",
+        "DECORATORS"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "ADMIN",
+          "to": "FOOD",
+          "distanceM": 42
+        },
+        {
+          "from": "ADMIN",
+          "to": "MEDIA",
+          "distanceM": 96
+        },
+        {
+          "from": "ADMIN",
+          "to": "DECORATORS",
+          "distanceM": 48
+        },
+        {
+          "from": "FOOD",
+          "to": "MEDIA",
+          "distanceM": 58
+        },
+        {
+          "from": "FOOD",
+          "to": "DECORATORS",
+          "distanceM": 46
+        },
+        {
+          "from": "MEDIA",
+          "to": "DECORATORS",
+          "distanceM": 42
+        }
+      ],
+      "computerCounts": {
+        "ADMIN": 30,
+        "FOOD": 18,
+        "MEDIA": 25,
+        "DECORATORS": 20,
+        "DELHI HEAD OFFICE": 18
+      },
+      "verifiedServerBlock": "ADMIN",
+      "verifiedMstEdges": [
+        {
+          "from": "ADMIN",
+          "to": "FOOD",
+          "distanceM": 42
+        },
+        {
+          "from": "MEDIA",
+          "to": "DECORATORS",
+          "distanceM": 42
+        },
+        {
+          "from": "FOOD",
+          "to": "DECORATORS",
+          "distanceM": 46
+        }
+      ],
+      "verifiedMstTotalM": 130,
+      "repeaterLinks": []
+    },
+    "solution": "(I) **ADMIN** — maximum computers (**30**).\n(II) **Switch**.\n(III) **Optimal MST Layout:** `ADMIN —(42m)— FOOD —(46m)— DECORATORS —(42m)— MEDIA` (total = **130 m**); **Optical Fiber** (or Cat-6 Ethernet) for efficient transfer.\n(IV) **No repeater required** — all cable segments are ≤ 46 m (< 100 m).\n(V) **(A) Video Conferencing** / **(B) LAN**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(I) ADMIN (max computers = 30)"
+      },
+      {
+        "mark": "1M",
+        "point": "(II) Switch"
+      },
+      {
+        "mark": "1M",
+        "point": "(III) MST layout (130 m) + Optical Fiber / Ethernet"
+      },
+      {
+        "mark": "1M",
+        "point": "(IV) No repeater needed (all distances < 100 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(V) Video Conferencing (OR: LAN)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-28",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "Swabhaav NGO connects its Vijayawada Center (ADMIN, PSYCHIATRY, PSYCHOLOGY, ICU) with Nagpur HQ (700 km). Answer: (i) Server location; (ii) Device within each block; (iii) Optimal cable layout; (iv) Router placement; (v) Remote access protocol (OR: network type within Vijayawada Center).",
+    "networkPayload": {
+      "organization": "Swabhaav NGO (Vijayawada Center & Nagpur HQ)",
+      "hqLocation": "Nagpur Head Office (700 km)",
+      "networkBlocks": [
+        "ADMIN",
+        "PSYCHIATRY",
+        "PSYCHOLOGY",
+        "ICU"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "ADMIN",
+          "to": "PSYCHIATRY",
+          "distanceM": 65
+        },
+        {
+          "from": "ADMIN",
+          "to": "PSYCHOLOGY",
+          "distanceM": 65
+        },
+        {
+          "from": "ADMIN",
+          "to": "ICU",
+          "distanceM": 65
+        },
+        {
+          "from": "PSYCHIATRY",
+          "to": "PSYCHOLOGY",
+          "distanceM": 100
+        },
+        {
+          "from": "PSYCHIATRY",
+          "to": "ICU",
+          "distanceM": 50
+        },
+        {
+          "from": "PSYCHOLOGY",
+          "to": "ICU",
+          "distanceM": 50
+        }
+      ],
+      "computerCounts": {
+        "ADMIN": 16,
+        "PSYCHIATRY": 40,
+        "PSYCHOLOGY": 19,
+        "ICU": 20
+      },
+      "verifiedServerBlock": "PSYCHIATRY",
+      "verifiedMstEdges": [
+        {
+          "from": "PSYCHIATRY",
+          "to": "ICU",
+          "distanceM": 50
+        },
+        {
+          "from": "PSYCHOLOGY",
+          "to": "ICU",
+          "distanceM": 50
+        },
+        {
+          "from": "ADMIN",
+          "to": "PSYCHIATRY",
+          "distanceM": 65
+        }
+      ],
+      "verifiedMstTotalM": 165,
+      "repeaterLinks": []
+    },
+    "solution": "(i) **PSYCHIATRY** — maximum number of computers (**40**).\n(ii) **Switch**.\n(iii) **Optimal MST Layout:** `PSYCHIATRY —(50m)— ICU —(50m)— PSYCHOLOGY` and `ADMIN —(65m)— ICU` (or `PSYCHIATRY`) — total = **165 m**.\n(iv) **In PSYCHIATRY block (with the Server)** to distribute Internet across all blocks.\n(v) **(a) TELNET / SSH** (OR **(b) LAN**).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) PSYCHIATRY (max computers = 40)"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) Switch"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) MST layout (165 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) PSYCHIATRY block (at the Server)"
+      },
+      {
+        "mark": "1M",
+        "point": "(v) TELNET / SSH (OR: LAN)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-29",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "CKNG Auto connects its Patiala branch (ADMIN, SALES, SERVICE, INSURANCE) to Delhi HQ (250 km). Answer: (I) Server location; (II) Network type inside a block; (III) Optimal cable layout; (IV) Device for Internet connection; (V) Best wired medium to Delhi HQ (OR: repeater requirement in Patiala).",
+    "networkPayload": {
+      "organization": "CKNG Auto (Patiala Branch & Delhi HQ)",
+      "hqLocation": "Delhi Head Office (250 km)",
+      "networkBlocks": [
+        "ADMIN",
+        "SALES",
+        "SERVICE",
+        "INSURANCE"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "ADMIN",
+          "to": "SALES",
+          "distanceM": 70
+        },
+        {
+          "from": "ADMIN",
+          "to": "SERVICE",
+          "distanceM": 60
+        },
+        {
+          "from": "ADMIN",
+          "to": "INSURANCE",
+          "distanceM": 65
+        },
+        {
+          "from": "SALES",
+          "to": "SERVICE",
+          "distanceM": 80
+        },
+        {
+          "from": "SALES",
+          "to": "INSURANCE",
+          "distanceM": 100
+        },
+        {
+          "from": "SERVICE",
+          "to": "INSURANCE",
+          "distanceM": 60
+        }
+      ],
+      "computerCounts": {
+        "ADMIN": 18,
+        "SALES": 30,
+        "SERVICE": 20,
+        "INSURANCE": 10
+      },
+      "verifiedServerBlock": "SALES",
+      "verifiedMstEdges": [
+        {
+          "from": "ADMIN",
+          "to": "SERVICE",
+          "distanceM": 60
+        },
+        {
+          "from": "SERVICE",
+          "to": "INSURANCE",
+          "distanceM": 60
+        },
+        {
+          "from": "ADMIN",
+          "to": "SALES",
+          "distanceM": 70
+        }
+      ],
+      "verifiedMstTotalM": 190,
+      "repeaterLinks": []
+    },
+    "solution": "(I) **SALES** — maximum number of computers (**30**).\n(II) **LAN (Local Area Network)**.\n(III) **Optimal MST Layout:** `SALES —(70m)— ADMIN —(60m)— SERVICE —(60m)— INSURANCE` (total = **190 m**).\n(IV) **Router** (or Modem/Router placed at SALES server).\n(V) **(a) Optical Fiber Cable** (OR **(b) No repeater needed** because all MST links are ≤ 70 m < 100 m).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(I) SALES (max computers = 30)"
+      },
+      {
+        "mark": "1M",
+        "point": "(II) LAN"
+      },
+      {
+        "mark": "1M",
+        "point": "(III) MST layout SALES–ADMIN–SERVICE–INSURANCE (190 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(IV) Router / Modem"
+      },
+      {
+        "mark": "1M",
+        "point": "(V) Optical Fiber (OR: No repeater needed, all links < 100 m)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-30",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "XYZNova Inc. sets up its Hyderabad campus (HR, Finance, IT, Logistics) linked to Bengaluru HQ. Answer: (I) Server location; (II) Placement of Repeater & Switch; (III) Campus cable layout; (IV) High-speed wired medium to HQ; (V) Use of VoIP (OR: network type between Hyderabad & Bengaluru).",
+    "networkPayload": {
+      "organization": "XYZNova Inc. (Hyderabad Campus & Bengaluru HQ)",
+      "hqLocation": "Bengaluru HQ",
+      "networkBlocks": [
+        "HR",
+        "Finance",
+        "IT",
+        "Logistics"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "HR",
+          "to": "Finance",
+          "distanceM": 50
+        },
+        {
+          "from": "HR",
+          "to": "IT",
+          "distanceM": 175
+        },
+        {
+          "from": "HR",
+          "to": "Logistics",
+          "distanceM": 90
+        },
+        {
+          "from": "Finance",
+          "to": "IT",
+          "distanceM": 60
+        },
+        {
+          "from": "Finance",
+          "to": "Logistics",
+          "distanceM": 70
+        },
+        {
+          "from": "IT",
+          "to": "Logistics",
+          "distanceM": 60
+        }
+      ],
+      "computerCounts": {
+        "HR": 60,
+        "Finance": 40,
+        "IT": 90,
+        "Logistics": 35
+      },
+      "verifiedServerBlock": "IT",
+      "verifiedMstEdges": [
+        {
+          "from": "HR",
+          "to": "Finance",
+          "distanceM": 50
+        },
+        {
+          "from": "Finance",
+          "to": "IT",
+          "distanceM": 60
+        },
+        {
+          "from": "IT",
+          "to": "Logistics",
+          "distanceM": 60
+        }
+      ],
+      "verifiedMstTotalM": 170,
+      "repeaterLinks": []
+    },
+    "solution": "(I) **IT** — maximum number of computers (**90**).\n(II) **Switch:** in every building. **Repeater:** *not required* on the MST layout (all links ≤ 60 m), needed only if a direct HR–IT (175 m) link is used.\n(III) **Optimal MST Layout:** `HR —(50m)— Finance —(60m)— IT —(60m)— Logistics` (total = **170 m**).\n(IV) **Optical Fiber Cable**.\n(V) **(A) VoIP** enables voice/multimedia calls over IP networks (OR **(B) WAN**).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(I) IT (max computers = 90)"
+      },
+      {
+        "mark": "1M",
+        "point": "(II) Switch in each block; Repeater only if link > 100 m (HR–IT)"
+      },
+      {
+        "mark": "1M",
+        "point": "(III) MST layout HR–Finance–IT–Logistics (170 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(IV) Optical Fiber Cable"
+      },
+      {
+        "mark": "1M",
+        "point": "(V) VoIP usage (OR: WAN)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-31",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "Sanjeevani sets up Amritsar University Campus (ADMIN, ACADEMIC, HOSTEL, SPORTS) linked to Hyderabad HQ (2,000 km). Answer: (i) Server location; (ii) Optimal cable layout; (iii) Any two wired media inside a block; (iv) Medium used by 24×7 FM channel; (v) Protocol for audio-visual online sessions (OR: repeater placement).",
+    "networkPayload": {
+      "organization": "Sanjeevani Educational Institutions (Amritsar Campus & Hyderabad HQ)",
+      "hqLocation": "Hyderabad Head Office (2,000 km)",
+      "networkBlocks": [
+        "ADMIN",
+        "ACADEMIC",
+        "HOSTEL",
+        "SPORTS"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "ADMIN",
+          "to": "ACADEMIC",
+          "distanceM": 60
+        },
+        {
+          "from": "ADMIN",
+          "to": "HOSTEL",
+          "distanceM": 160
+        },
+        {
+          "from": "ADMIN",
+          "to": "SPORTS",
+          "distanceM": 80
+        },
+        {
+          "from": "ACADEMIC",
+          "to": "HOSTEL",
+          "distanceM": 40
+        },
+        {
+          "from": "ACADEMIC",
+          "to": "SPORTS",
+          "distanceM": 120
+        },
+        {
+          "from": "HOSTEL",
+          "to": "SPORTS",
+          "distanceM": 150
+        }
+      ],
+      "computerCounts": {
+        "ADMIN": 25,
+        "ACADEMIC": 600,
+        "HOSTEL": 120,
+        "SPORTS": 50
+      },
+      "verifiedServerBlock": "ACADEMIC",
+      "verifiedMstEdges": [
+        {
+          "from": "ACADEMIC",
+          "to": "HOSTEL",
+          "distanceM": 40
+        },
+        {
+          "from": "ADMIN",
+          "to": "ACADEMIC",
+          "distanceM": 60
+        },
+        {
+          "from": "ADMIN",
+          "to": "SPORTS",
+          "distanceM": 80
+        }
+      ],
+      "verifiedMstTotalM": 180,
+      "repeaterLinks": []
+    },
+    "solution": "(i) **ACADEMIC** — houses the maximum number of computers (**600**).\n(ii) **Optimal MST Layout:** `HOSTEL —(40m)— ACADEMIC —(60m)— ADMIN —(80m)— SPORTS` (total = **180 m**; Star from ACADEMIC has 120 m ACADEMIC–SPORTS link).\n(iii) **Twisted Pair (Ethernet Cat-6)** and **Coaxial Cable** (or **Optical Fiber**).\n(iv) **(A) Radio Waves**.\n(v) **(a) Voice over Internet Protocol (VoIP)** (OR **(b) Not required on MST** since all links ≤ 80 m; if Star from ACADEMIC is used, place a repeater on the **ACADEMIC–SPORTS 120 m** link).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) ACADEMIC (max computers = 600)"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) MST layout HOSTEL–ACADEMIC–ADMIN–SPORTS (180 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) Any two wired media (Twisted Pair / Coaxial / Optical Fiber)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) (A) Radio Waves"
+      },
+      {
+        "mark": "1M",
+        "point": "(v) Voice over Internet Protocol (OR: Repeater justification)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-32",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "The Green Sprout Institute (Guwahati HQ) establishes a Kolkata Research Campus (Advanced Labs, Data Analysis Centre, Administrative Hub). Answer: (I) Device inside each section; (II) Server location; (III) Optimal campus cable layout; (IV) Network type between Guwahati & Kolkata; (V) High-bandwidth wired medium to HQ (OR: protocol for collaborative video conferencing).",
+    "networkPayload": {
+      "organization": "The Green Sprout Institute (Kolkata Research Campus & Guwahati HQ)",
+      "hqLocation": "Guwahati Head Office",
+      "networkBlocks": [
+        "Advanced Labs",
+        "Data Analysis Centre",
+        "Administrative Hub"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "Advanced Labs",
+          "to": "Data Analysis Centre",
+          "distanceM": 280
+        },
+        {
+          "from": "Data Analysis Centre",
+          "to": "Administrative Hub",
+          "distanceM": 320
+        },
+        {
+          "from": "Administrative Hub",
+          "to": "Advanced Labs",
+          "distanceM": 250
+        }
+      ],
+      "computerCounts": {
+        "Advanced Labs": 100,
+        "Data Analysis Centre": 60,
+        "Administrative Hub": 150
+      },
+      "verifiedServerBlock": "Administrative Hub",
+      "verifiedMstEdges": [
+        {
+          "from": "Administrative Hub",
+          "to": "Advanced Labs",
+          "distanceM": 250
+        },
+        {
+          "from": "Advanced Labs",
+          "to": "Data Analysis Centre",
+          "distanceM": 280
+        }
+      ],
+      "verifiedMstTotalM": 530,
+      "repeaterLinks": [
+        {
+          "from": "Administrative Hub",
+          "to": "Advanced Labs",
+          "distanceM": 250
+        },
+        {
+          "from": "Advanced Labs",
+          "to": "Data Analysis Centre",
+          "distanceM": 280
+        }
+      ]
+    },
+    "solution": "(I) **Switch** (in each section).\n(II) **Administrative Hub** — maximum number of computers (**150**).\n(III) **Optimal MST Layout:** `Administrative Hub —(250m)— Advanced Labs —(280m)— Data Analysis Centre` (total = **530 m**; repeaters required on both links if Ethernet is used, or use Optical Fiber).\n(IV) **WAN (Wide Area Network)**.\n(V) **(a) Optical Fiber Cable** (OR **(b) VoIP**).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(I) Switch"
+      },
+      {
+        "mark": "1M",
+        "point": "(II) Administrative Hub (max computers = 150)"
+      },
+      {
+        "mark": "1M",
+        "point": "(III) MST layout Admin Hub–Advanced Labs–Data Analysis (530 m)"
+      },
+      {
+        "mark": "1M",
+        "point": "(IV) WAN"
+      },
+      {
+        "mark": "1M",
+        "point": "(V) Optical Fiber (OR: VoIP)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch06-33",
+    "chapterId": "ch06-computer-networks",
+    "unit": "Unit II",
+    "topic": "Campus Networking Case Study",
+    "questionType": "network_case_study",
+    "marks": 5,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "AKA University sets up its Raipur campus (Law Block, Business Block, Technology Block, HR Center) linked to its Delhi study center. Answer: (I) Server location; (II) Topology for centralized network management; (III) Placement of Repeater & Switch; (IV) High-speed guided medium to Delhi; (V) Protocol for face-to-face digital meeting (OR: use of VoIP).",
+    "networkPayload": {
+      "organization": "AKA University (Raipur Campus & Delhi Study Center)",
+      "hqLocation": "Delhi Study Center",
+      "networkBlocks": [
+        "Law Block",
+        "Business Block",
+        "Technology Block",
+        "HR Center"
+      ],
+      "distanceMatrix": [
+        {
+          "from": "Law Block",
+          "to": "Business Block",
+          "distanceM": 90
+        },
+        {
+          "from": "Law Block",
+          "to": "Technology Block",
+          "distanceM": 55
+        },
+        {
+          "from": "Law Block",
+          "to": "HR Center",
+          "distanceM": 120
+        },
+        {
+          "from": "Business Block",
+          "to": "Technology Block",
+          "distanceM": 70
+        },
+        {
+          "from": "Business Block",
+          "to": "HR Center",
+          "distanceM": 105
+        },
+        {
+          "from": "Technology Block",
+          "to": "HR Center",
+          "distanceM": 45
+        }
+      ],
+      "computerCounts": {
+        "Law Block": 30,
+        "Technology Block": 55,
+        "HR Center": 120,
+        "Business Block": 45
+      },
+      "verifiedServerBlock": "HR Center",
+      "verifiedMstEdges": [
+        {
+          "from": "Technology Block",
+          "to": "HR Center",
+          "distanceM": 45
+        },
+        {
+          "from": "Law Block",
+          "to": "Technology Block",
+          "distanceM": 55
+        },
+        {
+          "from": "Business Block",
+          "to": "Technology Block",
+          "distanceM": 70
+        }
+      ],
+      "verifiedMstTotalM": 170,
+      "repeaterLinks": []
+    },
+    "solution": "(I) **HR Center** — houses the maximum number of computers (**120**).\n(II) **Star Topology** (centered at HR Center for centralized management; MST cable layout via Technology Block is **170 m**: `HR —(45m)— Technology —(55m)— Law` and `Technology —(70m)— Business`).\n(III) **Switch:** in every block. **Repeater:** between HR Center–Law Block (120 m) and HR Center–Business Block (105 m) in Star topology (>100 m); *not required* in MST.\n(IV) **Optical Fiber Cable**.\n(V) **(A) VoIP** (OR **(B) VoIP** enables real-time voice and video communication over IP networks).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(I) HR Center (max computers = 120)"
+      },
+      {
+        "mark": "1M",
+        "point": "(II) Star Topology (centered at HR Center)"
+      },
+      {
+        "mark": "1M",
+        "point": "(III) Switch in each block; Repeater on links > 100 m"
+      },
+      {
+        "mark": "1M",
+        "point": "(IV) Optical Fiber Cable"
+      },
+      {
+        "mark": "1M",
+        "point": "(V) VoIP / VoIP usage"
+      }
+    ]
+  }
+]

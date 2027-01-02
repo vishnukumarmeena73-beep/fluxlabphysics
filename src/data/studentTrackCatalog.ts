@@ -381,6 +381,19 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
         },
       },
       {
+        id: 'pyq-class12-cs',
+        badge: 'Interactive Studio · Code 083',
+        statusBadge: 'LIVE',
+        meta: '231 PYQs · 8 Chapters · Live SQL & Python Labs',
+        title: 'Class XII Computer Science (Code 083) — Interactive PYQ Studio',
+        description:
+          '231 verified CBSE board & SQP questions (2022–2027) across 8 chapters with interactive MCQs, Python dry-run traces, Spot-the-Error diffs, live SQLite SQL labs, and Network Case Studies.',
+        accent: 'cyan',
+        ctaLabel: 'Open CS PYQ Studio',
+        ctaHref: '/pyq-bank/class-12-computer-science',
+        ctaKind: 'link',
+      },
+      {
         id: 'pyq-class10-science',
         badge: 'New · Free Read-Only Archive + Quiz',
         meta: '13 Chapters · 1,671 Qs · 354 Pages · 726 Quiz Qs',
@@ -1128,6 +1141,19 @@ export const STUDENT_TRACK_CATALOG: Record<StudentTrackId, StudentTrackConfig> =
           href: '/mathematics/pyq-bank/class-12-math/ch01?tab=quiz',
           kind: 'anchor',
         },
+      },
+      {
+        id: 'c12s-pyq-cs',
+        badge: 'Interactive Studio · Code 083',
+        statusBadge: 'LIVE',
+        meta: '231 PYQs · 8 Chapters · Live SQL & Python Labs',
+        title: 'Class XII Computer Science (Code 083) — Interactive PYQ Studio',
+        description:
+          '231 verified CBSE board & SQP questions (2022–2027) across 8 chapters with interactive MCQs, Python dry-run traces, Spot-the-Error diffs, live SQLite SQL labs, and Network Case Studies.',
+        accent: 'cyan',
+        ctaLabel: 'Open CS PYQ Studio',
+        ctaHref: '/pyq-bank/class-12-computer-science',
+        ctaKind: 'link',
       },
     ],
     pyqComingSoonCards: [

@@ -348,6 +348,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Class XII Computer Science (083) Interactive PYQ Studio -->
+  <url>
+    <loc>https://fluxlabphysics.com/pyq-bank/class-12-computer-science</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- Class X Science (086) PYQ Bank Hub & Chapters (14) -->
   <url>
     <loc>https://fluxlabphysics.com/pyq-bank/class-10-science</loc>

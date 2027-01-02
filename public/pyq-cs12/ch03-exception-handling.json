@@ -1,0 +1,337 @@
+[
+  {
+    "id": "cs12-ch03-01",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "try–except Execution Flow",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "What will be the output of the following Python code?",
+    "codeSnippet": "try:\n    num = 5\n    text = \"15\"\n    result = str(num) + text\n    print(result)\nexcept:\n    print(\"Error\")",
+    "options": [
+      "(A) Error",
+      "(B) 515",
+      "(C) 20",
+      "(D) 75"
+    ],
+    "correctOption": "B",
+    "expectedStdout": "515",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "num = 5; text = '15'",
+        "state": {
+          "num": "5 (int)",
+          "text": "'15' (str)"
+        },
+        "note": "Both variables initialized inside try block."
+      },
+      {
+        "step": 2,
+        "line": "result = str(num) + text",
+        "state": {
+          "str(num)": "'5'",
+          "result": "'515'"
+        },
+        "note": "Explicit str(5) converts integer to string, so '+' performs string concatenation without raising TypeError."
+      },
+      {
+        "step": 3,
+        "line": "print(result)",
+        "state": {
+          "result": "'515'"
+        },
+        "output": "515",
+        "note": "No exception occurred, so except block is skipped."
+      }
+    ],
+    "solution": "`str(5)` evaluates to `'5'`, which concatenates with `'15'` to produce `'515'`. Since no runtime exception occurs, the `except` block is skipped. Correct option: **(B) 515**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) 515"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-02",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "try–except–finally Block",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "Consider the statements given below and choose the correct output from the given options:",
+    "codeSnippet": "N = '5'\ntry:\n    print('WORD' + N, end='#')\nexcept:\n    print('ERROR', end='#')\nfinally:\n    print('OVER')",
+    "options": [
+      "(A) ERROR#",
+      "(B) WORD5#OVER",
+      "(C) WORD5#",
+      "(D) ERROR#OVER"
+    ],
+    "correctOption": "B",
+    "expectedStdout": "WORD5#OVER",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "N = '5'",
+        "state": {
+          "N": "'5' (str)"
+        },
+        "note": "N is already a string, not an int."
+      },
+      {
+        "step": 2,
+        "line": "print('WORD' + N, end='#')",
+        "state": {
+          "'WORD' + N": "'WORD5'"
+        },
+        "output": "WORD5#",
+        "note": "String concatenation succeeds; end='#' suppresses newline."
+      },
+      {
+        "step": 3,
+        "line": "finally: print('OVER')",
+        "state": {},
+        "output": "WORD5#OVER",
+        "note": "The finally block always executes regardless of whether an exception occurred."
+      }
+    ],
+    "solution": "`N` is the string `'5'`, so `'WORD' + N` evaluates to `'WORD5'` without error and prints `WORD5#`. The `finally` block always executes and appends `OVER`. Correct option: **(B) WORD5#OVER**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) WORD5#OVER"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-03",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "Exception Hierarchy & Multiple except Clauses",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "What will be the output of the following Python code?",
+    "codeSnippet": "try:\n    x = 10 / 0\nexcept Exception:\n    print(\"Some other error!\")\nexcept ZeroDivisionError:\n    print(\"Division by zero error!\")",
+    "options": [
+      "(A) Division by zero error!",
+      "(B) Some other error!",
+      "(C) ZeroDivisionError",
+      "(D) Nothing is printed"
+    ],
+    "correctOption": "B",
+    "expectedStdout": "Some other error!",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "x = 10 / 0",
+        "state": {
+          "exception": "ZeroDivisionError"
+        },
+        "note": "Division by zero raises ZeroDivisionError."
+      },
+      {
+        "step": 2,
+        "line": "except Exception:",
+        "state": {
+          "matched": "True"
+        },
+        "output": "Some other error!",
+        "note": "Python checks except clauses top-to-bottom; ZeroDivisionError is a subclass of Exception, so the first handler catches it."
+      }
+    ],
+    "solution": "Python evaluates `except` handlers strictly top-to-bottom. Because `ZeroDivisionError` inherits from `Exception`, the broader `except Exception:` block matches first and prints `Some other error!`. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) Some other error!"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-04",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "Built-in Exceptions (TypeError)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "Identify the statement from the following which will raise an error:",
+    "options": [
+      "(A) print(\"A\" * 3)",
+      "(B) print(5 * 3)",
+      "(C) print(\"15\" + 3)",
+      "(D) print(\"15\" + \"13\")"
+    ],
+    "correctOption": "C",
+    "solution": "In Python, `+` cannot concatenate a `str` (`\"15\"`) with an `int` (`3`), raising a `TypeError`. String repetition (`\"A\" * 3`), integer multiplication (`5 * 3`), and string concatenation (`\"15\" + \"13\"`) are all valid. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C) print(\"15\" + 3)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-05",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "Built-in Exceptions (ValueError)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "Identify the correct output of the following code snippet:",
+    "codeSnippet": "game = \"Olympic2024\"\nprint(game.index(\"C\"))",
+    "options": [
+      "(A) 0",
+      "(B) 6",
+      "(C) -1",
+      "(D) ValueError"
+    ],
+    "correctOption": "D",
+    "solution": "`str.index()` is case-sensitive and raises a `ValueError: substring not found` when the substring is absent (unlike `str.find()`, which returns `-1`). Since `'C'` (uppercase) does not occur in `\"Olympic2024\"` (only lowercase `'c'` at index 6), it raises **`ValueError`**. Correct option: **(D)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D) ValueError"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-06",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "Built-in Exceptions (KeyError)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "If `my_dict` is defined as `my_dict = {'apple': 10, 'banana': 20, 'orange': 30}`, which of the following statements will raise an exception?",
+    "options": [
+      "(A) my_dict.get('orange')",
+      "(B) print(my_dict['apple', 'banana'])",
+      "(C) my_dict['apple'] = 20",
+      "(D) print(str(my_dict))"
+    ],
+    "correctOption": "B",
+    "solution": "`my_dict['apple', 'banana']` attempts to look up the tuple key `('apple', 'banana')`, which does not exist in `my_dict`, raising a **`KeyError`**. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) print(my_dict['apple', 'banana'])"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-07",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "Built-in Exceptions (IndexError)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "If `L` is a list with 6 elements, then which of the following statements will raise an exception?",
+    "options": [
+      "(A) L.pop(1)",
+      "(B) L.pop(6)",
+      "(C) L.insert(1, 6)",
+      "(D) L.insert(6, 1)"
+    ],
+    "correctOption": "B",
+    "solution": "A 6-element list has valid indices `0` to `5`. `L.pop(6)` raises **`IndexError: pop index out of range`**, whereas `L.insert(6, 1)` cleanly appends `1` at the end. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) L.pop(6)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-08",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "Syntax Errors vs Runtime Exceptions",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP"
+    ],
+    "questionText": "State whether the following statement is True or False: An exception may be raised even if the program is syntactically correct.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctOption": "True",
+    "solution": "**True.** Exceptions are runtime errors (such as `ZeroDivisionError`, `FileNotFoundError`, or `ValueError`) that occur during execution of syntactically valid Python code.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct answer: True"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-09",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "except Clause Syntax",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "State whether the following statement is True or False: While handling exceptions in Python, name of the exception has to be compulsorily added with `except` clause.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctOption": "False",
+    "solution": "**False.** Python allows a bare `except:` clause without specifying an exception name to catch any exception.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct answer: False"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch03-10",
+    "chapterId": "ch03-exception-handling",
+    "unit": "Unit I",
+    "topic": "finally Clause Semantics",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "State whether the following statement is True or False: The `finally` block in Python is executed only if no exception occurs in the `try` block.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctOption": "False",
+    "solution": "**False.** The `finally` block executes unconditionally whether or not an exception occurs. (It is the `else` block that executes only when no exception occurs.)",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct answer: False"
+      }
+    ]
+  }
+]

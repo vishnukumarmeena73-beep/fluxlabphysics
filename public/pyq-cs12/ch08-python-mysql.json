@@ -1,0 +1,467 @@
+[
+  {
+    "id": "cs12-ch08-01",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Cursor Fetch Methods (fetchone)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "`fetchone()` method fetches only one row in a ResultSet and returns a __________.",
+    "options": [
+      "(A) Tuple",
+      "(B) List",
+      "(C) Dictionary",
+      "(D) String"
+    ],
+    "correctOption": "A",
+    "solution": "`cursor.fetchone()` retrieves the next single row of a query result set as a **Tuple** (or `None` when no more rows remain). Correct option: **(A) Tuple**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A) Tuple"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-02",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Cursor Fetch Methods (fetchall)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "`fetchall()` method fetches all rows in a result set and returns a:",
+    "options": [
+      "(A) Tuple of lists",
+      "(B) List of tuples",
+      "(C) List of strings",
+      "(D) Tuple of strings"
+    ],
+    "correctOption": "B",
+    "solution": "`cursor.fetchall()` returns all remaining rows of the query result as a **List of tuples** (each tuple representing one row). Correct option: **(B) List of tuples**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B) List of tuples"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-03",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Cursor Traversal Output (MEMBER Table)",
+    "questionType": "find_output",
+    "marks": 2,
+    "years": [
+      "2022 Main (Term 2)"
+    ],
+    "questionText": "Consider table `MEMBER(M_ID, NAME, ACTIVITY)` in database `CLUB` with rows: `(M1001, Amina, GYM)`, `(M1002, Pratik, GYM)`, `(M1003, Simon, SWIMMING)`, `(M1004, Rakesh, GYM)`, `(M1005, Avneet, SWIMMING)`. Predict the output of the following Python–MySQL code:",
+    "codeSnippet": "import sqlite3\nDB = sqlite3.connect(':memory:')\nMYCUR = DB.cursor()\nMYCUR.execute('CREATE TABLE MEMBER (M_ID TEXT, NAME TEXT, ACTIVITY TEXT)')\nMYCUR.executemany('INSERT INTO MEMBER VALUES (?, ?, ?)', [\n    ('M1001','Amina','GYM'),('M1002','Pratik','GYM'),('M1003','Simon','SWIMMING'),\n    ('M1004','Rakesh','GYM'),('M1005','Avneet','SWIMMING')\n])\nMYCUR.execute(\"SELECT * FROM MEMBER WHERE ACTIVITY = 'GYM'\")\nR = MYCUR.fetchone()\nfor i in range(2):\n    R = MYCUR.fetchone()\n    print(R[0], R[1], sep='#')",
+    "expectedStdout": "M1002#Pratik\nM1004#Rakesh",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "SELECT * FROM MEMBER WHERE ACTIVITY='GYM'",
+        "state": {
+          "result_set": "[M1001, M1002, M1004]"
+        },
+        "note": "3 rows match ACTIVITY='GYM'."
+      },
+      {
+        "step": 2,
+        "line": "R = MYCUR.fetchone()",
+        "state": {
+          "R": "('M1001', 'Amina', 'GYM')"
+        },
+        "note": "First fetchone() consumes M1001 without printing."
+      },
+      {
+        "step": 3,
+        "line": "i=0: R = MYCUR.fetchone(); print(R[0], R[1], sep='#')",
+        "state": {
+          "R": "('M1002', 'Pratik', 'GYM')"
+        },
+        "output": "M1002#Pratik",
+        "note": "Second row printed."
+      },
+      {
+        "step": 4,
+        "line": "i=1: R = MYCUR.fetchone(); print(R[0], R[1], sep='#')",
+        "state": {
+          "R": "('M1004', 'Rakesh', 'GYM')"
+        },
+        "output": "M1004#Rakesh",
+        "note": "Third row printed."
+      }
+    ],
+    "solution": "The query selects 3 `GYM` rows (`M1001`, `M1002`, `M1004`). The initial `fetchone()` advances past `M1001`, so the loop prints:\n`M1002#Pratik`\n`M1004#Rakesh`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "First line of output: M1002#Pratik"
+      },
+      {
+        "mark": "1M",
+        "point": "Second line of output: M1004#Rakesh"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-04",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Cursor Traversal Output (EMPLOYEE Table)",
+    "questionType": "find_output",
+    "marks": 2,
+    "years": [
+      "2022 Comp (Term 2)"
+    ],
+    "questionText": "Consider table `EMPLOYEE(E_ID, NAME, DEPT)` in database `COMPANY` with rows: `(H1001, Avneet, AC)`, `(A1002, Rakesh, HR)`, `(A1003, Amina, AC)`, `(H1002, Simon, HR)`, `(A1004, Pratik, AC)`. Predict the output of:\n```python\nCUR = DB.cursor()\nCUR.execute('USE COMPANY')\nCUR.execute(\"SELECT * FROM EMPLOYEE WHERE DEPT = 'AC'\")\nfor i in range(2):\n    R = CUR.fetchone()\n    print(R[0], R[1], sep='#')\n```",
+    "codeSnippet": "import sqlite3\nDB = sqlite3.connect(':memory:')\nCUR = DB.cursor()\nCUR.execute('CREATE TABLE EMPLOYEE (E_ID TEXT, NAME TEXT, DEPT TEXT)')\nCUR.executemany('INSERT INTO EMPLOYEE VALUES (?, ?, ?)', [\n    ('H1001','Avneet','AC'),('A1002','Rakesh','HR'),('A1003','Amina','AC'),\n    ('H1002','Simon','HR'),('A1004','Pratik','AC')\n])\nCUR.execute(\"SELECT * FROM EMPLOYEE WHERE DEPT = 'AC'\")\nfor i in range(2):\n    R = CUR.fetchone()\n    print(R[0], R[1], sep='#')",
+    "expectedStdout": "H1001#Avneet\nA1003#Amina",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "SELECT * FROM EMPLOYEE WHERE DEPT='AC'",
+        "state": {
+          "result_set": "[H1001, A1003, A1004]"
+        },
+        "note": "3 rows match DEPT='AC'."
+      },
+      {
+        "step": 2,
+        "line": "i=0: R = CUR.fetchone()",
+        "state": {
+          "R": "('H1001', 'Avneet', 'AC')"
+        },
+        "output": "H1001#Avneet",
+        "note": "First matching row printed."
+      },
+      {
+        "step": 3,
+        "line": "i=1: R = CUR.fetchone()",
+        "state": {
+          "R": "('A1003', 'Amina', 'AC')"
+        },
+        "output": "A1003#Amina",
+        "note": "Second matching row printed; loop ends."
+      }
+    ],
+    "solution": "The `WHERE DEPT = 'AC'` query returns `H1001`, `A1003`, `A1004`. Two iterations of `fetchone()` print:\n`H1001#Avneet`\n`A1003#Amina`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "First line: H1001#Avneet"
+      },
+      {
+        "mark": "1M",
+        "point": "Second line: A1003#Amina"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-05",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Insert & Commit Missing Statements (Student)",
+    "questionType": "write_python",
+    "marks": 3,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "Complete the 3 missing statements to insert a user-entered record `(RollNo, Name, Clas, Marks)` into table `student` in MySQL database `school` (`user='root'`, `password='tiger'`): Statement 1 (cursor), Statement 2 (execute insert), Statement 3 (commit permanently).",
+    "codeSnippet": "import mysql.connector as mysql\n\ndef sql_data():\n    con1 = mysql.connect(host='localhost', user='root', password='tiger', database='school')\n    mycursor = con1.cursor()              # Statement 1\n    rno = int(input('Enter Roll Number: '))\n    name = input('Enter Name: ')\n    clas = int(input('Enter Class: '))\n    marks = int(input('Enter Marks: '))\n    query = 'INSERT INTO student VALUES (%s, %s, %s, %s)'\n    mycursor.execute(query, (rno, name, clas, marks))  # Statement 2\n    con1.commit()                         # Statement 3\n    print('Data Added successfully')",
+    "solution": "**Statement 1:** `mycursor = con1.cursor()`\n**Statement 2:** `mycursor.execute(querry)` (or parameterised `mycursor.execute(query, (rno, name, clas, marks))`)\n**Statement 3:** `con1.commit()`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Statement 1: con1.cursor()"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 2: mycursor.execute(...)"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 3: con1.commit()"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-06",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "SELECT & fetchall() Missing Statements (Marks > 75)",
+    "questionType": "write_python",
+    "marks": 3,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "(OR) Complete the 3 missing statements to read and display all records from `student` in database `school` where `Marks > 75`: Statement 1 (cursor), Statement 2 (execute SELECT), Statement 3 (fetch all into `data`).",
+    "codeSnippet": "import mysql.connector as mysql\n\ndef sql_data():\n    con1 = mysql.connect(host='localhost', user='root', password='tiger', database='school')\n    mycursor = con1.cursor()                                      # Statement 1\n    mycursor.execute('SELECT * FROM student WHERE Marks > 75')    # Statement 2\n    data = mycursor.fetchall()                                    # Statement 3\n    for row in data:\n        print(row)",
+    "solution": "**Statement 1:** `mycursor = con1.cursor()`\n**Statement 2:** `mycursor.execute(\"SELECT * FROM student WHERE Marks > 75\")`\n**Statement 3:** `data = mycursor.fetchall()`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Statement 1: con1.cursor()"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 2: mycursor.execute(\"SELECT * FROM student WHERE Marks > 75\")"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 3: data = mycursor.fetchall()"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-07",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "DELETE & Commit Missing Statements (employee)",
+    "questionType": "write_python",
+    "marks": 3,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "Complete the 3 missing statements to delete the record with `E_code = 'E101'` from table `employee` in database `emp` (`user='root'`, `passwd='root'`): Statement 1 (import library), Statement 2 (execute DELETE), Statement 3 (commit permanently).",
+    "codeSnippet": "import mysql.connector as mysql  # Statement 1\n\ndef delete():\n    mydb = mysql.connect(host='localhost', user='root', passwd='root', database='emp')\n    mycursor = mydb.cursor()\n    mycursor.execute(\"DELETE FROM employee WHERE E_code = 'E101'\")  # Statement 2\n    mydb.commit()                                                   # Statement 3\n    print('Record deleted')",
+    "solution": "**Statement 1:** `import mysql.connector as mysql`\n**Statement 2:** `mycursor.execute(\"DELETE FROM employee WHERE E_code = 'E101'\")`\n**Statement 3:** `mydb.commit()`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Statement 1: mysql.connector"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 2: mycursor.execute(\"DELETE FROM employee WHERE E_code='E101'\")"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 3: mydb.commit()"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-08",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "SELECT by City Missing Statements (employee)",
+    "questionType": "write_python",
+    "marks": 3,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "(OR) Complete the 3 missing statements to display records of employees from city `'Delhi'` in table `employee` (database `emp`): Statement 1 (import), Statement 2 (execute SELECT), Statement 3 (fetch all into `details`).",
+    "codeSnippet": "import mysql.connector as mysql  # Statement 1\n\ndef display():\n    mydb = mysql.connect(host='localhost', user='root', passwd='root', database='emp')\n    mycursor = mydb.cursor()\n    mycursor.execute(\"SELECT * FROM employee WHERE City = 'Delhi'\")  # Statement 2\n    details = mycursor.fetchall()                                    # Statement 3\n    for i in details:\n        print(i)",
+    "solution": "**Statement 1:** `import mysql.connector as mysql`\n**Statement 2:** `mycursor.execute(\"SELECT * FROM employee WHERE City = 'Delhi'\")`\n**Statement 3:** `details = mycursor.fetchall()`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Statement 1: mysql.connector"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 2: mycursor.execute(\"SELECT * FROM employee WHERE City='Delhi'\")"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 3: mycursor.fetchall()"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-09",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "UPDATE & Display Missing Statements (Bookshop)",
+    "questionType": "write_python",
+    "marks": 3,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "Table `Bookshop(B_code, B_name, Qty, Price)` is in database `Bstore` (`user='shop'`, `passwd='Book'`). Complete: (a) `update_book()` to set `Qty = 20` where `B_code = 105` and commit; OR (b) `Display_book()` to select and fetch all records into `B_Details`.",
+    "codeSnippet": "import mysql.connector as mysql\n\ndef update_book():\n    mydb = mysql.connect(host='localhost', user='shop', passwd='Book', database='Bstore')\n    mycursor = mydb.cursor()                                        # Statement 1\n    qry = 'UPDATE Bookshop SET Qty = 20 WHERE B_code = 105'\n    mycursor.execute(qry)                                           # Statement 2\n    mydb.commit()                                                   # Statement 3\n\ndef Display_book():\n    mydb = mysql.connect(host='localhost', user='shop', passwd='Book', database='Bstore')\n    mycursor = mydb.cursor()                                        # Statement 1\n    mycursor.execute('SELECT * FROM Bookshop')                      # Statement 2\n    B_Details = mycursor.fetchall()                                 # Statement 3\n    for i in B_Details:\n        print(i)",
+    "solution": "**Update:** `mydb.cursor()`, `mycursor.execute(qry)`, `mydb.commit()`.\n**Display (OR):** `mydb.cursor()`, `SELECT * FROM Bookshop`, `mycursor.fetchall()`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Statement 1: mydb.cursor()"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 2: mycursor.execute(qry) / SELECT * FROM Bookshop"
+      },
+      {
+        "mark": "1M",
+        "point": "Statement 3: mydb.commit() / mycursor.fetchall()"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-10",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Full Function: Insert & Conditional Display (STATIONERY)",
+    "questionType": "write_python",
+    "marks": 4,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "Table `STATIONERY(itemNo, itemName, price, qty)` exists in database `ITEMDB` (`Host: localhost`, `User: root`, `Password: Pencil`). Write a Python function `AddAndDisplay()` to input an item's details, insert it into `STATIONERY`, and display all records where `price > 120`.",
+    "codeSnippet": "import mysql.connector as mc\n\ndef AddAndDisplay():\n    con = mc.connect(host='localhost', user='root', password='Pencil', database='ITEMDB')\n    cur = con.cursor()\n    ino = int(input('Enter Item No: '))\n    iname = input('Enter Item Name: ')\n    price = float(input('Enter Price: '))\n    qty = int(input('Enter Quantity: '))\n    cur.execute('INSERT INTO STATIONERY VALUES (%s, %s, %s, %s)', (ino, iname, price, qty))\n    con.commit()\n    cur.execute('SELECT * FROM STATIONERY WHERE price > 120')\n    for row in cur.fetchall():\n        print(row)\n    con.close()",
+    "solution": "Connects to `ITEMDB`, inserts the user-input record using parameterised `INSERT` followed by `con.commit()`, then executes `SELECT * FROM STATIONERY WHERE price > 120` and prints every row returned by `fetchall()`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Import mysql.connector and establish connection + cursor"
+      },
+      {
+        "mark": "1M",
+        "point": "Accepting itemNo, itemName, price, qty from user"
+      },
+      {
+        "mark": "1M",
+        "point": "Executing INSERT query and calling con.commit()"
+      },
+      {
+        "mark": "1M",
+        "point": "Executing SELECT * FROM STATIONERY WHERE price > 120 and fetching rows"
+      },
+      {
+        "mark": "½M",
+        "point": "Displaying records and closing connection"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-11",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Full Function: Delete by ID (THEATRE)",
+    "questionType": "write_python",
+    "marks": 4,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "Table `THEATRE(Th_ID, Name, City, Location, Seats)` is in database `CINEMA` (`Host: localhost`, `User: root`, `Password: Ex2025`). Write `Delete_Theatre()` to input `Th_ID` and permanently delete the corresponding record.",
+    "codeSnippet": "import mysql.connector as mc\n\ndef Delete_Theatre():\n    con = mc.connect(host='localhost', user='root', password='Ex2025', database='CINEMA')\n    cur = con.cursor()\n    tid = input('Enter Theatre ID to delete: ')\n    cur.execute('DELETE FROM THEATRE WHERE Th_ID = %s', (tid,))\n    con.commit()\n    print(cur.rowcount, 'record(s) deleted.')\n    con.close()",
+    "solution": "Connects to `CINEMA`, accepts `Th_ID`, executes a parameterised `DELETE FROM THEATRE WHERE Th_ID = %s`, calls `con.commit()` to persist the deletion, and closes the connection.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Import mysql.connector, connect to CINEMA, create cursor"
+      },
+      {
+        "mark": "½M",
+        "point": "Input Th_ID from user"
+      },
+      {
+        "mark": "1½M",
+        "point": "Correct DELETE query with WHERE Th_ID = ... and execute()"
+      },
+      {
+        "mark": "1M",
+        "point": "con.commit() for permanent deletion and con.close()"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-12",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Full Program: UPDATE Record (WarehouseDB / LibraryDB)",
+    "questionType": "write_python",
+    "marks": 4,
+    "years": [
+      "2025-26 SQP",
+      "2026-27 SQP"
+    ],
+    "questionText": "MySQL database `LibraryDB` (`host='localhost'`, `user='librarian'`, `password='lib@2025'`) has table `book_records(Book_ID, Book_Title, Author, Copies)`. Write a Python–MySQL program to update `Book_Title` to `'Data Structures in Python'` where `Book_ID = 109`. (2025–26 SQP variant: update `Quantity = 91` where `Item_code = 208` in `WarehouseDB.product_inventory`.)",
+    "codeSnippet": "import mysql.connector as mc\n\ncon = mc.connect(host='localhost', user='librarian', password='lib@2025', database='LibraryDB')\ncur = con.cursor()\ncur.execute(\n    \"UPDATE book_records SET Book_Title = %s WHERE Book_ID = %s\",\n    ('Data Structures in Python', 109)\n)\ncon.commit()\nprint('Updated rows:', cur.rowcount)\ncon.close()",
+    "solution": "Opens a connection to `LibraryDB`, runs a parameterised `UPDATE book_records SET Book_Title = %s WHERE Book_ID = %s`, commits with `con.commit()`, and closes the connection.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Import mysql.connector, connect with given credentials, create cursor"
+      },
+      {
+        "mark": "1½M",
+        "point": "Correct UPDATE ... SET ... WHERE ... query and execute()"
+      },
+      {
+        "mark": "1M",
+        "point": "con.commit() to save changes permanently"
+      },
+      {
+        "mark": "½M",
+        "point": "Closing cursor/connection"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-13",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "Full Function: Filtered SELECT & Record Count (EQUITY)",
+    "questionType": "write_python",
+    "marks": 4,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "Table `EQUITY(Code, Name, Exchange, LTP, Volume)` is in database `INVESTMENT` (`Host: localhost`, `User: Finman`, `Password: Stk2026`). Write a Python function to display all records where `Exchange` is `'BSE'` and display the total number of such records.",
+    "codeSnippet": "import mysql.connector as mc\n\ndef display_bse():\n    con = mc.connect(host='localhost', user='Finman', password='Stk2026', database='INVESTMENT')\n    cur = con.cursor()\n    cur.execute(\"SELECT * FROM EQUITY WHERE Exchange = 'BSE'\")\n    rows = cur.fetchall()\n    for r in rows:\n        print(r)\n    print('Total BSE records:', len(rows))\n    con.close()",
+    "solution": "Queries `EQUITY` for `Exchange = 'BSE'`, fetches all rows with `fetchall()`, prints each tuple, and outputs `len(rows)` (or `cur.rowcount`) as the total count.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Import mysql.connector, connect to INVESTMENT, create cursor"
+      },
+      {
+        "mark": "1M",
+        "point": "SELECT * FROM EQUITY WHERE Exchange = 'BSE' + execute()"
+      },
+      {
+        "mark": "1M",
+        "point": "fetchall() and displaying every matching record"
+      },
+      {
+        "mark": "1M",
+        "point": "Displaying total count (len(rows) or cur.rowcount) and closing"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch08-14",
+    "chapterId": "ch08-python-mysql",
+    "unit": "Unit III",
+    "topic": "mysql.connector.connect() Optional Arguments",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "To establish a connection between Python and a MySQL server using `connect()`, which of the following arguments is **optional** (may not necessarily be supplied during connection)?",
+    "options": [
+      "(A) host",
+      "(B) database",
+      "(C) user",
+      "(D) password"
+    ],
+    "correctOption": "B",
+    "solution": "`database` is optional in `mysql.connector.connect()`—you can connect to the MySQL server first and select or create a database later via `USE <db>;` or `CREATE DATABASE`. Correct option: **(B) database**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "cs12-ch07-01",
+    "topic": "Degree & Cardinality of a Relation",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main",
+      "2026-27 SQP"
+    ],
+    "questionText": "Which of the following will **NOT** change if you insert a new record into a table, and which SQL aggregate function displays the **cardinality** of a table?",
+    "options": [
+      "(A) Degree (number of columns); COUNT(*)",
+      "(B) Cardinality (number of rows); SUM()",
+      "(C) Cardinality; COUNT(column)",
+      "(D) Degree; MAX()"
+    ],
+    "correctOption": "A",
+    "solution": "Inserting a new row increases **Cardinality** (row count) by 1 while **Degree** (column count) stays unchanged. `COUNT(*)` counts all tuples including `NULL`s, returning the exact cardinality. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A) Degree; COUNT(*)"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-02",
+    "topic": "Primary Key, Candidate Key, Alternate Key & Foreign Key",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP",
+      "2024 Comp",
+      "2025-26 SQP"
+    ],
+    "questionText": "Assertion (A): A Primary Key must uniquely identify every tuple in a relation and cannot contain `NULL` values.\nReason (R): All Candidate Keys other than the Primary Key are called Alternate Keys, and a Foreign Key links two tables by referencing a Primary Key.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "B",
+    "solution": "Both statements are accurate RDBMS definitions (entity integrity for Primary Key; definitions of Alternate & Foreign Keys), though (R) does not explain *why* Primary Keys are unique and `NOT NULL`. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-03",
+    "topic": "DDL vs DML & Removing a Column (ALTER TABLE DROP)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022 Main (Term 2)",
+      "2025-26 SQP",
+      "2026-27 SQP"
+    ],
+    "questionText": "Which MySQL DDL command correctly removes an attribute `Age` from table `Student`?",
+    "options": [
+      "(A) ALTER TABLE Student DROP COLUMN Age;",
+      "(B) DELETE Age FROM Student;",
+      "(C) DROP COLUMN Age FROM Student;",
+      "(D) UPDATE Student REMOVE Age;"
+    ],
+    "correctOption": "A",
+    "solution": "`ALTER TABLE Student DROP COLUMN Age;` (or `DROP Age`) is the valid DDL command to remove an attribute. `DELETE` only removes rows (DML). Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-04",
+    "topic": "CHAR vs VARCHAR & WHERE vs HAVING",
+    "questionType": "mcq",
+    "marks": 2,
+    "years": [
+      "2022-23 SQP",
+      "2024 Comp"
+    ],
+    "questionText": "State one key difference each between: (i) `CHAR(n)` and `VARCHAR(n)`; (ii) `WHERE` and `HAVING` clauses.",
+    "options": [
+      "(A) CHAR is fixed-length (padded with spaces), VARCHAR is variable-length; WHERE filters individual rows before GROUP BY, HAVING filters grouped aggregates after GROUP BY.",
+      "(B) CHAR is variable-length; HAVING filters rows before GROUP BY."
+    ],
+    "correctOption": "A",
+    "solution": "- **`CHAR(n)` vs `VARCHAR(n)`:** `CHAR(n)` allocates fixed *n* characters (right-padding shorter strings); `VARCHAR(n)` stores only the actual string length up to *n* characters.\n- **`WHERE` vs `HAVING`:** `WHERE` filters individual rows *before* grouping and cannot use aggregate functions; `HAVING` filters groups *after* `GROUP BY` and supports aggregate functions like `COUNT()`, `AVG()`, `SUM()`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Fixed-length vs variable-length storage for CHAR vs VARCHAR"
+      },
+      {
+        "mark": "1M",
+        "point": "Row-level pre-grouping (WHERE) vs group-level aggregate filtering (HAVING)"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-05",
+    "topic": "Database Inspection Commands (SHOW, USE, DESCRIBE)",
+    "questionType": "sql_query",
+    "marks": 3,
+    "years": [
+      "2022 Main (Term 2)",
+      "2022 Comp (Term 2)",
+      "2022-23 SQP"
+    ],
+    "questionText": "Write MySQL commands to: (a) display all databases; (b) open database `LIBRARY`; (c) list all tables in the current database; (d) view the structure of table `BOOKS`.",
+    "sqlPayload": {
+      "databaseName": "LIBRARY",
+      "sqlSchema": "CREATE TABLE BOOKS (BOOKNO INT PRIMARY KEY, BOOKNAME TEXT, PRICE REAL);",
+      "sampleRows": "INSERT INTO BOOKS VALUES (1, 'Python CS', 450);",
+      "expectedQuery": [
+        "SHOW DATABASES;",
+        "USE LIBRARY;",
+        "SHOW TABLES;",
+        "DESCRIBE BOOKS;"
+      ],
+      "expectedOutput": [
+        {
+          "partLabel": "(a) Show Databases",
+          "columns": [
+            "MySQL_Meta"
+          ],
+          "rows": [
+            [
+              "MySQL command: SHOW DATABASES;"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(b) Open Database",
+          "columns": [
+            "MySQL_Meta"
+          ],
+          "rows": [
+            [
+              "MySQL command: USE LIBRARY;"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(c) Show Tables",
+          "columns": [
+            "MySQL_Meta"
+          ],
+          "rows": [
+            [
+              "MySQL command: SHOW TABLES;"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(d) Table Structure",
+          "columns": [
+            "MySQL_Meta"
+          ],
+          "rows": [
+            [
+              "MySQL command: DESCRIBE BOOKS;"
+            ]
+          ]
+        }
+      ],
+      "dialectNote": "MySQL metadata commands (SHOW/USE/DESCRIBE) are standard CBSE syllabus statements."
+    },
+    "solution": "(a) `SHOW DATABASES;`\n(b) `USE LIBRARY;`\n(c) `SHOW TABLES;`\n(d) `DESCRIBE BOOKS;` (or `DESC BOOKS;`)",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "SHOW DATABASES; and USE LIBRARY;"
+      },
+      {
+        "mark": "1M",
+        "point": "SHOW TABLES;"
+      },
+      {
+        "mark": "1M",
+        "point": "DESCRIBE BOOKS; / DESC BOOKS;"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-06",
+    "topic": "SQL Queries & Outputs: STAFF Table (GROUP BY, INSERT, DISTINCT, LIKE, BETWEEN)",
+    "questionType": "sql_query",
+    "marks": 4,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "Based on table `STAFF(STAFF_ID, STAFF_NAME, SALARY, DEPARTMENT, DESIGNATION)`, write SQL queries to:\n(I) Display the average salary of each department.\n(II) Display unique designations.\n(III) Display details of staff whose name has exactly 4 letters.\n(IV) Display `STAFF_NAME` where `SALARY` is between 25000 and 30000.",
+    "sqlPayload": {
+      "databaseName": "SCHOOL_DB",
+      "sqlSchema": "CREATE TABLE STAFF (STAFF_ID TEXT PRIMARY KEY, STAFF_NAME TEXT, SALARY INT, DEPARTMENT TEXT, DESIGNATION TEXT);",
+      "sampleRows": "INSERT INTO STAFF VALUES\n                ('S101', 'SUNITA', 26000, 'MATHS', 'TGT'),\n                ('S201', 'SUNIL', 80000, 'COMMERCE', 'PGT'),\n                ('S301', 'NEHA', 35000, 'SCIENCE', 'TGT'),\n                ('S102', 'MANJEET', 25000, 'MATHS', 'TGT'),\n                ('S202', 'MANNAN', 45000, 'COMPUTER', 'TGT');",
+      "expectedQuery": [
+        "SELECT DEPARTMENT, AVG(SALARY) AS AVG_SALARY FROM STAFF GROUP BY DEPARTMENT;",
+        "SELECT DISTINCT DESIGNATION FROM STAFF;",
+        "SELECT * FROM STAFF WHERE STAFF_NAME LIKE '____';",
+        "SELECT STAFF_NAME FROM STAFF WHERE SALARY BETWEEN 25000 AND 30000;"
+      ],
+      "expectedOutput": [
+        {
+          "partLabel": "(I) Avg Salary/Dept",
+          "columns": [
+            "DEPARTMENT",
+            "AVG_SALARY"
+          ],
+          "rows": [
+            [
+              "COMMERCE",
+              80000.0
+            ],
+            [
+              "COMPUTER",
+              45000.0
+            ],
+            [
+              "MATHS",
+              25500.0
+            ],
+            [
+              "SCIENCE",
+              35000.0
+            ]
+          ]
+        },
+        {
+          "partLabel": "(II) Unique Designations",
+          "columns": [
+            "DESIGNATION"
+          ],
+          "rows": [
+            [
+              "TGT"
+            ],
+            [
+              "PGT"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(III) 4-Letter Names",
+          "columns": [
+            "STAFF_ID",
+            "STAFF_NAME",
+            "SALARY",
+            "DEPARTMENT",
+            "DESIGNATION"
+          ],
+          "rows": [
+            [
+              "S301",
+              "NEHA",
+              35000,
+              "SCIENCE",
+              "TGT"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(IV) Salary 25k–30k",
+          "columns": [
+            "STAFF_NAME"
+          ],
+          "rows": [
+            [
+              "SUNITA"
+            ],
+            [
+              "MANJEET"
+            ]
+          ]
+        }
+      ]
+    },
+    "solution": "(I) `SELECT DEPARTMENT, AVG(SALARY) FROM STAFF GROUP BY DEPARTMENT;`\n(II) `SELECT DISTINCT DESIGNATION FROM STAFF;`\n(III) `SELECT * FROM STAFF WHERE STAFF_NAME LIKE '____';` (returns `NEHA`)\n(IV) `SELECT STAFF_NAME FROM STAFF WHERE SALARY BETWEEN 25000 AND 30000;` (returns `SUNITA`, `MANJEET`).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(I) AVG(SALARY) with GROUP BY DEPARTMENT"
+      },
+      {
+        "mark": "1M",
+        "point": "(II) SELECT DISTINCT DESIGNATION"
+      },
+      {
+        "mark": "1M",
+        "point": "(III) LIKE '____' (4 underscores) or LENGTH(STAFF_NAME)=4"
+      },
+      {
+        "mark": "1M",
+        "point": "(IV) BETWEEN 25000 AND 30000"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-07",
+    "topic": "SQL Output Prediction: Teacher & Placement (Aggregates & Equi-Join)",
+    "questionType": "sql_output",
+    "marks": 4,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "Write the exact outputs of the following SQL queries on `Teacher` and `Placement`:\n(i) `SELECT Department, AVG(Salary) FROM Teacher GROUP BY Department;`\n(ii) `SELECT MAX(Date_of_join), MIN(Date_of_join) FROM Teacher;`\n(iii) `SELECT Name, Salary, T.Department, Place FROM Teacher T, Placement P WHERE T.Department = P.Department AND Salary > 20000;`\n(iv) `SELECT Name, Place FROM Teacher T, Placement P WHERE Gender = 'F' AND T.Department = P.Department;`",
+    "sqlPayload": {
+      "databaseName": "SCHOOL_HR",
+      "sqlSchema": "CREATE TABLE Teacher (T_ID INT PRIMARY KEY, Name TEXT, Age INT, Department TEXT, Date_of_join TEXT, Salary INT, Gender TEXT);\n               CREATE TABLE Placement (P_ID INT PRIMARY KEY, Department TEXT, Place TEXT);",
+      "sampleRows": "INSERT INTO Teacher VALUES\n                (1,'Arunan',34,'Computer Sc','2019-01-10',12000,'M'),\n                (2,'Saman',31,'History','2017-03-24',20000,'F'),\n                (3,'Randeep',32,'Mathematics','2020-12-12',30000,'M'),\n                (4,'Samira',35,'History','2018-07-01',40000,'F'),\n                (5,'Raman',42,'Mathematics','2021-09-05',25000,'M'),\n                (6,'Shyam',50,'History','2019-06-27',30000,'M'),\n                (7,'Shiv',44,'Computer Sc','2019-02-25',21000,'M'),\n                (8,'Shalakha',33,'Mathematics','2018-07-31',20000,'F');\n               INSERT INTO Placement VALUES\n                (1,'History','Ahmedabad'),\n                (2,'Mathematics','Jaipur'),\n                (3,'Computer Sc','Nagpur');",
+      "expectedQuery": [
+        "SELECT Department, AVG(Salary) AS Avg_Salary FROM Teacher GROUP BY Department;",
+        "SELECT MAX(Date_of_join) AS Latest, MIN(Date_of_join) AS Earliest FROM Teacher;",
+        "SELECT Name, Salary, T.Department, Place FROM Teacher T, Placement P WHERE T.Department = P.Department AND Salary > 20000;",
+        "SELECT Name, Place FROM Teacher T, Placement P WHERE Gender = 'F' AND T.Department = P.Department;"
+      ],
+      "expectedOutput": [
+        {
+          "partLabel": "(i) Avg Salary by Dept",
+          "columns": [
+            "Department",
+            "Avg_Salary"
+          ],
+          "rows": [
+            [
+              "Computer Sc",
+              16500.0
+            ],
+            [
+              "History",
+              30000.0
+            ],
+            [
+              "Mathematics",
+              25000.0
+            ]
+          ]
+        },
+        {
+          "partLabel": "(ii) Max & Min Join Date",
+          "columns": [
+            "Latest",
+            "Earliest"
+          ],
+          "rows": [
+            [
+              "2021-09-05",
+              "2017-03-24"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(iii) Join Salary > 20000",
+          "columns": [
+            "Name",
+            "Salary",
+            "Department",
+            "Place"
+          ],
+          "rows": [
+            [
+              "Randeep",
+              30000,
+              "Mathematics",
+              "Jaipur"
+            ],
+            [
+              "Samira",
+              40000,
+              "History",
+              "Ahmedabad"
+            ],
+            [
+              "Raman",
+              25000,
+              "Mathematics",
+              "Jaipur"
+            ],
+            [
+              "Shyam",
+              30000,
+              "History",
+              "Ahmedabad"
+            ],
+            [
+              "Shiv",
+              21000,
+              "Computer Sc",
+              "Nagpur"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(iv) Female Teachers & Place",
+          "columns": [
+            "Name",
+            "Place"
+          ],
+          "rows": [
+            [
+              "Saman",
+              "Ahmedabad"
+            ],
+            [
+              "Samira",
+              "Ahmedabad"
+            ],
+            [
+              "Shalakha",
+              "Jaipur"
+            ]
+          ]
+        }
+      ]
+    },
+    "solution": "(i) `Computer Sc: 16500.0`, `History: 30000.0`, `Mathematics: 25000.0`.\n(ii) `MAX = 2021-09-05`, `MIN = 2017-03-24`.\n(iii) 5 teachers (`Randeep`, `Samira`, `Raman`, `Shyam`, `Shiv`) with their respective cities.\n(iv) `(Saman, Ahmedabad)`, `(Samira, Ahmedabad)`, `(Shalakha, Jaipur)`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) Exact department averages"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) Exact MAX (2021-09-05) and MIN (2017-03-24)"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) All 5 matching equi-join rows with Salary > 20000"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) All 3 female teachers with matched Place"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-08",
+    "topic": "SQL Queries: PRODUCT & BRAND (Equi-Join, AVG Filter, ORDER BY DESC)",
+    "questionType": "sql_query",
+    "marks": 4,
+    "years": [
+      "2023-24 SQP"
+    ],
+    "questionText": "Based on tables `PRODUCT(PCode, PName, UPrice, Rating, BID)` and `BRAND(BID, BName)`, write SQL queries to:\n(i) Display product name and brand name.\n(ii) Display average rating of `'Medimix'` and `'Dove'` brands.\n(iii) Display `PName`, `UPrice`, and `Rating` in descending order of `Rating`.\n(iv) Display the structure of `PRODUCT` (`DESCRIBE PRODUCT;`).",
+    "sqlPayload": {
+      "databaseName": "RETAIL_DB",
+      "sqlSchema": "CREATE TABLE BRAND (BID TEXT PRIMARY KEY, BName TEXT);\n               CREATE TABLE PRODUCT (PCode TEXT PRIMARY KEY, PName TEXT, UPrice INT, Rating INT, BID TEXT);",
+      "sampleRows": "INSERT INTO BRAND VALUES ('M02','Dant Kanti'),('M03','Medimix'),('M04','Pepsodent'),('M05','Dove');\n               INSERT INTO PRODUCT VALUES\n                ('P01','Shampoo',120,6,'M03'),\n                ('P02','Toothpaste',54,8,'M02'),\n                ('P03','Soap',25,7,'M03'),\n                ('P04','Toothpaste',65,4,'M04'),\n                ('P05','Soap',38,5,'M05'),\n                ('P06','Shampoo',245,6,'M05');",
+      "expectedQuery": [
+        "SELECT P.PName, B.BName FROM PRODUCT P, BRAND B WHERE P.BID = B.BID;",
+        "SELECT B.BName, AVG(P.Rating) AS Avg_Rating FROM PRODUCT P, BRAND B WHERE P.BID = B.BID AND B.BName IN ('Medimix', 'Dove') GROUP BY B.BName;",
+        "SELECT PName, UPrice, Rating FROM PRODUCT ORDER BY Rating DESC;",
+        "DESCRIBE PRODUCT;"
+      ],
+      "expectedOutput": [
+        {
+          "partLabel": "(i) Product & Brand Join",
+          "columns": [
+            "PName",
+            "BName"
+          ],
+          "rows": [
+            [
+              "Shampoo",
+              "Medimix"
+            ],
+            [
+              "Toothpaste",
+              "Dant Kanti"
+            ],
+            [
+              "Soap",
+              "Medimix"
+            ],
+            [
+              "Toothpaste",
+              "Pepsodent"
+            ],
+            [
+              "Soap",
+              "Dove"
+            ],
+            [
+              "Shampoo",
+              "Dove"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(ii) Avg Rating Medimix & Dove",
+          "columns": [
+            "BName",
+            "Avg_Rating"
+          ],
+          "rows": [
+            [
+              "Dove",
+              5.5
+            ],
+            [
+              "Medimix",
+              6.5
+            ]
+          ]
+        },
+        {
+          "partLabel": "(iii) Sorted by Rating DESC",
+          "columns": [
+            "PName",
+            "UPrice",
+            "Rating"
+          ],
+          "rows": [
+            [
+              "Toothpaste",
+              54,
+              8
+            ],
+            [
+              "Soap",
+              25,
+              7
+            ],
+            [
+              "Shampoo",
+              120,
+              6
+            ],
+            [
+              "Shampoo",
+              245,
+              6
+            ],
+            [
+              "Soap",
+              38,
+              5
+            ],
+            [
+              "Toothpaste",
+              65,
+              4
+            ]
+          ]
+        },
+        {
+          "partLabel": "(iv) Table Structure",
+          "columns": [
+            "MySQL_Meta"
+          ],
+          "rows": [
+            [
+              "MySQL command: DESCRIBE PRODUCT;"
+            ]
+          ]
+        }
+      ]
+    },
+    "solution": "(i) `SELECT P.PName, B.BName FROM PRODUCT P, BRAND B WHERE P.BID = B.BID;`\n(ii) `SELECT B.BName, AVG(P.Rating) FROM PRODUCT P, BRAND B WHERE P.BID = B.BID AND B.BName IN ('Medimix','Dove') GROUP BY B.BName;` (`Medimix = 6.5`, `Dove = 5.5`)\n(iii) `SELECT PName, UPrice, Rating FROM PRODUCT ORDER BY Rating DESC;`\n(iv) `DESCRIBE PRODUCT;`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) Equi-join on P.BID = B.BID"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) Join + IN ('Medimix','Dove') + GROUP BY B.BName"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) ORDER BY Rating DESC"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) DESCRIBE PRODUCT;"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-09",
+    "topic": "SQL Queries: GAMES & PLAYERS (NULL Handling, DISTINCT, Join, GROUP BY)",
+    "questionType": "sql_query",
+    "marks": 4,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "Based on tables `GAMES(GCode, GameName, Type, Number, PrizeMoney)` and `PLAYERS(PCode, Name, GCode)`, write SQL queries to:\n(i) Display game `Type` and average `Number` of players in each type.\n(ii) Display `PrizeMoney`, `GameName`, and player `Name` by joining both tables.\n(iii) Display distinct game types.\n(iv) Display `GameName` and `PrizeMoney` where `PrizeMoney` is known (`IS NOT NULL`).",
+    "sqlPayload": {
+      "databaseName": "SPORTS_DB",
+      "sqlSchema": "CREATE TABLE GAMES (GCode INT PRIMARY KEY, GameName TEXT, Type TEXT, Number INT, PrizeMoney INT);\n               CREATE TABLE PLAYERS (PCode INT PRIMARY KEY, Name TEXT, GCode INT);",
+      "sampleRows": "INSERT INTO GAMES VALUES\n                (101,'Carrom Board','Indoor',2,5000),\n                (102,'Badminton','Outdoor',2,12000),\n                (103,'Table Tennis','Indoor',4,NULL),\n                (104,'Chess','Indoor',2,9000),\n                (105,'Lawn Tennis','Outdoor',4,25000);\n               INSERT INTO PLAYERS VALUES\n                (1,'Nabi Ahmad',101),\n                (2,'Ravi Sahai',108),\n                (3,'Jatin',101),\n                (4,'Nazneen',103);",
+      "expectedQuery": [
+        "SELECT Type, AVG(Number) AS Avg_Players FROM GAMES GROUP BY Type;",
+        "SELECT G.PrizeMoney, G.GameName, P.Name FROM GAMES G, PLAYERS P WHERE G.GCode = P.GCode;",
+        "SELECT DISTINCT Type FROM GAMES;",
+        "SELECT GameName, PrizeMoney FROM GAMES WHERE PrizeMoney IS NOT NULL;"
+      ],
+      "expectedOutput": [
+        {
+          "partLabel": "(i) Avg Players by Type",
+          "columns": [
+            "Type",
+            "Avg_Players"
+          ],
+          "rows": [
+            [
+              "Indoor",
+              2.6666666666666665
+            ],
+            [
+              "Outdoor",
+              3.0
+            ]
+          ]
+        },
+        {
+          "partLabel": "(ii) Games & Players Join",
+          "columns": [
+            "PrizeMoney",
+            "GameName",
+            "Name"
+          ],
+          "rows": [
+            [
+              5000,
+              "Carrom Board",
+              "Nabi Ahmad"
+            ],
+            [
+              5000,
+              "Carrom Board",
+              "Jatin"
+            ],
+            [
+              null,
+              "Table Tennis",
+              "Nazneen"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(iii) Distinct Types",
+          "columns": [
+            "Type"
+          ],
+          "rows": [
+            [
+              "Indoor"
+            ],
+            [
+              "Outdoor"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(iv) Known PrizeMoney",
+          "columns": [
+            "GameName",
+            "PrizeMoney"
+          ],
+          "rows": [
+            [
+              "Carrom Board",
+              5000
+            ],
+            [
+              "Badminton",
+              12000
+            ],
+            [
+              "Chess",
+              9000
+            ],
+            [
+              "Lawn Tennis",
+              25000
+            ]
+          ]
+        }
+      ]
+    },
+    "solution": "(i) `SELECT Type, AVG(Number) FROM GAMES GROUP BY Type;`\n(ii) `SELECT G.PrizeMoney, G.GameName, P.Name FROM GAMES G, PLAYERS P WHERE G.GCode = P.GCode;` (matches `101` and `103`; skips `108`)\n(iii) `SELECT DISTINCT Type FROM GAMES;`\n(iv) `SELECT GameName, PrizeMoney FROM GAMES WHERE PrizeMoney IS NOT NULL;`",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(i) AVG(Number) with GROUP BY Type"
+      },
+      {
+        "mark": "1M",
+        "point": "(ii) Equi-join on G.GCode = P.GCode"
+      },
+      {
+        "mark": "1M",
+        "point": "(iii) SELECT DISTINCT Type"
+      },
+      {
+        "mark": "1M",
+        "point": "(iv) WHERE PrizeMoney IS NOT NULL (never != NULL)"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-10",
+    "topic": "SQL Queries: PRODUCTS Inventory (GROUP BY HAVING, NULL Quantity, Price Filter)",
+    "questionType": "sql_query",
+    "marks": 4,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "Based on TechMart's `PRODUCTS(PID, PName, Category, Price, Quantity, LastUpdated)` table, write SQL queries to:\n(I) Display `PName` and `Price` for `'Peripherals'` costing more than 50.\n(II) Display `Category` and count of products for categories having more than 1 product (`HAVING COUNT(*) > 1`).\n(III) Display products where `Quantity IS NULL`.\n(IV) Display total inventory value `SUM(Price * Quantity)` per category.",
+    "sqlPayload": {
+      "databaseName": "TECHMART_DB",
+      "sqlSchema": "CREATE TABLE PRODUCTS (PID INT PRIMARY KEY, PName TEXT, Category TEXT, Price REAL, Quantity INT, LastUpdated TEXT);",
+      "sampleRows": "INSERT INTO PRODUCTS VALUES\n                (101,'Laptop Pro','Electronics',1200,50,'2024-01-10'),\n                (102,'Gaming Mouse','Peripherals',45.99,200,'2023-11-25'),\n                (103,'Ergonomic Keyboard','Peripherals',75,150,'2024-02-01'),\n                (104,'Smart Speaker','Electronics',89.99,100,'2024-01-15'),\n                (105,'USB-C Hub','Accessories',29.5,300,'2023-12-05'),\n                (106,'External SSD 1TB','Storage',99,75,'2024-03-01'),\n                (107,'Wireless Earbuds','Audio',129.99,120,'2024-02-10'),\n                (108,'Desk Lamp','Home',35,180,'2023-10-20'),\n                (109,'Web Camera HD','Peripherals',60,NULL,'2024-01-25'),\n                (110,'Portable Charger','Accessories',49.99,250,'2023-12-15');",
+      "expectedQuery": [
+        "SELECT PName, Price FROM PRODUCTS WHERE Category = 'Peripherals' AND Price > 50;",
+        "SELECT Category, COUNT(*) AS Product_Count FROM PRODUCTS GROUP BY Category HAVING COUNT(*) > 1;",
+        "SELECT PID, PName, Category FROM PRODUCTS WHERE Quantity IS NULL;",
+        "SELECT Category, ROUND(SUM(Price * Quantity), 2) AS Inventory_Value FROM PRODUCTS GROUP BY Category;"
+      ],
+      "expectedOutput": [
+        {
+          "partLabel": "(I) Peripherals > 50",
+          "columns": [
+            "PName",
+            "Price"
+          ],
+          "rows": [
+            [
+              "Ergonomic Keyboard",
+              75.0
+            ],
+            [
+              "Web Camera HD",
+              60.0
+            ]
+          ]
+        },
+        {
+          "partLabel": "(II) Categories with > 1 Item",
+          "columns": [
+            "Category",
+            "Product_Count"
+          ],
+          "rows": [
+            [
+              "Accessories",
+              2
+            ],
+            [
+              "Electronics",
+              2
+            ],
+            [
+              "Peripherals",
+              3
+            ]
+          ]
+        },
+        {
+          "partLabel": "(III) NULL Quantity",
+          "columns": [
+            "PID",
+            "PName",
+            "Category"
+          ],
+          "rows": [
+            [
+              109,
+              "Web Camera HD",
+              "Peripherals"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(IV) Inventory Value/Category",
+          "columns": [
+            "Category",
+            "Inventory_Value"
+          ],
+          "rows": [
+            [
+              "Accessories",
+              21347.5
+            ],
+            [
+              "Audio",
+              15598.8
+            ],
+            [
+              "Electronics",
+              68999.0
+            ],
+            [
+              "Home",
+              6300.0
+            ],
+            [
+              "Peripherals",
+              20448.0
+            ],
+            [
+              "Storage",
+              7425.0
+            ]
+          ]
+        }
+      ]
+    },
+    "solution": "(I) Filters `Category = 'Peripherals' AND Price > 50` (`Ergonomic Keyboard`, `Web Camera HD`).\n(II) Uses `GROUP BY Category HAVING COUNT(*) > 1` (`Accessories: 2`, `Electronics: 2`, `Peripherals: 3`).\n(III) `WHERE Quantity IS NULL` returns `109 Web Camera HD`.\n(IV) `SUM(Price * Quantity)` aggregates inventory value per category (automatically ignoring `NULL`).",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "(I) Compound WHERE Category='Peripherals' AND Price > 50"
+      },
+      {
+        "mark": "1M",
+        "point": "(II) GROUP BY Category HAVING COUNT(*) > 1"
+      },
+      {
+        "mark": "1M",
+        "point": "(III) WHERE Quantity IS NULL"
+      },
+      {
+        "mark": "1M",
+        "point": "(IV) SUM(Price * Quantity) with GROUP BY Category"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-11",
+    "topic": "SQL Output & Natural Join vs Cartesian Product",
+    "questionType": "sql_output",
+    "marks": 3,
+    "years": [
+      "2023 Comp",
+      "2023 Main",
+      "2026-27 SQP"
+    ],
+    "questionText": "Consider `Student(ADMNO, NAME, CLASS)` with 2 rows `(1100, MEENA, X)`, `(1101, VANI, XI)` and `Sport(ADMNO, GAME)` with 2 rows `(1100, CRICKET)`, `(1103, FOOTBALL)`. Predict the output of:\n(a) `SELECT * FROM Student NATURAL JOIN Sport;`\n(b) `SELECT * FROM Student, Sport;` (Cartesian Product: degree = 3+2 = 5, cardinality = 2×2 = 4).",
+    "sqlPayload": {
+      "databaseName": "SCHOOL_SPORTS",
+      "sqlSchema": "CREATE TABLE Student (ADMNO INT, NAME TEXT, CLASS TEXT);\n               CREATE TABLE Sport (ADMNO INT, GAME TEXT);",
+      "sampleRows": "INSERT INTO Student VALUES (1100,'MEENA','X'),(1101,'VANI','XI');\n               INSERT INTO Sport VALUES (1100,'CRICKET'),(1103,'FOOTBALL');",
+      "expectedQuery": [
+        "SELECT * FROM Student NATURAL JOIN Sport;",
+        "SELECT * FROM Student, Sport;"
+      ],
+      "expectedOutput": [
+        {
+          "partLabel": "(a) Natural Join (1 row, 4 cols)",
+          "columns": [
+            "ADMNO",
+            "NAME",
+            "CLASS",
+            "GAME"
+          ],
+          "rows": [
+            [
+              1100,
+              "MEENA",
+              "X",
+              "CRICKET"
+            ]
+          ]
+        },
+        {
+          "partLabel": "(b) Cartesian Product (4 rows, 5 cols)",
+          "columns": [
+            "ADMNO",
+            "NAME",
+            "CLASS",
+            "ADMNO",
+            "GAME"
+          ],
+          "rows": [
+            [
+              1100,
+              "MEENA",
+              "X",
+              1100,
+              "CRICKET"
+            ],
+            [
+              1100,
+              "MEENA",
+              "X",
+              1103,
+              "FOOTBALL"
+            ],
+            [
+              1101,
+              "VANI",
+              "XI",
+              1100,
+              "CRICKET"
+            ],
+            [
+              1101,
+              "VANI",
+              "XI",
+              1103,
+              "FOOTBALL"
+            ]
+          ]
+        }
+      ]
+    },
+    "solution": "**Natural Join** merges matching `ADMNO` (`1100`) and eliminates the duplicate join column: **1 row, 4 columns** `(1100, MEENA, X, CRICKET)`. **Cartesian Product** pairs every row of `Student` with every row of `Sport`: **4 rows, 5 columns**.",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "Natural Join: 1 row (1100, MEENA, X, CRICKET) and 4 columns"
+      },
+      {
+        "mark": "1½M",
+        "point": "Cartesian Product: 2×2 = 4 rows and 3+2 = 5 columns"
+      }
+    ],
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III"
+  },
+  {
+    "id": "cs12-ch07-12",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Relational Model: Relations (Tables)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "In a relational model, tables that store data for different columns are called ________.",
+    "options": [
+      "(A) Attributes",
+      "(B) Degrees",
+      "(C) Relations",
+      "(D) Tuples"
+    ],
+    "correctOption": "C",
+    "solution": "In RDBMS terminology, a table is a **Relation**, a row is a **Tuple**, and a column is an **Attribute**. Correct option: **(C) Relations**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-13",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Relational Model: Cardinality Definition",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "________ is the number of tuples (rows) in a relation.",
+    "options": [
+      "(A) Attribute",
+      "(B) Degree",
+      "(C) Domain",
+      "(D) Cardinality"
+    ],
+    "correctOption": "D",
+    "solution": "**Cardinality** is the total count of tuples (rows) in a relation, while **Degree** is the count of attributes (columns). Correct option: **(D) Cardinality**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-14",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Relational Model: Domain of an Attribute",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "In a `Student` table, the attribute `\"Class\"` can only take values from `{IX, X, XI, XII}`. This set of permitted values is called the ________.",
+    "options": [
+      "(A) Domain",
+      "(B) Tuple",
+      "(C) Attribute",
+      "(D) Key"
+    ],
+    "correctOption": "A",
+    "solution": "A **Domain** is the pool of all permissible values from which an attribute draws its actual values (e.g., roll numbers `997601..997650` or `{IX, X, XI, XII}`). Correct option: **(A) Domain**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-15",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Cardinality Arithmetic After Insert/Delete Columns",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "A relation in a MySQL database consists of 2 tuples and 3 attributes. If 2 attributes are deleted and 4 tuples are added, what will be the new **cardinality** of the relation?",
+    "options": [
+      "(A) 4",
+      "(B) 5",
+      "(C) 6",
+      "(D) 7"
+    ],
+    "correctOption": "C",
+    "solution": "Cardinality counts only tuples (rows): $2 + 4 = 6$. Deleting attributes changes degree (to $3 - 2 = 1$), not cardinality. Correct option: **(C) 6**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-16",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Degree Arithmetic After Adding Columns & Rows",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "In SQL, a relation consists of 5 columns and 6 rows. If 2 columns and 3 rows are added to the existing relation, what will be the updated **degree**?",
+    "options": [
+      "(A) Degree: 7",
+      "(B) Degree: 8",
+      "(C) Degree: 9",
+      "(D) Degree: 6"
+    ],
+    "correctOption": "A",
+    "solution": "Degree counts columns (attributes): $5 + 2 = 7$. Adding 3 rows changes cardinality (to $9$), not degree. Correct option: **(A) Degree: 7**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-17",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Cartesian Product Degree Formula",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "The degree of the resulting relation after the Cartesian Product of two SQL tables with degrees $A$ and $B$ will be:",
+    "options": [
+      "(A) A * B",
+      "(B) A + B",
+      "(C) A - B",
+      "(D) A / B"
+    ],
+    "correctOption": "B",
+    "solution": "In a Cartesian product ($R_1 \\times R_2$), columns concatenate so $\\text{Degree} = A + B$, while rows multiply so $\\text{Cardinality} = C_1 \\times C_2$. Correct option: **(B) A + B**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-18",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Cartesian Product Degree & Cardinality Calculation",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP",
+      "2025 Main"
+    ],
+    "questionText": "In MySQL, if table `Alpha` has degree 5 and cardinality 3, and table `Beta` has degree 3 and cardinality 5, what will be the degree and cardinality of `Alpha × Beta`?",
+    "options": [
+      "(A) 5, 3",
+      "(B) 8, 15",
+      "(C) 3, 5",
+      "(D) 15, 8"
+    ],
+    "correctOption": "B",
+    "solution": "$\\text{Degree} = 5 + 3 = 8$ and $\\text{Cardinality} = 3 \\times 5 = 15$. (Similarly, a 6-row × 3-col table crossed with a 5-row × 2-col table yields 30 rows and 5 columns.) Correct option: **(B) 8, 15**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-19",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Primary Key Selected from Candidate Keys",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "The Primary Key of a relation is selected from the set of ________.",
+    "options": [
+      "(A) Composite keys",
+      "(B) Alternate keys",
+      "(C) Candidate keys",
+      "(D) Foreign keys"
+    ],
+    "correctOption": "C",
+    "solution": "Every attribute (or minimal set of attributes) that can uniquely identify tuples is a **Candidate Key**; one is designated as the **Primary Key** and the remaining become **Alternate Keys**. Correct option: **(C) Candidate keys**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-20",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Candidate Key vs Alternate Key Count",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP",
+      "2026 Main"
+    ],
+    "questionText": "A table has **one Primary Key** and **two Alternate Keys**. How many **Candidate Keys** does this table have?",
+    "options": [
+      "(A) 1",
+      "(B) 2",
+      "(C) 3",
+      "(D) 4"
+    ],
+    "correctOption": "C",
+    "solution": "$\\text{Candidate Keys} = \\text{Primary Key (1)} + \\text{Alternate Keys (2)} = 3$. Conversely, a table with 2 candidate keys has $2 - 1 = 1$ alternate key. Correct option: **(C) 3**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-21",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Foreign Key Definition",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2026-27 SQP"
+    ],
+    "questionText": "A non-key column in one table whose values are derived from the Primary Key of another table is called a:",
+    "options": [
+      "(A) Composite key",
+      "(B) Candidate key",
+      "(C) Foreign key",
+      "(D) Super key"
+    ],
+    "correctOption": "C",
+    "solution": "A **Foreign Key** enforces referential integrity by referencing the Primary Key (or Unique key) of another relation. Correct option: **(C) Foreign key**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-22",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Distinguishing Alternate Key vs Foreign Key",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP"
+    ],
+    "questionText": "Which of the following statements is **FALSE** about keys in a relational database?",
+    "options": [
+      "(A) Any candidate key is eligible to become a primary key.",
+      "(B) A primary key uniquely identifies the tuples in a relation.",
+      "(C) A candidate key that is not a primary key is a foreign key.",
+      "(D) A foreign key is an attribute whose value is derived from the primary key of another relation."
+    ],
+    "correctOption": "C",
+    "solution": "A candidate key that is not chosen as the primary key is called an **Alternate Key**, not a Foreign Key. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-23",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "UNIQUE Constraint & NULL Behavior",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main",
+      "2026 Comp"
+    ],
+    "questionText": "While creating a table, which constraint prevents duplicate values in a column while still allowing `NULL` values?",
+    "options": [
+      "(A) UNIQUE",
+      "(B) DISTINCT",
+      "(C) NOT NULL",
+      "(D) HAVING"
+    ],
+    "correctOption": "A",
+    "solution": "The `UNIQUE` constraint disallows duplicate non-null values but permits `NULL` entries (so saying `UNIQUE` ensures values are not left empty is False). Correct option: **(A) UNIQUE**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-24",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "CHAR(n) vs VARCHAR(n) Storage Length",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023-24 SQP",
+      "2024 Comp",
+      "2024-25 SQP"
+    ],
+    "questionText": "In MySQL, attribute `A` of type `VARCHAR(20)` stores `\"Keshav\"`, and attribute `B` of type `CHAR(20)` stores `\"Meenakshi\"`. How many characters are occupied by `A` and `B` respectively?",
+    "options": [
+      "(A) 20, 6",
+      "(B) 6, 20",
+      "(C) 9, 6",
+      "(D) 6, 9"
+    ],
+    "correctOption": "B",
+    "solution": "`VARCHAR(20)` uses variable length (`len(\"Keshav\") = 6`), while `CHAR(20)` pads fixed-length spaces to occupy all `20` characters. Correct option: **(B) 6, 20**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-25",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "MySQL Default DATE Format",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "What is the default format of `DATE` values in MySQL?",
+    "options": [
+      "(A) DD-MM-YYYY",
+      "(B) MM-DD-YYYY",
+      "(C) YYYY-MM-DD",
+      "(D) YYYY-DD-MM"
+    ],
+    "correctOption": "C",
+    "solution": "MySQL stores and displays dates in ISO-8601 `YYYY-MM-DD` format by default. Correct option: **(C) YYYY-MM-DD**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-26",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Numeric vs Quoted Literals in MySQL",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "In MySQL, values of which data type should **NOT** be enclosed within quotation marks?",
+    "options": [
+      "(A) DATE",
+      "(B) VARCHAR",
+      "(C) FLOAT",
+      "(D) CHAR"
+    ],
+    "correctOption": "C",
+    "solution": "Numeric types such as `INT`, `FLOAT`, and `DECIMAL` are written without quotes, whereas `CHAR`, `VARCHAR`, and `DATE` literals are enclosed in single or double quotes. Correct option: **(C) FLOAT**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-27",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Valid SQL Relational Operators",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "Which of the following is **NOT** a valid relational operator used with the `WHERE` clause in SQL?",
+    "options": [
+      "(A) >",
+      "(B) <=",
+      "(C) =>",
+      "(D) <>"
+    ],
+    "correctOption": "C",
+    "solution": "SQL uses `>=` (greater than or equal) and `<>` or `!=` (not equal); `=>` is invalid syntax. Correct option: **(C) =>**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-28",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "DDL vs DML Commands (UPDATE)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main",
+      "2025 Main"
+    ],
+    "questionText": "Which of the following is a **DML** command (and **NOT** a DDL command) in SQL?",
+    "options": [
+      "(A) DROP",
+      "(B) CREATE",
+      "(C) UPDATE",
+      "(D) ALTER"
+    ],
+    "correctOption": "C",
+    "solution": "`CREATE`, `ALTER`, and `DROP` are DDL (schema definition) commands, while `INSERT`, `UPDATE`, and `DELETE` are DML (data manipulation) commands. Correct option: **(C) UPDATE**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-29",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Adding New Records (INSERT) vs Changing Cardinality",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Comp",
+      "2024 Comp",
+      "2025-26 SQP"
+    ],
+    "questionText": "Which SQL command(s) can change the **cardinality** (row count) of an existing relation?",
+    "options": [
+      "(A) INSERT only",
+      "(B) DELETE only",
+      "(C) Both INSERT and DELETE",
+      "(D) ALTER TABLE"
+    ],
+    "correctOption": "C",
+    "solution": "`INSERT` adds new rows and `DELETE` removes rows, so both modify cardinality (`ALTER TABLE` modifies degree/schema). Correct option: **(C) Both INSERT and DELETE**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-30",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Deleting a Table Permanently (DROP TABLE)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "Which SQL command permanently deletes both the data and structure of a table from a MySQL database?",
+    "options": [
+      "(A) DELETE TABLE",
+      "(B) DROP TABLE",
+      "(C) REMOVE TABLE",
+      "(D) ALTER TABLE"
+    ],
+    "correctOption": "B",
+    "solution": "`DROP TABLE <table_name>;` removes the table definition and all its rows from the database, whereas `DELETE FROM` removes only rows. Correct option: **(B) DROP TABLE**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-31",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "ALTER TABLE: Changing Degree & Primary Key",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2024-25 SQP",
+      "2026 Main",
+      "2026 Comp"
+    ],
+    "questionText": "Which SQL command can change the **degree** of an existing relation or add/remove a **Primary Key** constraint?",
+    "options": [
+      "(A) DROP TABLE",
+      "(B) ALTER TABLE",
+      "(C) UPDATE...SET",
+      "(D) DELETE"
+    ],
+    "correctOption": "B",
+    "solution": "`ALTER TABLE` modifies table structure—adding/dropping columns (changing degree) and adding/dropping constraints such as `ADD PRIMARY KEY` or `DROP PRIMARY KEY`. Correct option: **(B) ALTER TABLE**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-32",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Eliminating Duplicate Rows (DISTINCT)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2024 Main"
+    ],
+    "questionText": "The `SELECT` statement when combined with the ________ clause returns records without repetition.",
+    "options": [
+      "(A) DISTINCT",
+      "(B) DESCRIBE",
+      "(C) UNIQUE",
+      "(D) NULL"
+    ],
+    "correctOption": "A",
+    "solution": "`SELECT DISTINCT col FROM tbl;` eliminates duplicate values from the result set. Correct option: **(A) DISTINCT**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-33",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Sorting Query Results (ORDER BY)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "The ________ clause is used with a `SELECT` statement to display data in a sorted order with respect to a specified column.",
+    "options": [
+      "(A) WHERE",
+      "(B) ORDER BY",
+      "(C) HAVING",
+      "(D) DISTINCT"
+    ],
+    "correctOption": "B",
+    "solution": "`ORDER BY col [ASC|DESC]` sorts the query output (default is ascending `ASC`). Correct option: **(B) ORDER BY**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-34",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Inclusive Range Filtering (BETWEEN)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "Which MySQL query displays all employees whose salaries are between 90,000 and 100,000 (**including both limits**)?",
+    "options": [
+      "(A) SELECT * FROM Employees WHERE salary > 90000 AND salary < 100000;",
+      "(B) SELECT * FROM Employees WHERE salary IN (90000, 100000);",
+      "(C) SELECT * FROM Employees WHERE salary BETWEEN 90000 AND 100000;",
+      "(D) SELECT * FROM Employees WHERE salary = 90000 OR salary = 100000;"
+    ],
+    "correctOption": "C",
+    "solution": "`BETWEEN 90000 AND 100000` is inclusive of both boundary values (`>= 90000 AND <= 100000`), whereas `IN` matches only those exact two values. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-35",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Set Membership Operator (IN)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Comp"
+    ],
+    "questionText": "In MySQL, which operator is used with the `WHERE` clause and returns `True` if a value belongs to a specified set of values?",
+    "options": [
+      "(A) DISTINCT",
+      "(B) IN",
+      "(C) LIKE",
+      "(D) NOT"
+    ],
+    "correctOption": "B",
+    "solution": "The `IN (val1, val2, ...)` operator checks membership against a list of discrete values. Correct option: **(B) IN**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-36",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Pattern Matching with LIKE ('App%')",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "What will be the output of `SELECT * FROM products WHERE product_name LIKE 'App%';`?",
+    "options": [
+      "(A) Details of all products whose names start with 'App'",
+      "(B) Details of all products whose names end with 'App'",
+      "(C) Names of all products whose names start with 'App'",
+      "(D) Names of all products whose names end with 'App'"
+    ],
+    "correctOption": "A",
+    "solution": "`*` selects all columns (full details), and `'App%'` matches strings beginning with `'App'` followed by zero or more characters. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-37",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Column Projection & <= Comparison",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "What will be the output of `SELECT MACHINE_ID, MACHINE_NAME FROM INVENTORY WHERE QUANTITY <= 100;`?",
+    "options": [
+      "(A) All columns of INVENTORY table with quantity greater than 100",
+      "(B) ID and name of machines with quantity less than 100 from INVENTORY table",
+      "(C) All columns of INVENTORY table with quantity greater than or equal to 100",
+      "(D) ID and name of machines with quantity less than or equal to 100 from INVENTORY table"
+    ],
+    "correctOption": "D",
+    "solution": "Only `MACHINE_ID` and `MACHINE_NAME` are projected, filtered to rows where `QUANTITY <= 100` (less than or equal to 100). Correct option: **(D)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-38",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Aggregate Functions: COUNT(*), COUNT(col), MIN()",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2024 Main",
+      "2024-25 SQP",
+      "2025 Main",
+      "2025 Comp",
+      "2026 Main"
+    ],
+    "questionText": "Which aggregate function returns the total cardinality (including `NULL`s) of a table, while `COUNT(col)` ignores `NULL`s and `MIN(col)` returns the smallest value?",
+    "options": [
+      "(A) sum(*)",
+      "(B) count(*)",
+      "(C) avg(*)",
+      "(D) total(*)"
+    ],
+    "correctOption": "B",
+    "solution": "`COUNT(*)` counts every row in a table (its cardinality), `COUNT(col)` counts only non-NULL values in `col`, and `MIN(col)` returns the minimum value. Correct option: **(B) count(*)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-39",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "GROUP BY & HAVING Clause Ordering + Duplicate Columns in Joins",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "Saanvi writes `SELECT department, COUNT(*) FROM employees HAVING COUNT(*) > 5 GROUP BY department;` and gets a syntax error. What is the fix (and which SQL join may contain duplicate columns)?",
+    "options": [
+      "(A) Place GROUP BY before HAVING; Equi-Join / Cartesian Join may contain duplicate columns",
+      "(B) Replace HAVING with WHERE; Natural Join contains duplicate columns",
+      "(C) Remove COUNT(*); only Self Join contains duplicate columns",
+      "(D) Add ORDER BY before GROUP BY; Inner Join never contains duplicate columns"
+    ],
+    "correctOption": "A",
+    "solution": "In SQL, `GROUP BY` must always precede `HAVING`: `SELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 5;`. Also, an **Equi-Join** (or Cartesian product) retains duplicate join columns, whereas a **Natural Join** removes duplicates. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-40",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Assertion-Reason: IS NULL vs = NULL",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "Assertion (A): The MySQL query `SELECT Student_Name FROM Student WHERE Guardian_Phone IS NULL;` displays the names of students whose guardian phone number is not recorded.\nReason (R): In MySQL, you can also use `=` to check for `NULL` values; it is equivalent to `IS NULL`.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "C",
+    "solution": "`IS NULL` correctly matches missing (`NULL`) values, so (A) is true. In SQL, `= NULL` always evaluates to UNKNOWN (never true), so (R) is false. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-41",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Assertion-Reason: WHERE vs HAVING Interchangeability",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "Assertion (A): A `SELECT` command in SQL can have both `WHERE` and `HAVING` clauses.\nReason (R): `WHERE` and `HAVING` clauses are used to check conditions, therefore they can be used interchangeably.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "C",
+    "solution": "A single `SELECT` query can indeed contain both `WHERE` (row-level filter before grouping) and `HAVING` (group-level filter after `GROUP BY`), so (A) is true. They are **not** interchangeable (`WHERE` cannot use aggregate functions), so (R) is false. Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-42",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Assertion-Reason: Foreign Key NULL & UNIQUE Constraints",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2025 Comp",
+      "2026 Comp"
+    ],
+    "questionText": "Assertion (A): Foreign key column of a table cannot have `NULL` entries (and automatically gets `UNIQUE` and `NOT NULL` constraints).\nReason (R): Primary key column of a table cannot have `NULL` entries, and a foreign key takes its values from the primary key of another table.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "D",
+    "solution": "A Foreign Key **can** contain `NULL`s and duplicate values (unless explicitly constrained), so (A) is false; a Primary Key cannot contain `NULL`s and is referenced by the Foreign Key, so (R) is true. Correct option: **(D)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch07-43",
+    "chapterId": "ch07-rdbms-sql",
+    "unit": "Unit III",
+    "topic": "Assertion-Reason: Multi-Table Retrieval via Foreign Key",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "Assertion (A): We can retrieve records from more than one table in MySQL.\nReason (R): A Foreign Key is used to establish a relationship between two tables.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "A",
+    "solution": "MySQL supports multi-table joins because Foreign Keys link related rows across tables. Both (A) and (R) are true and (R) correctly explains (A). Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  }
+]

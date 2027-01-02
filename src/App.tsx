@@ -115,6 +115,11 @@ const LazyJeeCbtTestPage = lazy(() =>
     default: m.JeeCbtTestPage,
   })),
 );
+const LazyClass12CsPyqStudio = lazy(() =>
+  import('./pages/Class12CsPyqStudio').then((m) => ({
+    default: m.Class12CsPyqStudio,
+  })),
+);
 import { getPyqChapterByNumber, getPyqChapterBySlug } from './data/pyqBankCatalog';
 import { getScience10ChapterBySlug } from './data/science10PyqCatalog';
 import { getJeeChapterBySlug } from './data/jeePhysicsChapters';
@@ -3997,6 +4002,7 @@ type ParsedRoute =
   | { kind: 'science10-pyq-bank' }
   | { kind: 'science10-pyq-reader'; slug: string }
   | { kind: 'science10-diagrams' }
+  | { kind: 'cs12-pyq-studio' }
   | { kind: 'jee-physics-hub' }
   | { kind: 'jee-physics-chapter'; slug: string }
   | { kind: 'jee-test' }
@@ -4023,6 +4029,7 @@ function parseAppRoute(pathname: string): ParsedRoute {
   }
   if (clean === '/pyq-bank/class-10-science') return { kind: 'science10-pyq-bank' };
   if (clean === '/pyq-bank/class-10-science-diagrams') return { kind: 'science10-diagrams' };
+  if (clean === '/pyq-bank/class-12-computer-science') return { kind: 'cs12-pyq-studio' };
   if (
     clean === '/pyq-bank/science' ||
     clean === '/pyq-bank/class-10' ||
@@ -4329,6 +4336,7 @@ function AppInner() {
   const isScience10PyqBankRoute = parsedRoute.kind === 'science10-pyq-bank';
   const isScience10PyqReaderRoute = parsedRoute.kind === 'science10-pyq-reader';
   const isScience10DiagramsRoute = parsedRoute.kind === 'science10-diagrams';
+  const isCs12PyqStudioRoute = parsedRoute.kind === 'cs12-pyq-studio';
   const isJeePhysicsHubRoute = parsedRoute.kind === 'jee-physics-hub';
   const isJeePhysicsChapterRoute = parsedRoute.kind === 'jee-physics-chapter';
   const isJeeTestRoute = parsedRoute.kind === 'jee-test';
@@ -4339,6 +4347,7 @@ function AppInner() {
     isScience10PyqBankRoute ||
     isScience10PyqReaderRoute ||
     isScience10DiagramsRoute ||
+    isCs12PyqStudioRoute ||
     isJeePhysicsHubRoute ||
     isJeePhysicsChapterRoute ||
     isJeeTestRoute ||
@@ -4981,6 +4990,7 @@ function AppInner() {
       parsedRoute.kind === 'science10-pyq-bank' ||
       parsedRoute.kind === 'science10-pyq-reader' ||
       parsedRoute.kind === 'science10-diagrams' ||
+      parsedRoute.kind === 'cs12-pyq-studio' ||
       parsedRoute.kind === 'jee-physics-hub' ||
       parsedRoute.kind === 'jee-physics-chapter' ||
       parsedRoute.kind === 'jee-test' ||
@@ -5034,6 +5044,13 @@ function AppInner() {
             ? `Practice official JEE Main Physics PYQs for Class ${jeeCh.classLevel} Ch ${jeeCh.ncertNum}: ${jeeCh.chapter} with interactive checking, syllabus filter, and step-by-step KaTeX solutions.`
             : 'Practice chapter-wise official JEE Main Physics PYQs (2017–2026) on FluxLab.',
           canonicalPath: `/jee-physics/${parsedRoute.slug}`,
+        });
+      } else if (parsedRoute.kind === 'cs12-pyq-studio') {
+        updateSeoHeadTags({
+          title: 'Class XII Computer Science (Code 083) — Interactive PYQ Studio | FluxLab',
+          description:
+            '231 verified CBSE Class XII Computer Science (083) PYQs across 8 chapters and 15 papers (2022–2027) with interactive MCQs, Python dry-run traces, Spot-the-Error diffs, live SQLite SQL labs, and Network Case Studies.',
+          canonicalPath: '/pyq-bank/class-12-computer-science',
         });
       } else if (parsedRoute.kind === 'science10-diagrams') {
         updateSeoHeadTags({
@@ -5884,6 +5901,8 @@ function AppInner() {
               <LazyJeePhysicsHubPage />
             ) : isJeePhysicsChapterRoute && jeePhysicsSlug ? (
               <LazyJeePhysicsChapterPage slug={jeePhysicsSlug} />
+            ) : isCs12PyqStudioRoute ? (
+              <LazyClass12CsPyqStudio />
             ) : isScience10DiagramsRoute ? (
               <LazyScience10DiagramPyqPage
                 onBackToScience10={() => navigate('/pyq-bank/class-10-science')}

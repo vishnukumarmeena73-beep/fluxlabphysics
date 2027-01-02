@@ -1,0 +1,1203 @@
+[
+  {
+    "id": "cs12-ch02-01",
+    "topic": "Positional vs Default Arguments",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2024-25 SQP"
+    ],
+    "questionText": "Assertion (A): Positional arguments in Python functions must be passed in the exact order in which they are defined in the function header.\nReason (R): During a function call/definition, default arguments appear before positional arguments.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "C",
+    "solution": "Positional arguments match parameters strictly by position (**A is true**). Default/keyword arguments must always follow positional arguments, never precede them (**R is false**). Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-02",
+    "topic": "Global vs Local Variable Scope",
+    "questionType": "find_output",
+    "marks": 2,
+    "years": [
+      "2022-23 SQP",
+      "2023 Comp",
+      "2024 Comp"
+    ],
+    "questionText": "Predict the output of the following global/local scope code:\n(a) [2024 Comp Q12] Local shadowing\n(b) [2023 Comp Q24(a)] `global g` modification",
+    "codeSnippet": "a = 10\ndef convert(b=20):\n    a = 30\n    c = a + b\n    print(a, c)\nconvert(30)\nprint(a)\n\ng = 0\ndef fun1(x, y):\n    global g\n    g = x + y\n    return g\ndef fun2(m, n):\n    global g\n    g = m - n\n    return g\nk = fun1(2, 3)\nfun2(k, 7)\nprint(g)",
+    "expectedStdout": "30 60\n10\n-2",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "convert(30)",
+        "state": {
+          "local a": "30",
+          "b": "30",
+          "c": "60",
+          "global a": "10"
+        },
+        "output": "30 60",
+        "note": "Local 'a' shadows global 'a' without modifying it."
+      },
+      {
+        "step": 2,
+        "line": "print(a)",
+        "state": {
+          "global a": "10"
+        },
+        "output": "10",
+        "note": "Global 'a' remains unchanged."
+      },
+      {
+        "step": 3,
+        "line": "k = fun1(2, 3)",
+        "state": {
+          "global g": "5",
+          "k": "5"
+        },
+        "note": "global g updated to 2 + 3 = 5."
+      },
+      {
+        "step": 4,
+        "line": "fun2(5, 7); print(g)",
+        "state": {
+          "global g": "-2"
+        },
+        "output": "-2",
+        "note": "global g updated to 5 - 7 = -2."
+      }
+    ],
+    "solution": "Without `global`, assigning `a = 30` creates a local variable leaving global `a = 10` untouched (`30 60`, then `10`). With `global g`, `fun1` sets `g = 5` and `fun2(5, 7)` sets `g = -2`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct local/global output: 30 60 and 10"
+      },
+      {
+        "mark": "1M",
+        "point": "Correct global modification output: -2"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-03",
+    "topic": "Default Parameters & Return Values Output",
+    "questionType": "find_output",
+    "marks": 2,
+    "years": [
+      "2024 Main",
+      "2024 Comp"
+    ],
+    "questionText": "Predict the output of the following Python code [2024 Main Q25]:",
+    "codeSnippet": "def callon(b=20, a=10):\n    b = b + a\n    a = b - a\n    print(b, '#', a)\n    return b\nx = 100\ny = 200\nx = callon(x, y)\nprint(x, '@', y)\ny = callon(y)\nprint(x, '@', y)",
+    "expectedStdout": "300 # 100\n300 @ 200\n210 # 200\n300 @ 210",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "callon(100, 200)",
+        "state": {
+          "b": "300",
+          "a": "100"
+        },
+        "output": "300 # 100",
+        "note": "Returns 300 -> x becomes 300."
+      },
+      {
+        "step": 2,
+        "line": "print(x, '@', y)",
+        "state": {
+          "x": "300",
+          "y": "200"
+        },
+        "output": "300 @ 200",
+        "note": "y is still 200."
+      },
+      {
+        "step": 3,
+        "line": "callon(200)",
+        "state": {
+          "b": "210",
+          "a": "200 (default 10)"
+        },
+        "output": "210 # 200",
+        "note": "Default a=10 used; returns 210 -> y becomes 210."
+      },
+      {
+        "step": 4,
+        "line": "print(x, '@', y)",
+        "state": {
+          "x": "300",
+          "y": "210"
+        },
+        "output": "300 @ 210",
+        "note": "Final print."
+      }
+    ],
+    "solution": "Output:\n`300 # 100`\n`300 @ 200`\n`210 # 200`\n`300 @ 210`",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Line 1: 300 # 100"
+      },
+      {
+        "mark": "½M",
+        "point": "Line 2: 300 @ 200"
+      },
+      {
+        "mark": "½M",
+        "point": "Line 3: 210 # 200"
+      },
+      {
+        "mark": "½M",
+        "point": "Line 4: 300 @ 210"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-04",
+    "topic": "Function String Transformation Output (ExamOn & Exam2026)",
+    "questionType": "find_output",
+    "marks": 3,
+    "years": [
+      "2025 Main",
+      "2026 Main"
+    ],
+    "questionText": "Predict the output of:\n(a) `ExamOn('GenX')` [2025 Main Q31(a)]\n(b) `Exam2026(123456)` [2026 Main Q31(b)]",
+    "codeSnippet": "def ExamOn(mystr):\n    newstr = \"\"\n    count = 0\n    for i in mystr:\n        if count % 2 != 0:\n            newstr = newstr + str(count - 1)\n        else:\n            newstr = newstr + i.lower()\n        count += 1\n    newstr = newstr + mystr[:2]\n    print(\"The new string is:\", newstr)\n\nExamOn(\"GenX\")\n\ndef Exam2026(given):\n    new = 0\n    while given:\n        if new % 2:\n            new += given % 10\n        else:\n            new += given % 5\n        print(new, end=\"-\")\n        given //= 10\n\nExam2026(123456)",
+    "expectedStdout": "The new string is: g0n2Ge\n1-6-10-13-15-16-",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "ExamOn('GenX')",
+        "state": {
+          "count 0..3": "'g', '0', 'n', '2'"
+        },
+        "note": "Even indices lowercase; odd indices append count-1."
+      },
+      {
+        "step": 2,
+        "line": "+ mystr[:2]",
+        "state": {
+          "newstr": "'g0n2Ge'"
+        },
+        "output": "The new string is: g0n2Ge",
+        "note": "Appends 'Ge'."
+      },
+      {
+        "step": 3,
+        "line": "Exam2026(123456)",
+        "state": {
+          "digits": "6,5,4,3,2,1",
+          "new": "1,6,10,13,15,16"
+        },
+        "output": "1-6-10-13-15-16-",
+        "note": "Alternates given%5 (when new is even) and given%10 (when new is odd)."
+      }
+    ],
+    "solution": "(a) `The new string is: g0n2Ge`\n(b) `1-6-10-13-15-16-`",
+    "markingScheme": [
+      {
+        "mark": "1½M",
+        "point": "Exact output of ExamOn('GenX'): The new string is: g0n2Ge"
+      },
+      {
+        "mark": "1½M",
+        "point": "Exact output of Exam2026(123456): 1-6-10-13-15-16-"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-05",
+    "topic": "random Module Possible Outputs & Min/Max Bounds",
+    "questionType": "find_output",
+    "marks": 2,
+    "years": [
+      "2025 Main",
+      "2025 Comp",
+      "2026 Comp"
+    ],
+    "questionText": "Identify the valid possible output(s) when this code executes [2025 Main Q25]:\n```python\nimport random\nCards = ['Heart', 'Spade', 'Club', 'Diamond']\nfor i in range(2):\n    print(Cards[random.randint(1, i + 2)], end='#')\n```\nOptions: (A) `Spade#Diamond#`  (B) `Spade#Heart#`  (C) `Diamond#Club#`  (D) `Heart#Spade#`",
+    "codeSnippet": "Cards = ['Heart', 'Spade', 'Club', 'Diamond']\n# i=0 -> randint(1, 2) -> indices {1:'Spade', 2:'Club'}\n# i=1 -> randint(1, 3) -> indices {1:'Spade', 2:'Club', 3:'Diamond'}\nvalid_i0 = [Cards[k] for k in range(1, 3)]\nvalid_i1 = [Cards[k] for k in range(1, 4)]\nprint('i=0 valid:', valid_i0)\nprint('i=1 valid:', valid_i1)",
+    "expectedStdout": "i=0 valid: ['Spade', 'Club']\ni=1 valid: ['Spade', 'Club', 'Diamond']",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "i = 0: randint(1, 2)",
+        "state": {
+          "valid": "['Spade', 'Club']"
+        },
+        "note": "Index 0 ('Heart') and 3 ('Diamond') are impossible on iteration 0."
+      },
+      {
+        "step": 2,
+        "line": "i = 1: randint(1, 3)",
+        "state": {
+          "valid": "['Spade', 'Club', 'Diamond']"
+        },
+        "note": "'Heart' is never possible; 'Diamond' is valid on iteration 1."
+      }
+    ],
+    "solution": "For `i = 0`, `randint(1, 2)` picks only `'Spade'` or `'Club'`. For `i = 1`, `randint(1, 3)` picks `'Spade'`, `'Club'`, or `'Diamond'`. `'Heart'` (index 0) can never appear, and `'Diamond'` cannot appear first. Only **(A) `Spade#Diamond#`** is possible.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Identifying valid option (A) Spade#Diamond#"
+      },
+      {
+        "mark": "1M",
+        "point": "Correct min/max index bounds for i=0 (1..2) and i=1 (1..3)"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-06",
+    "topic": "Spot the Error: CountVowels(s)",
+    "questionType": "spot_error",
+    "marks": 2,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "The function below is intended to accept string `s` and return the count of vowels. Rewrite it removing all syntax and logical errors and underline all corrections.",
+    "buggyLines": [
+      {
+        "lineNo": 1,
+        "code": "def CountVowels(s):",
+        "hasError": false
+      },
+      {
+        "lineNo": 2,
+        "code": "    c = 0",
+        "hasError": false
+      },
+      {
+        "lineNo": 3,
+        "code": "    for ch in range(s):",
+        "hasError": true,
+        "underlinedTokens": [
+          "range(s)"
+        ],
+        "reason": "range() requires int; iterate directly over s."
+      },
+      {
+        "lineNo": 4,
+        "code": "        if 'aeiouAEIOU' in ch:",
+        "hasError": true,
+        "underlinedTokens": [
+          "'aeiouAEIOU' in ch"
+        ],
+        "reason": "Operands reversed; must check ch in 'aeiouAEIOU'."
+      },
+      {
+        "lineNo": 5,
+        "code": "            c =+ 1",
+        "hasError": true,
+        "underlinedTokens": [
+          "=+"
+        ],
+        "reason": "=+ assigns +1 instead of incrementing; must be +=."
+      },
+      {
+        "lineNo": 6,
+        "code": "    return(ch)",
+        "hasError": true,
+        "underlinedTokens": [
+          "ch"
+        ],
+        "reason": "Returns last character instead of counter c."
+      }
+    ],
+    "fixedLines": [
+      {
+        "lineNo": 1,
+        "code": "def CountVowels(s):",
+        "hasError": false
+      },
+      {
+        "lineNo": 2,
+        "code": "    c = 0",
+        "hasError": false
+      },
+      {
+        "lineNo": 3,
+        "code": "    for ch in s:",
+        "hasError": true,
+        "underlinedTokens": [
+          "s"
+        ]
+      },
+      {
+        "lineNo": 4,
+        "code": "        if ch in 'aeiouAEIOU':",
+        "hasError": true,
+        "underlinedTokens": [
+          "ch in 'aeiouAEIOU'"
+        ]
+      },
+      {
+        "lineNo": 5,
+        "code": "            c += 1",
+        "hasError": true,
+        "underlinedTokens": [
+          "+="
+        ]
+      },
+      {
+        "lineNo": 6,
+        "code": "    return c",
+        "hasError": true,
+        "underlinedTokens": [
+          "c"
+        ]
+      },
+      {
+        "lineNo": 7,
+        "code": "print(CountVowels('Computer Science'))",
+        "hasError": false
+      }
+    ],
+    "expectedStdout": "6",
+    "solution": "Four corrections: (1) `for ch in s:`, (2) `if ch in 'aeiouAEIOU':`, (3) `c += 1`, (4) `return c`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "for ch in s:"
+      },
+      {
+        "mark": "½M",
+        "point": "if ch in 'aeiouAEIOU':"
+      },
+      {
+        "mark": "½M",
+        "point": "c += 1"
+      },
+      {
+        "mark": "½M",
+        "point": "return c"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-07",
+    "topic": "Spot the Error: swap_first_last(tup)",
+    "questionType": "spot_error",
+    "marks": 2,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "The code below is intended to swap the first and last elements of a tuple. Rewrite after removing all syntax and logical errors and underline all corrections.",
+    "buggyLines": [
+      {
+        "lineNo": 1,
+        "code": "def swap_first_last(tup)",
+        "hasError": true,
+        "underlinedTokens": [
+          ")"
+        ],
+        "reason": "Missing colon ':' at end of def header."
+      },
+      {
+        "lineNo": 2,
+        "code": "    if len(tup) < 2:",
+        "hasError": false
+      },
+      {
+        "lineNo": 3,
+        "code": "    return tup",
+        "hasError": true,
+        "underlinedTokens": [
+          "return tup"
+        ],
+        "reason": "Missing indentation inside if block."
+      },
+      {
+        "lineNo": 4,
+        "code": "    new_tup = (tup[-1],) + tup[1:-1] + (tup[0])",
+        "hasError": true,
+        "underlinedTokens": [
+          "(tup[0])"
+        ],
+        "reason": "(tup[0]) is not a tuple; requires trailing comma (tup[0],)."
+      },
+      {
+        "lineNo": 5,
+        "code": "    return new_tup",
+        "hasError": false
+      }
+    ],
+    "fixedLines": [
+      {
+        "lineNo": 1,
+        "code": "def swap_first_last(tup):",
+        "hasError": true,
+        "underlinedTokens": [
+          ":"
+        ]
+      },
+      {
+        "lineNo": 2,
+        "code": "    if len(tup) < 2:",
+        "hasError": false
+      },
+      {
+        "lineNo": 3,
+        "code": "        return tup",
+        "hasError": true,
+        "underlinedTokens": [
+          "        return tup"
+        ]
+      },
+      {
+        "lineNo": 4,
+        "code": "    new_tup = (tup[-1],) + tup[1:-1] + (tup[0],)",
+        "hasError": true,
+        "underlinedTokens": [
+          "(tup[0],)"
+        ]
+      },
+      {
+        "lineNo": 5,
+        "code": "    return new_tup",
+        "hasError": false
+      },
+      {
+        "lineNo": 6,
+        "code": "print(swap_first_last((1, 2, 3, 4)))",
+        "hasError": false
+      }
+    ],
+    "expectedStdout": "(4, 2, 3, 1)",
+    "solution": "Three corrections: (1) add `:` after `def swap_first_last(tup):`, (2) indent `return tup` under `if`, (3) add trailing comma in `(tup[0],)` to form a 1-element tuple.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Colon ':' on def header"
+      },
+      {
+        "mark": "½M",
+        "point": "Indented return tup"
+      },
+      {
+        "mark": "1M",
+        "point": "Single-element tuple trailing comma (tup[0],)"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-08",
+    "topic": "Spot the Error: remove_first_last & display (Not Divisible by 7)",
+    "questionType": "spot_error",
+    "marks": 2,
+    "years": [
+      "2025-26 SQP",
+      "2026 Comp"
+    ],
+    "questionText": "The code below is intended to display all numbers **not** divisible by 7 from list `L` [2026 Comp Q26]. Rewrite after removing all syntax and logical errors and underline all corrections.",
+    "buggyLines": [
+      {
+        "lineNo": 1,
+        "code": "define display(L):",
+        "hasError": true,
+        "underlinedTokens": [
+          "define"
+        ],
+        "reason": "Keyword is def, not define."
+      },
+      {
+        "lineNo": 2,
+        "code": "    for i in range(0, len(L))",
+        "hasError": true,
+        "underlinedTokens": [
+          ")"
+        ],
+        "reason": "Missing colon ':'."
+      },
+      {
+        "lineNo": 3,
+        "code": "        if i % 7 = = 0:",
+        "hasError": true,
+        "underlinedTokens": [
+          "i",
+          "= ="
+        ],
+        "reason": "Should test L[i] (value, not index i) and use == without space."
+      },
+      {
+        "lineNo": 4,
+        "code": "            break",
+        "hasError": true,
+        "underlinedTokens": [
+          "break"
+        ],
+        "reason": "break terminates loop; must use continue to skip only multiples of 7."
+      },
+      {
+        "lineNo": 5,
+        "code": "        else:",
+        "hasError": false
+      },
+      {
+        "lineNo": 6,
+        "code": "            print(L[i])",
+        "hasError": false
+      }
+    ],
+    "fixedLines": [
+      {
+        "lineNo": 1,
+        "code": "def display(L):",
+        "hasError": true,
+        "underlinedTokens": [
+          "def"
+        ]
+      },
+      {
+        "lineNo": 2,
+        "code": "    for i in range(0, len(L)):",
+        "hasError": true,
+        "underlinedTokens": [
+          ":"
+        ]
+      },
+      {
+        "lineNo": 3,
+        "code": "        if L[i] % 7 == 0:",
+        "hasError": true,
+        "underlinedTokens": [
+          "L[i]",
+          "=="
+        ]
+      },
+      {
+        "lineNo": 4,
+        "code": "            continue",
+        "hasError": true,
+        "underlinedTokens": [
+          "continue"
+        ]
+      },
+      {
+        "lineNo": 5,
+        "code": "        else:",
+        "hasError": false
+      },
+      {
+        "lineNo": 6,
+        "code": "            print(L[i])",
+        "hasError": false
+      },
+      {
+        "lineNo": 7,
+        "code": "display([11, 21, 33, 42, 55])",
+        "hasError": false
+      }
+    ],
+    "expectedStdout": "11\n33\n55",
+    "solution": "Four corrections: `def` instead of `define`, trailing `:` on `for`, `if L[i] % 7 == 0:`, and `continue` instead of `break`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "def keyword and missing colon on for"
+      },
+      {
+        "mark": "½M",
+        "point": "L[i] instead of index i"
+      },
+      {
+        "mark": "½M",
+        "point": "== without space"
+      },
+      {
+        "mark": "½M",
+        "point": "continue instead of break"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-09",
+    "topic": "Spot the Error: max_num(L) & EvenOdd()",
+    "questionType": "spot_error",
+    "marks": 2,
+    "years": [
+      "2023 Main",
+      "2024 Main",
+      "2024 Comp"
+    ],
+    "questionText": "Rewrite `max num(L)` [2023 Main Q19] after removing all syntax errors and underline all corrections.",
+    "buggyLines": [
+      {
+        "lineNo": 1,
+        "code": "def max num(L):",
+        "hasError": true,
+        "underlinedTokens": [
+          "max num"
+        ],
+        "reason": "Function name cannot contain a space; use max_num."
+      },
+      {
+        "lineNo": 2,
+        "code": "    max = L(0)",
+        "hasError": true,
+        "underlinedTokens": [
+          "L(0)"
+        ],
+        "reason": "List indexing uses square brackets L[0], not parentheses."
+      },
+      {
+        "lineNo": 3,
+        "code": "    for a in L:",
+        "hasError": false
+      },
+      {
+        "lineNo": 4,
+        "code": "        if a > max",
+        "hasError": true,
+        "underlinedTokens": [
+          "max"
+        ],
+        "reason": "Missing colon ':' after if condition."
+      },
+      {
+        "lineNo": 5,
+        "code": "            max = a",
+        "hasError": false
+      },
+      {
+        "lineNo": 6,
+        "code": "    return max",
+        "hasError": false
+      }
+    ],
+    "fixedLines": [
+      {
+        "lineNo": 1,
+        "code": "def max_num(L):",
+        "hasError": true,
+        "underlinedTokens": [
+          "max_num"
+        ]
+      },
+      {
+        "lineNo": 2,
+        "code": "    m = L[0]",
+        "hasError": true,
+        "underlinedTokens": [
+          "L[0]"
+        ]
+      },
+      {
+        "lineNo": 3,
+        "code": "    for a in L:",
+        "hasError": false
+      },
+      {
+        "lineNo": 4,
+        "code": "        if a > m:",
+        "hasError": true,
+        "underlinedTokens": [
+          ":"
+        ]
+      },
+      {
+        "lineNo": 5,
+        "code": "            m = a",
+        "hasError": false
+      },
+      {
+        "lineNo": 6,
+        "code": "    return m",
+        "hasError": false
+      },
+      {
+        "lineNo": 7,
+        "code": "print(max_num([14, 92, 37, 81]))",
+        "hasError": false
+      }
+    ],
+    "expectedStdout": "92",
+    "solution": "Three corrections: (1) rename `max num` to `max_num`, (2) replace `L(0)` with `L[0]`, (3) add colon `:` after `if a > m:`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Valid identifier max_num"
+      },
+      {
+        "mark": "½M",
+        "point": "List indexing L[0]"
+      },
+      {
+        "mark": "½M",
+        "point": "Colon ':' after if condition"
+      },
+      {
+        "mark": "½M",
+        "point": "Proper indentation of loop/return"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-10",
+    "topic": "Write Python Functions: EOReplace, search_replace, countNow, capitalize_words",
+    "questionType": "write_python",
+    "marks": 3,
+    "years": [
+      "2023 Main",
+      "2023 Comp",
+      "2023-24 SQP",
+      "2024 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "Write user-defined Python functions for these frequently asked CBSE list/dictionary tasks:\n(a) `EOReplace(L)` [2023 Main]: increment every even element by 1 and decrement every odd element by 1 in-place.\n(b) `capitalize_words(words)` [2026-27 SQP]: return a new list with each word capitalized.\n(c) `countNow(PLACES)` [2023-24 SQP]: display place names longer than 5 characters in uppercase.",
+    "codeSnippet": "def EOReplace(L):\n    for i in range(len(L)):\n        L[i] = L[i] + 1 if L[i] % 2 == 0 else L[i] - 1\n\ndef capitalize_words(words):\n    return [w.capitalize() for w in words]\n\ndef countNow(PLACES):\n    for name in PLACES.values():\n        if len(name) > 5:\n            print(name.upper())\n\nL = [10, 20, 30, 40, 35, 55]\nEOReplace(L)\nprint(L)\nprint(capitalize_words(['python', 'computer', 'science']))\ncountNow({1: 'Delhi', 2: 'London', 3: 'Paris', 4: 'New York', 5: 'Doha'})",
+    "expectedStdout": "[11, 21, 31, 41, 34, 54]\n['Python', 'Computer', 'Science']\nLONDON\nNEW YORK",
+    "solution": "`EOReplace(L)` mutates `L` by index (`+1` for even, `-1` for odd), `capitalize_words()` applies `.capitalize()` to each string, and `countNow()` prints uppercase dictionary values with `len(name) > 5`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct function header & loop traversal"
+      },
+      {
+        "mark": "1M",
+        "point": "Accurate conditional update / transformation"
+      },
+      {
+        "mark": "1M",
+        "point": "In-place mutation or return / display as specified"
+      }
+    ],
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch02-11",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "Built-in Function Shared by List & Dictionary (len)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "Which of the following is a valid built-in function for **both** list and dictionary data types?",
+    "options": [
+      "(A) items()",
+      "(B) len()",
+      "(C) update()",
+      "(D) values()"
+    ],
+    "correctOption": "B",
+    "solution": "`len()` returns the number of elements in a list and the number of key-value pairs in a dictionary; `items()`, `update()`, and `values()` are dictionary-only methods. Correct option: **(B) len()**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "print(len([1, 2, 3]), len({'a': 1, 'b': 2}))",
+    "expectedStdout": "3 2"
+  },
+  {
+    "id": "cs12-ch02-12",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "statistics.median() Function",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "State True or False: Using the `statistics` module, `statistics.median([10, 20, 10, 30, 10, 20, 30])` returns `20`.",
+    "options": [
+      "(A) True",
+      "(B) False"
+    ],
+    "correctOption": "A",
+    "solution": "Sorting the 7 values gives `[10, 10, 10, 20, 20, 30, 30]`. The middle (4th) element is `20`, so the statement is **True**. Correct option: **(A) True**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "import statistics\nprint(statistics.median([10, 20, 10, 30, 10, 20, 30]))",
+    "expectedStdout": "20"
+  },
+  {
+    "id": "cs12-ch02-13",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "Local Parameter Shadowing Global Variable",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "Observe the given Python code and select the correct output:\n```python\na = 20\ndef convert(a):\n    b = 20\n    a = a + b\nconvert(10)\nprint(a)\n```",
+    "options": [
+      "(A) 10",
+      "(B) 20",
+      "(C) 30",
+      "(D) Error"
+    ],
+    "correctOption": "B",
+    "solution": "Parameter `a` inside `convert()` is strictly local and does not modify the global variable `a = 20`. Therefore `print(a)` outputs `20`. Correct option: **(B) 20**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "codeSnippet": "a = 20\ndef convert(a):\n    b = 20\n    a = a + b\nconvert(10)\nprint(a)",
+    "expectedStdout": "20"
+  },
+  {
+    "id": "cs12-ch02-14",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "Immutable Integer Passing in Functions",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Main"
+    ],
+    "questionText": "What will be the output of:\n```python\ndef Change(N):\n    N = N + 10\n    print(N, end='$$')\nN = 15\nChange(N)\nprint(N)\n```",
+    "options": [
+      "(A) 25$$15",
+      "(B) 15$$25",
+      "(C) 25$$25",
+      "(D) 2525$$"
+    ],
+    "correctOption": "A",
+    "solution": "Inside `Change()`, local `N` becomes `25` and prints `25$$`. Because integers are immutable and no `global` declaration is used, the outer `N` stays `15`, printing `25$$15`. Correct option: **(A) 25$$15**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "codeSnippet": "def Change(N):\n    N = N + 10\n    print(N, end='$$')\nN = 15\nChange(N)\nprint(N)",
+    "expectedStdout": "25$$15"
+  },
+  {
+    "id": "cs12-ch02-15",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "global Keyword with Parameter Mutation",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "What will be the output of:\n```python\na = 5\ndef func_1(b=10):\n    global a\n    a = b - 10\n    b += a\n    print(a, b)\nfunc_1(a)\n```",
+    "options": [
+      "(A) 0 5",
+      "(B) 5 0",
+      "(C) 0 -5",
+      "(D) -5 0"
+    ],
+    "correctOption": "D",
+    "solution": "`func_1(5)` sets `b = 5`. Then `a = 5 - 10 = -5`, and `b += -5` makes `b = 0`. Thus `print(a, b)` outputs `-5 0`. Correct option: **(D) -5 0**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ],
+    "codeSnippet": "a = 5\ndef func_1(b=10):\n    global a\n    a = b - 10\n    b += a\n    print(a, b)\nfunc_1(a)",
+    "expectedStdout": "-5 0"
+  },
+  {
+    "id": "cs12-ch02-16",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "global Variable Update & Reassignment",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024-25 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\nc = 10\ndef add():\n    global c\n    c = c + 2\n    print(c, end='#')\nadd()\nc = 15\nprint(c, end='%')\n```",
+    "options": [
+      "(A) 12%15#",
+      "(B) 15#12%",
+      "(C) 12#15%",
+      "(D) 10#15%"
+    ],
+    "correctOption": "C",
+    "solution": "`add()` increments global `c` to `12` and prints `12#`. Next `c = 15` prints `15%`, yielding `12#15%`. Correct option: **(C) 12#15%**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "c = 10\ndef add():\n    global c\n    c = c + 2\n    print(c, end='#')\nadd()\nc = 15\nprint(c, end='%')",
+    "expectedStdout": "12#15%"
+  },
+  {
+    "id": "cs12-ch02-17",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "global Variable Persistence After Function Return",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\ni = 5\nprint(i, end='@@')\ndef add():\n    global i\n    i = i + 7\n    print(i, end='##')\nadd()\nprint(i)\n```",
+    "options": [
+      "(A) 5@@12##15",
+      "(B) 5@@5##12",
+      "(C) 5@@12##12",
+      "(D) 12@@12##12"
+    ],
+    "correctOption": "C",
+    "solution": "`print(i, end='@@')` prints `5@@`; `add()` updates global `i` to `12` and prints `12##`; final `print(i)` prints `12`, giving `5@@12##12`. Correct option: **(C) 5@@12##12**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "i = 5\nprint(i, end='@@')\ndef add():\n    global i\n    i = i + 7\n    print(i, end='##')\nadd()\nprint(i)",
+    "expectedStdout": "5@@12##12"
+  },
+  {
+    "id": "cs12-ch02-18",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "UnboundLocalError Without global Keyword",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "What will be the output of:\n```python\ny = 8\ndef update():\n    y = y + 2\n    print(y)\nupdate()\n```",
+    "options": [
+      "(A) 10",
+      "(B) 8",
+      "(C) Error",
+      "(D) None"
+    ],
+    "correctOption": "C",
+    "solution": "Assigning `y = y + 2` inside `update()` makes `y` a local variable, so reading `y` on the right-hand side before assignment raises `UnboundLocalError`. Correct option: **(C) Error**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "y = 8\ndef update():\n    y = y + 2\n    print(y)\nupdate()"
+  },
+  {
+    "id": "cs12-ch02-19",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "Void Function Implicitly Returning None",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "What will be the output of:\n```python\ndef f1(a, b=1):\n    print(a + b, end='-')\nc = f1(1, 2)\nprint(c, sep='*')\n```",
+    "options": [
+      "(A) 3-2",
+      "(B) 3-2*",
+      "(C) 3-None",
+      "(D) 3*None-"
+    ],
+    "correctOption": "C",
+    "solution": "`f1(1, 2)` prints `3-` and has no `return` statement, so it returns `None` to `c`. `print(c, sep='*')` has only one argument, so `sep` is unused and it prints `None`, giving `3-None`. Correct option: **(C) 3-None**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "codeSnippet": "def f1(a, b=1):\n    print(a + b, end='-')\nc = f1(1, 2)\nprint(c, sep='*')",
+    "expectedStdout": "3-None"
+  },
+  {
+    "id": "cs12-ch02-20",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "random.randrange() Impossible Output Bounds",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "Which of the following outputs will **never** be obtained when this code executes?\n```python\nimport random\nShuffle = random.randrange(10) + 1\nDraw = 10 * random.randrange(5)\nprint(\"Shuffle\", Shuffle, end=\"#\")\nprint(\"Draw\", Draw)\n```",
+    "options": [
+      "(A) Shuffle 1#Draw 0",
+      "(B) Shuffle 10#Draw 10",
+      "(C) Shuffle 10#Draw 0",
+      "(D) Shuffle 11#Draw 50"
+    ],
+    "correctOption": "D",
+    "solution": "`random.randrange(10)` generates `0..9`, so `Shuffle` is in `1..10` (never `11`). `random.randrange(5)` generates `0..4`, so `Draw` is in `{0, 10, 20, 30, 40}` (never `50`). Correct option: **(D)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch02-21",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "random.randrange() Reverse Loop Bounds",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "What possible output is expected when the following Python code is executed?\n```python\nimport random\nSignal = ['RED', 'YELLOW', 'GREEN']\nfor K in range(2, 0, -1):\n    R = random.randrange(K)\n    print(Signal[R], end='#')\n```",
+    "options": [
+      "(A) YELLOW#RED#",
+      "(B) RED#GREEN#",
+      "(C) GREEN#RED#",
+      "(D) YELLOW#GREEN#"
+    ],
+    "correctOption": "A",
+    "solution": "When `K=2`, `R` is `0` or `1` (`'RED'` or `'YELLOW'`). When `K=1`, `R` is always `0` (`'RED'`). `'GREEN'` (index 2) can never be chosen, leaving only `YELLOW#RED#`. Correct option: **(A) YELLOW#RED#**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch02-22",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "random.randint() Fixed Lower & Variable Upper Bound",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2025-26 SQP"
+    ],
+    "questionText": "What possible output is expected when the following code executes?\n```python\nimport random\nL = [10, 30, 50, 70]\nLower = random.randint(2, 2)\nUpper = random.randint(2, 3)\nfor K in range(Lower, Upper + 1):\n    print(L[K], end=\"@\")\n```",
+    "options": [
+      "(A) 50@70@",
+      "(B) 90@",
+      "(C) 10@30@50@",
+      "(D) 10@30@50@70@"
+    ],
+    "correctOption": "A",
+    "solution": "`Lower` is always `2` (`L[2]=50`) and `Upper` is `2` or `3` (`L[3]=70`). Thus only `50@` or `50@70@` can be printed. Correct option: **(A) 50@70@**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch02-23",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "random.randint() & randrange() with Dictionary Keys",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "What possible output is expected when the following code executes?\n```python\nimport random\ngames = {0: \"Chess\", 1: \"Scrabble\", 2: \"Sudoku\", 3: \"Tic-Tac-Toe\", 4: \"Puzzle\"}\nstart_key = random.randint(1, 2)\nend_key = random.randrange(3, 4)\nfor k in range(start_key, end_key + 1):\n    print(games[k], end=\"@@\")\n```",
+    "options": [
+      "(A) Sudoku@@Tic-Tac-Toe@@Puzzle@@",
+      "(B) Scrabble@@Sudoku@@Tic-Tac-Toe@@",
+      "(C) Chess@@Scrabble@@Tic-Tac-Toe@@",
+      "(D) Scrabble@@Tic-Tac-Toe@@"
+    ],
+    "correctOption": "B",
+    "solution": "`start_key` is `1` or `2` and `end_key` is always `3` (`randrange(3, 4)` excludes 4). For `start_key=1`, `k` takes `1, 2, 3`, printing `Scrabble@@Sudoku@@Tic-Tac-Toe@@`. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch02-24",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "Default Parameters Rule in Function Header",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "State True or False: While defining a function in Python, positional (non-default) parameters in the function header must always be written **after** the default parameters.",
+    "options": [
+      "(A) True",
+      "(B) False"
+    ],
+    "correctOption": "B",
+    "solution": "Non-default parameters must always come **before** default parameters in a Python function header; placing a default parameter before a non-default one raises `SyntaxError`. Correct option: **(B) False**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch02-25",
+    "chapterId": "ch02-functions-scope",
+    "unit": "Unit I",
+    "topic": "Assertion-Reason: Importing Modules & Standard Library",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2023 Main",
+      "2023-24 SQP"
+    ],
+    "questionText": "Assertion (A): To use a function from a particular module in Python, we need to import the module.\nReason (R): An `import` statement can be written anywhere in the program before calling a function from that module.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "B",
+    "solution": "Both statements are true—modules must be imported before use, and `import` can appear anywhere prior to the call—but (R) describes placement flexibility rather than explaining why importing is required. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  }
+]

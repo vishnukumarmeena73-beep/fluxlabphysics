@@ -1,0 +1,171 @@
+{
+  "subject": "CBSE Class XII Computer Science",
+  "code": "083",
+  "session": "2026-27",
+  "route": "fluxlabphysics.com/pyq-bank/class-12-computer-science",
+  "dataFolder": "public/pyq-cs12/",
+  "totalPapersIndexed": 15,
+  "sourcePapers": [
+    "2022 Main (Term 2)",
+    "2022 Comp (Term 2)",
+    "2022-23 SQP",
+    "2023 Main",
+    "2023 Comp",
+    "2023-24 SQP",
+    "2024 Main",
+    "2024 Comp",
+    "2024-25 SQP",
+    "2025 Main",
+    "2025 Comp",
+    "2025-26 SQP",
+    "2026 Main",
+    "2026 Comp",
+    "2026-27 SQP"
+  ],
+  "totalQuestions": 231,
+  "totalMarks": 428,
+  "interactivePayloads": {
+    "runnablePython": 108,
+    "dryRunTraces": 18,
+    "spotErrorDiffs": 6,
+    "virtualFileLabs": 12,
+    "liveSqlLabs": 7,
+    "networkCaseStudies": 15
+  },
+  "questionTypeBreakdown": {
+    "assertion_reason": 17,
+    "file_handling": 11,
+    "find_output": 15,
+    "mcq": 127,
+    "network_case_study": 15,
+    "spot_error": 6,
+    "sql_output": 2,
+    "sql_query": 5,
+    "stack_code": 22,
+    "write_python": 11
+  },
+  "chapters": [
+    {
+      "id": "ch01-python-revision",
+      "chapterNumber": 1,
+      "unit": "Unit I",
+      "unitMarks": 40,
+      "title": "Python Revision Tour",
+      "file": "ch01-python-revision.json",
+      "questionCount": 60,
+      "totalMarks": 68,
+      "questionTypes": {
+        "assertion_reason": 4,
+        "find_output": 7,
+        "mcq": 46,
+        "spot_error": 2,
+        "write_python": 1
+      }
+    },
+    {
+      "id": "ch02-functions-scope",
+      "chapterNumber": 2,
+      "unit": "Unit I",
+      "unitMarks": 40,
+      "title": "Functions, Parameters & Variable Scope",
+      "file": "ch02-functions-scope.json",
+      "questionCount": 25,
+      "totalMarks": 36,
+      "questionTypes": {
+        "assertion_reason": 2,
+        "find_output": 4,
+        "mcq": 14,
+        "spot_error": 4,
+        "write_python": 1
+      }
+    },
+    {
+      "id": "ch03-exception-handling",
+      "chapterNumber": 3,
+      "unit": "Unit I",
+      "unitMarks": 40,
+      "title": "Exception Handling",
+      "file": "ch03-exception-handling.json",
+      "questionCount": 10,
+      "totalMarks": 10,
+      "questionTypes": {
+        "mcq": 10
+      }
+    },
+    {
+      "id": "ch04-file-handling",
+      "chapterNumber": 4,
+      "unit": "Unit I",
+      "unitMarks": 40,
+      "title": "File Handling (Text, Binary & CSV)",
+      "file": "ch04-file-handling.json",
+      "questionCount": 22,
+      "totalMarks": 51,
+      "questionTypes": {
+        "assertion_reason": 4,
+        "file_handling": 11,
+        "find_output": 2,
+        "mcq": 5
+      }
+    },
+    {
+      "id": "ch05-stack-data-structure",
+      "chapterNumber": 5,
+      "unit": "Unit I",
+      "unitMarks": 40,
+      "title": "Data Structure: Stack",
+      "file": "ch05-stack-data-structure.json",
+      "questionCount": 24,
+      "totalMarks": 66,
+      "questionTypes": {
+        "assertion_reason": 2,
+        "stack_code": 22
+      }
+    },
+    {
+      "id": "ch06-computer-networks",
+      "chapterNumber": 6,
+      "unit": "Unit II",
+      "unitMarks": 10,
+      "title": "Computer Networks & 5-Mark Campus Case Studies",
+      "file": "ch06-computer-networks.json",
+      "questionCount": 33,
+      "totalMarks": 96,
+      "questionTypes": {
+        "mcq": 18,
+        "network_case_study": 15
+      }
+    },
+    {
+      "id": "ch07-rdbms-sql",
+      "chapterNumber": 7,
+      "unit": "Unit III",
+      "unitMarks": 20,
+      "title": "Relational Database & SQL",
+      "file": "ch07-rdbms-sql.json",
+      "questionCount": 43,
+      "totalMarks": 63,
+      "questionTypes": {
+        "assertion_reason": 5,
+        "mcq": 31,
+        "sql_output": 2,
+        "sql_query": 5
+      }
+    },
+    {
+      "id": "ch08-python-mysql",
+      "chapterNumber": 8,
+      "unit": "Unit III",
+      "unitMarks": 20,
+      "title": "Python–MySQL Database Interface",
+      "file": "ch08-python-mysql.json",
+      "questionCount": 14,
+      "totalMarks": 38,
+      "questionTypes": {
+        "find_output": 2,
+        "mcq": 3,
+        "write_python": 9
+      }
+    }
+  ]
+}

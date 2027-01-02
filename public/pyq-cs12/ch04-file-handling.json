@@ -1,0 +1,784 @@
+[
+  {
+    "id": "cs12-ch04-01",
+    "topic": "File Pointer Methods (tell & seek)",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2023 Main",
+      "2023 Comp",
+      "2023-24 SQP",
+      "2024-25 SQP"
+    ],
+    "questionText": "Which method changes the file pointer position and returns its new position, what is the default `reference_point` of `file_object.seek(offset[, reference_point])`, and what is the correct syntax of `tell()`?",
+    "options": [
+      "(A) seek(); default reference_point = 0 (start of file); file_object.tell()",
+      "(B) tell(); default reference_point = 1 (current position); tell.file_object()",
+      "(C) flush(); default reference_point = 2 (end of file); file_object.tell(1)",
+      "(D) offset(); default reference_point = 0; seek(offset, file_object)"
+    ],
+    "correctOption": "A",
+    "solution": "`file_object.seek(offset[, reference_point])` repositions the file pointer (default `reference_point = 0`, beginning of file; `file.seek(0)` resets to start) and returns the new byte offset. `file_object.tell()` takes no arguments and returns the current byte position. Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-02",
+    "topic": "seek() Restrictions in Text Mode",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "Consider `F = open('CONTENT.TXT')` (default text mode `'r'`). Which of the following `seek()` calls is **invalid** in Python 3?",
+    "options": [
+      "(A) F.seek(1, 0)",
+      "(B) F.seek(0, 1)",
+      "(C) F.seek(0, 2)",
+      "(D) F.seek(-5, 1)"
+    ],
+    "correctOption": "D",
+    "solution": "In Python 3 text mode (`'r'`), non-zero offsets relative to current position (`whence=1`) or end-of-file (`whence=2`) raise `io.UnsupportedOperation: can't do nonzero cur-relative seeks`. Only `whence=0` or zero-offset `seek(0, 1)`/`seek(0, 2)` are permitted. Correct option: **(D) F.seek(-5, 1)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (D) F.seek(-5, 1)"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-03",
+    "topic": "Binary File Modes ('rb' vs 'ab')",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2026 Main",
+      "2026 Comp"
+    ],
+    "questionText": "Which file mode opens an existing binary file (`pqr.dat`) in **read-only** mode, and which mode opens a binary pickled file to **append** new records at the end without overwriting existing data?",
+    "options": [
+      "(A) 'rb' and 'ab'",
+      "(B) 'r' and 'wb'",
+      "(C) 'br' and 'a+'",
+      "(D) 'w' and 'rb+'"
+    ],
+    "correctOption": "A",
+    "solution": "`'rb'` opens a binary file in read-only mode (raises `FileNotFoundError` if absent), while `'ab'` opens a binary file in append mode so `pickle.dump()` adds records at the end without truncating prior data. Correct option: **(A) 'rb' and 'ab'**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A) 'rb' and 'ab'"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-04",
+    "topic": "Text File Pointer & read() Output",
+    "questionType": "find_output",
+    "marks": 1,
+    "years": [
+      "2025 Comp"
+    ],
+    "questionText": "A text file `song.txt` contains: `Life goes on as it never ends`. What will be the output of the following code?",
+    "codeSnippet": "f1 = open('song.txt', 'r')\ns1 = f1.read(10)\ns2 = f1.readline()\ns3 = f1.read(5)\nprint(s1, '#', s2, '#', s3)\nf1.close()",
+    "sampleFiles": [
+      {
+        "filename": "song.txt",
+        "fileType": "text",
+        "content": "Life goes on as it never ends"
+      }
+    ],
+    "expectedStdout": "Life goes  # on as it never ends # ",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "s1 = f1.read(10)",
+        "state": {
+          "s1": "'Life goes '",
+          "cursor": "10"
+        },
+        "note": "Reads first 10 characters (including trailing space)."
+      },
+      {
+        "step": 2,
+        "line": "s2 = f1.readline()",
+        "state": {
+          "s2": "'on as it never ends'",
+          "cursor": "EOF"
+        },
+        "note": "Reads remaining characters up to EOF."
+      },
+      {
+        "step": 3,
+        "line": "s3 = f1.read(5)",
+        "state": {
+          "s3": "''"
+        },
+        "output": "Life goes  # on as it never ends # ",
+        "note": "At EOF, read(5) returns empty string ''."
+      }
+    ],
+    "solution": "`read(10)` returns `'Life goes '`, `readline()` consumes the rest `'on as it never ends'`, and `read(5)` at EOF returns `''`, printing `Life goes  # on as it never ends # `.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Exact output showing s1, s2, and empty s3"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-05",
+    "topic": "Exception Logging to Text File",
+    "questionType": "find_output",
+    "marks": 1,
+    "years": [
+      "2026-27 SQP"
+    ],
+    "questionText": "What would be written in `errorlog.txt` after the following code is run?",
+    "codeSnippet": "def data(num):\n    try:\n        return 190 / (29 - num)\n    except ZeroDivisionError:\n        logfile = open('errorlog.txt', 'w')\n        logfile.write('Division by zero')\n        logfile.close()\n\ndata(29)\nprint(open('errorlog.txt').read())",
+    "expectedStdout": "Division by zero",
+    "dryRunTrace": [
+      {
+        "step": 1,
+        "line": "data(29)",
+        "state": {
+          "29 - num": "0"
+        },
+        "note": "190 / 0 raises ZeroDivisionError."
+      },
+      {
+        "step": 2,
+        "line": "except ZeroDivisionError:",
+        "state": {
+          "file": "errorlog.txt"
+        },
+        "output": "Division by zero",
+        "note": "Opens errorlog.txt in write mode and writes 'Division by zero'."
+      }
+    ],
+    "solution": "Calling `data(29)` computes `190 / (29 - 29)` which triggers `ZeroDivisionError`; the handler writes **`Division by zero`** to `errorlog.txt`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct content: Division by zero"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-06",
+    "topic": "readlines() vs readline()",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2023 Comp"
+    ],
+    "questionText": "Assertion (A): `readlines()` reads all the lines from a text file and returns the lines along with newline characters as a list of strings.\nReason (R): `readline()` can read the entire text file in one single call.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "C",
+    "solution": "`readlines()` returns a list of all lines including `\\n` (**A is true**), whereas `readline()` reads only a *single* line per call (**R is false**). Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-07",
+    "topic": "write() Requires String Data",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "Assertion (A): If numeric data are to be written to a text file, the data needs to be converted into a string before writing.\nReason (R): `write()` method takes a string as an argument.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "A",
+    "solution": "Passing an `int`/`float` directly to `file.write()` raises `TypeError` because `write()` strictly accepts a `str` argument. Both (A) and (R) are true and (R) explains (A). Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-08",
+    "topic": "CSV File Format & writerow()",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2024 Main"
+    ],
+    "questionText": "Assertion (A): A CSV file is a human-readable text file where each line stores a record with fields separated by a comma (or delimiter).\nReason (R): `writerow()` method is used to write a single row (iterable) into a CSV file.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "B",
+    "solution": "Both statements are factually true, but `writerow()` being a Python `csv` writer method does not explain *why* CSV is a human-readable text format. Correct option: **(B)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-09",
+    "topic": "pickle.dump() in 'rb' Mode",
+    "questionType": "assertion_reason",
+    "marks": 1,
+    "years": [
+      "2025 Main",
+      "2026-27 SQP"
+    ],
+    "questionText": "Assertion (A): Opening a binary file in `'rb'` mode allows reading without modifying it, and calling `pickle.dump()` on it raises an error.\nReason (R): In `'rb'` mode, if the file does not exist, Python creates a new empty file.",
+    "options": [
+      "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
+      "(B) Both (A) and (R) are true and (R) is not the correct explanation for (A).",
+      "(C) (A) is true but (R) is false.",
+      "(D) (A) is false but (R) is true."
+    ],
+    "correctOption": "C",
+    "solution": "`'rb'` is read-only so `pickle.dump()` raises `UnsupportedOperation` (**A is true**). However, `'rb'` raises `FileNotFoundError` if the file does not exist—it does *not* create a new file (**R is false**). Correct option: **(C)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (C)"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-10",
+    "topic": "Text File: Lines Not Starting with Vowel",
+    "questionType": "file_handling",
+    "marks": 3,
+    "years": [
+      "2022-23 SQP"
+    ],
+    "questionText": "Write a Python function `COUNTLINES()` to read lines from `TESTFILE.TXT` and display the count of lines that do **not** start with any vowel (A, E, I, O, U — case-insensitive).",
+    "sampleFiles": [
+      {
+        "filename": "TESTFILE.TXT",
+        "fileType": "text",
+        "content": "A boy is playing there.\nThere is a playground.\nAn aeroplane is in the sky.\nThe sky is pink.\nAlphabets and numbers are allowed."
+      }
+    ],
+    "codeSnippet": "def COUNTLINES():\n    count = 0\n    with open('TESTFILE.TXT', 'r') as f:\n        for line in f:\n            if line.strip() and line.strip()[0].upper() not in 'AEIOU':\n                count += 1\n    print('Number of lines not starting with a vowel:', count)\n\nCOUNTLINES()",
+    "expectedStdout": "Number of lines not starting with a vowel: 2",
+    "solution": "Reads `TESTFILE.TXT` line by line, checks `line.strip()[0].upper() not in 'AEIOU'`, increments `count`, and prints `2` on the sample file (`There is a playground.` and `The sky is pink.`).",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Opening TESTFILE.TXT in read mode"
+      },
+      {
+        "mark": "1M",
+        "point": "Iterating lines and checking first character not in vowels"
+      },
+      {
+        "mark": "1M",
+        "point": "Counting matching lines accurately"
+      },
+      {
+        "mark": "½M",
+        "point": "Displaying count and closing file"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-11",
+    "topic": "Text File: Lines with At Least 10 Words",
+    "questionType": "file_handling",
+    "marks": 3,
+    "years": [
+      "2023 Main"
+    ],
+    "questionText": "Write a Python function `LongLines()` that reads `LINES.TXT` and displays only those lines that contain at least 10 words.",
+    "sampleFiles": [
+      {
+        "filename": "LINES.TXT",
+        "fileType": "text",
+        "content": "Once upon a time, there was a woodcutter.\nHe lived in a little house in a beautiful green wood.\nOne day, he was merrily chopping some wood.\nHe saw a little girl skipping through the woods, whistling happily.\nThe girl was followed by a big gray wolf."
+      }
+    ],
+    "codeSnippet": "def LongLines():\n    with open('LINES.TXT', 'r') as f:\n        for line in f:\n            if len(line.split()) >= 10:\n                print(line.strip())\n\nLongLines()",
+    "expectedStdout": "He lived in a little house in a beautiful green wood.\nHe saw a little girl skipping through the woods, whistling happily.",
+    "solution": "Uses `line.split()` to tokenize each line into words and prints lines where `len(line.split()) >= 10`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Opening LINES.TXT in read mode"
+      },
+      {
+        "mark": "1M",
+        "point": "Splitting each line into words via split()"
+      },
+      {
+        "mark": "1M",
+        "point": "Checking len(words) >= 10 and printing line"
+      },
+      {
+        "mark": "½M",
+        "point": "Properly closing file"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-12",
+    "topic": "Text File: Lines Containing 'y' / Words >= 5 Chars / Starting with 'You'",
+    "questionType": "file_handling",
+    "marks": 3,
+    "years": [
+      "2023 Comp",
+      "2023-24 SQP",
+      "2024 Comp"
+    ],
+    "questionText": "Write a Python function `COUNTWORDS()` to read `DECODE.TXT` and count & return the number of words having **5 or more characters**. (Similar CBSE variants: display lines containing `'y'` in `Bookname.txt`, or lines starting with `'You'` in `Alpha.txt`.)",
+    "sampleFiles": [
+      {
+        "filename": "DECODE.TXT",
+        "fileType": "text",
+        "content": "Python file handling makes persistent storage simple and reliable."
+      }
+    ],
+    "codeSnippet": "def COUNTWORDS():\n    with open('DECODE.TXT', 'r') as f:\n        words = f.read().split()\n    count = sum(1 for w in words if len(w.strip('.,!?;:')) >= 5)\n    return count\n\nprint('Words with >= 5 chars:', COUNTWORDS())",
+    "expectedStdout": "Words with >= 5 chars: 7",
+    "solution": "Reads the file text, splits into words, strips trailing punctuation, and counts words with `len(w) >= 5`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Opening DECODE.TXT in read mode"
+      },
+      {
+        "mark": "1M",
+        "point": "Reading content and splitting into words"
+      },
+      {
+        "mark": "1M",
+        "point": "Checking len(word) >= 5 and incrementing counter"
+      },
+      {
+        "mark": "½M",
+        "point": "Returning count and closing file"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-13",
+    "topic": "Text File: Split Sentences onto Separate Lines",
+    "questionType": "file_handling",
+    "marks": 3,
+    "years": [
+      "2024 Main"
+    ],
+    "questionText": "Write a user-defined function `showInLines()` that reads `STORY.TXT` and displays every sentence on a separate line (sentences end with `.`, `?`, or `!`).",
+    "sampleFiles": [
+      {
+        "filename": "STORY.TXT",
+        "fileType": "text",
+        "content": "Our parents told us that we must eat vegetables to be healthy. And it turns out, our parents were right! So, what else did our parents tell?"
+      }
+    ],
+    "codeSnippet": "def showInLines():\n    with open('STORY.TXT', 'r') as f:\n        text = f.read()\n    sentence = ''\n    for ch in text:\n        sentence += ch\n        if ch in '.?!':\n            print(sentence.strip())\n            sentence = ''\n\nshowInLines()",
+    "expectedStdout": "Our parents told us that we must eat vegetables to be healthy.\nAnd it turns out, our parents were right!\nSo, what else did our parents tell?",
+    "solution": "Accumulates characters into `sentence` and flushes `sentence.strip()` whenever a sentence terminator (`.`, `?`, `!`) is encountered.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Opening and reading STORY.TXT"
+      },
+      {
+        "mark": "1½M",
+        "point": "Detecting sentence terminators '.', '?', '!'"
+      },
+      {
+        "mark": "1M",
+        "point": "Printing each sentence cleanly on a new line"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-14",
+    "topic": "Text File: Words Containing '@cmail' / Word 'vote' / Word 'Python'",
+    "questionType": "file_handling",
+    "marks": 3,
+    "years": [
+      "2024-25 SQP",
+      "2025 Main",
+      "2025-26 SQP"
+    ],
+    "questionText": "Write a Python function to display all lines containing the word `'vote'` (case-insensitive) from `Elections.txt`. (CBSE variants: display words containing `'@cmail'` from `Emails.txt`, or count occurrences of `'Python'` in `Prog.txt`.)",
+    "sampleFiles": [
+      {
+        "filename": "Elections.txt",
+        "fileType": "text",
+        "content": "In an election many people vote to choose their representative.\nThe candidate getting the maximum share of votes stands elected.\nNormally, one person has to vote once.\nThe process of voting may vary with time and region."
+      }
+    ],
+    "codeSnippet": "def show_vote_lines():\n    with open('Elections.txt', 'r') as f:\n        for line in f:\n            words = [w.strip('.,!?;:').lower() for w in line.split()]\n            if 'vote' in words:\n                print(line.strip())\n\nshow_vote_lines()",
+    "expectedStdout": "In an election many people vote to choose their representative.\nNormally, one person has to vote once.",
+    "solution": "Tokenizes each line and checks exact word membership `'vote' in words` (so `'votes'`/`'voting'` are not false positives).",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Opening Elections.txt in read mode"
+      },
+      {
+        "mark": "1½M",
+        "point": "Splitting each line into words and checking exact match for 'vote'"
+      },
+      {
+        "mark": "1M",
+        "point": "Printing matching lines and closing file"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-15",
+    "topic": "Text File: Count Digits / Lines with 4-Digit Year / Lines Starting with 'ERROR'",
+    "questionType": "file_handling",
+    "marks": 3,
+    "years": [
+      "2026 Main",
+      "2026 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "Write a Python function `count_digits()` that counts and returns the total number of digits in `Space.txt`, and `year_lines()` that reads `History.txt` and displays all lines containing a 4-digit year (e.g., 1999, 2024).",
+    "sampleFiles": [
+      {
+        "filename": "Space.txt",
+        "fileType": "text",
+        "content": "Chandrayaan-3 landed on the Moon in 2023 after 40 days."
+      },
+      {
+        "filename": "History.txt",
+        "fileType": "text",
+        "content": "India gained independence in 1947.\nThe constitution was adopted in 1950.\nModern computing evolved rapidly."
+      }
+    ],
+    "codeSnippet": "def count_digits():\n    with open('Space.txt', 'r') as f:\n        return sum(1 for ch in f.read() if ch.isdigit())\n\ndef year_lines():\n    with open('History.txt', 'r') as f:\n        for line in f:\n            if any(w.strip('.,!?;:').isdigit() and len(w.strip('.,!?;:')) == 4 for w in line.split()):\n                print(line.strip())\n\nprint('Digits:', count_digits())\nyear_lines()",
+    "expectedStdout": "Digits: 7\nIndia gained independence in 1947.\nThe constitution was adopted in 1950.",
+    "solution": "`count_digits()` uses `ch.isdigit()` over file text (`3,2,0,2,3,4,0` → `7`). `year_lines()` checks each stripped word for `isdigit() and len(w) == 4`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "Opening file in read mode"
+      },
+      {
+        "mark": "1½M",
+        "point": "Correct isdigit() / 4-digit token detection logic"
+      },
+      {
+        "mark": "1M",
+        "point": "Returning digit count / displaying matching lines"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-16",
+    "topic": "CSV File: Add & Filter Records (sports.csv / Peripheral.csv / Result.csv)",
+    "questionType": "file_handling",
+    "marks": 4,
+    "years": [
+      "2023-24 SQP",
+      "2024 Main",
+      "2024 Comp"
+    ],
+    "questionText": "A CSV file `Peripheral.csv` stores `[P_id, P_name, Price]`. Write user-defined functions: `Add_Device(rec)` to append a device record, and `Count_Device()` to count and display the number of peripheral devices whose `Price < 1000`.",
+    "sampleFiles": [
+      {
+        "filename": "Peripheral.csv",
+        "fileType": "csv",
+        "content": "101,Optical Mouse,450\n102,Mechanical Keyboard,2400\n103,USB Hub,650\n"
+      }
+    ],
+    "codeSnippet": "import csv\n\ndef Add_Device(rec):\n    with open('Peripheral.csv', 'a', newline='') as f:\n        csv.writer(f).writerow(rec)\n\ndef Count_Device():\n    count = 0\n    with open('Peripheral.csv', 'r') as f:\n        for row in csv.reader(f):\n            if row and int(row[2]) < 1000:\n                count += 1\n    print('Devices priced < 1000:', count)\n\nAdd_Device([104, 'Mouse Pad', 250])\nCount_Device()",
+    "expectedStdout": "Devices priced < 1000: 3",
+    "solution": "`Add_Device()` opens `Peripheral.csv` in `'a'` mode with `newline=''` and writes via `csv.writer().writerow()`. `Count_Device()` parses `int(row[2]) < 1000` across `csv.reader(f)`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "import csv"
+      },
+      {
+        "mark": "1½M",
+        "point": "Add_Device(): open in 'a' mode with newline='', csv.writer + writerow()"
+      },
+      {
+        "mark": "1½M",
+        "point": "Count_Device(): csv.reader, converting row[2] to int and checking < 1000"
+      },
+      {
+        "mark": "½M",
+        "point": "Displaying exact count"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-17",
+    "topic": "CSV File: Header Skip & Copy Filtered Rows (States.csv -> More.csv)",
+    "questionType": "file_handling",
+    "marks": 4,
+    "years": [
+      "2026 Main"
+    ],
+    "questionText": "A CSV file `States.csv` has header row `[State, Capital, Population, Language]`. Write a Python program to read `States.csv` and append all records with `Population > 10000000` into `More.csv`, **without** copying the header row.",
+    "sampleFiles": [
+      {
+        "filename": "States.csv",
+        "fileType": "csv",
+        "content": "State,Capital,Population,Language\nAndhra Pradesh,Amaravati,52221000,Telugu\nGoa,Panaji,1540000,Konkani\nGujarat,Gandhinagar,63872399,Gujarati\n"
+      }
+    ],
+    "codeSnippet": "import csv\n\nwith open('States.csv', 'r') as fin, open('More.csv', 'a', newline='') as fout:\n    reader = csv.reader(fin)\n    writer = csv.writer(fout)\n    next(reader)  # Skip header row\n    for row in reader:\n        if row and int(row[2]) > 10000000:\n            writer.writerow(row)\n\nwith open('More.csv', 'r') as f:\n    print(f.read().strip())",
+    "expectedStdout": "Andhra Pradesh,Amaravati,52221000,Telugu\nGujarat,Gandhinagar,63872399,Gujarati",
+    "solution": "`next(reader)` skips the header row cleanly before filtering `int(row[2]) > 10000000` and writing qualifying rows to `More.csv`.",
+    "markingScheme": [
+      {
+        "mark": "½M",
+        "point": "import csv and opening both States.csv ('r') and More.csv ('a', newline='')"
+      },
+      {
+        "mark": "1M",
+        "point": "Skipping header row via next(reader)"
+      },
+      {
+        "mark": "1½M",
+        "point": "Condition int(row[2]) > 10000000"
+      },
+      {
+        "mark": "1M",
+        "point": "Writing matching rows with csv.writer().writerow()"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-18",
+    "topic": "CSV File: Conditional Filter & Aggregation (CLUB.CSV / Sales.csv / Rentals.csv / ORDERS.CSV)",
+    "questionType": "file_handling",
+    "marks": 4,
+    "years": [
+      "2024-25 SQP",
+      "2025 Main",
+      "2025 Comp",
+      "2025-26 SQP",
+      "2026 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "A CSV file `CLUB.CSV` stores `[Mno, Name, Mobile, Fee]`. Write `NewMembers(rec)` to append a member record and `PriorityMember()` to display all members paying `Fee > 35000`.",
+    "sampleFiles": [
+      {
+        "filename": "CLUB.CSV",
+        "fileType": "csv",
+        "content": "M01,Aarav,9876543210,42000\nM02,Diya,9876501234,25000\nM03,Kabir,9811122233,50000\n"
+      }
+    ],
+    "codeSnippet": "import csv\n\ndef NewMembers(rec):\n    with open('CLUB.CSV', 'a', newline='') as f:\n        csv.writer(f).writerow(rec)\n\ndef PriorityMember():\n    with open('CLUB.CSV', 'r') as f:\n        for row in csv.reader(f):\n            if row and float(row[3]) > 35000:\n                print(row)\n\nNewMembers(['M04', 'Meera', '9900112233', 38000])\nPriorityMember()",
+    "expectedStdout": "['M01', 'Aarav', '9876543210', '42000']\n['M03', 'Kabir', '9811122233', '50000']\n['M04', 'Meera', '9900112233', '38000']",
+    "solution": "`NewMembers()` appends via `csv.writer` with `newline=''`, and `PriorityMember()` parses `float(row[3]) > 35000` to print qualifying rows.",
+    "markingScheme": [
+      {
+        "mark": "2M",
+        "point": "NewMembers(): 'a' mode, newline='', csv.writer().writerow()"
+      },
+      {
+        "mark": "2M",
+        "point": "PriorityMember(): csv.reader, numeric conversion float(row[3]) > 35000, print(row)"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-19",
+    "topic": "Binary File: Write & Filter Records (SPORT.DAT / DOCTORS.DAT / PASSENGERS.DAT)",
+    "questionType": "file_handling",
+    "marks": 5,
+    "years": [
+      "2023-24 SQP",
+      "2024 Comp",
+      "2025 Main",
+      "2025 Comp",
+      "2026 Comp",
+      "2026-27 SQP"
+    ],
+    "questionText": "(i) Differentiate between `'r+'` and `'w+'` file modes (or Binary vs CSV file). (ii) Consider binary file `DOCTORS.DAT` storing lists `[D_ID, D_Name, D_Dept, Experience]`. Write `addDoctor(rec)` to append a record using `pickle` and `displayDoctors()` to read and display all records handling `EOFError`.",
+    "sampleFiles": [
+      {
+        "filename": "DOCTORS.DAT",
+        "fileType": "binary_spec",
+        "content": "Pickled list records: [D_ID: int, D_Name: str, D_Dept: str, Experience: int]"
+      }
+    ],
+    "codeSnippet": "import pickle\n\ndef addDoctor(rec):\n    with open('DOCTORS.DAT', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef displayDoctors():\n    with open('DOCTORS.DAT', 'rb') as f:\n        try:\n            while True:\n                print(pickle.load(f))\n        except EOFError:\n            pass\n\naddDoctor([1256, 'R. Gupta', 'Cardiology', 15])\naddDoctor([1288, 'S. Verma', 'Radiology', 9])\ndisplayDoctors()",
+    "expectedStdout": "[1256, 'R. Gupta', 'Cardiology', 15]\n[1288, 'S. Verma', 'Radiology', 9]",
+    "solution": "**(i) `'r+'` vs `'w+'`:** `'r+'` opens an existing file for reading and writing without truncating it (raises `FileNotFoundError` if absent), whereas `'w+'` creates a new file or truncates an existing file to zero length.\n**(ii) Binary operations:** `addDoctor()` serializes each list via `pickle.dump()` in `'ab'` mode, and `displayDoctors()` loops `pickle.load()` inside `try...except EOFError`.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Accurate difference between r+ and w+ (or Binary vs CSV)"
+      },
+      {
+        "mark": "2M",
+        "point": "addDoctor(): import pickle, 'ab' mode, pickle.dump()"
+      },
+      {
+        "mark": "2M",
+        "point": "displayDoctors(): 'rb' mode, while True + pickle.load() + except EOFError"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-20",
+    "topic": "Binary File: Dictionary Records & In-Place Update (items.dat / record.dat)",
+    "questionType": "file_handling",
+    "marks": 5,
+    "years": [
+      "2022-23 SQP",
+      "2024 Main",
+      "2025-26 SQP",
+      "2026 Main"
+    ],
+    "questionText": "(i) Differentiate between `'w'` and `'a'` file modes. (ii) Binary file `items.dat` stores records as dictionaries `{item_id: [item_name, amount]}`. Write `Copy_new()` to copy all records with `amount > 1000` into `new_items.dat`, and show how `record.dat` salary updates use `seek()` / `tell()`.",
+    "sampleFiles": [
+      {
+        "filename": "items.dat",
+        "fileType": "binary_spec",
+        "content": "Pickled dict records: {item_id: [item_name, amount]}"
+      }
+    ],
+    "codeSnippet": "import pickle\n\n# Seed sample items.dat\nwith open('items.dat', 'wb') as f:\n    pickle.dump({101: ['Monitor', 8500]}, f)\n    pickle.dump({102: ['Mouse', 450]}, f)\n    pickle.dump({103: ['Printer', 12000]}, f)\n\ndef Copy_new():\n    with open('items.dat', 'rb') as fin, open('new_items.dat', 'wb') as fout:\n        try:\n            while True:\n                rec = pickle.load(fin)\n                for k, v in rec.items():\n                    if v[1] > 1000:\n                        pickle.dump(rec, fout)\n        except EOFError:\n            pass\n\nCopy_new()\nwith open('new_items.dat', 'rb') as f:\n    try:\n        while True:\n            print(pickle.load(f))\n    except EOFError:\n        pass",
+    "expectedStdout": "{101: ['Monitor', 8500]}\n{103: ['Printer', 12000]}",
+    "solution": "**(i) `'w'` vs `'a'`:** `'w'` overwrites (truncates) existing file content from position 0; `'a'` preserves existing content and appends at EOF.\n**(ii) `Copy_new()`:** Reads each pickled dictionary from `items.dat` in `'rb'` mode, checks `v[1] > 1000`, and dumps qualifying records to `new_items.dat` until `EOFError`.",
+    "markingScheme": [
+      {
+        "mark": "2M",
+        "point": "Clear difference between 'w' (truncate/overwrite) and 'a' (preserve/append)"
+      },
+      {
+        "mark": "1M",
+        "point": "Opening items.dat ('rb') and new_items.dat ('wb')"
+      },
+      {
+        "mark": "1½M",
+        "point": "pickle.load() loop with EOFError + checking amount > 1000"
+      },
+      {
+        "mark": "½M",
+        "point": "pickle.dump() to new_items.dat"
+      }
+    ],
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I"
+  },
+  {
+    "id": "cs12-ch04-21",
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I",
+    "topic": "Text File Modes: 'w', 'a', and 'r+'",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2022-23 SQP",
+      "2023 Main",
+      "2023 Comp"
+    ],
+    "questionText": "Match the Python file opening mode behavior: which mode creates a new file or overwrites an existing file, which keeps the offset at the end, and which raises an error if the file does not exist?",
+    "options": [
+      "(A) 'w' overwrites/creates; 'a' places offset at end; 'r+' raises error if missing",
+      "(B) 'r+' overwrites/creates; 'w' places offset at end; 'a' raises error if missing",
+      "(C) 'a' overwrites/creates; 'r+' places offset at end; 'w' raises error if missing",
+      "(D) 'w+' raises error if missing; 'r' places offset at end; 'a+' overwrites"
+    ],
+    "correctOption": "A",
+    "solution": "`'w'` creates a new file or truncates/overwrites an existing one; `'a'` appends at the end of the file; `'r+'` opens for reading and writing only if the file already exists (otherwise raises `FileNotFoundError`). Correct option: **(A)**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (A)"
+      }
+    ]
+  },
+  {
+    "id": "cs12-ch04-22",
+    "chapterId": "ch04-file-handling",
+    "unit": "Unit I",
+    "topic": "Binary Files Storage Representation",
+    "questionType": "mcq",
+    "marks": 1,
+    "years": [
+      "2024 Comp"
+    ],
+    "questionText": "________ files are stored in a computer as a sequence of bytes without character translation.",
+    "options": [
+      "(A) Text",
+      "(B) Binary",
+      "(C) CSV",
+      "(D) Notepad"
+    ],
+    "correctOption": "B",
+    "solution": "**Binary** files store raw data as a sequence of bytes (e.g., pickled Python objects) with no EOL translation. Correct option: **(B) Binary**.",
+    "markingScheme": [
+      {
+        "mark": "1M",
+        "point": "Correct option (B)"
+      }
+    ]
+  }
+]
