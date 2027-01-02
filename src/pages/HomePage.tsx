@@ -1226,50 +1226,132 @@ export const HomePage: React.FC<HomePageProps> = ({
             </section>
           )}
 
-          {/* ==================== SECTION E: NEUTRAL MULTI-SUBJECT FOOTER ==================== */}
-          <footer className="mt-16 pt-8 border-t border-slate-200/90 dark:border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <FluxLabLogo size={28} showWordmark={true} />
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                FluxLab Learning Hub — Equal-peer CBSE Classes IX–XII portals across Physics, Chemistry, Mathematics &amp; Economics.
-              </p>
+          {/* ==================== FOUNDER & OWNER ATTRIBUTION CARD ==================== */}
+          <section
+            aria-label="Founder and Owner Attribution"
+            className="mt-14 rounded-2xl border px-5 py-5 sm:px-7 sm:py-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6"
+            style={{
+              backgroundColor: 'var(--study-surface)',
+              borderColor: 'var(--study-border)',
+            }}
+          >
+            {/* Minimalist Monogram Emblem (AM) */}
+            <div
+              aria-hidden="true"
+              className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border shrink-0 flex items-center justify-center select-none"
+              style={{
+                background:
+                  'linear-gradient(135deg, color-mix(in srgb, #c89436 14%, var(--study-panel)), color-mix(in srgb, var(--study-accent) 14%, var(--study-panel)))',
+                borderColor:
+                  'color-mix(in srgb, #c89436 42%, var(--study-accent) 32%)',
+              }}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[4px] rounded-[11px] border"
+                style={{
+                  borderColor:
+                    'color-mix(in srgb, var(--study-accent) 24%, #c89436 22%)',
+                }}
+              />
+              <span
+                className="relative font-serif text-xl sm:text-[22px] font-bold tracking-[0.06em] leading-none"
+                style={{ color: 'var(--study-ink)' }}
+              >
+                AM
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-sans font-semibold">
-              <Link to="/physics" className="text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors">
-                Physics
-              </Link>
-              <a href="/chemistry/" className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 transition-colors">
-                Chemistry
-              </a>
-              <a href="/mathematics/" className="text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 transition-colors">
-                Mathematics
-              </a>
-              <a href="/economics/" className="text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
-                Economics
-              </a>
-              <span className="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
-              <Link to="/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors">
-                Physics PYQs
-              </Link>
-              <Link to="/pyq-bank/class-10-science" className="text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">
-                Science X PYQs
-              </Link>
-              <Link to="/pyq-bank/class-10-science-diagrams" className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 transition-colors">
-                Diagram PYQs + Quiz
-              </Link>
-              <a href="/chemistry/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 transition-colors">
-                Chemistry PYQs ↗
-              </a>
-              <a href="/mathematics/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 transition-colors">
-                Math X PYQs ↗
-              </a>
-              <a href="/economics/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
-                Economics PYQs ↗
-              </a>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-sans font-semibold tabular-nums bg-white/90 dark:bg-slate-950/65 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">
-                NCERT Rationalised 2026–27
-              </span>
+            {/* Founder Identity, Credential & Mission */}
+            <div className="min-w-0 flex-1 space-y-1">
+              <p
+                className="text-[10.5px] font-sans font-bold uppercase tracking-[0.16em]"
+                style={{ color: 'var(--study-accent)' }}
+              >
+                Founder &amp; Owner
+              </p>
+              <h2
+                className="font-serif text-2xl sm:text-[25px] font-bold tracking-tight leading-tight"
+                style={{
+                  color: 'var(--study-ink)',
+                  fontFamily: "'Source Serif 4', 'Crimson Pro', Georgia, serif",
+                }}
+              >
+                Abhishek Meena
+              </h2>
+              <p
+                className="text-xs sm:text-[13.5px] font-sans font-medium leading-snug"
+                style={{ color: 'var(--study-ink)' }}
+              >
+                B.Tech in Aerospace Engineering, IIT Mumbai
+              </p>
+              <p
+                className="text-xs sm:text-[13px] font-sans leading-relaxed pt-0.5"
+                style={{ color: 'var(--study-ink-muted)' }}
+              >
+                Creating free, high-rigour NCERT study notes, interactive labs, and verified CBSE &amp; JEE Main PYQ archives for Classes IX–XII.
+              </p>
+            </div>
+          </section>
+
+          {/* ==================== SECTION E: NEUTRAL MULTI-SUBJECT FOOTER ==================== */}
+          <footer className="mt-8 pt-8 border-t border-slate-200/90 dark:border-white/10 space-y-6">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div className="space-y-2">
+                <FluxLabLogo size={28} showWordmark={true} />
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  FluxLab Learning Hub — Equal-peer CBSE Classes IX–XII portals across Physics, Chemistry, Mathematics &amp; Economics.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-sans font-semibold">
+                <Link to="/physics" className="text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors">
+                  Physics
+                </Link>
+                <a href="/chemistry/" className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 transition-colors">
+                  Chemistry
+                </a>
+                <a href="/mathematics/" className="text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 transition-colors">
+                  Mathematics
+                </a>
+                <a href="/economics/" className="text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
+                  Economics
+                </a>
+                <span className="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                <Link to="/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors">
+                  Physics PYQs
+                </Link>
+                <Link to="/pyq-bank/class-10-science" className="text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">
+                  Science X PYQs
+                </Link>
+                <Link to="/pyq-bank/class-10-science-diagrams" className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 transition-colors">
+                  Diagram PYQs + Quiz
+                </Link>
+                <a href="/chemistry/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 transition-colors">
+                  Chemistry PYQs ↗
+                </a>
+                <a href="/mathematics/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 transition-colors">
+                  Math X PYQs ↗
+                </a>
+                <a href="/economics/pyq-bank" className="text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
+                  Economics PYQs ↗
+                </a>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-sans font-semibold tabular-nums bg-white/90 dark:bg-slate-950/65 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">
+                  NCERT Rationalised 2026–27
+                </span>
+              </div>
+            </div>
+
+            <div
+              className="pt-5 border-t flex items-center justify-center lg:justify-start text-[11.5px] font-sans leading-relaxed text-center lg:text-left"
+              style={{
+                borderColor: 'var(--study-border)',
+                color: 'var(--study-ink-muted)',
+              }}
+            >
+              <p className="lg:whitespace-nowrap">
+                &copy; 2027 FluxLab · Owned &amp; Founded by Abhishek Meena (B.Tech in Aerospace Engineering, IIT Mumbai)
+              </p>
             </div>
           </footer>
         </div>

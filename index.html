@@ -15,6 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230B1120'/%3E%3Cpolygon points='18,7 28,18 18,29 8,18' fill='none' stroke='%23818cf8' stroke-width='1.8'/%3E%3Cpath d='M5,11 Q18,16 31,11 M5,18 Q18,23 31,18 M5,25 Q18,30 31,25' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="canonical" href="https://fluxlabphysics.com/" />
   <meta name="description" content="A unified multi-subject CBSE Classes IX–XII learning hub with NCERT notes, interactive Physics, Chemistry, Mathematics &amp; Economics labs, and verified board PYQ banks." />
+  <meta name="author" content="Abhishek Meena, B.Tech in Aerospace Engineering, IIT Mumbai" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FluxLab" />
   <meta property="og:locale" content="en_IN" />
@@ -36,11 +37,50 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "Person",
+          "@id": "https://fluxlabphysics.com/#founder",
+          "name": "Abhishek Meena",
+          "description": "B.Tech in Aerospace Engineering, IIT Mumbai",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Indian Institute of Technology Bombay (IIT Mumbai)"
+          }
+        },
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://fluxlabphysics.com/#organization",
+          "name": "FluxLab",
+          "url": "https://fluxlabphysics.com/",
+          "description": "Free, high-rigour multi-subject CBSE Classes IX–XII learning hub with NCERT study notes, interactive labs, and verified CBSE & JEE Main PYQ archives.",
+          "logo": "https://fluxlabphysics.com/og-fluxlab.png",
+          "founder": {
+            "@type": "Person",
+            "name": "Abhishek Meena",
+            "description": "B.Tech in Aerospace Engineering, IIT Mumbai",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Indian Institute of Technology Bombay (IIT Mumbai)"
+            }
+          }
+        },
+        {
           "@type": "WebSite",
           "name": "FluxLab",
           "url": "https://fluxlabphysics.com/",
           "description": "Interactive 3D Physics Studio, CBSE NCERT Derivations, Formula & Graph Compendiums, and JEE/NEET Foundation CBQs.",
-          "inLanguage": "en-IN"
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://fluxlabphysics.com/#organization"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Abhishek Meena",
+            "description": "B.Tech in Aerospace Engineering, IIT Mumbai",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Indian Institute of Technology Bombay (IIT Mumbai)"
+            }
+          }
         },
         {
           "@type": "WebApplication",
@@ -51,6 +91,9 @@
           "isAccessibleForFree": true,
           "inLanguage": "en-IN",
           "image": "https://fluxlabphysics.com/og-fluxlab.png",
+          "author": {
+            "@id": "https://fluxlabphysics.com/#founder"
+          },
           "educationalUse": [
             "Interactive 3D Simulations",
             "NCERT Derivations",
@@ -758,9 +801,9 @@
             </nav>
 
             <!-- Subtle bottom notice -->
-            <footer class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 dark:text-slate-500">
-              <span>FluxLab &mdash; Read-Only Study Edition</span>
-              <span>Use the Google Drive button above for downloadable printable handouts.</span>
+            <footer class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col lg:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 text-center lg:text-left">
+              <span class="lg:whitespace-nowrap">&copy; 2027 FluxLab &middot; Owned &amp; Founded by Abhishek Meena (B.Tech in Aerospace Engineering, IIT Mumbai)</span>
+              <span>Read-Only Study Edition &middot; Use Google Drive above for printable handouts.</span>
             </footer>
           </div>
         </div>
