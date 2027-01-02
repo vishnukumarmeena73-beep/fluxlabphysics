@@ -28,6 +28,17 @@ export interface FluxLabComingSoonItem {
 
 export const LIVE_UPDATES: FluxLabLiveUpdate[] = [
   {
+    id: 'class-12-cs-083-pyq-studio',
+    date: '2027-01-02',
+    title: 'Class XII Computer Science (Code 083) — 2026–27 Interactive PYQ Studio',
+    summary:
+      '8 chapters, 231 verified PYQs (2022–2027), live editable Pyodide Python 3 execution with virtual files, live sql.js SQL labs, Spot-the-Error diffs & interactive Network Case Studies.',
+    metaTag: '8 Ch • 231 PYQs • Live Python & SQL',
+    href: '/pyq-bank/class-12-computer-science',
+    tag: 'NEW',
+    badgeLabel: 'NEW • CLASS XII CS (083)',
+  },
+  {
     id: 'jee-main-cbt-mock-engine',
     date: '2026-12-31',
     title: 'NTA JEE Main CBT Mock Engine — Full PCM, Subject & Topic Tests',
